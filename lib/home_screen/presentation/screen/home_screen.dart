@@ -11,14 +11,19 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    // final appLocalizations = AppLocalizations.of(context)!;
+    final appLocalizations = AppLocalizations.of(context)!;
 
     return Scaffold(
-        body: Container(
-      color: Theme.of(context).primaryColor,
-      child: Center(
-        // child: Text(appLocalizations.skip),
-      ),
-    ));
+        backgroundColor: Theme.of(context).primaryColor,
+        appBar: AppBar(
+          centerTitle: true,
+          title: const Text(
+            "Home Screen",
+            style: TextStyle(color: Colors.red),
+          ),
+        ),
+        body: Center(
+          child: Text(appLocalizations.skip),
+        ));
   }
 }

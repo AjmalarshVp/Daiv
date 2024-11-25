@@ -16,7 +16,7 @@ ThemeData themeData = ThemeData(
     primaryContainer: Color(0xFFFFFFFF),
   ),
   scaffoldBackgroundColor: const Color(0xff0D0C11),
-  primaryColor: const Color(0xff0BFDC6),
+  primaryColor: const Color(0xffEE9D48),
   shadowColor: const Color(0xFFFFD4D4),
   cardColor: const Color(0xff181822),
   dialogBackgroundColor: const Color(0xffFFFFFF),
