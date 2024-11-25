@@ -1,4 +1,4 @@
-import 'package:daiv/main.dart';
+import 'package:daiv/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,7 +7,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MyApp(),
+      builder: (context, state) => const HomeScreen(),
     ),
   ],
 );
