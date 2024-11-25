@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+
+class OtpFieldStyle {
+  final TextStyle textStyle;
+  final double fieldPadding;
+  final Color activeFieldBackgroundColor;
+  final Color defaultFieldBackgroundColor;
+  final Color activeFieldBorderColor;
+  final Color defaultFieldBorderColor;
+  final Color filledFieldBackgroundColor;
+  final Color filledFieldBorderColor;
+  final double fieldBorderRadius;
+  final double fieldBorderWidth;
+  final Gradient? activeFieldBorderGradient;
+  final Gradient? filledFieldBorderGradient;
+  final Gradient? defaultFieldBorderGradient;
+
+  const OtpFieldStyle({
+    this.textStyle = const TextStyle(fontSize: 18.0, color: Colors.black),
+    this.activeFieldBorderColor = Colors.black,
+    this.defaultFieldBorderColor = Colors.black45,
+    this.activeFieldBackgroundColor = Colors.transparent,
+    this.defaultFieldBackgroundColor = Colors.transparent,
+    this.filledFieldBackgroundColor = Colors.transparent,
+    this.filledFieldBorderColor = Colors.transparent,
+    this.activeFieldBorderGradient,
+    this.filledFieldBorderGradient,
+    this.defaultFieldBorderGradient,
+    this.fieldPadding = 10.0,
+    this.fieldBorderRadius = 2.0,
+    this.fieldBorderWidth = 2.0,
+  });
+}
