@@ -1,0 +1,94 @@
+import 'package:flutter_svg/svg.dart';
+
+import '../../common_import.dart';
+
+class CustomSvgIcons extends StatefulWidget {
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry? padding;
+  final double? size;
+  final double? width;
+  final double? height;
+  final double? containerWidth;
+  final double? containerHeight;
+  final String icon;
+  final Color? color;
+  final int count;
+  final Key? countKey;
+  final String? semanticsLabel;
+  final bool expandTouchable;
+  final double? touchableWidth;
+  final double? touchableHeight;
+  final MainAxisAlignment? mainAxisAlignment;
+
+  const CustomSvgIcons(
+      {super.key,
+      this.onTap,
+      this.size,
+      required this.icon,
+      this.color,
+      this.padding,
+      this.height = 20,
+      this.width = 18,
+      this.containerHeight = 30,
+      this.containerWidth = 70,
+      this.count = 0,
+      this.countKey,
+      this.semanticsLabel,
+      this.expandTouchable = false,
+      this.touchableWidth,
+      this.mainAxisAlignment,
+      this.touchableHeight});
+
+  @override
+  State<CustomSvgIcons> createState() => _CustomSvgIconsState();
+}
+
+class _CustomSvgIconsState extends State<CustomSvgIcons> {
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: widget.onTap,
+      behavior: HitTestBehavior.opaque,
+      child: buildTouchableIcons(context),
+    );
+  }
+
+  Widget buildTouchableIcons(BuildContext context) {
+    if (widget.expandTouchable) {
+      return SizedBox(
+        height: widget.touchableHeight ?? 40,
+        width: widget.touchableWidth ?? 40,
+        child: buildStack(context),
+      );
+    } else {
+      return buildStack(context);
+    }
+  }
+
+  Stack buildStack(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Padding(
+          padding: widget.padding != null
+              ? widget.padding!
+              : const EdgeInsets.all(0),
+          child: SvgPicture.asset(
+            widget.icon,
+            height: widget.height,
+            width: widget.width,
+            colorFilter: widget.color != null
+                ? ColorFilter.mode(
+                    widget.color != null
+                        ? widget.color!
+                        : Theme.of(context).primaryColor,
+                    BlendMode.srcIn)
+                : null,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class SvgIcons {}
