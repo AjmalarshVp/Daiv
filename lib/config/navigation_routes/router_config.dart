@@ -1,3 +1,4 @@
+import 'package:daiv/module/signup/presentation/screens/sign_up_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,7 +9,11 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => OnboardingScreen(),
+      builder: (context, state) => SignUpScreen(),
+    ),
+    GoRoute(
+      path: Routes.signupScreen,
+      builder: (context, state) => SignUpScreen(),
     ),
   ],
 );
