@@ -4,11 +4,13 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
-  _OnboardingScreenState createState() => _OnboardingScreenState();
+  OnboardingScreenState createState() => OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
@@ -233,108 +235,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     if (_currentIndex == onboardingData.length - 1)
                       Container(
-                        width: double.infinity,
-                        // Ensures the button takes up full width
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [Colors.orange, Colors.yellow],
-                            // Set gradient colors
-                            begin: Alignment.topLeft,
-                            // Gradient direction
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(
-                              8), // Optional: for rounded corners
-                        ),
+                        height: 54.0,
+                        width: MediaQuery.of(context).size.width - 50,
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(6)),
+                            gradient: LinearGradient(colors: [
+                              Color(0xffCCCCCC),
+                              Color(0xff1E1E1E)
+                            ])),
                         child: ElevatedButton(
+                          onPressed: () {},
                           style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            shadowColor: Colors.transparent,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 120, vertical: 17),
-                            // foregroundColor: Colors.transparent, // Make the button's background transparent to show gradient
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                  8), // Ensuring rounded corners for the button itself
-                            ),
                           ),
-                          onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => NextScreen(),
-                              ),
-                            );
-                          },
                           child: const Text(
-                            "Get started",
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.white), // Text color
+                            'Get Started',
+                            style: TextStyle(color: Colors.white, fontSize: 16),
                           ),
                         ),
                       )
-
-                    // Container(
-                    //   width: double.infinity,
-                    //   // Ensure button takes full width
-                    //   decoration: BoxDecoration(
-                    //     gradient: LinearGradient(
-                    //       colors: [Colors.orange, Colors.yellow],
-                    //       // Set gradient colors
-                    //       begin: Alignment.topLeft,
-                    //       // Gradient direction
-                    //       end: Alignment.bottomRight,
-                    //     ),
-                    //     borderRadius: BorderRadius.circular(
-                    //         8), // Optional: for rounded corners
-                    //   ),
-                    //   child: ElevatedButton(
-                    //     style: ElevatedButton.styleFrom(
-                    //       padding: const EdgeInsets.symmetric(
-                    //           horizontal: 120, vertical: 17),
-                    //       foregroundColor: Colors.red,
-                    //       // Makes the button's background transparent to show the gradient
-                    //       shape: RoundedRectangleBorder(
-                    //         borderRadius: BorderRadius.circular(8),
-                    //       ),
-                    //     ),
-                    //     onPressed: () {
-                    //       Navigator.pushReplacement(
-                    //         context,
-                    //         MaterialPageRoute(
-                    //           builder: (context) => NextScreen(),
-                    //         ),
-                    //       );
-                    //     },
-                    //     child: const Text(
-                    //       "Get started",
-                    //       style: TextStyle(fontSize: 18, color: Colors.white),
-                    //     ),
-                    //   ),
-                    // ),
-
-                    // Container(
-                    //   child: ElevatedButton(
-                    //     style: ElevatedButton.styleFrom(
-                    //       padding: const EdgeInsets.symmetric(
-                    //           horizontal: 120, vertical: 17),
-                    //       shape: RoundedRectangleBorder(
-                    //         borderRadius: BorderRadius.circular(0),
-                    //       ),
-                    //     ),
-                    //     onPressed: () {
-                    //       Navigator.pushReplacement(
-                    //         context,
-                    //         MaterialPageRoute(
-                    //           builder: (context) => NextScreen(),
-                    //         ),
-                    //       );
-                    //     },
-                    //     child: const Text(
-                    //       "Get started",
-                    //       style: TextStyle(fontSize: 18),
-                    //     ),
-                    //   ),
-                    // ),
                   ],
                 ),
               ),
