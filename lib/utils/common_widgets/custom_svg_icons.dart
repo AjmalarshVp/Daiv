@@ -91,4 +91,8 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
   }
 }
 
-class SvgIcons {}
+class SvgIcons {
+  static String layerIcon="assets/svg/layer.svg";
+  static String favIcon="assets/svg/favIcon.svg";
+  static String starIcon="assets/svg/star_iocnsvg.svg";
+}
