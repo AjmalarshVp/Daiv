@@ -1,7 +1,8 @@
+import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/config/ui_themes/theme.dart';
 
 import '../../common_import.dart';
-import '../../config/ui_themes/style/custom_button_theme.dart';
 import 'custom_text_widget.dart';
 
 class CommonElevatedButton extends StatelessWidget {
@@ -54,84 +55,88 @@ class CommonElevatedButton extends StatelessWidget {
     return GestureDetector(
       onTap: isDisable ? null : onPressed,
       child: Container(
-        height: height ?? MediaQuery.of(context).size.height * 0.07,
-        width: width ?? MediaQuery.of(context).size.width - 50,
-        decoration: BoxDecoration(
-          color: isDisable
-              ? bgColor ??
-                  Theme.of(context)
-                      .extension<ButtonWithBorder>()!
-                      .buttonStyle
-                      .disabledBackgroundColor
-              : isBorderEnable
-                  ? const Color(0xff141317)
-                  : bgColor,
-          border: isBorderEnable
-              ? Border.all(
-                  color:
-                      color != null ? color! : Theme.of(context).disabledColor,
-                  width: 1)
-              : null,
+        decoration: const BoxDecoration(
           borderRadius: _defaultBorderRadius,
-          gradient: bgColor != null
-              ? null
-              : isBorderEnable
-                  ? const LinearGradient(
-                      colors: [Color(0xff141317), Color(0xff141317)])
-                  : isDisable
-                      ? null
-                      : gradient ??
-                          Theme.of(context)
-                              .extension<ButtonWithBorder>()!
-                              .buttonStyle
-                              .backgroundColor,
+          color: Color(0xffCD9738),
         ),
-        child: isLoading!
-            ? const Center(
-                child: CircularProgressIndicator(),
-              )
-            : buttonWidget ??
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (labelTStyle == null) ...[
-                      TextWidget(
-                        tStyle: isListTile
-                            ? Theme.of(context)
-                                .extension<TextStyleThemeExtension>()!
-                                .medium15!
-                            : Theme.of(context)
-                                .extension<TextStyleThemeExtension>()!
-                                .bold16!
-                                .copyWith(
-                                    color: isDisable
-                                        ? const Color(0xff1D1D27)
-                                        : isBorderEnable
-                                            ? Colors.white
-                                            : Theme.of(context)
-                                                .extension<ButtonWithBorder>()!
-                                                .buttonStyle
-                                                .textStyle!
-                                                .color),
-                        textContent: label,
-                      )
-                    ] else ...[
-                      TextWidget(
-                        tStyle: labelTStyle ??
-                            Theme.of(context)
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14!,
-                        textContent: label,
-                      )
+        child: Container(
+          height: height ?? MediaQuery.of(context).size.height * 0.07,
+          width: width,
+          decoration: BoxDecoration(
+            color: isDisable
+                ? bgColor ?? themeData.disabledColor
+                : isBorderEnable
+                    ? const Color(0xff141317)
+                    : bgColor,
+            border: isBorderEnable
+                ? Border.all(
+                    color: color != null
+                        ? color!
+                        : Theme.of(context).disabledColor,
+                    width: 1)
+                : null,
+            borderRadius: _defaultBorderRadius,
+            gradient: bgColor != null
+                ? null
+                : isBorderEnable
+                    ? const LinearGradient(
+                        colors: [Color(0xff141317), Color(0xff141317)])
+                    : isDisable
+                        ? null
+                        : gradient ??
+                            themeData
+                                .extension<ButtonWithBorder>()!
+                                .buttonStyle
+                                .backgroundColor,
+          ),
+          child: isLoading!
+              ? const Center(
+                  child: CircularProgressIndicator(),
+                )
+              : buttonWidget ??
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (labelTStyle == null) ...[
+                        TextWidget(
+                          tStyle: isListTile
+                              ? Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()!
+                                  .medium15!
+                              : Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold16!
+                                  .copyWith(
+                                      color: isDisable
+                                          ? Colors.white
+                                          : isBorderEnable
+                                              ? Colors.white
+                                              : Theme.of(context)
+                                                  .extension<
+                                                      ButtonWithBorder>()!
+                                                  .buttonStyle
+                                                  .textStyle!
+                                                  .color),
+                          textContent: label,
+                        )
+                      ] else ...[
+                        TextWidget(
+                          tStyle: labelTStyle ??
+                              Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold14!,
+                          textContent: label,
+                        )
+                      ],
+                      if (suffixWidget != null) ...[
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        suffixWidget!
+                      ]
                     ],
-                    if (suffixWidget != null) ...[
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      suffixWidget!
-                    ]
-                  ],
-                ),
+                  ),
+        ),
       ),
     );
   }

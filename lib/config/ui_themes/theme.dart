@@ -1,9 +1,10 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 ThemeData themeData = ThemeData(
-  disabledColor: const Color(0xff46464F),
+  disabledColor: const Color(0xffACAEC3),
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Color(0xffFFFFFF),
   ),
@@ -29,23 +30,50 @@ ThemeData themeData = ThemeData(
     ),
   ),
   dividerTheme: const DividerThemeData(
-    color: Color(0xff000000),
+    color: Color(0xffACAEC3),
   ),
-  buttonTheme: const ButtonThemeData(
+  buttonTheme: ButtonThemeData(
     colorScheme: ColorScheme.light(),
-    buttonColor: Color(0xff000000),
-    hoverColor: Color(0xff222529),
-    focusColor: Color(0xff000000),
-    splashColor: Color(0xff38404b),
-    highlightColor: Color(0xfffdf0d5),
-    disabledColor: Color(0xff46464F),
-    padding: EdgeInsets.symmetric(
+    // buttonColor: Color(0xff000000),
+    // hoverColor: Color(0xff222529),
+    // focusColor: Color(0xff000000),
+    // splashColor: Color(0xff38404b),
+    // highlightColor: Color(0xfffdf0d5),
+    // disabledColor: Color(0xffACAEC3),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12), // Adjust the radius
+    ),
+    disabledColor: const Color(0xff1a28b8),
+    padding: const EdgeInsets.symmetric(
       horizontal: 20,
       vertical: 10,
     ),
   ),
 ).copyWith(
   extensions: <ThemeExtension<dynamic>>[
+    ButtonWithBorder(
+      buttonStyle: CustomButtonStyle(
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          color: Color(0xff000000),
+          fontSize: 12,
+        ),
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        onPrimary: Colors.transparent,
+        disabledBackgroundColor: const Color(0xff46464F),
+        backgroundColor: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            // const Color(0xffF3F1EB).withOpacity(0),
+            const Color(0xffCD9738).withOpacity(0.21),
+            const Color(0xffAE6F29).withOpacity(0.53),
+            const Color(0xff5E3516).withOpacity(0.82),
+          ],
+        ),
+      ),
+    ),
     TextStyleThemeExtension(
       medium11Grey: const TextStyle(
         fontSize: 11,
@@ -275,7 +303,7 @@ ThemeData themeData = ThemeData(
       semiBold16: const TextStyle(
         fontWeight: FontWeight.w600,
         fontSize: 16,
-        color: Color(0xFFF7F7F7),
+        color: Color(0xFFFFFFFF),
       ),
       bold16: const TextStyle(
         fontWeight: FontWeight.w700,
