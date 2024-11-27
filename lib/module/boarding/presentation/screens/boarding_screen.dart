@@ -44,7 +44,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     if (_currentIndex < onboardingData.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
+        curve: Curves.easeIn,
       );
     }
   }
