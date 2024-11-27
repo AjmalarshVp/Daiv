@@ -1,72 +1,68 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-class SignUpScreen extends StatelessWidget {
+class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
   @override
+  State<SignUpScreen> createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  final TextEditingController _controller = TextEditingController();
+  final FocusNode phoneNumberFocusNode = FocusNode();
+  @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          Image.asset(
-            AssetsPath.signUpCover,
-            width: double.maxFinite,
-            height: double.maxFinite,
+      resizeToAvoidBottomInset: false,
+      appBar: CustomAppBar(title: ''),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.signUpCover,
+            ),
             fit: BoxFit.cover,
           ),
-          Padding(
-            padding: const EdgeInsets.all(12),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Icon(
-                  CupertinoIcons.back,
+                100.hGap,
+                Image.asset(
+                  AssetsPath.daivLogo,
+                  width: 100.w,
+                  height: 100.h,
+                  fit: BoxFit.fill,
                 ),
-                SizedBox(
-                  height: 50,
-                  width: size.width,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      AssetsPath.daivLogo,
-                      width: 180,
-                      height: 150,
-                      fit: BoxFit.contain,
-                    ),
-                  ],
-                ),
-                Center(
-                  child: Text(
-                    'Signup',
-                    style: style.bold24?.copyWith(
-                      color: Colors.black,
-                    ),
+                Text(
+                  'Signup',
+                  style: style.bold22?.copyWith(
+                    color: Colors.black,
                   ),
                 ),
-                const SizedBox(
-                  height: 40,
+                40.hGap,
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Enter your phone number*',
+                    style: style.bold12?.copyWith(color: Colors.black),
+                  ),
                 ),
-                Row(
-                  children: [
-                    Text(
-                      'Enter your phone number*',
-                      style: style.bold12?.copyWith(color: Colors.black),
-                    )
-                  ],
-                ),
-                const SizedBox(height: 5),
+                4.hGap,
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 5),
                   decoration: BoxDecoration(
@@ -77,6 +73,7 @@ class SignUpScreen extends StatelessWidget {
                     ),
                   ),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 0.4,
@@ -112,12 +109,16 @@ class SignUpScreen extends StatelessWidget {
                           // margin: EdgeInsets.all(),
                         ),
                       ),
-                      const VerticalDivider(
-                        color: Colors.black,
+                      5.wGap,
+                      Container(
+                        height: 20.h,
+                        width: 1.w,
+                        color: theme.dividerTheme.color,
                       ),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.33,
-                        height: MediaQuery.of(context).size.height * 0.05,
+                      Container(
+                        height: 30.h,
+                        width: 150.w,
+                        padding: const EdgeInsets.only(bottom: 10.0),
                         child: TextField(
                           onChanged: (number) {
                             // if (number.length < 10) {
@@ -130,7 +131,6 @@ class SignUpScreen extends StatelessWidget {
                           decoration: const InputDecoration(
                             filled: true,
                             fillColor: Colors.transparent,
-                            contentPadding: EdgeInsets.all(10),
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
@@ -144,21 +144,25 @@ class SignUpScreen extends StatelessWidget {
                             letterSpacing: 4,
                           ),
                           inputFormatters: [
-                            // LengthLimitingTextInputFormatter(10),
-                            // FilteringTextInputFormatter.digitsOnly
+                            LengthLimitingTextInputFormatter(10),
+                            FilteringTextInputFormatter.digitsOnly
                           ],
                           keyboardType: TextInputType.phone,
-                          // controller: _controller,
-                          // focusNode: phoneNumberFocusNode,
+                          controller: _controller,
+                          focusNode: phoneNumberFocusNode,
                         ),
-                      ),
+                      )
                     ],
                   ),
+                ),
+                16.hGap,
+                CommonElevatedButton(
+                  label: 'Generate OTP',
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
