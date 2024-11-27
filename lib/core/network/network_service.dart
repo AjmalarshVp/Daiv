@@ -20,7 +20,7 @@ class NetworkService {
   final int outOfScopeErrorCode = 998;
 
   final _dio = Dio(BaseOptions(
-    baseUrl: "",
+    baseUrl: "http://3.109.175.210:9095/",
     connectTimeout: const Duration(seconds: 60),
     receiveTimeout: const Duration(seconds: 60),
     sendTimeout: const Duration(seconds: 60),

@@ -91,4 +91,8 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
   }
 }
 
-class SvgIcons {}
+class SvgIcons {
+  static String backArrowIcon = "assets/svg/back_arrow.svg";
+  static String appleIcon = "assets/svg/apple_icon.svg";
+  static String googleIcon = "assets/svg/google_icon.svg";
+}

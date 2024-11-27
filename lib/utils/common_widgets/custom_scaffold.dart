@@ -294,11 +294,10 @@ class _CustomScaffoldState extends State<CustomScaffold> {
     return Scaffold(
       key: widget.key,
       appBar: widget.appBar,
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         height: double.infinity,
-        color: Theme.of(context).scaffoldBackgroundColor,
-        child: SafeArea(child: widget.body ?? const SizedBox()),
+        child: widget.body ?? const SizedBox(),
       ),
       floatingActionButton: widget.floatingActionButton,
       floatingActionButtonLocation: widget.floatingActionButtonLocation,
