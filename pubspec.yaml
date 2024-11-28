@@ -48,6 +48,8 @@ dependencies:
   flutter_svg: ^2.0.15
   carousel_slider: ^5.0.0
   country_code_picker: ^3.0.0
+  date_format_field: ^0.1.0
+
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
+import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -51,6 +52,16 @@ ThemeData themeData = ThemeData(
   ),
 ).copyWith(
   extensions: <ThemeExtension<dynamic>>[
+    CustomColors(
+      greenColors: ColorPalette(),
+      redColors: ColorPalette(),
+      blackColor: ColorPalette(),
+      grayColors: ColorPalette(),
+      orangeColors: ColorPalette(
+        primary: const Color(0xffCD9738),
+        secondColor: const Color(0xffEE9D48),
+      ),
+    ),
     ButtonWithBorder(
       buttonStyle: CustomButtonStyle(
         textStyle: const TextStyle(

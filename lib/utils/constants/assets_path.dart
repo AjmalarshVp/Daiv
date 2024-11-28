@@ -5,4 +5,5 @@ class AssetsPath {
   static const onBoardingImage4 = "assets/png/splash_4.png";
   static const signUpCover = "assets/png/signup_cover.png";
   static const daivLogo = "assets/png/daiv_logo.png";
+  static const signupSuccessBg = "assets/png/signup_success_bg.png";
 }

@@ -1,0 +1,51 @@
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
+
+class LoginSuccessScreen extends StatelessWidget {
+  const LoginSuccessScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Future.delayed(const Duration(seconds: 3)).then((onValue) {
+      context.push(
+        Routes.registrationScreen,
+      );
+    });
+    final theme = Theme.of(context);
+    return CustomScaffold(
+      appBar: CustomAppBar(title: ''),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.signupSuccessBg,
+            ),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            100.hGap,
+            TextWidget(
+              textContent: 'Congratulations Verification Successful!',
+              tStyle: theme
+                  .extension<TextStyleThemeExtension>()!
+                  .bold28PrimaryColor!
+                  .copyWith(
+                    color: Colors.black,
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

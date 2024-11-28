@@ -116,8 +116,12 @@ class _OtpWidgetState extends State<OtpWidget> {
           child: TextWidget(
             textContent:
                 ' Enter OTP received on  ${widget.countryCode} ${widget.phoneNumber}',
-            tStyle:
-                themeData.extension<TextStyleThemeExtension>()!.regular16Gray!,
+            tStyle: themeData
+                .extension<TextStyleThemeExtension>()!
+                .regular16Gray!
+                .copyWith(
+                  color: const Color(0xff2C2C39),
+                ),
           ),
         ),
         4.hGap,
@@ -156,12 +160,15 @@ class _OtpWidgetState extends State<OtpWidget> {
                   focusNode: focusNode,
                 ),
                 if (widget.isInvalid != '') ...[
-                  10.hGap,
-                  TextWidget(
-                    textContent: 'appLocalizations.verificationFailed',
-                    tStyle: themeData
-                        .extension<TextStyleThemeExtension>()!
-                        .regular14Red!,
+                  4.hGap,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextWidget(
+                      textContent: 'appLocalizations.verificationFailed',
+                      tStyle: themeData
+                          .extension<TextStyleThemeExtension>()!
+                          .regular14Red!,
+                    ),
                   ),
                 ]
               ],
