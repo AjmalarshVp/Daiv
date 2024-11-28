@@ -4,4 +4,5 @@ class Routes {
   static const authenticationScreen = '/authenticationScreen';
   static const loginSuccessScreen = '/loginSuccessScreen';
   static const registrationScreen = '/registrationScreen';
+  static const splashLanguageScreen = '/splashLanguageScreen';
 }

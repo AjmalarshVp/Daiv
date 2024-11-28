@@ -3,12 +3,19 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/registration/domain/repositories/registration_repository_impl.dart';
 import 'package:daiv/module/registration/presentation/bloc/registration_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/text_field_validators.dart';
+import 'package:date_format_field/date_format_field.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({
@@ -20,8 +27,23 @@ class RegistrationScreen extends StatefulWidget {
 }
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
+  final _formKey = GlobalKey<FormState>();
+
   late RegistrationBloc _bloc;
   final TextEditingController _nameController = TextEditingController();
+  final FocusNode nameFocus = FocusNode();
+  final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
+  final DateFormat backendFormat = DateFormat('yyyy-MM-dd');
+
+  final ValueNotifier<String> selectDate = ValueNotifier<String>('');
+  final ValueNotifier<String> selectedGender = ValueNotifier<String>('');
+
+  final TextEditingController _dateController = TextEditingController();
+
+  final TextEditingController _emailController = TextEditingController();
+  final FocusNode emailFocus = FocusNode();
+
+  List<String> gender = ['Male', 'Female', 'Other'];
 
   @override
   void initState() {
@@ -36,6 +58,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final TextFieldValidators textFieldValidators =
+        TextFieldValidators(context: context);
     final appLocalizations = AppLocalizations.of(context)!;
     final themeData = Theme.of(context);
 
@@ -99,138 +123,205 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 .bold22!,
                           ),
                         ),
-                        Container(
-                          height: 50.h,
-                          padding: const EdgeInsets.all(12),
-                          margin: EdgeInsets.only(top: 4.h),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: themeData.disabledColor,
-                              )),
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              focusedErrorBorder: InputBorder.none,
-                              errorBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              hintText: '',
-                            ),
-                            style: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14!
-                                .copyWith(color: Colors.black),
-                            controller: _nameController,
+
+                        24.hGap,
+                        Form(
+                          key: _formKey,
+                          child: Column(
+                            children: [
+                              CustomTextFormField(
+                                textEditingController: _nameController,
+                                labelText: 'Enter Name*',
+                                focusNode: nameFocus,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(r'[a-zA-Z\s]')),
+                                ],
+                                validator: (value) =>
+                                    textFieldValidators.validateName(value),
+                              ),
+                              20.hGap,
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  'Date of Birth*',
+                                  style: TextStyle(
+                                    color: const Color(0xff2C2C39),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w900,
+                                    fontFamily: GoogleFonts.plusJakartaSans()
+                                        .fontFamily,
+                                  ),
+                                ),
+                              ),
+                              4.hGap,
+                              ValueListenableBuilder(
+                                valueListenable: selectDate,
+                                builder: (BuildContext context, value,
+                                    Widget? child) {
+                                  return Container(
+                                    height: 55.h,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15),
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: (value == '')
+                                            ? Colors.red
+                                            : themeData.disabledColor,
+                                      ),
+                                    ),
+                                    child: Theme(
+                                      data: ThemeData(
+                                        textTheme: const TextTheme(
+                                          displayMedium: TextStyle(
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                      ),
+                                      child: DateFormatField(
+                                        addCalendar: false,
+                                        type: DateFormatType.type2,
+                                        decoration: InputDecoration(
+                                          hintText: ' DD/MM/YYYY',
+                                          hintStyle: themeData
+                                              .extension<
+                                                  TextStyleThemeExtension>()!
+                                              .medium11!
+                                              .copyWith(color: Colors.black),
+                                          border: InputBorder.none,
+                                          focusedErrorBorder: InputBorder.none,
+                                          disabledBorder: InputBorder.none,
+                                          focusedBorder: InputBorder.none,
+                                          errorBorder: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
+                                        ),
+                                        controller: _dateController,
+                                        onComplete: (date) {
+                                          if (date != null) {
+                                            selectDate.value =
+                                                frontendFormat.format(date);
+                                            // print(date.toString);
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                              20.hGap,
+                              CustomTextFormField(
+                                textEditingController: _emailController,
+                                labelText: 'Email ID',
+                                focusNode: emailFocus,
+                                validator: (value) =>
+                                    textFieldValidators.validateEmail(value),
+                              ),
+                              20.hGap,
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  'Select Gender*',
+                                  style: TextStyle(
+                                    color: const Color(0xff2C2C39),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w900,
+                                    fontFamily: GoogleFonts.plusJakartaSans()
+                                        .fontFamily,
+                                  ),
+                                ),
+                              ),
+                              12.hGap,
+                              ValueListenableBuilder(
+                                valueListenable: selectedGender,
+                                builder: (context, val, _) {
+                                  return Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: List.generate(
+                                      3,
+                                      (index) => GestureDetector(
+                                        onTap: () => selectedGender.value =
+                                            gender[index],
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              color: val == gender[index]
+                                                  ? const Color(0xffAE6F29)
+                                                  : Colors.white10,
+                                              borderRadius:
+                                                  BorderRadius.circular(8)),
+                                          child: DecoratedBox(
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              gradient: val == gender[index]
+                                                  ? LinearGradient(
+                                                      begin: Alignment.topLeft,
+                                                      end:
+                                                          Alignment.bottomRight,
+                                                      colors: [
+                                                        const Color(0xffAE6F29)
+                                                            .withOpacity(0.10),
+                                                        const Color(0xffF2CF66)
+                                                            .withOpacity(0.39),
+                                                        const Color(0xffFFEAAE)
+                                                            .withOpacity(0.75),
+                                                        const Color(0xffCD9738)
+                                                            .withOpacity(0.100),
+                                                      ],
+                                                    )
+                                                  : LinearGradient(
+                                                      begin: Alignment.topLeft,
+                                                      end:
+                                                          Alignment.bottomRight,
+                                                      colors: [
+                                                        const Color(0xffffffff)
+                                                            .withOpacity(0.10),
+                                                        const Color(0xff1E1E1E)
+                                                            .withOpacity(0.100),
+                                                        const Color(0xffffffff)
+                                                            .withOpacity(0.10),
+                                                      ],
+                                                    ),
+                                            ),
+                                            child: Container(
+                                              width: 100.w,
+                                              height: 32.h,
+                                              margin: const EdgeInsets.all(2),
+                                              decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8)),
+                                              alignment: Alignment.center,
+                                              child: Text(
+                                                gender[index],
+                                                style: themeData
+                                                    .extension<
+                                                        TextStyleThemeExtension>()!
+                                                    .medium14!
+                                                    .copyWith(
+                                                        color: Colors.black),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
                           ),
                         ),
-                        24.hGap,
-                        TextWidget(
-                          textContent: 'Enter Name*',
-                          tStyle: themeData
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14!
-                              .copyWith(color: Colors.black),
+                        const Spacer(),
+                        CommonElevatedButton(
+                          onPressed: () {},
+                          label: 'Generate OTP',
+                          isDisable: false,
                         ),
-                        Container(
-                          height: 50.h,
-                          padding: const EdgeInsets.all(12),
-                          margin: EdgeInsets.only(top: 4.h),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: themeData.disabledColor,
-                              )),
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              focusedErrorBorder: InputBorder.none,
-                              errorBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              hintText: '',
-                            ),
-                            style: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14!
-                                .copyWith(color: Colors.black),
-                            controller: _nameController,
-                          ),
-                        ),
-                        24.hGap,
-                        TextWidget(
-                          textContent: 'Date of Birth*',
-                          tStyle: themeData
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14!
-                              .copyWith(color: Colors.black),
-                        ),
-                        Container(
-                          height: 50.h,
-                          padding: const EdgeInsets.all(12),
-                          margin: EdgeInsets.only(top: 4.h),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: themeData.disabledColor,
-                              )),
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              focusedErrorBorder: InputBorder.none,
-                              errorBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              hintText: '',
-                            ),
-                            style: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14!
-                                .copyWith(color: Colors.black),
-                            controller: _nameController,
-                          ),
-                        ),
-                        24.hGap,
-                        TextWidget(
-                          textContent: 'Email ID',
-                          tStyle: themeData
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14!
-                              .copyWith(color: Colors.black),
-                        ),
-                        Container(
-                          height: 50.h,
-                          padding: const EdgeInsets.all(12),
-                          margin: EdgeInsets.only(top: 4.h),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: themeData.disabledColor,
-                              )),
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              focusedErrorBorder: InputBorder.none,
-                              errorBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              hintText: '',
-                            ),
-                            style: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14!
-                                .copyWith(color: Colors.black),
-                            controller: _nameController,
-                          ),
-                        ),
-                        24.hGap,
-                        TextWidget(
-                          textContent: 'Select Gender*',
-                          tStyle: themeData
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14!
-                              .copyWith(color: Colors.black),
-                        ),
+                        20.hGap,
                       ],
                     ),
                   ),

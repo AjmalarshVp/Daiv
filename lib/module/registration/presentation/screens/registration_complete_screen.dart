@@ -30,7 +30,7 @@ class _RegistrationCompleteScreenState
     return CustomScaffold(
       body: Center(
         child: TextWidget(
-            textContent: '"{appLocalizations.welcomeWorldOfRK}"',
+            textContent: '"{appLocalizations}"',
             tStyle: theme.extension<TextStyleThemeExtension>()!.semiBold24!),
       ),
     );
