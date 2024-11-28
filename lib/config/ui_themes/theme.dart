@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
+import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,7 +21,7 @@ ThemeData themeData = ThemeData(
   scaffoldBackgroundColor: const Color(0xff0D0C11),
   primaryColor: const Color(0xffEE9D48),
   shadowColor: const Color(0xFFFFD4D4),
-  cardColor: const Color(0xff181822),
+  cardColor: const Color(0xffffffff),
   dialogBackgroundColor: const Color(0xffFFFFFF),
   primaryIconTheme: const IconThemeData(
     color: Color(0xff777777),
@@ -52,6 +53,32 @@ ThemeData themeData = ThemeData(
   ),
 ).copyWith(
   extensions: <ThemeExtension<dynamic>>[
+    CustomCardTheme(
+      tabBarLinearGradient: LinearGradient(colors: []),
+      outLineBorderGradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          const Color(0xffAE6F29).withOpacity(0.10),
+          const Color(0xffF2CF66).withOpacity(0.39),
+          const Color(0xffFFEAAE).withOpacity(0.75),
+          const Color(0xffCD9738).withOpacity(0.100),
+        ],
+      ),
+      outLineDisableBorderGradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          const Color(0xffffffff).withOpacity(0.10),
+          const Color(0xff1E1E1E).withOpacity(0.100),
+          const Color(0xffffffff).withOpacity(0.10),
+        ],
+      ),
+      subCategoryGradient: LinearGradient(colors: []),
+      searchBoxGradient: LinearGradient(colors: []),
+      musicBoxGradient: LinearGradient(colors: []),
+      productCardColor: Colors.black,
+    ),
     CustomColors(
       greenColors: ColorPalette(),
       redColors: ColorPalette(),

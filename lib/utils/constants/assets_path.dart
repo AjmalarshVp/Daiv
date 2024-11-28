@@ -6,4 +6,6 @@ class AssetsPath {
   static const signUpCover = "assets/png/signup_cover.png";
   static const daivLogo = "assets/png/daiv_logo.png";
   static const signupSuccessBg = "assets/png/signup_success_bg.png";
+  static const domeImg = "assets/png/vishnuji_img.png";
+  static const templeImg = "assets/png/temple_img.png";
 }

@@ -95,4 +95,7 @@ class SvgIcons {
   static String backArrowIcon = "assets/svg/back_arrow.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
+  static String searchIcon = "assets/svg/search_icon.svg";
+  static String galleryIcon = "assets/svg/gallery_icon.svg";
+  static String editIcon = "assets/svg/edit_icon.svg";
 }
