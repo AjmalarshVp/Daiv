@@ -3,6 +3,7 @@ import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart'
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -24,8 +25,23 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     return CustomScaffold(
-        appBar: AppBar(
-          centerTitle: true,
+        appBar: CustomAppBar(
+          title: "Hi, Ashwika",
+          leading: false,
+          centerTitle: false,
+          isFavVisible: true,
+
+          backGroundColor: Colors.white,
+           leadingExpand: true,
+          leadingWidget: const Row(
+            children: [
+              SizedBox(width: 5,),
+              CircleAvatar(
+                radius: 30,
+                backgroundImage: AssetImage(AssetsPath.homeCate),
+              ),
+            ],
+          ),
         ),
         body: Stack(
           children: [
@@ -41,6 +57,9 @@ class _HomeScreenState extends State<HomeScreen> {
             const SingleChildScrollView(
               child: Column(
                 children: [
+                  SizedBox(
+                    height: 85,
+                  ),
                   HomeScreenBannerWidget(),
                   HomeCategoryWidgets(),
                   SpinnerWidget(),

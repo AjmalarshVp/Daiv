@@ -18,29 +18,34 @@ class _HomeProductViewState extends State<HomeProductView> {
 
     return Column(
       children: [
-        Container(
-          child: Row(
-            children: [
-              Container(
-                  width: 70,
-                  // color: Colors.red,
-                  child: CustomSvgIcons(
-                    icon: SvgIcons.layerIcon,
-                    height: 90,
-                    width: 0,
-                    padding: EdgeInsets.zero,
-                    // size: 70,
-                  )),
-              Text(
-                "Samagr Combos & Kits",
-                style: theme
-                    .extension<TextStyleThemeExtension>()
-                    ?.medium20!
-                    .copyWith(color: Colors.black),
-              ),
-              const Spacer(),
-              const Text("See More"),
-            ],
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            child: Row(
+              children: [
+                Container(
+                    width: 40,
+                    child: Image.asset(
+                      "assets/png/Group 3.png",
+                      fit: BoxFit.contain,
+                    )),
+                Text(
+                  "Samagr Combos & Kits",
+                  style: theme
+                      .extension<TextStyleThemeExtension>()
+                      ?.medium20!
+                      .copyWith(color: Colors.black),
+                ),
+                const Spacer(),
+                Text(
+                  "See More",
+                  style: theme
+                      .extension<TextStyleThemeExtension>()
+                      ?.medium14!
+                      .copyWith(color: Color(0xff8C5E26)),
+                ),
+              ],
+            ),
           ),
         ),
         SizedBox(
@@ -96,7 +101,7 @@ class _ProductCardState extends State<ProductCard> {
                     child: CustomSvgIcons(icon: SvgIcons.favIcon)),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 5,
             ),
             Text(
@@ -105,6 +110,7 @@ class _ProductCardState extends State<ProductCard> {
                   .extension<TextStyleThemeExtension>()
                   ?.medium20!,
             ),
+            5.hGap,
             Row(
               children: [
                 CustomSvgIcons(icon: SvgIcons.starIcon),
@@ -124,6 +130,7 @@ class _ProductCardState extends State<ProductCard> {
                 ),
               ],
             ),
+            5.hGap,
             Row(
               children: [
                 Text(

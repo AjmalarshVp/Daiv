@@ -50,25 +50,41 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                       ?.bold18!
                       .copyWith(color: const Color(0xff904D1E)),
                 ),
+                const SizedBox(
+                  height: 5,
+                ),
                 Text(
                   "Create your temple with your daiva established.",
                   style: theme.extension<TextStyleThemeExtension>()?.medium16,
                 ),
                 const SizedBox(
-                  height: 10,
+                  height: 20,
                 ),
-                UnicornOutlineButton(
-                  strokeWidth: 2,
-                  radius: 10,
-                  gradient: const LinearGradient(colors: [
-                    //
-                    Color(0xffF2CF66),
-                    Color(0xffFFEAAE),
-                    Color(0xffCD9738)
-                  ]),
-                  child: const Text('Create Temple',
-                      style: TextStyle(fontSize: 16)),
-                  onPressed: () {},
+                Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      color: Colors.white,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.transparent.withOpacity(0.3),
+                          spreadRadius: 4,
+                          blurRadius: 10,
+                          offset: Offset(0, 3),
+                        )
+                      ]),
+                  child: UnicornOutlineButton(
+                    strokeWidth: 2,
+                    radius: 10,
+                    gradient: const LinearGradient(colors: [
+                      //
+                      Color(0xffF2CF66),
+                      Color(0xffFFEAAE),
+                      Color(0xffCD9738)
+                    ]),
+                    child: const Text('Create Temple',
+                        style: TextStyle(fontSize: 16)),
+                    onPressed: () {},
+                  ),
                 ),
                 const SizedBox(
                   height: 10,
@@ -114,6 +130,17 @@ class UnicornOutlineButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(_radius),
           onTap: _callback,
           child: Container(
+            decoration: BoxDecoration(
+              // color: Colors.white,
+              boxShadow: [
+                //  BoxShadow(
+                //   color: Colors.black.withOpacity(0.3),
+                //   spreadRadius: 4,
+                //   blurRadius: 10,
+                //   offset: Offset(0, 3),
+                // ),
+              ],
+            ),
             constraints: const BoxConstraints(minWidth: 128, minHeight: 48),
             child: Row(
               mainAxisSize: MainAxisSize.min,
