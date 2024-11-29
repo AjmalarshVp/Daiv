@@ -50,6 +50,8 @@ dependencies:
   country_code_picker: ^3.0.0
   date_format_field: ^0.1.0
   showcaseview: ^3.0.0
+  just_audio: ^0.9.41
+
 
 
 dev_dependencies:

@@ -4,6 +4,7 @@ class CustomBottomSheetContent extends StatelessWidget {
   final Widget widget;
 
   final double? height;
+  final double? width;
   final Function()? onPop;
   final EdgeInsetsGeometry? innerPadding;
   final EdgeInsetsGeometry? outerPadding;
@@ -12,6 +13,7 @@ class CustomBottomSheetContent extends StatelessWidget {
     super.key,
     required this.widget,
     this.height,
+    this.width,
     this.onPop,
     this.innerPadding,
     this.outerPadding,
@@ -31,7 +33,8 @@ class CustomBottomSheetContent extends StatelessWidget {
               top: Radius.circular(10),
             ),
           ),
-          height: height ?? 226,
+          height: height,
+          width: width ?? MediaQuery.of(context).size.width,
           margin: outerPadding ?? const EdgeInsets.only(top: 30),
           padding: innerPadding ??
               const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
