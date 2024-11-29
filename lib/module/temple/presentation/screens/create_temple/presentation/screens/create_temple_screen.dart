@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -10,7 +11,9 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
@@ -34,6 +37,7 @@ class CreateTempleScreen extends StatefulWidget {
 }
 
 class _CreateTempleScreenState extends State<CreateTempleScreen> {
+  final CreateTempleBloc _bloc = CreateTempleBloc();
   final GlobalKey galleryKey = GlobalKey();
   final GlobalKey doneButton = GlobalKey();
   final TextEditingController _searchController = TextEditingController();
@@ -58,177 +62,194 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
-          child: Column(
-            children: [
-              32.hGap,
-              Container(
-                height: 40.h,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.5),
-                      spreadRadius: 0,
-                      blurRadius: 10,
-                      offset: const Offset(0, 5),
-                    ),
-                  ],
-                ),
-                child: TextField(
-                  controller: _searchController,
-                  style: theme
-                      .extension<TextStyleThemeExtension>()!
-                      .regular12!
-                      .copyWith(
-                        color: const Color(0xff67687C),
-                      ),
-                  textAlignVertical: TextAlignVertical.top,
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    focusedErrorBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    errorBorder: InputBorder.none,
-                    hintText: 'Search',
-                    hintStyle: theme
-                        .extension<TextStyleThemeExtension>()!
-                        .regular12!
-                        .copyWith(
-                          color: const Color(0xff67687C),
-                        ),
-                    prefixIcon: CustomSvgIcons(
-                      icon: SvgIcons.searchIcon,
-                      height: 15.h,
-                    ),
-                  ),
-                ),
-              ),
-              24.hGap,
-              Row(
+          child: BlocProvider(
+            create: (context) => _bloc,
+            child: BlocListener<CreateTempleBloc, CreateTempleState>(
+              listener: (context, state) {
+                if (state is PickedImageState) {
+                  _cropImage(state.imagePath);
+                }
+              },
+              child: Column(
                 children: [
-                  Showcase(
-                    key: galleryKey,
-                    description:
-                        'You can upload your own deity’s image from your gallery',
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 50.h,
-                          width: 50.w,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0xffE6E6E6),
-                          ),
-                          child: CustomSvgIcons(
-                            icon: SvgIcons.galleryIcon,
-                          ),
-                        ),
-                        8.hGap,
-                        TextWidget(
-                          textContent: 'Gallery',
-                          tStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .medium16!
-                              .copyWith(
-                                color: Colors.black,
-                              ),
+                  32.hGap,
+                  Container(
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.5),
+                          spreadRadius: 0,
+                          blurRadius: 10,
+                          offset: const Offset(0, 5),
                         ),
                       ],
+                    ),
+                    child: TextField(
+                      controller: _searchController,
+                      style: theme
+                          .extension<TextStyleThemeExtension>()!
+                          .regular12!
+                          .copyWith(
+                            color: const Color(0xff67687C),
+                          ),
+                      textAlignVertical: TextAlignVertical.top,
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        focusedErrorBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        hintText: 'Search',
+                        hintStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .regular12!
+                            .copyWith(
+                              color: const Color(0xff67687C),
+                            ),
+                        prefixIcon: CustomSvgIcons(
+                          icon: SvgIcons.searchIcon,
+                          height: 15.h,
+                        ),
+                      ),
+                    ),
+                  ),
+                  24.hGap,
+                  Row(
+                    children: [
+                      Showcase(
+                        key: galleryKey,
+                        description:
+                            'You can upload your own deity’s image from your gallery',
+                        child: GestureDetector(
+                          onTap: () {
+                            _bloc.add(PickImageEvent());
+                          },
+                          child: Column(
+                            children: [
+                              Container(
+                                height: 50.h,
+                                width: 50.w,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Color(0xffE6E6E6),
+                                ),
+                                child: CustomSvgIcons(
+                                  icon: SvgIcons.galleryIcon,
+                                ),
+                              ),
+                              8.hGap,
+                              TextWidget(
+                                textContent: 'Gallery',
+                                tStyle: theme
+                                    .extension<TextStyleThemeExtension>()!
+                                    .medium16!
+                                    .copyWith(
+                                      color: Colors.black,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  24.hGap,
+                  SizedBox(
+                    height: 430.h,
+                    child: ValueListenableBuilder(
+                      valueListenable: selectedDev,
+                      builder: (context, val, _) {
+                        return GridView.builder(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            childAspectRatio: 0.8,
+                            crossAxisSpacing: 5,
+                            mainAxisSpacing: 5,
+                          ),
+                          itemBuilder: (BuildContext context, int index) {
+                            return GestureDetector(
+                              onTap: () {
+                                if (selectedIndex.contains(index.toString())) {
+                                  selectedIndex.remove(index.toString());
+                                } else {
+                                  if (selectedIndex.length < 5) {
+                                    selectedIndex.add(index.toString());
+                                  } else {
+                                    _showCustomBottomSheet(context);
+                                  }
+                                }
+                                selectedDev.value = selectedIndex.length;
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color:
+                                      selectedIndex.contains(index.toString())
+                                          ? const Color(0xffCD9738)
+                                          : null,
+                                ),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    gradient:
+                                        selectedIndex.contains(index.toString())
+                                            ? theme
+                                                .extension<CustomCardTheme>()!
+                                                .outLineBorderGradient
+                                            : theme
+                                                .extension<CustomCardTheme>()!
+                                                .outLineDisableBorderGradient,
+                                  ),
+                                  child: Container(
+                                    height: 194.h,
+                                    width: 160.w,
+                                    margin: const EdgeInsets.all(2),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(12),
+                                      color: Colors.white,
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        Container(
+                                          height: 128.h,
+                                          decoration: const BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: Colors.green,
+                                              image: DecorationImage(
+                                                image: AssetImage(
+                                                    AssetsPath.domeImg),
+                                              )),
+                                        ),
+                                        TextWidget(
+                                          textContent: 'Vishnu Ji',
+                                          tStyle: theme
+                                              .extension<
+                                                  TextStyleThemeExtension>()!
+                                              .medium14!
+                                              .copyWith(
+                                                color: Colors.black,
+                                              ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
                   )
                 ],
               ),
-              24.hGap,
-              SizedBox(
-                height: 430.h,
-                child: ValueListenableBuilder(
-                  valueListenable: selectedDev,
-                  builder: (context, val, _) {
-                    return GridView.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 0.8,
-                        crossAxisSpacing: 5,
-                        mainAxisSpacing: 5,
-                      ),
-                      itemBuilder: (BuildContext context, int index) {
-                        return GestureDetector(
-                          onTap: () {
-                            if (selectedIndex.contains(index.toString())) {
-                              selectedIndex.remove(index.toString());
-                            } else {
-                              if (selectedIndex.length < 5) {
-                                selectedIndex.add(index.toString());
-                              } else {
-                                _showCustomBottomSheet(context);
-                              }
-                            }
-                            selectedDev.value = selectedIndex.length;
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: selectedIndex.contains(index.toString())
-                                  ? const Color(0xffCD9738)
-                                  : null,
-                            ),
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                gradient:
-                                    selectedIndex.contains(index.toString())
-                                        ? theme
-                                            .extension<CustomCardTheme>()!
-                                            .outLineBorderGradient
-                                        : theme
-                                            .extension<CustomCardTheme>()!
-                                            .outLineDisableBorderGradient,
-                              ),
-                              child: Container(
-                                height: 194.h,
-                                width: 160.w,
-                                margin: const EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  color: Colors.white,
-                                ),
-                                child: Column(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Container(
-                                      height: 128.h,
-                                      decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.green,
-                                          image: DecorationImage(
-                                            image:
-                                                AssetImage(AssetsPath.domeImg),
-                                          )),
-                                    ),
-                                    TextWidget(
-                                      textContent: 'Vishnu Ji',
-                                      tStyle: theme
-                                          .extension<TextStyleThemeExtension>()!
-                                          .medium14!
-                                          .copyWith(
-                                            color: Colors.black,
-                                          ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                ),
-              )
-            ],
+            ),
           ),
         ),
       ),
@@ -282,4 +303,57 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       },
     );
   }
+
+  Future<void> _cropImage(String cropImage) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: cropImage,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 100,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: '',
+          hideBottomControls: true,
+          toolbarColor: Theme.of(context).primaryColor,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.square,
+          lockAspectRatio: false,
+          aspectRatioPresets: [
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPresetCustom(),
+          ],
+        ),
+        IOSUiSettings(
+          title: '',
+          hidesNavigationBar: true,
+          aspectRatioPresets: [
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPresetCustom(),
+          ],
+        ),
+        WebUiSettings(
+          context: context,
+          presentStyle: WebPresentStyle.dialog,
+          size: const CropperSize(
+            width: 520,
+            height: 520,
+          ),
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      String imagePath = croppedFile.path;
+    }
+  }
+}
+
+class CropAspectRatioPresetCustom implements CropAspectRatioPresetData {
+  @override
+  (int, int)? get data => (2, 3);
+
+  @override
+  String get name => '2x3 (customized)';
 }
