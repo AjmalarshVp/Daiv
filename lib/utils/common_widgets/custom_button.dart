@@ -23,6 +23,7 @@ class CommonElevatedButton extends StatelessWidget {
   final Color? color;
   final Color? bgColor;
   final Widget? buttonWidget;
+  final bool? shadow;
 
   CommonElevatedButton(
       {super.key,
@@ -40,7 +41,8 @@ class CommonElevatedButton extends StatelessWidget {
       this.isLoading = false,
       this.color,
       this.bgColor,
-      this.buttonWidget})
+      this.buttonWidget,
+      this.shadow = false})
       : assert(
           label.isNotEmpty,
           'label should not be empty',
@@ -63,6 +65,16 @@ class CommonElevatedButton extends StatelessWidget {
           height: height ?? MediaQuery.of(context).size.height * 0.07,
           width: width,
           decoration: BoxDecoration(
+            boxShadow: shadow!
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.3),
+                      spreadRadius: 4,
+                      blurRadius: 10,
+                      offset: Offset(0, 3),
+                    )
+                  ]
+                : [],
             color: isDisable
                 ? bgColor ?? themeData.disabledColor
                 : isBorderEnable

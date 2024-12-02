@@ -61,7 +61,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: leadingExpand! ? 150 : 50,
+      leadingWidth: leadingExpand! ? 70 : 50,
       title: TextWidget(
         textContent: title,
         tStyle: centerTitle

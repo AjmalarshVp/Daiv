@@ -10,13 +10,13 @@ ThemeData themeData = ThemeData(
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Color(0xffFFFFFF),
   ),
-  fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
+  fontFamily: GoogleFonts.roboto().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
-    onPrimary: Colors.white,
-    onSurface: Colors.white,
+    onPrimary: Colors.black,
+    onSurface: Colors.black,
     outline: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFF000000),
   ),
   scaffoldBackgroundColor: const Color(0xff0D0C11),
   primaryColor: const Color(0xffEE9D48),
@@ -146,27 +146,27 @@ ThemeData themeData = ThemeData(
       thin18: const TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w200,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       extraBold18: const TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w800,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       medium17: const TextStyle(
         fontSize: 17,
         fontWeight: FontWeight.w500,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       medium18: const TextStyle(
         fontSize: 17,
         fontWeight: FontWeight.w500,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       medium18Black: const TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w500,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       lightGrey10: const TextStyle(
         fontWeight: FontWeight.w200,
@@ -180,49 +180,49 @@ ThemeData themeData = ThemeData(
       ),
       regular10: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 10,
       ),
       bold10: const TextStyle(
         fontWeight: FontWeight.bold,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 10,
       ),
       boldGrey12: const TextStyle(
         fontWeight: FontWeight.bold,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 12,
       ),
       light15: const TextStyle(
         fontWeight: FontWeight.w200,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 15,
       ),
       light17: const TextStyle(
         fontWeight: FontWeight.w200,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 17,
       ),
       lightWhite14: const TextStyle(
         fontWeight: FontWeight.w200,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 14,
       ),
       regular9: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 9,
         overflow: TextOverflow.ellipsis,
       ),
       regular4: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 5,
         overflow: TextOverflow.ellipsis,
       ),
       regular11: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 11,
         overflow: TextOverflow.ellipsis,
       ),
@@ -234,7 +234,7 @@ ThemeData themeData = ThemeData(
       ),
       regular12: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 12,
         overflow: TextOverflow.ellipsis,
       ),
@@ -245,58 +245,58 @@ ThemeData themeData = ThemeData(
       ),
       regular15: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 15,
       ),
       regular17: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 17,
       ),
       regular18: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 18,
       ),
       regular19: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 19,
       ),
       regular20: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 20,
       ),
       regular24: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 24,
       ),
       regular27: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 27,
       ),
       regular28: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 28,
       ),
       regularGrey10: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 10,
       ),
       regularGrey11: const TextStyle(
         fontWeight: FontWeight.w400,
         fontSize: 11,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       regularGreyShade14: const TextStyle(
         fontWeight: FontWeight.w400,
         fontSize: 14,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       boldGrey14: const TextStyle(
         fontWeight: FontWeight.w700,
@@ -316,17 +316,17 @@ ThemeData themeData = ThemeData(
       bold14: const TextStyle(
         fontWeight: FontWeight.w700,
         fontSize: 14,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       semiBold14: const TextStyle(
         fontWeight: FontWeight.w600,
         fontSize: 14,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       semiBold18: const TextStyle(
         fontWeight: FontWeight.w600,
         fontSize: 18,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       semiBold18Grey: const TextStyle(
         fontWeight: FontWeight.w600,
@@ -346,7 +346,7 @@ ThemeData themeData = ThemeData(
       bold16: const TextStyle(
         fontWeight: FontWeight.w700,
         fontSize: 16,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       bold16lightGreen: const TextStyle(
         fontWeight: FontWeight.w700,
@@ -376,7 +376,7 @@ ThemeData themeData = ThemeData(
       ),
       regularWhite14: const TextStyle(
         fontWeight: FontWeight.w400,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 14,
       ),
       regularWhite12: const TextStyle(
@@ -427,12 +427,12 @@ ThemeData themeData = ThemeData(
       bold12: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       semiBold12: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w600,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       semiBold12Green: const TextStyle(
         fontSize: 12,
@@ -452,7 +452,7 @@ ThemeData themeData = ThemeData(
       bold36: const TextStyle(
         fontWeight: FontWeight.w700,
         fontSize: 28,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       boldRed14: const TextStyle(
         fontWeight: FontWeight.w700,
@@ -478,7 +478,7 @@ ThemeData themeData = ThemeData(
       bold26: const TextStyle(
         fontWeight: FontWeight.w700,
         fontSize: 26,
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
       ),
       bold28PrimaryGreen: const TextStyle(
         fontWeight: FontWeight.w700,
@@ -502,11 +502,11 @@ ThemeData themeData = ThemeData(
         fontSize: 10,
       ),
       lightWhite10: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 10,
       ),
       lightWhite12: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 12,
         fontWeight: FontWeight.w300,
       ),
@@ -521,27 +521,27 @@ ThemeData themeData = ThemeData(
         fontWeight: FontWeight.w500,
       ),
       medium15: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 15,
         fontWeight: FontWeight.w500,
       ),
       light13: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 13,
         fontWeight: FontWeight.w300,
       ),
       light12: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 12,
         fontWeight: FontWeight.w300,
       ),
       medium13: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
       medium14: const TextStyle(
-        color: Color(0xFFF7F7F7),
+        color: Color(0xFF000000),
         fontSize: 14,
         fontWeight: FontWeight.w500,
       ),
@@ -576,17 +576,17 @@ ThemeData themeData = ThemeData(
         fontWeight: FontWeight.w400,
       ),
       medium20: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 20,
         fontWeight: FontWeight.w500,
       ),
       extraLight18: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 18,
         fontWeight: FontWeight.w300,
       ),
       bold18: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 18,
         fontWeight: FontWeight.w700,
       ),
@@ -601,7 +601,7 @@ ThemeData themeData = ThemeData(
         fontWeight: FontWeight.w400,
       ),
       regular14: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 14,
         fontWeight: FontWeight.w400,
       ),
@@ -616,27 +616,27 @@ ThemeData themeData = ThemeData(
         fontWeight: FontWeight.w400,
       ),
       medium10: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 10,
         fontWeight: FontWeight.w500,
       ),
       medium5: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 5,
         fontWeight: FontWeight.w500,
       ),
       medium11: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 11,
         fontWeight: FontWeight.w500,
       ),
       medium12: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
       medium16: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 16,
         fontWeight: FontWeight.w500,
       ),
@@ -656,12 +656,12 @@ ThemeData themeData = ThemeData(
         fontWeight: FontWeight.w600,
       ),
       light14: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 14,
         fontWeight: FontWeight.w300,
       ),
       regular16: const TextStyle(
-        color: Color(0xFFFFFFFF),
+        color: Color(0xFF000000),
         fontSize: 16,
         fontWeight: FontWeight.w400,
       ),
@@ -698,7 +698,7 @@ ThemeData themeData = ThemeData(
       medium30: const TextStyle(
         fontSize: 30,
         fontWeight: FontWeight.w500,
-        color: Color(0xffffffff),
+        color: Color(0xFF000000),
       ),
       semiBold30PrimaryColor: const TextStyle(
         fontSize: 30,
@@ -787,12 +787,12 @@ ThemeData themeData = ThemeData(
       semiBold9: const TextStyle(
         fontSize: 9,
         fontWeight: FontWeight.w600,
-        color: Color(0xffffffff),
+        color: Color(0xFF000000),
       ),
       semiBold6: const TextStyle(
         fontSize: 6,
         fontWeight: FontWeight.w600,
-        color: Color(0xffffffff),
+        color: Color(0xFF000000),
       ),
       semiBold60PrimaryColor: const TextStyle(
         fontSize: 60,
