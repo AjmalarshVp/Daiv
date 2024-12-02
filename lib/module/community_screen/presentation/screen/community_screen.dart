@@ -1,6 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
@@ -121,13 +121,40 @@ class CommunityScreen extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.all(8.0),
-            child: Text(
-              'Community Channels',
-              style: themeData
-                  .extension<TextStyleThemeExtension>()!
-                  .bold16!
-                  .copyWith(color: Colors.black),
+            child: Container(
+              child: Row(
+                children: [
+                  Container(
+                      width: 40,
+                      child: Image.asset(
+                        "assets/png/Group 3.png",
+                        fit: BoxFit.contain,
+                      )),
+                  Text(
+                    "Samagr Combos & Kits",
+                    style: themeData
+                        .extension<TextStyleThemeExtension>()
+                        ?.medium20!
+                        .copyWith(color: Colors.black),
+                  ),
+                  const Spacer(),
+                  Text(
+                    "See More",
+                    style: themeData
+                        .extension<TextStyleThemeExtension>()
+                        ?.medium14!
+                        .copyWith(color: Color(0xff8C5E26)),
+                  ),
+                ],
+              ),
             ),
+            // Text(
+            //   'Community Channels',
+            //   style: themeData
+            //       .extension<TextStyleThemeExtension>()!
+            //       .bold16!
+            //       .copyWith(color: Colors.black),
+            // ),
           ),
           ListView.builder(
             shrinkWrap: true,
@@ -260,18 +287,46 @@ class ExploreChannelWidget extends StatelessWidget {
             .medium12!
             .copyWith(color: Colors.black),
       ),
-      trailing: ElevatedButton(
-        onPressed: () {},
-        child: const Text('Join'),
-        style: ElevatedButton.styleFrom(
-          foregroundColor: Colors.red,
-          backgroundColor: Colors.grey,
-          padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 8.0),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
+      trailing: Container(
+        width: 80,
+        height: 40,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10)),
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.transparent.withOpacity(0.3),
+                spreadRadius: 4,
+                blurRadius: 10,
+                offset: Offset(0, 3),
+              )
+            ]),
+        child: UnicornOutlineButton(
+          strokeWidth: 2,
+          radius: 10,
+          gradient: const LinearGradient(colors: [
+            //
+            Color(0xffF2CF66),
+            Color(0xffFFEAAE),
+            Color(0xffCD9738)
+          ]),
+          child: const Text('Join', style: TextStyle(fontSize: 16)),
+          onPressed: () {},
         ),
       ),
+
+      // ElevatedButton(
+      //   onPressed: () {},
+      //   child: const Text('Join'),
+      //   style: ElevatedButton.styleFrom(
+      //     foregroundColor: Colors.red,
+      //     backgroundColor: Colors.grey,
+      //     padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 8.0),
+      //     shape: RoundedRectangleBorder(
+      //       borderRadius: BorderRadius.circular(10),
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

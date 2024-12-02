@@ -13,8 +13,9 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  CommunityScreen(),)
-       GoRoute(
+      builder: (context, state) => CommunityScreen(),
+    ),
+    GoRoute(
       path: Routes.showCaseCreateTempleScreen,
       builder: (context, state) => const ShowCaseCreateTempleScreen(),
     ),
