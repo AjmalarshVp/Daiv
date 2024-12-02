@@ -40,35 +40,35 @@ class CommunityScreen extends StatelessWidget {
     CommunityChannel(
       title: 'Sri Ayyapa Swamy',
       description: 'Good morning devotees',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 2,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
@@ -79,27 +79,27 @@ class CommunityScreen extends StatelessWidget {
   final List<ExploreChannel> exploreChannels = [
     ExploreChannel(
       title: 'Kedarnath',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
 
@@ -120,18 +120,19 @@ class CommunityScreen extends StatelessWidget {
       body: ListView(
         children: [
           Padding(
-            padding: EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8.0),
             child: Container(
               child: Row(
                 children: [
                   Container(
-                      width: 40,
+                      width: 55,
+                      height: 30,
                       child: Image.asset(
                         "assets/png/Group 3.png",
                         fit: BoxFit.contain,
                       )),
                   Text(
-                    "Samagr Combos & Kits",
+                    "Community Channels",
                     style: themeData
                         .extension<TextStyleThemeExtension>()
                         ?.medium20!
@@ -142,19 +143,16 @@ class CommunityScreen extends StatelessWidget {
                     "See More",
                     style: themeData
                         .extension<TextStyleThemeExtension>()
-                        ?.medium14!
-                        .copyWith(color: Color(0xff8C5E26)),
+                        ?.medium15!
+                        .copyWith(
+                          color: const Color(0xff8C5E26),
+                          decoration: TextDecoration.underline,
+                          decorationColor: const Color(0xff8C5E26),
+                        ),
                   ),
                 ],
               ),
             ),
-            // Text(
-            //   'Community Channels',
-            //   style: themeData
-            //       .extension<TextStyleThemeExtension>()!
-            //       .bold16!
-            //       .copyWith(color: Colors.black),
-            // ),
           ),
           ListView.builder(
             shrinkWrap: true,
@@ -167,32 +165,65 @@ class CommunityScreen extends StatelessWidget {
             },
           ),
           Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Explore Channel',
-                  style: themeData
-                      .extension<TextStyleThemeExtension>()!
-                      .bold16!
-                      .copyWith(color: Colors.black),
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                child: Row(
+                  children: [
+                    Container(
+                        width: 55,
+                        height: 30,
+                        child: Image.asset(
+                          "assets/png/Group 3.png",
+                          fit: BoxFit.contain,
+                        )),
+                    Text(
+                      "Explore Channels",
+                      style: themeData
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium20!
+                          .copyWith(color: Colors.black),
+                    ),
+                    const Spacer(),
+                    Text(
+                      "See More",
+                      style: themeData
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium15!
+                          .copyWith(
+                            color: const Color(0xff8C5E26),
+                            decoration: TextDecoration.underline,
+                            decorationColor: const Color(0xff8C5E26),
+                          ),
+                    ),
+                  ],
                 ),
-                TextButton(
-                  onPressed: () {
-                    // Handle See More
-                  },
-                  child: Text(
-                    'See More',
-                    style: themeData
-                        .extension<TextStyleThemeExtension>()!
-                        .regular13!
-                        .copyWith(color: Colors.black),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              )
+
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Text(
+              //       'Explore Channel',
+              //       style: themeData
+              //           .extension<TextStyleThemeExtension>()!
+              //           .bold16!
+              //           .copyWith(color: Colors.black),
+              //     ),
+              //     TextButton(
+              //       onPressed: () {
+              //         // Handle See More
+              //       },
+              //       child: Text(
+              //         'See More',
+              //         style: themeData
+              //             .extension<TextStyleThemeExtension>()!
+              //             .regular13!
+              //             .copyWith(color: Colors.black),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              ),
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -291,14 +322,14 @@ class ExploreChannelWidget extends StatelessWidget {
         width: 80,
         height: 40,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(10)),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
             color: Colors.white,
             boxShadow: [
               BoxShadow(
                 color: Colors.transparent.withOpacity(0.3),
                 spreadRadius: 4,
                 blurRadius: 10,
-                offset: Offset(0, 3),
+                offset: const Offset(0, 3),
               )
             ]),
         child: UnicornOutlineButton(

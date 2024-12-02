@@ -44,16 +44,27 @@ class _DivineWidgetState extends State<DivineWidget> {
         child: Stack(
           children: [
             Positioned(
-              top: 20,
+              top: 10,
               right: 0,
               child: Container(
-                height: 150,
+                height: 120,
                 width: 200,
                 decoration: const BoxDecoration(
                     // color: Colors.red,
                     image: DecorationImage(
                         image: AssetImage(AssetsPath.divine),
                         fit: BoxFit.contain)),
+              ),
+            ),
+            Positioned(
+              top: 30,
+              right: 20,
+              child: CommonElevatedButton(
+                shadow: true,
+                label: "Explore Now",
+                width: 100,
+                height: 42,
+                labelTStyle: TextStyle(color: Colors.white, fontSize: 12),
               ),
             ),
             Padding(
@@ -64,23 +75,23 @@ class _DivineWidgetState extends State<DivineWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Container(
+                        decoration: BoxDecoration(color: Color(0xffE6E6E6)),
+                        height: 30,
+                        width: 120,
+                        child: Row(
+                          children: [Text("Divine Message")],
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
                       Text(
                         "Get a Divine Message",
                         style: theme
                             .extension<TextStyleThemeExtension>()
                             ?.medium20,
                       ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      CommonElevatedButton(
-                        shadow: true,
-                        label: "Explore Now",
-                        width: 100,
-                        height: 42,
-                        labelTStyle:
-                            TextStyle(color: Colors.white, fontSize: 12),
-                      )
                     ],
                   )
                 ],
