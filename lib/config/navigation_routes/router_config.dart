@@ -1,5 +1,6 @@
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -10,7 +11,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashLanguageScreen(),
+      builder: (context, state) =>  CommunityScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
