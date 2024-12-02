@@ -89,8 +89,9 @@ class _TempleScreenState extends State<TempleScreen>
                 ),
                 150.hGap,
                 SizedBox(
-                  height: 194.h,
+                  height: 300.h,
                   child: Stack(
+                    alignment: Alignment.bottomCenter,
                     children: [
                       BlocBuilder<TempleBloc, TempleState>(
                         builder: (context, state) {
@@ -488,13 +489,41 @@ class _TempleScreenState extends State<TempleScreen>
                         },
                       ),
                       Positioned(
-                        bottom: 5.h,
+                        top: 70.h,
+                        left: 0.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            CustomLottieAnimation(
+                              width: 175.w,
+                              controller: _flowerController,
+                              assets: LottieAnimation.flowerLeftAnimation,
+                              onLoaded: (composition) {
+                                _flowerController.duration =
+                                    composition.duration;
+                              },
+                            ),
+                            CustomLottieAnimation(
+                              width: 175.w,
+                              controller: _flowerController,
+                              assets: LottieAnimation.flowerRightAnimation,
+                              onLoaded: (composition) {
+                                _flowerController.duration =
+                                    composition.duration;
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        bottom: 0.h,
                         child: CustomLottieAnimation(
-                          width: 240.w,
-                          controller: _flowerController,
-                          assets: LottieAnimation.flowerAnimation,
+                          height: 180.h,
+                          width: 270.w,
+                          controller: _artiController,
+                          assets: LottieAnimation.aartiAnimation,
                           onLoaded: (composition) {
-                            _flowerController.duration = composition.duration;
+                            _artiController.duration = composition.duration;
                           },
                         ),
                       ),
@@ -504,16 +533,6 @@ class _TempleScreenState extends State<TempleScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    CustomLottieAnimation(
-                      height: 130.h,
-                      width: 200.w,
-                      controller: _artiController,
-                      assets: LottieAnimation.aartiAnimation,
-                      onLoaded: (composition) {
-                        _artiController.duration = composition.duration;
-                      },
-                    ),
-                    15.wGap,
                     Material(
                       color: Colors.transparent,
                       child: ValueListenableBuilder(
@@ -566,7 +585,10 @@ class _TempleScreenState extends State<TempleScreen>
             ),
             PngCardButton(
               buttonIcon: AssetsPath.diyaIcon,
-              onPressed: () {},
+              onPressed: () {
+                _artiController.reset();
+                _artiController.forward();
+              },
             ),
             PngCardButton(
               buttonIcon: AssetsPath.flowerIcon,
@@ -577,6 +599,7 @@ class _TempleScreenState extends State<TempleScreen>
             PngCardButton(
               buttonIcon: AssetsPath.bellIcon,
               onPressed: () {
+                _bellController.reset();
                 _bellController.forward();
               },
             ),
@@ -812,6 +835,9 @@ class _TempleScreenState extends State<TempleScreen>
                           return GestureDetector(
                             onTap: () {
                               selectedFlower.value = index;
+                              context.pop();
+                              _flowerController.reset();
+                              _flowerController.forward();
                             },
                             child: Container(
                               decoration: BoxDecoration(

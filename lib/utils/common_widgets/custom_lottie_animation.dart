@@ -42,5 +42,6 @@ class CustomLottieAnimation extends StatelessWidget {
 class LottieAnimation {
   static String aartiAnimation = "assets/lottie/aarti.json";
   static String bellAnimation = "assets/lottie/mandir_bell.json";
-  static String flowerAnimation = "assets/lottie/flower_shower.json";
+  static String flowerLeftAnimation = "assets/lottie/flower_shower_left.json";
+  static String flowerRightAnimation = "assets/lottie/flower_shower_right.json";
 }
