@@ -8,6 +8,7 @@ import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
 import 'package:daiv/module/temple/presentation/widgets/svg_card_button.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
+import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -24,12 +25,25 @@ class TempleScreen extends StatefulWidget {
   State<TempleScreen> createState() => _TempleScreenState();
 }
 
-class _TempleScreenState extends State<TempleScreen> {
+class _TempleScreenState extends State<TempleScreen>
+    with TickerProviderStateMixin {
   final TempleBloc _bloc = TempleBloc();
   final TextEditingController _searchMusic = TextEditingController();
   final List<String> selectedIndex = [];
   final ValueNotifier<int> selectedFlower = ValueNotifier<int>(0);
   final ValueNotifier<bool> isMute = ValueNotifier<bool>(false);
+  late AnimationController _bellController;
+  late AnimationController _artiController;
+  late AnimationController _flowerController;
+
+  @override
+  void initState() {
+    _bellController = AnimationController(vsync: this);
+    _artiController = AnimationController(vsync: this);
+    _flowerController = AnimationController(vsync: this);
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,436 +76,472 @@ class _TempleScreenState extends State<TempleScreen> {
             create: (context) => _bloc,
             child: Column(
               children: [
-                410.hGap,
                 SizedBox(
-                  height: 194.h,
-                  child: BlocBuilder<TempleBloc, TempleState>(
-                    builder: (context, state) {
-                      if (state is TempleSingleGodState) {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 5.h,
-                              left: 100.w,
-                              child: Container(
-                                height: 182.h,
-                                width: 145.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else if (state is TempleDoubleGodState) {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 68.h,
-                              left: 76.w,
-                              child: Container(
-                                height: 121.h,
-                                width: 96.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 68.h,
-                              right: 72.w,
-                              child: Container(
-                                height: 121.h,
-                                width: 96.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else if (state is TempleTripleGodState) {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 0.h,
-                              left: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 0.h,
-                              right: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 95.h,
-                              left: 135.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else if (state is TempleQuadrupleGodState) {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 0.h,
-                              left: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 0.h,
-                              right: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 95.h,
-                              left: 98.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 95.h,
-                              right: 98.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else if (state is TempleQuintupleGodState) {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 15.h,
-                              left: 94.w,
-                              child: Container(
-                                height: 77.h,
-                                width: 62.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 15.h,
-                              right: 94.w,
-                              child: Container(
-                                height: 77.h,
-                                width: 62.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 110.h,
-                              left: 71.w,
-                              child: Container(
-                                height: 77.h,
-                                width: 62.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 110.h,
-                              right: 142.5.w,
-                              child: Container(
-                                height: 77.h,
-                                width: 62.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 110.h,
-                              right: 70.w,
-                              child: Container(
-                                height: 77.h,
-                                width: 62.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else {
-                        return Stack(
-                          children: [
-                            Positioned(
-                              top: 0.h,
-                              left: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 0.h,
-                              right: 94.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 95.h,
-                              left: 135.w,
-                              child: Container(
-                                height: 93.h,
-                                width: 74.w,
-                                padding: const EdgeInsets.all(12),
-                                decoration: const BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      AssetsPath.imageFrame,
-                                    ),
-                                    fit: BoxFit.fill,
-                                  ),
-                                ),
-                                child: Image.asset(
-                                  AssetsPath.dome1Img,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      }
+                  height: 260.h,
+                  width: 90.w,
+                  child: CustomLottieAnimation(
+                    assets: LottieAnimation.bellAnimation,
+                    controller: _bellController,
+                    onLoaded: (composition) {
+                      _bellController.duration = composition.duration;
                     },
                   ),
                 ),
-                const Spacer(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Material(
-                      color: Colors.transparent,
-                      child: ValueListenableBuilder(
-                          valueListenable: isMute,
-                          builder: (context, val, _) {
-                            return GestureDetector(
-                              onTap: () {
-                                isMute.value = !isMute.value;
-                              },
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: BackdropFilter(
-                                  filter:
-                                      ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                                  child: SizedBox(
-                                    height: 56.h,
-                                    width: 56.w,
-                                    child: CustomSvgIcons(
-                                      icon: val
-                                          ? SvgIcons.muteIcon
-                                          : SvgIcons.speakerIcon,
+                150.hGap,
+                SizedBox(
+                  height: 194.h,
+                  child: Stack(
+                    children: [
+                      BlocBuilder<TempleBloc, TempleState>(
+                        builder: (context, state) {
+                          if (state is TempleSingleGodState) {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 5.h,
+                                  left: 100.w,
+                                  child: Container(
+                                    height: 182.h,
+                                    width: 145.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
                                     ),
                                   ),
                                 ),
-                              ),
+                              ],
                             );
-                          }),
+                          } else if (state is TempleDoubleGodState) {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 68.h,
+                                  left: 76.w,
+                                  child: Container(
+                                    height: 121.h,
+                                    width: 96.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 68.h,
+                                  right: 72.w,
+                                  child: Container(
+                                    height: 121.h,
+                                    width: 96.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else if (state is TempleTripleGodState) {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 0.h,
+                                  left: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 0.h,
+                                  right: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 95.h,
+                                  left: 135.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else if (state is TempleQuadrupleGodState) {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 0.h,
+                                  left: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 0.h,
+                                  right: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 95.h,
+                                  left: 98.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 95.h,
+                                  right: 98.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else if (state is TempleQuintupleGodState) {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 15.h,
+                                  left: 94.w,
+                                  child: Container(
+                                    height: 77.h,
+                                    width: 62.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 15.h,
+                                  right: 94.w,
+                                  child: Container(
+                                    height: 77.h,
+                                    width: 62.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 110.h,
+                                  left: 71.w,
+                                  child: Container(
+                                    height: 77.h,
+                                    width: 62.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 110.h,
+                                  right: 142.5.w,
+                                  child: Container(
+                                    height: 77.h,
+                                    width: 62.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 110.h,
+                                  right: 70.w,
+                                  child: Container(
+                                    height: 77.h,
+                                    width: 62.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else {
+                            return Stack(
+                              children: [
+                                Positioned(
+                                  top: 0.h,
+                                  left: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 0.h,
+                                  right: 94.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 95.h,
+                                  left: 135.w,
+                                  child: Container(
+                                    height: 93.h,
+                                    width: 74.w,
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          AssetsPath.imageFrame,
+                                        ),
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      AssetsPath.dome1Img,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+                        },
+                      ),
+                      Positioned(
+                        bottom: 5.h,
+                        child: CustomLottieAnimation(
+                          width: 240.w,
+                          controller: _flowerController,
+                          assets: LottieAnimation.flowerAnimation,
+                          onLoaded: (composition) {
+                            _flowerController.duration = composition.duration;
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    CustomLottieAnimation(
+                      height: 130.h,
+                      width: 200.w,
+                      controller: _artiController,
+                      assets: LottieAnimation.aartiAnimation,
+                      onLoaded: (composition) {
+                        _artiController.duration = composition.duration;
+                      },
+                    ),
+                    15.wGap,
+                    Material(
+                      color: Colors.transparent,
+                      child: ValueListenableBuilder(
+                        valueListenable: isMute,
+                        builder: (context, val, _) {
+                          return GestureDetector(
+                            onTap: () {
+                              isMute.value = !isMute.value;
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(15),
+                              child: BackdropFilter(
+                                filter:
+                                    ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                                child: SizedBox(
+                                  height: 56.h,
+                                  width: 56.w,
+                                  child: CustomSvgIcons(
+                                    icon: val
+                                        ? SvgIcons.muteIcon
+                                        : SvgIcons.speakerIcon,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),
@@ -526,7 +576,9 @@ class _TempleScreenState extends State<TempleScreen> {
             ),
             PngCardButton(
               buttonIcon: AssetsPath.bellIcon,
-              onPressed: () {},
+              onPressed: () {
+                _bellController.forward();
+              },
             ),
             CardButton(
               buttonIcon: SvgIcons.musicIcon,
