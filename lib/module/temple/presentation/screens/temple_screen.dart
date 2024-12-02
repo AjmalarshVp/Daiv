@@ -1,0 +1,808 @@
+import 'dart:ui';
+
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
+import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
+import 'package:daiv/module/temple/presentation/widgets/svg_card_button.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+class TempleScreen extends StatefulWidget {
+  const TempleScreen({super.key});
+
+  @override
+  State<TempleScreen> createState() => _TempleScreenState();
+}
+
+class _TempleScreenState extends State<TempleScreen> {
+  final TempleBloc _bloc = TempleBloc();
+  final TextEditingController _searchMusic = TextEditingController();
+  final List<String> selectedIndex = [];
+  final ValueNotifier<int> selectedFlower = ValueNotifier<int>(0);
+  final ValueNotifier<bool> isMute = ValueNotifier<bool>(false);
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScaffold(
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        title: 'Your Temple',
+        action: [
+          CustomSvgIcons(
+            onTap: () {
+              context.push(Routes.showCaseCreateTempleScreen);
+            },
+            icon: SvgIcons.editIcon,
+          ),
+          15.wGap,
+        ],
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.templeImg,
+            ),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: BlocProvider(
+            create: (context) => _bloc,
+            child: Column(
+              children: [
+                410.hGap,
+                SizedBox(
+                  height: 194.h,
+                  child: BlocBuilder<TempleBloc, TempleState>(
+                    builder: (context, state) {
+                      if (state is TempleSingleGodState) {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 5.h,
+                              left: 100.w,
+                              child: Container(
+                                height: 182.h,
+                                width: 145.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else if (state is TempleDoubleGodState) {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 68.h,
+                              left: 76.w,
+                              child: Container(
+                                height: 121.h,
+                                width: 96.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 68.h,
+                              right: 72.w,
+                              child: Container(
+                                height: 121.h,
+                                width: 96.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else if (state is TempleTripleGodState) {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 0.h,
+                              left: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 0.h,
+                              right: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 95.h,
+                              left: 135.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else if (state is TempleQuadrupleGodState) {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 0.h,
+                              left: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 0.h,
+                              right: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 95.h,
+                              left: 98.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 95.h,
+                              right: 98.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else if (state is TempleQuintupleGodState) {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 15.h,
+                              left: 94.w,
+                              child: Container(
+                                height: 77.h,
+                                width: 62.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 15.h,
+                              right: 94.w,
+                              child: Container(
+                                height: 77.h,
+                                width: 62.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 110.h,
+                              left: 71.w,
+                              child: Container(
+                                height: 77.h,
+                                width: 62.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 110.h,
+                              right: 142.5.w,
+                              child: Container(
+                                height: 77.h,
+                                width: 62.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 110.h,
+                              right: 70.w,
+                              child: Container(
+                                height: 77.h,
+                                width: 62.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else {
+                        return Stack(
+                          children: [
+                            Positioned(
+                              top: 0.h,
+                              left: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 0.h,
+                              right: 94.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 95.h,
+                              left: 135.w,
+                              child: Container(
+                                height: 93.h,
+                                width: 74.w,
+                                padding: const EdgeInsets.all(12),
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(
+                                      AssetsPath.imageFrame,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Image.asset(
+                                  AssetsPath.dome1Img,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      }
+                    },
+                  ),
+                ),
+                const Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Material(
+                      color: Colors.transparent,
+                      child: ValueListenableBuilder(
+                          valueListenable: isMute,
+                          builder: (context, val, _) {
+                            return GestureDetector(
+                              onTap: () {
+                                isMute.value = !isMute.value;
+                              },
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(15),
+                                child: BackdropFilter(
+                                  filter:
+                                      ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                                  child: SizedBox(
+                                    height: 56.h,
+                                    width: 56.w,
+                                    child: CustomSvgIcons(
+                                      icon: val
+                                          ? SvgIcons.muteIcon
+                                          : SvgIcons.speakerIcon,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                    ),
+                  ],
+                ),
+                100.hGap,
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomSheet: Container(
+        height: 90.h,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            PngCardButton(
+              buttonIcon: AssetsPath.shankIcon,
+              onPressed: () {},
+            ),
+            PngCardButton(
+              buttonIcon: AssetsPath.diyaIcon,
+              onPressed: () {},
+            ),
+            PngCardButton(
+              buttonIcon: AssetsPath.flowerIcon,
+              onPressed: () {
+                _showFlowerBottomSheet(context);
+              },
+            ),
+            PngCardButton(
+              buttonIcon: AssetsPath.bellIcon,
+              onPressed: () {},
+            ),
+            CardButton(
+              buttonIcon: SvgIcons.musicIcon,
+              onPressed: () {
+                _showMusicBottomSheet(context);
+              },
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  _showMusicBottomSheet(BuildContext context) {
+    List song = ['1'];
+    final theme = Theme.of(context);
+
+    showModalBottomSheet(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return CustomBottomSheetContent(
+          outerPadding: EdgeInsets.zero,
+          widget: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextWidget(
+                    textContent: 'Choose Aarti Song',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .semiBold16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  ),
+                  CustomSvgIcons(
+                    height: 15.h,
+                    icon: SvgIcons.closeIcon,
+                    onTap: () {
+                      context.pop();
+                    },
+                  ),
+                ],
+              ),
+              24.hGap,
+              Container(
+                height: 40.h,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.5),
+                      spreadRadius: 0,
+                      blurRadius: 10,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: TextField(
+                  controller: _searchMusic,
+                  style: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular12!
+                      .copyWith(
+                        color: const Color(0xff67687C),
+                      ),
+                  textAlignVertical: TextAlignVertical.top,
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    hintText: 'Search',
+                    hintStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .regular12!
+                        .copyWith(
+                          color: const Color(0xff67687C),
+                        ),
+                    prefixIcon: CustomSvgIcons(
+                      icon: SvgIcons.searchIcon,
+                      height: 15.h,
+                    ),
+                  ),
+                ),
+              ),
+              25.hGap,
+              if (song.isEmpty) ...[
+                Align(
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                      height: 200.h, width: 200.w, AssetsPath.noResultFound),
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: TextWidget(
+                    textContent: 'No Result Found',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .semiBold16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  ),
+                )
+              ] else
+                SizedBox(
+                  height: 300.h,
+                  child: ListView.builder(
+                    itemCount: 20,
+                    itemBuilder: (context, index) {
+                      return SizedBox(
+                        height: 40.h,
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 33.h,
+                              width: 33.w,
+                              decoration: const BoxDecoration(
+                                image: DecorationImage(
+                                  image: AssetImage(AssetsPath.dome1Img),
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            ),
+                            20.wGap,
+                            TextWidget(
+                              textContent: 'Om Jai Jagdish Hare',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .medium14!
+                                  .copyWith(
+                                    color: Colors.black,
+                                  ),
+                            ),
+                            const Spacer(),
+                            CustomSvgIcons(
+                              height: 15.h,
+                              icon: SvgIcons.playIcon,
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  _showFlowerBottomSheet(BuildContext context) {
+    List flower = ['1'];
+    final theme = Theme.of(context);
+
+    showModalBottomSheet(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return CustomBottomSheetContent(
+          outerPadding: EdgeInsets.zero,
+          widget: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextWidget(
+                    textContent: 'Choose Flower',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .semiBold16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  ),
+                  CustomSvgIcons(
+                    height: 15.h,
+                    icon: SvgIcons.closeIcon,
+                    onTap: () {
+                      context.pop();
+                    },
+                  ),
+                ],
+              ),
+              24.hGap,
+              if (flower.isEmpty) ...[
+                Align(
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                      height: 200.h, width: 200.w, AssetsPath.noResultFound),
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: TextWidget(
+                    textContent: 'No Result Found',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .semiBold16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  ),
+                )
+              ] else
+                SizedBox(
+                  height: 350.h,
+                  child: ValueListenableBuilder(
+                    valueListenable: selectedFlower,
+                    builder: (context, val, _) {
+                      return GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          childAspectRatio: 1.0,
+                          crossAxisSpacing: 5,
+                          mainAxisSpacing: 5,
+                        ),
+                        itemBuilder: (BuildContext context, int index) {
+                          return GestureDetector(
+                            onTap: () {
+                              selectedFlower.value = index;
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: val == index
+                                    ? const Color(0xffCD9738)
+                                    : null,
+                              ),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  gradient: val == index
+                                      ? theme
+                                          .extension<CustomCardTheme>()!
+                                          .outLineBorderGradient
+                                      : theme
+                                          .extension<CustomCardTheme>()!
+                                          .outLineDisableBorderGradient,
+                                ),
+                                child: Container(
+                                  height: 74.h,
+                                  width: 74.w,
+                                  margin: const EdgeInsets.all(2),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    color: Colors.white,
+                                  ),
+                                  child: Image.asset(
+                                    AssetsPath.flowerIcon,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                )
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

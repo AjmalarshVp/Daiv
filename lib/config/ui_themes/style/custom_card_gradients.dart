@@ -1,9 +1,8 @@
-
 import 'package:daiv/common_import.dart';
 
 class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
-  final LinearGradient value;
-  final LinearGradient merchandiseTopGradient;
+  final LinearGradient outLineBorderGradient;
+  final LinearGradient outLineDisableBorderGradient;
   final LinearGradient subCategoryGradient;
   final LinearGradient tabBarLinearGradient;
   final LinearGradient searchBoxGradient;
@@ -11,8 +10,8 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
   final Color productCardColor;
 
   CustomCardTheme({
-    required this.value,
-    required this.merchandiseTopGradient,
+    required this.outLineBorderGradient,
+    required this.outLineDisableBorderGradient,
     required this.subCategoryGradient,
     required this.searchBoxGradient,
     required this.tabBarLinearGradient,
@@ -30,10 +29,10 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
       LinearGradient? tabBarLinearGradient,
       Color? productCardColor}) {
     return CustomCardTheme(
-        value: value ?? this.value,
+        outLineBorderGradient: value ?? this.outLineBorderGradient,
         tabBarLinearGradient: tabBarLinearGradient ?? this.tabBarLinearGradient,
-        merchandiseTopGradient:
-            merchandiseTopGradient ?? this.merchandiseTopGradient,
+        outLineDisableBorderGradient:
+            merchandiseTopGradient ?? this.outLineDisableBorderGradient,
         subCategoryGradient: subCategoryGradient ?? this.subCategoryGradient,
         musicBoxGradient: musicBoxGradient ?? this.musicBoxGradient,
         searchBoxGradient: searchBoxGradient ?? this.searchBoxGradient,
@@ -48,9 +47,9 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
     }
 
     return CustomCardTheme(
-        value: value,
+        outLineBorderGradient: outLineBorderGradient,
         tabBarLinearGradient: tabBarLinearGradient,
-        merchandiseTopGradient: merchandiseTopGradient,
+        outLineDisableBorderGradient: outLineDisableBorderGradient,
         subCategoryGradient: subCategoryGradient,
         searchBoxGradient: searchBoxGradient,
         musicBoxGradient: musicBoxGradient,

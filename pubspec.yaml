@@ -49,6 +49,11 @@ dependencies:
   carousel_slider: ^5.0.0
   country_code_picker: ^3.0.0
   date_format_field: ^0.1.0
+  showcaseview: ^3.0.0
+  just_audio: ^0.9.41
+  image_picker: ^1.1.2
+  image_cropper: ^8.0.2
+
 
 
 dev_dependencies:

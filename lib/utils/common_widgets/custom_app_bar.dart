@@ -68,11 +68,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ? Theme.of(context)
                 .extension<TextStyleThemeExtension>()!
                 .regular18!
-                .copyWith()
+                .copyWith(color: Colors.black)
             : Theme.of(context)
                 .extension<TextStyleThemeExtension>()!
                 .regular18!
-                .copyWith(),
+                .copyWith(color: Colors.black),
       ),
       actions: action,
       systemOverlayStyle: const SystemUiOverlayStyle(
