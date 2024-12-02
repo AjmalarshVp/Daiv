@@ -8,6 +8,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -141,27 +142,27 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                         if (state is VerificationSuccessState) {
                           if (state.isOldUser) {
                             // context.go(Routes.mainTab);
+                            context.push(Routes.loginSuccessScreen);
                           } else {
-                            // context
-                            //     .push(Routes.registrationScreen,
-                            //         extra: state.phoneNumber)
-                            //     .then((value) {
-                            //   _bloc.add(InitiateAuthEvent());
-                            // });
+                            context
+                                .push(Routes.loginSuccessScreen)
+                                .then((value) {
+                              _bloc.add(InitiateAuthEvent());
+                            });
                           }
                         } else if (state is TryAgainState) {
                           // CustomSnackBar(
                           //         context: context, message: state.errorMessage)
                           //     .showError();
                         }
-                        // if (state is OtpSendingState) {
-                        //   CustomProgressDialog.show(
-                        //       context, appLocalizations.otpSending);
-                        // }
-                        // if (state is OtpVerifyingState) {
-                        //   CustomProgressDialog.show(
-                        //       context, appLocalizations.otpSending);
-                        // }
+                        if (state is OtpSendingState) {
+                          // CustomProgressDialog.show(
+                          //     context, appLocalizations.otpSending);
+                        }
+                        if (state is OtpVerifyingState) {
+                          // CustomProgressDialog.show(
+                          //     context, appLocalizations.otpSending);
+                        }
                       },
                     ),
                   )
