@@ -106,4 +106,17 @@ class SvgIcons {
   static String muteIcon = "assets/svg/mute_icon.svg";
   static String closeIcon = "assets/svg/close_icon.svg";
   static String playIcon = "assets/svg/play_sound.svg";
+  static String notificationIcon = "assets/svg/Notification.svg";
+  static String aquariusIcon = "assets/svg/aquarius_icon.svg";
+  static String ariesIcon = "assets/svg/aries_icon.svg";
+  static String cancerIcon = "assets/svg/cancer_icon.svg";
+  static String capricornIcon = "assets/svg/capricorn_icon.svg";
+  static String geminiIcon = "assets/svg/gemini_icon.svg";
+  static String leoIcon = "assets/svg/leo_icon.svg";
+  static String libraIcon = "assets/svg/libra_icon.svg";
+  static String piscesIcon = "assets/svg/pisces_icon.svg";
+  static String sagittariusIcon = "assets/svg/sagittarius_icon.svg";
+  static String scorpioIcon = "assets/svg/scorpio_icon.svg";
+  static String taurusIcon = "assets/svg/taurus_icon.svg";
+  static String virgoIcon = "assets/svg/virgo_icon.svg";
 }

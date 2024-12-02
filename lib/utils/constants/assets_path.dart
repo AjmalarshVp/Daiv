@@ -21,4 +21,6 @@ class AssetsPath {
   static const diyaIcon = "assets/png/diya_icon.png";
   static const imageFrame = "assets/png/image_frame.png";
   static const noResultFound = "assets/png/no_result_found.png";
+  static const chakraImage = "assets/png/chakra_image.png";
+  static const tarotCard = "assets/png/tarot_card.png";
 }
