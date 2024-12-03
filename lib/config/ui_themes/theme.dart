@@ -74,7 +74,16 @@ ThemeData themeData = ThemeData(
           const Color(0xffffffff).withOpacity(0.60),
         ],
       ),
-      subCategoryGradient: LinearGradient(colors: []),
+      gameCardGradient: LinearGradient(
+        begin: const Alignment(-1.0, -0.2),
+        end: const Alignment(1.0, 0.2),
+        colors: [
+          const Color(0xFFFFFFFF),
+          const Color(0xff1E1E1E).withOpacity(0.0),
+          const Color(0xFFFFFFFF),
+        ],
+        stops: const [0.40, 0.40, 100],
+      ),
       searchBoxGradient: LinearGradient(colors: []),
       musicBoxGradient: LinearGradient(colors: []),
       productCardColor: Colors.black,
