@@ -21,4 +21,5 @@ class AssetsPath {
   static const diyaIcon = "assets/png/diya_icon.png";
   static const imageFrame = "assets/png/image_frame.png";
   static const noResultFound = "assets/png/no_result_found.png";
+  static const quizCard = "assets/png/quiz_card.png";
 }
