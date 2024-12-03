@@ -7,4 +7,6 @@ class Routes {
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
+  static const quizLandingPage = '/quizLandingPage';
+  static const quizScreen = '/quizScreen';
 }
