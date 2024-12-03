@@ -1,8 +1,8 @@
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
+import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:motion_tab_bar_v2/motion-tab-bar.dart';
-import 'package:motion_tab_bar_v2/motion-badge.widget.dart';
-import 'package:motion_tab_bar_v2/motion-tab-controller.dart';
 
 class MainTab extends StatefulWidget {
   const MainTab({super.key, this.title});
@@ -40,31 +40,24 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         initialSelectedTab: "Home",
         useSafeArea: true,
-        labels: const [
-          "Dashboard",
-          "Home",
-          "Profile",
-          "Settings",
-          "Settings",
-          "Home3"
-        ],
-        icons: const [
-          Icons.home,
-          Icons.home,
-          Icons.people_alt,
-          Icons.settings,
-          Icons.people_alt,
-          Icons.people_alt,
+        labels: const ["Home", "Astro", "Shan", "Samaj", "Seva", "Store"],
+        icons: [
+          SvgIcons.homeIcon,
+          SvgIcons.astroIcon,
+          SvgIcons.shanIocn,
+          SvgIcons.samajIocn,
+          SvgIcons.sevaIcon,
+          SvgIcons.storeIcon,
         ],
         badges: [],
         tabSize: 60,
-        tabBarHeight: 80,
+        tabBarHeight: 65,
         textStyle: const TextStyle(
           fontSize: 12,
           color: Colors.black,
           fontWeight: FontWeight.w500,
         ),
-        tabIconColor: Colors.blue[600],
+        tabIconColor: Colors.black,
         tabIconSize: 28.0,
         tabIconSelectedSize: 26.0,
         tabSelectedColor: Color(0xffECECEC),
@@ -80,60 +73,13 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         physics: const NeverScrollableScrollPhysics(),
         // swipe navigation handling is not supported
         controller: _motionTabBarController,
-        children: <Widget>[
-          const HomeScreen(),
-          const HomeScreen(),
-          const HomeScreen(),
-          MainPageContentComponent(
-              title: "Home Page", controller: _motionTabBarController!),
-          MainPageContentComponent(
-              title: "Profile Page", controller: _motionTabBarController!),
-          MainPageContentComponent(
-              title: "Settings Page", controller: _motionTabBarController!),
-        ],
-      ),
-    );
-  }
-}
-
-class MainPageContentComponent extends StatelessWidget {
-  const MainPageContentComponent({
-    required this.title,
-    required this.controller,
-    Key? key,
-  }) : super(key: key);
-
-  final String title;
-  final MotionTabBarController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(title,
-              style:
-                  const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 50),
-          const Text('Go to "X" page programmatically'),
-          const SizedBox(height: 10),
-          ElevatedButton(
-            onPressed: () => controller.index = 0,
-            child: const Text('Dashboard Page'),
-          ),
-          ElevatedButton(
-            onPressed: () => controller.index = 1,
-            child: const Text('Home Page'),
-          ),
-          ElevatedButton(
-            onPressed: () => controller.index = 2,
-            child: const Text('Profile Page'),
-          ),
-          ElevatedButton(
-            onPressed: () => controller.index = 3,
-            child: const Text('Settings Page'),
-          ),
+        children: const [
+          HomeScreen(),
+          HomeScreen(),
+          HomeScreen(),
+          HomeScreen(),
+          HomeScreen(),
+          HomeScreen(),
         ],
       ),
     );

@@ -106,4 +106,10 @@ class SvgIcons {
   static String muteIcon = "assets/svg/mute_icon.svg";
   static String closeIcon = "assets/svg/close_icon.svg";
   static String playIcon = "assets/svg/play_sound.svg";
+  static String astroIcon = "assets/svg/astro.svg";
+  static String homeIcon = "assets/svg/home_icon.svg";
+  static String samajIocn = "assets/svg/samaj.svg";
+  static String sevaIcon = "assets/svg/seva_icon.svg";
+  static String shanIocn = "assets/svg/shan.svg";
+  static String storeIcon = "assets/svg/store_icon.svg";
 }

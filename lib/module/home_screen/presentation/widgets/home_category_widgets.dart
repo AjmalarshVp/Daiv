@@ -50,7 +50,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                     children: [
                       Image.asset(AssetsPath.homeCate),
                       Padding(
-                        padding: const EdgeInsets.only(left: 10),
+                        padding: const EdgeInsets.only(left: 5),
                         child: SizedBox(
                           height: 40,
                           width: 80,
@@ -58,7 +58,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                             "Puja Essentials",
                             style: theme
                                 .extension<TextStyleThemeExtension>()
-                                ?.medium16!
+                                ?.medium14!
                                 .copyWith(color: Colors.black),
                           ),
                         ),
