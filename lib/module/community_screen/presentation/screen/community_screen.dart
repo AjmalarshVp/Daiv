@@ -40,35 +40,40 @@ class CommunityScreen extends StatelessWidget {
     CommunityChannel(
       title: 'Sri Ayyapa Swamy',
       description: 'Good morning devotees',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 2,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
     CommunityChannel(
       title: 'Marudhamalai Murgan Temple',
       description: 'Murga the almighty 🙏',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       date: '07/10/24',
       notificationCount: 3,
     ),
@@ -79,27 +84,32 @@ class CommunityScreen extends StatelessWidget {
   final List<ExploreChannel> exploreChannels = [
     ExploreChannel(
       title: 'Kedarnath',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
     ExploreChannel(
       title: 'Isha Foundation',
-      imageUrl: 'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
+      imageUrl:
+          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
       followers: 200,
     ),
 
@@ -124,18 +134,19 @@ class CommunityScreen extends StatelessWidget {
             child: Container(
               child: Row(
                 children: [
+                  10.wGap,
                   Container(
-                      width: 55,
-                      height: 30,
+                      width: 25,
                       child: Image.asset(
                         "assets/png/Group 3.png",
                         fit: BoxFit.contain,
                       )),
+                  10.wGap,
                   Text(
                     "Community Channels",
                     style: themeData
                         .extension<TextStyleThemeExtension>()
-                        ?.medium20!
+                        ?.bold16!
                         .copyWith(color: Colors.black),
                   ),
                   const Spacer(),
@@ -166,37 +177,36 @@ class CommunityScreen extends StatelessWidget {
           ),
           Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Container(
-                child: Row(
-                  children: [
-                    Container(
-                        width: 55,
-                        height: 30,
-                        child: Image.asset(
-                          "assets/png/Group 3.png",
-                          fit: BoxFit.contain,
-                        )),
-                    Text(
-                      "Explore Channels",
-                      style: themeData
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium20!
-                          .copyWith(color: Colors.black),
-                    ),
-                    const Spacer(),
-                    Text(
-                      "See More",
-                      style: themeData
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium15!
-                          .copyWith(
-                            color: const Color(0xff8C5E26),
-                            decoration: TextDecoration.underline,
-                            decorationColor: const Color(0xff8C5E26),
-                          ),
-                    ),
-                  ],
-                ),
+              child: Row(
+                children: [
+                  10.wGap,
+                  Container(
+                      width: 25,
+                      child: Image.asset(
+                        "assets/png/Group 3.png",
+                        fit: BoxFit.contain,
+                      )),
+                  10.wGap,
+                  Text(
+                    "Explore Channels",
+                    style: themeData
+                        .extension<TextStyleThemeExtension>()
+                        ?.bold16!
+                        .copyWith(color: Colors.black),
+                  ),
+                  const Spacer(),
+                  Text(
+                    "See More",
+                    style: themeData
+                        .extension<TextStyleThemeExtension>()
+                        ?.medium15!
+                        .copyWith(
+                          color: const Color(0xff8C5E26),
+                          decoration: TextDecoration.underline,
+                          decorationColor: const Color(0xff8C5E26),
+                        ),
+                  ),
+                ],
               )
 
               // Row(

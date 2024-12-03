@@ -47,7 +47,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
                   children: [
-                    Image.asset(AssetsPath.homeCate),
+                    Image.network("https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",width: 50,),
                     Padding(
                       padding: const EdgeInsets.only(left: 10),
                       child: SizedBox(

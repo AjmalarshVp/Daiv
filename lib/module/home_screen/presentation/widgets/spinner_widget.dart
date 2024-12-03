@@ -1,6 +1,8 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
@@ -21,7 +23,7 @@ class SpinnerWidget extends StatelessWidget {
             border: Border.all(
               color: const Color(0xffAE6F29).withOpacity(0.5),
             )),
-        height: 140,
+        height: 130,
         child: Stack(
           children: [
             Positioned(
@@ -40,21 +42,49 @@ class SpinnerWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        "Spin and try your luck",
-                        style: theme
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium20,
-                      ),
-                      Text(
-                        "in Bhagya Chakra",
-                        style: theme
-                            .extension<TextStyleThemeExtension>()
-                            ?.greyRegular10!
-                            .copyWith(fontSize: 12),
+                      5.hGap,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                                color: const Color(0xffE6E6E6),
+                                borderRadius: BorderRadius.circular(8)),
+                            height: 30,
+                            width: 120,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 5),
+                              child: Row(
+                                children: [
+                                  Image.asset(
+                                    "assets/svg/image 2866-4.png",
+                                    height: 20,
+                                    width: 20,
+                                  ),
+                                  Text(
+                                    "Bhagya Chakra",
+                                    style: theme
+                                        .extension<TextStyleThemeExtension>()
+                                        ?.medium12,
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                          10.hGap,
+                          SizedBox(
+                            width: size.width / 1.9,
+                            child: Text(
+                              'Your lucky spin is just a click away!',
+                              style: theme
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.medium18,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

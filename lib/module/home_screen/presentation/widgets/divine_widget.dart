@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -40,18 +41,19 @@ class _DivineWidgetState extends State<DivineWidget> {
             //   width: 0.5,
             // ),
             ),
-        height: 150,
+        height: 130,
         child: Stack(
           children: [
             Positioned(
               top: 10,
               right: 0,
               child: Container(
-                height: 120,
+                height: 100,
                 width: 200,
                 decoration: const BoxDecoration(
                     // color: Colors.red,
                     image: DecorationImage(
+                        // colorFilter: ColorFilter.mode(Colors.white, BlendMode.color),
                         image: AssetImage(AssetsPath.divine),
                         fit: BoxFit.contain)),
               ),
@@ -76,21 +78,41 @@ class _DivineWidgetState extends State<DivineWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        decoration: BoxDecoration(color: Color(0xffE6E6E6)),
+                        decoration: BoxDecoration(
+                            color: const Color(0xffE6E6E6),
+                            borderRadius: BorderRadius.circular(8)),
                         height: 30,
                         width: 120,
-                        child: Row(
-                          children: [Text("Divine Message")],
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 5),
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                "assets/svg/image 2866-4.png",
+                                height: 20,
+                                width: 20,
+                              ),
+                              Text(
+                                "Divine Message",
+                                style: theme
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium12,
+                              )
+                            ],
+                          ),
                         ),
                       ),
                       SizedBox(
                         height: 10,
                       ),
-                      Text(
-                        "Get a Divine Message",
-                        style: theme
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium20,
+                      Container(
+                        width: MediaQuery.of(context).size.width/2,
+                        child: Text(
+                          'Tap to uncover your divine message',
+                          style: theme
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium18,
+                        ),
                       ),
                     ],
                   )
