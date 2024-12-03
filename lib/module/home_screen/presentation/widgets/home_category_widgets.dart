@@ -19,52 +19,50 @@ class HomeCategoryWidgets extends StatelessWidget {
           shrinkWrap: true,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            crossAxisSpacing: 1.0,
-            mainAxisSpacing: 1.0,
+            crossAxisSpacing: 6,
+            mainAxisSpacing: 2,
             childAspectRatio: 2.1,
           ),
           itemCount: 4,
           itemBuilder: (context, index) {
-            return Card(
-              color: Colors.white,
-              child: Container(
-                // height: 30,
-                width: size.width / 3,
-                decoration: const BoxDecoration(
-                    border: Border(
-                      top:  BorderSide.none,
-                      // BorderSide(
-                      //     color: Colors.grey, width: 0.5),
+            return Container(
 
-                      left: BorderSide(
-                          color: Colors.grey, width: 0.5),
-                      // White border on left
-                      bottom:
-                      BorderSide(
-                          color: Colors.grey, width: 0.5), // No border on bottom
-                    ),
-                    borderRadius: BorderRadius.all(Radius.circular(10))),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    children: [
-                      Image.asset(AssetsPath.homeCate),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5),
-                        child: SizedBox(
-                          height: 40,
-                          width: 80,
-                          child: Text(
-                            "Puja Essentials",
-                            style: theme
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium14!
-                                .copyWith(color: Colors.black),
-                          ),
-                        ),
-                      )
-                    ],
+
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                  border: Border(
+                    top:  BorderSide.none,
+                    // BorderSide(
+                    //     color: Colors.grey, width: 0.5),
+
+                    left: BorderSide(
+                        color: Colors.grey, width: 0.5),
+                    // White border on left
+                    bottom:
+                    BorderSide(
+                        color: Colors.grey, width: 0.1), // No border on bottom
                   ),
+                  borderRadius: BorderRadius.all(Radius.circular(10))),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  children: [
+                    Image.network("https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",width: 50,),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: SizedBox(
+                        height: 40,
+                        width: 80,
+                        child: Text(
+                          "Puja Essentials",
+                          style: theme
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(color: Colors.black),
+                        ),
+                      ),
+                    )
+                  ],
                 ),
               ),
             );

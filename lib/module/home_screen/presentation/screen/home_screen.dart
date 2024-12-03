@@ -1,4 +1,6 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
@@ -6,6 +8,7 @@ import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/home_category_widgets.dart';
@@ -25,24 +28,47 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     return CustomScaffold(
-        appBar: CustomAppBar(
-          title: "Hi, Ashwika",
-          leading: false,
-          centerTitle: false,
-          isFavVisible: true,
-
-          backGroundColor: Colors.white,
-           leadingExpand: true,
-          leadingWidget: const Row(
+        appBar: AppBar(
+          leadingWidth: 180,
+          leading: Row(
             children: [
-              SizedBox(width: 5,),
-              CircleAvatar(
-                radius: 30,
+              10.wGap,
+              const CircleAvatar(
+                radius: 23,
                 backgroundImage: AssetImage(AssetsPath.homeCate),
               ),
+              10.wGap,
+              Text(
+                "Hi, Ashwika,",
+                style: Theme.of(context)
+                    .extension<TextStyleThemeExtension>()
+                    ?.medium16!
+                    .copyWith(
+                      color: Colors.black,
+                    ),
+              )
             ],
           ),
         ),
+
+        // CustomAppBar(
+        //   title: "Hi, Ashwika",
+        //   leading: false,
+        //   centerTitle: false,
+        //   isFavVisible: true,
+        //
+        //   backGroundColor: Colors.white,
+        //    leadingExpand: true,
+        //   leadingWidget: const Row(
+        //     children: [
+        //       SizedBox(width: 2,),
+        // CircleAvatar(
+        //   radius: 25,
+        //   backgroundImage: AssetImage(AssetsPath.homeCate),
+        // ),
+        //     ],
+        //   ),
+        // ),
         body: Stack(
           children: [
             Container(

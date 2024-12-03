@@ -24,16 +24,17 @@ class _HomeProductViewState extends State<HomeProductView> {
             child: Row(
               children: [
                 Container(
-                    width: 40,
+                    width: 25,
                     child: Image.asset(
                       "assets/png/Group 3.png",
                       fit: BoxFit.contain,
                     )),
+                10.wGap,
                 Text(
                   "Samagr Combos & Kits",
                   style: theme
                       .extension<TextStyleThemeExtension>()
-                      ?.medium20!
+                      ?.medium18!
                       .copyWith(color: Colors.black),
                 ),
                 const Spacer(),
@@ -41,8 +42,11 @@ class _HomeProductViewState extends State<HomeProductView> {
                   "See More",
                   style: theme
                       .extension<TextStyleThemeExtension>()
-                      ?.medium14!
-                      .copyWith(color: Color(0xff8C5E26)),
+                      ?.medium13!
+                      .copyWith(
+                          color: Color(0xff8C5E26),
+                          decoration: TextDecoration.underline,
+                          decorationColor: Color(0xff8C5E26)),
                 ),
               ],
             ),
@@ -91,7 +95,8 @@ class _ProductCardState extends State<ProductCard> {
                         color: Colors.white,
                         borderRadius: BorderRadius.all(Radius.circular(10)),
                         image: DecorationImage(
-                            image: AssetImage(AssetsPath.homeCate),
+                            image: NetworkImage(
+                                "https://cycle.in/cdn/shop/files/LS1.jpg?v=1710827785&width=1280"),
                             fit: BoxFit.contain)),
                   ),
                 ),
@@ -108,12 +113,16 @@ class _ProductCardState extends State<ProductCard> {
               "Kalash Kit",
               style: Theme.of(context)
                   .extension<TextStyleThemeExtension>()
-                  ?.medium20!,
+                  ?.bold14!,
             ),
             5.hGap,
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomSvgIcons(icon: SvgIcons.starIcon),
+                CustomSvgIcons(
+                  icon: SvgIcons.starIcon,
+                  height: 15,
+                ),
                 Text(
                   "4.9",
                   style: Theme.of(context)
@@ -132,15 +141,13 @@ class _ProductCardState extends State<ProductCard> {
             ),
             5.hGap,
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   "₹800 ",
                   style: Theme.of(context)
                       .extension<TextStyleThemeExtension>()
                       ?.bold16!,
-                ),
-                SizedBox(
-                  width: 10,
                 ),
                 Text("₹1600",
                     style: Theme.of(context)
@@ -149,9 +156,6 @@ class _ProductCardState extends State<ProductCard> {
                         .copyWith(
                             decoration: TextDecoration.lineThrough,
                             color: Colors.grey)),
-                SizedBox(
-                  width: 10,
-                ),
                 Text(
                   "50% OFF",
                   style: Theme.of(context)

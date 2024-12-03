@@ -7,7 +7,7 @@ class AssetsPath {
   static const bg = "assets/png/bg.png";
   static const homeCate = "assets/png/Puja.png";
   static const spin = "assets/png/spin.png";
-  static const divine = "assets/png/divine.png";
+  static const divine = "assets/png/divine_grey.png";
   static const temple = "assets/svg/temple.png";
   static const signUpCover = "assets/png/signup_cover.png";
   static const daivLogo = "assets/png/daiv_logo.png";
