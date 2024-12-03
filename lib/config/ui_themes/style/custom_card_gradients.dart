@@ -3,7 +3,7 @@ import 'package:daiv/common_import.dart';
 class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
   final LinearGradient outLineBorderGradient;
   final LinearGradient outLineDisableBorderGradient;
-  final LinearGradient subCategoryGradient;
+  final LinearGradient gameCardGradient;
   final LinearGradient tabBarLinearGradient;
   final LinearGradient searchBoxGradient;
   final LinearGradient musicBoxGradient;
@@ -12,7 +12,7 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
   CustomCardTheme({
     required this.outLineBorderGradient,
     required this.outLineDisableBorderGradient,
-    required this.subCategoryGradient,
+    required this.gameCardGradient,
     required this.searchBoxGradient,
     required this.tabBarLinearGradient,
     required this.musicBoxGradient,
@@ -33,7 +33,7 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
         tabBarLinearGradient: tabBarLinearGradient ?? this.tabBarLinearGradient,
         outLineDisableBorderGradient:
             merchandiseTopGradient ?? this.outLineDisableBorderGradient,
-        subCategoryGradient: subCategoryGradient ?? this.subCategoryGradient,
+        gameCardGradient: subCategoryGradient ?? this.gameCardGradient,
         musicBoxGradient: musicBoxGradient ?? this.musicBoxGradient,
         searchBoxGradient: searchBoxGradient ?? this.searchBoxGradient,
         productCardColor: productCardColor ?? this.productCardColor);
@@ -50,7 +50,7 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
         outLineBorderGradient: outLineBorderGradient,
         tabBarLinearGradient: tabBarLinearGradient,
         outLineDisableBorderGradient: outLineDisableBorderGradient,
-        subCategoryGradient: subCategoryGradient,
+        gameCardGradient: gameCardGradient,
         searchBoxGradient: searchBoxGradient,
         musicBoxGradient: musicBoxGradient,
         productCardColor: productCardColor);

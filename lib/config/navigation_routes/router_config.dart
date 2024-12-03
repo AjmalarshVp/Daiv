@@ -1,5 +1,6 @@
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
+import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
@@ -14,7 +15,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const QuizLandingPage(),
+      builder: (context, state) => const GameLandingPage(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -47,6 +48,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizScreen,
       builder: (context, state) => const QuizScreen(),
+    ),
+    GoRoute(
+      path: Routes.gameLandingPage,
+      builder: (context, state) => const GameLandingPage(),
     ),
   ],
 );

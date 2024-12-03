@@ -22,4 +22,11 @@ class AssetsPath {
   static const imageFrame = "assets/png/image_frame.png";
   static const noResultFound = "assets/png/no_result_found.png";
   static const quizCard = "assets/png/quiz_card.png";
+  static const mudrasIcon = "assets/png/mudras_icon.png";
+  static const memoryGameIcon = "assets/png/memory_icon.png";
+  static const jumbleGameIcon = "assets/png/jumble_icon.png";
+  static const devotionGameIcon = "assets/png/devotion_icon.png";
+  static const quizGameIcon = "assets/png/quiz_icon.png";
+  static const findGameIcon = "assets/png/find_icon.png";
+  static const spinnerImage = "assets/png/spinner.png";
 }
