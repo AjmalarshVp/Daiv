@@ -29,4 +29,7 @@ class AssetsPath {
   static const quizGameIcon = "assets/png/quiz_icon.png";
   static const findGameIcon = "assets/png/find_icon.png";
   static const spinnerImage = "assets/png/spinner.png";
+  static const jumbleLandingBg = "assets/png/jumble_landing_background.png";
+  static const jumbleLogo = "assets/png/jumble_logo.png";
+  static const notePad = "assets/png/note_pad.png";
 }
