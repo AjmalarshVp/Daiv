@@ -1,6 +1,7 @@
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -21,7 +22,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
     super.initState();
 
     _motionTabBarController = MotionTabBarController(
-      initialIndex: 1,
+      initialIndex: 0,
       length: 6,
       vsync: this,
     );
@@ -75,7 +76,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         children: const [
           HomeScreen(),
-          HomeScreen(),
+          QuizLandingPage(),
           HomeScreen(),
           HomeScreen(),
           HomeScreen(),

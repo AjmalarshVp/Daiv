@@ -19,7 +19,7 @@ final router = GoRouter(
       path: Routes.root,
       builder: (context, state) => const MainTab(),),
        GoRoute(
-      path: Routes.quiz,
+      path: Routes.quizScreen,
       builder: (context, state) => const QuizLandingPage(),
     ),
     GoRoute(
