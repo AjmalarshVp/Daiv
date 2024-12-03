@@ -119,4 +119,8 @@ class SvgIcons {
   static String scorpioIcon = "assets/svg/scorpio_icon.svg";
   static String taurusIcon = "assets/svg/taurus_icon.svg";
   static String virgoIcon = "assets/svg/virgo_icon.svg";
+  static String sunriseIcon = "assets/svg/sunrise.svg";
+  static String sunsetIcon = "assets/svg/sunset.svg";
+  static String moonriseIcon = "assets/svg/moonrise.svg";
+  static String moonsetIcon = "assets/svg/moonset.svg";
 }

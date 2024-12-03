@@ -1,3 +1,4 @@
+import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
@@ -13,7 +14,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const AstroLandingScreen(),
+      builder: (context, state) => const AstroDetailsScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -42,6 +43,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.astroLandingScreen,
       builder: (context, state) => const AstroLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.astroDetailsScreen,
+      builder: (context, state) => const AstroDetailsScreen(),
     ),
   ],
 );

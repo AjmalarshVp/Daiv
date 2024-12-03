@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -9,6 +10,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 class AstroLandingScreen extends StatefulWidget {
   const AstroLandingScreen({super.key});
@@ -21,6 +23,31 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   final tabs = ['Horoscope', 'Panchang', 'Calendar'];
+  List<RashiModel> rashiList = [
+    RashiModel(rashiName: 'Aries', icon: SvgIcons.ariesIcon),
+    RashiModel(rashiName: 'Taurus', icon: SvgIcons.taurusIcon),
+    RashiModel(rashiName: 'Gemini', icon: SvgIcons.geminiIcon),
+    RashiModel(rashiName: 'Cancer', icon: SvgIcons.cancerIcon),
+    RashiModel(rashiName: 'Leo', icon: SvgIcons.leoIcon),
+    RashiModel(rashiName: 'Virgo', icon: SvgIcons.virgoIcon),
+    RashiModel(rashiName: 'Libra', icon: SvgIcons.libraIcon),
+    RashiModel(rashiName: 'Scorpio', icon: SvgIcons.scorpioIcon),
+    RashiModel(rashiName: 'Sagittarius', icon: SvgIcons.sagittariusIcon),
+    RashiModel(rashiName: 'Capricorn', icon: SvgIcons.capricornIcon),
+    RashiModel(rashiName: 'Aquarius', icon: SvgIcons.aquariusIcon),
+    RashiModel(rashiName: 'Pisces', icon: SvgIcons.piscesIcon),
+  ];
+
+  bool isRashiSelected = false;
+  RashiModel? currSelectedRashi;
+
+  DateTime _focusedDay = DateTime.now();
+  DateTime? _selectedDay;
+  final Set<DateTime> _markedDays = {
+    DateTime(2024, 12, 5),
+    DateTime(2024, 12, 10),
+    DateTime(2024, 12, 28),
+  };
 
   @override
   void initState() {
@@ -45,7 +72,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             image: DecorationImage(
               fit: BoxFit.cover,
               image: NetworkImage(
-                'https://www.lensmen.ie/wp-content/uploads/2015/02/Profile-Portrait-Photographer-in-Dublin-Ireland..jpg',
+                'https://engineering.unl.edu/images/staff/Kayla-Person.jpg',
               ),
             ),
           ),
@@ -104,10 +131,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                         color: Colors.white,
                         boxShadow: [
                           BoxShadow(
-                              color: const Color(0xFF000000).withOpacity(0.14),
-                              blurRadius: 3,
-                              spreadRadius: 1,
-                              offset: const Offset(0, 5)),
+                            color: const Color(0xFF000000).withOpacity(0.14),
+                            blurRadius: 3,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 5),
+                          ),
                         ],
                       ),
                       indicatorSize: TabBarIndicatorSize.tab,
@@ -133,43 +161,120 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: theme.primaryColor
-                                              .withOpacity(0.1),
-                                          spreadRadius: 1,
-                                          blurRadius: 9,
-                                        ),
-                                      ],
+                              Visibility(
+                                visible: !isRashiSelected &&
+                                    currSelectedRashi == null,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: theme.primaryColor
+                                                .withOpacity(0.1),
+                                            spreadRadius: 1,
+                                            blurRadius: 9,
+                                          ),
+                                        ],
+                                      ),
+                                      child: CustomSvgIcons(
+                                        icon: SvgIcons.layerIcon,
+                                        height: 65,
+                                      ),
                                     ),
-                                    child: CustomSvgIcons(
-                                      icon: SvgIcons.layerIcon,
-                                      height: 65,
+                                    Text(
+                                      'Select your Rashi',
+                                      style: style.bold16,
                                     ),
-                                  ),
-                                  Text(
-                                    'Select your Rashi',
-                                    style: style.bold16,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
+                              if (isRashiSelected && currSelectedRashi != null)
+                                Container(
+                                  width: double.maxFinite,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(14),
+                                    color: Colors.white,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: const Color(0xFF000000)
+                                            .withOpacity(0.14),
+                                        blurRadius: 3,
+                                        spreadRadius: 1,
+                                        offset: const Offset(0, 5),
+                                      ),
+                                    ],
+                                  ),
+                                  padding: const EdgeInsets.all(8),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: theme.primaryColor
+                                                      .withOpacity(0.1),
+                                                  spreadRadius: 1,
+                                                  blurRadius: 9,
+                                                ),
+                                              ],
+                                            ),
+                                            child: CustomSvgIcons(
+                                              icon: SvgIcons.layerIcon,
+                                              height: 65,
+                                            ),
+                                          ),
+                                          Text(
+                                            currSelectedRashi?.rashiName ?? '',
+                                            style: style.bold16,
+                                          ),
+                                          const Spacer(),
+                                          GestureDetector(
+                                            onTap: () => setState(() {
+                                              currSelectedRashi = null;
+                                              isRashiSelected = false;
+                                            }),
+                                            child: Text(
+                                              'Want to change rashi?',
+                                              style: style.medium14?.copyWith(
+                                                color: theme.primaryColor,
+                                                decoration:
+                                                    TextDecoration.underline,
+                                                decorationColor:
+                                                    theme.primaryColor,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          CustomSvgIcons(
+                                            icon: currSelectedRashi?.icon ?? '',
+                                            height: 40,
+                                          ),
+                                          10.wGap,
+                                          const Expanded(
+                                            child: Text(
+                                              'Today, love is in the spotlight. Deepen your connection through open communication with your partner, or, if single, be open to a surprise encounter with someone who shares your energy. Its a perfect moment to rekindle romance and express your feelings.',
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      10.hGap,
+                                      Container(
+                                        alignment: Alignment.center,
+                                        width: double.maxFinite,
+                                        decoration: BoxDecoration(
                                             color: Colors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -178,369 +283,71 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                 spreadRadius: 2,
                                                 offset: const Offset(1, 3),
                                               ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.ariesIcon,
-                                            height: 40,
-                                          ),
+                                            ]),
+                                        padding: const EdgeInsets.all(15),
+                                        child: Text(
+                                          'View Details',
+                                          style: style.bold14,
                                         ),
-                                        5.hGap,
-                                        const Text('Aries'),
-                                      ],
+                                      ),
+                                      10.hGap,
+                                    ],
+                                  ),
+                                )
+                              else
+                                SizedBox(
+                                  height: size.height * 0.47,
+                                  child: GridView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: rashiList.length,
+                                    gridDelegate:
+                                        const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 4,
+                                      crossAxisSpacing: 10,
+                                      mainAxisSpacing: 10,
+                                      childAspectRatio: 0.7,
+                                    ),
+                                    itemBuilder: (ctx, idx) => GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          currSelectedRashi = rashiList[idx];
+                                          isRashiSelected = true;
+                                        });
+                                      },
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            width: 85,
+                                            height: 85,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 2,
+                                                  spreadRadius: 2,
+                                                  offset: const Offset(1, 3),
+                                                ),
+                                              ],
+                                            ),
+                                            child: CustomSvgIcons(
+                                              icon: rashiList[idx].icon,
+                                              height: 40,
+                                            ),
+                                          ),
+                                          5.hGap,
+                                          Text(rashiList[idx].rashiName),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.taurusIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Taurus'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.geminiIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Gemini'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.cancerIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Cancer'),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              10.hGap,
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.leoIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Leo'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.virgoIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Virgo'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.libraIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Libra'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.scorpioIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Scorpio'),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              10.hGap,
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.sagittariusIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Sagittarius'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.capricornIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Capricorn'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.aquariusIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Aquarius'),
-                                      ],
-                                    ),
-                                  ),
-                                  5.wGap,
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: 85,
-                                          height: 85,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: CustomSvgIcons(
-                                            icon: SvgIcons.piscesIcon,
-                                            height: 40,
-                                          ),
-                                        ),
-                                        5.hGap,
-                                        const Text('Pisces'),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
                               10.hGap,
                               Row(
                                 children: [
@@ -720,7 +527,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           child: Container(
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                              BorderRadius.circular(15),
+                                                  BorderRadius.circular(15),
                                               gradient: LinearGradient(
                                                 stops: [-6, 6],
                                                 begin: Alignment.topLeft,
@@ -735,20 +542,20 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                             padding: const EdgeInsets.all(10),
                                             child: Column(
                                               crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Text(
                                                   'Shubh Muhurth',
                                                   style: style.bold12?.copyWith(
                                                     color:
-                                                    const Color(0xFF009945),
+                                                        const Color(0xFF009945),
                                                   ),
                                                 ),
                                                 5.hGap,
                                                 Text(
                                                   '10:46 AM - 12:11 PM',
                                                   style:
-                                                  style.medium12?.copyWith(
+                                                      style.medium12?.copyWith(
                                                     color: style
                                                         .regular14lightGrey
                                                         ?.color,
@@ -763,7 +570,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           child: Container(
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                              BorderRadius.circular(15),
+                                                  BorderRadius.circular(15),
                                               gradient: LinearGradient(
                                                 stops: [-6, 6],
                                                 begin: Alignment.topLeft,
@@ -778,20 +585,20 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                             padding: const EdgeInsets.all(10),
                                             child: Column(
                                               crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Text(
                                                   'Rahu Kaal',
                                                   style: style.bold12?.copyWith(
                                                     color:
-                                                    const Color(0xFFFF0D0D),
+                                                        const Color(0xFFFF0D0D),
                                                   ),
                                                 ),
                                                 5.hGap,
                                                 Text(
                                                   '10:46 AM - 12:11 PM',
                                                   style:
-                                                  style.medium12?.copyWith(
+                                                      style.medium12?.copyWith(
                                                     color: style
                                                         .regular14lightGrey
                                                         ?.color,
@@ -810,15 +617,1037 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                             ],
                           ),
                         ),
-                        Container(
-                          width: double.maxFinite,
-                          // height: dou,
-                          color: Colors.grey,
+                        SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text.rich(
+                                TextSpan(
+                                  text: 'Today ',
+                                  style: style.regular16,
+                                  children: [
+                                    TextSpan(
+                                      text: '(Maha shivrathri)',
+                                      style: style.bold16,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                'Tue, 12th Nov 2024',
+                                style: style.regular14,
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            'Tithi',
+                                            style: style.bold14?.copyWith(
+                                              color: theme.primaryColor,
+                                            ),
+                                          ),
+                                        ),
+                                        const Text('-'),
+                                        10.wGap,
+                                        Expanded(
+                                            child: Text(
+                                          'Shukla Dwadeshi',
+                                          style: style.regular14lightGrey,
+                                        )),
+                                      ],
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            'Nakshathra',
+                                            style: style.bold14?.copyWith(
+                                              color: theme.primaryColor,
+                                            ),
+                                          ),
+                                        ),
+                                        const Text('-'),
+                                        10.wGap,
+                                        Expanded(
+                                            child: Text(
+                                          'Utra Bhadrapad',
+                                          style: style.regular14lightGrey,
+                                        )),
+                                      ],
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            'Paksha',
+                                            style: style.bold14?.copyWith(
+                                              color: theme.primaryColor,
+                                            ),
+                                          ),
+                                        ),
+                                        const Text('-'),
+                                        10.wGap,
+                                        Expanded(
+                                            child: Text(
+                                          'Shukla-Paksha',
+                                          style: style.regular14lightGrey,
+                                        )),
+                                      ],
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            'Karma',
+                                            style: style.bold14?.copyWith(
+                                              color: theme.primaryColor,
+                                            ),
+                                          ),
+                                        ),
+                                        const Text('-'),
+                                        10.wGap,
+                                        Expanded(
+                                            child: Text(
+                                          'Bava',
+                                          style: style.regular14lightGrey,
+                                        )),
+                                      ],
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            'Yoga',
+                                            style: style.bold14?.copyWith(
+                                              color: theme.primaryColor,
+                                            ),
+                                          ),
+                                        ),
+                                        const Text('-'),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Text(
+                                            'Harshan till 7:09:47 PM',
+                                            style: style.regular14lightGrey,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Sun Position',
+                                      style: style.bold16,
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: const Color(0xFF000000)
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 3,
+                                                  spreadRadius: 1,
+                                                  offset: const Offset(0, 5),
+                                                ),
+                                              ],
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  decoration:
+                                                      BoxDecoration(boxShadow: [
+                                                    BoxShadow(
+                                                      color: const Color(
+                                                              0xFF000000)
+                                                          .withOpacity(0.14),
+                                                      blurRadius: 3,
+                                                      spreadRadius: 1,
+                                                      offset:
+                                                          const Offset(0, 5),
+                                                    ),
+                                                  ], shape: BoxShape.circle),
+                                                  child: CustomSvgIcons(
+                                                    icon: SvgIcons.sunriseIcon,
+                                                    height: 30,
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '6:29 AM(Sunrise)',
+                                                  style: style.bold14,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: const Color(0xFF000000)
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 3,
+                                                  spreadRadius: 1,
+                                                  offset: const Offset(0, 5),
+                                                ),
+                                              ],
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  decoration:
+                                                      BoxDecoration(boxShadow: [
+                                                    BoxShadow(
+                                                      color: const Color(
+                                                              0xFF000000)
+                                                          .withOpacity(0.14),
+                                                      blurRadius: 3,
+                                                      spreadRadius: 1,
+                                                      offset:
+                                                          const Offset(0, 5),
+                                                    ),
+                                                  ], shape: BoxShape.circle),
+                                                  child: CustomSvgIcons(
+                                                    icon: SvgIcons.sunsetIcon,
+                                                    height: 30,
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '6:29 PM(Sunset)',
+                                                  style: style.bold14,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Moon Position',
+                                      style: style.bold16,
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: const Color(0xFF000000)
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 3,
+                                                  spreadRadius: 1,
+                                                  offset: const Offset(0, 5),
+                                                ),
+                                              ],
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  decoration:
+                                                      BoxDecoration(boxShadow: [
+                                                    BoxShadow(
+                                                      color: const Color(
+                                                              0xFF000000)
+                                                          .withOpacity(0.14),
+                                                      blurRadius: 3,
+                                                      spreadRadius: 1,
+                                                      offset:
+                                                          const Offset(0, 5),
+                                                    ),
+                                                  ], shape: BoxShape.circle),
+                                                  child: CustomSvgIcons(
+                                                    icon: SvgIcons.moonriseIcon,
+                                                    height: 30,
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '6:29 PM(Moonrise)',
+                                                  style: style.bold14,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: const Color(0xFF000000)
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 3,
+                                                  spreadRadius: 1,
+                                                  offset: const Offset(0, 5),
+                                                ),
+                                              ],
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  decoration:
+                                                      BoxDecoration(boxShadow: [
+                                                    BoxShadow(
+                                                      color: const Color(
+                                                              0xFF000000)
+                                                          .withOpacity(0.14),
+                                                      blurRadius: 3,
+                                                      spreadRadius: 1,
+                                                      offset:
+                                                          const Offset(0, 5),
+                                                    ),
+                                                  ], shape: BoxShape.circle),
+                                                  child: CustomSvgIcons(
+                                                    icon: SvgIcons.moonsetIcon,
+                                                    height: 30,
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '6:29 AM(Moonset)',
+                                                  style: style.bold14,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Color(0xFF63FF14).withOpacity(0.2),
+                                      Color(0xFFFFFFFF).withOpacity(0.2),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Auspicious Timing',
+                                      style: style.bold16,
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  'Amrith Kaal',
+                                                  style: style.bold14,
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46:32 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  'To',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  '11:37:10 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  'Bhrama Muhurat',
+                                                  style: style.bold14,
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46:32 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  'To',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  '11:37:10 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Color(0xFFFF0D0D).withOpacity(0.2),
+                                      Color(0xFFFFFFFF).withOpacity(0.2),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Inauspicious Timing',
+                                      style: style.bold16,
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  'Gulika Kaal',
+                                                  style: style.bold14,
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46:32 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  'To',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  '11:37:10 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Text(
+                                                  'Rahu Kaal',
+                                                  style: style.bold14,
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46:32 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  'To',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                                4.hGap,
+                                                Text(
+                                                  '11:37:10 AM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                            ],
+                          ),
                         ),
-                        Container(
-                          width: double.maxFinite,
-                          // height: dou,
-                          color: Colors.teal,
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Container(
+                                height: size.height * 0.45,
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: TableCalendar(
+                                  firstDay: DateTime(2020),
+                                  lastDay: DateTime(2030),
+                                  focusedDay: _focusedDay,
+                                  selectedDayPredicate: (day) =>
+                                      isSameDay(_selectedDay, day),
+                                  onDaySelected: (selectedDay, focusedDay) {
+                                    setState(() {
+                                      _selectedDay = selectedDay;
+                                      _focusedDay = focusedDay;
+                                    });
+                                  },
+                                  calendarStyle: CalendarStyle(
+                                    defaultTextStyle: const TextStyle(
+                                        color: Colors.black, fontSize: 16),
+                                    weekendTextStyle: const TextStyle(
+                                        color: Colors.black, fontSize: 16),
+                                    todayDecoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.transparent,
+                                      // border: Border.all(
+                                      //     color: Colors.grey.shade400, width: 2),
+                                      image: DecorationImage(
+                                        fit: BoxFit.cover,
+                                        image:
+                                            AssetImage(AssetsPath.selectedDate),
+                                      ),
+                                    ),
+                                    selectedDecoration: BoxDecoration(
+                                      color: Colors.brown.shade100,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    markersAlignment: Alignment.bottomCenter,
+                                    markerDecoration: const BoxDecoration(
+                                      color: Colors.red,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  daysOfWeekStyle: const DaysOfWeekStyle(
+                                    weekendStyle:
+                                        TextStyle(color: Colors.black),
+                                    weekdayStyle:
+                                        TextStyle(color: Colors.black),
+                                  ),
+                                  headerStyle: const HeaderStyle(
+                                    formatButtonVisible: false,
+                                    titleCentered: true,
+                                    titleTextStyle: TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 20,
+                                    ),
+                                    leftChevronIcon: Icon(Icons.chevron_left,
+                                        color: Colors.black),
+                                    rightChevronIcon: Icon(Icons.chevron_right,
+                                        color: Colors.black),
+                                  ),
+                                  calendarBuilders: CalendarBuilders(
+                                    markerBuilder: (context, day, events) {
+                                      bool isMarked = _markedDays.any(
+                                          (markedDay) =>
+                                              isSameDay(markedDay, day));
+                                      if (isMarked) {
+                                        return Positioned(
+                                          bottom: 5,
+                                          child: Container(
+                                            width: 6,
+                                            height: 6,
+                                            decoration: const BoxDecoration(
+                                              color: Colors.red,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                      return null; // No marker for unmarked days
+                                    },
+                                  ),
+                                ),
+                              ),
+                              10.hGap,
+                              Container(
+                                width: double.maxFinite,
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF000000)
+                                          .withOpacity(0.14),
+                                      blurRadius: 3,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          'Panchang',
+                                          style: style.bold16,
+                                        ),
+                                        Icon(CupertinoIcons.forward),
+                                      ],
+                                    ),
+                                    10.hGap,
+                                    Text.rich(
+                                      TextSpan(
+                                        text: '18th August 2024 ',
+                                        children: [
+                                          TextSpan(
+                                            text: '(Mahashivrathri)',
+                                            style: style.bold14,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    5.hGap,
+                                    Text(
+                                      'Krishna Paksha Pratipada',
+                                      style: style.regular14?.copyWith(
+                                        color: theme.primaryColor,
+                                      ),
+                                    ),
+                                    10.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              border: Border.all(
+                                                color: theme.disabledColor
+                                                    .withOpacity(0.3),
+                                              ),
+                                              gradient: LinearGradient(
+                                                begin: Alignment.centerLeft,
+                                                end: Alignment.center,
+                                                colors: [
+                                                  const Color(0xFF63FF14)
+                                                      .withOpacity(0.1),
+                                                  Colors.white.withOpacity(0.3),
+                                                ],
+                                              ),
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Shubh Muhurat',
+                                                  style: style.bold14?.copyWith(
+                                                    color:
+                                                        const Color(0xFF63FF14),
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46 AM - 12:11 PM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        10.wGap,
+                                        Expanded(
+                                          child: Container(
+                                            padding: EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              border: Border.all(
+                                                color: theme.disabledColor
+                                                    .withOpacity(0.3),
+                                              ),
+                                              gradient: LinearGradient(
+                                                begin: Alignment.centerLeft,
+                                                end: Alignment.center,
+                                                colors: [
+                                                  Colors.red.withOpacity(0.1),
+                                                  Colors.white.withOpacity(0.3),
+                                                ],
+                                              ),
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Rahu Kaal',
+                                                  style: style.bold14?.copyWith(
+                                                    color: Colors.red,
+                                                  ),
+                                                ),
+                                                7.hGap,
+                                                Text(
+                                                  '10:46 AM - 12:11 PM',
+                                                  style:
+                                                      style.regular14lightGrey,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              Row(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: theme.primaryColor
+                                              .withOpacity(0.1),
+                                          spreadRadius: 1,
+                                          blurRadius: 9,
+                                        ),
+                                      ],
+                                    ),
+                                    child: CustomSvgIcons(
+                                      icon: SvgIcons.layerIcon,
+                                      height: 65,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Upcoming Events',
+                                    style: style.bold16,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                width: double.maxFinite,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      width: 50,
+                                      height: 60,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        color: Colors.white,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text('5',
+                                              style: style.bold22?.copyWith(
+                                                fontSize: 20,
+                                              )),
+                                          Text('Dec',
+                                              style: style.bold22?.copyWith(
+                                                fontSize: 20,
+                                              )),
+                                        ],
+                                      ),
+                                    ),
+                                    5.wGap,
+                                    Expanded(
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          color: Colors.white,
+                                        ),
+                                        padding: EdgeInsets.all(10),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              child: Image.network(
+                                                'https://youmeandtrends.com/wp-content/uploads/2016/06/Dancing-Ganesha-God.jpg',
+                                                width: double.maxFinite,
+                                                height: 100,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                            10.hGap,
+                                            Text(
+                                              'Ganesh Chathurthi',
+                                              style: style.bold16,
+                                            ),
+                                            10.hGap,
+                                            Text(
+                                              'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
+                                            ),
+                                            10.hGap,
+                                            CommonElevatedButton(
+                                              label: 'Book Seva',
+                                              height: 30,
+                                              width: 70,
+                                              labelTStyle: style.medium12?.copyWith(
+                                                color: Colors.white,
+                                              ),
+                                              shadow: true,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              10.hGap,
+                              SizedBox(
+                                width: double.maxFinite,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      width: 50,
+                                      height: 60,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        color: Colors.white,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.center,
+                                        children: [
+                                          Text('18',
+                                              style: style.bold22?.copyWith(
+                                                fontSize: 20,
+                                              )),
+                                          Text('Dec',
+                                              style: style.bold22?.copyWith(
+                                                fontSize: 20,
+                                              )),
+                                        ],
+                                      ),
+                                    ),
+                                    5.wGap,
+                                    Expanded(
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(14),
+                                          color: Colors.white,
+                                        ),
+                                        padding: EdgeInsets.all(10),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Ganesh Pooja',
+                                              style: style.bold16,
+                                            ),
+                                            10.hGap,
+                                            Text(
+                                              'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

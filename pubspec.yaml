@@ -53,6 +53,7 @@ dependencies:
   just_audio: ^0.9.41
   image_picker: ^1.1.2
   image_cropper: ^8.0.2
+  table_calendar: ^3.0.6
 
 
 

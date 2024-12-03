@@ -8,4 +8,5 @@ class Routes {
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const astroLandingScreen = '/astroLandingScreen';
+  static const astroDetailsScreen = '/astroDetailsScreen';
 }
