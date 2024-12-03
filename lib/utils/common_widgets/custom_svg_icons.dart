@@ -92,9 +92,9 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 }
 
 class SvgIcons {
-  static String layerIcon="assets/svg/layer.svg";
-  static String favIcon="assets/svg/favIcon.svg";
-  static String starIcon="assets/svg/star_iocnsvg.svg";
+  static String layerIcon = "assets/svg/layer.svg";
+  static String favIcon = "assets/svg/favIcon.svg";
+  static String starIcon = "assets/svg/star_iocnsvg.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
@@ -112,4 +112,6 @@ class SvgIcons {
   static String sevaIcon = "assets/svg/seva_icon.svg";
   static String shanIocn = "assets/svg/shan.svg";
   static String storeIcon = "assets/svg/store_icon.svg";
+  static String clockIcon = "assets/svg/clock_icon.svg";
+  static String closeCircleIcon = "assets/svg/close_circle_icon.svg";
 }
