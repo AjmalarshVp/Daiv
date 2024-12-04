@@ -1,8 +1,10 @@
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
-import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
@@ -28,6 +30,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizScreen,
       builder: (context, state) => const GameLandingPage(),
+      builder: (context, state) => const JumbleLandingScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -64,6 +67,18 @@ final router = GoRouter(
     GoRoute(
       path: Routes.gameLandingPage,
       builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLevelScreen,
+      builder: (context, state) => const JumbleLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleGameScreen,
+      builder: (context, state) => const JumbleGameScreen(),
     ),
   ],
 );
