@@ -1,6 +1,7 @@
 class Routes {
   static const root = '/';
   static const splashScreen = '/splashScreen';
+  static const walkThroughScreen = '/walkThroughScreen';
   static const authenticationScreen = '/authenticationScreen';
   static const loginSuccessScreen = '/loginSuccessScreen';
   static const registrationScreen = '/registrationScreen';

@@ -44,7 +44,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
     super.dispose();
   }
 
-  _triggerNewEvent(AuthEvent event, {bool isReverse = false}) {
+  void _triggerNewEvent(AuthEvent event, {bool isReverse = false}) {
     _bloc.add(event);
   }
 

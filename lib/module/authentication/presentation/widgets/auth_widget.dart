@@ -11,7 +11,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget({super.key, required this.triggerEvent});
-  final Function(AuthEvent event) triggerEvent;
+  final void Function(AuthEvent event) triggerEvent;
 
   @override
   State<AuthWidget> createState() => _AuthWidgetState();
@@ -57,7 +57,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                 fontWeight: FontWeight.w400),
           ),
         ),
-        (MediaQuery.of(context).size.height * 0.01).hGap,
+        10.hGap,
         ValueListenableBuilder(
           valueListenable: effect,
           builder: (BuildContext context, value, Widget? child) {
@@ -69,10 +69,10 @@ class _AuthWidgetState extends State<AuthWidget> {
                     gradient: (value != 0)
                         ? LinearGradient(
                             colors: [
-                              Color(0xffAE6F29).withOpacity(0.10),
-                              Color(0xffF2CF66).withOpacity(0.39),
-                              Color(0xffFFEAAE).withOpacity(0.75),
-                              Color(0xffCD9738).withOpacity(0.100),
+                              const Color(0xffAE6F29).withOpacity(0.10),
+                              const Color(0xffF2CF66).withOpacity(0.39),
+                              const Color(0xffFFEAAE).withOpacity(0.75),
+                              const Color(0xffCD9738).withOpacity(0.100),
                             ],
                           )
                         : null,
@@ -178,7 +178,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     ),
                   ),
                 ),
-                (MediaQuery.of(context).size.height * 0.03).hGap,
+                20.hGap,
                 CommonElevatedButton(
                   onPressed: () {
                     if (_controller.text.length < 10) {
@@ -201,7 +201,7 @@ class _AuthWidgetState extends State<AuthWidget> {
           },
         ),
         100.hGap,
-        TextWidget(
+        const TextWidget(
           textContent: '-Or Login with-',
           tStyle: const TextStyle(
               color: Color(0xff8D8E9F),

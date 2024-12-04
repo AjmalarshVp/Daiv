@@ -1,7 +1,9 @@
 import 'dart:ui';
 
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -244,7 +246,9 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                               Color(0xff1E1E1E)
                             ])),
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.go(Routes.splashLanguageScreen);
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.transparent,
                             shadowColor: Colors.transparent,

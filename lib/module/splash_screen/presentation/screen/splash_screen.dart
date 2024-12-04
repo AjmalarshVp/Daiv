@@ -2,6 +2,8 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,16 +14,16 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  @override
-  void initState() {
-    if (mounted) {
-      Future.delayed(const Duration(seconds: 3));
+  goToSignup(BuildContext context) async {
+    await Future.delayed(const Duration(seconds: 3));
+    if (context.mounted) {
+      context.go(Routes.walkThroughScreen);
     }
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    goToSignup(context);
     return CustomScaffold(
       body: Stack(
         children: [

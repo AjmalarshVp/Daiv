@@ -2,11 +2,14 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashLanguageScreen extends StatefulWidget {
   const SplashLanguageScreen({super.key});
@@ -30,7 +33,8 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   void _handleTap(int index, BuildContext context, String item) async {
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
-      selectedLanguage.value = index.toString();
+      selectedLanguage.value = languageList1[index];
+
       // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
@@ -103,9 +107,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: languageList1[
-                                                      int.parse(value)] ==
-                                                  item
+                                          color: value == item
                                               ? themeData
                                                   .extension<CustomColors>()!
                                                   .orangeColors
@@ -113,8 +115,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                                               : const Color(0xff1D1D27),
                                         ),
                                       ),
-                                      child: languageList1[int.parse(value)] ==
-                                              item
+                                      child: value == item
                                           ? Container(
                                               margin: const EdgeInsets.all(2),
                                               decoration: BoxDecoration(
@@ -146,7 +147,21 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                           ),
                         );
                       },
-                    )
+                    ),
+                    const Spacer(),
+                    ValueListenableBuilder(
+                        valueListenable: selectedLanguage,
+                        builder: (context, value, child) {
+                          return CommonElevatedButton(
+                              label: "Continue",
+                              isDisable: value.isEmpty,
+                              onPressed: () {
+                                if (value.isNotEmpty) {
+                                  context.push(Routes.authenticationScreen);
+                                }
+                              });
+                        }),
+                    20.hGap,
                   ],
                 ),
               ),
