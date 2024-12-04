@@ -4,6 +4,7 @@ import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
+import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
@@ -13,15 +14,15 @@ import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import '../../module/spinning_screen/presentation/screen/spin.dart';
-
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => HomePage(),
+      builder: (context, state) => BhagyaChakraSpinner(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -30,6 +31,9 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizScreen,
       builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
       builder: (context, state) => const JumbleLandingScreen(),
     ),
     GoRoute(
@@ -79,6 +83,14 @@ final router = GoRouter(
     GoRoute(
       path: Routes.jumbleGameScreen,
       builder: (context, state) => const JumbleGameScreen(),
+    ),
+    GoRoute(
+      path: Routes.spinningScreen,
+      builder: (context, state) => BhagyaChakraSpinner(),
+    ),
+    GoRoute(
+      path: Routes.mudraHistoryScreen,
+      builder: (context, state) => MudraHistoryScreen(),
     ),
   ],
 );

@@ -277,6 +277,7 @@ class LuckyWheel extends StatelessWidget {
         WheelDebug.log('value: ${controller.rotateAnim.value}');
         WheelDebug.log('angle: $angle');
         return Transform.rotate(
+          alignment: Alignment.center,
           angle: angle,
           child: child,
         );
