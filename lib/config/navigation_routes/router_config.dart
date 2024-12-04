@@ -1,29 +1,31 @@
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
-import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
-import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../module/spinning_screen/presentation/screen/spin.dart';
+
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  CommunityScreen(),),
-       GoRoute(
+      builder: (context, state) => HomePage(),
+    ),
+    GoRoute(
       path: Routes.quizScreen,
-      builder: (context, state) => const QuizLandingPage(),),
-        GoRoute(
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
       path: Routes.quizScreen,
       builder: (context, state) => const GameLandingPage(),
     ),
