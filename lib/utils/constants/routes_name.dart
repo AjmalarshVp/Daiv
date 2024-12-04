@@ -9,4 +9,6 @@ class Routes {
   static const templeScreen = '/templeScreen';
   static const astroLandingScreen = '/astroLandingScreen';
   static const astroDetailsScreen = '/astroDetailsScreen';
+  static const sacredSolutionsScreen = '/sacredSolutionsScreen';
+  static const talkToAstroleger = '/talkToAstrolegerScreen';
 }

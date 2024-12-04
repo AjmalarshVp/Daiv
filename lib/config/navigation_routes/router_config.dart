@@ -1,5 +1,7 @@
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -14,7 +16,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const AstroDetailsScreen(),
+      builder: (context, state) => const TalkToAstrologerScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -47,6 +49,14 @@ final router = GoRouter(
     GoRoute(
       path: Routes.astroDetailsScreen,
       builder: (context, state) => const AstroDetailsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredSolutionsScreen,
+      builder: (context, state) => const SacredSolutionsScreen(),
+    ),
+    GoRoute(
+      path: Routes.talkToAstroleger,
+      builder: (context, state) => const TalkToAstrologerScreen(),
     ),
   ],
 );
