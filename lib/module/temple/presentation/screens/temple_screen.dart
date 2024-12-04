@@ -488,32 +488,71 @@ class _TempleScreenState extends State<TempleScreen>
                           }
                         },
                       ),
-                      Positioned(
-                        top: 70.h,
-                        left: 0.w,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            CustomLottieAnimation(
-                              width: 175.w,
-                              controller: _flowerController,
-                              assets: LottieAnimation.flowerLeftAnimation,
-                              onLoaded: (composition) {
-                                _flowerController.duration =
-                                    composition.duration;
-                              },
-                            ),
-                            CustomLottieAnimation(
-                              width: 175.w,
-                              controller: _flowerController,
-                              assets: LottieAnimation.flowerRightAnimation,
-                              onLoaded: (composition) {
-                                _flowerController.duration =
-                                    composition.duration;
-                              },
-                            ),
-                          ],
-                        ),
+                      BlocBuilder<TempleBloc, TempleState>(
+                        buildWhen: (prev, cur) {
+                          return (cur is FlowerShowerState);
+                        },
+                        builder: (context, state) {
+                          if (state is FlowerShowerState) {
+                            return Positioned(
+                              top: 70.h,
+                              left: 0.w,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  CustomLottieAnimation(
+                                    width: 175.w,
+                                    controller: _flowerController,
+                                    assets: state.leftAssets,
+                                    onLoaded: (composition) {
+                                      _flowerController.duration =
+                                          composition.duration;
+                                    },
+                                  ),
+                                  CustomLottieAnimation(
+                                    width: 175.w,
+                                    controller: _flowerController,
+                                    assets: state.rightAssets,
+                                    onLoaded: (composition) {
+                                      _flowerController.duration =
+                                          composition.duration;
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          } else {
+                            return Positioned(
+                              top: 70.h,
+                              left: 0.w,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  CustomLottieAnimation(
+                                    width: 175.w,
+                                    controller: _flowerController,
+                                    assets: LottieAnimation.hibiscusLeft,
+                                    onLoaded: (composition) {
+                                      _flowerController.duration =
+                                          composition.duration;
+                                    },
+                                  ),
+                                  CustomLottieAnimation(
+                                    width: 175.w,
+                                    controller: _flowerController,
+                                    assets: LottieAnimation.hibiscusRight,
+                                    onLoaded: (composition) {
+                                      _flowerController.duration =
+                                          composition.duration;
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                        },
                       ),
                       Positioned(
                         bottom: 0.h,
@@ -591,7 +630,7 @@ class _TempleScreenState extends State<TempleScreen>
               },
             ),
             PngCardButton(
-              buttonIcon: AssetsPath.flowerIcon,
+              buttonIcon: AssetsPath.yMari,
               onPressed: () {
                 _showFlowerBottomSheet(context);
               },
@@ -763,7 +802,20 @@ class _TempleScreenState extends State<TempleScreen>
   }
 
   _showFlowerBottomSheet(BuildContext context) {
-    List flower = ['1'];
+    List flower = [
+      AssetsPath.wRose,
+      AssetsPath.rRose,
+      AssetsPath.hibiscus,
+      AssetsPath.lotus,
+      AssetsPath.rLily,
+      AssetsPath.spring,
+      AssetsPath.neriuem,
+      AssetsPath.lavender,
+      AssetsPath.rMari,
+      AssetsPath.yMari,
+      AssetsPath.wLily,
+      AssetsPath.jasmine,
+    ];
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -824,6 +876,7 @@ class _TempleScreenState extends State<TempleScreen>
                     valueListenable: selectedFlower,
                     builder: (context, val, _) {
                       return GridView.builder(
+                        itemCount: flower.length,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 4,
@@ -836,6 +889,8 @@ class _TempleScreenState extends State<TempleScreen>
                             onTap: () {
                               selectedFlower.value = index;
                               context.pop();
+                              _bloc.add(
+                                  FlowerShowerEvent(assetName: flower[index]));
                               _flowerController.reset();
                               _flowerController.forward();
                             },
@@ -866,7 +921,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     color: Colors.white,
                                   ),
                                   child: Image.asset(
-                                    AssetsPath.flowerIcon,
+                                    flower[index],
                                   ),
                                 ),
                               ),
