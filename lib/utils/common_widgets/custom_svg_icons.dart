@@ -106,6 +106,8 @@ class SvgIcons {
   static String muteIcon = "assets/svg/mute_icon.svg";
   static String closeIcon = "assets/svg/close_icon.svg";
   static String playIcon = "assets/svg/play_sound.svg";
+  static String happyEmojiIcon = "assets/svg/emoji-happy.svg";
+  static String shareIcon = "assets/svg/share_icon.svg";
   static String astroIcon = "assets/svg/astro.svg";
   static String homeIcon = "assets/svg/home_icon.svg";
   static String samajIocn = "assets/svg/samaj.svg";
@@ -116,4 +118,5 @@ class SvgIcons {
   static String closeCircleIcon = "assets/svg/close_circle_icon.svg";
   static String unlockIcon = "assets/svg/unlock_icon.svg";
   static String lockIcon = "assets/svg/lock_icon.svg";
+  static String thumbIcon = "assets/svg/thumb_icon.svg";
 }
