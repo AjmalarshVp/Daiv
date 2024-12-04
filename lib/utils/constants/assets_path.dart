@@ -33,3 +33,10 @@ class AssetsPath {
   static const jumbleLogo = "assets/png/jumble_logo.png";
   static const notePad = "assets/png/note_pad.png";
 }
+
+class GifPath {
+  static const mudras = 'assets/gif/mudras.gif';
+  static const sad = 'assets/gif/sad.gif';
+  static const happy = 'assets/gif/happy.gif';
+  static const wordWinWord = 'assets/gif/words_win_word.gif';
+}
