@@ -116,5 +116,7 @@ class SvgIcons {
   static String storeIcon = "assets/svg/store_icon.svg";
   static String clockIcon = "assets/svg/clock_icon.svg";
   static String closeCircleIcon = "assets/svg/close_circle_icon.svg";
+  static String unlockIcon = "assets/svg/unlock_icon.svg";
+  static String lockIcon = "assets/svg/lock_icon.svg";
   static String thumbIcon = "assets/svg/thumb_icon.svg";
 }
