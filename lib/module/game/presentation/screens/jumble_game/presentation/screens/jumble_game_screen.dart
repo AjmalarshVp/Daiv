@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -19,7 +18,7 @@ class JumbleGameScreen extends StatefulWidget {
 }
 
 class _JumbleGameScreenState extends State<JumbleGameScreen> {
-  List<String> sentance = [
+  List<String> sentence = [
     'Bhaja',
     'Madhumate',
     'Govindam',
@@ -33,7 +32,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
   final ValueNotifier<int> selection = ValueNotifier<int>(0);
   final ValueNotifier<List<String>> result = ValueNotifier<List<String>>([]);
   final ValueNotifier<List<String>> result2 = ValueNotifier<List<String>>([]);
-  late Timer _timer;
+  late Timer timer;
 
   String get formattedTime {
     int minutes = timeVal.value ~/ 60;
@@ -68,7 +67,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
 
   @override
   void initState() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (timeVal.value > 0) {
         timeVal.value--;
       }
@@ -264,7 +263,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   valueListenable: selection,
                   builder: (context, value, _) {
                     return GridView.builder(
-                      itemCount: sentance.length,
+                      itemCount: sentence.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
@@ -280,13 +279,13 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                               selection.value--;
 
                               removeLastWordIfMatches(
-                                  result.value, result2.value, sentance[index]);
+                                  result.value, result2.value, sentence[index]);
                             } else {
                               selectedWord.add(index);
                               selection.value++;
                               List<String> val = [
                                 ...result.value,
-                                sentance[index]
+                                sentence[index]
                               ];
                               bool check = isTextOverflowing(
                                   val.join(' '),
@@ -296,9 +295,9 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                       .copyWith(color: Colors.black),
                                   323.w);
                               if (!check) {
-                                result.value.add(sentance[index]);
+                                result.value.add(sentence[index]);
                               } else {
-                                result2.value.add(sentance[index]);
+                                result2.value.add(sentence[index]);
                               }
                             }
                           },
@@ -327,7 +326,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                       : Colors.white,
                                 ),
                                 child: TextWidget(
-                                  textContent: sentance[index],
+                                  textContent: sentence[index],
                                   tStyle: theme
                                       .extension<TextStyleThemeExtension>()!
                                       .semiBold12!
@@ -374,19 +373,19 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           label: 'Check',
                           bgColor: Colors.white,
                           onPressed: () {
-                            if (true) {
-                              GameDialogBox.showWohDialog(
-                                context,
-                                buttonName: 'Level ${2}',
-                                desc: 'Congratulations Levelled Up',
-                              );
-                            } else {
-                              GameDialogBox.showFailureDialog(
-                                context,
-                                desc: 'Try again, make it count!',
-                                buttonName: 'Try again!',
-                              );
-                            }
+                            // if (true) {
+                            //   GameDialogBox.showWohDialog(
+                            //     context,
+                            //     buttonName: 'Level ${2}',
+                            //     desc: 'Congratulations Levelled Up',
+                            //   );
+                            // } else {
+                            //   GameDialogBox.showFailureDialog(
+                            //     context,
+                            //     desc: 'Try again, make it count!',
+                            //     buttonName: 'Try again!',
+                            //   );
+                            // }
                           },
                         ),
                       ),
