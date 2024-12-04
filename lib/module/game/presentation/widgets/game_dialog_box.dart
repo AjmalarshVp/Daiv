@@ -1,0 +1,266 @@
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
+
+class GameDialogBox {
+  static showFailureDialog(BuildContext context,
+      {String? desc, String? buttonName}) {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+            decoration: BoxDecoration(
+                color: const Color(0xff878585),
+                borderRadius: BorderRadius.circular(12)),
+            height: 370.h,
+            width: 250.w,
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: CustomSvgIcons(
+                    height: 30.h,
+                    onTap: () => context.pop(),
+                    icon: SvgIcons.closeCircleIcon,
+                  ),
+                ),
+                TextWidget(
+                  textContent: 'Oh no !',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .bold28PrimaryColor!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                TextWidget(
+                  textContent: desc ??
+                      'Luck not in your favour, read your today’s Astro and try again tomorrow..',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                const Spacer(),
+                CommonElevatedButton(
+                  width: 135.w,
+                  label: buttonName ?? 'Read Astro',
+                  bgColor: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static showNiceJobDialog(BuildContext context) {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+            decoration: BoxDecoration(
+                color: const Color(0xff878585),
+                borderRadius: BorderRadius.circular(12)),
+            height: 370.h,
+            width: 250.w,
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: CustomSvgIcons(
+                    height: 30.h,
+                    onTap: () => context.pop(),
+                    icon: SvgIcons.closeCircleIcon,
+                  ),
+                ),
+                TextWidget(
+                  textContent: 'Nice job',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .bold28PrimaryColor!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                TextWidget(
+                  textContent: 'Try Again!!',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                const Spacer(),
+                TextWidget(
+                  textContent: 'Oops! Not quite right this time. Don'
+                      't worry, try again!',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                CommonElevatedButton(
+                  width: 135.w,
+                  label: 'Read Astro',
+                  bgColor: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static showWellPlayedDialog(BuildContext context) {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+            decoration: BoxDecoration(
+                color: const Color(0xff878585),
+                borderRadius: BorderRadius.circular(12)),
+            height: 370.h,
+            width: 250.w,
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: CustomSvgIcons(
+                    height: 30.h,
+                    onTap: () => context.pop(),
+                    icon: SvgIcons.closeCircleIcon,
+                  ),
+                ),
+                TextWidget(
+                  textContent: 'Well Played',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .bold28PrimaryColor!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                TextWidget(
+                  textContent: 'Keep it up!!',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                const Spacer(),
+                TextWidget(
+                  textContent:
+                      'Congratulations! Luck is in your favour today. ',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                CommonElevatedButton(
+                  width: 135.w,
+                  label: 'Play Games',
+                  bgColor: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static showWohDialog(BuildContext context,
+      {String? buttonName, String? desc}) {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+            decoration: BoxDecoration(
+                color: const Color(0xff878585),
+                borderRadius: BorderRadius.circular(12)),
+            height: 370.h,
+            width: 250.w,
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: CustomSvgIcons(
+                    height: 30.h,
+                    onTap: () => context.pop(),
+                    icon: SvgIcons.closeCircleIcon,
+                  ),
+                ),
+                TextWidget(
+                  textContent: 'Wohooo!',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .bold28PrimaryColor!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                TextWidget(
+                  textContent: 'Earned 50 Mudras !!',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                const Spacer(),
+                TextWidget(
+                  textContent:
+                      desc ?? 'Congratulations! Luck is in your favour today. ',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14!
+                      .copyWith(
+                        color: Colors.white,
+                      ),
+                ),
+                CommonElevatedButton(
+                  width: 135.w,
+                  label: buttonName ?? 'Play Games',
+                  bgColor: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
