@@ -23,7 +23,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => BhagyaChakraSpinner(),
+      builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -36,7 +36,6 @@ final router = GoRouter(
     GoRoute(
       path: Routes.jumbleLandingScreen,
       builder: (context, state) => const JumbleLandingScreen(),
-      builder: (context, state) => const VideoLandingPage(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -93,6 +92,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mudraHistoryScreen,
       builder: (context, state) => MudraHistoryScreen(),
+    ),
+    GoRoute(
       path: Routes.videoLandingPage,
       builder: (context, state) => const VideoLandingPage(),
     ),
