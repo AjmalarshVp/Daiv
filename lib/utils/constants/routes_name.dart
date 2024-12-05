@@ -15,4 +15,5 @@ class Routes {
   static const jumbleGameScreen = '/jumbleGameScreen';
   static const spinningScreen = '/spinningScreen';
   static const mudraHistoryScreen = '/mudraHistoryScreen';
+  static const videoLandingPage = '/videoLandingPage';
 }

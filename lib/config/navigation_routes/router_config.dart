@@ -6,6 +6,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
@@ -35,6 +36,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.jumbleLandingScreen,
       builder: (context, state) => const JumbleLandingScreen(),
+      builder: (context, state) => const VideoLandingPage(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -91,6 +93,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mudraHistoryScreen,
       builder: (context, state) => MudraHistoryScreen(),
+      path: Routes.videoLandingPage,
+      builder: (context, state) => const VideoLandingPage(),
     ),
   ],
 );

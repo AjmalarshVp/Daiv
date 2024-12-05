@@ -43,7 +43,29 @@ class CustomLottieAnimation extends StatelessWidget {
 class LottieAnimation {
   static String aartiAnimation = "assets/lottie/aarti.json";
   static String bellAnimation = "assets/lottie/mandir_bell.json";
-  static String flowerLeftAnimation = "assets/lottie/flower_shower_left.json";
-  static String flowerRightAnimation = "assets/lottie/flower_shower_right.json";
+  static String hibiscusLeft = "assets/lottie/hibiscus_left.json";
+  static String hibiscusRight = "assets/lottie/hibiscus_right.json";
   static String splashLogo = "assets/lottie/daiv logo.json";
+  static String jasmineLeft = "assets/lottie/jasmine_left.json";
+  static String jasmineRight = "assets/lottie/jasmine_right.json";
+  static String lavenderLeft = "assets/lottie/lavender_left.json";
+  static String lavenderRight = "assets/lottie/lavender_right.json";
+  static String lotusLeft = "assets/lottie/lotus_left.json";
+  static String lotusRight = "assets/lottie/lotus_right.json";
+  static String neriuemLeft = "assets/lottie/nerium_left.json";
+  static String neriuemRight = "assets/lottie/nerium_right.json";
+  static String rLilyLeft = "assets/lottie/r_lily_left.json";
+  static String rLilyRight = "assets/lottie/r_lily_right.json";
+  static String rMariLeft = "assets/lottie/r_mari_left.json";
+  static String rMariRight = "assets/lottie/r_mari_right.json";
+  static String rRoseLeft = "assets/lottie/r_rose_left.json";
+  static String rRoseRight = "assets/lottie/r_rose_right.json";
+  static String springLeft = "assets/lottie/spring_left.json";
+  static String springRight = "assets/lottie/spring_right.json";
+  static String wLilyLeft = "assets/lottie/w_lily_left.json";
+  static String wLilyRight = "assets/lottie/w_lily_right.json";
+  static String wRoseLeft = "assets/lottie/w_rose_left.json";
+  static String wRoseRight = "assets/lottie/w_rose_right.json";
+  static String yMariLeft = "assets/lottie/y_mari_left.json";
+  static String yMariRight = "assets/lottie/y_mari_right.json";
 }
