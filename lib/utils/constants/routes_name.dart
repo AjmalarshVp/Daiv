@@ -14,4 +14,6 @@ class Routes {
   static const jumbleLevelScreen = '/jumbleLevelScreen';
   static const jumbleGameScreen = '/jumbleGameScreen';
   static const videoLandingPage = '/videoLandingPage';
+  static const videoPlayerScreen = '/videoPlayerScreen';
+  static const categoryVideo = '/categoryVideo';
 }
