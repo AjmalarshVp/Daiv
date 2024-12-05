@@ -22,7 +22,7 @@ class CommunityInfoScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 50,
                     backgroundImage: NetworkImage(
-                      'https://your-image-url.com', // Replace with actual URL
+                      'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
                     ),
                   ),
                   SizedBox(height: 8),
