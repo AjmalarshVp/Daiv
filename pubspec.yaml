@@ -59,6 +59,7 @@ dependencies:
 
 
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -87,6 +88,7 @@ flutter:
     - assets/png/
     - assets/svg/
     - assets/lottie/
+    - assets/images/
     - assets/gif/
 
   # An image asset can refer to one or more resolution-specific "variants", see

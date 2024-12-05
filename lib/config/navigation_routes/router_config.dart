@@ -7,6 +7,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
@@ -15,6 +16,9 @@ import 'package:daiv/module/temple/presentation/screens/create_temple/presentati
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import '../../module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -26,6 +30,18 @@ final router = GoRouter(
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -78,6 +94,18 @@ final router = GoRouter(
     GoRoute(
       path: Routes.jumbleGameScreen,
       builder: (context, state) => const JumbleGameScreen(),
+    ),
+    GoRoute(
+      path: Routes.spinningScreen,
+      builder: (context, state) => BhagyaChakraSpinner(),
+    ),
+    GoRoute(
+      path: Routes.mudraHistoryScreen,
+      builder: (context, state) => MudraHistoryScreen(),
+    ),
+    GoRoute(
+      path: Routes.videoLandingPage,
+      builder: (context, state) => const VideoLandingPage(),
     ),
   ],
 );

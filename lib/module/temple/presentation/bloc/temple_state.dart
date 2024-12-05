@@ -26,3 +26,15 @@ class TempleQuadrupleGodState extends TempleState {
 class TempleQuintupleGodState extends TempleState {
   TempleQuintupleGodState();
 }
+
+class FlowerShowerState extends TempleState {
+  final String leftAssets;
+  final String rightAssets;
+  FlowerShowerState({
+    required this.leftAssets,
+    required this.rightAssets,
+  });
+
+  @override
+  List<Object> get props => [leftAssets, rightAssets];
+}
