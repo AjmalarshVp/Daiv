@@ -89,7 +89,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 child: BlocListener<RegistrationBloc, RegistrationState>(
                   listener: (BuildContext context, RegistrationState state) {
                     if (state is AccountCreated) {
-                      context.push(Routes.homeScreen);
+                      context.push(Routes.mainTab);
                     } else if (state is Error) {
                       CustomSnackBar(
                               context: context, message: state.errorMessage)

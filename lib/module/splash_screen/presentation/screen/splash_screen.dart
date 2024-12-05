@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen>
               context.go(Routes.walkThroughScreen);
             }
             if (state is SessionActive) {
-              context.go(Routes.homeScreen);
+              context.go(Routes.mainTab);
             }
           },
           child: Stack(
