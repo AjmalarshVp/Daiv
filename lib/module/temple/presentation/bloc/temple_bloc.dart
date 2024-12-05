@@ -16,70 +16,60 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
 
     switch (event.assetName) {
       case AssetsPath.wRose:
-        return {
-          "left": LottieAnimation.wRoseLeft,
-          "right": LottieAnimation.wRoseRight
-        };
-      case AssetsPath.hibiscus:
-        return {
-          "left": LottieAnimation.hibiscusLeft,
-          "right": LottieAnimation.hibiscusRight
-        }; // Example placeholder
-      case AssetsPath.lotus:
-        return {
-          "left": LottieAnimation.lotusLeft,
-          "right": LottieAnimation.lotusRight
-        };
-      case AssetsPath.rLily:
-        return {
-          "left": LottieAnimation.rLilyLeft,
-          "right": LottieAnimation.rLilyRight
-        };
-      case AssetsPath.spring:
-        return {
-          "left": LottieAnimation.springLeft,
-          "right": LottieAnimation.springRight
-        };
-      case AssetsPath.neriuem:
-        return {
-          "left": LottieAnimation.neriuemLeft,
-          "right": LottieAnimation.neriuemRight
-        };
-      case AssetsPath.lavender:
-        return {
-          "left": LottieAnimation.lavenderLeft,
-          "right": LottieAnimation.lavenderRight
-        };
-      case AssetsPath.rMari:
-        return {
-          "left": LottieAnimation.rMariLeft,
-          "right": LottieAnimation.rMariRight
-        };
-      case AssetsPath.yMari:
-        return {
-          "left": LottieAnimation.yMariLeft,
-          "right": LottieAnimation.yMariRight
-        };
-      case AssetsPath.wLily:
-        return {
-          "left": LottieAnimation.wLilyLeft,
-          "right": LottieAnimation.wLilyRight
-        };
-      case AssetsPath.jasmine:
-        return {
-          "left": LottieAnimation.jasmineLeft,
-          "right": LottieAnimation.jasmineRight
-        };
-      case AssetsPath.rRose:
-        return {
-          "left": LottieAnimation.rRoseLeft,
-          "right": LottieAnimation.rRoseRight
-        };
-      default:
-        return {"left": "Unknown", "right": "Unknown"};
-    }
+        flowerLeftAnimation = LottieAnimation.wRoseLeft;
+        flowerRightAnimation = LottieAnimation.wRoseRight;
 
-    emit(FlowerShowerState(
-        leftAssets: flowerLeftAnimation, rightAssets: flowerRightAnimation));
+      case AssetsPath.hibiscus:
+        flowerLeftAnimation = LottieAnimation.hibiscusLeft;
+        flowerRightAnimation = LottieAnimation.hibiscusRight;
+      // Example placeholder
+      case AssetsPath.lotus:
+        flowerLeftAnimation = LottieAnimation.lotusLeft;
+        flowerRightAnimation = LottieAnimation.lotusRight;
+
+      case AssetsPath.rLily:
+        flowerLeftAnimation = LottieAnimation.rLilyLeft;
+        flowerRightAnimation = LottieAnimation.rLilyRight;
+
+      case AssetsPath.spring:
+        flowerLeftAnimation = LottieAnimation.springLeft;
+        flowerRightAnimation = LottieAnimation.springRight;
+
+      case AssetsPath.neriuem:
+        flowerLeftAnimation = LottieAnimation.neriuemLeft;
+        flowerRightAnimation = LottieAnimation.neriuemRight;
+
+      case AssetsPath.lavender:
+        flowerLeftAnimation = LottieAnimation.lavenderLeft;
+        flowerRightAnimation = LottieAnimation.lavenderRight;
+
+      case AssetsPath.rMari:
+        flowerLeftAnimation = LottieAnimation.rMariLeft;
+        flowerRightAnimation = LottieAnimation.rMariRight;
+
+      case AssetsPath.yMari:
+        flowerLeftAnimation = LottieAnimation.yMariLeft;
+        flowerRightAnimation = LottieAnimation.yMariRight;
+
+      case AssetsPath.wLily:
+        flowerLeftAnimation = LottieAnimation.wLilyLeft;
+        flowerRightAnimation = LottieAnimation.wLilyRight;
+
+      case AssetsPath.jasmine:
+        flowerLeftAnimation = LottieAnimation.jasmineLeft;
+        flowerRightAnimation = LottieAnimation.jasmineRight;
+
+      case AssetsPath.rRose:
+        flowerLeftAnimation = LottieAnimation.rRoseLeft;
+        flowerRightAnimation = LottieAnimation.rRoseRight;
+
+      default:
+        flowerLeftAnimation = '';
+        flowerRightAnimation = '';
+    }
+    if (flowerLeftAnimation != '' && flowerRightAnimation != '') {
+      emit(FlowerShowerState(
+          leftAssets: flowerLeftAnimation, rightAssets: flowerRightAnimation));
+    }
   }
 }
