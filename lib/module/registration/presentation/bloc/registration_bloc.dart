@@ -12,51 +12,27 @@ part 'registration_state.dart';
 
 class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
   final OnboardApi onboardApi;
-  String name = '';
-  String email = '';
-  String gender = '';
 
   RegistrationBloc({required this.onboardApi}) : super(InitiateRegistration()) {
-    on<GetNameEvent>(_getName);
-    on<GetGenderEvent>(_getGender);
-    on<GetBODEvent>(_getDOB);
     on<CreateAccount>(_createAccount);
-  }
-
-  _getName(GetNameEvent event, Emitter<RegistrationState> emit) {
-    emit(InitiateRegistration());
-  }
-
-  _getGender(GetGenderEvent event, Emitter<RegistrationState> emit) {
-    name = event.name;
-    email = event.email;
-    emit(GenderState());
-  }
-
-  _getDOB(GetBODEvent event, Emitter<RegistrationState> emit) {
-    gender = event.gender;
-    emit(SelectDOBState());
   }
 
   void _createAccount(
       CreateAccount event, Emitter<RegistrationState> emit) async {
     if (event.dob.isNotEmpty) {
-      if (gender.isNotEmpty) {
+      if (event.gender.isNotEmpty) {
         try {
           emit(CreatingAccount());
 
           final OnboardReqModel onboardReq = OnboardReqModel(
-            // inviteCode: (event.inviteCode?.isNotEmpty == true)
-            //     ? event.inviteCode
-            //     : null,
-            countryCode: event.countryCode,
-            phoneNumber: event.phoneNumber.toString(),
-            fullName: name,
-            email: email,
-            dob: event.dob,
-            platform: event.platform,
-            gender: gender,
-          );
+              countryCode: event.countryCode,
+              phoneNumber: event.phoneNumber.toString(),
+              fullName: event.name,
+              email: event.email,
+              dob: event.dob,
+              gender: event.gender,
+              platform: event.platform,
+              languageCode: event.languageCode);
 
           OnboardResModel response = await onboardApi.createAccount(onboardReq);
 
