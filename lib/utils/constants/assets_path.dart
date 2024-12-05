@@ -37,6 +37,10 @@ class AssetsPath {
   static const mantraIcon = "assets/png/mantra_icon.png";
   static const shalokhaIcon = "assets/png/shalokha_icon.png";
   static const spritualIcon = "assets/png/spritual_icon.png";
+  static const mudraTopCoin = "assets/png/mudra_coin_top.png";
+  static const mudraCoin = "assets/png/mudra_coin.png";
+  static const spinningCoin = "assets/png/spinn_coin.png";
+  static const aarti = "assets/png/image.png";
 
   static const wRose = "assets/png/wRose.png";
   static const hibiscus = "assets/png/hibiscus.png";

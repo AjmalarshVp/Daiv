@@ -1,8 +1,11 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
@@ -89,6 +92,9 @@ class SpinnerWidget extends StatelessWidget {
                     ],
                   ),
                   CommonElevatedButton(
+                    onPressed: () {
+                      context.push(Routes.spinningScreen);
+                    },
                     shadow: true,
                     label: "Spin Now",
                     width: 90,
