@@ -5,6 +5,7 @@ class Routes {
   static const authenticationScreen = '/authenticationScreen';
   static const loginSuccessScreen = '/loginSuccessScreen';
   static const registrationScreen = '/registrationScreen';
+  static const homeScreen = '/homeScreen';
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
