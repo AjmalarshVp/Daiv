@@ -15,7 +15,6 @@ class AssetsPath {
   static const domeImg = "assets/png/vishnuji_img.png";
   static const dome1Img = "assets/png/demo1_img.png";
   static const templeImg = "assets/png/temple_img.png";
-  static const flowerIcon = "assets/png/flower_icon.png";
   static const bellIcon = "assets/png/bell_icon.png";
   static const shankIcon = "assets/png/shank_icon.png";
   static const diyaIcon = "assets/png/diya_icon.png";
@@ -32,6 +31,19 @@ class AssetsPath {
   static const jumbleLandingBg = "assets/png/jumble_landing_background.png";
   static const jumbleLogo = "assets/png/jumble_logo.png";
   static const notePad = "assets/png/note_pad.png";
+
+  static const wRose = "assets/png/wRose.png";
+  static const hibiscus = "assets/png/hibiscus.png";
+  static const lotus = "assets/png/lotus.png";
+  static const rLily = "assets/png/rLily.png";
+  static const spring = "assets/png/spring.png";
+  static const neriuem = "assets/png/neriuem.png";
+  static const lavender = "assets/png/lavender.png";
+  static const rMari = "assets/png/rMari.png";
+  static const yMari = "assets/png/yMari.png";
+  static const wLily = "assets/png/wLily.png";
+  static const jasmine = "assets/png/jasmine.png";
+  static const rRose = "assets/png/rRose.png";
 }
 
 class GifPath {
