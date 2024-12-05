@@ -2,25 +2,29 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/registration/domain/repositories/registration_repository_impl.dart';
 import 'package:daiv/module/registration/presentation/bloc/registration_bloc.dart';
+import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/text_field_validators.dart';
 import 'package:date_format_field/date_format_field.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class RegistrationScreen extends StatefulWidget {
-  const RegistrationScreen({
-    super.key,
-  });
+  const RegistrationScreen({super.key, required this.args});
+
+  final RegistrationScreenArgs args;
 
   @override
   State<RegistrationScreen> createState() => _RegistrationScreenState();
@@ -84,18 +88,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 create: (context) => _bloc,
                 child: BlocListener<RegistrationBloc, RegistrationState>(
                   listener: (BuildContext context, RegistrationState state) {
-                    if (state is InitiateRegistration) {
-                      // _scrollToIndex(0);
-                    } else if (state is GenderState) {
-                      // _scrollToIndex(1);
-                    } else if (state is SelectDOBState) {
-                      // _scrollToIndex(2);
-                    } else if (state is AccountCreated) {
-                      // context.push(Routes.registrationCompleteScreen);
+                    if (state is AccountCreated) {
+                      context.push(Routes.homeScreen);
                     } else if (state is Error) {
-                      // CustomSnackBar(
-                      //         context: context, message: state.errorMessage)
-                      //     .showError();
+                      CustomSnackBar(
+                              context: context, message: state.errorMessage)
+                          .showError();
                     }
                   },
                   child: Padding(
@@ -185,7 +183,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                         addCalendar: false,
                                         type: DateFormatType.type2,
                                         decoration: InputDecoration(
-                                          hintText: ' DD/MM/YYYY',
+                                          hintText: 'DD/MM/YYYY',
                                           hintStyle: themeData
                                               .extension<
                                                   TextStyleThemeExtension>()!
@@ -317,8 +315,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                         const Spacer(),
                         CommonElevatedButton(
-                          onPressed: () {},
-                          label: 'Generate OTP',
+                          onPressed: () {
+                            _bloc.add(CreateAccount(
+                                name: _nameController.text,
+                                email: _emailController.text,
+                                gender: selectedGender.value.toUpperCase(),
+                                phoneNumber: widget.args.phoneNumber,
+                                dob: backendFormat.format(
+                                    frontendFormat.parse(selectDate.value)),
+                                languageCode: "en_US"));
+                          },
+                          label: 'Continue',
                           isDisable: false,
                         ),
                         20.hGap,

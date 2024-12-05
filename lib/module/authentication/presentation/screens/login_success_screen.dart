@@ -14,9 +14,11 @@ class LoginSuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Future.delayed(const Duration(seconds: 3)).then((onValue) {
-      context.push(
-        Routes.registrationScreen,
-      );
+      if (context.mounted) {
+        context.push(
+          Routes.homeScreen,
+        );
+      }
     });
     final theme = Theme.of(context);
     return CustomScaffold(
