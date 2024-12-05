@@ -29,4 +29,5 @@ class AssetsPath {
   static const loveIcon = "assets/png/love_icon.png";
   static const moneyIcon = "assets/png/money_icon.png";
   static const careerIcon = "assets/png/career_icon.png";
+  static const memoryGameLPGif = "assets/gif/memory_gif.gif";
 }

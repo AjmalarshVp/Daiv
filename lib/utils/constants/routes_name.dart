@@ -11,4 +11,7 @@ class Routes {
   static const astroDetailsScreen = '/astroDetailsScreen';
   static const sacredSolutionsScreen = '/sacredSolutionsScreen';
   static const talkToAstroleger = '/talkToAstrolegerScreen';
+  static const memoryGameLandingPage = '/memoryGameLandingPage';
+  static const memoryGameLevelsPage = '/memoryGameLevelsPage';
+  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
 }

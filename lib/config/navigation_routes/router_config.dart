@@ -4,6 +4,9 @@ import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.d
 import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
@@ -16,7 +19,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const TalkToAstrologerScreen(),
+      builder: (context, state) => const MemoryGameLevelScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
@@ -57,6 +60,18 @@ final router = GoRouter(
     GoRoute(
       path: Routes.talkToAstroleger,
       builder: (context, state) => const TalkToAstrologerScreen(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLandingPage,
+      builder: (context, state) => const MemoryGameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLevelsPage,
+      builder: (context, state) => const MemoryGameLevelsScreen(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLevelScreen,
+      builder: (context, state) => const MemoryGameLevelScreen(),
     ),
   ],
 );

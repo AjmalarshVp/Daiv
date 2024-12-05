@@ -123,4 +123,6 @@ class SvgIcons {
   static String sunsetIcon = "assets/svg/sunset.svg";
   static String moonriseIcon = "assets/svg/moonrise.svg";
   static String moonsetIcon = "assets/svg/moonset.svg";
+  static String levelUnlockIcon = "assets/svg/unlock_icon.svg";
+  static String levelLockIcon = "assets/svg/lock_icon.svg";
 }
