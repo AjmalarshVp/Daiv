@@ -10,7 +10,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../spinning_widget.dart';
+import '../widget/spinning_widget.dart';
 import '../widget/spinner_dialog.dart';
 
 class BhagyaChakraSpinner extends StatefulWidget {
