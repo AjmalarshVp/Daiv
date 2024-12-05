@@ -31,6 +31,7 @@ class AssetsPath {
   static const jumbleLandingBg = "assets/png/jumble_landing_background.png";
   static const jumbleLogo = "assets/png/jumble_logo.png";
   static const notePad = "assets/png/note_pad.png";
+  static const aarti = "assets/png/image.png";
 
   static const wRose = "assets/png/wRose.png";
   static const hibiscus = "assets/png/hibiscus.png";

@@ -59,11 +59,12 @@ ThemeData themeData = ThemeData(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          const Color(0xffCD9738).withOpacity(0.100),
-          const Color(0xffFFEAAE).withOpacity(0.75),
-          const Color(0xffF2CF66).withOpacity(0.39),
-          const Color(0xffAE6F29).withOpacity(0.10),
+          const Color(0xffCD9738).withOpacity(1.0),
+          const Color(0xffFFEAAE).withOpacity(1.0),
+          const Color(0xffF2CF66).withOpacity(1.0),
+          const Color(0xffAE6F29).withOpacity(1.0),
         ],
+        // stops: const [0.100, 0.75, 0.39, 0.0],
       ),
       outLineDisableBorderGradient: LinearGradient(
         begin: Alignment.topLeft,
