@@ -7,6 +7,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
@@ -64,6 +65,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.homeScreen,
       builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: Routes.mainTab,
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
