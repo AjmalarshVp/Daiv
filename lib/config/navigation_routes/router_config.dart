@@ -15,7 +15,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import '../../module/spinning_screen/presentation/screen/spin.dart';
+import '../../module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,

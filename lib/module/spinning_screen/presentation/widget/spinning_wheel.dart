@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:daiv/module/spinning_screen/presentation/widget/utils.dart';
 import 'package:flutter/material.dart';
-// import 'package:kbspinningwheel/src/utils.dart';
 
 /// Returns a widget which displays a rotating image.
 /// This widget can be interacted with with drag gestures and could be used as a "fortune wheel".

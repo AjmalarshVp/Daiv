@@ -10,7 +10,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../spin_cu.dart';
+import '../spinning_widget.dart';
 import '../widget/spinner_dialog.dart';
 
 class BhagyaChakraSpinner extends StatefulWidget {
@@ -60,9 +60,10 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
     _wheelController.reset();
     _wheelController.start();
 
-    final randomDuration = Random().nextInt(3) + 1;
+    final randomDuration = Random().nextInt(1) + 1;
+    print("..........seconds$randomDuration");
 
-    Timer(Duration(seconds: randomDuration), () {
+    Timer(Duration(seconds: 0), () {
       final stopIndex = Random().nextInt(petalTexts.length);
       _wheelController.stop(atIndex: stopIndex);
     });
@@ -128,7 +129,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                     Stack(
                       children: [
                         // The spinning wheel
-                        LuckyWheel(
+                        BhagyaChakraWheel(
                           controller: _wheelController,
                           onResult: (result) {
                             _result.value = result;

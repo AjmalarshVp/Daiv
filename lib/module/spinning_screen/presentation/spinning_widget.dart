@@ -8,16 +8,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 // import 'package:luckywheel/src/utils/wheel_debug.dart';
 import 'package:flutter/material.dart';
-// import 'package:luckywheel/src/utils/lucky_wheel_controller.dart';
-// import 'package:luckywheel/src/utils/wheel_debug.dart';
 class SpinningWidget extends StatefulWidget {
   const SpinningWidget({
-    Key? key,
+    super.key,
     required this.width,
     required this.height,
     required this.totalParts,
     this.initAngle,
-  }) : super(key: key);
+  });
 
   final double width;
   final double height;
@@ -257,13 +255,13 @@ class LuckyWheelController {
 
 
 
-class LuckyWheel extends StatelessWidget {
-  const LuckyWheel({
-    Key? key,
+class BhagyaChakraWheel extends StatelessWidget {
+  const BhagyaChakraWheel({
+    super.key,
     required this.controller,
     required this.onResult,
     this.child,
-  }) : super(key: key);
+  });
   final LuckyWheelController controller;
   final Function(int) onResult;
   final Widget? child;

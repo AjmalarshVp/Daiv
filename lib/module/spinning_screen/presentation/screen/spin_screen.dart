@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../widget/spinning_wheel.dart';
-// import 'package:kbspinningwheel/kbspinningwheel.dart';
 
 class SpinnerScreen extends StatelessWidget {
   @override
