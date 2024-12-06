@@ -16,4 +16,5 @@ class Routes {
   static const spinningScreen = '/spinningScreen';
   static const mudraHistoryScreen = '/mudraHistoryScreen';
   static const videoLandingPage = '/videoLandingPage';
+  static const songPlayerScreen = '/songPlayerScreen';
 }

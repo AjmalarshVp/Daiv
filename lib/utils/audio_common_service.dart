@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -14,21 +15,22 @@ class AudioPlayerService {
   AudioPlayerService._internal();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
-  late List<String> queue;
-  late String currentSong;
+  late List<Song> queue;
+  late Song currentSong;
   int songIndex = 0;
   final ValueNotifier<int> intStreamController = ValueNotifier<int>(0);
 
   // Play an audio file from the URL or Asset
-  Future<void> playAudio(List<String> allSong, int index) async {
+  Future<void> playAudio(List<Song> allSong, int index) async {
     queue = allSong;
     songIndex = index;
     try {
-      await _audioPlayer.setUrl(queue[index]); // Use setAsset for local files
+      await _audioPlayer
+          .setUrl(queue[index].songUrl); // Use setAsset for local files
       _audioPlayer.play();
       intStreamController.value = 0;
     } catch (e) {
-      debugPrint('Error playing audio: $e');
+      debugPrint('${queue[index].songUrl}Error playing audio: $e');
     }
     _audioPlayer.playerStateStream.listen((playerState) {
       if (playerState.processingState == ProcessingState.completed) {
@@ -79,16 +81,16 @@ class AudioPlayerService {
     }
   }
 
-  // addNextToQueue(String song) {
-  //   int index = queue.indexWhere((element) => element.id == song.id);
-  //   if (index == -1) {
-  //     queue.insert(1, song);
-  //   } else {
-  //     Song temp = queue[index];
-  //     queue.removeAt(index);
-  //     queue.insert(1, temp);
-  //   }
-  // }
+  addNextToQueue(Song song) {
+    int index = queue.indexWhere((element) => element.id == song.id);
+    if (index == -1) {
+      queue.insert(1, song);
+    } else {
+      Song temp = queue[index];
+      queue.removeAt(index);
+      queue.insert(1, temp);
+    }
+  }
 
   // Get the current playback position
   Stream<Duration> get positionStream => _audioPlayer.positionStream;

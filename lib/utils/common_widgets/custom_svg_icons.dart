@@ -120,4 +120,6 @@ class SvgIcons {
   static String lockIcon = "assets/svg/lock_icon.svg";
   static String thumbIcon = "assets/svg/thumb_icon.svg";
   static String notificationIcon = "assets/svg/notification_icon.svg";
+  static String forwardIcon = "assets/svg/forward_button.svg";
+  static String backWardIcon = "assets/svg/backward_button.svg";
 }
