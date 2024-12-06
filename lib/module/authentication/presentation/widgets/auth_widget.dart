@@ -69,10 +69,10 @@ class _AuthWidgetState extends State<AuthWidget> {
                     gradient: (value != 0)
                         ? LinearGradient(
                             colors: [
-                              Color(0xffAE6F29).withOpacity(0.10),
-                              Color(0xffF2CF66).withOpacity(0.39),
-                              Color(0xffFFEAAE).withOpacity(0.75),
-                              Color(0xffCD9738).withOpacity(0.100),
+                              const Color(0xffAE6F29).withOpacity(0.10),
+                              const Color(0xffF2CF66).withOpacity(0.39),
+                              const Color(0xffFFEAAE).withOpacity(0.75),
+                              const Color(0xffCD9738).withOpacity(0.100),
                             ],
                           )
                         : null,
@@ -201,9 +201,9 @@ class _AuthWidgetState extends State<AuthWidget> {
           },
         ),
         100.hGap,
-        TextWidget(
+        const TextWidget(
           textContent: '-Or Login with-',
-          tStyle: const TextStyle(
+          tStyle: TextStyle(
               color: Color(0xff8D8E9F),
               fontSize: 12,
               fontWeight: FontWeight.w400),

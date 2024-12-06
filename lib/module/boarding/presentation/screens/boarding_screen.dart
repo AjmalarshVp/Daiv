@@ -117,7 +117,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
             alignment: Alignment.bottomCenter,
             child: ClipRRect(
                 child: BackdropFilter(
-              filter: new ImageFilter.blur(
+              filter: ImageFilter.blur(
                   sigmaX: 10.0, sigmaY: 10.0, tileMode: TileMode.mirror),
               child: Container(
                 height: 250,
@@ -273,6 +273,7 @@ class OnboardingPage extends StatelessWidget {
   final String title;
 
   const OnboardingPage({
+    super.key,
     required this.image,
     required this.title,
   });
@@ -293,6 +294,8 @@ class OnboardingPage extends StatelessWidget {
 }
 
 class NextScreen extends StatelessWidget {
+  const NextScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return const Scaffold(

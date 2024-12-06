@@ -261,7 +261,8 @@ class SpinnerDialogBox {
                   height: 40,
                   width: 135.w,
                   label: 'Mudra History',
-                  labelTStyle: TextStyle(color: Colors.white, fontSize: 14),
+                  labelTStyle:
+                      const TextStyle(color: Colors.white, fontSize: 14),
                 ),
                 10.hGap,
               ],

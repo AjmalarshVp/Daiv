@@ -51,7 +51,7 @@ class CommunityDetailsScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         itemCount: 5, // Number of cards to display
         itemBuilder: (context, index) {
-          return CommunityCard();
+          return const CommunityCard();
         },
       ),
     );
@@ -212,9 +212,9 @@ class CommunityDetailsScreen extends StatelessWidget {
 //   }
 // }
 
-
-
 class CommunityCard extends StatelessWidget {
+  const CommunityCard({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -252,7 +252,8 @@ class CommunityCard extends StatelessWidget {
                     filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
                     child: Container(
                       height: 60,
-                      color: Colors.white.withOpacity(0.3), // Glass effect color
+                      color:
+                          Colors.white.withOpacity(0.3), // Glass effect color
                     ),
                   ),
                 ),
@@ -261,8 +262,8 @@ class CommunityCard extends StatelessWidget {
           ),
 
           // Content below the curved section
-          Padding(
-            padding: const EdgeInsets.all(16.0),
+          const Padding(
+            padding: EdgeInsets.all(16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -270,25 +271,24 @@ class CommunityCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Uploaded on 24/10/2024',
                       style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                     Row(
                       children: [
-                        const Icon(Icons.emoji_emotions_outlined,
+                        Icon(Icons.emoji_emotions_outlined,
                             color: Colors.black),
-                        const SizedBox(width: 4),
-                        const Text('12k',
-                            style: TextStyle(color: Colors.black)),
-                        const SizedBox(width: 16),
-                        const Icon(Icons.share, color: Colors.black),
+                        SizedBox(width: 4),
+                        Text('12k', style: TextStyle(color: Colors.black)),
+                        SizedBox(width: 16),
+                        Icon(Icons.share, color: Colors.black),
                       ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                const Text(
+                SizedBox(height: 8),
+                Text(
                   'We are thrilled to invite you to join us for our Annual Diwali Festival at Sri Radha Krishna Temple on Saturday.',
                   style: TextStyle(fontSize: 14, height: 1.5),
                 ),
@@ -330,6 +330,3 @@ class CurvedGlassClipper extends CustomClipper<Path> {
     return true; // Ensures re-clipping on updates
   }
 }
-
-
-

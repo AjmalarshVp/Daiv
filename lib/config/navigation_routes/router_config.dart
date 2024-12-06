@@ -6,6 +6,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
@@ -23,7 +24,9 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const HomeScreen(),
+      // builder: (context, state) => const ShowCaseCreateTempleScreen(),
+      builder: (context, state) => const MediaLandingPage(),
+      // builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -87,15 +90,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.spinningScreen,
-      builder: (context, state) => BhagyaChakraSpinner(),
+      builder: (context, state) => const BhagyaChakraSpinner(),
     ),
     GoRoute(
       path: Routes.mudraHistoryScreen,
-      builder: (context, state) => MudraHistoryScreen(),
+      builder: (context, state) => const MudraHistoryScreen(),
     ),
     GoRoute(
       path: Routes.videoLandingPage,
       builder: (context, state) => const VideoLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.root,
+      builder: (context, state) => const MediaLandingPage(),
     ),
   ],
 );

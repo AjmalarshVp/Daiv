@@ -11,6 +11,6 @@ class VideoPlayerScreen extends StatefulWidget {
 class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   @override
   Widget build(BuildContext context) {
-    return CustomScaffold();
+    return const CustomScaffold();
   }
 }

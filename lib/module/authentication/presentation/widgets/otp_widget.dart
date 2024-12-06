@@ -190,13 +190,13 @@ class _OtpWidgetState extends State<OtpWidget> {
                     .regular12Grey!,
                 TextSpan(
                   children: <TextSpan>[
-                    TextSpan(
+                    const TextSpan(
                       text: 'Resend OTP in',
                     ),
                     TextSpan(
                       text: ' $zero$value ',
                     ),
-                    TextSpan(
+                    const TextSpan(
                       text: 'Sec',
                     ),
                   ],
