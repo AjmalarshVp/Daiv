@@ -10,50 +10,63 @@ class HomeScreenBannerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
-    return Container(
-      height: 220,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 110,
-                  width: size.width / 1.9,
-                  child: Column(
-                    children: [
-                      Text(
-                        "Discover divine grace by Exploring Temple ",
-                        style: theme
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium20!
-                            .copyWith(color: Colors.black, fontSize: 21),
+    return Stack(
+      children: [
+        Container(
+          height: 195,
+          child: Row(
+            // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 90,
+                      width: size.width / 1.5,
+                      child: Column(
+                        children: [
+                          Text(
+                            "Discover divine grace by Exploring Temple ",
+                            style: theme
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium20!
+                                .copyWith(color: Colors.black, fontSize: 21),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                    CommonElevatedButton(
+                      shadow: true,
+                      label: "Explore Now",
+                      width: 100,
+                      height: 42,
+                      labelTStyle: TextStyle(color: Colors.white, fontSize: 12),
+                    )
+                  ],
                 ),
-                CommonElevatedButton(
-                  shadow: true,
-                  label: "Explore Now",
-                  width: 100,
-                  height: 42,
-                  labelTStyle: TextStyle(color: Colors.white, fontSize: 12),
-                )
-              ],
-            ),
+              ),
+              // Expanded(
+              //   child:
+
+              // Image(
+              //     image: AssetImage(
+              //   AssetsPath.homeBanner,
+              // )),
+              // )
+            ],
           ),
-          const Expanded(
-            child: Image(
-                image: AssetImage(
+        ),
+        Positioned(
+            right: 0,
+            top: 30,
+            child: Image.asset(
               AssetsPath.homeBanner,
-            )),
-          )
-        ],
-      ),
+              height: 160,
+            ))
+      ],
     );
   }
 }

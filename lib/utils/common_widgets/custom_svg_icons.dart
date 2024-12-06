@@ -92,9 +92,9 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 }
 
 class SvgIcons {
-  static String layerIcon="assets/svg/layer.svg";
-  static String favIcon="assets/svg/favIcon.svg";
-  static String starIcon="assets/svg/star_iocnsvg.svg";
+  static String layerIcon = "assets/svg/layer.svg";
+  static String favIcon = "assets/svg/favIcon.svg";
+  static String starIcon = "assets/svg/star_iocnsvg.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
@@ -125,4 +125,28 @@ class SvgIcons {
   static String moonsetIcon = "assets/svg/moonset.svg";
   static String levelUnlockIcon = "assets/svg/unlock_icon.svg";
   static String levelLockIcon = "assets/svg/lock_icon.svg";
+  static String playVideoIcon = "assets/svg/play_icon.svg";
+  static String pauseVideoIcon = "assets/svg/pause_icon.svg";
+  static String happyEmojiIcon = "assets/svg/emoji-happy.svg";
+  static String shareIcon = "assets/svg/share_icon.svg";
+  static String wideIcon = "assets/svg/wide_icon.svg";
+  static String astroIcon = "assets/svg/astro.svg";
+  static String homeIcon = "assets/svg/home_icon.svg";
+  static String samajIocn = "assets/svg/samaj.svg";
+  static String sevaIcon = "assets/svg/seva_icon.svg";
+  static String shanIocn = "assets/svg/shan.svg";
+  static String storeIcon = "assets/svg/store_icon.svg";
+  static String clockIcon = "assets/svg/clock_icon.svg";
+  static String closeCircleIcon = "assets/svg/close_circle_icon.svg";
+  static String unlockIcon = "assets/svg/unlock_icon.svg";
+  static String lockIcon = "assets/svg/lock_icon.svg";
+  static String thumbIcon = "assets/svg/thumb_icon.svg";
+  static String notificationIcon = "assets/svg/notification_icon.svg";
+  static String menuThreeDot = "assets/svg/three_dot_menu.svg";
+  static String categoryIcon = "assets/svg/category_icon.svg";
+  static String backIcon = "assets/svg/back_icon.svg";
+  static String heartIcon = "assets/svg/heart_icon.svg";
+  static String favFilledIcon = "assets/svg/heart_icon.svg";
+  static String backward10Second = "assets/svg/backward_10_seconds.svg";
+  static String foreward10Second = "assets/svg/foreward_10_econds.svg";
 }

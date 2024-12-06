@@ -53,6 +53,10 @@ dependencies:
   just_audio: ^0.9.41
   image_picker: ^1.1.2
   image_cropper: ^8.0.2
+  flutter_reaction_button: ^3.0.0+3
+  lottie: ^3.1.2
+  video_player: ^2.9.2
+  flutter_xlider: ^3.5.0
   table_calendar: ^3.0.6
   flutter_chat_bubble: ^2.0.2
   gif: ^2.3.0
@@ -84,9 +88,10 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/
     - assets/png/
     - assets/svg/
+    - assets/lottie/
+    - assets/images/
     - assets/gif/
 
   # An image asset can refer to one or more resolution-specific "variants", see

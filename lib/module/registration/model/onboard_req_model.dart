@@ -4,9 +4,10 @@ class OnboardReqModel {
   final String email;
   final String dob;
   final String countryCode;
+  final String languageCode;
   final String phoneNumber;
   final String? platform;
-  // final String? inviteCode;
+  final String? inviteCode;
   final String? deviceId;
 
   OnboardReqModel({
@@ -15,9 +16,10 @@ class OnboardReqModel {
     required this.email,
     required this.dob,
     required this.countryCode,
+    required this.languageCode,
     required this.phoneNumber,
     this.platform,
-    // this.inviteCode,
+    this.inviteCode,
     this.deviceId,
   });
 
@@ -30,6 +32,7 @@ class OnboardReqModel {
         "phoneNumber": phoneNumber,
         "platform": platform ?? 'NONE',
         "deviceAdId": deviceId ?? '',
-        // "inviteCode": (inviteCode?.isEmpty ?? true) ? null : inviteCode,
+        "languageCode": languageCode,
+        "inviteCode": inviteCode,
       };
 }

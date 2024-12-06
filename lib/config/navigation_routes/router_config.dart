@@ -4,21 +4,56 @@ import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.d
 import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
+import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
+import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
+import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
+import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
+import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
+      builder: (context, state) => const SplashScreen(),
+    ),
+    GoRoute(
+      path: Routes.walkThroughScreen,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
       builder: (context, state) => const MemoryGameLevelScreen(),
     ),
     GoRoute(
@@ -31,11 +66,21 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.registrationScreen,
-      builder: (context, state) => const RegistrationScreen(),
+      builder: (context, state) => RegistrationScreen(
+        args: state.extra as RegistrationScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.splashLanguageScreen,
       builder: (context, state) => const SplashLanguageScreen(),
+    ),
+    GoRoute(
+      path: Routes.homeScreen,
+      builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: Routes.mainTab,
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -72,6 +117,54 @@ final router = GoRouter(
     GoRoute(
       path: Routes.memoryGameLevelScreen,
       builder: (context, state) => const MemoryGameLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.quizLandingPage,
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const QuizScreen(),
+    ),
+    GoRoute(
+      path: Routes.gameLandingPage,
+      builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLevelScreen,
+      builder: (context, state) => const JumbleLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleGameScreen,
+      builder: (context, state) => const JumbleGameScreen(),
+    ),
+    GoRoute(
+      path: Routes.spinningScreen,
+      builder: (context, state) => BhagyaChakraSpinner(),
+    ),
+    GoRoute(
+      path: Routes.mudraHistoryScreen,
+      builder: (context, state) => MudraHistoryScreen(),
+    ),
+    GoRoute(
+      path: Routes.videoLandingPage,
+      builder: (context, state) => const VideoLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.videoPlayerScreen,
+      builder: (context, state) => VideoPlayerScreen(
+        videoArguments: state.extra as VideoArguments,
+      ),
+    ),
+    GoRoute(
+      path: Routes.categoryVideo,
+      builder: (context, state) => CategoryVideo(
+        name: state.extra as String,
+      ),
     ),
   ],
 );
