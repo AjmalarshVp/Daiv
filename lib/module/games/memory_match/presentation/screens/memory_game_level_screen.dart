@@ -1,9 +1,12 @@
 import 'dart:math';
 
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class MemoryGameLevelScreen extends StatefulWidget {
@@ -31,7 +34,7 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
   }
 
   void _initializeGame() {
-    _cardData = List<String>.generate(8, (index) => '🦄${index + 1}');
+    _cardData = List<String>.generate(3, (index) => '🦄${index + 1}');
     _cardData = [..._cardData, ..._cardData]; // duplication is happening here
     _cardData.shuffle(Random());
     _cardFlipped = List<bool>.filled(_cardData.length, false);
@@ -83,65 +86,133 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Memory Match Game'),
-        centerTitle: true,
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: 'Level 1',
+        action: [
+          Icon(Icons.access_time_outlined),
+          5.wGap,
+          Text('00:30'),
+          10.wGap,
+        ],
       ),
-      body: GridView.builder(
-        padding: const EdgeInsets.all(16),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 4,
-          crossAxisSpacing: 8,
-          mainAxisSpacing: 8,
-        ),
-        itemCount: _cardData.length,
-        itemBuilder: (context, index) {
-          return GestureDetector(
-            onTap: () => _onCardTapped(index),
-            child: _buildCard(index),
-          );
-        },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          setState(() {
-            _initializeGame();
-          });
-        },
-        child: const Icon(Icons.refresh, color: Colors.white),
+      body: Stack(
+        children: [
+          Image.asset(
+            AssetsPath.signUpCover,
+            fit: BoxFit.cover,
+            width: double.maxFinite,
+            height: size.height,
+          ),
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                5.hGap,
+                Container (
+                  margin: const EdgeInsets.only(left: 10),
+                  width: 60,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF000000).withOpacity(0.14),
+                          blurRadius: 3,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 5),
+                        ),
+                      ]),
+                  padding: EdgeInsets.all(12),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '${_cardMatched.where((isMatched) => isMatched).length ~/ 2} / ${_cardData.length ~/ 2}',
+                    style: style.bold14,
+                  ),
+                ),
+                10.hGap,
+                Expanded(
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.all(16),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 8,
+                      mainAxisSpacing: 8,
+                    ),
+                    itemCount: _cardData.length,
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () => _onCardTapped(index),
+                        child: _buildCard(index),
+                      );
+                    },
+                  ),
+                ),
+                10.hGap,
+                Container(
+                  width: double.maxFinite,
+                  alignment: Alignment.center,
+                  height: 50,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF3F1EB),
+                  ),
+                  child: Text(
+                    'Pair the deities with their vahanas!',
+                    style: style.bold18,
+                  ),
+                ),
+                20.hGap,
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildCard(int index) {
     if (_cardMatched[index]) {
-      return Container(
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Colors.green,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          _cardData[index],
-          style: const TextStyle(fontSize: 24, color: Colors.white),
-        ),
-      );
+      // Its the code for matched pieces.
+      // return Container(
+      //   alignment: Alignment.center,
+      //   decoration: BoxDecoration(
+      //     color: Colors.green,
+      //     borderRadius: BorderRadius.circular(8),
+      //     // border: Border.all(
+      //     //   color: themeData.primaryColor,
+      //     //   width: 1,
+      //     // ),
+      //   ),
+      //   child: Text(
+      //     _cardData[index],
+      //     style: const TextStyle(fontSize: 24, color: Colors.black),
+      //   ),
+      // );
+      return SizedBox.shrink();
     }
-
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: _cardFlipped[index] ? Colors.blue : Colors.grey,
+        color:
+            _cardFlipped[index] ? Colors.transparent : themeData.primaryColor,
         borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: themeData.primaryColor,
+          width: 1,
+        ),
       ),
       child: _cardFlipped[index]
           ? Text(
               _cardData[index],
-              style: const TextStyle(fontSize: 24, color: Colors.white),
+              style: const TextStyle(fontSize: 24, color: Colors.black),
             )
-          : const Icon(Icons.help, color: Colors.white, size: 32),
+          : null,
     );
   }
 }
