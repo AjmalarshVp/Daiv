@@ -22,10 +22,10 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   final tabs = ['Yesterday', 'Today', 'Tomorrow'];
 
   List<AstroDetailsModel> astroDetails = [
-    AstroDetailsModel(name: 'Health', value: 68, image: AssetsPath.health),
-    AstroDetailsModel(name: 'Money', value: 72, image: AssetsPath.moneyIcon),
-    AstroDetailsModel(name: 'Love', value: 32, image: AssetsPath.loveIcon),
-    AstroDetailsModel(name: 'Career', value: 59, image: AssetsPath.careerIcon),
+    AstroDetailsModel(name: 'Health', value: 68, image: GifPath.health),
+    AstroDetailsModel(name: 'Money', value: 72, image: GifPath.moneyIcon),
+    AstroDetailsModel(name: 'Love', value: 32, image: GifPath.loveIcon),
+    AstroDetailsModel(name: 'Career', value: 59, image: GifPath.careerIcon),
   ];
 
   AstroDetailsModel? currAstroDetail;
@@ -421,7 +421,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                             children: [
                                               Text('${currAstroDetail?.name}'),
                                               10.hGap,
-                                              Image.asset(currAstroDetail?.image ?? ''),
+                                              Image.asset(
+                                                  currAstroDetail?.image ?? ''),
                                             ],
                                           ),
                                         ),
@@ -759,7 +760,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                             children: [
                                               Text('${currAstroDetail?.name}'),
                                               10.hGap,
-                                              Image.asset(AssetsPath.heartIcon),
+                                              Image.asset(GifPath.heartIcon),
                                             ],
                                           ),
                                         ),
@@ -1097,7 +1098,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                             children: [
                                               Text('${currAstroDetail?.name}'),
                                               10.hGap,
-                                              Image.asset(AssetsPath.heartIcon),
+                                              Image.asset(GifPath.heartIcon),
                                             ],
                                           ),
                                         ),

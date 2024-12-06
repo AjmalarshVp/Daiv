@@ -390,7 +390,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           Row(
                                             children: [
                                               Image.asset(
-                                                AssetsPath.chakraImage,
+                                                GifPath.chakraImage,
                                                 height: 25,
                                                 fit: BoxFit.cover,
                                                 width: 25,
@@ -442,7 +442,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           Row(
                                             children: [
                                               Image.asset(
-                                                AssetsPath.tarotCard,
+                                                GifPath.tarotCard,
                                                 height: 25,
                                                 fit: BoxFit.cover,
                                                 width: 25,
@@ -1290,7 +1290,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       image: DecorationImage(
                                         fit: BoxFit.cover,
                                         image:
-                                            AssetImage(AssetsPath.selectedDate),
+                                            AssetImage(GifPath.selectedDate),
                                       ),
                                     ),
                                     selectedDecoration: BoxDecoration(

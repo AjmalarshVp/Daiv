@@ -40,7 +40,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                 children: [
                   Gif(
                     image: AssetImage(
-                      AssetsPath.memoryGameLPGif,
+                      GifPath.memoryGameLPGif,
                     ),
                     fit: BoxFit.cover,
                     autostart: Autostart.loop,

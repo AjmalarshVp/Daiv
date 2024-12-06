@@ -37,7 +37,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MemoryGameLevelScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -54,7 +54,6 @@ final router = GoRouter(
     GoRoute(
       path: Routes.jumbleLandingScreen,
       builder: (context, state) => const JumbleLandingScreen(),
-      builder: (context, state) => const MemoryGameLevelScreen(),
     ),
     GoRoute(
       path: Routes.authenticationScreen,

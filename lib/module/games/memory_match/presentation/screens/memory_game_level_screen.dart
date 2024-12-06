@@ -1,8 +1,8 @@
+import 'dart:async';
 import 'dart:math';
-
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
-import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
+import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -41,10 +41,30 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
     _cardMatched = List<bool>.filled(_cardData.length, false);
     _firstSelectedIndex = null;
     _secondSelectedIndex = null;
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _remainingTime = 30;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() {
+        _remainingTime--;
+      });
+
+      if (_remainingTime <= 0) {
+        _timer.cancel();
+        // _showLoseDialog();
+        GameDialogBox.showFailureDialog(context,
+            buttonName: 'Try again!', desc: 'Try again, make it count!');
+      }
+    });
   }
 
   void _onCardTapped(int index) {
-    if (_isBusy || _cardFlipped[index] || _cardMatched[index]) return;
+    if (_isBusy ||
+        _cardFlipped[index] ||
+        _cardMatched[index] ||
+        _remainingTime <= 0) return;
 
     setState(() {
       _cardFlipped[index] = true;
@@ -82,7 +102,12 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
 
     _firstSelectedIndex = null;
     _secondSelectedIndex = null;
+
+    isGameComplete();
   }
+
+  late Timer _timer;
+  int _remainingTime = 30; // Countdown timer starts at 30 seconds
 
   @override
   Widget build(BuildContext context) {
@@ -93,9 +118,9 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
       appBar: CustomAppBar(
         title: 'Level 1',
         action: [
-          Icon(Icons.access_time_outlined),
+          const Icon(Icons.access_time_outlined),
           5.wGap,
-          Text('00:30'),
+          Text('00 : ${_remainingTime.toString().padLeft(2, '0')}'),
           10.wGap,
         ],
       ),
@@ -112,21 +137,22 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 5.hGap,
-                Container (
+                Container(
                   margin: const EdgeInsets.only(left: 10),
                   width: 60,
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF000000).withOpacity(0.14),
-                          blurRadius: 3,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 5),
-                        ),
-                      ]),
-                  padding: EdgeInsets.all(12),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withOpacity(0.14),
+                        blurRadius: 3,
+                        spreadRadius: 1,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(12),
                   alignment: Alignment.center,
                   child: Text(
                     '${_cardMatched.where((isMatched) => isMatched).length ~/ 2} / ${_cardData.length ~/ 2}',
@@ -214,5 +240,21 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
             )
           : null,
     );
+  }
+
+  bool isGameComplete() {
+    final completed =
+        _cardMatched.where((isMatched) => isMatched).length ~/ 2 ==
+            (_cardData.length ~/ 2);
+    if (completed) {
+      _timer.cancel(); // Stop the timer
+      // _showWinDialog();
+      GameDialogBox.showWohDialog(
+        context,
+        desc: 'Congratulations Level Up',
+        buttonName: 'Level 2',
+      );
+    }
+    return completed;
   }
 }
