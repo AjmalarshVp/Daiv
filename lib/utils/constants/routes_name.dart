@@ -1,3 +1,5 @@
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/media_lp.dart';
+
 class Routes {
   static const root = '/';
   static const splashScreen = '/splashScreen';
@@ -16,4 +18,12 @@ class Routes {
   static const spinningScreen = '/spinningScreen';
   static const mudraHistoryScreen = '/mudraHistoryScreen';
   static const videoLandingPage = '/videoLandingPage';
+  static const astroLandingScreen = '/astroLandingScreen';
+  static const astroDetailsScreen = '/astroDetailsScreen';
+  static const sacredSolutionsScreen = '/sacredSolutionsScreen';
+  static const talkToAstroleger = '/talkToAstrolegerScreen';
+  static const memoryGameLandingPage = '/memoryGameLandingPage';
+  static const memoryGameLevelsPage = '/memoryGameLevelsPage';
+  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const mediaLandingPage = '/mediaLandingPage';
 }

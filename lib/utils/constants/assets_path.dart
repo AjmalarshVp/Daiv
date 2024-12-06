@@ -64,4 +64,13 @@ class GifPath {
   static const sad = 'assets/gif/sad.gif';
   static const happy = 'assets/gif/happy.gif';
   static const wordWinWord = 'assets/gif/words_win_word.gif';
+  static const chakraImage = "assets/png/chakra_image.png";
+  static const tarotCard = "assets/png/tarot_card.png";
+  static const selectedDate = "assets/png/selected_date.png";
+  static const heartIcon = "assets/png/health_icon.png";
+  static const health = "assets/png/health_icon.png";
+  static const loveIcon = "assets/png/love_icon.png";
+  static const moneyIcon = "assets/png/money_icon.png";
+  static const careerIcon = "assets/png/career_icon.png";
+  static const memoryGameLPGif = "assets/gif/memory_gif.gif";
 }

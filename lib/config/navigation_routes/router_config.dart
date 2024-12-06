@@ -1,3 +1,7 @@
+import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
@@ -5,6 +9,9 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
@@ -24,9 +31,9 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      // builder: (context, state) => const ShowCaseCreateTempleScreen(),
+      // builder: (context, state) => const MemoryGameLevelScreen(),
       builder: (context, state) => const MediaLandingPage(),
-      // builder: (context, state) => const HomeScreen(),
+      //builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -65,43 +72,35 @@ final router = GoRouter(
       builder: (context, state) => const TempleScreen(),
     ),
     GoRoute(
-      path: Routes.quizLandingPage,
-      builder: (context, state) => const QuizLandingPage(),
+      path: Routes.astroLandingScreen,
+      builder: (context, state) => const AstroLandingScreen(),
     ),
     GoRoute(
-      path: Routes.quizScreen,
-      builder: (context, state) => const QuizScreen(),
+      path: Routes.astroDetailsScreen,
+      builder: (context, state) => const AstroDetailsScreen(),
     ),
     GoRoute(
-      path: Routes.gameLandingPage,
-      builder: (context, state) => const GameLandingPage(),
+      path: Routes.sacredSolutionsScreen,
+      builder: (context, state) => const SacredSolutionsScreen(),
     ),
     GoRoute(
-      path: Routes.jumbleLandingScreen,
-      builder: (context, state) => const JumbleLandingScreen(),
+      path: Routes.talkToAstroleger,
+      builder: (context, state) => const TalkToAstrologerScreen(),
     ),
     GoRoute(
-      path: Routes.jumbleLevelScreen,
-      builder: (context, state) => const JumbleLevelScreen(),
+      path: Routes.memoryGameLandingPage,
+      builder: (context, state) => const MemoryGameLandingPage(),
     ),
     GoRoute(
-      path: Routes.jumbleGameScreen,
-      builder: (context, state) => const JumbleGameScreen(),
+      path: Routes.memoryGameLevelsPage,
+      builder: (context, state) => const MemoryGameLevelsScreen(),
     ),
     GoRoute(
-      path: Routes.spinningScreen,
-      builder: (context, state) => const BhagyaChakraSpinner(),
+      path: Routes.memoryGameLevelScreen,
+      builder: (context, state) => const MemoryGameLevelScreen(),
     ),
     GoRoute(
-      path: Routes.mudraHistoryScreen,
-      builder: (context, state) => const MudraHistoryScreen(),
-    ),
-    GoRoute(
-      path: Routes.videoLandingPage,
-      builder: (context, state) => const VideoLandingPage(),
-    ),
-    GoRoute(
-      path: Routes.root,
+      path: Routes.mediaLandingPage,
       builder: (context, state) => const MediaLandingPage(),
     ),
   ],

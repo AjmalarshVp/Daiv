@@ -121,4 +121,23 @@ class SvgIcons {
   static String thumbIcon = "assets/svg/thumb_icon.svg";
   static String notificationIcon = "assets/svg/notification_icon.svg";
   static String god3 = "assets/svg/god3.svg";
+  // static String notificationIcon = "assets/svg/Notification.svg";
+  static String aquariusIcon = "assets/svg/aquarius_icon.svg";
+  static String ariesIcon = "assets/svg/aries_icon.svg";
+  static String cancerIcon = "assets/svg/cancer_icon.svg";
+  static String capricornIcon = "assets/svg/capricorn_icon.svg";
+  static String geminiIcon = "assets/svg/gemini_icon.svg";
+  static String leoIcon = "assets/svg/leo_icon.svg";
+  static String libraIcon = "assets/svg/libra_icon.svg";
+  static String piscesIcon = "assets/svg/pisces_icon.svg";
+  static String sagittariusIcon = "assets/svg/sagittarius_icon.svg";
+  static String scorpioIcon = "assets/svg/scorpio_icon.svg";
+  static String taurusIcon = "assets/svg/taurus_icon.svg";
+  static String virgoIcon = "assets/svg/virgo_icon.svg";
+  static String sunriseIcon = "assets/svg/sunrise.svg";
+  static String sunsetIcon = "assets/svg/sunset.svg";
+  static String moonriseIcon = "assets/svg/moonrise.svg";
+  static String moonsetIcon = "assets/svg/moonset.svg";
+  static String levelUnlockIcon = "assets/svg/unlock_icon.svg";
+  static String levelLockIcon = "assets/svg/lock_icon.svg";
 }
