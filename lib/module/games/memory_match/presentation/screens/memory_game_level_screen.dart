@@ -32,7 +32,7 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
 
   void _initializeGame() {
     _cardData = List<String>.generate(8, (index) => '🦄${index + 1}');
-    _cardData = [..._cardData, ..._cardData];
+    _cardData = [..._cardData, ..._cardData]; // duplication is happening here
     _cardData.shuffle(Random());
     _cardFlipped = List<bool>.filled(_cardData.length, false);
     _cardMatched = List<bool>.filled(_cardData.length, false);
@@ -48,37 +48,37 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
 
       if (_firstSelectedIndex == null) {
         _firstSelectedIndex = index;
+        debugPrint('first ind => $_firstSelectedIndex');
       } else {
         _secondSelectedIndex = index;
+        debugPrint('second ind => $_secondSelectedIndex');
         _checkForMatch();
       }
     });
   }
 
   void _checkForMatch() {
-    if (_firstSelectedIndex != null && _secondSelectedIndex != null) {
-      final firstIndex = _firstSelectedIndex!;
-      final secondIndex = _secondSelectedIndex!;
+    final firstIndex = _firstSelectedIndex!;
+    final secondIndex = _secondSelectedIndex!;
 
-      if (_cardData[firstIndex] == _cardData[secondIndex]) {
+    if (_cardData[firstIndex] == _cardData[secondIndex]) {
+      setState(() {
+        _cardMatched[firstIndex] = true;
+        _cardMatched[secondIndex] = true;
+      });
+    } else {
+      _isBusy = true;
+      Future.delayed(const Duration(seconds: 1), () {
         setState(() {
-          _cardMatched[firstIndex] = true;
-          _cardMatched[secondIndex] = true;
+          _cardFlipped[firstIndex] = false;
+          _cardFlipped[secondIndex] = false;
+          _isBusy = false;
         });
-      } else {
-        _isBusy = true;
-        Future.delayed(const Duration(seconds: 1), () {
-          setState(() {
-            _cardFlipped[firstIndex] = false;
-            _cardFlipped[secondIndex] = false;
-            _isBusy = false;
-          });
-        });
-      }
-
-      _firstSelectedIndex = null;
-      _secondSelectedIndex = null;
+      });
     }
+
+    _firstSelectedIndex = null;
+    _secondSelectedIndex = null;
   }
 
   @override
@@ -138,9 +138,9 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
       ),
       child: _cardFlipped[index]
           ? Text(
-        _cardData[index],
-        style: const TextStyle(fontSize: 24, color: Colors.white),
-      )
+              _cardData[index],
+              style: const TextStyle(fontSize: 24, color: Colors.white),
+            )
           : const Icon(Icons.help, color: Colors.white, size: 32),
     );
   }
