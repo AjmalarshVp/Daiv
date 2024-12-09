@@ -11,6 +11,8 @@ import '../widgets/dailymix_widget.dart';
 import '../widgets/music_list.dart';
 
 
+import '../../data/category.dart';
+
 class MusicLandingScreen extends StatefulWidget {
   const MusicLandingScreen({super.key});
 

@@ -57,12 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
+
+
+
   List<Song> parseSongs(String jsonString) {
     final List<dynamic> jsonList =
-        json.decode(jsonString); // Decode JSON string to a dynamic list
+        json.decode(jsonString);
     return jsonList
         .map((jsonItem) => Song.fromJson(jsonItem))
-        .toList(); // Map and convert to Song list
+        .toList();
   }
 
   @override

@@ -122,4 +122,10 @@ class SvgIcons {
   static String notificationIcon = "assets/svg/notification_icon.svg";
   static String forwardIcon = "assets/svg/forward_button.svg";
   static String backWardIcon = "assets/svg/backward_button.svg";
+  static String horizontalThreeDots = "assets/svg/three_dots_hor.svg";
+  static String repeatIcon = "assets/svg/repeate-music.svg";
+  static String shuffleIcon = "assets/svg/suffle_icon.svg";
+  static String pauseIcon = "assets/svg/pause_music_icon.svg";
+  static String forwardArrow = "assets/svg/forward_arrow.svg";
+  static String plusIcon = "assets/svg/plus_icon.svg";
 }

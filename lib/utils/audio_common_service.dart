@@ -3,6 +3,10 @@ import 'dart:async';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:rxdart/rxdart.dart';
+
+
+import '../module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 
 class AudioPlayerService {
   static final AudioPlayerService _instance = AudioPlayerService._internal();
@@ -92,6 +96,14 @@ class AudioPlayerService {
     }
   }
 
+
+  Stream<PositionData> get positionDataStream =>
+      Rx.combineLatest3<Duration, Duration, Duration?, PositionData>(
+          _audioPlayer.positionStream,
+          _audioPlayer.bufferedPositionStream,
+          _audioPlayer.durationStream,
+              (position, bufferedPosition, duration) => PositionData(
+              position, bufferedPosition, duration ?? Duration.zero));
   // Get the current playback position
   Stream<Duration> get positionStream => _audioPlayer.positionStream;
 
@@ -100,6 +112,10 @@ class AudioPlayerService {
 
   // Check if the audio is playing
   bool get isPlaying => _audioPlayer.playing;
+
+
+
+
 
   // Dispose of the audio player (optional if you want to clean it up)
   void dispose() {
