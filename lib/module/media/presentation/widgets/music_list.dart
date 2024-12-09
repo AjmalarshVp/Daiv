@@ -1,3 +1,4 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -85,10 +86,11 @@ class MusicList extends StatelessWidget {
               margin: EdgeInsets.only(bottom: 16.0),
             ),
             ListTile(
-              leading: SvgPicture.asset(
-                'assets/svg/queue.svg',
+              leading: CustomSvgIcons(
+
                 width: 24.0,
                 height: 24.0,
+                icon: SvgIcons.musicQueueIcon,
               ),
               title: Text('Add to Queue'),
               onTap: () {
@@ -97,10 +99,10 @@ class MusicList extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: SvgPicture.asset(
-                'assets/svg/heart.svg',
+              leading: CustomSvgIcons(
                 width: 24.0,
                 height: 24.0,
+                icon:SvgIcons.heart
               ),
               title: Text('Add to Favourites'),
               onTap: () {
@@ -109,10 +111,10 @@ class MusicList extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: SvgPicture.asset(
-                'assets/svg/share_icon.svg',
+              leading: CustomSvgIcons(
                 width: 24.0,
                 height: 24.0,
+                icon: SvgIcons.shareIcon,
               ),
               title: Text('Share'),
               onTap: () {
