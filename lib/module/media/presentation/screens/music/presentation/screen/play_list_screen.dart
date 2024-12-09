@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/mini_player_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -167,6 +168,11 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
           )
         ],
       ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: MiniPlayerWidget(),
+      ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked
     );
   }
 

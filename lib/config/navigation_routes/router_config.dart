@@ -8,6 +8,7 @@ import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
