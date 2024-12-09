@@ -4,6 +4,7 @@ import 'package:daiv/module/authentication/domain/auth_repository_impl.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/module/authentication/presentation/widgets/auth_widget.dart';
 import 'package:daiv/module/authentication/presentation/widgets/otp_widget.dart';
+import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -44,7 +45,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
     super.dispose();
   }
 
-  _triggerNewEvent(AuthEvent event, {bool isReverse = false}) {
+  void _triggerNewEvent(AuthEvent event, {bool isReverse = false}) {
     _bloc.add(event);
   }
 
@@ -144,11 +145,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             // context.go(Routes.mainTab);
                             context.push(Routes.loginSuccessScreen);
                           } else {
-                            context
-                                .push(Routes.loginSuccessScreen)
-                                .then((value) {
-                              _bloc.add(InitiateAuthEvent());
-                            });
+                            context.push(Routes.registrationScreen,
+                                extra: RegistrationScreenArgs(
+                                    phoneNumber: state.phoneNumber));
                           }
                         } else if (state is TryAgainState) {
                           // CustomSnackBar(

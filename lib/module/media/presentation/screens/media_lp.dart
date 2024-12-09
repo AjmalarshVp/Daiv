@@ -144,7 +144,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                 ),
 
                 10.hGap,
-                Container(
+                SizedBox(
                   height: 400,
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
@@ -157,42 +157,42 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,
                           songname: "Ragas to start your Day",
                           artist: "Artist: Aarav Nair",
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         DailyMixButtonCard(
                           onPressed: () {},
                           thumbnail: AssetsPath.god3,

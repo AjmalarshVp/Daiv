@@ -1,8 +1,6 @@
 import 'dart:ui';
 
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_reaction_button/flutter_reaction_button.dart';
 
 class CommunityDetailsScreen extends StatelessWidget {
   const CommunityDetailsScreen({super.key});

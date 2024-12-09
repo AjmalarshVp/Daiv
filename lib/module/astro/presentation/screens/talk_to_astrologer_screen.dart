@@ -46,15 +46,16 @@ class TalkToAstrologerScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ChatBubble(
-                              clipper:
-                                  ChatBubbleClipper1(type: BubbleType.sendBubble),
+                              clipper: ChatBubbleClipper1(
+                                  type: BubbleType.sendBubble),
                               alignment: Alignment.topRight,
                               // margin: const EdgeInsets.only(top: 20),
                               backGroundColor: Colors.white,
                               shadowColor: Colors.yellow,
                               child: Container(
                                 constraints: BoxConstraints(
-                                  maxWidth: MediaQuery.of(context).size.width * 0.7,
+                                  maxWidth:
+                                      MediaQuery.of(context).size.width * 0.7,
                                 ),
                                 child: Column(
                                   children: [
@@ -99,13 +100,14 @@ class TalkToAstrologerScreen extends StatelessWidget {
                               ),
                             ),
                             ChatBubble(
-                              clipper:
-                              ChatBubbleClipper1(type: BubbleType.receiverBubble),
+                              clipper: ChatBubbleClipper1(
+                                  type: BubbleType.receiverBubble),
                               alignment: Alignment.topRight,
                               backGroundColor: Colors.white,
                               child: Container(
                                 constraints: BoxConstraints(
-                                  maxWidth: MediaQuery.of(context).size.width * 0.7,
+                                  maxWidth:
+                                      MediaQuery.of(context).size.width * 0.7,
                                 ),
                                 child: Column(
                                   children: [
@@ -140,11 +142,10 @@ class TalkToAstrologerScreen extends StatelessWidget {
     );
   }
 
-
   Widget _buildInputField() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      margin: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
         color: Colors.white,
@@ -161,30 +162,27 @@ class TalkToAstrologerScreen extends StatelessWidget {
                 ),
                 fillColor: Colors.grey[200],
                 filled: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               ),
             ),
           ),
           const SizedBox(width: 8),
           GestureDetector(
-            onTap: () {
-
-            },
+            onTap: () {},
             child: Container(
-              padding: EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.orange,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    spreadRadius: 1,
-                    blurRadius: 1,
-                    offset: Offset(0, 3)
-                  )
-                ]
-              ),
-              child: Icon(Icons.send, color: Colors.white),
+                  color: Colors.orange,
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: const [
+                    BoxShadow(
+                        color: Colors.black26,
+                        spreadRadius: 1,
+                        blurRadius: 1,
+                        offset: Offset(0, 3))
+                  ]),
+              child: const Icon(Icons.send, color: Colors.white),
             ),
           ),
         ],

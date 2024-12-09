@@ -11,7 +11,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget({super.key, required this.triggerEvent});
-  final Function(AuthEvent event) triggerEvent;
+  final void Function(AuthEvent event) triggerEvent;
 
   @override
   State<AuthWidget> createState() => _AuthWidgetState();
@@ -57,7 +57,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                 fontWeight: FontWeight.w400),
           ),
         ),
-        (MediaQuery.of(context).size.height * 0.01).hGap,
+        10.hGap,
         ValueListenableBuilder(
           valueListenable: effect,
           builder: (BuildContext context, value, Widget? child) {
@@ -178,7 +178,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     ),
                   ),
                 ),
-                (MediaQuery.of(context).size.height * 0.03).hGap,
+                20.hGap,
                 CommonElevatedButton(
                   onPressed: () {
                     if (_controller.text.length < 10) {

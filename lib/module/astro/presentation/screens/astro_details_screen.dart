@@ -441,7 +441,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                         label: 'S',
                                         bgColor: Colors.white,
                                         shadow: true,
-                                        buttonWidget: Padding(
+                                        buttonWidget: const Padding(
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 15),
                                           child: Row(
@@ -779,7 +779,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                         label: 'S',
                                         bgColor: Colors.white,
                                         shadow: true,
-                                        buttonWidget: Padding(
+                                        buttonWidget: const Padding(
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 15),
                                           child: Row(
@@ -1117,7 +1117,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                         label: 'S',
                                         bgColor: Colors.white,
                                         shadow: true,
-                                        buttonWidget: Padding(
+                                        buttonWidget: const Padding(
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 15),
                                           child: Row(

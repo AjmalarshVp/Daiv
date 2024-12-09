@@ -104,7 +104,7 @@ class _DailyMixButtonCardState extends State<DailyMixButtonCard> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 10),
+                        const SizedBox(width: 10),
                         // Song name and artist
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +124,7 @@ class _DailyMixButtonCardState extends State<DailyMixButtonCard> {
                                 ),
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                                 height:
                                     5), // Added spacing between song name and artist
                             // Artist name with overflow handling

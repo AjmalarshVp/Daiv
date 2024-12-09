@@ -1,11 +1,12 @@
-import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/media_lp.dart';
-
 class Routes {
   static const root = '/';
   static const splashScreen = '/splashScreen';
+  static const walkThroughScreen = '/walkThroughScreen';
   static const authenticationScreen = '/authenticationScreen';
   static const loginSuccessScreen = '/loginSuccessScreen';
   static const registrationScreen = '/registrationScreen';
+  static const homeScreen = '/homeScreen';
+  static const mainTab = '/mainTab';
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
@@ -26,4 +27,6 @@ class Routes {
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
   static const memoryGameLevelScreen = '/memoryGameLevelScreen';
   static const mediaLandingPage = '/mediaLandingPage';
+  static const categoryVideo = '/categoryVideo';
+  static const videoPlayerScreen = '/videoPlayerScreen';
 }
