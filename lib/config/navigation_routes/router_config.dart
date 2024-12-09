@@ -129,12 +129,16 @@ final router = GoRouter(
       builder: (context, state) => MudraHistoryScreen(),
     ),
     GoRoute(
+      path: Routes.videoLandingPage,
+      builder: (context, state) => const VideoLandingPage(),
+    ),
+    GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
               songs: state.extra as SongPLayerArguments,
             )),
     GoRoute(
-      path: Routes.videoLandingPage,
+      path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
         videoArguments: state.extra as VideoArguments,
       ),
