@@ -39,7 +39,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Gif(
-                    image: AssetImage(
+                    image: const AssetImage(
                       GifPath.memoryGameLPGif,
                     ),
                     fit: BoxFit.cover,

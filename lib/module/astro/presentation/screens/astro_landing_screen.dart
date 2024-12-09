@@ -529,7 +529,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               borderRadius:
                                                   BorderRadius.circular(15),
                                               gradient: LinearGradient(
-                                                stops: [-6, 6],
+                                                stops: const [-6, 6],
                                                 begin: Alignment.topLeft,
                                                 end: Alignment.bottomRight,
                                                 colors: [
@@ -572,7 +572,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               borderRadius:
                                                   BorderRadius.circular(15),
                                               gradient: LinearGradient(
-                                                stops: [-6, 6],
+                                                stops: const [-6, 6],
                                                 begin: Alignment.topLeft,
                                                 end: Alignment.bottomRight,
                                                 colors: [
@@ -762,7 +762,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               10.hGap,
                               Container(
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   color: Colors.white,
@@ -788,7 +788,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       children: [
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -837,7 +837,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         10.wGap,
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -891,7 +891,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               10.hGap,
                               Container(
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   color: Colors.white,
@@ -917,7 +917,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       children: [
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -966,7 +966,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         10.wGap,
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1020,15 +1020,15 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               10.hGap,
                               Container(
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   gradient: LinearGradient(
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      Color(0xFF63FF14).withOpacity(0.2),
-                                      Color(0xFFFFFFFF).withOpacity(0.2),
+                                      const Color(0xFF63FF14).withOpacity(0.2),
+                                      const Color(0xFFFFFFFF).withOpacity(0.2),
                                     ],
                                   ),
                                   boxShadow: [
@@ -1053,7 +1053,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       children: [
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1090,7 +1090,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         10.wGap,
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1132,15 +1132,15 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               10.hGap,
                               Container(
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   gradient: LinearGradient(
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
-                                      Color(0xFFFF0D0D).withOpacity(0.2),
-                                      Color(0xFFFFFFFF).withOpacity(0.2),
+                                      const Color(0xFFFF0D0D).withOpacity(0.2),
+                                      const Color(0xFFFFFFFF).withOpacity(0.2),
                                     ],
                                   ),
                                   boxShadow: [
@@ -1165,7 +1165,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       children: [
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1202,7 +1202,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         10.wGap,
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1251,7 +1251,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               Container(
                                 height: size.height * 0.45,
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   color: Colors.white,
@@ -1282,15 +1282,14 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         color: Colors.black, fontSize: 16),
                                     weekendTextStyle: const TextStyle(
                                         color: Colors.black, fontSize: 16),
-                                    todayDecoration: BoxDecoration(
+                                    todayDecoration: const BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: Colors.transparent,
                                       // border: Border.all(
                                       //     color: Colors.grey.shade400, width: 2),
                                       image: DecorationImage(
                                         fit: BoxFit.cover,
-                                        image:
-                                            AssetImage(GifPath.selectedDate),
+                                        image: AssetImage(GifPath.selectedDate),
                                       ),
                                     ),
                                     selectedDecoration: BoxDecoration(
@@ -1348,7 +1347,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               10.hGap,
                               Container(
                                 width: double.maxFinite,
-                                padding: EdgeInsets.all(10),
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
                                   color: Colors.white,
@@ -1373,7 +1372,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           'Panchang',
                                           style: style.bold16,
                                         ),
-                                        Icon(CupertinoIcons.forward),
+                                        const Icon(CupertinoIcons.forward),
                                       ],
                                     ),
                                     10.hGap,
@@ -1400,7 +1399,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       children: [
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1443,7 +1442,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         10.wGap,
                                         Expanded(
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(14),
@@ -1548,7 +1547,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               BorderRadius.circular(14),
                                           color: Colors.white,
                                         ),
-                                        padding: EdgeInsets.all(10),
+                                        padding: const EdgeInsets.all(10),
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
@@ -1569,7 +1568,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               style: style.bold16,
                                             ),
                                             10.hGap,
-                                            Text(
+                                            const Text(
                                               'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
                                             ),
                                             10.hGap,
@@ -1577,7 +1576,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               label: 'Book Seva',
                                               height: 30,
                                               width: 70,
-                                              labelTStyle: style.medium12?.copyWith(
+                                              labelTStyle:
+                                                  style.medium12?.copyWith(
                                                 color: Colors.white,
                                               ),
                                               shadow: true,
@@ -1605,7 +1605,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       alignment: Alignment.center,
                                       child: Column(
                                         mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                            MainAxisAlignment.center,
                                         children: [
                                           Text('18',
                                               style: style.bold22?.copyWith(
@@ -1623,20 +1623,20 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       child: Container(
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(14),
+                                              BorderRadius.circular(14),
                                           color: Colors.white,
                                         ),
-                                        padding: EdgeInsets.all(10),
+                                        padding: const EdgeInsets.all(10),
                                         child: Column(
                                           crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               'Ganesh Pooja',
                                               style: style.bold16,
                                             ),
                                             10.hGap,
-                                            Text(
+                                            const Text(
                                               'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
                                             ),
                                           ],

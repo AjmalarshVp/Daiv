@@ -8,7 +8,7 @@ class BoardingWidgetsFourth extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 
-    return Stack(
+    return const Stack(
       alignment: Alignment.bottomCenter,
       children: [],
     );

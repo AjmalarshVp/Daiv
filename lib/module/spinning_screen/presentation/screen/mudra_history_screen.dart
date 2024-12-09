@@ -70,15 +70,17 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                   child: ListView.separated(
                     padding: EdgeInsets.zero,
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) => Padding(
                       padding: const EdgeInsets.all(0.0),
                       child: Container(
-                        margin: EdgeInsets.only(right: 10, left: 10, top: 10),
+                        margin:
+                            const EdgeInsets.only(right: 10, left: 10, top: 10),
                         height: 100,
                         width: 300,
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(12)),
                             color: Colors.white,
                             boxShadow: [
                               BoxShadow(
@@ -117,7 +119,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                               Row(
                                 children: [
                                   20.wGap,
-                                  Container(
+                                  SizedBox(
                                       width: size.width * 0.5,
                                       child: Text(
                                         "You earned 50 Mudras on Bagyachakra",
@@ -127,7 +129,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                                                 TextStyleThemeExtension>()
                                             ?.medium13,
                                       )),
-                                  Spacer(),
+                                  const Spacer(),
                                   Padding(
                                     padding: const EdgeInsets.only(right: 5),
                                     child: Text(
@@ -135,7 +137,8 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                                       style: theme
                                           .extension<TextStyleThemeExtension>()
                                           ?.medium11!
-                                          .copyWith(color: Color(0xff9BB345)),
+                                          .copyWith(
+                                              color: const Color(0xff9BB345)),
                                     ),
                                   ),
                                 ],

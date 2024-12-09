@@ -135,7 +135,7 @@ class LevelWidget extends StatelessWidget {
     return Container(
       height: 80,
       alignment: Alignment.center,
-      padding: EdgeInsets.all(12),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         border: Border.all(
           color: theme.disabledColor,

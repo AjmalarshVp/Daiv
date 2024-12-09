@@ -1,6 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
   const HomeCategoryWidgets({super.key});
@@ -26,20 +25,16 @@ class HomeCategoryWidgets extends StatelessWidget {
           itemCount: 4,
           itemBuilder: (context, index) {
             return Container(
-
-
               decoration: const BoxDecoration(
-                color: Colors.white,
+                  color: Colors.white,
                   border: Border(
-                    top:  BorderSide.none,
+                    top: BorderSide.none,
                     // BorderSide(
                     //     color: Colors.grey, width: 0.5),
 
-                    left: BorderSide(
-                        color: Colors.grey, width: 0.5),
+                    left: BorderSide(color: Colors.grey, width: 0.5),
                     // White border on left
-                    bottom:
-                    BorderSide(
+                    bottom: BorderSide(
                         color: Colors.grey, width: 0.1), // No border on bottom
                   ),
                   borderRadius: BorderRadius.all(Radius.circular(10))),
@@ -47,7 +42,10 @@ class HomeCategoryWidgets extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
                   children: [
-                    Image.network("https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",width: 50,),
+                    Image.network(
+                      "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",
+                      width: 50,
+                    ),
                     Padding(
                       padding: const EdgeInsets.only(left: 10),
                       child: SizedBox(

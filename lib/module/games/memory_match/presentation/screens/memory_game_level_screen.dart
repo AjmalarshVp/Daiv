@@ -219,7 +219,7 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
       //     style: const TextStyle(fontSize: 24, color: Colors.black),
       //   ),
       // );
-      return SizedBox.shrink();
+      return const SizedBox.shrink();
     }
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
