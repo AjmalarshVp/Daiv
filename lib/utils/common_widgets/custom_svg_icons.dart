@@ -122,4 +122,5 @@ class SvgIcons {
   static String notificationIcon = "assets/svg/notification_icon.svg";
   static String forwardIcon = "assets/svg/forward_button.svg";
   static String backWardIcon = "assets/svg/backward_button.svg";
+  static String heart = "assets/svg/heart.svg";
 }

@@ -48,6 +48,8 @@ class AssetsPath {
   static const wLily = "assets/png/wLily.png";
   static const jasmine = "assets/png/jasmine.png";
   static const rRose = "assets/png/rRose.png";
+  static const music = "assets/png/music.png";
+
 }
 
 class GifPath {

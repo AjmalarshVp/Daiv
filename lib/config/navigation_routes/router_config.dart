@@ -17,7 +17,8 @@ import 'package:daiv/module/temple/presentation/screens/create_temple/presentati
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import '../../module/media/presentation/screens/music/presentation/screen/music_app_bar.dart';
 import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import '../../module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 
@@ -26,7 +27,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) =>  MusicAppBar(),
     ),
     GoRoute(
       path: Routes.quizScreen,
