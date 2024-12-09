@@ -19,127 +19,126 @@ class CategoryVideo extends StatefulWidget {
 class _CategoryVideoState extends State<CategoryVideo> {
   @override
   Widget build(BuildContext context) {
-    // final theme = Theme.of(context);
-    // final style = theme.extension<TextStyleThemeExtension>()!;
-    // return CustomScaffold(
-    //   backgroundColor: Colors.white,
-    //   appBar: CustomAppBar(
-    //     onBackPressed: () {
-    //       context.pop();
-    //     },
-    //     title: widget.name,
-    //     action: [
-    //       CustomSvgIcons(
-    //         icon: SvgIcons.searchIcon,
-    //       ),
-    //       25.wGap,
-    //       CustomSvgIcons(
-    //         icon: SvgIcons.notificationIcon,
-    //       ),
-    //       25.wGap,
-    //       CustomSvgIcons(
-    //         icon: SvgIcons.heartIcon,
-    //         color: const Color(0xff67687C),
-    //       ),
-    //       15.wGap,
-    //     ],
-    //   ),
-    //   body: SafeArea(
-    //     child: Padding(
-    //       padding: EdgeInsets.symmetric(horizontal: 15.w),
-    //       child: Column(
-    //         children: [
-    //           10.hGap,
-    //           SizedBox(
-    //             height: 690.h,
-    //             child: ListView.separated(
-    //               separatorBuilder: (context, i) {
-    //                 return 12.hGap;
-    //               },
-    //               itemCount: 10,
-    //               itemBuilder: (_, index) {
-    //                 return Container(
-    //                   padding: EdgeInsets.only(right: 10.w),
-    //                   height: 120.h,
-    //                   child: Row(
-    //                     crossAxisAlignment: CrossAxisAlignment.start,
-    //                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //                     children: [
-    //                       Container(
-    //                         height: 120.h,
-    //                         width: 164.w,
-    //                         padding: EdgeInsets.only(
-    //                             top: 82.h, bottom: 12.h, right: 12.w, left: 98),
-    //                         decoration: BoxDecoration(
-    //                           borderRadius: BorderRadius.circular(12),
-    //                           image: const DecorationImage(
-    //                             image: AssetImage(
-    //                               AssetsPath.yMari,
-    //                             ),
-    //                             fit: BoxFit.fill,
-    //                           ),
-    //                         ),
-    //                         child: Container(
-    //                           alignment: Alignment.center,
-    //                           decoration: BoxDecoration(
-    //                             color: Colors.black,
-    //                             borderRadius: BorderRadius.circular(4),
-    //                           ),
-    //                           child: TextWidget(
-    //                             textContent: '05:30',
-    //                             tStyle: style.medium14!.copyWith(
-    //                               color: Colors.white,
-    //                             ),
-    //                           ),
-    //                         ),
-    //                       ),
-    //                       Column(
-    //                         children: [
-    //                           2.hGap,
-    //                           SizedBox(
-    //                             height: 36.h,
-    //                             width: 126.w,
-    //                             child: TextWidget(
-    //                               textContent: 'Understanding Rahu  and Ketu',
-    //                               tAlign: TextAlign.left,
-    //                               overFlow: TextOverflow.ellipsis,
-    //                               maxLines: 2,
-    //                               tStyle: style.semiBold12!.copyWith(
-    //                                 color: Colors.black,
-    //                               ),
-    //                             ),
-    //                           ),
-    //                           5.hGap,
-    //                           SizedBox(
-    //                             width: 126.w,
-    //                             child: TextWidget(
-    //                               textContent:
-    //                                   'Vorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    //                               tAlign: TextAlign.left,
-    //                               overFlow: TextOverflow.ellipsis,
-    //                               maxLines: 4,
-    //                               tStyle: style.regular11!.copyWith(
-    //                                 color: const Color(0xff67687C),
-    //                               ),
-    //                             ),
-    //                           ),
-    //                         ],
-    //                       ),
-    //                       CustomSvgIcons(
-    //                         icon: SvgIcons.menuThreeDot,
-    //                       ),
-    //                     ],
-    //                   ),
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    // );
-    return SizedBox.shrink();
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return CustomScaffold(
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        onBackPressed: () {
+          context.pop();
+        },
+        title: widget.name,
+        action: [
+          CustomSvgIcons(
+            icon: SvgIcons.searchIcon,
+          ),
+          25.wGap,
+          CustomSvgIcons(
+            icon: SvgIcons.notificationIcon,
+          ),
+          25.wGap,
+          CustomSvgIcons(
+            icon: SvgIcons.heartIcon,
+            color: const Color(0xff67687C),
+          ),
+          15.wGap,
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Column(
+            children: [
+              10.hGap,
+              SizedBox(
+                height: 690.h,
+                child: ListView.separated(
+                  separatorBuilder: (context, i) {
+                    return 12.hGap;
+                  },
+                  itemCount: 10,
+                  itemBuilder: (_, index) {
+                    return Container(
+                      padding: EdgeInsets.only(right: 10.w),
+                      height: 120.h,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            height: 120.h,
+                            width: 164.w,
+                            padding: EdgeInsets.only(
+                                top: 82.h, bottom: 12.h, right: 12.w, left: 98),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              image: const DecorationImage(
+                                image: AssetImage(
+                                  AssetsPath.yMari,
+                                ),
+                                fit: BoxFit.fill,
+                              ),
+                            ),
+                            child: Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: TextWidget(
+                                textContent: '05:30',
+                                tStyle: style.medium14!.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Column(
+                            children: [
+                              2.hGap,
+                              SizedBox(
+                                height: 36.h,
+                                width: 126.w,
+                                child: TextWidget(
+                                  textContent: 'Understanding Rahu  and Ketu',
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
+                                  maxLines: 2,
+                                  tStyle: style.semiBold12!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                              5.hGap,
+                              SizedBox(
+                                width: 126.w,
+                                child: TextWidget(
+                                  textContent:
+                                      'Vorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
+                                  maxLines: 4,
+                                  tStyle: style.regular11!.copyWith(
+                                    color: const Color(0xff67687C),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          CustomSvgIcons(
+                            icon: SvgIcons.menuThreeDot,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   // void _showCustomBottomSheet(
