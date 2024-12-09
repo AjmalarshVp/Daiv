@@ -40,7 +40,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MusicLandingScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.root,

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/artist_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -14,9 +13,8 @@ import '../widgets/aarti_widget.dart';
 import '../widgets/category_card.dart';
 import '../widgets/create_playlist.dart';
 import '../widgets/dailymix_widget.dart';
-import '../widgets/music_list.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 
-import '../../data/category.dart';
 
 class MusicLandingScreen extends StatefulWidget {
   const MusicLandingScreen({super.key});
