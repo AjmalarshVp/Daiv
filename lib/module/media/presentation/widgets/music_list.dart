@@ -1,50 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/constants/assets_path.dart';
 
-// Assuming AssetsPath.sacred is the correct path for your image
+
 class MusicList extends StatelessWidget {
-  // Sample data for the music list
+
   final List<Map<String, String>> musicList = List.generate(
     10,
         (index) => {
-      'musicName': 'Shiva Parvathi Bhajan', // Simplified music name without index
+      'musicName': 'Shiva Parvathi Bhajan',
       'artistName': 'Ashvika Singh',
-          'image':'assets/png/music.png'// Simplified artist name
-      // No need for imageUrl here, we will use Image.asset directly
+          'image':'assets/png/music.png'
     },
   );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // Set the background color to white
+      backgroundColor: Colors.white,
       body: ListView.builder(
         itemCount: musicList.length,
         itemBuilder: (context, index) {
           final music = musicList[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 0.1, horizontal: 16.0), // Reduced spacing
+            padding: const EdgeInsets.symmetric(vertical: 0.1, horizontal: 16.0),
             child: ListTile(
               contentPadding: EdgeInsets.all(8),
               leading: Container(
-                width: 50, // Square shape width
-                height: 50, // Square shape height
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8), // Curved edges
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                // Replace image with Image.asset using AssetsPath.sacred
                 child: Image.asset(
-                  AssetsPath.music, // Your image path here
-                  width: 50, // Adjust the width of the image
-                  height: 50, // Adjust the height of the image
-                  fit: BoxFit.cover, // Ensure image covers the container
+                  music['image']!,
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
                 ),
               ),
               title: Text(
                 music['musicName']!,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold, // Bold music name
+                  fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),
               ),
@@ -75,28 +74,50 @@ class MusicList extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+
+            Container(
+              height: 4.0,
+              width: 50.0,
+              decoration: BoxDecoration(
+                color: Colors.grey,
+                borderRadius: BorderRadius.circular(5.0),
+              ),
+              margin: EdgeInsets.only(bottom: 16.0),
+            ),
             ListTile(
-              leading: Icon(Icons.queue_music),
+              leading: SvgPicture.asset(
+                'assets/svg/queue.svg',
+                width: 24.0,
+                height: 24.0,
+              ),
               title: Text('Add to Queue'),
               onTap: () {
-                Navigator.pop(context); // Close bottom sheet
-                // Add music to the queue logic here
+                Navigator.pop(context);
+
               },
             ),
             ListTile(
-              leading: Icon(Icons.favorite_border),
+              leading: SvgPicture.asset(
+                'assets/svg/heart.svg',
+                width: 24.0,
+                height: 24.0,
+              ),
               title: Text('Add to Favourites'),
               onTap: () {
-                Navigator.pop(context); // Close bottom sheet
-                // Add to favorites logic here
+                Navigator.pop(context);
+
               },
             ),
             ListTile(
-              leading: Icon(Icons.share),
+              leading: SvgPicture.asset(
+                'assets/svg/share_icon.svg',
+                width: 24.0,
+                height: 24.0,
+              ),
               title: Text('Share'),
               onTap: () {
-                Navigator.pop(context); // Close bottom sheet
-                // Share functionality here
+                Navigator.pop(context);
+
               },
             ),
           ],
@@ -104,4 +125,5 @@ class MusicList extends StatelessWidget {
       ),
     );
   }
+
 }

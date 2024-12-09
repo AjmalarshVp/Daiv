@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../widgets/music_list.dart';
-// import 'music_list.dart'; // Import the MusicList widget
+
 
 class MusicAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MusicAppBar({super.key});
@@ -35,28 +35,28 @@ class MusicAppBar extends StatelessWidget implements PreferredSizeWidget {
           SvgPicture.asset(
             SvgIcons.searchIcon,
             color: Colors.black,
-            width: 20.0,  // Adjust width for size
-            height: 20.0, // Adjust height for size
+            width: 20.0,
+            height: 20.0,
           ),
-          SizedBox(width: 15), // Add space between icons
+          SizedBox(width: 15),
           SvgPicture.asset(
             SvgIcons.notificationIcon,
             color: Colors.black,
-            width: 20.0,  // Adjust width for size
-            height: 20.0, // Adjust height for size
+            width: 20.0,
+            height: 20.0,
           ),
-          SizedBox(width: 15), // Add space between icons
+          SizedBox(width: 15),
           SvgPicture.asset(
             SvgIcons.heart,
             color: Colors.black,
-            width: 20.0,  // Adjust width for size
-            height: 20.0, // Adjust height for size
+            width: 20.0,
+            height: 20.0,
           ),
         ],
       ),
 
 
-        body: MusicList(), // Add the MusicList widget here
+        body: MusicList(),
     );
   }
 
