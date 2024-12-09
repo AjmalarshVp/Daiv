@@ -1,3 +1,6 @@
+import 'package:daiv/module/temple/domain/temple_repo.dart';
+import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:equatable/equatable.dart';
@@ -7,8 +10,11 @@ part 'temple_event.dart';
 part 'temple_state.dart';
 
 class TempleBloc extends Bloc<TempleEvent, TempleState> {
-  TempleBloc() : super(TempleInitial()) {
+  late TempleRepo repository;
+  TempleBloc(this.repository) : super(TempleInitial()) {
     on<FlowerShowerEvent>(_flowerShowerEvent);
+    on<GetTempleGodEvent>(_getTempleGod);
+    on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
   }
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
     String flowerLeftAnimation = '';
@@ -70,6 +76,29 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     if (flowerLeftAnimation != '' && flowerRightAnimation != '') {
       emit(FlowerShowerState(
           leftAssets: flowerLeftAnimation, rightAssets: flowerRightAnimation));
+    }
+  }
+
+  _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
+    try {
+      GetConfiguredTempleModel data = await repository.getConfiguredTemple();
+      if (data.frameDietyUrlMapList.isNotEmpty) {
+        emit(TempleGodState(
+            gods: data.frameDietyUrlMapList,
+            len: data.frameDietyUrlMapList.length));
+      }
+    } catch (e) {
+      //
+    }
+  }
+
+  _getAllArtiSongEvent(
+      GetAllArtiSongEvent event, Emitter<TempleState> emit) async {
+    try {
+      ArtiModel model = await repository.getAllArti();
+      emit(AllArtiStata(songs: model.content));
+    } catch (e) {
+      emit(AllArtiStata(songs: []));
     }
   }
 }

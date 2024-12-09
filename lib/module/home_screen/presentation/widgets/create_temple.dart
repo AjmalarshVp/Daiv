@@ -1,6 +1,8 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:go_router/go_router.dart';
 
 class CreateTempleWidget extends StatefulWidget {
   const CreateTempleWidget({super.key});
@@ -90,7 +92,10 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                         ]),
                         child: const Text('Create Temple',
                             style: TextStyle(fontSize: 16)),
-                        onPressed: () {},
+                        onPressed: () {
+                          // context.push(Routes.showCaseCreateTempleScreen);
+                          context.push(Routes.templeScreen);
+                        },
                       ),
                     ),
                   ),

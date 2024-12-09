@@ -7,26 +7,6 @@ sealed class TempleState extends Equatable {
 
 class TempleInitial extends TempleState {}
 
-class TempleSingleGodState extends TempleState {
-  TempleSingleGodState();
-}
-
-class TempleDoubleGodState extends TempleState {
-  TempleDoubleGodState();
-}
-
-class TempleTripleGodState extends TempleState {
-  TempleTripleGodState();
-}
-
-class TempleQuadrupleGodState extends TempleState {
-  TempleQuadrupleGodState();
-}
-
-class TempleQuintupleGodState extends TempleState {
-  TempleQuintupleGodState();
-}
-
 class FlowerShowerState extends TempleState {
   final String leftAssets;
   final String rightAssets;
@@ -37,4 +17,17 @@ class FlowerShowerState extends TempleState {
 
   @override
   List<Object> get props => [leftAssets, rightAssets];
+}
+
+class TempleGodState extends TempleState {
+  final List<FrameDietyUrlMapList> gods;
+  final int len;
+  TempleGodState({required this.gods, required this.len});
+  @override
+  List<Object> get props => [len];
+}
+
+class AllArtiStata extends TempleState {
+  final List<ArtiSong> songs;
+  AllArtiStata({required this.songs});
 }

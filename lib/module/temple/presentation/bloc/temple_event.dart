@@ -10,3 +10,11 @@ class FlowerShowerEvent extends TempleEvent {
     required this.assetName,
   });
 }
+
+class GetTempleGodEvent extends TempleEvent {
+  GetTempleGodEvent();
+}
+
+class GetAllArtiSongEvent extends TempleEvent {
+  GetAllArtiSongEvent();
+}
