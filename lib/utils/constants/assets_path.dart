@@ -13,6 +13,7 @@ class AssetsPath {
   static const daivLogo = "assets/png/daiv_logo.png";
   static const signupSuccessBg = "assets/png/signup_success_bg.png";
   static const domeImg = "assets/png/vishnuji_img.png";
+  static const domeImg2 = "assets/png/demoImage2.png";
   static const dome1Img = "assets/png/demo1_img.png";
   static const templeImg = "assets/png/temple_img.png";
   static const bellIcon = "assets/png/bell_icon.png";
@@ -31,6 +32,11 @@ class AssetsPath {
   static const jumbleLandingBg = "assets/png/jumble_landing_background.png";
   static const jumbleLogo = "assets/png/jumble_logo.png";
   static const notePad = "assets/png/note_pad.png";
+  static const aartiIcon = "assets/png/aarti_icon.png";
+  static const bhajanIcon = "assets/png/bhajan_icon.png";
+  static const mantraIcon = "assets/png/mantra_icon.png";
+  static const shalokhaIcon = "assets/png/shalokha_icon.png";
+  static const spritualIcon = "assets/png/spritual_icon.png";
   static const mudraTopCoin = "assets/png/mudra_coin_top.png";
   static const mudraCoin = "assets/png/mudra_coin.png";
   static const spinningCoin = "assets/png/spinn_coin.png";

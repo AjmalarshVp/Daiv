@@ -9,14 +9,6 @@ class InitiateRegistration extends RegistrationState {
   InitiateRegistration();
 }
 
-class GenderState extends RegistrationState {
-  GenderState();
-}
-
-class SelectDOBState extends RegistrationState {
-  SelectDOBState();
-}
-
 class CreatingAccount extends RegistrationState {}
 
 class AccountCreated extends RegistrationState {}
