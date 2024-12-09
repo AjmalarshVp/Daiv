@@ -40,7 +40,10 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const ListOfPlaylistScreen(),
+      builder: (context, state) => const MusicLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.root,
       builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
@@ -126,14 +129,12 @@ final router = GoRouter(
       builder: (context, state) => MudraHistoryScreen(),
     ),
     GoRoute(
-      path: Routes.videoLandingPage,
-      builder: (context, state) => const VideoLandingPage(),
-    ),
+        path: Routes.songPlayerScreen,
+        builder: (context, state) => SongPlayer(
+              songs: state.extra as SongPLayerArguments,
+            )),
     GoRoute(
-      path: Routes.songPlayerScreen,
-      builder: (context, state) => SongPlayer(
-        songs: state.extra as SongPLayerArguments,
-      path: Routes.videoPlayerScreen,
+      path: Routes.videoLandingPage,
       builder: (context, state) => VideoPlayerScreen(
         videoArguments: state.extra as VideoArguments,
       ),
