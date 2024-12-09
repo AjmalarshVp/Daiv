@@ -148,4 +148,6 @@ class SvgIcons {
   static String favFilledIcon = "assets/svg/heart_icon.svg";
   static String backward10Second = "assets/svg/backward_10_seconds.svg";
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
+  static String flashIcon = "assets/svg/flash_icon.svg";
+  static String camSwitch = "assets/svg/cam_switch.svg";
 }

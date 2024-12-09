@@ -29,4 +29,6 @@ class Routes {
   static const mediaLandingPage = '/mediaLandingPage';
   static const categoryVideo = '/categoryVideo';
   static const videoPlayerScreen = '/videoPlayerScreen';
+  static const addReelScreen = '/addReelScreen';
+  static const editReelScreen = '/editReelScreen';
 }
