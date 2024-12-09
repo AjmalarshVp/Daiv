@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -14,7 +15,6 @@ import '../widgets/category_card.dart';
 import '../widgets/create_playlist.dart';
 import '../widgets/dailymix_widget.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
-
 
 class MusicLandingScreen extends StatefulWidget {
   const MusicLandingScreen({super.key});
@@ -233,19 +233,33 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
 
             // Other widgets will be hidden if a category is selected
             if (selectedCategoryName == null) ...[
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
-                child: CreatePlaylistWidget(),
+                child: InkWell(
+                    onTap: () {
+                      context.push(Routes.createPlayList);
+                    },
+                    child: CreatePlaylistWidget()),
               ),
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-                child: DailyMixWidget(mixes: mixes),
+                child: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.musicListPage,
+                          extra: MusicListArgs(appBarName: "Daily Mix"));
+                    },
+                    child: DailyMixWidget(mixes: mixes)),
               ),
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-                child: PopularAratiWidget(aratiList: aarti),
+                child: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.musicListPage,
+                          extra: MusicListArgs(appBarName: "Popular Artist"));
+                    },
+                    child: PopularAratiWidget(aratiList: aarti)),
               ),
             ]
           ],

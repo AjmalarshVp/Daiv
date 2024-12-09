@@ -18,11 +18,14 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
       children: [
         Row(
           children: [
-            Image.asset(
-              "assets/png/Group 3.png",
-              width: 20,
-              height: 20,
-              fit: BoxFit.cover,
+            Padding(
+              padding: const EdgeInsets.only(left: 5),
+              child: Image.asset(
+                "assets/png/Group 3.png",
+                width: 20,
+                height: 20,
+                fit: BoxFit.cover,
+              ),
             ),
             const SizedBox(width: 12),
             const Text(

@@ -8,12 +8,12 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
-import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
@@ -27,21 +27,12 @@ import 'package:daiv/module/temple/presentation/screens/create_temple/presentati
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
-import '../../main.dart';
-import '../../module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
-import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import '../../module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
-import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(
-      path: Routes.root,
-      builder: (context, state) => const MainTab(),
-    ),
+    GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
       path: Routes.root,
       builder: (context, state) => const SplashScreen(),
@@ -149,5 +140,14 @@ final router = GoRouter(
         name: state.extra as String,
       ),
     ),
+    GoRoute(
+      path: Routes.musicListPage,
+      builder: (context, state) => MusicListScreen(
+        args: state.extra as MusicListArgs,
+      ),
+    ),
+    GoRoute(
+        path: Routes.createPlayList,
+        builder: (context, state) => ListOfPlaylistScreen()),
   ],
 );
