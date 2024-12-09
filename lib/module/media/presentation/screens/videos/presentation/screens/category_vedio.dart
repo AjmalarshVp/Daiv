@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -142,141 +141,141 @@ class _CategoryVideoState extends State<CategoryVideo> {
     );
   }
 
-  void _showCustomBottomSheet(
-    BuildContext ctx,
-    String songId,
-    String playlistId,
-  ) {
-    final theme = Theme.of(context);
-
-    showModalBottomSheet(
-      backgroundColor: theme.cardColor,
-      elevation: 0,
-      context: ctx,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return CustomBottomSheetContent(
-          height: 180.h,
-          widget: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    context.pop();
-                  },
-                  child: Row(
-                    children: [
-                      CustomSvgIcons(
-                        icon: SvgIcons.addQueueIcon,
-                        color: theme
-                            .extension<CustomColors>()!
-                            .grayColors
-                            .secondColor,
-                      ),
-                      10.wGap,
-                      TextWidget(
-                        textContent: appLocalizations.playNextInQueue,
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .medium14Grey!,
-                      )
-                    ],
-                  ),
-                ),
-                15.hGap,
-                GestureDetector(
-                  onTap: () {
-                    _bloc.add(AddToShakeEvent(id: songId));
-                    if (widget.argument.isShakeToPlay) {
-                      _bloc.add(GetShakePlaylist(needSongToPlay: false));
-                    } else {
-                      _bloc.add(
-                        GetUserPlaylistById(
-                          id: widget.argument.id,
-                        ),
-                      );
-                    }
-                    context.pop();
-                  },
-                  child: Row(
-                    children: [
-                      CustomSvgIcons(
-                        icon: SvgIcons.shakeIcon,
-                        color: theme
-                            .extension<CustomColors>()!
-                            .grayColors
-                            .secondColor,
-                      ),
-                      10.wGap,
-                      TextWidget(
-                        textContent: appLocalizations.addToShakeToPlay,
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .medium14Grey!,
-                      )
-                    ],
-                  ),
-                ),
-                if (!widget.argument.isShakeToPlay) ...[
-                  15.hGap,
-                  GestureDetector(
-                    onTap: () {
-                      _bloc.add(AddSongToPlaylistEvent(
-                          songId: songId, playlistId: playlistId));
-                      if (widget.argument.isShakeToPlay) {
-                        _bloc.add(GetShakePlaylist(needSongToPlay: false));
-                      } else {
-                        _bloc.add(GetUserPlaylistById(
-                          id: widget.argument.id,
-                        ));
-                      }
-                      context.pop();
-                    },
-                    child: Row(
-                      children: [
-                        CustomSvgIcons(
-                          icon: SvgIcons.addPlaylistIcon,
-                          color: theme
-                              .extension<CustomColors>()!
-                              .grayColors
-                              .secondColor,
-                        ),
-                        10.wGap,
-                        TextWidget(
-                          textContent: appLocalizations.removeFromPlaylist,
-                          tStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .medium14Grey!,
-                        )
-                      ],
-                    ),
-                  ),
-                ],
-                15.hGap,
-                Row(
-                  children: [
-                    CustomSvgIcons(
-                      icon: SvgIcons.shareIcon,
-                      color: theme
-                          .extension<CustomColors>()!
-                          .grayColors
-                          .secondColor,
-                    ),
-                    10.wGap,
-                    TextWidget(
-                      textContent: appLocalizations.share,
-                      tStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .medium14Grey!,
-                    )
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  // void _showCustomBottomSheet(
+  //   BuildContext ctx,
+  //   String songId,
+  //   String playlistId,
+  // ) {
+  //   final theme = Theme.of(context);
+  //
+  //   showModalBottomSheet(
+  //     backgroundColor: theme.cardColor,
+  //     elevation: 0,
+  //     context: ctx,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       return CustomBottomSheetContent(
+  //         height: 180.h,
+  //         widget: SizedBox(
+  //           width: MediaQuery.of(context).size.width,
+  //           child: Column(
+  //             children: [
+  //               GestureDetector(
+  //                 onTap: () {
+  //                   context.pop();
+  //                 },
+  //                 child: Row(
+  //                   children: [
+  //                     CustomSvgIcons(
+  //                       icon: SvgIcons.addQueueIcon,
+  //                       color: theme
+  //                           .extension<CustomColors>()!
+  //                           .grayColors
+  //                           .secondColor,
+  //                     ),
+  //                     10.wGap,
+  //                     TextWidget(
+  //                       textContent: appLocalizations.playNextInQueue,
+  //                       tStyle: theme
+  //                           .extension<TextStyleThemeExtension>()!
+  //                           .medium14Grey!,
+  //                     )
+  //                   ],
+  //                 ),
+  //               ),
+  //               15.hGap,
+  //               GestureDetector(
+  //                 onTap: () {
+  //                   _bloc.add(AddToShakeEvent(id: songId));
+  //                   if (widget.argument.isShakeToPlay) {
+  //                     _bloc.add(GetShakePlaylist(needSongToPlay: false));
+  //                   } else {
+  //                     _bloc.add(
+  //                       GetUserPlaylistById(
+  //                         id: widget.argument.id,
+  //                       ),
+  //                     );
+  //                   }
+  //                   context.pop();
+  //                 },
+  //                 child: Row(
+  //                   children: [
+  //                     CustomSvgIcons(
+  //                       icon: SvgIcons.shakeIcon,
+  //                       color: theme
+  //                           .extension<CustomColors>()!
+  //                           .grayColors
+  //                           .secondColor,
+  //                     ),
+  //                     10.wGap,
+  //                     TextWidget(
+  //                       textContent: appLocalizations.addToShakeToPlay,
+  //                       tStyle: theme
+  //                           .extension<TextStyleThemeExtension>()!
+  //                           .medium14Grey!,
+  //                     )
+  //                   ],
+  //                 ),
+  //               ),
+  //               if (!widget.argument.isShakeToPlay) ...[
+  //                 15.hGap,
+  //                 GestureDetector(
+  //                   onTap: () {
+  //                     _bloc.add(AddSongToPlaylistEvent(
+  //                         songId: songId, playlistId: playlistId));
+  //                     if (widget.argument.isShakeToPlay) {
+  //                       _bloc.add(GetShakePlaylist(needSongToPlay: false));
+  //                     } else {
+  //                       _bloc.add(GetUserPlaylistById(
+  //                         id: widget.argument.id,
+  //                       ));
+  //                     }
+  //                     context.pop();
+  //                   },
+  //                   child: Row(
+  //                     children: [
+  //                       CustomSvgIcons(
+  //                         icon: SvgIcons.addPlaylistIcon,
+  //                         color: theme
+  //                             .extension<CustomColors>()!
+  //                             .grayColors
+  //                             .secondColor,
+  //                       ),
+  //                       10.wGap,
+  //                       TextWidget(
+  //                         textContent: appLocalizations.removeFromPlaylist,
+  //                         tStyle: theme
+  //                             .extension<TextStyleThemeExtension>()!
+  //                             .medium14Grey!,
+  //                       )
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ],
+  //               15.hGap,
+  //               Row(
+  //                 children: [
+  //                   CustomSvgIcons(
+  //                     icon: SvgIcons.shareIcon,
+  //                     color: theme
+  //                         .extension<CustomColors>()!
+  //                         .grayColors
+  //                         .secondColor,
+  //                   ),
+  //                   10.wGap,
+  //                   TextWidget(
+  //                     textContent: appLocalizations.share,
+  //                     tStyle: theme
+  //                         .extension<TextStyleThemeExtension>()!
+  //                         .medium14Grey!,
+  //                   )
+  //                 ],
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 }
