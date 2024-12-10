@@ -203,7 +203,7 @@ class _AuthWidgetState extends State<AuthWidget> {
         100.hGap,
         const TextWidget(
           textContent: '-Or Login with-',
-          tStyle: const TextStyle(
+          tStyle: TextStyle(
               color: Color(0xff8D8E9F),
               fontSize: 12,
               fontWeight: FontWeight.w400),

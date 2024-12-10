@@ -135,7 +135,7 @@ class CommunityScreen extends StatelessWidget {
               child: Row(
                 children: [
                   10.wGap,
-                  Container(
+                  SizedBox(
                       width: 25,
                       child: Image.asset(
                         "assets/png/Group 3.png",
@@ -180,7 +180,7 @@ class CommunityScreen extends StatelessWidget {
               child: Row(
                 children: [
                   10.wGap,
-                  Container(
+                  SizedBox(
                       width: 25,
                       child: Image.asset(
                         "assets/png/Group 3.png",
@@ -254,8 +254,7 @@ class CommunityScreen extends StatelessWidget {
 class CommunityChannelWidget extends StatelessWidget {
   final CommunityChannel channel;
 
-  const CommunityChannelWidget({Key? key, required this.channel})
-      : super(key: key);
+  const CommunityChannelWidget({super.key, required this.channel});
 
   @override
   Widget build(BuildContext context) {

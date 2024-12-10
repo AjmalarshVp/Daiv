@@ -3,11 +3,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 // import 'package:luckywheel/src/utils/wheel_debug.dart';
-import 'dart:math';
 
-import 'package:flutter/material.dart';
 // import 'package:luckywheel/src/utils/wheel_debug.dart';
-import 'package:flutter/material.dart';
 class SpinningWidget extends StatefulWidget {
   const SpinningWidget({
     super.key,
@@ -35,7 +32,7 @@ class _SpinningWidgetState extends State<SpinningWidget> {
   void initState() {
     super.initState();
     _totalParts =
-    widget.totalParts > 0 ? widget.totalParts : 1; // to avoid zero division
+        widget.totalParts > 0 ? widget.totalParts : 1; // to avoid zero division
     _angleEachPart = 2 * pi / _totalParts;
     _initAngle = widget.initAngle ?? (_angleEachPart / 2);
   }
@@ -54,7 +51,7 @@ class _SpinningWidgetState extends State<SpinningWidget> {
         ),
         ...List.generate(
           widget.totalParts,
-              (idx) {
+          (idx) {
             WheelDebug.log('color: $idx: ${idx % 2 == 0 ? "yellow" : "red"}');
             return CustomPaint(
               size: const Size(300, 300),
@@ -102,9 +99,6 @@ class PiceOfCakePainter extends CustomPainter {
   bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
-
-
-
 class LuckyWheelController {
   static const int kDefaultTotalPart = 8;
   static const int kRotateDuration = 2000;
@@ -127,7 +121,7 @@ class LuckyWheelController {
   late final Animation<double> _stopAnim;
 
   /// [onRotationEnd] callback after rotation ended. It will invoke with an index of the selected part.
-   final Function(int)? onRotationEnd;
+  final Function(int)? onRotationEnd;
 
   /// [totalParts] total parts of the wheels
   final int totalParts;
@@ -252,8 +246,6 @@ class LuckyWheelController {
 
   bool get isAnimating => _rotateCtrl.isAnimating || _stopCtrl.isAnimating;
 }
-
-
 
 class BhagyaChakraWheel extends StatelessWidget {
   const BhagyaChakraWheel({

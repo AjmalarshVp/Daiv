@@ -232,21 +232,21 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                     } else {
                       return Column(
                         children: [
-                          VideoCategory(
+                          const VideoCategory(
                             categoryName: 'Continue Watching',
                           ),
                           24.hGap,
-                          VideoCategory(
+                          const VideoCategory(
                             showMore: true,
                             categoryName: 'Trending Videos',
                           ),
                           24.hGap,
-                          VideoCategory(
+                          const VideoCategory(
                             showMore: true,
                             categoryName: 'Mantra',
                           ),
                           24.hGap,
-                          VideoCategory(
+                          const VideoCategory(
                             showMore: true,
                             categoryName: 'Spiritual Speakers',
                           ),

@@ -126,7 +126,7 @@ class _QuizLandingPageState extends State<QuizLandingPage> {
                                             ),
                                       );
                                     } else {
-                                      return SizedBox.shrink();
+                                      return const SizedBox.shrink();
                                     }
                                   })
                             ],
