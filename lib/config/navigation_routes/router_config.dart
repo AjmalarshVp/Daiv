@@ -14,8 +14,13 @@ import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
-import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
@@ -24,6 +29,7 @@ import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 // import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
@@ -31,6 +37,7 @@ import 'package:daiv/module/temple/presentation/screens/create_temple/presentati
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:video_player/video_player.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
@@ -38,6 +45,11 @@ import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
+    GoRoute(
+      path: Routes.root,
+      builder: (context, state) => SevaListScreen(),
+    ),
+    GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
       path: Routes.root,
       builder: (context, state) => const AddReelScreen(),
@@ -157,6 +169,11 @@ final router = GoRouter(
       builder: (context, state) => const VideoLandingPage(),
     ),
     GoRoute(
+        path: Routes.songPlayerScreen,
+        builder: (context, state) => SongPlayer(
+              songs: state.extra as SongPLayerArguments,
+            )),
+    GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
         videoArguments: state.extra as VideoArguments,
@@ -182,5 +199,14 @@ final router = GoRouter(
         videoPlayerController: state.extra as VideoPlayerController,
       ),
     ),
+    GoRoute(
+      path: Routes.musicListPage,
+      builder: (context, state) => MusicListScreen(
+        args: state.extra as MusicListArgs,
+      ),
+    ),
+    GoRoute(
+        path: Routes.createPlayList,
+        builder: (context, state) => ListOfPlaylistScreen()),
   ],
 );

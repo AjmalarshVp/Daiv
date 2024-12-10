@@ -6,4 +6,10 @@ class ApiEndPoints {
   static const registerUser = 'auth/register/user';
   static const profile = 'user/profiles';
   static const addFCMToken = "addFCMToken";
+  static const getAllDeity = "worship/dieties";
+  static const userTempleConfig = "worship/user/config";
+  static const getTempleConfig = "worship/temple/config";
+  static const searchDeity = "worship/dieties/search";
+  static const getArti = "worship/artiSongs";
+  static const searchArtiSong = "worship/artiSongs/search";
 }
