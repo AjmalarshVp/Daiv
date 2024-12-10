@@ -33,7 +33,6 @@ class Routes {
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';
-  static const videoPlayerScreen = '/videoPlayerScreen';
   static const addReelScreen = '/addReelScreen';
   static const editReelScreen = '/editReelScreen';
 }
