@@ -21,13 +21,8 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
   }
   _postNewDeity(PostNewDeity event, Emitter<CreateTempleState> emit) async {
     var data = FormData.fromMap({
-      // "request": MultipartFile.fromString(
-      //   jsonEncode({
-      //     "title": event.nameOfDeity,
-      //     "languageCode": "en_US",
-      //   }),
-      //   contentType: MediaType("application", "json"),
-      // ),
+      "title": event.nameOfDeity,
+      "languageCode": "en_US",
       "image": await MultipartFile.fromFile(event.imagePath),
     });
 
