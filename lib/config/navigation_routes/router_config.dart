@@ -31,6 +31,7 @@ import 'package:go_router/go_router.dart';
 import '../../module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import '../../main.dart';
 import '../../module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
+import '../../module/media/presentation/screens/seva/presentation/screens/selectseva_screen.dart';
 import '../../module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import '../../module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
@@ -40,7 +41,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) =>  SevaListScreen(),
     ),
     GoRoute(
       path: Routes.root,
