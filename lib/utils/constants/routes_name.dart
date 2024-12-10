@@ -35,4 +35,6 @@ class Routes {
   static const createPlayList = '/createPlayList';
   static const addReelScreen = '/addReelScreen';
   static const editReelScreen = '/editReelScreen';
+  static const booksScreen = '/booksScreen';
+  static const bookReadScreen = '/bookReadScreen';
 }
