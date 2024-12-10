@@ -2,6 +2,8 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../config/ui_themes/style/custom_card_gradients.dart';
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import 'media_book.dart';
 
 class bookindex extends StatefulWidget {
@@ -14,16 +16,19 @@ class bookindex extends StatefulWidget {
 class _bookindexState extends State<bookindex> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       appBar: CustomAppBar(
         title: 'Bhagavad Gita',
       ),
-      body: SingleChildScrollView(
+    body: SafeArea(
+    child: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Center(
           child: Column(
             crossAxisAlignment:
-                CrossAxisAlignment.start, // Keeps the column centered
+                CrossAxisAlignment.start, 
             children: [
               // Table of Content Text
               const Text(
@@ -124,7 +129,6 @@ class _bookindexState extends State<bookindex> {
                 ),
               ),
               const SizedBox(height: 16),
-
               Container(
                 width: 343,
                 height: 72,
@@ -156,13 +160,28 @@ class _bookindexState extends State<bookindex> {
                         ),
                       ],
                     ),
-                    Text(
-                      'Page 05',
-                      style: TextStyle(fontSize: 14),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Continue Reading',
+                          style: TextStyle(
+                            fontSize: 14,
+                            decoration: TextDecoration.underline,
+                            color: Colors.brown,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Page 05',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
+
               const SizedBox(height: 16),
 
               Container(
@@ -211,10 +230,11 @@ class _bookindexState extends State<bookindex> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: const Color(0xFF1E1E1E),
+
                     width: 1,
                   ),
                   borderRadius: BorderRadius.circular(8),
+                  // gradient: theme.extension<CustomCardTheme>()!.gameCardGradient,
                 ),
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -287,6 +307,7 @@ class _bookindexState extends State<bookindex> {
           ),
         ),
       ),
+    ),
     );
   }
 }

@@ -30,7 +30,7 @@ class _MythobooksState extends State<Mythobooks> {
                   GestureDetector(
                     onTap: () {
                       context.push(Routes.bookReadScreen,
-                          extra: BookReadScreenArgs(bookName: 'Bahagvad Gita'));
+                          extra: BookReadScreenArgs(bookName: 'Bahagvad Gita', author: 'Vyasa'));
                     },
                     child: Column(
                       children: [
@@ -75,140 +75,156 @@ class _MythobooksState extends State<Mythobooks> {
                       ],
                     ),
                   ),
-                  Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          AssetsPath.indra,
-                          width: 160,
-                          height: 200,
-                          fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () {
+                      context.push(Routes.bookReadScreen,
+                          extra: BookReadScreenArgs(bookName: 'Ramayana', author: 'Valmiki'));
+                    },
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            AssetsPath.indra,
+                            width: 160,
+                            height: 180,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Ramayana',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                        const SizedBox(height: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Ramayana',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 8),
-                              SvgPicture.asset(
-                                SvgIcons.favIcon,
-                                width: 20,
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                          const Text(
-                            'Valmiki',
-                            style: TextStyle(
-                              fontSize: 16,
+                                const SizedBox(width: 8),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  width: 20,
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      )
-                    ],
-                  )
+                            const Text(
+                              'Valmiki',
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: 16),
-              // Second row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          AssetsPath.purana,
-                          width: 160,
-                          height: 200,
-                          fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () {
+                      context.push(Routes.bookReadScreen,
+                          extra: BookReadScreenArgs(bookName: 'Purana', author: 'Vyasa'));
+                    },
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            AssetsPath.purana,
+                            width: 160,
+                            height: 180,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 8),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Upanishads',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                        const SizedBox(height: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Purana',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 8),
-                              SvgPicture.asset(
-                                SvgIcons.favIcon,
-                                width: 20,
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                          const Text(
-                            'Vyasa',
-                            style: TextStyle(
-                              fontSize: 16,
+                                const SizedBox(width: 8),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  width: 20,
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      )
-                    ],
+                            const Text(
+                              'Vyasa',
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                            12), // Set the border radius here
-                        child: Image.asset(
-                          AssetsPath.mahabharath,
-                          width: 160,
-                          height: 200,
-                          fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () {
+                      context.push(Routes.bookReadScreen,
+                          extra: BookReadScreenArgs(bookName: 'Mahabharat', author: 'Vyasa'));
+                    },
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            AssetsPath.mahabharath,
+                            width: 160,
+                            height: 180,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start, // Align to the start
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Upanishads',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight:
-                                      FontWeight.bold, // Make the text bold
+                        const SizedBox(height: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Mahabharat',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 8),
-                              SvgPicture.asset(
-                                SvgIcons.favIcon,
-                                width: 20,
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                          Text(
-                            'Vyasa',
-                            style: TextStyle(
-                              fontSize: 16,
+                                const SizedBox(width: 8),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  width: 20,
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      )
-                    ],
-                  )
+                            const Text(
+                              'Vyasa',
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: 16),
@@ -216,88 +232,101 @@ class _MythobooksState extends State<Mythobooks> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                            12), // Set the border radius here
-                        child: Image.asset(
-                          AssetsPath.vedaa,
-                          width: 160,
-                          height: 200,
-                          fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () {
+                      context.push(Routes.bookReadScreen,
+                          extra: BookReadScreenArgs(bookName: 'Vedas', author: 'Vyasa'));
+                    },
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            AssetsPath.vedaa,
+                            width: 160,
+                            height: 180,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Upanishads',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                        const SizedBox(height: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Vedas',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 8),
-                              SvgPicture.asset(
-                                SvgIcons.favIcon,
-                                width: 20,
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                          Text(
-                            'Vyasa',
-                            style: TextStyle(
-                              fontSize: 16,
+                                const SizedBox(width: 8),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  width: 20,
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      )
-                    ],
+                            const Text(
+                              'Vyasa',
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  Column(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          AssetsPath.upanyasa,
-                          width: 160,
-                          height: 200,
-                          fit: BoxFit.cover,
+                  GestureDetector(
+                    onTap: () {
+                      context.push(Routes.bookReadScreen,
+                          extra: BookReadScreenArgs(bookName: 'Upanishads', author: 'Yajanavalkya'));
+                    },
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            AssetsPath.vedaa,
+                            width: 160,
+                            height: 180,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Upanishads',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                        const SizedBox(height: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Upanishads',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 8),
-                              SvgPicture.asset(
-                                SvgIcons.favIcon,
-                                width: 20,
-                                height: 20,
-                              ),
-                            ],
-                          ),
-                          Text(
-                            'Yajanavalkya',
-                            style: TextStyle(
-                              fontSize: 16,
+                                const SizedBox(width: 8),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  width: 20,
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      )
-                    ],
+                            const Text(
+                              'Yajanavalkya',
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

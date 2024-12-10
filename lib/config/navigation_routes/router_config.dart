@@ -44,6 +44,9 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../module/book_screen/presentation/screen/book_index.dart';
+import '../../module/book_screen/presentation/screen/media_book.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
@@ -223,6 +226,14 @@ final router = GoRouter(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
           Bookread(args: state.extra as BookReadScreenArgs),
-    )
+    ),
+    GoRoute(
+      path: Routes.Mediabook,
+      builder: (context, state) => const Mediabook(),
+    ),
+    GoRoute(
+      path: Routes.bookindexscreen,
+      builder: (context, state) => const bookindex(),
+    ),
   ],
 );

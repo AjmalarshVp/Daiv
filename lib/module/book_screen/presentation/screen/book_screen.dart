@@ -32,7 +32,7 @@ class _BooksState extends State<Books> {
               Padding(
                 padding: const EdgeInsets.symmetric(
                     horizontal: 2.0,
-                    vertical: 3.0), // Reduced horizontal padding
+                    vertical: 3.0),
                 child: sacredbook(),
               ),
               Padding(
