@@ -1,8 +1,7 @@
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/assets_path.dart';
 import 'media_book.dart';
 
 class bookindex extends StatefulWidget {
@@ -15,43 +14,16 @@ class bookindex extends StatefulWidget {
 class _bookindexState extends State<bookindex> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar:AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        title: const Align(
-          alignment: Alignment.centerLeft, // Align the text to the left
-          child: Text(
-            'Bhagavad Gita',
-            style: TextStyle(
-              fontSize: 20,
-            ),
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: SvgPicture.asset(
-              SvgIcons.calender,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: SvgPicture.asset(
-              SvgIcons.alphabet,
-            ),
-          ),
-        ],
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: 'Bhagavad Gita',
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Center(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,  // Keeps the column centered
+            crossAxisAlignment:
+                CrossAxisAlignment.start, // Keeps the column centered
             children: [
               // Table of Content Text
               const Text(
@@ -67,7 +39,7 @@ class _bookindexState extends State<bookindex> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => mediabook()),
+                    MaterialPageRoute(builder: (context) => Mediabook()),
                   );
                 },
                 child: Container(
@@ -315,7 +287,6 @@ class _bookindexState extends State<bookindex> {
           ),
         ),
       ),
-
     );
   }
 }

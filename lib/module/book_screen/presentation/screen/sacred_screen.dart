@@ -1,9 +1,9 @@
-import 'package:daiv/module/book_screen/presentation/screen/appbar.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/assets_path.dart';
 
 class sacredscreen extends StatefulWidget {
   @override
@@ -13,12 +13,9 @@ class sacredscreen extends StatefulWidget {
 class _SacredscreensState extends State<sacredscreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: commonAppBar(
-        'Sacred Books',
-            () {
-          Navigator.pop(context); // Navigate back when the back button is pressed
-        },
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: 'Sacred Books',
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -29,7 +26,8 @@ class _SacredscreensState extends State<sacredscreen> {
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.sacred,
                         width: 160,
@@ -67,11 +65,11 @@ class _SacredscreensState extends State<sacredscreen> {
                     )
                   ],
                 ),
-
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.indra,
                         width: 160,
@@ -80,7 +78,8 @@ class _SacredscreensState extends State<sacredscreen> {
                       ),
                     ),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start, // Align to the start
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // Align to the start
                       children: [
                         Row(
                           children: [
@@ -88,7 +87,8 @@ class _SacredscreensState extends State<sacredscreen> {
                               'Ramayana',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Make the text bold
+                                fontWeight:
+                                    FontWeight.bold, // Make the text bold
                               ),
                             ),
                             SizedBox(width: 8),
@@ -109,7 +109,6 @@ class _SacredscreensState extends State<sacredscreen> {
                     )
                   ],
                 )
-
               ],
             ),
             SizedBox(height: 16),
@@ -120,7 +119,8 @@ class _SacredscreensState extends State<sacredscreen> {
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.purana,
                         width: 160,
@@ -130,7 +130,8 @@ class _SacredscreensState extends State<sacredscreen> {
                     ),
                     SizedBox(height: 8),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start, // Align to the start
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // Align to the start
                       children: [
                         Row(
                           children: [
@@ -138,7 +139,8 @@ class _SacredscreensState extends State<sacredscreen> {
                               'Upanishads',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Make the text bold
+                                fontWeight:
+                                    FontWeight.bold, // Make the text bold
                               ),
                             ),
                             SizedBox(width: 8),
@@ -159,11 +161,11 @@ class _SacredscreensState extends State<sacredscreen> {
                     )
                   ],
                 ),
-
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.mahabharath,
                         width: 160,
@@ -172,7 +174,8 @@ class _SacredscreensState extends State<sacredscreen> {
                       ),
                     ),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start, // Align to the start
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // Align to the start
                       children: [
                         Row(
                           children: [
@@ -180,7 +183,8 @@ class _SacredscreensState extends State<sacredscreen> {
                               'Upanishads',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Make the text bold
+                                fontWeight:
+                                    FontWeight.bold, // Make the text bold
                               ),
                             ),
                             SizedBox(width: 8),
@@ -201,7 +205,6 @@ class _SacredscreensState extends State<sacredscreen> {
                     )
                   ],
                 )
-
               ],
             ),
             SizedBox(height: 16),
@@ -212,7 +215,8 @@ class _SacredscreensState extends State<sacredscreen> {
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.vedaa,
                         width: 160,
@@ -221,7 +225,8 @@ class _SacredscreensState extends State<sacredscreen> {
                       ),
                     ),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start, // Align to the start
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // Align to the start
                       children: [
                         Row(
                           children: [
@@ -229,7 +234,8 @@ class _SacredscreensState extends State<sacredscreen> {
                               'Upanishads',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Make the text bold
+                                fontWeight:
+                                    FontWeight.bold, // Make the text bold
                               ),
                             ),
                             SizedBox(width: 8),
@@ -250,11 +256,11 @@ class _SacredscreensState extends State<sacredscreen> {
                     )
                   ],
                 ),
-
                 Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12), // Set the border radius here
+                      borderRadius: BorderRadius.circular(
+                          12), // Set the border radius here
                       child: Image.asset(
                         AssetsPath.upanyasa,
                         width: 160,
@@ -263,7 +269,8 @@ class _SacredscreensState extends State<sacredscreen> {
                       ),
                     ),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start, // Align to the start
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // Align to the start
                       children: [
                         Row(
                           children: [
@@ -271,7 +278,8 @@ class _SacredscreensState extends State<sacredscreen> {
                               'Upanishads',
                               style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Make the text bold
+                                fontWeight:
+                                    FontWeight.bold, // Make the text bold
                               ),
                             ),
                             SizedBox(width: 8),
@@ -290,7 +298,6 @@ class _SacredscreensState extends State<sacredscreen> {
                         ),
                       ],
                     )
-
                   ],
                 ),
               ],

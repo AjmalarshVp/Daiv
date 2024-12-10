@@ -161,4 +161,7 @@ class SvgIcons {
   static String flashIcon = "assets/svg/flash_icon.svg";
   static String camSwitch = "assets/svg/cam_switch.svg";
   static String musicOutlinedIcon = "assets/svg/music.svg";
+  static String boxalphabet = "assets/svg/boxalphabet.svg";
+  static String calender = "assets/svg/calender.svg";
+  static String alphabet = "assets/svg/alphabet.svg";
 }

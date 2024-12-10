@@ -8,7 +8,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 class MediaLandingPage extends StatefulWidget {
   const MediaLandingPage({super.key});
@@ -58,7 +60,9 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       buttonIcon: AssetsPath.videosicon,
                     ),
                     CardButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(Routes.booksScreen);
+                      },
                       buttonName: 'Books',
                       buttonIcon: AssetsPath.booksicon,
                     ),

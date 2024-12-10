@@ -1,17 +1,15 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import 'book_index.dart';
-
-class mediabook extends StatefulWidget {
-  const mediabook({super.key});
+class Mediabook extends StatefulWidget {
+  const Mediabook({super.key});
 
   @override
-  State<mediabook> createState() => _MediabookState();
+  State<Mediabook> createState() => _MediabookState();
 }
 
-class _MediabookState extends State<mediabook> {
+class _MediabookState extends State<Mediabook> {
   ValueNotifier<int> _fontSize = ValueNotifier<int>(15);
 
   void _showOptions(BuildContext context) {
@@ -61,7 +59,7 @@ class _MediabookState extends State<mediabook> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value - 2;  // Decrease font size
+                    _fontSize.value = _fontSize.value - 2; // Decrease font size
                   },
                   child: Column(
                     children: [
@@ -99,7 +97,7 @@ class _MediabookState extends State<mediabook> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value + 2;  // Decrease font size
+                    _fontSize.value = _fontSize.value + 2; // Decrease font size
                   },
                   child: Column(
                     children: [
@@ -118,12 +116,12 @@ class _MediabookState extends State<mediabook> {
                 ),
               ],
             ),
-
           ],
         ),
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -193,7 +191,6 @@ class _MediabookState extends State<mediabook> {
           },
         ),
       ),
-
     );
   }
 }
