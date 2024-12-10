@@ -790,8 +790,17 @@ class _TempleScreenState extends State<TempleScreen>
                                         if (_playerService.isPlaying) {
                                           _playerService.stopAudio();
                                         } else {
+                                          List<String> songUrls = [];
+                                          for (var i in state.songs) {
+                                            songUrls.add(i.artiFileUrl);
+                                          }
+
                                           _playerService.playAudio(
-                                              state.songs, index);
+                                            AudioArguments(
+                                              songsUrl: songUrls,
+                                              index: index,
+                                            ),
+                                          );
                                         }
                                       },
                                     ),
