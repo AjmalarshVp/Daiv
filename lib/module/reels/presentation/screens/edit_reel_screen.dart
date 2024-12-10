@@ -23,8 +23,7 @@ class EditReelScreen extends StatefulWidget {
 }
 
 class _EditReelScreenState extends State<EditReelScreen> {
-  Offset dragPosition = const Offset(10, 10);
-  Color targetColor = Colors.grey;
+  Offset dragPosition = const Offset(50, 100);
 
   @override
   void initState() {
@@ -443,6 +442,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               label: 'Upload',
               shadow: true,
             ),
+            7.hGap,
           ],
         ),
       ),

@@ -27,6 +27,7 @@ import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
@@ -47,12 +48,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => AddReelScreen(),
-    ),
-    GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
-    GoRoute(
-      path: Routes.root,
-      builder: (context, state) => const AddReelScreen(),
+      builder: (context, state) => MyReelsScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -198,6 +194,10 @@ final router = GoRouter(
       builder: (context, state) => EditReelScreen(
         videoPlayerController: state.extra as VideoPlayerController,
       ),
+    ),
+    GoRoute(
+      path: Routes.myReelsScreen,
+      builder: (context, state) => const MyReelsScreen(),
     ),
     GoRoute(
       path: Routes.musicListPage,
