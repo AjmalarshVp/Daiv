@@ -1,6 +1,4 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';

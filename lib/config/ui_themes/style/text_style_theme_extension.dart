@@ -1,4 +1,3 @@
-
 import 'package:daiv/common_import.dart';
 
 class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
@@ -493,7 +492,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
       light15: light15 ?? this.light15,
       regular16: regular16 ?? this.regular16,
       regular17: regular17 ?? this.regular17,
-      regular18: regular18Black ?? this.regular18,
+      regular18: regular18Black ?? regular18,
       regular19: regular19 ?? this.regular19,
       regular20: regular20 ?? this.regular20,
       regular24: regular24 ?? this.regular24,
@@ -521,7 +520,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
       regularLightGrey15: regularLightGrey15 ?? this.regularLightGrey15,
       regularLightGrey16: regularLightGrey16 ?? this.regularLightGrey16,
       bold12: bold12 ?? this.bold12,
-      semiBold12Green: semiBold12 ?? this.semiBold12Green,
+      semiBold12Green: semiBold12 ?? semiBold12Green,
       bold14: bold14 ?? this.bold14,
       semiBold14: semiBold14 ?? this.semiBold14,
       semiBold14Black: semiBold14Black ?? this.semiBold14Black,

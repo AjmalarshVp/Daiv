@@ -5,6 +5,7 @@ import 'package:daiv/module/game/presentation/widgets/card_gradient_border.dart'
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -29,29 +30,10 @@ class _GameLandingPageState extends State<GameLandingPage> {
       appBar: CustomAppBar(
         title: 'Anand Kshetra',
         action: [
-          Container(
-            height: 36.h,
-            width: 140.w,
-            margin: EdgeInsets.symmetric(horizontal: 15.w),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                TextWidget(
-                  textContent: 'Mudras : ${122}',
-                  tStyle: style.bold14!.copyWith(
-                    color: Colors.black,
-                  ),
-                ),
-                Image.asset(
-                  AssetsPath.mudrasIcon,
-                ),
-              ],
-            ),
-          ),
+          CustomSvgIcons(icon: SvgIcons.searchIcon),
+          const SizedBox(width: 25), // Gap between icons
+          CustomSvgIcons(icon: SvgIcons.notificationIcon),
+          const SizedBox(width: 15), // Gap between icons
         ],
       ),
       body: Container(

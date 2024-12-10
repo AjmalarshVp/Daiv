@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+
+import '../../data/category_model.dart';
+
+class CategoryGrid extends StatefulWidget {
+  final List<Category> categories;
+  final Function(String) onCategorySelected; // Callback to update selected category
+
+  const CategoryGrid({
+    Key? key,
+    required this.categories,
+    required this.onCategorySelected, // Accept the callback
+  }) : super(key: key);
+
+  @override
+  State<CategoryGrid> createState() => _CategoryGridState();
+}
+
+class _CategoryGridState extends State<CategoryGrid> {
+  int? selectedCategoryIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
+      child: SizedBox(
+        height: 150,
+        child: GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 8.0,
+            crossAxisSpacing: 8.0,
+            childAspectRatio: 3 / 1,
+          ),
+          itemCount: widget.categories.length,
+          itemBuilder: (context, index) {
+            final category = widget.categories[index];
+            final isSelected = selectedCategoryIndex == index;
+
+            return GestureDetector(
+              onTap: () {
+                setState(() {
+                  if (selectedCategoryIndex == index) {
+                    selectedCategoryIndex = null; // Deselect
+                  } else {
+                    selectedCategoryIndex = index; // Select the category
+                    widget.onCategorySelected(category.name); // Update parent with selected category name
+                  }
+                });
+              },
+              child: CategoryCard(
+                category: category,
+                isSelected: isSelected,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class CategoryCard extends StatelessWidget {
+  final Category category;
+  final bool isSelected;
+
+  const CategoryCard({
+    Key? key,
+    required this.category,
+    required this.isSelected,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: isSelected ? Colors.white : Colors.grey[300],
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+        side: BorderSide(
+          color: isSelected ? const Color(0xFFAE6F29) : Colors.transparent,
+          width: 2,
+        ),
+      ),
+      child: Container(
+
+        padding: const EdgeInsets.all(8.0),
+        width: 167,
+        height: 40,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Image.asset(
+              category.image,
+              width: 25,
+              height: 25,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(width: 12),
+            Text(
+              category.name,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
