@@ -1,39 +1,34 @@
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
-import '../../../../utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 
 class PrivacyPolicy extends StatelessWidget {
   const PrivacyPolicy({super.key});
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: PreferredSize(
-
-        preferredSize: Size.fromHeight(kToolbarHeight),
+        preferredSize: const Size.fromHeight(kToolbarHeight),
         child: CustomAppBar(title: 'Privacy Policy'),
       ),
       body: Stack(
         children: [
-
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(AssetsPath.bg),
                 fit: BoxFit.cover,
               ),
             ),
           ),
-
-
-          SingleChildScrollView(
+          const SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   SizedBox(height: 24.0),
                   Text(
                     '''We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and protect your data when you use this application.
