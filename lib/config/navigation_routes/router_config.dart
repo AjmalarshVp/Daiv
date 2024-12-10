@@ -10,6 +10,7 @@ import 'package:daiv/module/language/presentation/screens/splash_language_screen
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
@@ -149,5 +150,9 @@ final router = GoRouter(
     GoRoute(
         path: Routes.createPlayList,
         builder: (context, state) => ListOfPlaylistScreen()),
+    GoRoute(
+      path: Routes.musicLandingPage,
+      builder: (context, state) => MusicLandingScreen(),
+    ),
   ],
 );

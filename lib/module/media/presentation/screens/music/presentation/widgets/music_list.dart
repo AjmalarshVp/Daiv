@@ -1,4 +1,7 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'music_bottom_sheet.dart';
 
 class MusicList extends StatelessWidget {
   final String categoryName;
@@ -20,7 +23,7 @@ class MusicList extends StatelessWidget {
         final music = musicData[index];
         return Container(
           width: 343,
-          height:67,
+          height: 67,
           padding: const EdgeInsets.all(8.0),
           margin: const EdgeInsets.symmetric(vertical: 6.0),
           decoration: BoxDecoration(
@@ -33,7 +36,8 @@ class MusicList extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.asset(
-                  music['image']!, // Assuming the image URL is provided in the 'image' field of the JSON data
+                  music['image']!,
+                  // Assuming the image URL is provided in the 'image' field of the JSON data
                   width: 50,
                   height: 50,
                   fit: BoxFit.cover,
@@ -62,16 +66,24 @@ class MusicList extends StatelessWidget {
                   ],
                 ),
               ),
-              PopupMenuButton<String>(
-                onSelected: (String value) {
-
-
+              GestureDetector(
+                onTap: () {
+                  print(".....ee....");
+                  showOptions(context);
+                  print(".........");
                 },
-                itemBuilder: (BuildContext context) {
-                  return [
-
-                  ];
-                },
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: CustomSvgIcons(icon: SvgIcons.horizontalThreeDots),
+                ),
+                // PopupMenuButton<String>(
+                //   onSelected: (String value) {
+                //     showOptions(context);
+                //   },
+                //   itemBuilder: (BuildContext context) {
+                //     return [];
+                //   },
+                // ),
               ),
             ],
           ),
