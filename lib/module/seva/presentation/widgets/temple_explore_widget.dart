@@ -14,9 +14,9 @@ class TempleExploreWidget extends StatelessWidget {
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: const EdgeInsets.all(15.0),
+          padding: const EdgeInsets.all(10.0),
           child: Container(
-            width: size.width / 2,
+            width: size.width / 1.95,
             decoration: BoxDecoration(
                 // image: const DecorationImage(
                 //   image: AssetImage("assets/png/seva_png.png"),

@@ -8,6 +8,8 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
+import '../widgets/circle_avatar_widget.dart';
+
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key});
 
@@ -43,107 +45,137 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
         ),
       ),
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            // SizedBox(
-            //   height: 120,
-            // ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                height: 180,
-                width: size.width,
-                decoration: BoxDecoration(
-                    image: const DecorationImage(
-                        image: AssetImage(
-                          AssetsPath.sevaBanner,
-                        ),
-                        fit: BoxFit.fill),
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(12)),
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Stack(
-                    children: [
-                      Container(
-                        width: size.width / 2 - 20,
-                        // color: Colors.grey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+            Container(
+              height: size.height,
+              width: size.width,
+              decoration: const BoxDecoration(
+                  image: DecorationImage(
+                      image: AssetImage(AssetsPath.bg), fit: BoxFit.fill)),
+            ),
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      height: size.height*0.2,
+                      width: size.width,
+                      decoration: BoxDecoration(
+                          image: const DecorationImage(
+                              image: AssetImage(
+                                AssetsPath.sevaBanner,
+                              ),
+                              fit: BoxFit.fill),
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(12)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Stack(
                           children: [
-                            Text(
-                              "Book a Seva and ",
-                              style: Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()
-                                  ?.bold14!
-                                  .copyWith(color: Colors.white, fontSize: 25),
-                            ),
-                            RichText(
-                              textAlign: TextAlign.start,
-                              text: TextSpan(
+                            SizedBox(
+                              width: size.width / 2 - 20,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  TextSpan(
-                                    text: 'Get ',
+                                  Text(
+                                    "Book a Seva and ",
                                     style: Theme.of(context)
                                         .extension<TextStyleThemeExtension>()
-                                        ?.medium20!
+                                        ?.bold14!
                                         .copyWith(
                                             color: Colors.white, fontSize: 22),
                                   ),
-                                  TextSpan(
-                                    text: '20%',
-                                    style: Theme.of(context)
-                                        .extension<TextStyleThemeExtension>()
-                                        ?.medium20!
-                                        .copyWith(
-                                            color: Colors.white, fontSize: 27),
+                                  RichText(
+                                    textAlign: TextAlign.start,
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Get ',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 20),
+                                        ),
+                                        TextSpan(
+                                          text: '20%',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 24),
+                                        ),
+                                        TextSpan(
+                                          text: ' off ',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 18),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                  TextSpan(
-                                    text: ' off ',
-                                    style: Theme.of(context)
-                                        .extension<TextStyleThemeExtension>()
-                                        ?.medium20!
-                                        .copyWith(
-                                            color: Colors.white, fontSize: 20),
-                                  ),
+                                  10.hGap,
+                                  Text("Use Code : Daiv20 ",
+                                      style: Theme.of(context)
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.greyRegular10!
+                                          .copyWith(
+                                              color: Colors.grey, fontSize: 12))
                                 ],
                               ),
                             ),
-                            10.hGap,
-                            Text("Use Code : Daiv20 ",
-                                style: Theme.of(context)
-                                    .extension<TextStyleThemeExtension>()
-                                    ?.greyRegular10!
-                                    .copyWith(color: Colors.grey, fontSize: 14))
+                            Positioned(
+                              bottom: 10,
+                              right: 20,
+                              child: CommonElevatedButton(
+                                label: "Book",
+                                width: 100,
+                                height: 40,
+                              ),
+                            )
                           ],
                         ),
                       ),
-                      Positioned(
-                        bottom: 10,
-                        right: 20,
-                        child: CommonElevatedButton(
-                          label: "Book",
-                          width: 100,
-                          height: 40,
-                        ),
-                      )
-                    ],
+                    ),
                   ),
-                ),
+                  SizedBox(
+                      height: size.height * 0.15, child: SevaCategoryWidget()),
+                  const Padding(
+                    padding: EdgeInsets.only(left: 15, right: 10),
+                    child: CommonSeeMoreListTile(
+                      txt: 'Explore Temples',
+                      isSeeMore: true,
+                    ),
+                  ),
+                  SizedBox(
+                      height: size.height * 0.39,
+                      child: const TempleExploreWidget()),
+                  10.hGap,
+                  const Padding(
+                    padding: EdgeInsets.only(left: 15, right: 10),
+                    child: CommonSeeMoreListTile(
+                      txt: 'God of Your Choice',
+                      isSeeMore: true,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5),
+                    child:
+                        SizedBox(height: 130, child: SevaCircleAvatarWidget()),
+                  )
+                ],
               ),
             ),
-            SizedBox(
-                height: size.height * 0.2, child: const SevaCategoryWidget()),
-            const Padding(
-              padding: EdgeInsets.only(left: 10, right: 10),
-              child: CommonSeeMoreListTile(
-                txt: 'Explore Temples',
-                isSeeMore: true,
-              ),
-            ),
-
-            SizedBox(
-                height: size.height * 0.38, child: const TempleExploreWidget()),
           ],
         ),
       ),

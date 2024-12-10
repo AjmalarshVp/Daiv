@@ -234,7 +234,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
             // Other widgets will be hidden if a category is selected
             if (selectedCategoryName == null) ...[
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
+                padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 0.0),
                 child: InkWell(
                     onTap: () {
                       context.push(Routes.createPlayList);

@@ -1,3 +1,4 @@
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:flutter/material.dart';
 import '../../data/dailymix_model.dart';
 
@@ -16,27 +17,9 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Image.asset(
-                "assets/png/Group 3.png",
-                width: 20,
-                height: 20,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Text(
-              "Daily Mix",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-          ],
+        CommonSeeMoreListTile(
+          txt: 'Daily Mix',
+          isSeeMore: false,
         ),
         const SizedBox(height: 12),
         Column(

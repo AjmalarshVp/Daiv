@@ -1,68 +1,182 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
+
+// class SevaCategoryWidget extends StatelessWidget {
+//   const SevaCategoryWidget({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     List<Map<String, String>> data = [
+//       {
+//         "image": "assets/png/seva_png.png",
+//         "name": "Seva",
+//       },
+//       {
+//         "image": "assets/png/ladu.png",
+//         "name": "Prasad",
+//       },
+//       {
+//         "image": "assets/png/donation.png",
+//         "name": "Donation",
+//       },
+//       {
+//         "image": "assets/png/state.png",
+//         "name": "State",
+//       },
+//     ];
+//     final size = MediaQuery.of(context).size;
+//
+//     return ListView.builder(
+//       scrollDirection: Axis.horizontal,
+//       itemCount: 4,
+//       itemBuilder: (context, index) => Padding(
+//         padding: const EdgeInsets.all(8.0),
+//         child: Column(
+//           children: [
+//             Container(
+//               height: size.height * 0.12,
+//               width: size.width / 4 - 15,
+//               decoration: BoxDecoration(
+//                   image: DecorationImage(
+//                     image: AssetImage(data[index]["image"]!),
+//                   ),
+//                   boxShadow: [
+//                     BoxShadow(
+//                       color: const Color(0xFF000000).withOpacity(0.14),
+//                       blurRadius: 3,
+//                       spreadRadius: 1,
+//                       offset: const Offset(0, 5),
+//                     ),
+//                   ],
+//                   color: Colors.white,
+//                   borderRadius: BorderRadius.circular(12)),
+//             ),
+//             10.hGap,
+//             Text(
+//               data[index]["name"]!,
+//               style: Theme.of(context)
+//                   .extension<TextStyleThemeExtension>()
+//                   ?.medium20!
+//                   .copyWith(color: Colors.black, fontSize: 17),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class SevaCategoryWidget extends StatelessWidget {
-  const SevaCategoryWidget({super.key});
+  SevaCategoryWidget({super.key});
+
+  final List<Map<String, String>> data = [
+    {
+      "image": "assets/png/seva_png.png",
+      "name": "Seva",
+    },
+    {
+      "image": "assets/png/ladu.png",
+      "name": "Prasad",
+    },
+    {
+      "image": "assets/png/donation.png",
+      "name": "Donation",
+    },
+    {
+      "image": "assets/png/state.png",
+      "name": "State",
+    },
+  ];
 
   @override
   Widget build(BuildContext context) {
-    List<Map<String, String>> data = [
-      {
-        "image": "assets/png/seva_png.png",
-        "name": "Seva",
-      },
-      {
-        "image": "assets/png/ladu.png",
-        "name": "Prasad",
-      },
-      {
-        "image": "assets/png/donation.png",
-        "name": "Donation",
-      },
-      {
-        "image": "assets/png/state.png",
-        "name": "State",
-      },
-    ];
     final size = MediaQuery.of(context).size;
 
-    return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      itemCount: 4,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            Container(
-              height: size.height * 0.12,
-              width: size.width / 4 - 15,
-              decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(data[index]["image"]!),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF000000).withOpacity(0.14),
-                      blurRadius: 3,
-                      spreadRadius: 1,
-                      offset: const Offset(0, 5),
-                    ),
-                  ],
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12)),
-            ),
-            10.hGap,
-            Text(
-              data[index]["name"]!,
-              style: Theme.of(context)
-                  .extension<TextStyleThemeExtension>()
-                  ?.medium20!
-                  .copyWith(color: Colors.black, fontSize: 17),
-            ),
-          ],
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _buildCategoryItem(
+          context,
+          size,
+          data[0]["image"]!,
+          data[0]["name"]!,
+          () {
+            context.push(Routes.sevaListScreen);
+          },
         ),
+        _buildCategoryItem(
+          context,
+          size,
+          data[1]["image"]!,
+          data[1]["name"]!,
+          () {
+            context.push(Routes.prasadListScreen);
+          },
+        ),
+        _buildCategoryItem(
+          context,
+          size,
+          data[2]["image"]!,
+          data[2]["name"]!,
+          () {
+            context.push(Routes.donationListScreen);
+          },
+        ),
+        _buildCategoryItem(
+          context,
+          size,
+          data[3]["image"]!,
+          data[3]["name"]!,
+          () {
+            context.push(Routes.stateListScreen);
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCategoryItem(
+    BuildContext context,
+    Size size,
+    String imagePath,
+    String title,
+    VoidCallback onTap,
+  ) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            height: size.height * 0.10,
+            width: size.width / 4 - 15,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(imagePath),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF000000).withOpacity(0.14),
+                  blurRadius: 3,
+                  spreadRadius: 1,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+       5.hGap,
+          Text(
+            title,
+            style: Theme.of(context)
+                .extension<TextStyleThemeExtension>()
+                ?.medium20!
+                .copyWith(color: Colors.black, fontSize: 14),
+          ),
+        ],
       ),
     );
   }
@@ -82,18 +196,21 @@ class CommonSeeMoreListTile extends StatelessWidget {
     return Row(
       children: [
         Container(
-            width: 25,
+            width: 30,
             child: Image.asset(
               "assets/png/Group 3.png",
               fit: BoxFit.contain,
             )),
-        10.wGap,
-        Text(
-          txt,
-          style: theme
-              .extension<TextStyleThemeExtension>()
-              ?.medium18!
-              .copyWith(color: Colors.black),
+        8.wGap,
+        Padding(
+          padding: const EdgeInsets.only(bottom:8),
+          child: Text(
+            txt,
+            style: theme
+                .extension<TextStyleThemeExtension>()
+                ?.medium18!
+                .copyWith(color: Colors.black),
+          ),
         ),
         const Spacer(),
         if (isSeeMore!)
