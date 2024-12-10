@@ -90,6 +90,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     CustomSnackBar(context: context, message: 'Done')
                         .showSuccess();
                   }
+                  _bloc.add(GetAllDeity());
                 }
               },
               child: Column(
