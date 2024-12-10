@@ -2,6 +2,7 @@ import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/module/temple/model/arti_search_model.dart';
 import 'package:daiv/module/temple/model/get_all_deity_model.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/module/temple/model/search_model.dart';
@@ -73,8 +74,18 @@ class TempleRepoImpl extends TempleRepo {
   }
 
   @override
-  Future<SearchModel> searchArti(String query) {
-    // TODO: implement searchArti
-    throw UnimplementedError();
+  Future<ArtiSearchModel> searchArti(String query) async {
+    NetworkResponseModel responseModel = await _service.get(
+      endpoint: ApiEndPoints.searchArtiSong,
+      queryParameters: {
+        'title': query,
+      },
+    );
+    if (responseModel.error) {
+      throw responseModel;
+    }
+
+    ArtiSearchModel model = ArtiSearchModel.fromJson(responseModel.body);
+    return model;
   }
 }

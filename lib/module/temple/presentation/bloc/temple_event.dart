@@ -18,3 +18,8 @@ class GetTempleGodEvent extends TempleEvent {
 class GetAllArtiSongEvent extends TempleEvent {
   GetAllArtiSongEvent();
 }
+
+class SearchArtiEvent extends TempleEvent {
+  final String query;
+  SearchArtiEvent({required this.query});
+}

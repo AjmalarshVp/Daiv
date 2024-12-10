@@ -606,7 +606,6 @@ class _TempleScreenState extends State<TempleScreen>
   }
 
   _showMusicBottomSheet(BuildContext context) {
-    List song = ['1'];
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -661,6 +660,10 @@ class _TempleScreenState extends State<TempleScreen>
                   ),
                   child: TextField(
                     controller: _searchMusic,
+                    onChanged: (text) {
+                      BlocProvider.of<TempleBloc>(blocContext)
+                          .add(SearchArtiEvent(query: text));
+                    },
                     style: theme
                         .extension<TextStyleThemeExtension>()!
                         .regular12!

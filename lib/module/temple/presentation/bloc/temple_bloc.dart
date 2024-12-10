@@ -1,5 +1,6 @@
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/module/temple/model/arti_search_model.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -15,6 +16,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     on<FlowerShowerEvent>(_flowerShowerEvent);
     on<GetTempleGodEvent>(_getTempleGod);
     on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
+    on<SearchArtiEvent>(_searchArtiEvent);
   }
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
     String flowerLeftAnimation = '';
@@ -96,6 +98,15 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
       GetAllArtiSongEvent event, Emitter<TempleState> emit) async {
     try {
       ArtiModel model = await repository.getAllArti();
+      emit(AllArtiStata(songs: model.content));
+    } catch (e) {
+      emit(AllArtiStata(songs: []));
+    }
+  }
+
+  _searchArtiEvent(SearchArtiEvent event, Emitter<TempleState> emit) async {
+    try {
+      ArtiSearchModel model = await repository.searchArti(event.query);
       emit(AllArtiStata(songs: model.content));
     } catch (e) {
       emit(AllArtiStata(songs: []));

@@ -1,4 +1,5 @@
 import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/module/temple/model/arti_search_model.dart';
 import 'package:daiv/module/temple/model/get_all_deity_model.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/module/temple/model/search_model.dart';
@@ -11,5 +12,5 @@ abstract class TempleRepo {
   Future<bool> postTempleConfig(TempleConfig config);
   Future<SearchModel> search(String query);
   Future<ArtiModel> getAllArti();
-  Future<SearchModel> searchArti(String query);
+  Future<ArtiSearchModel> searchArti(String query);
 }

@@ -30,4 +30,6 @@ class TempleGodState extends TempleState {
 class AllArtiStata extends TempleState {
   final List<ArtiSong> songs;
   AllArtiStata({required this.songs});
+  @override
+  List<Object> get props => [songs];
 }

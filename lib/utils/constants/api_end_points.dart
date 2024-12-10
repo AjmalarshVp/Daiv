@@ -11,4 +11,5 @@ class ApiEndPoints {
   static const getTempleConfig = "worship/temple/config";
   static const searchDeity = "worship/dieties/search";
   static const getArti = "worship/artiSongs";
+  static const searchArtiSong = "worship/artiSongs/search";
 }
