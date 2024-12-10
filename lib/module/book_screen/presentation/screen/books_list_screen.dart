@@ -8,17 +8,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class Mythobooks extends StatefulWidget {
+import 'arguments/books_list_screen_args.dart';
+
+class BooksListScreen extends StatefulWidget {
+  BooksListScreen({required this.args});
+
+  final BooksListScreenArgs args;
   @override
-  _MythobooksState createState() => _MythobooksState();
+  _BooksListScreenState createState() => _BooksListScreenState();
 }
 
-class _MythobooksState extends State<Mythobooks> {
+class _BooksListScreenState extends State<BooksListScreen> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Mythological stories',
+        title: widget.args.categoryName,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
