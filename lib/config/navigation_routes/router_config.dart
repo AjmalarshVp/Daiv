@@ -7,8 +7,8 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
-import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
@@ -17,7 +17,6 @@ import 'package:daiv/module/registration/presentation/screens/arguments/registra
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -30,7 +29,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -76,7 +75,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
-      builder: (context, state) => const ShowCaseCreateTempleScreen(),
+      builder: (context, state) => ShowCaseCreateTempleScreen(
+        isShownCase: state.extra as bool,
+      ),
     ),
     GoRoute(
       path: Routes.templeScreen,

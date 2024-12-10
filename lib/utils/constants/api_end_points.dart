@@ -12,4 +12,5 @@ class ApiEndPoints {
   static const searchDeity = "worship/dieties/search";
   static const getArti = "worship/artiSongs";
   static const searchArtiSong = "worship/artiSongs/search";
+  static const postNewDeity = "worship/diety";
 }

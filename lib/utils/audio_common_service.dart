@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -14,17 +15,18 @@ class AudioPlayerService {
   AudioPlayerService._internal();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
-  late List<String> queue;
+  late List<ArtiSong> queue;
   late String currentSong;
   int songIndex = 0;
   final ValueNotifier<int> intStreamController = ValueNotifier<int>(0);
 
   // Play an audio file from the URL or Asset
-  Future<void> playAudio(List<String> allSong, int index) async {
+  Future<void> playAudio(List<ArtiSong> allSong, int index) async {
     queue = allSong;
     songIndex = index;
     try {
-      await _audioPlayer.setUrl(queue[index]); // Use setAsset for local files
+      await _audioPlayer
+          .setUrl(queue[index].artiFileUrl); // Use setAsset for local files
       _audioPlayer.play();
       intStreamController.value = 0;
     } catch (e) {

@@ -3,10 +3,12 @@ import 'dart:ui';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
 import 'package:daiv/module/temple/presentation/widgets/svg_card_button.dart';
+import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
@@ -14,8 +16,10 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -28,6 +32,7 @@ class TempleScreen extends StatefulWidget {
 
 class _TempleScreenState extends State<TempleScreen>
     with TickerProviderStateMixin {
+  final AudioPlayerService _playerService = AudioPlayerService();
   late TempleBloc _bloc;
   final TextEditingController _searchMusic = TextEditingController();
   final List<String> selectedIndex = [];
@@ -49,6 +54,18 @@ class _TempleScreenState extends State<TempleScreen>
   }
 
   @override
+  void dispose() {
+    _searchMusic.dispose();
+    _bellController.dispose();
+    _artiController.dispose();
+    _flowerController.dispose();
+    selectedFlower.dispose();
+    isMute.dispose();
+
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
@@ -57,10 +74,20 @@ class _TempleScreenState extends State<TempleScreen>
         title: 'Your Temple',
         action: [
           CustomSvgIcons(
-            onTap: () {
-              context
-                  .push(Routes.showCaseCreateTempleScreen)
-                  .then((index) => _bloc.add(GetTempleGodEvent()));
+            onTap: () async {
+              final SecureStorage storage = SecureStorage();
+              bool val = await storage
+                  .read(key: SecureStorageEnum.templeShowCase.name)
+                  .toBool();
+              if (!val) {
+                storage.write(
+                    key: SecureStorageEnum.templeShowCase.name, value: 'true');
+              }
+              if (mounted) {
+                context
+                    .push(Routes.showCaseCreateTempleScreen, extra: !val)
+                    .then((index) => _bloc.add(GetTempleGodEvent()));
+              }
             },
             icon: SvgIcons.editIcon,
           ),
@@ -517,44 +544,48 @@ class _TempleScreenState extends State<TempleScreen>
                           },
                         ),
                       ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Material(
+                            color: Colors.transparent,
+                            child: ValueListenableBuilder(
+                              valueListenable: isMute,
+                              builder: (context, val, _) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    if (val) {
+                                      _playerService.resumeAudio();
+                                    } else {
+                                      _playerService.pauseAudio();
+                                    }
+                                    isMute.value = !isMute.value;
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(15),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 10, sigmaY: 10),
+                                      child: SizedBox(
+                                        height: 56.h,
+                                        width: 56.w,
+                                        child: CustomSvgIcons(
+                                          icon: val
+                                              ? SvgIcons.muteIcon
+                                              : SvgIcons.speakerIcon,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Material(
-                      color: Colors.transparent,
-                      child: ValueListenableBuilder(
-                        valueListenable: isMute,
-                        builder: (context, val, _) {
-                          return GestureDetector(
-                            onTap: () {
-                              isMute.value = !isMute.value;
-                            },
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(15),
-                              child: BackdropFilter(
-                                filter:
-                                    ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                                child: SizedBox(
-                                  height: 56.h,
-                                  width: 56.w,
-                                  child: CustomSvgIcons(
-                                    icon: val
-                                        ? SvgIcons.muteIcon
-                                        : SvgIcons.speakerIcon,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                100.hGap,
               ],
             ),
           ),
@@ -607,7 +638,7 @@ class _TempleScreenState extends State<TempleScreen>
 
   _showMusicBottomSheet(BuildContext context) {
     final theme = Theme.of(context);
-
+    final dialogBloc = TempleBloc(TempleRepoImpl())..add(GetAllArtiSongEvent());
     showModalBottomSheet(
       backgroundColor: Colors.white,
       elevation: 0,
@@ -616,9 +647,8 @@ class _TempleScreenState extends State<TempleScreen>
       builder: (context) {
         return CustomBottomSheetContent(
           outerPadding: EdgeInsets.zero,
-          widget: BlocProvider.value(
-            value: BlocProvider.of<TempleBloc>(blocContext)
-              ..add(GetAllArtiSongEvent()),
+          widget: BlocProvider<TempleBloc>(
+            create: (_) => dialogBloc,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -661,8 +691,7 @@ class _TempleScreenState extends State<TempleScreen>
                   child: TextField(
                     controller: _searchMusic,
                     onChanged: (text) {
-                      BlocProvider.of<TempleBloc>(blocContext)
-                          .add(SearchArtiEvent(query: text));
+                      dialogBloc.add(SearchArtiEvent(query: text));
                     },
                     style: theme
                         .extension<TextStyleThemeExtension>()!
@@ -757,7 +786,14 @@ class _TempleScreenState extends State<TempleScreen>
                                     CustomSvgIcons(
                                       height: 15.h,
                                       icon: SvgIcons.playIcon,
-                                      onTap: () {},
+                                      onTap: () {
+                                        if (_playerService.isPlaying) {
+                                          _playerService.stopAudio();
+                                        } else {
+                                          _playerService.playAudio(
+                                              state.songs, index);
+                                        }
+                                      },
                                     ),
                                   ],
                                 ),
