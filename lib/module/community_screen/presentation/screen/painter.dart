@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 class AsymmetricGlassEffect extends StatelessWidget {
+  const AsymmetricGlassEffect({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -100,7 +102,7 @@ class AsymmetricCurveClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     Path path = Path();
-    path.lineTo(0, size.height ); // Start bottom-left
+    path.lineTo(0, size.height); // Start bottom-left
     path.quadraticBezierTo(
       size.width * 0.3, // Flipped control point X
       size.height - 60, // Control point Y
@@ -109,8 +111,8 @@ class AsymmetricCurveClipper extends CustomClipper<Path> {
     );
     path.quadraticBezierTo(
       size.width * 0.9, // Flipped control point X
-      size.height,      // Control point Y
-      size.width,       // Endpoint X
+      size.height, // Control point Y
+      size.width, // Endpoint X
       size.height - 50, // Endpoint Y
     );
     path.lineTo(size.width, 0); // Line to top-right
@@ -122,4 +124,3 @@ class AsymmetricCurveClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
-

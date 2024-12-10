@@ -50,7 +50,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           SvgIcons.sevaIcon,
           SvgIcons.storeIcon,
         ],
-        badges: [],
+        badges: const [],
         tabSize: 60,
         tabBarHeight: 65,
         textStyle: const TextStyle(
@@ -61,7 +61,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         tabIconColor: Colors.black,
         tabIconSize: 28.0,
         tabIconSelectedSize: 26.0,
-        tabSelectedColor: Color(0xffECECEC),
+        tabSelectedColor: const Color(0xffECECEC),
         tabIconSelectedColor: Colors.black,
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {

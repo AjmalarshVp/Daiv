@@ -1,10 +1,13 @@
 class AssetsPath {
+  static const archivetick = "assets/png/archive-tick.png";
   static const onBoardingImage = "assets/png/splash_1.png";
   static const onBoardingImage2 = "assets/png/splash_2.png";
   static const onBoardingImage3 = "assets/png/splash_3.png";
   static const onBoardingImage4 = "assets/png/splash_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+  static const booksicon = "assets/png/books.png";
+  static const communityicon = "assets/png/community.png";
   static const homeCate = "assets/png/Puja.png";
   static const spin = "assets/png/spin.png";
   static const divine = "assets/png/divine_grey.png";
@@ -39,8 +42,12 @@ class AssetsPath {
   static const spritualIcon = "assets/png/spritual_icon.png";
   static const mudraTopCoin = "assets/png/mudra_coin_top.png";
   static const mudraCoin = "assets/png/mudra_coin.png";
+  static const musicicon = "assets/png/music.png";
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
+  static const god1 = "assets/png/god_1.png";
+  static const god2 = "assets/png/god_2.png";
+  static const god3 = "assets/png/god_3.png";
 
   static const wRose = "assets/png/wRose.png";
   static const hibiscus = "assets/png/hibiscus.png";
@@ -54,6 +61,8 @@ class AssetsPath {
   static const wLily = "assets/png/wLily.png";
   static const jasmine = "assets/png/jasmine.png";
   static const rRose = "assets/png/rRose.png";
+  static const videosicon = "assets/png/videos.png";
+  static const song_playing = "assets/png/song_playing.png";
 }
 
 class GifPath {
@@ -61,4 +70,13 @@ class GifPath {
   static const sad = 'assets/gif/sad.gif';
   static const happy = 'assets/gif/happy.gif';
   static const wordWinWord = 'assets/gif/words_win_word.gif';
+  static const chakraImage = "assets/png/chakra_image.png";
+  static const tarotCard = "assets/png/tarot_card.png";
+  static const selectedDate = "assets/png/selected_date.png";
+  static const heartIcon = "assets/png/health_icon.png";
+  static const health = "assets/png/health_icon.png";
+  static const loveIcon = "assets/png/love_icon.png";
+  static const moneyIcon = "assets/png/money_icon.png";
+  static const careerIcon = "assets/png/career_icon.png";
+  static const memoryGameLPGif = "assets/gif/memory_gif.gif";
 }
