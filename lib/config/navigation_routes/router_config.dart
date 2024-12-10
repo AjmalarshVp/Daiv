@@ -30,12 +30,15 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 
+import '../../module/terms_conditions/presentation/screens/privacy_and_policy.dart';
+import '../../module/terms_conditions/presentation/screens/terms_and_conditions.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => SevaListScreen(),
+      builder: (context, state) => const TermsAndConditions(),
     ),
     GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
