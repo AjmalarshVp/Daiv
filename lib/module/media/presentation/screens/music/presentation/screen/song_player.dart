@@ -4,11 +4,11 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 
 class SongPlayer extends StatefulWidget {
   const SongPlayer({super.key, required this.songs});
@@ -38,8 +38,13 @@ class _SongPlayerState extends State<SongPlayer>
 
     // if (!_service.isPlaying) {
     index = ValueNotifier<int>(widget.songs.index);
-
-    _service.playAudio(widget.songs.songs, 0).then((val) {
+    List<String> songUrls = [];
+    for (var i in widget.songs.songs) {
+      songUrls.add(i.songUrl);
+    }
+    _service
+        .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
+        .then((val) {
       isPlaying.value = true;
     });
     // }

@@ -39,18 +39,16 @@ import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
-import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -103,7 +101,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
-      builder: (context, state) => const ShowCaseCreateTempleScreen(),
+      builder: (context, state) => ShowCaseCreateTempleScreen(
+        isShownCase: state.extra as bool,
+      ),
     ),
     GoRoute(
       path: Routes.templeScreen,

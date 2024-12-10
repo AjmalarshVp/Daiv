@@ -4,5 +4,6 @@ enum SecureStorageEnum {
   expiry,
   placeSelected,
   selectedLocale,
-  fcmToken
+  fcmToken,
+  templeShowCase
 }

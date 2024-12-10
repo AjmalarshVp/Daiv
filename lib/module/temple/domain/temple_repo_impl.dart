@@ -8,6 +8,7 @@ import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/module/temple/model/search_model.dart';
 import 'package:daiv/module/temple/model/temple_config_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
+import 'package:dio/dio.dart';
 
 class TempleRepoImpl extends TempleRepo {
   final NetworkService _service = NetworkService();
@@ -87,5 +88,17 @@ class TempleRepoImpl extends TempleRepo {
 
     ArtiSearchModel model = ArtiSearchModel.fromJson(responseModel.body);
     return model;
+  }
+
+  @override
+  Future<bool> postNewDeity(FormData query) async {
+    NetworkResponseModel responseModel = await _service.post(
+      endpoint: ApiEndPoints.postNewDeity,
+      formData: query,
+    );
+    if (responseModel.code == 200) {
+      return true;
+    }
+    return false;
   }
 }
