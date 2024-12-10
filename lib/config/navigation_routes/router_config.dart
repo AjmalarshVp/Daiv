@@ -30,12 +30,14 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 
+import '../../module/seva/presentation/screens/selectprasad_screen.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => SevaListScreen(),
+      builder: (context, state) => PrasadaListScreen(),
     ),
     GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
