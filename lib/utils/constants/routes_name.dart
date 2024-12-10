@@ -41,4 +41,6 @@ class Routes {
   static const prasadListScreen = '/prasadListScreen';
   static const donationListScreen = '/donationListScreen';
   static const stateListScreen = '/stateListScreen';
+  static const termsAndCondition = '/termsAndCondition';
+  static const privacyPolicy = '/privacyPolicy';
 }

@@ -42,16 +42,13 @@ import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
-
-// import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
-import '../../module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
-import '../../module/seva/presentation/screens/selectprasad_screen.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -252,6 +249,16 @@ final router = GoRouter(
     GoRoute(
       path: Routes.musicLandingPage,
       builder: (context, state) => const MusicLandingScreen(),
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.privacyPolicy,
+      builder: (context, state) => const PrivacyPolicy(),
     ),
   ],
 );
