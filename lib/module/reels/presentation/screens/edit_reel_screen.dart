@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
@@ -22,6 +23,9 @@ class EditReelScreen extends StatefulWidget {
 }
 
 class _EditReelScreenState extends State<EditReelScreen> {
+  Offset dragPosition = const Offset(10, 10);
+  Color targetColor = Colors.grey;
+
   @override
   void initState() {
     super.initState();
@@ -38,34 +42,17 @@ class _EditReelScreenState extends State<EditReelScreen> {
       appBar: CustomAppBar(
         backGroundColor: Colors.white,
         title: '',
+        action: [
+          CustomSvgIcons(icon: SvgIcons.speakerIcon),
+          10.wGap,
+        ],
       ),
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(15),
         child: Column(
           children: [
-            Expanded(
-              child: Container(
-                width: double.maxFinite,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: Colors.redAccent,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: FittedBox(
-                    fit: BoxFit.fill,
-                    child: SizedBox(
-                      width: 1,
-                      height: 1,
-                      child: VideoPlayer(
-                        widget.videoPlayerController,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            Expanded(child: buildReelEditWidget(style)),
             20.hGap,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -98,21 +85,90 @@ class _EditReelScreenState extends State<EditReelScreen> {
                     ),
                   ),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: theme.disabledColor,
+                GestureDetector(
+                  onTap: () {
+                    _openBottomSheetForUpload(context, theme, style, size);
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: theme.disabledColor,
+                      ),
+                      shape: BoxShape.circle,
                     ),
-                    shape: BoxShape.circle,
+                    padding: const EdgeInsets.all(14),
+                    child: const Icon(CupertinoIcons.forward),
                   ),
-                  padding: const EdgeInsets.all(14),
-                  child: const Icon(CupertinoIcons.forward),
                 ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildReelEditWidget(TextStyleThemeExtension style) {
+    return Stack(
+      children: [
+        Container(
+          height: double.maxFinite,
+          width: double.maxFinite,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: Colors.redAccent,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: FittedBox(
+              fit: BoxFit.fill,
+              child: SizedBox(
+                width: 1,
+                height: 1,
+                child: VideoPlayer(
+                  widget.videoPlayerController,
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: dragPosition.dy,
+          left: dragPosition.dx,
+          child: GestureDetector(
+            onPanUpdate: (details) {
+              setState(() {
+                dragPosition += details.delta; // Move DragTarget
+              });
+            },
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                Text(
+                  'Om Jai Jagadhish',
+                  style: style.bold14?.copyWith(
+                    color: Colors.white,
+                  ),
+                ),
+                10.wGap,
+                CustomSvgIcons(
+                  icon: SvgIcons.musicOutlinedIcon,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -153,7 +209,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                           color: Colors.grey.shade400,
                           blurRadius: 3,
                           spreadRadius: 1,
-                          offset: Offset(0, 5),
+                          offset: const Offset(0, 5),
                         ),
                       ],
                     ),
@@ -164,29 +220,29 @@ class _EditReelScreenState extends State<EditReelScreen> {
                         fillColor: Colors.white,
                         hintText: 'Search',
                         hintStyle: style.regular14lightGrey,
-                        prefixIcon: Icon(
+                        prefixIcon: const Icon(
                           CupertinoIcons.search,
                           color: Colors.grey,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
+                          borderSide: const BorderSide(
                             color: Colors.transparent,
                           ),
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
+                          borderSide: const BorderSide(
                             color: Colors.transparent,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
+                          borderSide: const BorderSide(
                             color: Colors.transparent,
                           ),
                         ),
-                        contentPadding: EdgeInsets.symmetric(
+                        contentPadding: const EdgeInsets.symmetric(
                           horizontal: 6,
                           vertical: 4,
                         ),
@@ -212,7 +268,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
@@ -233,7 +289,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
@@ -254,7 +310,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
@@ -262,7 +318,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               ],
             ),
             15.hGap,
-            Text('Trending',style: style.bold14),
+            Text('Trending', style: style.bold14),
             5.hGap,
             Row(
               children: [
@@ -277,7 +333,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
@@ -298,7 +354,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
@@ -319,12 +375,73 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 ),
                 10.wGap,
                 const Text('Om Jai Jagadhish'),
-                Spacer(),
+                const Spacer(),
                 CustomSvgIcons(
                   icon: SvgIcons.playIcon,
                   color: Colors.black,
                 ),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openBottomSheetForUpload(
+    BuildContext context,
+    ThemeData theme,
+    TextStyleThemeExtension style,
+    Size size,
+  ) {
+    final captionController = TextEditingController();
+    showModalBottomSheet(
+      context: context,
+      clipBehavior: Clip.none,
+      isScrollControlled: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+          left: 10,
+          right: 10,
+          top: 10,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('New Shan', style: style.bold14),
+                  const Icon(Icons.close),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 55, vertical: 10),
+              width: double.maxFinite,
+              height: size.height * 0.5,
+              child: buildReelEditWidget(style),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CustomTextFormField(
+                      textEditingController: captionController,
+                      hintText: 'Write a Caption',
+                    ),
+                  )
+                ],
+              ),
+            ),
+            7.hGap,
+            CommonElevatedButton(
+              label: 'Upload',
+              shadow: true,
             ),
           ],
         ),

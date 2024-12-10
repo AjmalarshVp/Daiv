@@ -47,7 +47,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => SevaListScreen(),
+      builder: (context, state) => AddReelScreen(),
     ),
     GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
