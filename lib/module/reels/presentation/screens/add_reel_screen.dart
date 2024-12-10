@@ -186,6 +186,10 @@ class _AddReelScreenState extends State<AddReelScreen> {
                           if (recordedFile == null) {
                             _toggleRecording();
                           } else {
+                            setState(() {
+                              recordedFile = null;
+                              _isRecording = false;
+                            });
                             context.push(
                               Routes.editReelScreen,
                               extra: _videoPlayerController,

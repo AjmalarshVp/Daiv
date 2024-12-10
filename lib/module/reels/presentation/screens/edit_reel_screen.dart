@@ -1,8 +1,11 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_field.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:video_player/video_player.dart';
@@ -19,7 +22,6 @@ class EditReelScreen extends StatefulWidget {
 }
 
 class _EditReelScreenState extends State<EditReelScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -75,29 +77,252 @@ class _EditReelScreenState extends State<EditReelScreen> {
                     ),
                     shape: BoxShape.circle,
                   ),
-                  padding: EdgeInsets.all(14),
-                  child: Icon(Icons.camera_alt),
+                  padding: const EdgeInsets.all(14),
+                  child: const Icon(Icons.camera_alt),
+                ),
+                GestureDetector(
+                  onTap: () =>
+                      _openBottomSheetForMusic(context, theme, style, size),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: theme.disabledColor,
+                      ),
+                      color: const Color(0xFFF3F1EB),
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(24),
+                    child: CustomSvgIcons(
+                      icon: SvgIcons.musicOutlinedIcon,
+                      height: 30,
+                    ),
+                  ),
                 ),
                 Container(
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: theme.disabledColor,
                     ),
-                    color: const Color(0xFFF3F1EB),
                     shape: BoxShape.circle,
                   ),
-                  padding: EdgeInsets.all(14),
-                  child: Icon(Icons.music_note_outlined,size: 50,),
+                  padding: const EdgeInsets.all(14),
+                  child: const Icon(CupertinoIcons.forward),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: theme.disabledColor,
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openBottomSheetForMusic(
+    BuildContext context,
+    ThemeData theme,
+    TextStyleThemeExtension style,
+    Size size,
+  ) {
+    final searchController = TextEditingController();
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: size.height / 1.8,
+        innerPadding: const EdgeInsets.all(8),
+        outerPadding: const EdgeInsets.all(8),
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Choose Aarti Song',
+                  style: style.bold14,
+                ),
+                const Icon(Icons.close),
+              ],
+            ),
+            7.hGap,
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.shade400,
+                          blurRadius: 3,
+                          spreadRadius: 1,
+                          offset: Offset(0, 5),
+                        ),
+                      ],
                     ),
-                    shape: BoxShape.circle,
+                    child: TextFormField(
+                      controller: searchController,
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.white,
+                        hintText: 'Search',
+                        hintStyle: style.regular14lightGrey,
+                        prefixIcon: Icon(
+                          CupertinoIcons.search,
+                          color: Colors.grey,
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(
+                            color: Colors.transparent,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 4,
+                        ),
+                      ),
+                    ),
                   ),
-                  padding: EdgeInsets.all(14),
-                  child: Icon(CupertinoIcons.forward),
+                )
+              ],
+            ),
+            10.hGap,
+            Text('Recent', style: style.bold14),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
+                ),
+              ],
+            ),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
+                ),
+              ],
+            ),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
+                ),
+              ],
+            ),
+            15.hGap,
+            Text('Trending',style: style.bold14),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
+                ),
+              ],
+            ),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
+                ),
+              ],
+            ),
+            5.hGap,
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    AssetsPath.aartiIcon,
+                    width: 35,
+                    height: 35,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                10.wGap,
+                const Text('Om Jai Jagadhish'),
+                Spacer(),
+                CustomSvgIcons(
+                  icon: SvgIcons.playIcon,
+                  color: Colors.black,
                 ),
               ],
             ),
