@@ -130,4 +130,13 @@ class SvgIcons {
   static String favFilledIcon = "assets/svg/heart_icon.svg";
   static String backward10Second = "assets/svg/backward_10_seconds.svg";
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
+  static String heart = "assets/svg/heart.svg";
+  static String share = "assets/svg/share.svg";
+  static String calender = "assets/svg/calender.svg";
+  static String alphabet = "assets/svg/alphabet.svg";
+  static String boxalphabet = "assets/svg/boxalphabet.svg";
+  static String notification = "assets/svg/Notification.svg";
+
+
+
 }

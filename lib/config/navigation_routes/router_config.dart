@@ -1,6 +1,7 @@
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/presentation/widgets/sacred_book.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -23,6 +24,8 @@ import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/book_screen/presentation/screen/book_screen.dart';
+import '../../module/book_screen/presentation/widgets/rituals_widget.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 
 final router = GoRouter(
@@ -30,7 +33,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) =>   const Books(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -68,7 +71,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.homeScreen,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const Books(),
     ),
     GoRoute(
       path: Routes.mainTab,
@@ -124,11 +127,11 @@ final router = GoRouter(
         videoArguments: state.extra as VideoArguments,
       ),
     ),
-    GoRoute(
-      path: Routes.categoryVideo,
-      builder: (context, state) => CategoryVideo(
-        name: state.extra as String,
-      ),
-    ),
+    // GoRoute(
+    //   path: Routes.categoryVideo,
+    //   builder: (context, state) => CategoryVideo(
+    //     name: state.extra as String,
+    //   ),
+    // ),
   ],
 );
