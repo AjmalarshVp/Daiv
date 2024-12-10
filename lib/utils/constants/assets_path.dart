@@ -41,6 +41,7 @@ class AssetsPath {
   static const mudraCoin = "assets/png/mudra_coin.png";
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
+  static const sevaBanner = "assets/png/seva_baaner.png";
 
   static const wRose = "assets/png/wRose.png";
   static const hibiscus = "assets/png/hibiscus.png";
