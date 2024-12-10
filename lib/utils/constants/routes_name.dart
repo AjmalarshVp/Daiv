@@ -22,4 +22,7 @@ class Routes {
   static const songPlayerScreen = '/songPlayerScreen';
   static const videoPlayerScreen = '/videoPlayerScreen';
   static const categoryVideo = '/categoryVideo';
+  static const musicLandingPage = '/musicLandingPage';
+  static const musicListPage = '/musicListPage';
+  static const createPlayList = '/createPlayList';
 }
