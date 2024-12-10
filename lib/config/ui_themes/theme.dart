@@ -35,7 +35,7 @@ ThemeData themeData = ThemeData(
     color: Color(0xffACAEC3),
   ),
   buttonTheme: ButtonThemeData(
-    colorScheme: ColorScheme.light(),
+    colorScheme: const ColorScheme.light(),
     // buttonColor: Color(0xff000000),
     // hoverColor: Color(0xff222529),
     // focusColor: Color(0xff000000),
@@ -54,7 +54,7 @@ ThemeData themeData = ThemeData(
 ).copyWith(
   extensions: <ThemeExtension<dynamic>>[
     CustomCardTheme(
-      tabBarLinearGradient: LinearGradient(colors: []),
+      tabBarLinearGradient: const LinearGradient(colors: []),
       outLineBorderGradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -85,8 +85,8 @@ ThemeData themeData = ThemeData(
         ],
         stops: const [0.40, 0.40, 100],
       ),
-      searchBoxGradient: LinearGradient(colors: []),
-      musicBoxGradient: LinearGradient(colors: []),
+      searchBoxGradient: const LinearGradient(colors: []),
+      musicBoxGradient: const LinearGradient(colors: []),
       productCardColor: Colors.black,
     ),
     CustomColors(

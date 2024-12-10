@@ -26,6 +26,7 @@ class MotionTabBar extends StatefulWidget {
   final List<Widget?>? badges;
 
   MotionTabBar({
+    super.key,
     this.textStyle,
     this.tabIconColor = Colors.black,
     this.tabIconSize = 24,
@@ -44,7 +45,7 @@ class MotionTabBar extends StatefulWidget {
     this.controller,
   })  : assert(labels.contains(initialSelectedTab)),
         assert(icons != null && icons.length == labels.length),
-        assert((badges != null && badges.length > 0)
+        assert((badges != null && badges.isNotEmpty)
             ? badges.length == labels.length
             : true);
 
@@ -96,11 +97,9 @@ class _MotionTabBarState extends State<MotionTabBar>
     }
 
     labels = widget.labels;
-    icons = Map.fromIterable(
-      labels,
-      key: (label) => label,
-      value: (label) => widget.icons![labels.indexOf(label)],
-    );
+    icons = {
+      for (var label in labels) label: widget.icons![labels.indexOf(label)]
+    };
 
     selectedTab = widget.initialSelectedTab;
     activeIcon = icons[selectedTab];
@@ -108,17 +107,17 @@ class _MotionTabBarState extends State<MotionTabBar>
     // init badge text
     int selectedIndex =
         labels.indexWhere((element) => element == widget.initialSelectedTab);
-    activeBadge = (widget.badges != null && widget.badges!.length > 0)
+    activeBadge = (widget.badges != null && widget.badges!.isNotEmpty)
         ? widget.badges![selectedIndex]
         : null;
 
     _animationController = AnimationController(
-      duration: Duration(milliseconds: ANIM_DURATION),
+      duration: const Duration(milliseconds: ANIM_DURATION),
       vsync: this,
     );
 
     _fadeOutController = AnimationController(
-      duration: Duration(milliseconds: (ANIM_DURATION ~/ 5)),
+      duration: const Duration(milliseconds: (ANIM_DURATION ~/ 5)),
       vsync: this,
     );
 
@@ -144,7 +143,7 @@ class _MotionTabBarState extends State<MotionTabBar>
 
             int selectedIndex =
                 labels.indexWhere((element) => element == selectedTab);
-            activeBadge = (widget.badges != null && widget.badges!.length > 0)
+            activeBadge = (widget.badges != null && widget.badges!.isNotEmpty)
                 ? widget.badges![selectedIndex]
                 : null;
           });
@@ -154,7 +153,7 @@ class _MotionTabBarState extends State<MotionTabBar>
     _fadeFabInAnimation = Tween<double>(begin: 0, end: 1).animate(
         CurvedAnimation(
             parent: _animationController,
-            curve: Interval(0.8, 1, curve: Curves.easeOut)))
+            curve: const Interval(0.8, 1, curve: Curves.easeOut)))
       ..addListener(() {
         setState(() {
           fabIconAlpha = _fadeFabInAnimation.value;
@@ -170,7 +169,7 @@ class _MotionTabBarState extends State<MotionTabBar>
         color: widget.tabBarColor,
         borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             offset: Offset(0, -1),
@@ -201,7 +200,7 @@ class _MotionTabBarState extends State<MotionTabBar>
               padding: const EdgeInsets.only(left: 10, right: 10),
               child: IgnorePointer(
                 child: Container(
-                  decoration: BoxDecoration(color: Colors.transparent),
+                  decoration: const BoxDecoration(color: Colors.transparent),
                   child: Align(
                     heightFactor: 0,
                     alignment: Alignment(_positionAnimation.value, 0),
@@ -213,7 +212,7 @@ class _MotionTabBarState extends State<MotionTabBar>
                           SizedBox(
                             height: widget.tabSize! + 30,
                             width: widget.tabSize! + 30,
-                            child: ClipRect(
+                            child: const ClipRect(
                                 // clipper: HalfClipper(),
                                 // child: Container(
                                 //   child: Center(
@@ -250,7 +249,7 @@ class _MotionTabBarState extends State<MotionTabBar>
                                 BoxShadow(
                                     color: Colors.black.withOpacity(0.3),
                                     blurRadius: 5.0,
-                                    offset: Offset(0.0, 3.0)),
+                                    offset: const Offset(0.0, 3.0)),
                               ],
                             ),
                             child: Padding(
@@ -276,7 +275,7 @@ class _MotionTabBarState extends State<MotionTabBar>
                                             top: 10,
                                             child: CustomSvgIcons(
                                               icon: activeIcon!,
-                                              color: Color(0xffAE6F29),
+                                              color: const Color(0xffAE6F29),
                                               // widget.tabIconSelectedColor,
                                               height: 25,
                                               // widget.tabIconSelectedSize,
@@ -331,7 +330,7 @@ class _MotionTabBarState extends State<MotionTabBar>
       String? icon = icons[tabLabel];
 
       int selectedIndex = labels.indexWhere((element) => element == tabLabel);
-      Widget? badge = (widget.badges != null && widget.badges!.length > 0)
+      Widget? badge = (widget.badges != null && widget.badges!.isNotEmpty)
           ? widget.badges![selectedIndex]
           : null;
 
@@ -339,7 +338,7 @@ class _MotionTabBarState extends State<MotionTabBar>
         selected: selectedTab == tabLabel,
         iconData: icon,
         title: tabLabel,
-        textStyle: widget.textStyle ?? TextStyle(color: Colors.black),
+        textStyle: widget.textStyle ?? const TextStyle(color: Colors.black),
         tabIconColor: widget.tabIconColor ?? Colors.black,
         tabIconSize: widget.tabIconSize,
         badge: badge,
@@ -394,8 +393,8 @@ class HalfPainter extends CustomPainter {
     // path.lineTo(size.width - 10, (size.height / 2) - 10);
     // path.arcTo(afterRect, vector.radians(180), vector.radians(-90), false);
 
-    final double curveSize = 10;
-    final double xStartingPos = 0;
+    const double curveSize = 10;
+    const double xStartingPos = 0;
     final double yStartingPos = (size.height / 2);
     final double yMaxPos = yStartingPos - curveSize;
 

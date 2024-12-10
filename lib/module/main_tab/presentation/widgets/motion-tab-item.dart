@@ -19,7 +19,8 @@ class MotionTabItem extends StatefulWidget {
   final double? tabIconSize;
   final Widget? badge;
 
-  MotionTabItem({
+  const MotionTabItem({
+    super.key,
     required this.title,
     required this.selected,
     required this.iconData,
@@ -90,15 +91,15 @@ class _MotionTabItemState extends State<MotionTabItem> {
           // ),
           InkWell(
             onTap: () => widget.callbackFunction(),
-            child: Container(
+            child: SizedBox(
               height: double.infinity,
               width: double.infinity,
               child: AnimatedAlign(
-                duration: Duration(milliseconds: ANIM_DURATION),
+                duration: const Duration(milliseconds: ANIM_DURATION),
                 curve: Curves.easeIn,
                 alignment: Alignment(0, iconYAlign),
                 child: AnimatedOpacity(
-                  duration: Duration(milliseconds: ANIM_DURATION),
+                  duration: const Duration(milliseconds: ANIM_DURATION),
                   opacity: iconAlpha,
                   child: Stack(
                     alignment: Alignment.center,
@@ -106,10 +107,10 @@ class _MotionTabItemState extends State<MotionTabItem> {
                       IconButton(
                         highlightColor: Colors.transparent,
                         splashColor: Colors.transparent,
-                        padding: EdgeInsets.all(0),
-                        alignment: Alignment(0, 0),
+                        padding: const EdgeInsets.all(0),
+                        alignment: const Alignment(0, 0),
                         icon: CustomSvgIcons(
-                         icon:  widget.iconData!,
+                          icon: widget.iconData!,
                           color: widget.tabIconColor,
                           size: widget.tabIconSize,
                         ),
@@ -123,7 +124,8 @@ class _MotionTabItemState extends State<MotionTabItem> {
                       // )
                       //     : SizedBox(),
 
-                      Positioned(bottom: 0,
+                      Positioned(
+                        bottom: 0,
                         child: Text(
                           widget.title!,
                           style: widget.textStyle,

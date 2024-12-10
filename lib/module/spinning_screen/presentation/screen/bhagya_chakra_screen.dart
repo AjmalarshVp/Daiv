@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/spinning_screen/presentation/bloc/spinner_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -14,7 +13,7 @@ import '../widget/spinning_widget.dart';
 import '../widget/spinner_dialog.dart';
 
 class BhagyaChakraSpinner extends StatefulWidget {
-  const BhagyaChakraSpinner({Key? key}) : super(key: key);
+  const BhagyaChakraSpinner({super.key});
 
   @override
   State<BhagyaChakraSpinner> createState() => _BhagyaChakraSpinnerState();
@@ -63,7 +62,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
     final randomDuration = Random().nextInt(1) + 1;
     print("..........seconds$randomDuration");
 
-    Timer(Duration(seconds: 0), () {
+    Timer(const Duration(seconds: 0), () {
       final stopIndex = Random().nextInt(petalTexts.length);
       _wheelController.stop(atIndex: stopIndex);
     });
@@ -165,7 +164,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           .copyWith(color: Colors.black54, fontSize: 14),
                     ),
                     // const SizedBox(height: 50),
-                    Spacer(),
+                    const Spacer(),
                     // Start button
                     GestureDetector(
                         onTap: _startAndStopWheel,

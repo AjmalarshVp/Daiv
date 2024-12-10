@@ -1,6 +1,7 @@
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
+import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           SvgIcons.sevaIcon,
           SvgIcons.storeIcon,
         ],
-        badges: [],
+        badges: const [],
         tabSize: 60,
         tabBarHeight: 65,
         textStyle: const TextStyle(
@@ -61,7 +62,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         tabIconColor: Colors.black,
         tabIconSize: 28.0,
         tabIconSelectedSize: 26.0,
-        tabSelectedColor: Color(0xffECECEC),
+        tabSelectedColor: const Color(0xffECECEC),
         tabIconSelectedColor: Colors.black,
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
@@ -78,7 +79,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           HomeScreen(),
           QuizLandingPage(),
           HomeScreen(),
-          HomeScreen(),
+          MediaLandingPage(),
           HomeScreen(),
           HomeScreen(),
         ],
