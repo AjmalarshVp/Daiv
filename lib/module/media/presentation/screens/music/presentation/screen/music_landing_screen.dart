@@ -220,8 +220,8 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
                   onTap: () {
-                    context.push(Routes.songPlayerScreen,
-                        extra: SongPLayerArguments(index: 0, songs: songs));
+                    // context.push(Routes.songPlayerScreen,
+                    //     extra: SongPLayerArguments(index: 0, songs: songs));
                   },
                   child: MusicList(
                     categoryName: selectedCategoryName!,
@@ -246,8 +246,8 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
                     onTap: () {
-                      context.push(Routes.musicListPage,
-                          extra: MusicListArgs(appBarName: "Daily Mix"));
+                      context.push(Routes.songPlayerScreen,
+                          extra: SongPLayerArguments(index: 0, songs: songs));
                     },
                     child: DailyMixWidget(mixes: mixes)),
               ),
@@ -255,11 +255,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
-                    onTap: () {
-                      context.push(Routes.musicListPage,
-                          extra: MusicListArgs(appBarName: "Popular Artist"));
-                    },
-                    child: PopularAratiWidget(aratiList: aarti)),
+                    onTap: () {}, child: PopularAratiWidget(aratiList: aarti)),
               ),
             ]
           ],

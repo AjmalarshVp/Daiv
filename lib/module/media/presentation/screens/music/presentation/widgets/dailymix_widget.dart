@@ -1,5 +1,8 @@
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../data/dailymix_model.dart';
 
 class DailyMixWidget extends StatefulWidget {
@@ -17,9 +20,15 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CommonSeeMoreListTile(
-          txt: 'Daily Mix',
-          isSeeMore: false,
+        GestureDetector(
+          onTap: (){
+            context.push(Routes.musicListPage,
+                extra: MusicListArgs(appBarName: "Daily Mix"));
+          },
+          child: CommonSeeMoreListTile(
+            txt: 'Daily Mix',
+            isSeeMore: false,
+          ),
         ),
         const SizedBox(height: 12),
         Column(

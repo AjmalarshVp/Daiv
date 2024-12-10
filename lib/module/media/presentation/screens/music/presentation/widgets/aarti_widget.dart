@@ -1,4 +1,7 @@
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
 import '../../data/arati_model.dart';
 
@@ -20,9 +23,15 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CommonSeeMoreListTile(
-            txt: "Popular Arati",
-            isSeeMore: false,
+          GestureDetector(
+            onTap: () {
+              context.push(Routes.musicListPage,
+                  extra: MusicListArgs(appBarName: "Popular Arati"));
+            },
+            child: const CommonSeeMoreListTile(
+              txt: "Popular Arati",
+              isSeeMore: false,
+            ),
           ),
           // Row(
           //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
