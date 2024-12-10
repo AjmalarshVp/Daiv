@@ -7,11 +7,13 @@ import '../widgets/seva_widget.dart';
 import '../widgets/search_widget.dart';
 
 class SevaListScreen extends StatefulWidget {
+  const SevaListScreen({super.key});
+
   @override
-  _SevaListScreenState createState() => _SevaListScreenState();
+  SevaListScreenState createState() => SevaListScreenState();
 }
 
-class _SevaListScreenState extends State<SevaListScreen> {
+class SevaListScreenState extends State<SevaListScreen> {
   final List<Seva> sevaList = [
     Seva(name: 'Archana Seva', image: 'assets/png/archanaseva.png'),
     Seva(name: 'Abhishekam Seva', image: 'assets/png/abhishekaseva.png'),
