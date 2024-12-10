@@ -20,6 +20,7 @@ import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
@@ -32,6 +33,10 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
+    GoRoute(
+      path: Routes.root,
+      builder: (context, state) => SevaListScreen(),
+    ),
     GoRoute(path: Routes.root, builder: (context, state) => MainTab()),
     GoRoute(
       path: Routes.root,
