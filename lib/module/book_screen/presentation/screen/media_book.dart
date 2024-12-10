@@ -2,6 +2,8 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../utils/common_widgets/custom_scaffold.dart';
+
 class Mediabook extends StatefulWidget {
   const Mediabook({super.key});
 
@@ -124,7 +126,7 @@ class _MediabookState extends State<Mediabook> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
