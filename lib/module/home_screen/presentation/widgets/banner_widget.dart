@@ -12,7 +12,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     return Stack(
       children: [
-        Container(
+        SizedBox(
           height: 195,
           child: Row(
             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -43,7 +43,8 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       label: "Explore Now",
                       width: 100,
                       height: 42,
-                      labelTStyle: TextStyle(color: Colors.white, fontSize: 12),
+                      labelTStyle:
+                          const TextStyle(color: Colors.white, fontSize: 12),
                     )
                   ],
                 ),

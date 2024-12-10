@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class HomeProductView extends StatefulWidget {
@@ -23,7 +22,7 @@ class _HomeProductViewState extends State<HomeProductView> {
           child: Container(
             child: Row(
               children: [
-                Container(
+                SizedBox(
                     width: 25,
                     child: Image.asset(
                       "assets/png/Group 3.png",
@@ -44,9 +43,9 @@ class _HomeProductViewState extends State<HomeProductView> {
                       .extension<TextStyleThemeExtension>()
                       ?.medium13!
                       .copyWith(
-                          color: Color(0xff8C5E26),
+                          color: const Color(0xff8C5E26),
                           decoration: TextDecoration.underline,
-                          decorationColor: Color(0xff8C5E26)),
+                          decorationColor: const Color(0xff8C5E26)),
                 ),
               ],
             ),
@@ -161,7 +160,7 @@ class _ProductCardState extends State<ProductCard> {
                   style: Theme.of(context)
                       .extension<TextStyleThemeExtension>()
                       ?.bold14!
-                      .copyWith(color: Color(0xffCD9738)),
+                      .copyWith(color: const Color(0xffCD9738)),
                 )
               ],
             )

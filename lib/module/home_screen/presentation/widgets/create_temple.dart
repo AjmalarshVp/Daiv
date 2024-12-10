@@ -69,17 +69,18 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(12)),
                         color: Colors.white,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.transparent.withOpacity(0.3),
                             spreadRadius: 4,
                             blurRadius: 10,
-                            offset: Offset(0, 3),
+                            offset: const Offset(0, 3),
                           )
                         ]),
-                    child: Container(
+                    child: SizedBox(
                       height: 40,
                       child: UnicornOutlineButton(
                         strokeWidth: 2,
@@ -122,16 +123,17 @@ class UnicornOutlineButton extends StatelessWidget {
   final double _radius;
 
   UnicornOutlineButton({
+    super.key,
     required double strokeWidth,
     required double radius,
     required Gradient gradient,
     required Widget child,
     required VoidCallback onPressed,
-  })  : this._painter = _GradientPainter(
+  })  : _painter = _GradientPainter(
             strokeWidth: strokeWidth, radius: radius, gradient: gradient),
-        this._child = child,
-        this._callback = onPressed,
-        this._radius = radius;
+        _child = child,
+        _callback = onPressed,
+        _radius = radius;
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +146,7 @@ class UnicornOutlineButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(_radius),
           onTap: _callback,
           child: Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               // color: Colors.white,
               boxShadow: [
                 //  BoxShadow(
@@ -180,9 +182,9 @@ class _GradientPainter extends CustomPainter {
       {required double strokeWidth,
       required double radius,
       required Gradient gradient})
-      : this.strokeWidth = strokeWidth,
-        this.radius = radius,
-        this.gradient = gradient;
+      : strokeWidth = strokeWidth,
+        radius = radius,
+        gradient = gradient;
 
   @override
   void paint(Canvas canvas, Size size) {

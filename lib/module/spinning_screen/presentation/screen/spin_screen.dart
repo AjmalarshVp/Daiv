@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../widget/spinning_wheel.dart';
 
 class SpinnerScreen extends StatelessWidget {
+  const SpinnerScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -15,9 +16,9 @@ class SpinnerScreen extends StatelessWidget {
         children: [
           Expanded(
             child: Container(
-              color: Color(0xffB0F9D2),
+              color: const Color(0xffB0F9D2),
               child: InkWell(
-                  child: Center(child: Text('B A S I C')),
+                  child: const Center(child: Text('B A S I C')),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -28,9 +29,9 @@ class SpinnerScreen extends StatelessWidget {
           ),
           Expanded(
             child: Container(
-              color: Color(0xffDDC3FF),
+              color: const Color(0xffDDC3FF),
               child: InkWell(
-                  child: Center(child: Text('R O U L E T T E')),
+                  child: const Center(child: Text('R O U L E T T E')),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -54,7 +55,7 @@ class SpinnerScreen extends StatelessWidget {
       onPressed: () {},
       child: Text(
         text ?? "AJmal",
-        style: TextStyle(color: Colors.white, fontSize: 18.0),
+        style: const TextStyle(color: Colors.white, fontSize: 18.0),
       ),
     );
   }
@@ -65,6 +66,8 @@ class Roulette extends StatelessWidget {
 
   final _wheelNotifier = StreamController<double>();
 
+  Roulette({super.key});
+
   dispose() {
     _dividerController.close();
     _wheelNotifier.close();
@@ -73,8 +76,8 @@ class Roulette extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(backgroundColor: Color(0xffDDC3FF), elevation: 0.0),
-      backgroundColor: Color(0xffDDC3FF),
+      appBar: AppBar(backgroundColor: const Color(0xffDDC3FF), elevation: 0.0),
+      backgroundColor: const Color(0xffDDC3FF),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -90,10 +93,9 @@ class Roulette extends StatelessWidget {
               dividers: 6,
               onUpdate: _dividerController.add,
               onEnd: _dividerController.add,
-              secondaryImage: Image.asset(
-                "assets/images/spinner_arrow.png"
-                // 'assets/images/spinner_arrow.png',
-              ),
+              secondaryImage: Image.asset("assets/images/spinner_arrow.png"
+                  // 'assets/images/spinner_arrow.png',
+                  ),
               secondaryImageHeight: 100,
               secondaryImageWidth: 300,
               // secondaryImageHeight: 110,
@@ -102,18 +104,18 @@ class Roulette extends StatelessWidget {
               image: Image.asset(
                 'assets/images/Frame 1686564576.png',
                 // height: 500,
-                 width: MediaQuery.of(context).size.width,
+                width: MediaQuery.of(context).size.width,
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             StreamBuilder(
               stream: _dividerController.stream,
               builder: (context, snapshot) =>
                   snapshot.hasData ? RouletteScore(snapshot.data) : Container(),
             ),
-            SizedBox(height: 30),
-            new ElevatedButton(
-              child: Text("Start"),
+            const SizedBox(height: 30),
+            ElevatedButton(
+              child: const Text("Start"),
               onPressed: () =>
                   _wheelNotifier.sink.add(_generateRandomVelocity()),
             )
@@ -140,11 +142,11 @@ class RouletteScore extends StatelessWidget {
     6: 'You are lucky today',
   };
 
-  RouletteScore(this.selected);
+  RouletteScore(this.selected, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return Text('${labels[selected]}',
-        style: TextStyle(fontStyle: FontStyle.italic, fontSize: 24.0));
+        style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 24.0));
   }
 }

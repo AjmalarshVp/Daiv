@@ -29,11 +29,11 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
       LinearGradient? tabBarLinearGradient,
       Color? productCardColor}) {
     return CustomCardTheme(
-        outLineBorderGradient: value ?? this.outLineBorderGradient,
+        outLineBorderGradient: value ?? outLineBorderGradient,
         tabBarLinearGradient: tabBarLinearGradient ?? this.tabBarLinearGradient,
         outLineDisableBorderGradient:
-            merchandiseTopGradient ?? this.outLineDisableBorderGradient,
-        gameCardGradient: subCategoryGradient ?? this.gameCardGradient,
+            merchandiseTopGradient ?? outLineDisableBorderGradient,
+        gameCardGradient: subCategoryGradient ?? gameCardGradient,
         musicBoxGradient: musicBoxGradient ?? this.musicBoxGradient,
         searchBoxGradient: searchBoxGradient ?? this.searchBoxGradient,
         productCardColor: productCardColor ?? this.productCardColor);

@@ -1,8 +1,12 @@
 import 'dart:async';
 
-import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:rxdart/rxdart.dart';
+
+
+import '../module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 
 class AudioPlayerService {
   static final AudioPlayerService _instance = AudioPlayerService._internal();
@@ -15,22 +19,22 @@ class AudioPlayerService {
   AudioPlayerService._internal();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
-  late List<ArtiSong> queue;
-  late String currentSong;
+  late List<Song> queue;
+  late Song currentSong;
   int songIndex = 0;
   final ValueNotifier<int> intStreamController = ValueNotifier<int>(0);
 
   // Play an audio file from the URL or Asset
-  Future<void> playAudio(List<ArtiSong> allSong, int index) async {
+  Future<void> playAudio(List<Song> allSong, int index) async {
     queue = allSong;
     songIndex = index;
     try {
       await _audioPlayer
-          .setUrl(queue[index].artiFileUrl); // Use setAsset for local files
+          .setUrl(queue[index].songUrl); // Use setAsset for local files
       _audioPlayer.play();
       intStreamController.value = 0;
     } catch (e) {
-      debugPrint('Error playing audio: $e');
+      debugPrint('${queue[index].songUrl}Error playing audio: $e');
     }
     _audioPlayer.playerStateStream.listen((playerState) {
       if (playerState.processingState == ProcessingState.completed) {
@@ -81,17 +85,25 @@ class AudioPlayerService {
     }
   }
 
-  // addNextToQueue(String song) {
-  //   int index = queue.indexWhere((element) => element.id == song.id);
-  //   if (index == -1) {
-  //     queue.insert(1, song);
-  //   } else {
-  //     Song temp = queue[index];
-  //     queue.removeAt(index);
-  //     queue.insert(1, temp);
-  //   }
-  // }
+  addNextToQueue(Song song) {
+    int index = queue.indexWhere((element) => element.id == song.id);
+    if (index == -1) {
+      queue.insert(1, song);
+    } else {
+      Song temp = queue[index];
+      queue.removeAt(index);
+      queue.insert(1, temp);
+    }
+  }
 
+
+  Stream<PositionData> get positionDataStream =>
+      Rx.combineLatest3<Duration, Duration, Duration?, PositionData>(
+          _audioPlayer.positionStream,
+          _audioPlayer.bufferedPositionStream,
+          _audioPlayer.durationStream,
+              (position, bufferedPosition, duration) => PositionData(
+              position, bufferedPosition, duration ?? Duration.zero));
   // Get the current playback position
   Stream<Duration> get positionStream => _audioPlayer.positionStream;
 
@@ -100,6 +112,10 @@ class AudioPlayerService {
 
   // Check if the audio is playing
   bool get isPlaying => _audioPlayer.playing;
+
+
+
+
 
   // Dispose of the audio player (optional if you want to clean it up)
   void dispose() {
