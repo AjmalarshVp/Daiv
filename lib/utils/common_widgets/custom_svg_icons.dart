@@ -158,6 +158,7 @@ class SvgIcons {
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
+  static String locationIcon = "assets/svg/location.svg";
   static String flashIcon = "assets/svg/flash_icon.svg";
   static String camSwitch = "assets/svg/cam_switch.svg";
   static String musicOutlinedIcon = "assets/svg/music.svg";
