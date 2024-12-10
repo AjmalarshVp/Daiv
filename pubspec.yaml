@@ -57,10 +57,11 @@ dependencies:
   lottie: ^3.1.2
   video_player: ^2.9.2
   flutter_xlider: ^3.5.0
-
-
-
-
+  table_calendar: ^3.0.6
+  flutter_chat_bubble: ^2.0.2
+  gif: ^2.3.0
+  camera: ^0.10.0
+  path_provider: ^2.0.11
 
 
 dev_dependencies:

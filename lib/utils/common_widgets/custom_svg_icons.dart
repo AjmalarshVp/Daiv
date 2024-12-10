@@ -106,6 +106,24 @@ class SvgIcons {
   static String muteIcon = "assets/svg/mute_icon.svg";
   static String closeIcon = "assets/svg/close_icon.svg";
   static String playIcon = "assets/svg/play_sound.svg";
+  static String aquariusIcon = "assets/svg/aquarius_icon.svg";
+  static String ariesIcon = "assets/svg/aries_icon.svg";
+  static String cancerIcon = "assets/svg/cancer_icon.svg";
+  static String capricornIcon = "assets/svg/capricorn_icon.svg";
+  static String geminiIcon = "assets/svg/gemini_icon.svg";
+  static String leoIcon = "assets/svg/leo_icon.svg";
+  static String libraIcon = "assets/svg/libra_icon.svg";
+  static String piscesIcon = "assets/svg/pisces_icon.svg";
+  static String sagittariusIcon = "assets/svg/sagittarius_icon.svg";
+  static String scorpioIcon = "assets/svg/scorpio_icon.svg";
+  static String taurusIcon = "assets/svg/taurus_icon.svg";
+  static String virgoIcon = "assets/svg/virgo_icon.svg";
+  static String sunriseIcon = "assets/svg/sunrise.svg";
+  static String sunsetIcon = "assets/svg/sunset.svg";
+  static String moonriseIcon = "assets/svg/moonrise.svg";
+  static String moonsetIcon = "assets/svg/moonset.svg";
+  static String levelUnlockIcon = "assets/svg/unlock_icon.svg";
+  static String levelLockIcon = "assets/svg/lock_icon.svg";
   static String playVideoIcon = "assets/svg/play_icon.svg";
   static String pauseVideoIcon = "assets/svg/pause_icon.svg";
   static String happyEmojiIcon = "assets/svg/emoji-happy.svg";
@@ -141,4 +159,10 @@ class SvgIcons {
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
+  static String flashIcon = "assets/svg/flash_icon.svg";
+  static String camSwitch = "assets/svg/cam_switch.svg";
+  static String musicOutlinedIcon = "assets/svg/music.svg";
+  static String boxalphabet = "assets/svg/boxalphabet.svg";
+  static String calender = "assets/svg/calender.svg";
+  static String alphabet = "assets/svg/alphabet.svg";
 }

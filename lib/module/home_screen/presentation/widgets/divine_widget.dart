@@ -1,6 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -24,7 +23,7 @@ class _DivineWidgetState extends State<DivineWidget> {
         decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             border: Border.all(
-              color: Color(0xffAE6F29).withOpacity(0.5),
+              color: const Color(0xffAE6F29).withOpacity(0.5),
             )
 
             // GradientBoxBorder(
@@ -66,7 +65,7 @@ class _DivineWidgetState extends State<DivineWidget> {
                 label: "Explore Now",
                 width: 100,
                 height: 42,
-                labelTStyle: TextStyle(color: Colors.white, fontSize: 12),
+                labelTStyle: const TextStyle(color: Colors.white, fontSize: 12),
               ),
             ),
             Padding(
@@ -102,11 +101,11 @@ class _DivineWidgetState extends State<DivineWidget> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       ),
-                      Container(
-                        width: MediaQuery.of(context).size.width/2,
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width / 2,
                         child: Text(
                           'Tap to uncover your divine message',
                           style: theme

@@ -16,7 +16,7 @@ class LoginSuccessScreen extends StatelessWidget {
     Future.delayed(const Duration(seconds: 3)).then((onValue) {
       if (context.mounted) {
         context.push(
-          Routes.homeScreen,
+          Routes.mainTab,
         );
       }
     });

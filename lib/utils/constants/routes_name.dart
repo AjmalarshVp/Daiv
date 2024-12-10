@@ -21,8 +21,20 @@ class Routes {
   static const videoLandingPage = '/videoLandingPage';
   static const songPlayerScreen = '/songPlayerScreen';
   static const videoPlayerScreen = '/videoPlayerScreen';
+  static const astroLandingScreen = '/astroLandingScreen';
+  static const astroDetailsScreen = '/astroDetailsScreen';
+  static const sacredSolutionsScreen = '/sacredSolutionsScreen';
+  static const talkToAstroleger = '/talkToAstrolegerScreen';
+  static const memoryGameLandingPage = '/memoryGameLandingPage';
+  static const memoryGameLevelsPage = '/memoryGameLevelsPage';
+  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const mediaLandingPage = '/mediaLandingPage';
   static const categoryVideo = '/categoryVideo';
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';
+  static const addReelScreen = '/addReelScreen';
+  static const editReelScreen = '/editReelScreen';
+  static const booksScreen = '/booksScreen';
+  static const bookReadScreen = '/bookReadScreen';
 }
