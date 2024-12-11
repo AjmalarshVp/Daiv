@@ -37,6 +37,8 @@ class Routes {
   static const editReelScreen = '/editReelScreen';
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
+  static const BookReadScreen = '/MediaBook';
+  static const ChapterListScreen = '/ChapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
   static const donationListScreen = '/donationListScreen';

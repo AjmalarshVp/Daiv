@@ -5,9 +5,10 @@ import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/bookread_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -49,6 +50,9 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
+
+import '../../module/book_screen/presentation/screen/book_read_screen.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -230,7 +234,16 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
-          Bookread(args: state.extra as BookReadScreenArgs),
+          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.BookReadScreen,
+      builder: (context, state) =>
+          BookReadScreen(args: state.extra as BookReadScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.ChapterListScreen,
+      builder: (context, state) => const ChapterListScreen(),
     ),
     GoRoute(
       path: Routes.sevaListScreen,
