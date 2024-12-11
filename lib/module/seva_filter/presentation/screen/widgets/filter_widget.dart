@@ -1,10 +1,14 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class FilterWidget extends StatefulWidget {
+  const FilterWidget({super.key});
+
   @override
-  _FilterWidgetState createState() => _FilterWidgetState();
+  State<FilterWidget> createState() => _FilterWidgetState();
 }
 
 class _FilterWidgetState extends State<FilterWidget> {
@@ -97,8 +101,6 @@ class _FilterWidgetState extends State<FilterWidget> {
 
   void applyFilters() {
     Map<String, dynamic> selectedFilters = {};
-
-    // Collect selected price range
     selectedFilters["Price"] = {
       "min": _priceRange.start.toInt(),
       "max": _priceRange.end.toInt(),
@@ -108,7 +110,7 @@ class _FilterWidgetState extends State<FilterWidget> {
       List<String> selectedOptions = [];
       for (int i = 0; i < options.length; i++) {
         if (categorySelection[category]![i]) {
-          selectedOptions.add(options[i]['name']!); // Access the name field
+          selectedOptions.add(options[i]['name']!);
         }
       }
       selectedFilters[category] = selectedOptions;
@@ -160,61 +162,76 @@ class _FilterWidgetState extends State<FilterWidget> {
                 },
               ),
             ),
-
-            // Right-side filter options
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (categories[selectedCategoryIndex] == "Price")
-                    // Price filter
                     Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          20.hGap,
                           const Text("Select price range"),
-                          RangeSlider(
-                            values: _priceRange,
-                            activeColor: const Color(0xffcd9738),
-                            min: 0,
-                            max: 10000,
-                            divisions: 20,
-                            labels: RangeLabels(
-                              "₹${_priceRange.start.toInt()}",
-                              "₹${_priceRange.end.toInt()}",
+                          5.hGap,
+                          SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              activeTrackColor: const Color(0xffcd9738),
+                              inactiveTrackColor: Colors.grey.shade300,
+                              thumbColor: Colors.white,
+                              overlayColor: const Color(0x29cd9738),
+                              valueIndicatorColor: const Color(0xffcd9738),
+                              activeTickMarkColor: Colors.transparent,
+                              inactiveTickMarkColor: Colors.transparent,
+                              trackHeight: 6.0,
+
+                              thumbShape:
+                                  const _CustomThumbShape(), // Custom thumb shape
                             ),
-                            onChanged: (RangeValues values) {
-                              setState(() {
-                                _priceRange = values;
-                              });
-                            },
+                            child: RangeSlider(
+                              values: _priceRange,
+                              min: 0,
+                              max: 10000,
+                              divisions: 30,
+                              labels: RangeLabels(
+                                "₹${_priceRange.start.toInt()}",
+                                "₹${_priceRange.end.toInt()}",
+                              ),
+                              onChanged: (RangeValues values) {
+                                setState(() {
+                                  _priceRange = values;
+                                });
+                              },
+                            ),
                           ),
                         ],
                       ),
                     ),
 
                   if (categories[selectedCategoryIndex] != "Price")
-                    // Dynamic filter options for selected category
                     Expanded(
                       child: Column(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: TextField(
-                              controller: searchController,
-                              decoration: InputDecoration(
-                                hintText: 'Search',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.0),
+                          categories[selectedCategoryIndex] == "Ratings"
+                              ? SizedBox()
+                              : Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: TextField(
+                                    controller: searchController,
+                                    decoration: InputDecoration(
+                                      hintText: 'Search',
+                                      border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                      ),
+                                      prefixIcon: const Icon(Icons.search),
+                                    ),
+                                    onChanged: (value) {
+                                      setState(() {});
+                                    },
+                                  ),
                                 ),
-                                prefixIcon: const Icon(Icons.search),
-                              ),
-                              onChanged: (value) {
-                                setState(() {});
-                              },
-                            ),
-                          ),
                           Expanded(
                             child: ListView.builder(
                               itemCount: categoryOptions[
@@ -229,8 +246,8 @@ class _FilterWidgetState extends State<FilterWidget> {
                                         categories[selectedCategoryIndex]]!
                                     .where((option) => option['name']!
                                         .toLowerCase()
-                                        .contains(
-                                            searchController.text.toLowerCase()))
+                                        .contains(searchController.text
+                                            .toLowerCase()))
                                     .toList();
 
                                 var option = filteredOptions[index];
@@ -246,6 +263,9 @@ class _FilterWidgetState extends State<FilterWidget> {
                                             "Deity" ||
                                         categories[selectedCategoryIndex] ==
                                             "Ratings";
+                                bool isRating =
+                                    categories[selectedCategoryIndex] ==
+                                        "Ratings";
 
                                 return InkWell(
                                   onTap: () {
@@ -277,28 +297,56 @@ class _FilterWidgetState extends State<FilterWidget> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: Row(
                                       children: [
-                                        Image.asset(
-                                          AssetsPath.homeCate,
-                                          width: 40,
-                                          height: 40,
-                                          fit: BoxFit.fill,
-                                        ),
+                                        if (!isRating)
+                                          Image.asset(
+                                            AssetsPath.homeCate,
+                                            width: 40,
+                                            height: 40,
+                                            fit: BoxFit.fill,
+                                          ),
                                         const SizedBox(width: 8),
                                         // Display the option name
                                         Expanded(
-                                          child: Text(option['name']!,
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.black,
-                                              )),
+                                          child: categories[
+                                                      selectedCategoryIndex] ==
+                                                  "Ratings"
+                                              ? Row(
+                                                  children: [
+                                                    Text("${index + 1}",
+                                                        style: const TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: Colors.black,
+                                                        )),
+                                                    5.wGap,
+                                                    CustomSvgIcons(
+                                                      icon: SvgIcons.starIcon,
+                                                      height: 12,
+                                                    ),
+                                                    5.wGap,
+                                                    const Text("& abouve",
+                                                        style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: Colors.black,
+                                                        )),
+                                                  ],
+                                                )
+                                              : Text(option['name']!,
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w500,
+                                                    color: Colors.black,
+                                                  )),
                                         ),
                                         if (isMultiSelectionCategory)
                                           Checkbox(
-                                            activeColor: Color(0xffcd9738),
+                                            activeColor:
+                                                const Color(0xffcd9738),
                                             checkColor: Colors.white,
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(
-                                                  5), // Adjust the curvature
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      5), // Adjust the curvature
                                             ),
                                             value: categorySelection[categories[
                                                     selectedCategoryIndex]]![
@@ -317,7 +365,8 @@ class _FilterWidgetState extends State<FilterWidget> {
                                             width: 20,
                                             decoration: BoxDecoration(
                                               border: Border.all(
-                                                  color: const Color(0xffcd9738)),
+                                                  color:
+                                                      const Color(0xffcd9738)),
                                               shape: BoxShape.circle,
                                             ),
                                             child: (categorySelection[categories[
@@ -381,5 +430,43 @@ class _FilterWidgetState extends State<FilterWidget> {
         ),
       ),
     );
+  }
+}
+
+class _CustomThumbShape extends SliderComponentShape {
+  const _CustomThumbShape();
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) {
+    return const Size(24.0, 24.0); // Custom thumb size
+  }
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter? labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    final Paint fillPaint = Paint()
+      ..color = sliderTheme.thumbColor!
+      ..style = PaintingStyle.fill;
+
+    final Paint borderPaint = Paint()
+      ..color = Colors.red
+      ..strokeWidth = 20.0
+      ..style = PaintingStyle.stroke;
+
+    // Draw the thumb with a border
+    context.canvas.drawCircle(center, 12.0, fillPaint); // Filled circle
+    context.canvas.drawCircle(center, 12.0, borderPaint); // Border circle
   }
 }

@@ -167,4 +167,6 @@ class SvgIcons {
   static String alphabet = "assets/svg/alphabet.svg";
   static String filterIcon = "assets/svg/filter_icon.svg";
   static String sortingIcon = "assets/svg/sorting_icon.svg";
+  static String heart = "assets/svg/heart.svg";
+  static String musicQueueIcon = "assets/svg/queue.svg";
 }

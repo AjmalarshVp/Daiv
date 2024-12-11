@@ -13,20 +13,24 @@ class FilterAndSortingWidget extends StatefulWidget {
 }
 
 class _FilterAndSortingWidgetState extends State<FilterAndSortingWidget> {
+  int selectedIndex = -1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       floatingActionButton: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(10.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _buildActionButton("Sort", SvgIcons.sortingIcon, () {
               _showCustomBottomSheet(
                   context,
-                  MediaQuery.of(context).size.height / 2 - 100,
-                  SortWidget(),
+                  MediaQuery.of(context).size.height / 2 - 60,
+                  SortWidget(
+                    selectedIndex: selectedIndex,
+                  ),
                   true);
             }),
             Container(
@@ -90,17 +94,33 @@ class _FilterAndSortingWidgetState extends State<FilterAndSortingWidget> {
             child: Column(
               children: [
                 if (isSorting)
-                  Row(
+                  Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 30, top: 40),
-                        child: Text(
-                          "Sort by",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.bold18!
-                              .copyWith(color: Colors.black, fontSize: 20),
+                        padding: const EdgeInsets.only(top: 20),
+                        child: Container(
+                          height: 6.0,
+                          width: 60.0,
+                          decoration: BoxDecoration(
+                            color: Colors.grey,
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
                         ),
+                      ),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: 30, top: 25, bottom: 7),
+                            child: Text(
+                              "Sort by",
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.bold18!
+                                  .copyWith(color: Colors.black, fontSize: 20),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
