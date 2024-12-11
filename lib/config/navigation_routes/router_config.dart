@@ -283,7 +283,6 @@ final router = GoRouter(
       path: Routes.privacyPolicy,
       builder: (context, state) => const PrivacyPolicy(),
     ),
-        builder: (context, state) => ListOfPlaylistScreen()),
     GoRoute(
         path: Routes.reelsLandingScreen,
         builder: (context, state) => ReelsLandingPage()),
