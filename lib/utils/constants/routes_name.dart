@@ -36,4 +36,5 @@ class Routes {
   static const addReelScreen = '/addReelScreen';
   static const editReelScreen = '/editReelScreen';
   static const myReelsScreen = '/myReelsScreen';
+  static const reelsLandingScreen = '/reelsLandingScreen';
 }
