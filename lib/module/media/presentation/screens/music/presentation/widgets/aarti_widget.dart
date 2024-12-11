@@ -1,10 +1,15 @@
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
 import '../../data/arati_model.dart';
 
 class PopularAratiWidget extends StatefulWidget {
   final List<PopularAratiModel> aratiList;
 
-  const PopularAratiWidget({Key? key, required this.aratiList}) : super(key: key);
+  const PopularAratiWidget({Key? key, required this.aratiList})
+      : super(key: key);
 
   @override
   State<PopularAratiWidget> createState() => _PopularAratiWidgetState();
@@ -18,38 +23,49 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Image.asset(
-                    "assets/png/Group 3.png",
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.cover,
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    "Popular Arati",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                "Show More",
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.brown,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ],
+          GestureDetector(
+            onTap: () {
+              context.push(Routes.musicListPage,
+                  extra: MusicListArgs(appBarName: "Popular Arati"));
+            },
+            child: const CommonSeeMoreListTile(
+              txt: "Popular Arati",
+              isSeeMore: false,
+            ),
           ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+
+          // Row(
+          //   children: [
+          //     Image.asset(
+          //       "assets/png/Group 3.png",
+          //       width: 20,
+          //       height: 20,
+          //       fit: BoxFit.cover,
+          //     ),
+          //     const SizedBox(width: 12),
+          //     const Text(
+          //       "Popular Arati",
+          //       style: TextStyle(
+          //         fontSize: 18,
+          //         fontWeight: FontWeight.bold,
+          //         color: Colors.black87,
+          //       ),
+          //     ),
+          //   ],
+          // ),
+          // const Text(
+          //       "Show More",
+          //       style: TextStyle(
+          //         fontSize: 14,
+          //         color: Colors.brown,
+          //         decoration: TextDecoration.underline,
+          //       ),
+          //     ),
+          //   ],
+          // ),
           const SizedBox(height: 12),
           SizedBox(
             height: 120,

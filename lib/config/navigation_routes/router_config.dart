@@ -5,9 +5,10 @@ import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -21,6 +22,7 @@ import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
@@ -34,19 +36,23 @@ import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
-// import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
-import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -99,7 +105,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
-      builder: (context, state) => const ShowCaseCreateTempleScreen(),
+      builder: (context, state) => ShowCaseCreateTempleScreen(
+        isShownCase: state.extra as bool,
+      ),
     ),
     GoRoute(
       path: Routes.templeScreen,
@@ -208,7 +216,7 @@ final router = GoRouter(
     ),
     GoRoute(
         path: Routes.createPlayList,
-        builder: (context, state) => ListOfPlaylistScreen()),
+        builder: (context, state) => const ListOfPlaylistScreen()),
     // GoRoute(
     //   path: Routes.categoryVideo,
     //   builder: (context, state) => CategoryVideo(
@@ -226,15 +234,48 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
-          AboutBookScreen(args: state.extra as BookReadScreenArgs),
+          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
     ),
     GoRoute(
       path: Routes.BookReadScreen,
-      builder: (context, state) =>  BookReadScreen(args: state.extra as ChapterScreenArgs),
+      builder: (context, state) =>
+          BookReadScreen(args: state.extra as BookReadScreenArgs),
     ),
     GoRoute(
       path: Routes.ChapterListScreen,
       builder: (context, state) => const ChapterListScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaListScreen,
+      builder: (context, state) => const SevaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.prasadListScreen,
+      builder: (context, state) => const PrasadaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.donationListScreen,
+      builder: (context, state) => const DonationListScreen(),
+    ),
+    GoRoute(
+      path: Routes.stateListScreen,
+      builder: (context, state) => const StateListScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicLandingPage,
+      builder: (context, state) => const MusicLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.privacyPolicy,
+      builder: (context, state) => const PrivacyPolicy(),
     ),
   ],
 );

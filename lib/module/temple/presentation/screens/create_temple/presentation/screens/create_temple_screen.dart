@@ -12,16 +12,19 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
-  const ShowCaseCreateTempleScreen({super.key});
+  const ShowCaseCreateTempleScreen({super.key, required this.isShownCase});
+  final bool isShownCase;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: ShowCaseWidget(
+        enableShowcase: isShownCase,
         builder: (context) => const CreateTempleScreen(),
       ),
     );
@@ -42,6 +45,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   final TextEditingController _searchController = TextEditingController();
   final List<String> selectedIndex = [];
   final ValueNotifier<int> selectedDev = ValueNotifier<int>(0);
+  final TextEditingController _nameController = TextEditingController();
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback(
@@ -70,12 +74,23 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   _cropImage(state.imagePath);
                 }
                 if (state is TempleConfigured) {
-                  print(
-                      '|-------------------------------------------------------|');
-                  print(
-                      '|-------------            Done           ------------------|');
-                  print(
-                      '|-------------------------------------------------------|');
+                  // print(
+                  //     '|-------------------------------------------------------|');
+                  // print(
+                  //     '|-------------            Done           ------------------|');
+                  // print(
+                  //     '|-------------------------------------------------------|');
+                }
+                if (state is DeityUploadState) {
+                  context.pop();
+                  if (state.uploaded) {
+                    CustomSnackBar(context: context, message: 'Error')
+                        .showError();
+                  } else {
+                    CustomSnackBar(context: context, message: 'Done')
+                        .showSuccess();
+                  }
+                  _bloc.add(GetAllDeity());
                 }
               },
               child: Column(
@@ -365,6 +380,106 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     );
   }
 
+  _formCustomBottomSheet(BuildContext context, String imagePath) {
+    final theme = Theme.of(context);
+
+    showModalBottomSheet(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      context: context,
+      isScrollControlled: true,
+      builder: (context) {
+        return Padding(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          child: CustomBottomSheetContent(
+            height: 220.h,
+            outerPadding: EdgeInsets.zero,
+            widget: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextWidget(
+                      textContent: 'Enter deity name',
+                      tStyle: theme
+                          .extension<TextStyleThemeExtension>()!
+                          .semiBold16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    ),
+                    CustomSvgIcons(
+                      height: 15.h,
+                      icon: SvgIcons.closeIcon,
+                      onTap: () {
+                        context.pop();
+                      },
+                    ),
+                  ],
+                ),
+                20.hGap,
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  height: 45.h,
+                  child: TextField(
+                    controller: _nameController,
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                    ),
+                  ),
+                ),
+                20.hGap,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CommonElevatedButton(
+                      isDisable: true,
+                      isBorderEnable: true,
+                      bgColor: Colors.white,
+                      width: 163.w,
+                      label: 'Cancel',
+                      labelTStyle: theme
+                          .extension<TextStyleThemeExtension>()!
+                          .semiBold16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    ),
+                    CommonElevatedButton(
+                      onPressed: () {
+                        if (_nameController.text.isNotEmpty) {
+                          _bloc.add(PostNewDeity(
+                              imagePath: imagePath,
+                              nameOfDeity: _nameController.text));
+                        }
+                      },
+                      width: 163.w,
+                      label: 'Done',
+                      labelTStyle: theme
+                          .extension<TextStyleThemeExtension>()!
+                          .semiBold16!
+                          .copyWith(
+                            color: Colors.white,
+                          ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _cropImage(String cropImage) async {
     final croppedFile = await ImageCropper().cropImage(
       sourcePath: cropImage,
@@ -406,7 +521,10 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       ],
     );
     if (croppedFile != null) {
-      String imagePath = croppedFile.path;
+      // String imagePath = croppedFile.path;
+      if (mounted) {
+        _formCustomBottomSheet(context, croppedFile.path);
+      }
     }
   }
 }

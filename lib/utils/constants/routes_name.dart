@@ -39,4 +39,10 @@ class Routes {
   static const bookReadScreen = '/bookReadScreen';
   static const BookReadScreen = '/MediaBook';
   static const ChapterListScreen = '/ChapterListScreen';
+  static const sevaListScreen = '/sevaListScreen';
+  static const prasadListScreen = '/prasadListScreen';
+  static const donationListScreen = '/donationListScreen';
+  static const stateListScreen = '/stateListScreen';
+  static const termsAndCondition = '/termsAndCondition';
+  static const privacyPolicy = '/privacyPolicy';
 }
