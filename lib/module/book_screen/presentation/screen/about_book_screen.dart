@@ -8,12 +8,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/routes_name.dart';
-import 'arguments/book_read_screen_args.dart';
+import 'arguments/about_book_screen_args.dart';
 
 class AboutBookScreen extends StatefulWidget {
   const AboutBookScreen({required this.args, super.key});
 
-  final BookReadScreenArgs args;
+  final AboutBookScreenArgs args;
 
   @override
   State<AboutBookScreen> createState() => _BookreadState();
@@ -37,8 +37,7 @@ class _BookreadState extends State<AboutBookScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(
-                      width: 60),
+                  const SizedBox(width: 60),
                   SvgPicture.asset(
                     SvgIcons.shareIcon,
                   ),
@@ -58,7 +57,7 @@ class _BookreadState extends State<AboutBookScreen> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               Text(
-                  widget.args.author,
+                widget.args.author,
                 style: const TextStyle(fontSize: 16),
               ),
               const SizedBox(height: 16),

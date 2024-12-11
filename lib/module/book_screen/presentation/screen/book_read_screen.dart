@@ -1,14 +1,13 @@
+import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/common_widgets/custom_scaffold.dart';
-import 'arguments/chapter_list_screen_args.dart';
-
 
 class BookReadScreen extends StatefulWidget {
   const BookReadScreen({super.key, required this.args});
-  final ChapterScreenArgs args;
+  final BookReadScreenArgs args;
   @override
   State<BookReadScreen> createState() => _BookReadScreenState();
 }
@@ -136,7 +135,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
             Navigator.pop(context);
           },
         ),
-        title:  Text(
+        title: Text(
           widget.args.bookName,
           style: TextStyle(
             fontSize: 20,
@@ -190,7 +189,8 @@ class _BookReadScreenState extends State<BookReadScreen> {
                   Text(
                     'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe. Krishna presents various paths to liberation, starting with Karma Yoga (selfless action), which emphasizes performing one’s duties without attachment to outcomes. He also introduces Bhakti Yoga (devotion) and Jnana Yoga (knowledge) as paths to spiritual liberation.',
                     textAlign: TextAlign.justify,
-                    style: TextStyle(fontSize: fontSize.toDouble(), height: 1.5),
+                    style:
+                        TextStyle(fontSize: fontSize.toDouble(), height: 1.5),
                   ),
                 ],
               );

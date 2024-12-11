@@ -3,10 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/assets_path.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../screen/arguments/book_read_screen_args.dart';
-import '../screen/book_read_screen.dart';
 
 class BookListWidget extends StatefulWidget {
   final String bookName;
@@ -38,14 +36,17 @@ class _BookListWidgetState extends State<BookListWidget> {
                 GestureDetector(
                   onTap: () {
                     context.push(Routes.bookReadScreen,
-                        extra: BookReadScreenArgs(bookName: 'Bahagvad Gita', author: 'Vyasa'));
+                        extra: BookReadScreenArgs(
+                          bookName: 'Bahagvad Gita',
+                          chapterName: 'Ch:01 - The Meloncholy of Arjuna',
+                        ));
                   },
                   child: Column(
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child:  Image.asset(
-                         widget.image,
+                        child: Image.asset(
+                          widget.image,
                           width: 160,
                           height: 180,
                           fit: BoxFit.cover,
@@ -72,7 +73,7 @@ class _BookListWidgetState extends State<BookListWidget> {
                               ),
                             ],
                           ),
-                           Text(
+                          Text(
                             widget.author,
                             style: TextStyle(
                               fontSize: 16,
@@ -86,7 +87,9 @@ class _BookListWidgetState extends State<BookListWidget> {
                 GestureDetector(
                   onTap: () {
                     context.push(Routes.BookReadScreen,
-                        extra: BookReadScreenArgs(bookName: 'Ramayana', author: 'Valmiki'));
+                        extra: BookReadScreenArgs(
+                            bookName: 'Ramayana',
+                            chapterName: 'Ch:01 - The Meloncholy of Arjuna'));
                   },
                   child: Column(
                     children: [
@@ -105,8 +108,8 @@ class _BookListWidgetState extends State<BookListWidget> {
                         children: [
                           Row(
                             children: [
-                               Text(
-                                 widget.title,
+                              Text(
+                                widget.title,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -120,7 +123,7 @@ class _BookListWidgetState extends State<BookListWidget> {
                               ),
                             ],
                           ),
-                           Text(
+                          Text(
                             widget.author,
                             style: const TextStyle(
                               fontSize: 16,
@@ -131,7 +134,6 @@ class _BookListWidgetState extends State<BookListWidget> {
                     ],
                   ),
                 ),
-
               ],
             ),
           ],
