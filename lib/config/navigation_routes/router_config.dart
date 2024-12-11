@@ -45,12 +45,14 @@ import 'package:video_player/video_player.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => TempleExploreScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

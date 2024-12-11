@@ -164,4 +164,14 @@ class SvgIcons {
   static String boxalphabet = "assets/svg/boxalphabet.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
+  static String location_icon = "assets/svg/location_icon.svg";
+  static String cart_icon = "assets/svg/cart_icon.svg";
+  static String filter_icon = "assets/svg/filter_icon.svg";
+  static String sort_icon = "assets/svg/sort_icon.svg";
+  static String back_arrow = "assets/svg/back_arrow.svg";
+
+
+
+
+
 }
