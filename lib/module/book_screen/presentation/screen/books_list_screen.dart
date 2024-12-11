@@ -1,10 +1,10 @@
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
-import '../widgets/chapter_list_widget.dart';
+
+import '../../../../utils/constants/assets_path.dart'; // Ensure this import exists for assets
 import '../widgets/book_list_widget.dart';
 import 'arguments/books_list_screen_args.dart';
-import '../../../../utils/constants/assets_path.dart'; // Ensure this import exists for assets
 
 class BooksListScreen extends StatefulWidget {
   BooksListScreen({super.key, required this.args});
@@ -20,7 +20,6 @@ class _BooksListScreenState extends State<BooksListScreen> {
     {"title": "Bhagavad Gita", "author": "Vyasa", "image": AssetsPath.sacred},
     {"title": "Ramayana", "author": "Valmiki", "image": AssetsPath.indra},
     {"title": "Vedas", "author": "Vyasa", "image": AssetsPath.vedaa},
-
   ];
 
   @override
@@ -34,13 +33,14 @@ class _BooksListScreenState extends State<BooksListScreen> {
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Wrap(
-              spacing: 16.0,
-              runSpacing: 16.0,
+              alignment: WrapAlignment.spaceBetween,
+              runSpacing: 25.0,
               children: books.map((book) {
                 return BookListWidget(
                   title: book['title'] ?? '',
                   author: book['author'] ?? '',
-                  image: book['image'] ?? '', bookName: 'widget.title',
+                  image: book['image'] ?? '',
+                  bookName: book['title'] ?? '',
                 );
               }).toList(),
             ),
