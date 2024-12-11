@@ -85,7 +85,7 @@ class _BookListWidgetState extends State<BookListWidget> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    context.push(Routes.bookReadScreen,
+                    context.push(Routes.BookReadScreen,
                         extra: BookReadScreenArgs(bookName: 'Ramayana', author: 'Valmiki'));
                   },
                   child: Column(

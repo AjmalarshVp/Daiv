@@ -41,7 +41,7 @@ class _BookIndexWidgetState extends State<BookIndexWidget> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.MediaBook,
+                  context.push(Routes.BookReadScreen,
                       extra: ChapterScreenArgs( chapterName: 'The Melancholy of Arjuna', bookName: 'Bhagavad Gita'));
                 },
                 child: Container(

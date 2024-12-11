@@ -53,7 +53,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const Books(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -229,12 +229,12 @@ final router = GoRouter(
           AboutBookScreen(args: state.extra as BookReadScreenArgs),
     ),
     GoRoute(
-      path: Routes.MediaBook,
+      path: Routes.BookReadScreen,
       builder: (context, state) =>  BookReadScreen(args: state.extra as ChapterScreenArgs),
     ),
     GoRoute(
-      path: Routes.BookIndexScreen,
-      builder: (context, state) => const BookIndexScreen(),
+      path: Routes.ChapterListScreen,
+      builder: (context, state) => const ChapterListScreen(),
     ),
   ],
 );
