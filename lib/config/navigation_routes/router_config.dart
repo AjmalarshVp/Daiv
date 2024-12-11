@@ -66,7 +66,6 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  FilterAndSortingWidget(),
       builder: (context, state) => MainTab(),
     ),
     GoRoute(

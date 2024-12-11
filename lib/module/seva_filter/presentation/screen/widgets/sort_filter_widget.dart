@@ -21,34 +21,28 @@ class _FilterAndSortingWidgetState extends State<FilterAndSortingWidget> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => SevaFilterBloc(),
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        floatingActionButton: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildActionButton("Sort", SvgIcons.sortingIcon, () {
-                _showCustomBottomSheet(
-                    context,
-                    MediaQuery.of(context).size.height / 2 - 60,
-                    SortWidget(
-                      selectedIndex: selectedIndex,
-                    ),
-                    true);
-              }),
-              Container(
-                height: 30,
-                width: 2,
-                color: Colors.grey.shade300,
-              ),
-              _buildActionButton("Filter", SvgIcons.filterIcon, () {
-                _showCustomBottomSheet(context,
-                    MediaQuery.of(context).size.height, FilterWidget(), false);
-              }),
-            ],
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildActionButton("Sort", SvgIcons.sortingIcon, () {
+            _showCustomBottomSheet(
+                context,
+                MediaQuery.of(context).size.height / 2 - 60,
+                SortWidget(
+                  selectedIndex: selectedIndex,
+                ),
+                true);
+          }),
+          Container(
+            height: 30,
+            width: 2,
+            color: Colors.grey.shade300,
           ),
-        ),
+          _buildActionButton("Filter", SvgIcons.filterIcon, () {
+            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+                FilterWidget(), false);
+          }),
+        ],
       ),
     );
   }
