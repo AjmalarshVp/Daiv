@@ -1,7 +1,9 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva_filter/presentation/bloc/seva_filter_bloc.dart';
 import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'filter_widget.dart';
 
@@ -17,32 +19,35 @@ class _FilterAndSortingWidgetState extends State<FilterAndSortingWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _buildActionButton("Sort", SvgIcons.sortingIcon, () {
-              _showCustomBottomSheet(
-                  context,
-                  MediaQuery.of(context).size.height / 2 - 60,
-                  SortWidget(
-                    selectedIndex: selectedIndex,
-                  ),
-                  true);
-            }),
-            Container(
-              height: 30,
-              width: 2,
-              color: Colors.grey.shade300,
-            ),
-            _buildActionButton("Filter", SvgIcons.filterIcon, () {
-              _showCustomBottomSheet(context,
-                  MediaQuery.of(context).size.height, FilterWidget(), false);
-            }),
-          ],
+    return BlocProvider(
+      create: (context) => SevaFilterBloc(),
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildActionButton("Sort", SvgIcons.sortingIcon, () {
+                _showCustomBottomSheet(
+                    context,
+                    MediaQuery.of(context).size.height / 2 - 60,
+                    SortWidget(
+                      selectedIndex: selectedIndex,
+                    ),
+                    true);
+              }),
+              Container(
+                height: 30,
+                width: 2,
+                color: Colors.grey.shade300,
+              ),
+              _buildActionButton("Filter", SvgIcons.filterIcon, () {
+                _showCustomBottomSheet(context,
+                    MediaQuery.of(context).size.height, FilterWidget(), false);
+              }),
+            ],
+          ),
         ),
       ),
     );
