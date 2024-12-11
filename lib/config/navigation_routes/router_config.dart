@@ -43,6 +43,9 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
@@ -276,6 +279,18 @@ final router = GoRouter(
     GoRoute(
       path: Routes.privacyPolicy,
       builder: (context, state) => const PrivacyPolicy(),
+    ),
+    GoRoute(
+      path: Routes.tarotCardScreen,
+      builder: (context, state) => const TarotCardScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredCardsScreen,
+      builder: (context, state) => const SacredCardsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredNumbersScreen,
+      builder: (context, state) => const SacredNumbersScreen(),
     ),
   ],
 );

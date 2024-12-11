@@ -45,4 +45,7 @@ class Routes {
   static const stateListScreen = '/stateListScreen';
   static const termsAndCondition = '/termsAndCondition';
   static const privacyPolicy = '/privacyPolicy';
+  static const tarotCardScreen = '/tarotCardScreen';
+  static const sacredCardsScreen = '/sacredCardsScreen';
+  static const sacredNumbersScreen = '/sacredNumbersScreen';
 }
