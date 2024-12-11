@@ -1,13 +1,16 @@
-import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:flutter/material.dart';
 
-import '../screen/mytho_screen.dart';
+import '../screen/books_list_screen.dart';
 
-// import '../screen/mytho_screen.dart';
+// import '../screen/books_list_screen.dart';
 
 class BookBannerWidget extends StatefulWidget {
+  BookBannerWidget({required this.categoryName});
+
+  final String categoryName;
+
   @override
   _BookBannerWidgetState createState() => _BookBannerWidgetState();
 }
@@ -32,9 +35,8 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                     fit: BoxFit.cover,
                   ),
                   const SizedBox(width: 5),
-
-                  const Text(
-                    'Mythological Stories of India',
+                  Text(
+                    widget.categoryName,
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ],
@@ -43,7 +45,11 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => Mythobooks()),
+                    MaterialPageRoute(
+                        builder: (context) => BooksListScreen(
+                              args: BooksListScreenArgs(
+                                  categoryName: widget.categoryName),
+                            )),
                   );
                 },
                 child: const Text(
@@ -57,7 +63,6 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
             ],
           ),
           SizedBox(height: 10),
-
           Container(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -125,7 +130,6 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-
                         ),
                         const SizedBox(
                           width: 100,
@@ -165,7 +169,6 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-
                         ),
                         const SizedBox(
                           width: 100,

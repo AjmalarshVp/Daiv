@@ -45,6 +45,8 @@ class AssetsPath {
   static const musicicon = "assets/png/music.png";
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
+  static const sevaBanner = "assets/png/seva_baaner.png";
+
   static const devi = 'assets/png/devi_one.png';
   static const god1 = "assets/png/god_1.png";
   static const god2 = "assets/png/god_2.png";
@@ -67,20 +69,28 @@ class AssetsPath {
   static const ritual = 'assets/png/ritual.png';
   static const ritual2 = 'assets/png/ritual2.png';
   static const mytho = "assets/png/mytho.png";
-  static const mytho2 ="assets/png/mytho2.png";
-  static const sacred ="assets/png/sacred.png";
-  static const rituals ="assets/png/rituals.png";
-  static const Group3 ="assets/png/Group 3.png";
+  static const mytho2 = "assets/png/mytho2.png";
+  static const sacred = "assets/png/sacred.png";
+  static const rituals = "assets/png/rituals.png";
+  static const Group3 = "assets/png/Group 3.png";
   static const matsya = "assets/png/matsya.png";
-  static const ritual3 ="assets/png/ritual3.png";
-  static const sacred2 ="assets/png/sacred2.png";
-  static const vedaa ="assets/png/vedaa.png";
-  static const upanyasa ="assets/png/upanyasa.png";
-  static const purana ="assets/png/purana.png";
-  static const mahabharath ="assets/png/mahabharath.png";
-  static const bhagavadgita ="assets/png/Bhagvadgita.png";
+  static const ritual3 = "assets/png/ritual3.png";
+  static const sacred2 = "assets/png/sacred2.png";
+  static const vedaa = "assets/png/vedaa.png";
+  static const upanyasa = "assets/png/upanyasa.png";
+  static const purana = "assets/png/purana.png";
+  static const mahabharath = "assets/png/mahabharath.png";
+  static const bhagavadgita = "assets/png/Bhagvadgita.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
+  static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
+  static const tarotCardSelectorCard =
+      "assets/png/tarot_card_selector_card.png";
+  static const tarotBg = "assets/png/tarot_bg.png";
+  static const tarotCloseCard = "assets/png/tarot_close_card.png";
+  static const tarotNumberCard = "assets/png/tarot_number_card.png";
+  static const tarotOpenCard = "assets/png/tarot_open_card.png";
+  static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
 }
 
 class GifPath {

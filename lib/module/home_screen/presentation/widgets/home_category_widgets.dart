@@ -1,6 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
   HomeCategoryWidgets({super.key});
