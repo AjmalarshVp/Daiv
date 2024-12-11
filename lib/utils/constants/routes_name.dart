@@ -37,10 +37,16 @@ class Routes {
   static const editReelScreen = '/editReelScreen';
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
+  static const BookReadScreen = '/MediaBook';
+  static const ChapterListScreen = '/ChapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
   static const donationListScreen = '/donationListScreen';
   static const stateListScreen = '/stateListScreen';
   static const termsAndCondition = '/termsAndCondition';
   static const privacyPolicy = '/privacyPolicy';
+  static const tarotCardScreen = '/tarotCardScreen';
+  static const sacredCardsScreen = '/sacredCardsScreen';
+  static const sacredNumbersScreen = '/sacredNumbersScreen';
+  static const templeExploreLandingScreen = '/templeExploreLandingScreen';
 }

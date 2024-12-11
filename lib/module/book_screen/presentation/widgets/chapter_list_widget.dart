@@ -1,29 +1,34 @@
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import 'media_book.dart';
+import '../../../../config/ui_themes/style/custom_card_gradients.dart';
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/constants/routes_name.dart';
+import '../screen/arguments/chapter_list_screen_args.dart';
+import '../screen/book_read_screen.dart';
 
-class bookindex extends StatefulWidget {
-  const bookindex({super.key});
+class BookIndexWidget extends StatefulWidget {
+  const BookIndexWidget({super.key, required this.chapterTitle, required this.chapterNumber});
+  final String chapterTitle;
+  final int chapterNumber;
 
   @override
-  State<bookindex> createState() => _bookindexState();
+  State<BookIndexWidget> createState() => _BookIndexWidgetState();
 }
 
-class _bookindexState extends State<bookindex> {
+class _BookIndexWidgetState extends State<BookIndexWidget> {
   @override
   Widget build(BuildContext context) {
-    return CustomScaffold(
-      appBar: CustomAppBar(
-        title: 'Bhagavad Gita',
-      ),
-      body: SingleChildScrollView(
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+
+    return SafeArea(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Center(
           child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start, // Keeps the column centered
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Table of Content Text
               const Text(
@@ -34,13 +39,10 @@ class _bookindexState extends State<bookindex> {
                 ),
               ),
               const SizedBox(height: 16),
-
               GestureDetector(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Mediabook()),
-                  );
+                  context.push(Routes.BookReadScreen,
+                      extra: ChapterScreenArgs( chapterName: 'The Melancholy of Arjuna', bookName: 'Bhagavad Gita'));
                 },
                 child: Container(
                   width: 343,
@@ -56,7 +58,6 @@ class _bookindexState extends State<bookindex> {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Chapter Text on the left
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -82,9 +83,7 @@ class _bookindexState extends State<bookindex> {
                   ),
                 ),
               ),
-
               const SizedBox(height: 16),
-
               Container(
                 width: 343,
                 height: 72,
@@ -124,7 +123,6 @@ class _bookindexState extends State<bookindex> {
                 ),
               ),
               const SizedBox(height: 16),
-
               Container(
                 width: 343,
                 height: 72,
@@ -156,129 +154,23 @@ class _bookindexState extends State<bookindex> {
                         ),
                       ],
                     ),
-                    Text(
-                      'Page 05',
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              Container(
-                width: 343,
-                height: 72,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color(0xFF1E1E1E),
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          'Chapter 04',
+                          'Continue Reading',
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: 14,
+                            decoration: TextDecoration.underline,
+                            color: Colors.brown,
                           ),
                         ),
                         SizedBox(height: 4),
                         Text(
-                          'The Melancholy of Arjuna',
+                          'Page 05',
                           style: TextStyle(fontSize: 14),
                         ),
                       ],
-                    ),
-                    Text(
-                      'Page 05',
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              Container(
-                width: 343,
-                height: 72,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color(0xFF1E1E1E),
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Chapter 05',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'The Melancholy of Arjuna',
-                          style: TextStyle(fontSize: 14),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      'Page 05',
-                      style: TextStyle(fontSize: 14),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              Container(
-                width: 343,
-                height: 72,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color(0xFF1E1E1E),
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Chapter 06',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'The Melancholy of Arjuna',
-                          style: TextStyle(fontSize: 14),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      'Page 05',
-                      style: TextStyle(fontSize: 14),
                     ),
                   ],
                 ),

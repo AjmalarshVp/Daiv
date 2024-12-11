@@ -28,9 +28,9 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
               context.push(Routes.musicListPage,
                   extra: MusicListArgs(appBarName: "Popular Arati"));
             },
-            child: const CommonSeeMoreListTile(
+            child:  CommonSeeMoreListTile(
               txt: "Popular Arati",
-              isSeeMore: false,
+              isSeeMore: false, onTap: () {  },
             ),
           ),
           // Row(

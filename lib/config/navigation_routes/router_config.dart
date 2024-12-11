@@ -5,9 +5,10 @@ import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/bookread_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -43,6 +44,9 @@ import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
@@ -52,6 +56,10 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../module/seva_filter/presentation/screen/widgets/filter_widget.dart';
+import '../../module/book_screen/presentation/screen/book_read_screen.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -59,6 +67,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.root,
       builder: (context, state) =>  FilterAndSortingWidget(),
+      builder: (context, state) => MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -233,7 +242,16 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
-          Bookread(args: state.extra as BookReadScreenArgs),
+          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.BookReadScreen,
+      builder: (context, state) =>
+          BookReadScreen(args: state.extra as BookReadScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.ChapterListScreen,
+      builder: (context, state) => const ChapterListScreen(),
     ),
     GoRoute(
       path: Routes.sevaListScreen,
@@ -266,6 +284,22 @@ final router = GoRouter(
     GoRoute(
       path: Routes.privacyPolicy,
       builder: (context, state) => const PrivacyPolicy(),
+    ),
+    GoRoute(
+      path: Routes.tarotCardScreen,
+      builder: (context, state) => const TarotCardScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredCardsScreen,
+      builder: (context, state) => const SacredCardsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredNumbersScreen,
+      builder: (context, state) => const SacredNumbersScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeExploreLandingScreen,
+      builder: (context, state) => TempleExploreScreen(),
     ),
   ],
 );
