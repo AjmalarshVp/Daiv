@@ -21,13 +21,14 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
-          onTap: (){
+          onTap: () {
             context.push(Routes.musicListPage,
                 extra: MusicListArgs(appBarName: "Daily Mix"));
           },
           child: CommonSeeMoreListTile(
             txt: 'Daily Mix',
             isSeeMore: false,
+            onTap: () {},
           ),
         ),
         const SizedBox(height: 12),

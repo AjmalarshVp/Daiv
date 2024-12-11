@@ -64,7 +64,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => TempleExploreScreen(),
+      builder: (context, state) => MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -293,6 +293,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sacredNumbersScreen,
       builder: (context, state) => const SacredNumbersScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeExploreLandingScreen,
+      builder: (context, state) => TempleExploreScreen(),
     ),
   ],
 );

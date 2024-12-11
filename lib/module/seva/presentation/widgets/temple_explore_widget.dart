@@ -1,197 +1,128 @@
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:daiv/common_import.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
-import 'package:daiv/module/seva/data/temple_explore_model.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class TempleExploreWidget extends StatelessWidget {
-  final List<Temple> temples;
-
-  TempleExploreWidget({required this.temples});
+  const TempleExploreWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: CustomSvgIcons(icon: SvgIcons.back_arrow),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-          title: Text(
-            'Explore Temples',
-            style: TextStyle(
-              color: Color(0xFF363B4B), // Title color
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-              onPressed: () {
-
-              },
-            ),
-            SizedBox(width: 0.01),
-
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.notificationIcon),
-              onPressed: () {
-
-              },
-            ),
-            SizedBox(width: 0.01),
-
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.cart_icon),
-              onPressed: () {
-              },
-            ),
-
-            SizedBox(width: 0.1),
-          ],
-        ),
-
-
-        body: Container(
-
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(AssetsPath.bg),
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          child: Column(
-            children: [
-
-              Expanded(
-                child: ListView.builder(
-                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                    itemCount: temples.length,
-                    itemBuilder: (context, index) {
-                      final temple = temples[index];
-                      return Container(
-                          margin: EdgeInsets.symmetric(vertical: 10),
-                          padding: EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.3),
-                                blurRadius: 5,
-                                spreadRadius: 2,
-                                offset: Offset(0, 3),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-
-                                  Stack(
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: Image.asset(
-                                          temple.image,
-                                          width: double.infinity,
-                                          height: 190,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-
-                                      Positioned(
-                                        right: 10,
-                                        top: 10,
-                                        child: IconButton(
-                                          icon: CustomSvgIcons(icon: SvgIcons.heartIcon),
-                                          onPressed: () {
-
-                                          },
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 10),
-
-
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        temple.name,
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0xFF363B4B),
-                                        ),
-                                      ),
-                                      SizedBox(height: 5),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            " ${temple.deity}",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                          SizedBox(width: 10),
-
-
-                                          Row(
-                                            children: [
-                                              CustomSvgIcons(icon: SvgIcons.starIcon),
-                                              SizedBox(width: 5),
-                                              Text(
-                                                "${temple.rating} Ratings",
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.grey[500],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(height: 5),
-
-
-                                      Row(
-                                        children: [
-                                          CustomSvgIcons(icon: SvgIcons.location_icon),
-                                          SizedBox(width: 5),
-                                          Text(
-                                            temple.location,
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              )
-                          )
-                      );
-                    }
-                ),
+    final size = MediaQuery.of(context).size;
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      shrinkWrap: true,
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Container(
+            width: size.width / 1.95,
+            decoration: BoxDecoration(
+              // image: const DecorationImage(
+              //   image: AssetImage("assets/png/seva_png.png"),
+              // ),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF000000).withOpacity(0.14),
+                    blurRadius: 3,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12)),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            right: 10, left: 1, top: 10, bottom: 10),
+                        child: Image.asset(
+                          "assets/png/exlore_temple.png",
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      Positioned(
+                          top: 15,
+                          right: 15,
+                          child: CustomSvgIcons(icon: SvgIcons.favIcon)),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 0),
+                    child: Text(
+                      "Shri Ram Mandir",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.bold14!,
+                    ),
+                  ),
+                  5.hGap,
+                  Row(
+                    // mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Text(
+                        "Lord Ram",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.bold14!,
+                      ),
+                      5.wGap,
+                      CustomSvgIcons(
+                        icon: SvgIcons.starIcon,
+                        height: 15,
+                      ),
+                      5.wGap,
+                      Text(
+                        "4.9",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.greyRegular10!
+                            .copyWith(fontSize: 14),
+                      ),
+                      Text(
+                        " Ratings",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.greyRegular10!
+                            .copyWith(fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  5.hGap,
+                  Row(
+                    children: [
+                      CustomSvgIcons(icon: SvgIcons.locationIcon),
+                      5.wGap,
+                      Text("Varanasi",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium13!
+                              .copyWith(color: Colors.black)),
+                    ],
+                  )
+                ],
               ),
-            ]
+            ),
+
+            // Column(
+            //   children: [
+            //     Container(
+            //       child: Image.asset("assets/png/exlore_temple.png"),
+            //     ),
+            //     Text("")
+            //   ],
+            // ),
           ),
-        )
+        );
+      },
     );
   }
 }
