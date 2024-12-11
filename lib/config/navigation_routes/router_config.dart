@@ -39,6 +39,7 @@ import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
+import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
@@ -50,12 +51,14 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../module/seva_filter/presentation/screen/widgets/filter_widget.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) =>  FilterAndSortingWidget(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

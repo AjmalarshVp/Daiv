@@ -165,4 +165,6 @@ class SvgIcons {
   static String boxalphabet = "assets/svg/boxalphabet.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
+  static String filterIcon = "assets/svg/filter_icon.svg";
+  static String sortingIcon = "assets/svg/sorting_icon.svg";
 }
