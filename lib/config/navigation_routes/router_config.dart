@@ -7,7 +7,7 @@ import 'package:daiv/module/authentication/presentation/screens/login_success_sc
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/bookread_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -44,15 +44,16 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../module/book_screen/presentation/screen/book_index.dart';
-import '../../module/book_screen/presentation/screen/media_book.dart';
+import '../../module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const Books(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -225,15 +226,15 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
-          Bookread(args: state.extra as BookReadScreenArgs),
+          AboutBookScreen(args: state.extra as BookReadScreenArgs),
     ),
     GoRoute(
-      path: Routes.Mediabook,
-      builder: (context, state) => const Mediabook(),
+      path: Routes.MediaBook,
+      builder: (context, state) =>  BookReadScreen(args: state.extra as ChapterScreenArgs),
     ),
     GoRoute(
-      path: Routes.bookindexscreen,
-      builder: (context, state) => const bookindex(),
+      path: Routes.BookIndexScreen,
+      builder: (context, state) => const BookIndexScreen(),
     ),
   ],
 );

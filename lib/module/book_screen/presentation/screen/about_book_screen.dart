@@ -10,16 +10,16 @@ import 'package:go_router/go_router.dart';
 import '../../../../utils/constants/routes_name.dart';
 import 'arguments/book_read_screen_args.dart';
 
-class Bookread extends StatefulWidget {
-  const Bookread({required this.args, super.key});
+class AboutBookScreen extends StatefulWidget {
+  const AboutBookScreen({required this.args, super.key});
 
   final BookReadScreenArgs args;
 
   @override
-  State<Bookread> createState() => _BookreadState();
+  State<AboutBookScreen> createState() => _BookreadState();
 }
 
-class _BookreadState extends State<Bookread> {
+class _BookreadState extends State<AboutBookScreen> {
   bool hasStartedReading = false;
 
   @override
@@ -34,12 +34,11 @@ class _BookreadState extends State<Bookread> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Share SVG icon on the right side above the image
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const SizedBox(
-                      width: 60), // Adjust this to give space to the left
+                      width: 60),
                   SvgPicture.asset(
                     SvgIcons.shareIcon,
                   ),
@@ -68,7 +67,7 @@ class _BookreadState extends State<Bookread> {
                 height: 55,
                 child: CommonElevatedButton(
                   onPressed: () {
-                    context.push(Routes.bookindexscreen).then((_) {
+                    context.push(Routes.BookIndexScreen).then((_) {
                       if (mounted) {
                         setState(() {
                           hasStartedReading = true;

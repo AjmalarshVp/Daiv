@@ -3,5 +3,6 @@ class BooksListScreenArgs {
 
   BooksListScreenArgs({
     required this.categoryName,
+
   });
 }

@@ -3,15 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/common_widgets/custom_scaffold.dart';
+import 'arguments/chapter_list_screen_args.dart';
 
-class Mediabook extends StatefulWidget {
-  const Mediabook({super.key});
 
+class BookReadScreen extends StatefulWidget {
+  const BookReadScreen({super.key, required this.args});
+  final ChapterScreenArgs args;
   @override
-  State<Mediabook> createState() => _MediabookState();
+  State<BookReadScreen> createState() => _BookReadScreenState();
 }
 
-class _MediabookState extends State<Mediabook> {
+class _BookReadScreenState extends State<BookReadScreen> {
   ValueNotifier<int> _fontSize = ValueNotifier<int>(15);
 
   void _showOptions(BuildContext context) {
@@ -134,8 +136,8 @@ class _MediabookState extends State<Mediabook> {
             Navigator.pop(context);
           },
         ),
-        title: const Text(
-          'Bhagavad Gita',
+        title:  Text(
+          widget.args.bookName,
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -166,31 +168,34 @@ class _MediabookState extends State<Mediabook> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: ValueListenableBuilder<int>(
-          valueListenable: _fontSize,
-          builder: (context, fontSize, child) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 16),
-                Text(
-                  'About the Book: ',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: fontSize.toDouble(),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: ValueListenableBuilder<int>(
+            valueListenable: _fontSize,
+            builder: (context, fontSize, child) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  Text(
+                    widget.args.chapterName,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.brown,
+                      fontSize: 20,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe. Krishna presents various paths to liberation, starting with Karma Yoga (selfless action), which emphasizes performing one’s duties without attachment to outcomes. He also introduces Bhakti Yoga (devotion) and Jnana Yoga (knowledge) as paths to spiritual liberation.',
-                  textAlign: TextAlign.justify,
-                  style: TextStyle(fontSize: fontSize.toDouble(), height: 1.5),
-                ),
-              ],
-            );
-          },
+                  const SizedBox(height: 8),
+                  Text(
+                    'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe. Krishna presents various paths to liberation, starting with Karma Yoga (selfless action), which emphasizes performing one’s duties without attachment to outcomes. He also introduces Bhakti Yoga (devotion) and Jnana Yoga (knowledge) as paths to spiritual liberation.',
+                    textAlign: TextAlign.justify,
+                    style: TextStyle(fontSize: fontSize.toDouble(), height: 1.5),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

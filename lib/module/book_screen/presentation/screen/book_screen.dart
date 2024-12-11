@@ -13,7 +13,7 @@ class Books extends StatefulWidget {
 class _BooksState extends State<Books> {
   final List<String> categories = [
     'Mythological stories of India',
-    'Sacred books',
+    'Sacred Books',
     'Rituals and Puja'
   ];
 
