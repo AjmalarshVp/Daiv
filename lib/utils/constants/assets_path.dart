@@ -45,10 +45,12 @@ class AssetsPath {
   static const musicicon = "assets/png/music.png";
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
+  static const sevaBanner = "assets/png/seva_baaner.png";
+
+  static const devi = 'assets/png/devi_one.png';
   static const god1 = "assets/png/god_1.png";
   static const god2 = "assets/png/god_2.png";
   static const god3 = "assets/png/god_3.png";
-
   static const wRose = "assets/png/wRose.png";
   static const hibiscus = "assets/png/hibiscus.png";
   static const lotus = "assets/png/lotus.png";
@@ -61,6 +63,24 @@ class AssetsPath {
   static const wLily = "assets/png/wLily.png";
   static const jasmine = "assets/png/jasmine.png";
   static const rRose = "assets/png/rRose.png";
+  static const indra = "assets/png/indira.png";
+  static const devaa = 'assets/png/devaa.png';
+  static const vrata = 'assets/png/vrata.png';
+  static const ritual = 'assets/png/ritual.png';
+  static const ritual2 = 'assets/png/ritual2.png';
+  static const mytho = "assets/png/mytho.png";
+  static const mytho2 ="assets/png/mytho2.png";
+  static const sacred ="assets/png/sacred.png";
+  static const rituals ="assets/png/rituals.png";
+  static const Group3 ="assets/png/Group 3.png";
+  static const matsya = "assets/png/matsya.png";
+  static const ritual3 ="assets/png/ritual3.png";
+  static const sacred2 ="assets/png/sacred2.png";
+  static const vedaa ="assets/png/vedaa.png";
+  static const upanyasa ="assets/png/upanyasa.png";
+  static const purana ="assets/png/purana.png";
+  static const mahabharath ="assets/png/mahabharath.png";
+  static const bhagavadgita ="assets/png/Bhagvadgita.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
 }

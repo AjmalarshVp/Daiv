@@ -1,0 +1,104 @@
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../utils/constants/routes_name.dart';
+import 'arguments/about_book_screen_args.dart';
+
+class AboutBookScreen extends StatefulWidget {
+  const AboutBookScreen({required this.args, super.key});
+
+  final AboutBookScreenArgs args;
+
+  @override
+  State<AboutBookScreen> createState() => _BookreadState();
+}
+
+class _BookreadState extends State<AboutBookScreen> {
+  bool hasStartedReading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: widget.args.bookName,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(width: 60),
+                  SvgPicture.asset(
+                    SvgIcons.shareIcon,
+                  ),
+                ],
+              ),
+              // Image
+              Image.asset(
+                AssetsPath.bhagavadgita,
+                width: 160,
+                height: 200,
+                fit: BoxFit.cover,
+              ),
+              const SizedBox(height: 16), // Space between elements
+
+              Text(
+                widget.args.bookName,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              ),
+              Text(
+                widget.args.author,
+                style: const TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: 342,
+                height: 55,
+                child: CommonElevatedButton(
+                  onPressed: () {
+                    context.push(Routes.ChapterListScreen).then((_) {
+                      if (mounted) {
+                        setState(() {
+                          hasStartedReading = true;
+                        });
+                      }
+                    });
+                  },
+                  label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Row(
+                children: [
+                  Text(
+                    'About the Book: ',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe.',
+                textAlign: TextAlign.justify,
+                style: TextStyle(fontSize: 16, height: 1.5),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
