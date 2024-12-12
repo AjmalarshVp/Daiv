@@ -51,4 +51,7 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const accountSettingsScreen = '/accountSettingsScreen';
+  static const notificationSettingsScreen = '/notificationScreen';
+  static const addressSettingsScreen = '/addressSettingsScreen';
 }

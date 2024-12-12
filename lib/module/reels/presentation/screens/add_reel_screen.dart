@@ -125,7 +125,9 @@ class _AddReelScreenState extends State<AddReelScreen> {
           GestureDetector(
             onTap: _toggleFlash,
             child: CustomSvgIcons(
-              icon: SvgIcons.flashIcon,
+              icon: flashMode == FlashMode.torch
+                  ? SvgIcons.astroIcon
+                  : SvgIcons.flashIcon,
             ),
           ),
           20.wGap,

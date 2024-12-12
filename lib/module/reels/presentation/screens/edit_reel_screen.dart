@@ -1,4 +1,5 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -9,6 +10,7 @@ import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 class EditReelScreen extends StatefulWidget {
@@ -24,12 +26,33 @@ class EditReelScreen extends StatefulWidget {
 
 class _EditReelScreenState extends State<EditReelScreen> {
   Offset dragPosition = const Offset(50, 100);
+  bool isOnSpeaker = true;
 
   @override
   void initState() {
     super.initState();
     widget.videoPlayerController.play();
     widget.videoPlayerController.setLooping(true);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    widget.videoPlayerController.dispose();
+  }
+
+  void _switchVolume() async {
+    setState(() {
+      if (widget.videoPlayerController.value.volume <= 0) {
+        widget.videoPlayerController
+            .setVolume(1)
+            .then((v) => isOnSpeaker = true);
+      } else {
+        widget.videoPlayerController
+            .setVolume(0)
+            .then((v) => isOnSpeaker = false);
+      }
+    });
   }
 
   @override
@@ -42,7 +65,12 @@ class _EditReelScreenState extends State<EditReelScreen> {
         backGroundColor: Colors.white,
         title: '',
         action: [
-          CustomSvgIcons(icon: SvgIcons.speakerIcon),
+          GestureDetector(
+            onTap: _switchVolume,
+            child: CustomSvgIcons(
+              icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.astroIcon,
+            ),
+          ),
           10.wGap,
         ],
       ),
@@ -56,15 +84,18 @@ class _EditReelScreenState extends State<EditReelScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: theme.disabledColor,
+                GestureDetector(
+                  onTap: () => context.pop(),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: theme.disabledColor,
+                      ),
+                      shape: BoxShape.circle,
                     ),
-                    shape: BoxShape.circle,
+                    padding: const EdgeInsets.all(14),
+                    child: const Icon(Icons.camera_alt),
                   ),
-                  padding: const EdgeInsets.all(14),
-                  child: const Icon(Icons.camera_alt),
                 ),
                 GestureDetector(
                   onTap: () =>

@@ -1,3 +1,5 @@
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
@@ -30,6 +32,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/argum
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
+import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
@@ -66,7 +69,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ReelsLandingPage(),
+      builder: (context, state) => AddressSettingsScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -239,10 +242,6 @@ final router = GoRouter(
       builder: (context, state) => const Books(),
     ),
     GoRoute(
-      path: Routes.addReelScreen,
-      builder: (context, state) => const AddReelScreen(),
-    ),
-    GoRoute(
       path: Routes.bookReadScreen,
       builder: (context, state) =>
           AboutBookScreen(args: state.extra as AboutBookScreenArgs),
@@ -307,5 +306,17 @@ final router = GoRouter(
     GoRoute(
         path: Routes.reelsLandingScreen,
         builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+      path: Routes.accountSettingsScreen,
+      builder: (context, state) => AccountSettingsScreen(),
+    ),
+    GoRoute(
+      path: Routes.notificationSettingsScreen,
+      builder: (context, state) => NotificationSettingsScreen(),
+    ),
+    GoRoute(
+      path: Routes.addressSettingsScreen,
+      builder: (context, state) => AddressSettingsScreen(),
+    ),
   ],
 );
