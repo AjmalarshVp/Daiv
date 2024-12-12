@@ -6,14 +6,15 @@ class CustomExpansionTile extends StatefulWidget {
   final Widget child;
   final Function(bool) onExpansionChanged;
 
-  CustomExpansionTile({
+  const CustomExpansionTile({
+    super.key,
     required this.listTileText,
     required this.child,
     required this.onExpansionChanged,
   });
 
   @override
-  _CustomExpansionTileState createState() => _CustomExpansionTileState();
+  State<CustomExpansionTile> createState() => _CustomExpansionTileState();
 }
 
 class _CustomExpansionTileState extends State<CustomExpansionTile>
