@@ -32,12 +32,14 @@ import 'package:go_router/go_router.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 
+import '../../module/profile/presentation/screens/profile_lp.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MediaLandingPage(),
+      builder: (context, state) => const ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -168,6 +170,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mediaLandingPage,
       builder: (context, state) => const MediaLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.profileLandingPage,
+      builder: (context, state) => const ProfileLandingPage(),
     ),
   ],
 );

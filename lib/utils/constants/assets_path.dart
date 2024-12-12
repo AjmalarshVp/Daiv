@@ -63,6 +63,18 @@ class AssetsPath {
   static const rRose = "assets/png/rRose.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
+  static const sha1 = "assets/png/sha1.png";
+  static const sha2 = "assets/png/sha2.png";
+  static const sha3 = "assets/png/sha3.png";
+  static const sha4 = "assets/png/sha4.png";
+  static const sha5 = "assets/png/sha5.png";
+  static const pujari = "assets/png/pujari_booked.png";
+
+
+
+
+
+
 }
 
 class GifPath {
