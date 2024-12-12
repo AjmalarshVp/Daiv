@@ -44,6 +44,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../module/seva/presentation/screens/explore_temple.dart';
 import '../../module/seva/presentation/screens/selectprasad_screen.dart';
 
 final router = GoRouter(
@@ -51,7 +52,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const ExploreTempleScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
