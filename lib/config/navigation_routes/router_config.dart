@@ -49,8 +49,6 @@ import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
@@ -74,8 +72,6 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  const SevaLandingScreen(),
- 
       builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
@@ -197,8 +193,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
-              songs: state.extra as SongPLayerArguments,
-            )),
+          songs: state.extra as SongPLayerArguments,
+        )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
@@ -315,11 +311,6 @@ final router = GoRouter(
       builder: (context, state) => TempleExploreScreen(),
     ),
     GoRoute(
-        path: Routes.reelsLandingScreen,
-        builder: (context, state) => ReelsLandingPage()),
-    GoRoute(
-        path: Routes.exploreTemple,
-        builder: (context, state) => ExploreTempleScreen()),
       path: Routes.reelsLandingScreen,
       builder: (context, state) => const ReelsLandingPage(),
     ),
