@@ -34,6 +34,8 @@ import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -64,7 +66,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => ReelsLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -214,6 +216,10 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: Routes.myReelsScreen,
+      builder: (context, state) => const MyReelsScreen(),
+    ),
+    GoRoute(
       path: Routes.musicListPage,
       builder: (context, state) => MusicListScreen(
         args: state.extra as MusicListArgs,
@@ -298,5 +304,8 @@ final router = GoRouter(
       path: Routes.templeExploreLandingScreen,
       builder: (context, state) => TempleExploreScreen(),
     ),
+    GoRoute(
+        path: Routes.reelsLandingScreen,
+        builder: (context, state) => ReelsLandingPage()),
   ],
 );
