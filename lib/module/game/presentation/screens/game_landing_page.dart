@@ -55,12 +55,16 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     CardButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(Routes.memoryGameLandingPage);
+                      },
                       buttonName: 'Memory Match',
                       buttonIcon: AssetsPath.memoryGameIcon,
                     ),
                     CardButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(Routes.jumbleLandingScreen);
+                      },
                       buttonName: 'Jumble Words',
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
@@ -79,7 +83,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizLandingPage);
+                    context.push(Routes.quizScreen);
                   },
                   height: 70.h,
                   widgets: Row(

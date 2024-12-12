@@ -9,6 +9,9 @@ import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.da
 import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -68,8 +71,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  const ExploreTempleScreen(),
- 
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -77,7 +79,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.quizScreen,
-      builder: (context, state) => const QuizLandingPage(),
+      builder: (context, state) => const QuizScreen(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -310,5 +312,14 @@ final router = GoRouter(
     GoRoute(
         path: Routes.reelsLandingScreen,
         builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+        path: Routes.communityLandingPage,
+        builder: (context, state) => CommunityScreen()),
+    GoRoute(
+        path: Routes.communityDetailsScreen,
+        builder: (context, state) => const CommunityDetailsScreen()),
+    GoRoute(
+        path: Routes.communityInfo,
+        builder: (context, state) => const CommunityInfoScreen()),
   ],
 );
