@@ -1,4 +1,5 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
@@ -6,7 +7,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 import '../widgets/circle_avatar_widget.dart';
 
@@ -60,7 +63,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Container(
-                      height: size.height*0.2,
+                      height: size.height * 0.2,
                       width: size.width,
                       decoration: BoxDecoration(
                           image: const DecorationImage(
@@ -150,22 +153,25 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                   ),
                   SizedBox(
                       height: size.height * 0.15, child: SevaCategoryWidget()),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 15, right: 10),
                     child: CommonSeeMoreListTile(
                       txt: 'Explore Temples',
                       isSeeMore: true,
+                      onTap: () {
+                        context.push(Routes.templeExploreLandingScreen);
+                      },
                     ),
                   ),
                   SizedBox(
-                      height: size.height * 0.39,
-                      child: const TempleExploreWidget()),
+                      height: size.height * 0.39, child: TempleExploreWidget()),
                   10.hGap,
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 15, right: 10),
                     child: CommonSeeMoreListTile(
                       txt: 'God of Your Choice',
                       isSeeMore: true,
+                      onTap: () {},
                     ),
                   ),
                   Padding(

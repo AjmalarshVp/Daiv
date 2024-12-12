@@ -42,9 +42,13 @@ import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
+import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
@@ -52,9 +56,10 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -282,6 +287,22 @@ final router = GoRouter(
     GoRoute(
       path: Routes.privacyPolicy,
       builder: (context, state) => const PrivacyPolicy(),
+    ),
+    GoRoute(
+      path: Routes.tarotCardScreen,
+      builder: (context, state) => const TarotCardScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredCardsScreen,
+      builder: (context, state) => const SacredCardsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredNumbersScreen,
+      builder: (context, state) => const SacredNumbersScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeExploreLandingScreen,
+      builder: (context, state) => TempleExploreScreen(),
     ),
     GoRoute(
         path: Routes.reelsLandingScreen,

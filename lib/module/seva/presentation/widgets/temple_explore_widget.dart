@@ -18,9 +18,9 @@ class TempleExploreWidget extends StatelessWidget {
           child: Container(
             width: size.width / 1.95,
             decoration: BoxDecoration(
-                // image: const DecorationImage(
-                //   image: AssetImage("assets/png/seva_png.png"),
-                // ),
+              // image: const DecorationImage(
+              //   image: AssetImage("assets/png/seva_png.png"),
+              // ),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF000000).withOpacity(0.14),
