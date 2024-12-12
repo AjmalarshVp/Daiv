@@ -49,4 +49,6 @@ class Routes {
   static const sacredCardsScreen = '/sacredCardsScreen';
   static const sacredNumbersScreen = '/sacredNumbersScreen';
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
+  static const myReelsScreen = '/myReelsScreen';
+  static const reelsLandingScreen = '/reelsLandingScreen';
 }
