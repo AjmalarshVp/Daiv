@@ -1,15 +1,190 @@
-import '../../../../../../../common_import.dart';
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
-class sevalandingscreen extends StatefulWidget {
-  const sevalandingscreen({super.key});
+import '../widgets/circle_avatar_widget.dart';
+
+class SevaLandingScreen extends StatefulWidget {
+  const SevaLandingScreen({super.key});
 
   @override
-  State<sevalandingscreen> createState() => _sevalandingscreenState();
+  State<SevaLandingScreen> createState() => _SevaLandingScreenState();
 }
 
-class _sevalandingscreenState extends State<sevalandingscreen> {
+class _SevaLandingScreenState extends State<SevaLandingScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final size = MediaQuery.of(context).size;
+    return CustomScaffold(
+      appBar: AppBar(
+        leadingWidth: 180,
+        leading: Row(
+          children: [
+            10.wGap,
+            const CircleAvatar(
+              radius: 23,
+              backgroundImage: AssetImage(AssetsPath.homeCate),
+            ),
+            10.wGap,
+            Text(
+              "Hi, Ashwika,",
+              style: Theme.of(context)
+                  .extension<TextStyleThemeExtension>()
+                  ?.medium16!
+                  .copyWith(
+                    color: Colors.black,
+                  ),
+            )
+          ],
+        ),
+      ),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Container(
+              height: size.height,
+              width: size.width,
+              decoration: const BoxDecoration(
+                  image: DecorationImage(
+                      image: AssetImage(AssetsPath.bg), fit: BoxFit.fill)),
+            ),
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      height: size.height * 0.2,
+                      width: size.width,
+                      decoration: BoxDecoration(
+                          image: const DecorationImage(
+                              image: AssetImage(
+                                AssetsPath.sevaBanner,
+                              ),
+                              fit: BoxFit.fill),
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(12)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Stack(
+                          children: [
+                            SizedBox(
+                              width: size.width / 2 - 20,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Book a Seva and ",
+                                    style: Theme.of(context)
+                                        .extension<TextStyleThemeExtension>()
+                                        ?.bold14!
+                                        .copyWith(
+                                            color: Colors.white, fontSize: 22),
+                                  ),
+                                  RichText(
+                                    textAlign: TextAlign.start,
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Get ',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 20),
+                                        ),
+                                        TextSpan(
+                                          text: '20%',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 24),
+                                        ),
+                                        TextSpan(
+                                          text: ' off ',
+                                          style: Theme.of(context)
+                                              .extension<
+                                                  TextStyleThemeExtension>()
+                                              ?.medium20!
+                                              .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 18),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  10.hGap,
+                                  Text("Use Code : Daiv20 ",
+                                      style: Theme.of(context)
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.greyRegular10!
+                                          .copyWith(
+                                              color: Colors.grey, fontSize: 12))
+                                ],
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 10,
+                              right: 20,
+                              child: CommonElevatedButton(
+                                label: "Book",
+                                width: 100,
+                                height: 40,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                      height: size.height * 0.15, child: SevaCategoryWidget()),
+                  Padding(
+                    padding: EdgeInsets.only(left: 15, right: 10),
+                    child: CommonSeeMoreListTile(
+                      txt: 'Explore Temples',
+                      isSeeMore: true,
+                      onTap: () {
+                        context.push(Routes.templeExploreLandingScreen);
+                      },
+                    ),
+                  ),
+                  SizedBox(
+                      height: size.height * 0.39, child: TempleExploreWidget()),
+                  10.hGap,
+                  Padding(
+                    padding: EdgeInsets.only(left: 15, right: 10),
+                    child: CommonSeeMoreListTile(
+                      txt: 'God of Your Choice',
+                      isSeeMore: true,
+                      onTap: () {},
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 5),
+                    child:
+                        SizedBox(height: 130, child: SevaCircleAvatarWidget()),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

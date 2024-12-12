@@ -72,7 +72,9 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       buttonIcon: AssetsPath.communityicon,
                     ),
                     CardButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(Routes.musicLandingPage);
+                      },
                       buttonName: 'Music',
                       buttonIcon: AssetsPath.musicicon,
                     ),

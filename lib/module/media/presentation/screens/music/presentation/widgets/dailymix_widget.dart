@@ -1,4 +1,8 @@
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../data/dailymix_model.dart';
 
 class DailyMixWidget extends StatefulWidget {
@@ -16,27 +20,16 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Image.asset(
-                "assets/png/Group 3.png",
-                width: 20,
-                height: 20,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Text(
-              "Daily Mix",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-          ],
+        GestureDetector(
+          onTap: () {
+            context.push(Routes.musicListPage,
+                extra: MusicListArgs(appBarName: "Daily Mix"));
+          },
+          child: CommonSeeMoreListTile(
+            txt: 'Daily Mix',
+            isSeeMore: false,
+            onTap: () {},
+          ),
         ),
         const SizedBox(height: 12),
         Column(

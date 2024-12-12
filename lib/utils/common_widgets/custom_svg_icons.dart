@@ -158,6 +158,7 @@ class SvgIcons {
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
+  static String locationIcon = "assets/svg/location.svg";
   static String flashIcon = "assets/svg/flash_icon.svg";
   static String camSwitch = "assets/svg/cam_switch.svg";
   static String musicOutlinedIcon = "assets/svg/music.svg";
@@ -168,4 +169,18 @@ class SvgIcons {
   static String unselectedImage = "assets/svg/unselected_image.svg";
   static String dropdownexpand = "assets/svg/expand_dropdown.svg";
   static String dropdowncollapse = "assets/svg/collapse_dropdown.svg";
+  static String filterIcon = "assets/svg/filter_icon.svg";
+  static String sortingIcon = "assets/svg/sorting_icon.svg";
+  static String heart = "assets/svg/heart.svg";
+  static String musicQueueIcon = "assets/svg/queue.svg";
+  static String location_icon = "assets/svg/location_icon.svg";
+  static String cart_icon = "assets/svg/cart_icon.svg";
+  static String filter_icon = "assets/svg/filter_icon.svg";
+  static String sort_icon = "assets/svg/sort_icon.svg";
+  static String back_arrow = "assets/svg/back_arrow.svg";
+
+
+
+
+
 }

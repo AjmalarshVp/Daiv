@@ -5,19 +5,21 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
-import 'arguments/book_read_screen_args.dart';
+import '../../../../utils/constants/routes_name.dart';
+import 'arguments/about_book_screen_args.dart';
 
-class Bookread extends StatefulWidget {
-  const Bookread({required this.args, super.key});
+class AboutBookScreen extends StatefulWidget {
+  const AboutBookScreen({required this.args, super.key});
 
-  final BookReadScreenArgs args;
+  final AboutBookScreenArgs args;
 
   @override
-  State<Bookread> createState() => _BookreadState();
+  State<AboutBookScreen> createState() => _BookreadState();
 }
 
-class _BookreadState extends State<Bookread> {
+class _BookreadState extends State<AboutBookScreen> {
   bool hasStartedReading = false;
 
   @override
@@ -32,12 +34,10 @@ class _BookreadState extends State<Bookread> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Share SVG icon on the right side above the image
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(
-                      width: 60), // Adjust this to give space to the left
+                  const SizedBox(width: 60),
                   SvgPicture.asset(
                     SvgIcons.shareIcon,
                   ),
@@ -52,39 +52,30 @@ class _BookreadState extends State<Bookread> {
               ),
               const SizedBox(height: 16), // Space between elements
 
-              const Text(
-                'Bhagavad Gita',
+              Text(
+                widget.args.bookName,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
-
-              const Text(
-                'Ved Vyasa',
-                style: TextStyle(fontSize: 16),
+              Text(
+                widget.args.author,
+                style: const TextStyle(fontSize: 16),
               ),
-
               const SizedBox(height: 16),
               Container(
                 width: 342,
                 height: 55,
                 child: CommonElevatedButton(
-                  onPressed: () {},
-                  label: 'Continue',
-                  isDisable: false,
+                  onPressed: () {
+                    context.push(Routes.ChapterListScreen).then((_) {
+                      if (mounted) {
+                        setState(() {
+                          hasStartedReading = true;
+                        });
+                      }
+                    });
+                  },
+                  label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
                 ),
-                // CommonElevatedButton(
-                //   // // label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
-                //   // onPressed: () {
-                //   //   Navigator.push(
-                //   //     context,
-                //   //     MaterialPageRoute(builder: (context) => const bookindex()),
-                //   //   ).then((_) {
-                //   //     setState(() {
-                //   //       hasStartedReading = true;
-                //   //     });
-                //   //   });
-                //   // },
-                //   label: 'Start',
-                // ),
               ),
               const SizedBox(height: 16),
               const Row(

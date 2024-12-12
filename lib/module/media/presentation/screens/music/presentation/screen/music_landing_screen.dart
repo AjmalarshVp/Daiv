@@ -197,8 +197,8 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
                   onTap: () {
-                    context.push(Routes.songPlayerScreen,
-                        extra: SongPLayerArguments(index: 0, songs: songs));
+                    // context.push(Routes.songPlayerScreen,
+                    //     extra: SongPLayerArguments(index: 0, songs: songs));
                   },
                   child: MusicList(
                     categoryName: selectedCategoryName!,
@@ -210,7 +210,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
 
             if (selectedCategoryName == null) ...[
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
+                padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 0.0),
                 child: InkWell(
                     onTap: () {
                       context.push(Routes.createPlayList);
@@ -222,8 +222,8 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
                     onTap: () {
-                      context.push(Routes.musicListPage,
-                          extra: MusicListArgs(appBarName: "Daily Mix"));
+                      context.push(Routes.songPlayerScreen,
+                          extra: SongPLayerArguments(index: 0, songs: songs));
                     },
                     child: DailyMixWidget(mixes: mixes)),
               ),
@@ -231,11 +231,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                 child: GestureDetector(
-                    onTap: () {
-                      context.push(Routes.musicListPage,
-                          extra: MusicListArgs(appBarName: "Popular Artist"));
-                    },
-                    child: PopularAratiWidget(aratiList: aarti)),
+                    onTap: () {}, child: PopularAratiWidget(aratiList: aarti)),
               ),
             ]
           ],
