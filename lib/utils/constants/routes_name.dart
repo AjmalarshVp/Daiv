@@ -37,7 +37,7 @@ class Routes {
   static const editReelScreen = '/editReelScreen';
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
-  static const BookReadScreen = '/MediaBook';
+  static const aboutBookScreen = '/aboutBookScreen';
   static const ChapterListScreen = '/ChapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
@@ -49,4 +49,6 @@ class Routes {
   static const sacredCardsScreen = '/sacredCardsScreen';
   static const sacredNumbersScreen = '/sacredNumbersScreen';
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
+  static const myReelsScreen = '/myReelsScreen';
+  static const reelsLandingScreen = '/reelsLandingScreen';
 }

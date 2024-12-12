@@ -1,15 +1,13 @@
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/ui_themes/style/custom_card_gradients.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../screen/arguments/chapter_list_screen_args.dart';
-import '../screen/book_read_screen.dart';
 
 class BookIndexWidget extends StatefulWidget {
-  const BookIndexWidget({super.key, required this.chapterTitle, required this.chapterNumber});
+  const BookIndexWidget(
+      {super.key, required this.chapterTitle, required this.chapterNumber});
   final String chapterTitle;
   final int chapterNumber;
 
@@ -41,8 +39,10 @@ class _BookIndexWidgetState extends State<BookIndexWidget> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.BookReadScreen,
-                      extra: ChapterScreenArgs( chapterName: 'The Melancholy of Arjuna', bookName: 'Bhagavad Gita'));
+                  context.push(Routes.bookReadScreen,
+                      extra: BookReadScreenArgs(
+                          chapterName: 'The Melancholy of Arjuna',
+                          bookName: 'Bhagavad Gita'));
                 },
                 child: Container(
                   width: 343,
