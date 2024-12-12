@@ -9,6 +9,9 @@ import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.da
 import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
+import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -16,6 +19,10 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
+import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
+import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
+import 'package:daiv/module/help_center/presentation/screens/report_issue_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
@@ -44,6 +51,7 @@ import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
@@ -57,12 +65,9 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
+
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
-
-import '../../module/seva/presentation/screens/explore_temple.dart';
-import '../../module/seva/presentation/screens/selectprasad_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -71,6 +76,7 @@ final router = GoRouter(
       path: Routes.root,
       builder: (context, state) =>  const SevaLandingScreen(),
  
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -78,7 +84,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.quizScreen,
-      builder: (context, state) => const QuizLandingPage(),
+      builder: (context, state) => const QuizScreen(),
     ),
     GoRoute(
       path: Routes.quizScreen,
@@ -247,7 +253,7 @@ final router = GoRouter(
       builder: (context, state) => const AddReelScreen(),
     ),
     GoRoute(
-      path: Routes.aboutBookScreen,
+      path: Routes.bookReadScreen,
       builder: (context, state) =>
           AboutBookScreen(args: state.extra as AboutBookScreenArgs),
     ),
@@ -314,5 +320,34 @@ final router = GoRouter(
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => ExploreTempleScreen()),
+      path: Routes.reelsLandingScreen,
+      builder: (context, state) => const ReelsLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.helpCenterScreen,
+      builder: (context, state) => const HelpCenterScreen(),
+    ),
+    GoRoute(
+      path: Routes.raisedIssueScreen,
+      builder: (context, state) => const RaisedIssueScreen(),
+    ),
+    GoRoute(
+      path: Routes.orderRelatedIssues,
+      builder: (context, state) => const OrderRelatedIssues(),
+    ),
+    GoRoute(
+      path: Routes.reportIssueScreen,
+      builder: (context, state) => const ReportIssueScreen(),
+    ),
+
+    GoRoute(
+        path: Routes.communityLandingPage,
+        builder: (context, state) => CommunityScreen()),
+    GoRoute(
+        path: Routes.communityDetailsScreen,
+        builder: (context, state) => const CommunityDetailsScreen()),
+    GoRoute(
+        path: Routes.communityInfo,
+        builder: (context, state) => const CommunityInfoScreen()),
   ],
 );
