@@ -1,4 +1,4 @@
-import '../../../../common_import.dart';
+import 'package:daiv/common_import.dart';
 
 class TextFieldStateNotifier extends ChangeNotifier {
   bool _isTextFieldActive = false;

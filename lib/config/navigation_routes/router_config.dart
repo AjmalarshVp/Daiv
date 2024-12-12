@@ -71,20 +71,13 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const ExploreTempleScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
     ),
-    GoRoute(
-      path: Routes.quizScreen,
-      builder: (context, state) => const QuizScreen(),
-    ),
-    GoRoute(
-      path: Routes.quizScreen,
-      builder: (context, state) => const GameLandingPage(),
-    ),
+
     GoRoute(
       path: Routes.jumbleLandingScreen,
       builder: (context, state) => const JumbleLandingScreen(),
@@ -165,18 +158,12 @@ final router = GoRouter(
       path: Routes.gameLandingPage,
       builder: (context, state) => const GameLandingPage(),
     ),
-    GoRoute(
-      path: Routes.jumbleLandingScreen,
-      builder: (context, state) => const JumbleLandingScreen(),
-    ),
+
     GoRoute(
       path: Routes.jumbleLevelScreen,
       builder: (context, state) => const JumbleLevelScreen(),
     ),
-    GoRoute(
-      path: Routes.jumbleGameScreen,
-      builder: (context, state) => const JumbleGameScreen(),
-    ),
+
     GoRoute(
       path: Routes.spinningScreen,
       builder: (context, state) => const BhagyaChakraSpinner(),
