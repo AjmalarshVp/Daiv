@@ -1,13 +1,15 @@
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_dropdown_widget.dart';
 
 import '../../../../common_import.dart';
 import '../../data/book_seva_dropdown.dart';
 import 'customexpandable_container.dart';
+import 'expansion_widget.dart';
 
 class BookSevaWidget extends StatefulWidget {
-
-
-  const BookSevaWidget({Key? key,}) : super(key: key);
+  const BookSevaWidget({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<BookSevaWidget> createState() => _BookSevaWidgetState();
@@ -17,9 +19,7 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
   List<DropdownOption?> _dropdownValues = [null, null, null];
   List<String> dropdownLabels = ['Donation', 'Prasadam', 'Seva'];
 
-
   final Map<String, List<DropdownOption>> dropdownOptions = {
-
     'Donation': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
@@ -39,34 +39,18 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
     ],
   };
 
-
-
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Image.asset(
-                "assets/png/Group 3.png",
-                width: 20,
-                height: 20,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Text(
-              "Book Your Desired Seva",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-          ],
+        Padding(
+          padding: EdgeInsets.only(left: 5, right: 10),
+          child: CommonSeeMoreListTile(
+            txt: 'Book Your Desired Seva',
+            isSeeMore: false,
+            onTap: () {},
+          ),
         ),
         const SizedBox(height: 20),
         ...List.generate(dropdownLabels.length, (index) {
@@ -81,14 +65,10 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
                 });
               },
               items: dropdownOptions[dropdownLabels[index]] ?? [],
-
             ),
           );
         }),
       ],
     );
   }
-
-
 }
-

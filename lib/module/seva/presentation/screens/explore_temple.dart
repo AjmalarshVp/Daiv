@@ -75,7 +75,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
               borderRadius: BorderRadius.circular(15),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 3),
               child: CommonElevatedButton(
                 label: 'Proceed',
                 bgColor: notifier.isTextFieldActive ? Color(0xFFAE6F29) : Colors.grey,
