@@ -193,8 +193,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
-              songs: state.extra as SongPLayerArguments,
-            )),
+          songs: state.extra as SongPLayerArguments,
+        )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
