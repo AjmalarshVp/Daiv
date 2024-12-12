@@ -179,42 +179,19 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
-            //   child: SizedBox(
-            //     // height: 3.25,
-            //     // width: 21.438,
-            //     height: 150,
-            //     child: GridView.builder(
-            //       shrinkWrap: true,
-            //       physics: const NeverScrollableScrollPhysics(),
-            //       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            //         crossAxisCount: 2,
-            //         mainAxisSpacing: 8.0,
-            //         crossAxisSpacing: 8.0,
-            //         childAspectRatio: 3 / 1,
-            //       ),
-            //       itemCount: categories.length,
-            //       itemBuilder: (context, index) {
-            //         final category = categories[index];
-            //         return CategoryCard(category: category);
-            //       },
-            //     ),
-            //   ),
-            // ),
+
             CategoryGrid(
               categories: categories,
               onCategorySelected: (categoryName) {
                 setState(() {
                   selectedCategoryName =
-                      categoryName; // Set selected category name
+                      categoryName;
                 });
               },
             ),
 
             // CreatePlaylistWidget
             if (selectedCategoryName != null) ...[
-              // Pass music data based on the selected category
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
@@ -231,7 +208,6 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
               ),
             ],
 
-            // Other widgets will be hidden if a category is selected
             if (selectedCategoryName == null) ...[
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 0.0),

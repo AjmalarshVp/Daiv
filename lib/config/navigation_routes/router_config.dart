@@ -59,6 +59,8 @@ import 'package:video_player/video_player.dart';
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
+import '../../module/seva/presentation/screens/explore_temple.dart';
+import '../../module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 final router = GoRouter(
@@ -66,7 +68,8 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ReelsLandingPage(),
+      builder: (context, state) =>  const ExploreTempleScreen(),
+ 
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

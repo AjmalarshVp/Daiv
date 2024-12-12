@@ -165,6 +165,10 @@ class SvgIcons {
   static String boxalphabet = "assets/svg/boxalphabet.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
+  static String selectedImage = "assets/svg/selected_image.svg";
+  static String unselectedImage = "assets/svg/unselected_image.svg";
+  static String dropdownexpand = "assets/svg/expand_dropdown.svg";
+  static String dropdowncollapse = "assets/svg/collapse_dropdown.svg";
   static String filterIcon = "assets/svg/filter_icon.svg";
   static String sortingIcon = "assets/svg/sorting_icon.svg";
   static String heart = "assets/svg/heart.svg";

@@ -4,9 +4,20 @@ import 'package:daiv/utils/size_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import 'module/seva/presentation/widgets/changenotifier.dart';
+import 'module/seva/presentation/widgets/seva_dropdown_widget.dart';
+import 'package:provider/provider.dart';
+
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  runApp(
+      MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => TextFieldStateNotifier()),
+          ],
+      child: const MyApp())
+  );
 }
 
 class MyApp extends StatelessWidget {
