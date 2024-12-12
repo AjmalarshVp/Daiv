@@ -29,6 +29,9 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
   bool _isTextFieldVisible = false;
   bool _isAddButton = true;
   bool _isAmountEntered = false;
+  bool _isDonateButtonClicked = false;
+
+  TextEditingController _amountController = TextEditingController();
 
   void _toggleVisibility() {
     setState(() {
@@ -37,9 +40,9 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
     });
   }
 
-  void _onAmountChanged(String value) {
-    context.read<TextFieldStateNotifier>().setTextFieldActive(value.isNotEmpty);
-  }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -127,45 +130,118 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
             ],
           ),
           if (_isTextFieldVisible)
-            Padding(
-              padding: const EdgeInsets.only(top: 8.0),
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: 'Amount',
-                  suffixIcon: ElevatedButton(
-                    onPressed: () {
 
-                    },
-                    style: ElevatedButton.styleFrom(
-                      elevation: 2,
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
 
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: TextField(
+              controller: _amountController,
+              decoration: InputDecoration(
+                hintText: 'Amount',
+                suffixIcon: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SizedBox(
+                    width: 150,
+                    child: ElevatedButton(
+                      // onPressed: _isAmountEntered
+                      //     ? _isDonateButtonClicked
+                      //     ? null
+                      //     : _onDonatePressed
+                      //     : null,
+                      onPressed: (){},
+                      style: ElevatedButton.styleFrom(
+                        elevation: 2,
+                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(
+                      color: _isAmountEntered
+                      ? Color(0xFFAE6F29)
+                          : Color(0xFF1E1E1E00),
+                      width: 1.0,
+                        ),
+                      ),
+
+                      ),
+
+                      child: Text(
+                        'Donate',
+                        style: TextStyle(fontSize: 18, color: Colors.grey),
                       ),
                     ),
-                    child: Text(
-                      'Click',
-                      style: TextStyle(fontSize: 14, color: Colors.grey),
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Color(0xFF1E1E1E), width: 1.0),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Color(0xFF1E1E1E), width: 1.0),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Color(0xFF1E1E1E), width: 1.0),
                   ),
                 ),
-                keyboardType: TextInputType.number,
-                onChanged: _onAmountChanged,
+
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                ),
               ),
+              keyboardType: TextInputType.number,
+              onChanged: (value) {
+                setState(() {
+                  _isAmountEntered = value.isNotEmpty;
+                });
+              },
             ),
+          ),
+
+          // Padding(
+          //   padding: const EdgeInsets.only(top: 8.0),
+          //   child: TextField(
+          //     decoration: InputDecoration(
+          //       hintText: 'Amount',
+          //       suffixIcon: Padding(
+          //         padding: const EdgeInsets.all(8.0),
+          //         child: SizedBox(
+          //           width: 150,
+          //           child: UnicornOutlineButton(
+          //             strokeWidth: 2,
+          //             radius: 10,
+          //             gradient: const LinearGradient(colors: [
+          //               Color(0xffF2CF66),
+          //               Color(0xffFFEAAE),
+          //               Color(0xffCD9738),
+          //             ]),
+          //             child: const Text('Donate', style: TextStyle(fontSize: 18)),
+          //             onPressed: _isAmountEntered
+          //                 ? _isDonateButtonClicked
+          //                 ? null
+          //                 : _onDonatePressed
+          //                 : null,
+          //           ),
+          //         ),
+          //       ),
+          //       enabledBorder: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(12),
+          //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+          //       ),
+          //       focusedBorder: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(12),
+          //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+          //       ),
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(12),
+          //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+          //       ),
+          //     ),
+          //     keyboardType: TextInputType.number,
+          //     onChanged: (value) {
+          //       setState(() {
+          //         _isAmountEntered = value.isNotEmpty;
+          //       });
+          //     },
+          //   ),
+          // ),
+
         ],
       ),
     );

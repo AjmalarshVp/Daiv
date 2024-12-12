@@ -10,7 +10,6 @@ import '../widgets/seva_dropdown_widget.dart';
 import '../widgets/temple_details_widget.dart';
 import '../widgets/temple_widgets.dart';
 import 'explore_temple.dart';
-import 'package:provider/provider.dart';
 
 
 class ExploreTempleScreen extends StatefulWidget {
@@ -65,30 +64,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: Consumer<TextFieldStateNotifier>(
-        builder: (context, notifier, child) {
-          return Container(
-            height: 90,
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 3),
-              child: CommonElevatedButton(
-                label: 'Proceed',
-                bgColor: notifier.isTextFieldActive ? Color(0xFFAE6F29) : Colors.grey,
-                onPressed: notifier.isTextFieldActive
-                    ? () {
 
-                }
-                    : null,
-              ),
-            ),
-          );
-        },
-      ),
 
     );
 
