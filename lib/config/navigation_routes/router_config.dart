@@ -243,12 +243,12 @@ final router = GoRouter(
       builder: (context, state) => const AddReelScreen(),
     ),
     GoRoute(
-      path: Routes.bookReadScreen,
+      path: Routes.aboutBookScreen,
       builder: (context, state) =>
           AboutBookScreen(args: state.extra as AboutBookScreenArgs),
     ),
     GoRoute(
-      path: Routes.BookReadScreen,
+      path: Routes.bookReadScreen,
       builder: (context, state) =>
           BookReadScreen(args: state.extra as BookReadScreenArgs),
     ),

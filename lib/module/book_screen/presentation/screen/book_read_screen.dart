@@ -137,7 +137,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
         ),
         title: Text(
           widget.args.bookName,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
