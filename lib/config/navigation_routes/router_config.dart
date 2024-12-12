@@ -61,12 +61,14 @@ import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
+import '../../module/store_module/presentation/screen/store_screen.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ReelsLandingPage(),
+      builder: (context, state) => StoreLandingScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

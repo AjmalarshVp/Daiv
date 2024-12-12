@@ -91,6 +91,19 @@ class AssetsPath {
   static const tarotNumberCard = "assets/png/tarot_number_card.png";
   static const tarotOpenCard = "assets/png/tarot_open_card.png";
   static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
+  static const accesories = "assets/png/accesories.png";
+  static const Ganesha = "assets/png/Ganesha.png";
+  static const samagri = "assets/png/samagri.png";
+  static const idols = "assets/png/idols.png";
+  static const lordganesha = "assets/png/lordganesha.png";
+  static const pujabsket = "assets/png/pujabasket.png";
+  static const coconut = "assets/png/coconut.png";
+  static const kit = "assets/png/kit.png";
+  static const ganesha = "assets/png/ganesha.png";
+  static const kalash = "assets/png/kalash.png";
+
+
+
 }
 
 class GifPath {
