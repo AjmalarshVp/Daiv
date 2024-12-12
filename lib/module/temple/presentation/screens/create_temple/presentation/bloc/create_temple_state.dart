@@ -7,7 +7,24 @@ sealed class CreateTempleState extends Equatable {
 
 class CreateTempleInitial extends CreateTempleState {}
 
+class DeityUploadState extends CreateTempleState {
+  final bool uploaded;
+  DeityUploadState({required this.uploaded});
+}
+
 class PickedImageState extends CreateTempleState {
   final String imagePath;
   PickedImageState({required this.imagePath});
+}
+
+class GetDeityState extends CreateTempleState {
+  final List<Deity> allDeity;
+  GetDeityState({required this.allDeity});
+  @override
+  List<Object> get props => [allDeity];
+}
+
+class TempleConfigured extends CreateTempleState {
+  final bool isConfigured;
+  TempleConfigured({required this.isConfigured});
 }

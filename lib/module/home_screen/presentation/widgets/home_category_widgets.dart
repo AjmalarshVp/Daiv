@@ -2,7 +2,20 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
-  const HomeCategoryWidgets({super.key});
+  HomeCategoryWidgets({super.key});
+
+  final List<String> category = [
+    "Puja Essentials",
+    "Book Prasadam",
+    "Book Purohit",
+    "Anand Kshetra"
+  ];
+  final List<String> image = [
+    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
+    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",
+    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
+    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640"
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -12,15 +25,15 @@ class HomeCategoryWidgets extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
-        height: size.height * 0.22,
+        height: size.height * 0.21,
         child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 6,
-            mainAxisSpacing: 2,
-            childAspectRatio: 2.1,
+            mainAxisSpacing: 8,
+            childAspectRatio: 2.3,
           ),
           itemCount: 4,
           itemBuilder: (context, index) {
@@ -43,8 +56,9 @@ class HomeCategoryWidgets extends StatelessWidget {
                 child: Row(
                   children: [
                     Image.network(
-                      "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",
+                      image[index],
                       width: 50,
+                      height: 46,
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 10),
@@ -52,7 +66,8 @@ class HomeCategoryWidgets extends StatelessWidget {
                         height: 40,
                         width: 80,
                         child: Text(
-                          "Puja Essentials",
+                          category[index],
+                          textAlign: TextAlign.start,
                           style: theme
                               .extension<TextStyleThemeExtension>()
                               ?.medium16!

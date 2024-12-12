@@ -141,6 +141,14 @@ class SvgIcons {
   static String lockIcon = "assets/svg/lock_icon.svg";
   static String thumbIcon = "assets/svg/thumb_icon.svg";
   static String notificationIcon = "assets/svg/notification_icon.svg";
+  static String forwardIcon = "assets/svg/forward_button.svg";
+  static String backWardIcon = "assets/svg/backward_button.svg";
+  static String horizontalThreeDots = "assets/svg/three_dots_hor.svg";
+  static String repeatIcon = "assets/svg/repeate-music.svg";
+  static String shuffleIcon = "assets/svg/suffle_icon.svg";
+  static String pauseIcon = "assets/svg/pause_music_icon.svg";
+  static String forwardArrow = "assets/svg/forward_arrow.svg";
+  static String plusIcon = "assets/svg/plus_icon.svg";
   static String menuThreeDot = "assets/svg/three_dot_menu.svg";
   static String categoryIcon = "assets/svg/category_icon.svg";
   static String backIcon = "assets/svg/back_icon.svg";
@@ -174,4 +182,23 @@ class SvgIcons {
 
 
 
+  static String checkedIcon = "assets/svg/checked_icon.svg";
+  static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
+  static String locationIcon = "assets/svg/location.svg";
+  static String flashIcon = "assets/svg/flash_icon.svg";
+  static String camSwitch = "assets/svg/cam_switch.svg";
+  static String musicOutlinedIcon = "assets/svg/music.svg";
+  static String boxalphabet = "assets/svg/boxalphabet.svg";
+  static String calender = "assets/svg/calender.svg";
+  static String alphabet = "assets/svg/alphabet.svg";
+  static String filterIcon = "assets/svg/filter_icon.svg";
+  static String sortingIcon = "assets/svg/sorting_icon.svg";
+  static String heart = "assets/svg/heart.svg";
+  static String musicQueueIcon = "assets/svg/queue.svg";
+  static String location_icon = "assets/svg/location_icon.svg";
+  static String cart_icon = "assets/svg/cart_icon.svg";
+  static String filter_icon = "assets/svg/filter_icon.svg";
+  static String sort_icon = "assets/svg/sort_icon.svg";
+  static String back_arrow = "assets/svg/back_arrow.svg";
+  static String deleteIcon = "assets/svg/delete_icon.svg";
 }

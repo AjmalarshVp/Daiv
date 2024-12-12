@@ -316,7 +316,7 @@ class _CustomScaffoldState extends State<CustomScaffold> {
       extendBody: widget.extendBody,
       extendBodyBehindAppBar: widget.extendBodyBehindAppBar,
       drawerScrimColor: widget.drawerScrimColor,
-      backgroundColor: widget.backgroundColor,
+      backgroundColor: widget.backgroundColor ?? Colors.white,
       drawerEdgeDragWidth: widget.drawerEdgeDragWidth,
       drawerEnableOpenDragGesture: widget.drawerEnableOpenDragGesture,
       endDrawerEnableOpenDragGesture: widget.endDrawerEnableOpenDragGesture,
