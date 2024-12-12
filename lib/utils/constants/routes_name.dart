@@ -55,4 +55,8 @@ class Routes {
   static const raisedIssueScreen = '/raisedIssueScreen';
   static const orderRelatedIssues = '/orderRelatedIssues';
   static const reportIssueScreen = '/reportIssueScreen';
+  static const communityLandingPage = '/communityLandingPage';
+  static const communityDetailsScreen = '/communityDetailsScreen';
+  static const communityInfo = '/communityInfo';
+  static const profileScreen = '/profileScreen';
 }

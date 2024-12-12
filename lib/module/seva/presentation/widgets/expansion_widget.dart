@@ -34,7 +34,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isExpanded
-                  ? Colors.white
+                  ?  Colors.grey.shade200
                   // Theme.of(context).primaryColor // Border when expanded
                   : Colors.grey.shade200,
               // const Color(0xff141317), // Border when collapsed
