@@ -96,10 +96,12 @@ class SvgIcons {
   static String favIcon = "assets/svg/favIcon.svg";
   static String starIcon = "assets/svg/star_iocnsvg.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
+  static String rightArrowIcon = "assets/svg/right_arrow_icon.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
   static String searchIcon = "assets/svg/search_icon.svg";
   static String galleryIcon = "assets/svg/gallery_icon.svg";
+  static String thankYouIcon = "assets/svg/thank_you.svg";
   static String editIcon = "assets/svg/edit_icon.svg";
   static String musicIcon = "assets/svg/music_icon.svg";
   static String speakerIcon = "assets/svg/speaker_icon.svg";
