@@ -168,7 +168,7 @@ class SevaCategoryWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-       5.hGap,
+          5.hGap,
           Text(
             title,
             style: Theme.of(context)
@@ -185,9 +185,13 @@ class SevaCategoryWidget extends StatelessWidget {
 class CommonSeeMoreListTile extends StatelessWidget {
   final String txt;
   final bool? isSeeMore;
+  final void Function()? onTap;
 
   const CommonSeeMoreListTile(
-      {super.key, required this.txt, this.isSeeMore = false});
+      {super.key,
+      required this.txt,
+      this.isSeeMore = false,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +207,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             )),
         8.wGap,
         Padding(
-          padding: const EdgeInsets.only(bottom:8),
+          padding: const EdgeInsets.only(bottom: 8),
           child: Text(
             txt,
             style: theme
@@ -214,15 +218,18 @@ class CommonSeeMoreListTile extends StatelessWidget {
         ),
         const Spacer(),
         if (isSeeMore!)
-          Text(
-            "See More",
-            style: theme
-                .extension<TextStyleThemeExtension>()
-                ?.medium13!
-                .copyWith(
-                    color: Color(0xff8C5E26),
-                    decoration: TextDecoration.underline,
-                    decorationColor: Color(0xff8C5E26)),
+          GestureDetector(
+            onTap: onTap,
+            child: Text(
+              "See More",
+              style: theme
+                  .extension<TextStyleThemeExtension>()
+                  ?.medium13!
+                  .copyWith(
+                      color: Color(0xff8C5E26),
+                      decoration: TextDecoration.underline,
+                      decorationColor: Color(0xff8C5E26)),
+            ),
           ),
       ],
     );
