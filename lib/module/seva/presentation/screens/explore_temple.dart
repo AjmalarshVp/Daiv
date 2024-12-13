@@ -1,4 +1,5 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/presentation/screens/donation_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,6 +38,9 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
       reviewCount: 2900,
     ),
   ];
+  double totalAmount = 3600.0;
+  int itemCount = 3;
+  bool isExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +65,6 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                 padding: EdgeInsets.all(16.0),
                 child: BookSevaWidget(),
               ),
-
             ],
           ),
         ),
@@ -73,26 +76,87 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
             List<Map<String, int>> donationList =
                 state is ProceedButtonState ? state.donationList : [];
             return donationList.isNotEmpty
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Container(
-                        height: 90,
-                        width: MediaQuery.of(context).size.width / 2,
-                        color: Colors.red,
-                        child: ListView.builder(itemBuilder: (context, index) => Column(children: [
-                          Text(donationList[index].values.toString()),
-                          Text(donationList[index].keys.toString()),
-                        ],),)
+                ? Container(
+                    height: 100.0,
+                    color: Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 6.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Text(
+                                    '₹ ${amount}',
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  // SizedBox(width: 8),
+                                  GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        isExpanded = !isExpanded;
+                                      });
+                                    },
+                                    child: Icon(
+                                      isExpanded
+                                          ? Icons.keyboard_arrow_up
+                                          : Icons.keyboard_arrow_down,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                '${donationList.length} Items',
+                                style:
+                                    TextStyle(fontSize: 12, color: Colors.grey),
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: CommonElevatedButton(
+                              label: 'Proceed',
+                              color: Colors.white,
+                              width: 200,
+                              height: 55,
+                            ),
+                          ),
+                        ],
                       ),
-                      CommonElevatedButton(
-                        width: MediaQuery.of(context).size.width / 2,
-                        label: "Proceed",
-                        bgColor: const Color(0xFFAE6F29),
-                        onPressed: () {},
-                      )
-                    ],
+                    ),
                   )
+                //
+                // Row(
+                //         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                //         children: [
+                //           Container(
+                //             height: 90,
+                //             width: MediaQuery.of(context).size.width / 2,
+                //             color: Colors.red,
+                //             child: ListView.builder(itemBuilder: (context, index) => Column(children: [
+                //               Text(donationList[index].values.toString()),
+                //               Text(donationList[index].keys.toString()),
+                //             ],),)
+                //           ),
+                //           CommonElevatedButton(
+                //             width: MediaQuery.of(context).size.width / 2,
+                //             label: "Proceed",
+                //             bgColor: const Color(0xFFAE6F29),
+                //             onPressed: () {},
+                //           )
+                //         ],
+                //       )
                 : Container(
                     height: 90,
                     padding: const EdgeInsets.symmetric(vertical: 10),
