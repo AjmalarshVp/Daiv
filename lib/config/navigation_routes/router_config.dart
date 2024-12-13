@@ -73,7 +73,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const ExploreTempleScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -194,8 +194,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
-          songs: state.extra as SongPLayerArguments,
-        )),
+              songs: state.extra as SongPLayerArguments,
+            )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
