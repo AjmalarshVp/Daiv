@@ -1,12 +1,15 @@
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
-class PanchangDropdownWidget extends StatelessWidget {
-  final List<String> items;  // List of items to display in the dropdown
-  final String? selectedItem; // Selected item
-  final Function(String?)? onChanged; // Callback when a new item is selected
-  final String label;  // Label to display for the dropdown
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
 
-  const PanchangDropdownWidget({
+class PanchangDropdownWidget extends StatelessWidget {
+  final List<String> items;
+  final String? selectedItem;
+  final Function(String?)? onChanged;
+  final String label;
+  PanchangDropdownWidget({
     super.key,
     required this.items,
     this.selectedItem,
@@ -16,23 +19,24 @@ class PanchangDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
+        TextWidget(
+          textContent: label,
+          tStyle: style.bold16!.copyWith(
             color: Colors.black,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
           ),
         ),
-        SizedBox(height: 8),  // Space between label and dropdown
+        8.hGap,
         Container(
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),  // Border color
-            borderRadius: BorderRadius.circular(8), // Rounded corners
+            border: Border.all(color: Colors.grey),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: DropdownButton<String>(
             value: selectedItem,
@@ -45,7 +49,7 @@ class PanchangDropdownWidget extends StatelessWidget {
                 child: Text(item),
               );
             }).toList(),
-            underline: SizedBox(),  // Remove default underline
+            underline: SizedBox(),
           ),
         ),
       ],

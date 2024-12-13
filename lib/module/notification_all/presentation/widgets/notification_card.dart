@@ -62,9 +62,11 @@ class NotificationCardS extends StatelessWidget {
               // ),
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Use AssetsPath for the image
 
@@ -75,27 +77,33 @@ class NotificationCardS extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
+                    10.hGap,
                     TextWidget(
                       textContent: "Time stamp",
                       tStyle: style.regular11!.copyWith(
                         color: Colors.grey.shade500,
                       ),
                     ),
+                    15.hGap,
+            Text(
+              "Description: You and your partner will have a great day as the moon's position is right below the numon stars",
+              style: style.regular11!.copyWith(color: Colors.black),
+              textAlign: TextAlign.start,
+              softWrap: true,
+              maxLines: null,
+              overflow: TextOverflow.visible,
+            ),
 
-                    TextWidget(
-                      textContent: "Descrapation",
-                      tStyle: style.regular11!.copyWith(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+
+
+                    15.hGap,
 
                     TextButton(
                       onPressed: () {},
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero, // Remove default padding
-                        alignment: Alignment.centerLeft, // Align text to the left
+                        alignment:
+                            Alignment.centerLeft, // Align text to the left
                       ),
                       child: Container(
                         decoration: const BoxDecoration(
@@ -106,18 +114,21 @@ class NotificationCardS extends StatelessWidget {
                             ),
                           ),
                         ),
-                        padding: const EdgeInsets.only(bottom: 2), // Space between text and underline
-                        child: Text(
-                          'Text Button',
-                          style: style.bold18!.copyWith(
-                            color: Color(0xffAE6F29),
-                          ),
+                        padding: const EdgeInsets.only(
+                            bottom: 2), // Space between text and underline
+                        child: TextWidget(
+                          textContent: "Text Button",
+                          tStyle: style.regular14!.copyWith(
+                              color: Color(0xffAE6F29),
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
-
                   ],
                 ),
+
+                20.wGap,
+
                 Image.asset(
                   AssetsPath.mudraTopCoin, // Reference AssetsPath constant
                   height: 100,

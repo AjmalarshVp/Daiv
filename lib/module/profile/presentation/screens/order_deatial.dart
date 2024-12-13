@@ -1,7 +1,6 @@
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -16,7 +15,6 @@ class PoojaDetailsPage extends StatefulWidget {
   final String poojariName;
   final String orderid;
   final String item;
-
   final String poojaName;
   final String experience;
   final String rating;
@@ -39,7 +37,6 @@ class PoojaDetailsPage extends StatefulWidget {
   @override
   _PoojaDetailsPageState createState() => _PoojaDetailsPageState();
 
-  // Constructor to accept data
   PoojaDetailsPage({
     required this.statusDetails,
     required this.item,
@@ -69,7 +66,6 @@ class PoojaDetailsPage extends StatefulWidget {
 class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
   @override
   Widget build(BuildContext context) {
-    // Printing values using widget.<parameterName>
     print("Pooja Name: ${widget.poojaName}");
     print("Poojari Name: ${widget.poojariName}");
     print("Order ID: ${widget.orderid}");
@@ -135,31 +131,20 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           borderRadius: BorderRadius.circular(
                               12), // Ensure the image is clipped to the radius
                           child: Image.asset(
-                            AssetsPath.pujari, // Reference AssetsPath constant
+                            AssetsPath.pujari,
                             height: 250,
                             width: 500,
                             fit: BoxFit.fill,
                           ),
                         ),
                       ),
-
                     if (widget.typeofOrder == 'Seva') 20.hGap,
-
                     if (widget.typeofOrder == 'Seva')
                       TextWidget(
                         textContent: widget.poojaName,
-                        tStyle: style.bold18!.copyWith(
-                            // color: Colors.grey.shade500,
-                            ),
+                        tStyle: style.bold18!.copyWith(),
                       ),
                     if (widget.typeofOrder == 'Seva') 10.hGap,
-
-                    // TextWidget(
-                    //   textContent:widget.poojabio,
-                    //   tStyle: style.bold10!.copyWith(
-                    //     color: Colors.grey.shade500,
-                    //   ),),
-
                     if (widget.typeofOrder != 'Seva')
                       Row(
                         children: [
@@ -215,7 +200,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         ],
                       ),
                     15.hGap,
-
                     RichText(
                       text: TextSpan(
                         text: 'Date : ', // Heading text
@@ -261,24 +245,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         ],
                       ),
                     ),
-
-                    // if (widget.status != 'Cancelled')
-                    //   TextWidget(
-                    //     textContent:'Payment Successful',
-                    //     tStyle: style.regular15!.copyWith(
-                    //       color: Colors.red,
-                    //     ),
-                    //   ),
-                    // if (widget.status != 'Cancelled' && widget.item != 'Booked Poojari')
-                    //   TextWidget(
-                    //     textContent: 'Payment Successful',
-                    //     tStyle: style.bold14!.copyWith(
-                    //       color: Colors.black,
-                    //     ),
-                    //   ),
-
                     20.hGap,
-
                     if (widget.status == 'Cancelled')
                       TextWidget(
                         textContent: 'Item Cancelled - Refund Successful',
@@ -323,7 +290,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ),
                             ),
                           ),
-                          SizedBox(width: 10), // Spacing between the containers
+                          10.wGap,
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
@@ -359,7 +326,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           ),
                         ],
                       ),
-
                     if (widget.status != 'Cancelled')
                       TextWidget(
                         textContent: 'Puja Purpose',
@@ -367,11 +333,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-
                     10.hGap,
-
-                    // if (widget.status == 'Cancelled')
-
                     if (widget.status != 'Cancelled')
                       Container(
                         height: 50,
@@ -409,7 +371,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           ),
                         ),
                       ),
-
                     10.hGap,
                     if (widget.status != 'Cancelled')
                       TextWidget(
@@ -426,7 +387,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-
                     if (widget.status != 'Cancelled')
                       Container(
                         height: 50,
@@ -453,11 +413,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ],
                             )),
                       ),
-
-                    // if (!(widget.status == 'Cancelled' || widget.item == 'Booked Poojari'))
-
-                    // if (widget.status != 'Cancelled' && widget.categories != 'Booked Poojari '  )
-                    // if (!(widget.status != 'Cancelled' || widget.item == 'Booked Poojari'  || widget.status == ''))
                     if (!(widget.status != 'Cancelled' &&
                             widget.item == 'Booked Poojari' ||
                         widget.status == 'Cancelled' ||
@@ -478,27 +433,22 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                             bool hasDate = detail['date'] != null &&
                                 detail['date']!.isNotEmpty;
                             return Step(
-                              title: Text(
-                                detail['status']!,
-                                style: TextStyle(
+                              title: TextWidget(
+                                textContent: detail['status']!,
+                                tStyle: style.bold16!.copyWith(
+                                  color: hasDate ? Colors.black : Colors.grey,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                  color: hasDate
-                                      ? Colors.black
-                                      : Colors.grey, // Gray if no date
                                 ),
                               ),
-                              subtitle: Text(
-                                hasDate
-                                    ? detail['date']!
-                                    : "", // Show date if available
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: hasDate
-                                      ? Colors.black
-                                      : Colors.grey, // Gray if no date
+
+                              subtitle: TextWidget(
+                                textContent: hasDate ? detail['date']! : "",
+                                tStyle: style.lightGrey10!.copyWith(
+                                  color: hasDate ? Colors.grey : Colors.grey,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
+
                               content: SizedBox
                                   .shrink(), // No additional content for each step
                               isActive:
@@ -512,7 +462,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           }).toList(),
                         ),
                       ),
-
                     if (widget.typeofOrder == 'Seva')
                       TextWidget(
                         textContent: 'Seva Deatils',
@@ -520,9 +469,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-
                     10.hGap,
-
                     if (widget.typeofOrder != 'Seva')
                       TextWidget(
                         textContent: 'Location',
@@ -530,7 +477,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-
                     Container(
                       height: 70,
                       decoration: BoxDecoration(
@@ -566,7 +512,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         ),
                       ),
                     ),
-
                     20.hGap,
                     if (widget.status != 'Cancelled')
                       Row(
@@ -604,7 +549,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ),
                             ),
                           ),
-                          SizedBox(width: 10), // Spacing between the containers
+                          10.wGap,
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
@@ -640,7 +585,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           ),
                         ],
                       ),
-
                     20.hGap,
                     TextWidget(
                       textContent: 'Billing ',
@@ -648,9 +592,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         color: Colors.black,
                       ),
                     ),
-
                     20.hGap,
-
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -756,7 +698,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 ))),
                       ),
                     ),
-
                     20.hGap,
                     CommonElevatedButton(
                       label: 'Download Receipt',
@@ -764,7 +705,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         color: Colors.white,
                       ),
                     ),
-
                     20.hGap,
                   ],
                 ),

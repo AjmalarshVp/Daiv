@@ -1,6 +1,9 @@
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
+
 class FollowingCards extends StatelessWidget {
   final String imagePath; // Full image path (e.g., 'assets/images/profile.jpg')
   final String name; // Profile name
@@ -18,6 +21,7 @@ class FollowingCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
 
     return Container(
       // margin: const EdgeInsets.all(10.0),
@@ -39,14 +43,14 @@ class FollowingCards extends StatelessWidget {
                 radius: 25,
                 backgroundImage: AssetImage(imagePath),
                 onBackgroundImageError: (_, __) =>
-                const Icon(Icons.error), // Fallback for image errors
+                    const Icon(Icons.error), // Fallback for image errors
               ),
               20.wGap,
               // Name
-              Text(
-                name,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
+
+              TextWidget(
+                textContent: name,
+                tStyle: style.bold16!.copyWith(
                   color: Colors.black,
                 ),
               ),
@@ -54,42 +58,46 @@ class FollowingCards extends StatelessWidget {
           ),
           // Follow/Unfollow Button
           Container(
-            width: 140,
-height: 50,
-          decoration: BoxDecoration(
-          gradient: status == 'Follow'
-          ? const LinearGradient(
-          colors: [Color(0xffCD9738),Color(0xffCD9738),Color(0xffCD9738),   Color(0xff141317)], // Gradient background
-          )
-              : null, // No gradient for Unfollow
-          borderRadius: BorderRadius.circular(8),
-          ),
-          child: ElevatedButton(
-          onPressed: onButtonPressed,
-          style: ElevatedButton.styleFrom(
-          backgroundColor: status == 'Follow'
-          ? Colors.transparent // Transparent for the gradient
-              : Colors.white, // White for Unfollow
-          shadowColor: Colors.transparent, // No shadow
-          shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: status == 'Follow'
-    ? BorderSide.none // No border for Follow
-        : const BorderSide(
-    color: Color(0xffCD9738), // Border color for Unfollow
-    width: 2.0,
-    ),
-    ),
-    ),
-    child: Text(
-    status == 'Follow' ? 'Follow' : 'Unfollow',
-    style: theme.textTheme.bodyLarge?.copyWith(
-    // fontWeight: FontWeight.bold,
-    color: status == 'Follow' ? Colors.white : Colors.black,
-    ),
-    ),
-    ),
-    )
+              width: 140,
+              height: 50,
+              decoration: BoxDecoration(
+                gradient: status == 'Follow'
+                    ? const LinearGradient(
+                        colors: [
+                          Color(0xffCD9738),
+                          Color(0xffCD9738),
+                          Color(0xffCD9738),
+                          Color(0xff141317)
+                        ], // Gradient background
+                      )
+                    : null, // No gradient for Unfollow
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: ElevatedButton(
+                  onPressed: onButtonPressed,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: status == 'Follow'
+                        ? Colors.transparent // Transparent for the gradient
+                        : Colors.white, // White for Unfollow
+                    shadowColor: Colors.transparent, // No shadow
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: status == 'Follow'
+                          ? BorderSide.none // No border for Follow
+                          : const BorderSide(
+                              color: Color(
+                                  0xffCD9738), // Border color for Unfollow
+                              width: 2.0,
+                            ),
+                    ),
+                  ),
+                  child: TextWidget(
+                    textContent: status == 'Follow' ? 'Follow' : 'Unfollow',
+                    tStyle: style.medium14!.copyWith(
+                      color: status == 'Follow' ? Colors.white : Colors.black,
+// White text for 'Follow', black for 'Remove'
+                    ),
+                  )))
         ],
       ),
     );
