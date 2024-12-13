@@ -19,6 +19,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
@@ -53,7 +54,6 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -77,7 +77,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -198,8 +198,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
-          songs: state.extra as SongPLayerArguments,
-        )),
+              songs: state.extra as SongPLayerArguments,
+            )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
@@ -348,5 +348,9 @@ final router = GoRouter(
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => const ExploreTempleScreen()),
+    GoRoute(
+      path: Routes.globalSearchScreen,
+      builder: (context, state) => const GlobalSearchScreen(),
+    ),
   ],
 );

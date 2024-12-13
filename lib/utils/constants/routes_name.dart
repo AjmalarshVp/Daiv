@@ -60,4 +60,5 @@ class Routes {
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
   static const profileScreen = '/profileScreen';
+  static const globalSearchScreen = '/globalSearchScreen';
 }
