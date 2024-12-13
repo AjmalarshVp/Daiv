@@ -3,6 +3,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 
 import '../../../../common_import.dart';
 import '../../data/book_seva_dropdown.dart';
+import 'explore_seva_widget.dart';
 
 class CustomExpandableContainer extends StatefulWidget {
   final String label;
@@ -52,8 +53,6 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
-        height: _isExpanded ? expandedHeight : collapsedHeight,
-        width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           border: Border.all(
@@ -62,15 +61,14 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
           ),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Container(
-          // color: Colors.red,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            // crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 50,
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-           crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
                     _selectedValue != null
@@ -84,37 +82,45 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                   ),
                   CustomSvgIcons(
                     icon: _isExpanded
-                        ? SvgIcons.dropdownexpand
-                        : SvgIcons.dropdowncollapse,
+                        ? SvgIcons.dropdowncollapse
+                        : SvgIcons.dropdownexpand,
                     height: 9,
                     width: 9,
                   ),
                 ],
               ),
-              if (_isExpanded)
-              SizedBox(height: 20,),
-              if (_isExpanded)
-
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: widget.items.length,
-                    itemBuilder: (context, index) {
-                      final option = widget.items[index];
-                      return SevaDropdownWidget(
-                        option: option,
-                        onAddPressed: () {
-                          setState(() {
-                            _selectedValue = option;
-                            _isExpanded = false;
-                            widget.onChanged(_selectedValue);
-                          });
-                        },
-                      );
-                    },
-                  ),
-                ),
+            ),
+            if (_isExpanded) ...[
+              const SizedBox(height: 20),
+              widget.label == "Seva"
+                  ? ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true, // Allow ListView to adjust its height
+                      itemCount: widget.items.length,
+                      itemBuilder: (context, index) {
+                        return const TempleExploreSevaWidget();
+                      },
+                    )
+                  : ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: widget.items.length,
+                      itemBuilder: (context, index) {
+                        final option = widget.items[index];
+                        return SevaDropdownWidget(
+                          option: option,
+                          onAddPressed: () {
+                            setState(() {
+                              _selectedValue = option;
+                              _isExpanded = false;
+                              widget.onChanged(_selectedValue);
+                            });
+                          },
+                        );
+                      },
+                    ),
             ],
-          ),
+          ],
         ),
       ),
     );

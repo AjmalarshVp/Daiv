@@ -37,6 +37,20 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         minAmount: '800',
       ),
     ],
+    "Prasadam":[
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Anna Daanam',
+        minAmount: '800',
+      ),
+    ],
+    "Seva":[
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Anna Daanam',
+        minAmount: '800',
+      ),
+    ],
   };
 
   @override
