@@ -67,22 +67,27 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
           ),
         ),
         const SizedBox(height: 20),
-        ...List.generate(dropdownLabels.length, (index) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 24.0),
-            child: CustomExpandableContainer(
-              label: dropdownLabels[index],
-              initialValue: _dropdownValues[index],
-              onChanged: (DropdownOption? newValue) {
-                setState(() {
-                  _dropdownValues[index] = newValue;
-                });
-              },
-              items: dropdownOptions[dropdownLabels[index]] ?? [],
-            ),
-          );
-        }),
+        _buildDropdownContainer('Donation', DropdownWidgetType.DonationDropDowm),
+        _buildDropdownContainer('Prasadam', DropdownWidgetType.PrasadamDropdown),
+        _buildDropdownContainer('Seva', DropdownWidgetType.SevaDropdown),
       ],
+    );
+  }
+
+  Widget _buildDropdownContainer(String label, DropdownWidgetType dropdownType) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 24.0),
+      child: CustomExpandableContainer(
+        label: label,
+        initialValue: _dropdownValues[dropdownLabels.indexOf(label)],
+        onChanged: (DropdownOption? newValue) {
+          setState(() {
+            _dropdownValues[dropdownLabels.indexOf(label)] = newValue;
+          });
+        },
+        items: dropdownOptions[label] ?? [],
+        dropdownType: dropdownType,
+      ),
     );
   }
 }
