@@ -37,6 +37,30 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         minAmount: '800',
       ),
     ],
+    'Prasadam': [
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Prasadam 1',
+        minAmount: '500',
+      ),
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Prasadam 2',
+        minAmount: '1000',
+      ),
+    ],
+    'Seva': [
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Seva 1',
+        minAmount: '1500',
+      ),
+      DropdownOption(
+        image: 'assets/png/annadaan.png',
+        title: 'Seva 2',
+        minAmount: '2000',
+      ),
+    ],
   };
 
   @override
@@ -53,22 +77,27 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
           ),
         ),
         const SizedBox(height: 20),
-        ...List.generate(dropdownLabels.length, (index) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 24.0),
-            child: CustomExpandableContainer(
-              label: dropdownLabels[index],
-              initialValue: _dropdownValues[index],
-              onChanged: (DropdownOption? newValue) {
-                setState(() {
-                  _dropdownValues[index] = newValue;
-                });
-              },
-              items: dropdownOptions[dropdownLabels[index]] ?? [],
-            ),
-          );
-        }),
+        _buildDropdownContainer('Donation', DropdownWidgetType.SevaDropdown),
+        _buildDropdownContainer('Prasadam', DropdownWidgetType.PrasadamDropdown),
+        _buildDropdownContainer('Seva', DropdownWidgetType.SevaDropdown),
       ],
+    );
+  }
+
+  Widget _buildDropdownContainer(String label, DropdownWidgetType dropdownType) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 24.0),
+      child: CustomExpandableContainer(
+        label: label,
+        initialValue: _dropdownValues[dropdownLabels.indexOf(label)],
+        onChanged: (DropdownOption? newValue) {
+          setState(() {
+            _dropdownValues[dropdownLabels.indexOf(label)] = newValue;
+          });
+        },
+        items: dropdownOptions[label] ?? [],
+        dropdownType: dropdownType,
+      ),
     );
   }
 }

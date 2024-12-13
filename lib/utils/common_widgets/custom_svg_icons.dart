@@ -181,4 +181,6 @@ class SvgIcons {
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
+  static String box = "assets/svg/box.svg";
+
 }

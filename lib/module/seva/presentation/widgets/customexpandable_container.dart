@@ -1,25 +1,34 @@
 import 'package:daiv/module/seva/presentation/widgets/seva_dropdown_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:daiv/module/seva/presentation/widgets/prasadam_dropdown_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-
 import '../../../../common_import.dart';
 import '../../data/book_seva_dropdown.dart';
+import 'delivery_widget.dart';
 
 class CustomExpandableContainer extends StatefulWidget {
   final String label;
   final DropdownOption? initialValue;
   final ValueChanged<DropdownOption?> onChanged;
   final List<DropdownOption> items;
+  final DropdownWidgetType dropdownType;
 
   const CustomExpandableContainer({
     required this.label,
     required this.initialValue,
     required this.onChanged,
     required this.items,
+    required this.dropdownType,
   });
 
   @override
   State<CustomExpandableContainer> createState() =>
       _CustomExpandableContainerState();
+}
+
+enum DropdownWidgetType {
+  SevaDropdown,
+  PrasadamDropdown,
 }
 
 class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
@@ -35,8 +44,8 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
   @override
   Widget build(BuildContext context) {
     const double collapsedHeight = 56.0;
-    const double optionHeight = 80.0;
-    const int maxVisibleOptions = 4;
+    const double optionHeight = 89.0;
+    const int maxVisibleOptions = 10;
 
     double expandedHeight = (widget.items.length * optionHeight).clamp(
       optionHeight,
@@ -62,59 +71,81 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
           ),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Container(
-          // color: Colors.red,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            // crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-           crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    _selectedValue != null
-                        ? _selectedValue!.title
-                        : widget.label,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Color(0xFF363B4B),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  CustomSvgIcons(
-                    icon: _isExpanded
-                        ? SvgIcons.dropdownexpand
-                        : SvgIcons.dropdowncollapse,
-                    height: 9,
-                    width: 9,
-                  ),
-                ],
-              ),
-              if (_isExpanded)
-              SizedBox(height: 20,),
-              if (_isExpanded)
-
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: widget.items.length,
-                    itemBuilder: (context, index) {
-                      final option = widget.items[index];
-                      return SevaDropdownWidget(
-                        option: option,
-                        onAddPressed: () {
-                          setState(() {
-                            _selectedValue = option;
-                            _isExpanded = false;
-                            widget.onChanged(_selectedValue);
-                          });
-                        },
-                      );
-                    },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  _selectedValue != null
+                      ? _selectedValue!.title
+                      : widget.label,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF363B4B),
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-            ],
-          ),
+                CustomSvgIcons(
+                  icon: _isExpanded
+                      ? SvgIcons.dropdownexpand
+                      : SvgIcons.dropdowncollapse,
+                  height: 9,
+                  width: 9,
+                ),
+              ],
+            ),
+
+            if (_isExpanded)
+              SizedBox(height: 20),
+            if (_isExpanded)
+              Expanded(
+                child: ListView(
+                  children: [
+                    if (widget.dropdownType == DropdownWidgetType.PrasadamDropdown)
+                      PincodeDeliveryWidget(),
+                    ListView.builder(
+                      itemCount: widget.items.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        final option = widget.items[index];
+                        Widget dropdownWidget;
+                        switch (widget.dropdownType) {
+                          case DropdownWidgetType.SevaDropdown:
+                            dropdownWidget = SevaDropdownWidget(
+                              option: option,
+                              onAddPressed: () {
+                                setState(() {
+                                  _selectedValue = option;
+                                  _isExpanded = false;
+                                  widget.onChanged(_selectedValue);
+                                });
+                              },
+                            );
+                            break;
+                          case DropdownWidgetType.PrasadamDropdown:
+                            dropdownWidget = PrasadamDropdownWidget(
+                              option: option,
+                              onAddPressed: () {
+                                setState(() {
+                                  _selectedValue = option;
+                                  _isExpanded = false;
+                                  widget.onChanged(_selectedValue);
+                                });
+                              },
+                            );
+                            break;
+                        }
+                        return dropdownWidget;
+                      },
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
     );
