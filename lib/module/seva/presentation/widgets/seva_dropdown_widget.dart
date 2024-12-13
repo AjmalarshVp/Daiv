@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/donation_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common_import.dart';
@@ -20,14 +20,15 @@ class SevaDropdownWidget extends StatefulWidget {
   _SevaDropdownWidgetState createState() => _SevaDropdownWidgetState();
 }
 
+bool buttonValue = false;
+
 class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
   bool _isTextFieldVisible = false;
   bool _isAddButton = true;
-  bool _isAmountEntered = false;
-  bool _isDonateButtonClicked = false;
+
   late SevaBloc _bloc;
 
-  TextEditingController _amountController = TextEditingController();
+  final TextEditingController _amountController = TextEditingController();
 
   void _toggleVisibility() {
     setState(() {
@@ -41,8 +42,6 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
     _bloc = SevaBloc();
     super.initState();
   }
-
-  bool buttonValue = false;
 
   @override
   Widget build(BuildContext context) {
@@ -76,16 +75,6 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
                   ],
                 ),
                 const Spacer(),
-                // CommonElevatedButton(
-                //   label: _isAddButton ? 'Add' : 'Remove',
-                //   bgColor: Colors.white,
-                //   borderRadius: BorderRadius.circular(8),
-                //   width: 117,
-                //   height: 32,
-                //   color: Color(0xFFF2CF66),
-                //   onPressed: _toggleVisibility,
-                // ),
-
                 Container(
                   decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -141,48 +130,38 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
                       child: SizedBox(
                         width: 150,
                         child: BlocListener<SevaBloc, SevaState>(
-                          listener: (context, state) {
-                            print(".......state........$state");
-                          },
+                          listener: (context, state) {},
                           child: BlocBuilder<SevaBloc, SevaState>(
                             builder: (context, state) {
                               if (state is ChangeButtonState) {
                                 buttonValue = state.isChange;
                               }
-                              // bool buttonValue = state is ChangeButtonState
-                              //     ? state.isChange
-                              //     : false;
-                              print(buttonValue);
+
                               return ElevatedButton(
-                                // onPressed: _isAmountEntered
-                                //     ? _isDonateButtonClicked
-                                //     ? null
-                                //     : _onDonatePressed
-                                //     : null,
                                 onPressed: () {
-                                  print(".........button");
                                   _bloc.add(ProceedButton(
                                       isChange: true,
-                                      amount: _amountController.text));
-                                  // context.read<SevaBloc>()
-                                  //   ..add(ProceedButton(isChange: true));
+                                      amount: _amountController.text,
+                                      donationModel:
+                                          DonationModel(donationValue: {
+                                        widget.option.title: int.tryParse(
+                                                _amountController.text) ??
+                                            0,
+                                      })));
                                 },
                                 style: ElevatedButton.styleFrom(
                                   elevation: 2,
-                                  padding: EdgeInsets.symmetric(
+                                  padding: const EdgeInsets.symmetric(
                                       horizontal: 12, vertical: 8),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
-                                    side: BorderSide(
-                                      color: buttonValue
-                                          ? Color(0xFFAE6F29)
-                                          : Color(0xFF1E1E1E00),
+                                    side: const BorderSide(
+                                      color: Color(0xFFAE6F29),
                                       width: 1.0,
                                     ),
                                   ),
                                 ),
-
-                                child: Text(
+                                child: const Text(
                                   'Donate',
                                   style: TextStyle(
                                       fontSize: 18, color: Colors.grey),
@@ -195,80 +174,32 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                      borderSide: const BorderSide(
+                          color: Color(0xFF1E1E1E00), width: 1.0),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                      borderSide: const BorderSide(
+                          color: Color(0xFF1E1E1E00), width: 1.0),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                      borderSide: const BorderSide(
+                          color: Color(0xFF1E1E1E00), width: 1.0),
                     ),
                   ),
                   keyboardType: TextInputType.number,
                   onChanged: (v) {
-                    if (v.isNotEmpty) {
+                    if (v.isNotEmpty && !buttonValue) {
                       _bloc.add(ChangeButtonValue(
                         isChange: true,
                       ));
-                    } else {
-                      _bloc.add(ChangeButtonValue(isChange: false));
                     }
                   },
                 ),
               ),
 
-            // Padding(
-            //   padding: const EdgeInsets.only(top: 8.0),
-            //   child: TextField(
-            //     decoration: InputDecoration(
-            //       hintText: 'Amount',
-            //       suffixIcon: Padding(
-            //         padding: const EdgeInsets.all(8.0),
-            //         child: SizedBox(
-            //           width: 150,
-            //           child: UnicornOutlineButton(
-            //             strokeWidth: 2,
-            //             radius: 10,
-            //             gradient: const LinearGradient(colors: [
-            //               Color(0xffF2CF66),
-            //               Color(0xffFFEAAE),
-            //               Color(0xffCD9738),
-            //             ]),
-            //             child: const Text('Donate', style: TextStyle(fontSize: 18)),
-            //             onPressed: _isAmountEntered
-            //                 ? _isDonateButtonClicked
-            //                 ? null
-            //                 : _onDonatePressed
-            //                 : null,
-            //           ),
-            //         ),
-            //       ),
-            //       enabledBorder: OutlineInputBorder(
-            //         borderRadius: BorderRadius.circular(12),
-            //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
-            //       ),
-            //       focusedBorder: OutlineInputBorder(
-            //         borderRadius: BorderRadius.circular(12),
-            //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
-            //       ),
-            //       border: OutlineInputBorder(
-            //         borderRadius: BorderRadius.circular(12),
-            //         borderSide: BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
-            //       ),
-            //     ),
-            //     keyboardType: TextInputType.number,
-            //     onChanged: (value) {
-            //       setState(() {
-            //         _isAmountEntered = value.isNotEmpty;
-            //       });
-            //     },
-            //   ),
-            // ),
+
           ],
         ),
       ),
