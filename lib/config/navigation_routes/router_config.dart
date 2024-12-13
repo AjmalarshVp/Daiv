@@ -45,6 +45,7 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
@@ -340,5 +341,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.communityInfo,
         builder: (context, state) => const CommunityInfoScreen()),
+    GoRoute(
+        path: Routes.exploreTemple,
+        builder: (context, state) => const ExploreTempleScreen()),
   ],
 );

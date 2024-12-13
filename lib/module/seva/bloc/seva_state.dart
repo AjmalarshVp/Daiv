@@ -13,6 +13,10 @@ final class ChangeButtonState extends SevaState {
 
 final class ProceedButtonState extends SevaState {
   final bool isChange;
+  final String amount;
 
-  ProceedButtonState({required this.isChange});
+  ProceedButtonState({
+    required this.isChange,
+    required this.amount,
+  });
 }

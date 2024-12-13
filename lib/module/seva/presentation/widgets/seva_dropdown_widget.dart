@@ -161,7 +161,9 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
                                 //     : null,
                                 onPressed: () {
                                   print(".........button");
-                                  _bloc.add(ProceedButton(isChange: true));
+                                  _bloc.add(ProceedButton(
+                                      isChange: true,
+                                      amount: _amountController.text));
                                   // context.read<SevaBloc>()
                                   //   ..add(ProceedButton(isChange: true));
                                 },
@@ -210,7 +212,9 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
                   keyboardType: TextInputType.number,
                   onChanged: (v) {
                     if (v.isNotEmpty) {
-                      _bloc.add(ChangeButtonValue(isChange: true));
+                      _bloc.add(ChangeButtonValue(
+                        isChange: true,
+                      ));
                     } else {
                       _bloc.add(ChangeButtonValue(isChange: false));
                     }

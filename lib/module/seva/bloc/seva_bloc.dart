@@ -42,7 +42,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   _onChangeButton(ChangeButtonValue event, emit) {
     emit(ChangeButtonState(isChange: event.isChange));
   }
+
   _onProceedButton(ProceedButton event, emit) {
-    emit(ProceedButtonState(isChange: event.isChange));
+    emit(ProceedButtonState(isChange: event.isChange, amount: event.amount));
   }
 }
