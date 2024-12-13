@@ -91,7 +91,7 @@ class TempleDetailsWidget extends StatelessWidget {
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
               color: Colors.black87,
             ),
@@ -102,7 +102,7 @@ class TempleDetailsWidget extends StatelessWidget {
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               color: Colors.black87,
             ),
           ),
@@ -114,7 +114,7 @@ class TempleDetailsWidget extends StatelessWidget {
               child: Text(
                 'Show More',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   color: Color(0xFF8C5E26),
                   decoration: TextDecoration.underline,
                 ),
@@ -129,7 +129,7 @@ class TempleDetailsWidget extends StatelessWidget {
               Text(
                 '${templeDetails.rating}',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                 ),
@@ -143,7 +143,7 @@ class TempleDetailsWidget extends StatelessWidget {
               Text(
                 formatReviewCount(templeDetails.reviewCount),
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 12,
                   color: Colors.black54,
                 ),
               ),
@@ -213,7 +213,7 @@ class CustomButton extends StatelessWidget {
           style: TextStyle(
             color: textColor,
             fontWeight: FontWeight.bold,
-            fontSize: 16,
+            fontSize: 12,
           ),
         ),
       ),
