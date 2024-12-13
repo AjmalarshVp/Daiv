@@ -80,64 +80,59 @@ class Mudras_ReporteState extends State<Mudras_Report> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Mudras',
-
       ),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),            fit: BoxFit.fill,
+            image: AssetImage(AssetsPath.bg),
+            fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                20.hGap,
-
-                Image.asset(
-                  AssetsPath.mudraTopCoin, // Reference AssetsPath constant
-                  height: 250,
-                  width: 300,
-                  fit: BoxFit.contain,
-                ),
-
-                20.hGap,
-
-                CoinsCard(
-                  mudras: myMudras,
-                  onPressed: () {},
-                ),
-
-                20.hGap,
-
-                Row(
-                  children: [
-                    10.wGap,
-                    Container(
-                      width: 25,
-                      child: Image.asset(
-                        "assets/png/Group 3.png",
-                        fit: BoxFit.contain,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    AssetsPath.mudraTopCoin, // Reference AssetsPath constant
+                    height: 250,
+                    width: 300,
+                    fit: BoxFit.contain,
+                  ),
+                  20.hGap,
+                  CoinsCard(
+                    mudras: myMudras,
+                    onPressed: () {},
+                  ),
+                  20.hGap,
+                  Row(
+                    children: [
+                      10.wGap,
+                      SizedBox(
+                        width: 25,
+                        child: Image.asset(
+                          "assets/png/Group 3.png",
+                          fit: BoxFit.contain,
+                        ),
                       ),
-                    ),
-                    20.wGap,
-
-                    TextWidget(  textContent: 'Mudra History',   tStyle: style.bold16!.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),),
-
-                  ],
-                ),
-
-                10.hGap,
-
-                Expanded(
-                  child: ListView.builder(
+                      20.wGap,
+                      TextWidget(
+                        textContent: 'Mudra History',
+                        tStyle: style.bold16!.copyWith(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  10.hGap,
+                  ListView.builder(
+                    shrinkWrap: true,
                     itemCount: prizeHistoryList.length,
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       final prize = prizeHistoryList[index];
                       return PrizeHistoryContainer(
@@ -148,8 +143,8 @@ class Mudras_ReporteState extends State<Mudras_Report> {
                       );
                     },
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

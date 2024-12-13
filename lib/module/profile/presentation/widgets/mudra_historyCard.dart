@@ -11,7 +11,8 @@ class PrizeHistoryContainer extends StatelessWidget {
   final String creditDebit; // Can be 'Credit' or 'Debit'
   final double amount;
 
-  PrizeHistoryContainer({
+  const PrizeHistoryContainer({
+    super.key,
     required this.prizeName,
     required this.priceDetails,
     required this.creditDebit,
@@ -20,9 +21,8 @@ class PrizeHistoryContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context); // Access theme for styling
+    final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
     return Container(
       margin: const EdgeInsets.only(right: 10, left: 10, top: 10),
       height: 100,
@@ -39,18 +39,19 @@ class PrizeHistoryContainer extends StatelessWidget {
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Column(
+      padding: const EdgeInsets.all(8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 TextWidget(
                   textContent: prizeName,
+                  tAlign: TextAlign.start,
                   tStyle: style.bold16!.copyWith(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -58,6 +59,8 @@ class PrizeHistoryContainer extends StatelessWidget {
                 ),
                 TextWidget(
                   textContent: priceDetails,
+                  maxLines: 2,
+                  tAlign: TextAlign.start,
                   tStyle: style.medium14!.copyWith(
                     color: Colors.black,
                     overflow: TextOverflow.ellipsis,
@@ -65,37 +68,37 @@ class PrizeHistoryContainer extends StatelessWidget {
                 ),
               ],
             ),
-            20.wGap,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: Image.asset(
-                    AssetsPath.mudraCoin, // Reference AssetsPath constant
-                    // height: 30,
-                    // width: 300,
-                    fit: BoxFit.cover,
-                  ),
+          ),
+          20.wGap,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Center(
+                child: Image.asset(
+                  AssetsPath.mudraCoin, // Reference AssetsPath constant
+                  // height: 30,
+                  // width: 300,
+                  fit: BoxFit.cover,
                 ),
-                10.hGap,
+              ),
+              10.hGap,
 
-                // const Spacer(),
+              // const Spacer(),
 
-                TextWidget(
-                  textContent:
-                      '${creditDebit == 'Credit' ? '+' : '-'}${amount.toStringAsFixed(0)}',
-                  tStyle: style.bold16!.copyWith(
-                    color: creditDebit == 'Credit'
-                        ? Color(0xff9BB34E)
-                        : Color(0xffDC3E3E),
-                    fontWeight: FontWeight.bold,
-                  ),
+              TextWidget(
+                textContent:
+                    '${creditDebit == 'Credit' ? '+' : '-'}${amount.toStringAsFixed(0)}',
+                tStyle: style.bold16!.copyWith(
+                  color: creditDebit == 'Credit'
+                      ? Color(0xff9BB34E)
+                      : Color(0xffDC3E3E),
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

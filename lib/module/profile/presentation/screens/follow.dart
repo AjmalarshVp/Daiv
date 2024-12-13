@@ -55,8 +55,6 @@ class _FollowReportState extends State<FollowReport> {
     FollowingData(
         imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
     FollowingData(
-        imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
-    FollowingData(
         imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
     FollowingData(
         imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
@@ -113,7 +111,6 @@ class _FollowReportState extends State<FollowReport> {
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
               children: [
-                30.hGap,
                 Container(
                   height: 40.h,
                   decoration: BoxDecoration(
@@ -157,17 +154,16 @@ class _FollowReportState extends State<FollowReport> {
                     ),
                   ),
                 ),
-                30.hGap,
+                10.hGap,
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Followers button
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
-                              selectedType = 'Followers'; // Select Followers
+                              selectedType = 'Followers';
                             });
                           },
                           child: ElevatedButton(
@@ -198,15 +194,14 @@ class _FollowReportState extends State<FollowReport> {
                               textContent: '$Follower Followers ',
                               tStyle: style.bold16!.copyWith(
                                 color: selectedType == 'Followers'
-                                    ? Color(0xffAE6F29)
-                                    : Colors.black, // Text color when selected
+                                    ? theme.primaryColor
+                                    : theme.disabledColor,
                               ),
                             ),
                           ),
                         ),
                       ),
                       20.wGap,
-
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -245,8 +240,9 @@ class _FollowReportState extends State<FollowReport> {
                               textContent: '$Following Following',
                               tStyle: style.bold16!.copyWith(
                                 color: selectedType == 'Followers'
-                                    ? Color(0xffAE6F29)
-                                    : Colors.black, // Text color when selected
+                                    ? theme.disabledColor
+                                    : theme
+                                        .primaryColor, // Text color when selected
                               ),
                             ),
                           ),
@@ -255,29 +251,23 @@ class _FollowReportState extends State<FollowReport> {
                     ],
                   ),
                 ),
-                24.hGap,
+                10.hGap,
                 Expanded(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
                     child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(30),
-                          topRight: Radius.circular(30),
-                        ),
-                      ),
                       child: selectedType == 'Followers'
                           ? SingleChildScrollView(
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.center,
-                                children: followerList.map((FollowerData) {
+                                children: followerList.map((follower) {
                                   return Column(
                                     children: [
                                       FollowerCard(
-                                        imagePath: FollowerData.imagePath,
-                                        name: FollowerData.name,
-                                        status: FollowerData.status,
+                                        imagePath: follower.imagePath,
+                                        name: follower.name,
+                                        status: follower.status,
                                         onButtonPressed: () {},
                                       ),
                                       12.hGap,

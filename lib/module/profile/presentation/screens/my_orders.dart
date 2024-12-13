@@ -83,9 +83,7 @@ class _MyOrdersState extends State<MyOrders> {
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Column(
               children: [
-                30.hGap,
                 Container(
-                  height: 60,
                   // padding: const EdgeInsets.all(1),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
@@ -127,7 +125,7 @@ class _MyOrdersState extends State<MyOrders> {
                             },
                             child: TextWidget(
                               textContent: "All",
-                              tStyle: style.regular9!.copyWith(
+                              tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'All'
                                     ? Color(0xffAE6F29)
                                     : Colors.black,
@@ -169,7 +167,7 @@ class _MyOrdersState extends State<MyOrders> {
                             },
                             child: TextWidget(
                               textContent: "Successful",
-                              tStyle: style.regular9!.copyWith(
+                              tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'Successful'
                                     ? Color(0xffAE6F29)
                                     : Colors.black,
@@ -211,7 +209,7 @@ class _MyOrdersState extends State<MyOrders> {
                             },
                             child: TextWidget(
                               textContent: "Pending",
-                              tStyle: style.regular9!.copyWith(
+                              tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'Pending'
                                     ? Color(0xffAE6F29)
                                     : Colors.black,
@@ -220,52 +218,10 @@ class _MyOrdersState extends State<MyOrders> {
                           ),
                         ),
                       ),
-                      // Cancelled button
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              selectedType = 'Cancelled';
-                            });
-                          },
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              foregroundColor: selectedType == 'Cancelled'
-                                  ? Colors.white
-                                  : Colors.black,
-                              backgroundColor: selectedType == 'Cancelled'
-                                  ? Colors.white
-                                  : Colors.transparent,
-                              elevation: selectedType == 'Cancelled' ? 5 : 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              side: BorderSide(
-                                color: selectedType == 'Cancelled'
-                                    ? Colors.white
-                                    : Colors.transparent,
-                              ),
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                selectedType = 'Cancelled';
-                              });
-                            },
-                            child: TextWidget(
-                              textContent: "Cancelled",
-                              tStyle: style.regular9!.copyWith(
-                                color: Colors.black,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
-                24.hGap,
-
-                // Display Cards Based on Status
+                10.hGap,
                 Expanded(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
@@ -281,7 +237,7 @@ class _MyOrdersState extends State<MyOrders> {
                           return Column(
                             children: [
                               MyOrderCard(data: order),
-                              SizedBox(height: 12),
+                              SizedBox(height: 5),
                             ],
                           );
                         }).toList(),

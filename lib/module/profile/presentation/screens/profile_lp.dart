@@ -15,7 +15,6 @@ import '../widgets/mudra_card.dart';
 import '../widgets/profile_card.dart';
 import '../widgets/uploadcard.dart';
 
-
 class ProfileLandingPage extends StatefulWidget {
   const ProfileLandingPage({super.key});
 
@@ -52,12 +51,13 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           CustomSvgIcons(icon: SvgIcons.notificationIcon),
           15.wGap,
           CustomSvgIcons(
-              onTap: () {
-                HamburgerMenu.show(context);
-              },
-              icon: SvgIcons.drawerIcon,
-              height: 35,
-              width: 35),
+            onTap: () {
+              HamburgerMenu.show(context);
+            },
+            icon: SvgIcons.drawerIcon,
+            height: 35,
+            width: 35,
+          ),
           15.wGap,
         ],
       ),
@@ -73,144 +73,170 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
             padding: EdgeInsets.symmetric(horizontal: 1.w),
             child: Column(
               children: [
-                // 24.hGap,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    ProfileImageWidget(
-                      profilepic: userImage,
-                      gender: userGender,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextWidget(
-                          textContent: userName,
-                          tStyle: style.bold16!.copyWith(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        TextWidget(
-                          textContent: userBio,
-                          tStyle: style.light13!.copyWith(
-                            color: Colors.black,
-                          ),
-                        ),
-                        10.hGap,
-                        CoinsCard(
-                          mudras: myMudras,
-                          onPressed: () {
-                            context.go(Routes.mudrasReportScreen);
-                          },
-                        ),
-                      ],
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        context.go(Routes.editProfileScreen);
-                      },
-                      icon: CustomSvgIcons(
-                        icon: SvgIcons.editIcon,
-                        height: 30, // Adjust the height of the CustomSvgIcons
-                        width: 30, // Add width if needed
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      ProfileImageWidget(
+                        profilepic: userImage,
+                        gender: userGender,
                       ),
-                      iconSize:
-                          100,
-                    ),
-
-                  ],
-                ),
-                24.hGap,
-
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(30),
-                          topRight: Radius.circular(30),
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Center(
-                            child: followers_Container(
-                              followers: userFollowers,
-                              following: userFollowing,
+                      20.wGap,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextWidget(
+                              textContent: userName,
+                              tStyle: style.bold16!.copyWith(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              ShaUpload(onPressed: () {}),
-                              MyPost(
-                                onPressed: () {
-                                  // Handle your action when tapped
-                                },
-                                imagePath: AssetsPath
-                                    .sha4,
+                            TextWidget(
+                              textContent: userBio,
+                              tAlign: TextAlign.start,
+                              tStyle: style.light13!.copyWith(
+                                color: Colors.black,
                               ),
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath
-                                    .sha1,
-                              )
-                            ],
-                          ),
-                          10.hGap,
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath
-                                    .sha1,
-                              ),
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath
-                                    .sha2, // Adjust index for imageList
-                              ),
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath
-                                    .sha3,
-                              )
-                            ],
-                          ),
-                          10.hGap,
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath
-                                    .sha4,
-                              ),
-                              MyPost(
-                                onPressed: () {
-                                },
-                                imagePath: AssetsPath.sha5,
-                              ),
-                              MyPost(
-                                  onPressed: () {
-                                  },
-                                  imagePath: AssetsPath.sha1)
-                            ],
-                          )
-                        ],
+                            ),
+                            10.hGap,
+                            CoinsCard(
+                              mudras: myMudras,
+                              onPressed: () {
+                                context.push(Routes.mudrasReportScreen);
+                              },
+                            ),
+                          ],
+                        ),
                       ),
+                      GestureDetector(
+                        onTap: () {
+                          context.push(Routes.editProfileScreen);
+                        },
+                        child: CustomSvgIcons(
+                          icon: SvgIcons.editIcon,
+                          height: 25,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                10.hGap,
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(30),
+                        topRight: Radius.circular(30),
+                      ),
+                    ),
+                    width: double.maxFinite,
+                    child: Column(
+                      children: [
+                        Center(
+                          child: FollowersContainer(
+                            followers: userFollowers,
+                            following: userFollowing,
+                          ),
+                        ),
+                        Expanded(
+                          child: GridView.builder(
+                            shrinkWrap: true,
+                            itemCount: 10,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              childAspectRatio: 0.5,
+                            ),
+                            itemBuilder: (ctx, idx) => idx == 0
+                                ? Container(
+                                    margin: EdgeInsets.all(4),
+                                    width: double.maxFinite,
+                                    height: double.maxFinite,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      color: Colors.white,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black12,
+                                          spreadRadius: 3,
+                                          blurRadius: 2,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(Icons.camera_alt_outlined),
+                                        5.hGap,
+                                        Text('Add Shan'),
+                                      ],
+                                    ),
+                                  )
+                                : MyPost(
+                                    onPressed: () {},
+                                    imagePath: AssetsPath.sha1,
+                                  ),
+                          ),
+                        ),
+                        /* Column(
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                ShaUpload(onPressed: () {}),
+                  
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath.sha1,
+                                )
+                              ],
+                            ),
+                            10.hGap,
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath.sha1,
+                                ),
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath
+                                      .sha2, // Adjust index for imageList
+                                ),
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath.sha3,
+                                )
+                              ],
+                            ),
+                            10.hGap,
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath.sha4,
+                                ),
+                                MyPost(
+                                  onPressed: () {},
+                                  imagePath: AssetsPath.sha5,
+                                ),
+                                MyPost(
+                                    onPressed: () {}, imagePath: AssetsPath.sha1)
+                              ],
+                            ),
+                          ],
+                        )*/
+                      ],
                     ),
                   ),
                 ),

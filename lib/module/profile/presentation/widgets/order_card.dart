@@ -235,13 +235,13 @@ class MyOrderCard extends StatelessWidget {
     );
   }
 
-  MyOrderCard({required this.data});
+  const MyOrderCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 5,
-      margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      margin: EdgeInsets.symmetric(vertical: 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
       ),
@@ -249,7 +249,6 @@ class MyOrderCard extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            // Left Column with title and subtitles
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,7 +256,7 @@ class MyOrderCard extends StatelessWidget {
                   Text(
                     data.title,
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.black, // Apply the desired color
                     ),
@@ -266,7 +265,7 @@ class MyOrderCard extends StatelessWidget {
                   Text(
                     '${data.subtitle1}',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 13,
                       // fontWeight: FontWeight.bold,
                       color: Colors.grey.shade600, // Apply the desired color
                     ),
@@ -275,13 +274,11 @@ class MyOrderCard extends StatelessWidget {
                   Text(
                     '${data.subtitle2}',
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 11,
                       // fontWeight: FontWeight.bold,
                       color: Colors.grey.shade500, // Apply the desired color
                     ),
                   ),
-                  // Display location if available
-
                   if (data.location != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8.0),
@@ -313,11 +310,11 @@ class MyOrderCard extends StatelessWidget {
             ),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Container(
-                  height: 40,
-                  width: 120,
-                  padding: const EdgeInsets.all(5),
+                  width: 80,
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     gradient: data.status == 'Successful'
@@ -365,7 +362,7 @@ class MyOrderCard extends StatelessWidget {
                       data.status,
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 18,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -379,8 +376,8 @@ class MyOrderCard extends StatelessWidget {
                         data.status); // Call handleOrderTap with the status
                   },
                   icon: SvgIcons.view_more,
-                  height: 70,
-                  width: 70,
+                  height: 40,
+                  width: 40,
                 ),
               ],
             ),

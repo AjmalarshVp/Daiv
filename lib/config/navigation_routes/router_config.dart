@@ -440,7 +440,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.editProfileScreen,
-      builder: (context, state) => Edir_PrPage(),
+      builder: (context, state) => EditProfilePage(),
     ),
     GoRoute(
       path: Routes.myOrdersScreen,
@@ -448,7 +448,7 @@ final router = GoRouter(
     ),
    GoRoute(
       path: Routes.followReport,
-      builder: (context, state) =>  FollowReport(type: ''),
+      builder: (context, state) =>  FollowReport(type: 'Followers'),
     ),
 
     GoRoute(
