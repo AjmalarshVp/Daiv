@@ -65,15 +65,21 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../module/book_screen/presentation/screen/book_read_screen.dart';
-import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
+
+import '../../module/seva/presentation/screens/donation_screen.dart';
+
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const ExploreTempleScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -194,8 +200,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.songPlayerScreen,
         builder: (context, state) => SongPlayer(
-          songs: state.extra as SongPLayerArguments,
-        )),
+              songs: state.extra as SongPLayerArguments,
+            )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       builder: (context, state) => VideoPlayerScreen(
