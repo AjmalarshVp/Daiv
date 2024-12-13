@@ -17,15 +17,15 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             'Check Delivery',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: Container(
+                child: SizedBox(
                   height: 40,
                   child: TextField(
                     controller: _pincodeController,
@@ -33,25 +33,25 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
                       hintText: 'Enter Pincode',
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                        BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                        borderSide: const BorderSide(
+                            color: Color(0xFF1E1E1E00), width: 1.0),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                        BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                        borderSide: const BorderSide(
+                            color: Color(0xFF1E1E1E00), width: 1.0),
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                        BorderSide(color: Color(0xFF1E1E1E00), width: 1.0),
+                        borderSide: const BorderSide(
+                            color: Color(0xFF1E1E1E00), width: 1.0),
                       ),
                     ),
                     keyboardType: TextInputType.number,
                   ),
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               CustomButton(
                 label: 'Check',
                 textColor: Colors.black,
@@ -62,17 +62,17 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
               )
             ],
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Row(
             children: [
               CustomSvgIcons(icon: SvgIcons.box),
-              Text(
+              const Text(
                 'Expected delivery in 5-6 days',
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
             ],
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -111,7 +111,7 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
               ),
             ],
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
         ],
       ),
     );
@@ -135,28 +135,24 @@ class CommonButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: width,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          side: BorderSide(
-            color: isSelected ? Color(0xFFAE6F29) : Colors.grey,
-            width: 1.0,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.white,
+        side: BorderSide(
+          color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
+          width: 1.0,
         ),
-        child: Text(
-          'data',
-          style: TextStyle(
-            fontSize: 14,
-            color:  Colors.black,
-          ),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      child: const Text(
+        'data',
+        style: TextStyle(
+          fontSize: 14,
+          color: Colors.black,
         ),
       ),
     );

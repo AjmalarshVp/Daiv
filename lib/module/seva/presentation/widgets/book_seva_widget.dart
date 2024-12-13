@@ -67,7 +67,7 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
           ),
         ),
         const SizedBox(height: 20),
-        _buildDropdownContainer('Donation', DropdownWidgetType.SevaDropdown),
+        _buildDropdownContainer('Donation', DropdownWidgetType.DonationDropDowm),
         _buildDropdownContainer('Prasadam', DropdownWidgetType.PrasadamDropdown),
         _buildDropdownContainer('Seva', DropdownWidgetType.SevaDropdown),
       ],

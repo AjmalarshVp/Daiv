@@ -30,6 +30,7 @@ class CustomExpandableContainer extends StatefulWidget {
 enum DropdownWidgetType {
   SevaDropdown,
   PrasadamDropdown,
+  DonationDropDowm,
 }
 
 class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
@@ -99,9 +100,56 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                 ],
               ),
             ),
+
+            // if (_isExpanded)
+            // Expanded(
+            //   child: ListView(
+            //     children: [
+            //       if (widget.dropdownType == DropdownWidgetType.PrasadamDropdown)
+            //         PincodeDeliveryWidget(),
+            //       ListView.builder(
+            //         itemCount: widget.items.length,
+            //         shrinkWrap: true,
+            //         physics: NeverScrollableScrollPhysics(),
+            //         itemBuilder: (context, index) {
+            //           final option = widget.items[index];
+            //           Widget dropdownWidget;
+            //           switch (widget.dropdownType) {
+            //             case DropdownWidgetType.SevaDropdown:
+            //               dropdownWidget = SevaDropdownWidget(
+            //                 option: option,
+            //                 onAddPressed: () {
+            //                   setState(() {
+            //                     _selectedValue = option;
+            //                     _isExpanded = false;
+            //                     widget.onChanged(_selectedValue);
+            //                   });
+            //                 },
+            //               );
+            //               break;
+            //             case DropdownWidgetType.PrasadamDropdown:
+            //               dropdownWidget = PrasadamDropdownWidget(
+            //                 option: option,
+            //                 onAddPressed: () {
+            //                   setState(() {
+            //                     _selectedValue = option;
+            //                     _isExpanded = false;
+            //                     widget.onChanged(_selectedValue);
+            //                   });
+            //                 },
+            //               );
+            //               break;
+            //           }
+            //           return dropdownWidget;
+            //         },
+            //       ),
+            //     ],
+            //   ),
+            // ),
+
             if (_isExpanded) ...[
               const SizedBox(height: 20),
-              widget.label == "Seva"
+              widget.dropdownType == DropdownWidgetType.SevaDropdown
                   ? ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true, // Allow ListView to adjust its height
@@ -110,24 +158,51 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                         return const TempleExploreSevaWidget();
                       },
                     )
-                  : ListView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: widget.items.length,
-                      itemBuilder: (context, index) {
-                        final option = widget.items[index];
-                        return SevaDropdownWidget(
-                          option: option,
-                          onAddPressed: () {
-                            setState(() {
-                              _selectedValue = option;
-                              _isExpanded = false;
-                              widget.onChanged(_selectedValue);
-                            });
+                  : widget.dropdownType == DropdownWidgetType.DonationDropDowm
+                      ? ListView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: widget.items.length,
+                          itemBuilder: (context, index) {
+                            final option = widget.items[index];
+                            return SevaDropdownWidget(
+                              option: option,
+                              onAddPressed: () {
+                                setState(() {
+                                  _selectedValue = option;
+                                  _isExpanded = false;
+                                  widget.onChanged(_selectedValue);
+                                });
+                              },
+                            );
                           },
-                        );
-                      },
-                    ),
+                        )
+                      : Column(
+                          children: [
+                            PincodeDeliveryWidget(),
+                            Container(
+                              height: 100,
+                              child: ListView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount: widget.items.length,
+                                itemBuilder: (context, index) {
+                                  final option = widget.items[index];
+                                  return PrasadamDropdownWidget(
+                                    option: option,
+                                    onAddPressed: () {
+                                      setState(() {
+                                        _selectedValue = option;
+                                        _isExpanded = false;
+                                        widget.onChanged(_selectedValue);
+                                      });
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
             ],
           ],
         ),
