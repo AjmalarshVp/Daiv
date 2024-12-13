@@ -28,8 +28,11 @@ class Routes {
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
   static const memoryGameLevelScreen = '/memoryGameLevelScreen';
-  static const mediaLandingPage = '/mediaLandingPage';
   static const categoryVideo = '/categoryVideo';
+  static const mediaLandingPage = '/mediaLandingPage';
+  static const profileLandingPage = '/profileLandingPage';
+
+  static const videoPlayerScreen = '/videoPlayerScreen';
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';

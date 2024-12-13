@@ -64,12 +64,14 @@ import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
+import '../../module/profile/presentation/screens/profile_lp.dart';
+
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => AddressSettingsScreen(),
+      builder: (context, state) => const ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -207,6 +209,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mediaLandingPage,
       builder: (context, state) => const MediaLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.profileLandingPage,
+      builder: (context, state) => const ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.addReelScreen,
