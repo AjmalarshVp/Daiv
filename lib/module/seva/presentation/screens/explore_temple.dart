@@ -66,10 +66,12 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
         ),
         bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
           builder: (context, state) {
-            bool buttonValue =
-                state is ProceedButtonState ? state.isChange : false;
+            // bool buttonValue =
+            //     state is ProceedButtonState ? state.isChange : false;
             String amount = state is ProceedButtonState ? state.amount : "";
-            return amount.isNotEmpty
+            List<Map<String, int>> donationList =
+                state is ProceedButtonState ? state.donationList : [];
+            return donationList.isNotEmpty
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
@@ -77,13 +79,15 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                         height: 90,
                         width: MediaQuery.of(context).size.width / 2,
                         color: Colors.red,
-                        child: Text(amount),
+                        child: ListView.builder(itemBuilder: (context, index) => Column(children: [
+                          Text(donationList[index].values.toString()),
+                          Text(donationList[index].keys.toString()),
+                        ],),)
                       ),
                       CommonElevatedButton(
                         width: MediaQuery.of(context).size.width / 2,
                         label: "Proceed",
-                        bgColor:
-                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        bgColor: const Color(0xFFAE6F29),
                         onPressed: () {},
                       )
                     ],
@@ -100,8 +104,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                           horizontal: 10, vertical: 3),
                       child: CommonElevatedButton(
                         label: 'Proceed',
-                        bgColor:
-                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        bgColor: Colors.grey,
                         onPressed: () {},
                       ),
                     ),

@@ -50,7 +50,7 @@ class TempleExploreScreen extends StatelessWidget {
         title: Text(
           'Explore Temples',
           style: TextStyle(
-            color: Color(0xFF363B4B), // Title color
+            color: Color(0xFF363B4B),
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
