@@ -180,5 +180,7 @@ class SvgIcons {
   static String filter_icon = "assets/svg/filter_icon.svg";
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
+  static String flagIndia = "assets/svg/india.svg";
+  static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
 }
