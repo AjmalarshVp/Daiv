@@ -1,11 +1,14 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
@@ -33,14 +36,18 @@ class AccountSettingsScreen extends StatelessWidget {
                   SettingWidget(
                     theme: theme,
                     style: style,
-                    onTap: () {},
+                    onTap: () {
+                      context.push(Routes.notificationSettingsScreen);
+                    },
                     title: 'Notifications',
                   ),
                   20.hGap,
                   SettingWidget(
                     theme: theme,
                     style: style,
-                    onTap: () {},
+                    onTap: () {
+                      context.push(Routes.addressSettingsScreen);
+                    },
                     title: 'Address Settings',
                   ),
                   20.hGap,

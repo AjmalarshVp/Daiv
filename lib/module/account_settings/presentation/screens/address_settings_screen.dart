@@ -16,7 +16,23 @@ class AddressSettingsScreen extends StatefulWidget {
 }
 
 class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
-  List<AddressModel> addresses = [];
+  List<AddressModel> addresses = [
+    AddressModel(
+      name: 'Ashwika',
+      address: 'H.no 22/8 KGB Layout, BTM,',
+      district: 'Bengaluru',
+      pinCode: 560096,
+      mobileNo: '9832392393',
+      isDefault: true,
+    ),
+    AddressModel(
+      name: 'Someshwar',
+      address: 'H.no 22/9 BTM 2nd Stage',
+      district: 'Bengaluru',
+      pinCode: 650091,
+      mobileNo: '918913919',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -60,60 +76,17 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
                   Expanded(
                     child: ListView.separated(
                       separatorBuilder: (ctx, idx) => 10.hGap,
-                      itemCount: 100,
-                      itemBuilder: (ctx, idx) => Container(
-                        padding: EdgeInsets.all(10),
-                        width: double.maxFinite,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
-                          color: const Color(0xFFF1F1F1),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        'Ashwika',
-                                        style: style.bold14,
-                                      ),
-                                      5.wGap,
-                                      Container(
-                                        padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          color: const Color(0XFFE4E4E4),
-                                        ),
-                                        child: Text(
-                                          'Default',
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  7.hGap,
-                                  Text(
-                                    'H.no 22/8 KGB Layout, BTM,',
-                                  ),
-                                  Text('Bengaluru - 560096'),
-                                  Text('Mob no : 977644523'),
-                                ],
-                              ),
-                            ),
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                CustomSvgIcons(icon: SvgIcons.editIcon),
-                                50.hGap,
-                                CustomSvgIcons(icon: SvgIcons.deleteIcon),
-                              ],
-                            ),
-                          ],
-                        ),
+                      itemCount: addresses.length,
+                      itemBuilder: (ctx, idx) => AddressWidget(
+                        style: style,
+                        name: addresses[idx].name,
+                        address: addresses[idx].address,
+                        isDefault: addresses[idx].isDefault,
+                        number: addresses[idx].mobileNo,
+                        pinCode: addresses[idx].pinCode.toString(),
+                        place: addresses[idx].district,
+                        onDeleteTap: () {},
+                        onEditTap: () {},
                       ),
                     ),
                   ),
@@ -122,6 +95,95 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class AddressWidget extends StatelessWidget {
+  const AddressWidget({
+    super.key,
+    required this.style,
+    required this.name,
+    required this.isDefault,
+    required this.address,
+    required this.place,
+    required this.pinCode,
+    required this.number,
+    required this.onEditTap,
+    required this.onDeleteTap,
+  });
+
+  final TextStyleThemeExtension style;
+  final String name;
+  final bool isDefault;
+  final String address;
+  final String place;
+  final String pinCode;
+  final String number;
+  final VoidCallback onEditTap;
+  final VoidCallback onDeleteTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(10),
+      width: double.maxFinite,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        color: const Color(0xFFF1F1F1),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      name,
+                      style: style.bold14,
+                    ),
+                    5.wGap,
+                    Visibility(
+                      visible: isDefault,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: const Color(0XFFE4E4E4),
+                        ),
+                        child: Text(
+                          'Default',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                7.hGap,
+                Text(
+                  address,
+                ),
+                Text('$place - $pinCode'),
+                Text('Mob no : $number'),
+              ],
+            ),
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              GestureDetector(
+                  onTap: onEditTap,
+                  child: CustomSvgIcons(icon: SvgIcons.editIcon)),
+              50.hGap,
+              GestureDetector(
+                  onTap: onDeleteTap,
+                  child: CustomSvgIcons(icon: SvgIcons.deleteIcon)),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/account_settings/presentation/screens/add_new_address_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
@@ -77,7 +78,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ProfileLandingPage(),
+      builder: (context, state) => AddNewAddressScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -430,6 +431,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.addressSettingsScreen,
       builder: (context, state) => AddressSettingsScreen(),
+    ),
+    GoRoute(
+      path: Routes.addAddressScreen,
+      builder: (context, state) => AddNewAddressScreen(),
     ),
   ],
 );
