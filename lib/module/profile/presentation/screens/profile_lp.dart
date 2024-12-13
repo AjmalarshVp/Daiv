@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_svg/svg.dart';
@@ -26,8 +27,6 @@ class ProfileLandingPage extends StatefulWidget {
 }
 
 class _ProfileLandingPageState extends State<ProfileLandingPage> {
-
-
   @override
   Widget build(BuildContext context) {
     int myMudras = 0;
@@ -39,12 +38,12 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     // Variables for user data
     String? userImage;
     String userGender = 'male';
-    String userName = 'Rohan Kunath'; // Example: Gender fetched from backend
-    String userBio = 'Parmashiva is the almighty 🙏'; // Example: Gender fetched from backend
+    String userName = 'Rohan Kunath';
+    String userBio =
+        'Parmashiva is the almighty 🙏';
     List<String> imageList = [
-      AssetsPath.mudraTopCoin, // Add more image paths as required
-      AssetsPath.mudraTopCoin, // Example image paths
-
+      AssetsPath.mudraTopCoin,
+      AssetsPath.mudraTopCoin,
     ];
 
     return CustomScaffold(
@@ -53,23 +52,18 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
         title: 'Profile',
         action: [
           CustomSvgIcons(icon: SvgIcons.searchIcon),
-          const SizedBox(width: 25), // Gap between icons
+          const SizedBox(width: 25),
           CustomSvgIcons(icon: SvgIcons.notificationIcon),
 
-
-
-          const SizedBox(width: 15), // Gap between icons
-
+          const SizedBox(width: 15),
           CustomSvgIcons(
-            onTap: () {
-              HamburgerMenu.show(context);
+              onTap: () {
+                HamburgerMenu.show(context);
+              },
+              icon: SvgIcons.drawerIcon,
+              height: 35,
+              width: 35),
 
-            },
-            icon: SvgIcons.drawerIcon,height: 35,width: 35
-          ),
-
-
-          // CustomSvgIcons(icon: SvgIcons.drawerIcon,height: 35,width: 35,),
           const SizedBox(width: 15), // Gap between icons
         ],
       ),
@@ -97,29 +91,25 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          userName,
-                          style: style.extraBold18!.copyWith(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          userBio,
-                          style: style.light15!.copyWith(
-                            color: Colors.black,
-                          ),
-                        ),
-                        SizedBox(height: 10),
+
+                        TextWidget(textContent: userName, tStyle: style.bold16!.copyWith(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),),
+
+                        TextWidget(textContent: userBio, tStyle:style.light13!.copyWith(
+                        color: Colors.black,
+                        ),),
+
+                       10.hGap,
                         CoinsCard(
                           mudras: myMudras,
-                          onPressed: ()
-                          {
+                          onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => const Mudras_Report()),
+                              MaterialPageRoute(
+                                  builder: (context) => const Mudras_Report()),
                             );
-
                           },
                         ),
                       ],
@@ -128,23 +118,20 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const Edir_PrPage()),
+                          MaterialPageRoute(
+                              builder: (context) => const Edir_PrPage()),
                         );
                       },
                       icon: CustomSvgIcons(
                         icon: SvgIcons.editIcon,
                         height: 30, // Adjust the height of the CustomSvgIcons
-                        width: 30,  // Add width if needed
+                        width: 30, // Add width if needed
                       ),
-                      iconSize: 100, // This adjusts the IconButton's clickable area
+                      iconSize:
+                          100, // This adjusts the IconButton's clickable area
                     ),
 
-
-
-
                     // CustomSvgIcons(icon: SvgIcons.editIcon),
-
-
                   ],
                 ),
                 24.hGap,
@@ -158,7 +145,6 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(30),
                           topRight: Radius.circular(30),
-
                         ),
                       ),
                       child: Column(
@@ -170,91 +156,82 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                             ),
                           ),
 
-                          Row
-
-
-                            (
-
+                          Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-
                               ShaUpload(onPressed: () {}),
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                imagePath:  AssetsPath.sha4, // Adjust index for imageList
+                                imagePath: AssetsPath
+                                    .sha4, // Adjust index for imageList
                               ),
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                 imagePath:  AssetsPath.sha1, // Adjust index for imageList
+                                imagePath: AssetsPath
+                                    .sha1, // Adjust index for imageList
                               )
-
-                            ],),
+                            ],
+                          ),
                           10.hGap,
 
-                          Row
-
-
-                            (
-
+                          Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                imagePath:  AssetsPath.sha1, // Adjust index for imageList
-                              ),                          MyPost(
-                                onPressed: () {
-                                  // Handle your action when tapped
-                                },
-                                imagePath:  AssetsPath.sha2, // Adjust index for imageList
+                                imagePath: AssetsPath
+                                    .sha1, // Adjust index for imageList
                               ),
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                imagePath:  AssetsPath.sha3, // Adjust index for imageList
+                                imagePath: AssetsPath
+                                    .sha2, // Adjust index for imageList
+                              ),
+                              MyPost(
+                                onPressed: () {
+                                  // Handle your action when tapped
+                                },
+                                imagePath: AssetsPath
+                                    .sha3, // Adjust index for imageList
                               )
-
-                            ],),
+                            ],
+                          ),
                           10.hGap,
 
-                          Row
-
-
-                            (
-
+                          Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                imagePath:  AssetsPath.sha4, // Adjust index for imageList
-                              ),                          MyPost(
-                                onPressed: () {
-                                  // Handle your action when tapped
-                                },
-                                imagePath:  AssetsPath.sha5,
+                                imagePath: AssetsPath
+                                    .sha4, // Adjust index for imageList
                               ),
                               MyPost(
                                 onPressed: () {
                                   // Handle your action when tapped
                                 },
-                                imagePath:  AssetsPath.sha1
-                              )
-
-                            ],)
-
+                                imagePath: AssetsPath.sha5,
+                              ),
+                              MyPost(
+                                  onPressed: () {
+                                    // Handle your action when tapped
+                                  },
+                                  imagePath: AssetsPath.sha1)
+                            ],
+                          )
 
                           // GridView.builder(
                           //   shrinkWrap: true,
@@ -279,13 +256,11 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                           //     );
                           //   },
                           // )
-
                         ],
                       ),
                     ),
                   ),
-                )
-                ,
+                ),
                 10.hGap,
               ],
             ),

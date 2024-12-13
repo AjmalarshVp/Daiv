@@ -32,7 +32,7 @@ class Routes {
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
 
-  static const videoPlayerScreen = '/videoPlayerScreen';
+  // static const videoPlayerScreen = '/videoPlayerScreen';
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';
@@ -54,4 +54,5 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const notificationAllPage = '/NotificationAll';
 }

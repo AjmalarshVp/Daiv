@@ -61,6 +61,7 @@ import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
+import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
 
 final router = GoRouter(
@@ -68,7 +69,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ReelsLandingPage(),
+      builder: (context, state) => ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -312,6 +313,9 @@ final router = GoRouter(
     GoRoute(
       path: Routes.profileLandingPage,
       builder: (context, state) => const ProfileLandingPage(),
+    ), GoRoute(
+      path: Routes.notificationAllPage,
+      builder: (context, state) =>  NotificationAll(),
     ),
   ],
 );
