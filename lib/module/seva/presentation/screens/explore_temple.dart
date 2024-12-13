@@ -1,8 +1,10 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/presentation/screens/donation_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/explore_temple.dart';
@@ -23,9 +25,9 @@ class ExploreTempleScreen extends StatefulWidget {
 class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
   final List<ExploreTemple> templeImages = [
     ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
-    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
-    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
-    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
+    ExploreTemple(image: 'assets/png/arati.png'),
+    ExploreTemple(image: 'assets/png/archanaseva.png'),
+    ExploreTemple(image: 'assets/png/annadaan.png'),
   ];
 
   final List<TempleDetails> templeDetails = [
@@ -68,13 +70,61 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
             ],
           ),
         ),
+        // bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
+        //   builder: (context, state) {
+        //     // bool buttonValue =
+        //     //     state is ProceedButtonState ? state.isChange : false;
+        //     String amount = state is ProceedButtonState ? state.amount : "";
+        //     List<Map<String, int>> donationList =
+        //         state is ProceedButtonState ? state.donationList : [];
+        //     return donationList.isNotEmpty
+        //         ? Row(
+        //             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        //             children: [
+        //               Container(
+        //                 height: 90,
+        //                 width: MediaQuery.of(context).size.width / 2,
+        //
+        //                 child: ListView.builder(itemBuilder: (context, index) => Column(children: [
+        //                   Text(donationList[index].values.toString()),
+        //                   Text(donationList[index].keys.toString()),
+        //                 ],),)
+        //               ),
+        //               CommonElevatedButton(
+        //                 width: MediaQuery.of(context).size.width / 2,
+        //                 label: "Proceed",
+        //                 bgColor: const Color(0xFFAE6F29),
+        //                 onPressed: () {},
+        //               )
+        //             ],
+        //           )
+        //         : Container(
+        //             height: 90,
+        //             padding: const EdgeInsets.symmetric(vertical: 10),
+        //             decoration: BoxDecoration(
+        //               color: Colors.white,
+        //               borderRadius: BorderRadius.circular(15),
+        //             ),
+        //             child: Padding(
+        //               padding: const EdgeInsets.symmetric(
+        //                   horizontal: 10, vertical: 3),
+        //               child: CommonElevatedButton(
+        //                 label: 'Proceed',
+        //                 bgColor: Colors.grey,
+        //                 onPressed: () {},
+        //               ),
+        //             ),
+        //           );
+        //   },
+        // ),
+
+
         bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
           builder: (context, state) {
-            // bool buttonValue =
-            //     state is ProceedButtonState ? state.isChange : false;
             String amount = state is ProceedButtonState ? state.amount : "";
             List<Map<String, int>> donationList =
-                state is ProceedButtonState ? state.donationList : [];
+            state is ProceedButtonState ? state.donationList : [];
+
             return donationList.isNotEmpty
                 ? Container(
                     height: 100.0,
@@ -158,24 +208,25 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                 //         ],
                 //       )
                 : Container(
-                    height: 90,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 3),
-                      child: CommonElevatedButton(
-                        label: 'Proceed',
-                        bgColor: Colors.grey,
-                        onPressed: () {},
-                      ),
-                    ),
-                  );
+              height: 90,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                child: CommonElevatedButton(
+                  label: 'Proceed',
+                  bgColor: Colors.grey,
+                  onPressed: () {},
+                ),
+              ),
+            );
           },
         ),
+
+
       ),
     );
   }

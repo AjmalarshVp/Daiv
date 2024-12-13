@@ -1,16 +1,16 @@
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import '../../data/explore_temple.dart';
-
 
 class TempleImage extends StatefulWidget {
   final List<ExploreTemple> temples;
 
   const TempleImage({
-    super.key,
+    Key? key,
     required this.temples,
-  });
+  }) : super(key: key);
 
   @override
   State<TempleImage> createState() => _TempleImageState();
@@ -18,11 +18,34 @@ class TempleImage extends StatefulWidget {
 
 class _TempleImageState extends State<TempleImage> {
   int _currentIndex = 0;
+  final PageController _pageController = PageController(initialPage: 0);
+  late final Timer _timer;
 
-  void _onCircleTapped(int index) {
-    setState(() {
-      _currentIndex = index;
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(Duration(seconds: 5), (timer) {
+      if (_currentIndex < widget.temples.length - -1) {
+        setState(() {
+          _currentIndex++;
+        });
+      } else {
+        setState(() {
+          _currentIndex =-1;
+        });
+      }
+      _pageController.animateToPage(
+        _currentIndex,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
   }
 
   @override
@@ -34,12 +57,27 @@ class _TempleImageState extends State<TempleImage> {
           child: Container(
             width: double.infinity,
             height: 258,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(widget.temples[_currentIndex].image),
-                fit: BoxFit.cover,
-              ),
-              borderRadius: BorderRadius.circular(16),
+            child: PageView.builder(
+              controller: _pageController,
+              itemCount: widget.temples.length,
+              onPageChanged: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              itemBuilder: (context, index) {
+                return Container(
+                  width: double.infinity,
+                  height: 258,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(widget.temples[index].image),
+                      fit: BoxFit.cover,
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                );
+              },
             ),
           ),
         ),
@@ -48,17 +86,14 @@ class _TempleImageState extends State<TempleImage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             widget.temples.length,
-                (index) => GestureDetector(
-              onTap: () => _onCircleTapped(index),
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: CustomSvgIcons(
-                  icon: index == _currentIndex
-                      ? SvgIcons.selectedImage
-                      : SvgIcons.unselectedImage,
-                  width: 8,
-                  height: 8,
-                ),
+                (index) => Container(
+              margin: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: CustomSvgIcons(
+                icon: index == _currentIndex
+                    ? SvgIcons.selectedImage
+                    : SvgIcons.unselectedImage,
+                width: 8,
+                height: 8,
               ),
             ),
           ),
