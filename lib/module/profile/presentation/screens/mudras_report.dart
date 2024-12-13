@@ -84,8 +84,7 @@ class Mudras_ReporteState extends State<Mudras_Report> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.fill,
+            image: AssetImage(AssetsPath.bg),            fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(

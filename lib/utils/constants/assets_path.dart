@@ -89,6 +89,20 @@ class AssetsPath {
   static const sha4 = "assets/png/sha4.png";
   static const sha5 = "assets/png/sha5.png";
   static const pujari = "assets/png/pujari_booked.png";
+
+
+
+
+
+
+  static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
+  static const tarotCardSelectorCard =
+      "assets/png/tarot_card_selector_card.png";
+  static const tarotBg = "assets/png/tarot_bg.png";
+  static const tarotCloseCard = "assets/png/tarot_close_card.png";
+  static const tarotNumberCard = "assets/png/tarot_number_card.png";
+  static const tarotOpenCard = "assets/png/tarot_open_card.png";
+  static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
   static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
   static const tarotCardSelectorCard =
       "assets/png/tarot_card_selector_card.png";

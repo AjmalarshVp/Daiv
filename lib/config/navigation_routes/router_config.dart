@@ -61,9 +61,15 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:video_player/video_player.dart';
+import '../../module/book_screen/presentation/screen/book_read_screen.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+
+import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
 
 final router = GoRouter(
@@ -71,7 +77,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const ProfileLandingPage(),
+      builder: (context, state) => ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -211,8 +217,113 @@ final router = GoRouter(
       builder: (context, state) => const MediaLandingPage(),
     ),
     GoRoute(
+      path: Routes.addReelScreen,
+      builder: (context, state) => const AddReelScreen(),
+    ),
+    GoRoute(
+      path: Routes.editReelScreen,
+      builder: (context, state) => EditReelScreen(
+        videoPlayerController: state.extra as VideoPlayerController,
+      ),
+    ),
+    GoRoute(
+      path: Routes.myReelsScreen,
+      builder: (context, state) => const MyReelsScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicListPage,
+      builder: (context, state) => MusicListScreen(
+        args: state.extra as MusicListArgs,
+      ),
+    ),
+    GoRoute(
+        path: Routes.createPlayList,
+        builder: (context, state) => const ListOfPlaylistScreen()),
+    // GoRoute(
+    //   path: Routes.categoryVideo,
+    //   builder: (context, state) => CategoryVideo(
+    //     name: state.extra as String,
+    //   ),
+    // ),
+    GoRoute(
+      path: Routes.booksScreen,
+      builder: (context, state) => const Books(),
+    ),
+    GoRoute(
+      path: Routes.addReelScreen,
+      builder: (context, state) => const AddReelScreen(),
+    ),
+    GoRoute(
+      path: Routes.bookReadScreen,
+      builder: (context, state) =>
+          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.BookReadScreen,
+      builder: (context, state) =>
+          BookReadScreen(args: state.extra as BookReadScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.ChapterListScreen,
+      builder: (context, state) => const ChapterListScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaListScreen,
+      builder: (context, state) => const SevaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.prasadListScreen,
+      builder: (context, state) => const PrasadaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.donationListScreen,
+      builder: (context, state) => const DonationListScreen(),
+    ),
+    GoRoute(
+      path: Routes.stateListScreen,
+      builder: (context, state) => const StateListScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicLandingPage,
+      builder: (context, state) => const MusicLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.privacyPolicy,
+      builder: (context, state) => const PrivacyPolicy(),
+    ),
+    GoRoute(
+      path: Routes.tarotCardScreen,
+      builder: (context, state) => const TarotCardScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredCardsScreen,
+      builder: (context, state) => const SacredCardsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredNumbersScreen,
+      builder: (context, state) => const SacredNumbersScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeExploreLandingScreen,
+      builder: (context, state) => TempleExploreScreen(),
+    ),
+    GoRoute(
+        path: Routes.reelsLandingScreen,
+        builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
       path: Routes.profileLandingPage,
       builder: (context, state) => const ProfileLandingPage(),
+    ), GoRoute(
+      path: Routes.notificationAllPage,
+      builder: (context, state) =>  NotificationAll(),
     ),
     GoRoute(
       path: Routes.addReelScreen,
