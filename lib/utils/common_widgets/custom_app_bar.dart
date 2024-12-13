@@ -21,6 +21,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isNotificationVisible;
   final bool? leadingExpand;
   final PreferredSizeWidget? bottom;
+  final TextStyle? titleStyle;
 
   CustomAppBar({
     super.key,
@@ -36,6 +37,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.isSearchVisible = true,
     this.leadingExpand = false,
     this.bottom,
+    this.titleStyle,
   });
 
   @override
@@ -64,15 +66,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leadingWidth: leadingExpand! ? 70 : 50,
       title: TextWidget(
         textContent: title,
-        tStyle: centerTitle
-            ? Theme.of(context)
-                .extension<TextStyleThemeExtension>()!
-                .regular18!
-                .copyWith(color: Colors.black)
-            : Theme.of(context)
-                .extension<TextStyleThemeExtension>()!
-                .regular18!
-                .copyWith(color: Colors.black),
+        tStyle: titleStyle != null
+            ? titleStyle!
+            : centerTitle
+                ? Theme.of(context)
+                    .extension<TextStyleThemeExtension>()!
+                    .regular18!
+                    .copyWith(color: Colors.black)
+                : Theme.of(context)
+                    .extension<TextStyleThemeExtension>()!
+                    .regular18!
+                    .copyWith(color: Colors.black),
       ),
       actions: action,
       systemOverlayStyle: const SystemUiOverlayStyle(

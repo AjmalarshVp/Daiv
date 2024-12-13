@@ -1,7 +1,7 @@
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/seva_module.dart';
+import 'package:daiv/module/seva/data/seva_module.dart';
 
 class SevaModuleWidget extends StatefulWidget {
   final Seva seva;

@@ -2,11 +2,18 @@ import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
+
+
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  runApp(
+       const MyApp()
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -14,7 +21,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeUtil.init(context);
+
+      SizeUtil.init(context);
 
     return MediaQuery(
       data: MediaQuery.of(context)
@@ -26,5 +34,6 @@ class MyApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
       ),
     );
+
   }
 }

@@ -1,0 +1,114 @@
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../utils/common_widgets/custom_app_bar.dart';
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../../data/explore_temple.dart';
+import '../../data/temple_details.dart';
+import '../widgets/book_seva_widget.dart';
+
+import '../widgets/temple_details_widget.dart';
+import '../widgets/temple_widgets.dart';
+import 'explore_temple.dart';
+
+class ExploreTempleScreen extends StatefulWidget {
+  const ExploreTempleScreen({super.key});
+
+  @override
+  State<ExploreTempleScreen> createState() => _ExploreTempleScreenState();
+}
+
+class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
+  final List<ExploreTemple> templeImages = [
+    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
+    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
+    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
+    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
+  ];
+
+  final List<TempleDetails> templeDetails = [
+    TempleDetails(
+      templeName: 'Meenakshi Amman Temple',
+      title: 'Dedicated to Goddess Meenakshi and Lord Shiva',
+      description:
+          'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+      rating: 4.9,
+      reviewCount: 2900,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider.value(
+      value: SevaBloc(),
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: CustomAppBar(
+          title: 'Explore Temples',
+        ),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              TempleImage(temples: templeImages),
+              SizedBox(height: 5),
+              TempleDetailsWidget(
+                templeDetails: templeDetails[0],
+                onJoinPressed: () {},
+              ),
+              SizedBox(height: 5),
+              const Padding(
+                padding: EdgeInsets.all(16.0),
+                child: BookSevaWidget(),
+              )
+            ],
+          ),
+        ),
+        bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
+          builder: (context, state) {
+            bool buttonValue =
+                state is ProceedButtonState ? state.isChange : false;
+            String amount = state is ProceedButtonState ? state.amount : "";
+            return amount.isNotEmpty
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Container(
+                        height: 90,
+                        width: MediaQuery.of(context).size.width / 2,
+                        color: Colors.red,
+                        child: Text(amount),
+                      ),
+                      CommonElevatedButton(
+                        width: MediaQuery.of(context).size.width / 2,
+                        label: "Proceed",
+                        bgColor:
+                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        onPressed: () {},
+                      )
+                    ],
+                  )
+                : Container(
+                    height: 90,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      child: CommonElevatedButton(
+                        label: 'Proceed',
+                        bgColor:
+                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        onPressed: () {},
+                      ),
+                    ),
+                  );
+          },
+        ),
+      ),
+    );
+  }
+}

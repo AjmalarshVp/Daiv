@@ -79,13 +79,18 @@ class _HomeScreenState extends State<HomeScreen> {
           leading: Row(
             children: [
               10.wGap,
-              const CircleAvatar(
-                radius: 23,
-                backgroundImage: AssetImage(AssetsPath.homeCate),
+              GestureDetector(
+                onTap: (){
+
+                },
+                child: const CircleAvatar(
+                  radius: 23,
+                  backgroundImage: AssetImage(AssetsPath.homeCate),
+                ),
               ),
               10.wGap,
               Text(
-                "Hi, Ashwika,",
+                "Hi, Arsh,",
                 style: Theme.of(context)
                     .extension<TextStyleThemeExtension>()
                     ?.medium16!

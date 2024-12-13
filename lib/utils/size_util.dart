@@ -1,4 +1,3 @@
-
 import 'package:daiv/common_import.dart';
 
 class SizeUtil {
@@ -9,6 +8,6 @@ class SizeUtil {
   }
 
   static MediaQueryData get mediaQuery => _mediaQueryData;
-  static int get baseHeight => 812;
+  static int get baseHeight => 913;
   static int get baseWidth => 375;
 }
