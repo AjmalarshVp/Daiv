@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'custom_text_field.dart';
 import 'custom_dropdown_field.dart';
 

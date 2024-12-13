@@ -183,4 +183,5 @@ class SvgIcons {
   static String flagIndia = "assets/svg/india.svg";
   static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
+  static String upwardArrow = "assets/svg/upwardArrow.svg";
 }
