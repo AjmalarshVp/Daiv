@@ -14,6 +14,10 @@ class ChangeButtonValue extends SevaEvent {
 class ProceedButton extends SevaEvent {
   final bool isChange;
   final String amount;
+  final DonationModel donationModel;
 
-  ProceedButton({required this.isChange, required this.amount});
+  ProceedButton(
+      {required this.isChange,
+      required this.amount,
+      required this.donationModel});
 }
