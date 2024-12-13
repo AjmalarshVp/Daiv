@@ -37,28 +37,18 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         minAmount: '800',
       ),
     ],
-    'Prasadam': [
+    "Prasadam":[
       DropdownOption(
         image: 'assets/png/annadaan.png',
-        title: 'Prasadam 1',
-        minAmount: '500',
-      ),
-      DropdownOption(
-        image: 'assets/png/annadaan.png',
-        title: 'Prasadam 2',
-        minAmount: '1000',
+        title: 'Anna Daanam',
+        minAmount: '800',
       ),
     ],
-    'Seva': [
+    "Seva":[
       DropdownOption(
         image: 'assets/png/annadaan.png',
-        title: 'Seva 1',
-        minAmount: '1500',
-      ),
-      DropdownOption(
-        image: 'assets/png/annadaan.png',
-        title: 'Seva 2',
-        minAmount: '2000',
+        title: 'Anna Daanam',
+        minAmount: '800',
       ),
     ],
   };

@@ -5,6 +5,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import '../../../../common_import.dart';
 import '../../data/book_seva_dropdown.dart';
 import 'delivery_widget.dart';
+import 'explore_seva_widget.dart';
 
 class CustomExpandableContainer extends StatefulWidget {
   final String label;
@@ -61,8 +62,6 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
-        height: _isExpanded ? expandedHeight : collapsedHeight,
-        width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           border: Border.all(
@@ -72,79 +71,64 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  _selectedValue != null
-                      ? _selectedValue!.title
-                      : widget.label,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: Color(0xFF363B4B),
-                    fontWeight: FontWeight.bold,
+            Container(
+              height: 50,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    _selectedValue != null
+                        ? _selectedValue!.title
+                        : widget.label,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Color(0xFF363B4B),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                CustomSvgIcons(
-                  icon: _isExpanded
-                      ? SvgIcons.dropdownexpand
-                      : SvgIcons.dropdowncollapse,
-                  height: 9,
-                  width: 9,
-                ),
-              ],
+                  CustomSvgIcons(
+                    icon: _isExpanded
+                        ? SvgIcons.dropdowncollapse
+                        : SvgIcons.dropdownexpand,
+                    height: 9,
+                    width: 9,
+                  ),
+                ],
+              ),
             ),
-
-            if (_isExpanded)
-              SizedBox(height: 20),
-            if (_isExpanded)
-              Expanded(
-                child: ListView(
-                  children: [
-                    if (widget.dropdownType == DropdownWidgetType.PrasadamDropdown)
-                      PincodeDeliveryWidget(),
-                    ListView.builder(
+            if (_isExpanded) ...[
+              const SizedBox(height: 20),
+              widget.label == "Seva"
+                  ? ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true, // Allow ListView to adjust its height
                       itemCount: widget.items.length,
+                      itemBuilder: (context, index) {
+                        return const TempleExploreSevaWidget();
+                      },
+                    )
+                  : ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: widget.items.length,
                       itemBuilder: (context, index) {
                         final option = widget.items[index];
-                        Widget dropdownWidget;
-                        switch (widget.dropdownType) {
-                          case DropdownWidgetType.SevaDropdown:
-                            dropdownWidget = SevaDropdownWidget(
-                              option: option,
-                              onAddPressed: () {
-                                setState(() {
-                                  _selectedValue = option;
-                                  _isExpanded = false;
-                                  widget.onChanged(_selectedValue);
-                                });
-                              },
-                            );
-                            break;
-                          case DropdownWidgetType.PrasadamDropdown:
-                            dropdownWidget = PrasadamDropdownWidget(
-                              option: option,
-                              onAddPressed: () {
-                                setState(() {
-                                  _selectedValue = option;
-                                  _isExpanded = false;
-                                  widget.onChanged(_selectedValue);
-                                });
-                              },
-                            );
-                            break;
-                        }
-                        return dropdownWidget;
+                        return SevaDropdownWidget(
+                          option: option,
+                          onAddPressed: () {
+                            setState(() {
+                              _selectedValue = option;
+                              _isExpanded = false;
+                              widget.onChanged(_selectedValue);
+                            });
+                          },
+                        );
                       },
                     ),
-                  ],
-                ),
-              ),
+            ],
           ],
         ),
       ),
