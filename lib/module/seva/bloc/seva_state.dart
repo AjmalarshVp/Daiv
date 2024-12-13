@@ -14,9 +14,10 @@ final class ChangeButtonState extends SevaState {
 final class ProceedButtonState extends SevaState {
   final bool isChange;
   final String amount;
+  final List<Map<String, int>> donationList;
 
-  ProceedButtonState({
-    required this.isChange,
-    required this.amount,
-  });
+  ProceedButtonState(
+      {required this.isChange,
+      required this.amount,
+      required this.donationList});
 }
