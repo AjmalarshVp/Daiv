@@ -38,7 +38,7 @@ class Routes {
   static const editReelScreen = '/editReelScreen';
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
-  static const BookReadScreen = '/MediaBook';
+  static const aboutBookScreen = '/aboutBookScreen';
   static const ChapterListScreen = '/ChapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
@@ -52,6 +52,15 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const exploreTemple = '/exploreTemple';
+  static const helpCenterScreen = '/helpCenterScreen';
+  static const raisedIssueScreen = '/raisedIssueScreen';
+  static const orderRelatedIssues = '/orderRelatedIssues';
+  static const reportIssueScreen = '/reportIssueScreen';
+  static const communityLandingPage = '/communityLandingPage';
+  static const communityDetailsScreen = '/communityDetailsScreen';
+  static const communityInfo = '/communityInfo';
+  static const profileScreen = '/profileScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';
   static const notificationSettingsScreen = '/notificationScreen';

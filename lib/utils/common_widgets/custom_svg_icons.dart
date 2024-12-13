@@ -96,10 +96,12 @@ class SvgIcons {
   static String favIcon = "assets/svg/favIcon.svg";
   static String starIcon = "assets/svg/star_iocnsvg.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
+  static String rightArrowIcon = "assets/svg/right_arrow_icon.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
   static String searchIcon = "assets/svg/search_icon.svg";
   static String galleryIcon = "assets/svg/gallery_icon.svg";
+  static String thankYouIcon = "assets/svg/thank_you.svg";
   static String editIcon = "assets/svg/edit_icon.svg";
   static String musicIcon = "assets/svg/music_icon.svg";
   static String speakerIcon = "assets/svg/speaker_icon.svg";
@@ -191,6 +193,10 @@ class SvgIcons {
   static String boxalphabet = "assets/svg/boxalphabet.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
+  static String selectedImage = "assets/svg/selected_image.svg";
+  static String unselectedImage = "assets/svg/unselected_image.svg";
+  static String dropdownexpand = "assets/svg/expand_dropdown.svg";
+  static String dropdowncollapse = "assets/svg/collapse_dropdown.svg";
   static String filterIcon = "assets/svg/filter_icon.svg";
   static String sortingIcon = "assets/svg/sorting_icon.svg";
   static String heart = "assets/svg/heart.svg";
@@ -200,5 +206,9 @@ class SvgIcons {
   static String filter_icon = "assets/svg/filter_icon.svg";
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
+  static String flagIndia = "assets/svg/india.svg";
+  static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
+  static String box = "assets/svg/box.svg";
+
 }
