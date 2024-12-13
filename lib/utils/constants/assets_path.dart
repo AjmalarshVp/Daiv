@@ -83,6 +83,12 @@ class AssetsPath {
   static const bhagavadgita = "assets/png/Bhagvadgita.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
+  static const sha1 = "assets/png/sha1.png";
+  static const sha2 = "assets/png/sha2.png";
+  static const sha3 = "assets/png/sha3.png";
+  static const sha4 = "assets/png/sha4.png";
+  static const sha5 = "assets/png/sha5.png";
+  static const pujari = "assets/png/pujari_booked.png";
   static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
   static const tarotCardSelectorCard =
       "assets/png/tarot_card_selector_card.png";

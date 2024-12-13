@@ -158,6 +158,32 @@ class SvgIcons {
   static String favFilledIcon = "assets/svg/heart_icon.svg";
   static String backward10Second = "assets/svg/backward_10_seconds.svg";
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
+  static String camera = 'assets/svg/camera_Icon.svg';
+  static String drawerIcon = 'assets/svg/drawer_menu.svg';
+  static String femaleIcon = 'assets/svg/female_avatar.svg';
+  static String maleIcon = 'assets/svg/male_Avatar.svg';
+  static String othersIcon = 'assets/svg/others_Avatar.svg';
+  static String donations = 'assets/svg/Donations.svg';
+  static String help = 'assets/svg/Help_center.svg';
+  static String myorders = 'assets/svg/My_Orders.svg';
+  static String community = 'assets/svg/Community_Channel.svg';
+  static String languages = 'assets/svg/Languages.svg';
+  static String coupons = 'assets/svg/Coupons_Referrals.svg';
+  static String setting = 'assets/svg/Setting.svg';
+  static String view_more = 'assets/svg/view_more.svg';
+  static String location = 'assets/svg/location.svg';
+  static String downloadicon = 'assets/svg/downloadicon.svg';
+
+
+
+
+
+
+
+
+
+
+
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
