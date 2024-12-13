@@ -49,83 +49,91 @@ class _ProductListWidgetState extends State<ProductListWidget> {
             ),
             padding: const EdgeInsets.all(12),
             margin: const EdgeInsets.symmetric(vertical: 6.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Image.network(
-                  widget.imagePath,
-                  height: 130,
-                  width: 133,
-                  fit: BoxFit.cover,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  widget.productName,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+            child: GestureDetector(
+              // onTap: () {
+              //   // Navigate to ProductDetailScreen when the column is tapped
+              //   Navigator.push(
+              //     context,
+              //     MaterialPageRoute(builder: (context) => ProductDetailScreen()),
+              //   );
+              // },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Image.network(
+                    widget.imagePath,
+                    height: 130,
+                    width: 133,
+                    fit: BoxFit.cover,
                   ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.productName,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/star_icon.svg', // Replace with your SVG path or widget
+                        height: 16,
+                        width: 16,
+                        fit: BoxFit.cover,
+                      ),
+                      Text(
+                        widget.categoryText,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.amount,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      const Text(
+                        '1600',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                          decoration: TextDecoration.lineThrough, // To show the strike-through effect
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      const Text(
+                        '50% OFF',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFCD9738),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
 
-                const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    SvgPicture.asset(
-                      SvgIcons.starIcon  ,
-                      height: 16,
-                      width: 16,
-                      fit: BoxFit.cover,
-                    ),
-                    Text(
-                     widget.categoryText,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.amount,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    const Text(
-                      '1600',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                        decoration: TextDecoration.lineThrough, // To show the strike-through effect
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    const Text(
-                      '50% OFF',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFFCD9738),
-                      ),
-                    ),
-                  ],
-                )
-
-              ],
-            ),
           ),
           Positioned(
             top: 20,
