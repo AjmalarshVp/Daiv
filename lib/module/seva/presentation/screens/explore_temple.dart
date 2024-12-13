@@ -51,7 +51,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
           child: Column(
             children: [
               TempleImage(temples: templeImages),
-              SizedBox(height: 5),
+              const SizedBox(height: 5),
               TempleDetailsWidget(
                 templeDetails: templeDetails[0],
                 onJoinPressed: () {},
@@ -60,7 +60,8 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
               const Padding(
                 padding: EdgeInsets.all(16.0),
                 child: BookSevaWidget(),
-              )
+              ),
+
             ],
           ),
         ),
