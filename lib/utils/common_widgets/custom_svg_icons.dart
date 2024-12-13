@@ -194,4 +194,6 @@ class SvgIcons {
   static String songIcon = "assets/svg/song_icon.svg";
   static String videoIcon = "assets/svg/video_icon.svg";
   static String cutIcon = "assets/svg/cut_icon.svg";
+  static String box = "assets/svg/box.svg";
+
 }
