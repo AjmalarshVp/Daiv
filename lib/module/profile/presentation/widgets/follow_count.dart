@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../screens/follow.dart';
 
 class followers_Container extends StatelessWidget {
@@ -31,11 +33,11 @@ class followers_Container extends StatelessWidget {
 
           GestureDetector(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => FollowReport(type: 'Followers')
-              ),
-            );
+
+            context.go(Routes.followReport);
+
+
+
   },
     child:
           Column(

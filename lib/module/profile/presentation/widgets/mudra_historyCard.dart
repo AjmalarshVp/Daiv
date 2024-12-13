@@ -2,12 +2,13 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
 
 class PrizeHistoryContainer extends StatelessWidget {
   final String prizeName;
   final String priceDetails;
-  final String creditDebit;  // Can be 'Credit' or 'Debit'
+  final String creditDebit; // Can be 'Credit' or 'Debit'
   final double amount;
 
   PrizeHistoryContainer({
@@ -19,7 +20,8 @@ class PrizeHistoryContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);  // Access theme for styling
+    final theme = Theme.of(context); // Access theme for styling
+    final style = theme.extension<TextStyleThemeExtension>()!;
 
     return Container(
       margin: const EdgeInsets.only(right: 10, left: 10, top: 10),
@@ -42,28 +44,25 @@ class PrizeHistoryContainer extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  prizeName,
-                  style: theme.extension<TextStyleThemeExtension>()?.bold18?.copyWith(color: Colors.black),
-
+                TextWidget(
+                  textContent: prizeName,
+                  tStyle: style.bold16!.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-
-                Text(
-                  priceDetails,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.extension<TextStyleThemeExtension>()?.medium16?.copyWith(color: Colors.black),
-
+                TextWidget(
+                  textContent: priceDetails,
+                  tStyle: style.medium14!.copyWith(
+                    color: Colors.black,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-                // const Spacer()
-
               ],
             ),
             20.wGap,
@@ -71,32 +70,28 @@ class PrizeHistoryContainer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-
-Center(child:
-
-        Image.asset(
+                Center(
+                  child: Image.asset(
                     AssetsPath.mudraCoin, // Reference AssetsPath constant
                     // height: 30,
                     // width: 300,
                     fit: BoxFit.cover,
-                  )
-    ,)
-,
-                10.hGap,
-
-
-                // const Spacer(),
-                Text(
-                  '${creditDebit == 'Credit' ? '+' : '-'}${amount.toStringAsFixed(0)}',
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: 12,
-                    color: creditDebit == 'Credit'
-                        ? Color(0xff9BB34E) // Color for Credit (greenish)
-                        : Color(0xffDC3E3E), // Color for Debit (redish)
                   ),
                 ),
+                10.hGap,
 
+                // const Spacer(),
 
+                TextWidget(
+                  textContent:
+                      '${creditDebit == 'Credit' ? '+' : '-'}${amount.toStringAsFixed(0)}',
+                  tStyle: style.bold16!.copyWith(
+                    color: creditDebit == 'Credit'
+                        ? Color(0xff9BB34E)
+                        : Color(0xffDC3E3E),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -63,7 +64,7 @@ class Mudras_ReporteState extends State<Mudras_Report> {
       ),
       PrizeHistory(
         prizeName: "Seva",
-        priceDetails: "You redeemed 50 Mudras on Bagyachakra",
+        priceDetails: "You redeem 50 Mudras on Bagyachakra",
         creditDebit: "Debit",
         amount: 50,
       ),
@@ -115,7 +116,7 @@ class Mudras_ReporteState extends State<Mudras_Report> {
                 Row(
                   children: [
                     10.wGap,
-                    SizedBox(
+                    Container(
                       width: 25,
                       child: Image.asset(
                         "assets/png/Group 3.png",
@@ -123,10 +124,12 @@ class Mudras_ReporteState extends State<Mudras_Report> {
                       ),
                     ),
                     20.wGap,
-                    Text(
-                      "Mudra History",
-                      style: theme.extension<TextStyleThemeExtension>()?.bold18?.copyWith(color: Colors.black),
-                    ),
+
+                    TextWidget(  textContent: 'Mudra History',   tStyle: style.bold16!.copyWith(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),),
+
                   ],
                 ),
 

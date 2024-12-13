@@ -56,4 +56,8 @@ class Routes {
   static const accountSettingsScreen = '/accountSettingsScreen';
   static const notificationSettingsScreen = '/notificationScreen';
   static const addressSettingsScreen = '/addressSettingsScreen';
+  static const mudrasReportScreen = '/mudrasReportScreen';
+  static const editProfileScreen = '/editProfileScreen';
+  static const myOrdersScreen = '/myOrdersScreen';
+  static const followReport = '/followReport';
 }

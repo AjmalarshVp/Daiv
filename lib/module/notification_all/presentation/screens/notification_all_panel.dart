@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
 import '../widgets/notification_card.dart';
 
@@ -18,7 +20,8 @@ class _NotificationAllState extends State<NotificationAll> {
   Widget build(BuildContext context) {
     // Category buttons
     final categories = ['All', 'Seva', 'Prasad', 'Donation', 'Offers', 'Orders'];
-
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -33,7 +36,7 @@ class _NotificationAllState extends State<NotificationAll> {
         ),
         child: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 1.w),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Column(
               children: [
                 // Horizontal Scrollable Category Buttons
@@ -64,13 +67,20 @@ class _NotificationAllState extends State<NotificationAll> {
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16), // Add some padding for text
                                 child: Center(
-                                  child: Text(
-                                    category,
-                                    style: TextStyle(
+                                  child:
+
+                                  TextWidget(
+                                    textContent: category,
+                                    tStyle: style.regular14!.copyWith(
                                       color: Colors.black,
-                                      fontSize: 18,
                                     ),
                                   ),
+
+
+
+
+
+
                                 ),
                               ),
                             ),
@@ -103,14 +113,19 @@ class _NotificationAllState extends State<NotificationAll> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(10),
 
-                                  child: Text(
-                                    category,
-                                    style: TextStyle(
+                                  child:
+
+                                  TextWidget(
+                                    textContent: category,
+                                    tStyle: style.regular14!.copyWith(
                                       color: Colors.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.normal,
                                     ),
                                   ),
+
+
+
+
+
                                 ),
                               ),
                             ),
@@ -120,7 +135,8 @@ class _NotificationAllState extends State<NotificationAll> {
                     }).toList(),
                   ),
                 ),
-                const SizedBox(height: 20),
+
+                20.hGap,
 
                 // Body Section
                 Expanded(
@@ -130,14 +146,18 @@ class _NotificationAllState extends State<NotificationAll> {
                       
                         color: Colors.blueGrey[100], // Adjust this color if needed
                         child: Center(
-                          child: Text(
-                            'Selected Category: $selectedType',
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
+                          child:
+
+
+                          TextWidget(
+                            textContent:    'Selected Category: $selectedType',
+                            tStyle: style.regular14!.copyWith(
                               color: Color(0xffAE6F29),
                             ),
                           ),
+
+
+
                         ),
                       ),
 

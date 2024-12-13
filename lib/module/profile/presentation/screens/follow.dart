@@ -5,13 +5,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
-// Assuming this widget is available for showing follower profiles
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../widgets/following_card.dart';
-import '../widgets/mudra_card.dart';
-import '../widgets/profile_card.dart';
-import 'mudras_report.dart';
-
 
 class FollowingData {
   final String imagePath;
@@ -34,10 +30,8 @@ class FollowerData {
     required this.imagePath,
     required this.name,
     required this.status,
-  });}
-
-
-
+  });
+}
 
 class FollowReport extends StatefulWidget {
   final String type; // Accept either 'Followers' or 'Following'
@@ -54,35 +48,41 @@ class _FollowReportState extends State<FollowReport> {
   int Following = 272;
   final TextEditingController _searchController = TextEditingController();
 
-  int  Follower = 356;
+  int Follower = 356;
   final List<FollowingData> followingList = [
-    FollowingData(imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
-
-    FollowingData(imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
-    FollowingData(imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
-    FollowingData(imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
-    FollowingData(imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
-    FollowingData(imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
-    FollowingData(imagePath: AssetsPath.sha5, name: 'Akash', status: 'Unfollow'),
-    FollowingData(imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
-
-
-
+    FollowingData(
+        imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
+    FollowingData(
+        imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.sha5, name: 'Akash', status: 'Unfollow'),
+    FollowingData(
+        imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
   ];
 
-
   final List<FollowerData> followerList = [
-    FollowerData(imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
+    FollowerData(
+        imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
     FollowerData(imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
-    FollowerData(imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
+    FollowerData(
+        imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
     FollowerData(imagePath: AssetsPath.sha5, name: 'Akash', status: 'Unfollow'),
-    FollowerData(imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
-
-    FollowerData(imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
-
-    FollowerData(imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
-    FollowerData(imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
-
+    FollowerData(
+        imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
+    FollowerData(
+        imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
+    FollowerData(
+        imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
+    FollowerData(
+        imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
   ];
   @override
   void initState() {
@@ -93,14 +93,13 @@ class _FollowReportState extends State<FollowReport> {
 
   @override
   Widget build(BuildContext context) {
-
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
-      key: widget.key, // Pass the key to CustomScaffold
-      backgroundColor: Colors.white, // Custom background color
+      key: widget.key,
+      backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: selectedType, // Dynamically set the title of the app bar
+        title: selectedType,
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -115,7 +114,6 @@ class _FollowReportState extends State<FollowReport> {
             child: Column(
               children: [
                 30.hGap,
-
                 Container(
                   height: 40.h,
                   decoration: BoxDecoration(
@@ -136,8 +134,8 @@ class _FollowReportState extends State<FollowReport> {
                         .extension<TextStyleThemeExtension>()!
                         .regular19!
                         .copyWith(
-                      color: const Color(0xff67687C),
-                    ),
+                          color: const Color(0xff67687C),
+                        ),
                     textAlignVertical: TextAlignVertical.top,
                     decoration: InputDecoration(
                       border: InputBorder.none,
@@ -150,8 +148,8 @@ class _FollowReportState extends State<FollowReport> {
                           .extension<TextStyleThemeExtension>()!
                           .regular18!
                           .copyWith(
-                        color: const Color(0xff67687C),
-                      ),
+                            color: const Color(0xff67687C),
+                          ),
                       prefixIcon: CustomSvgIcons(
                         icon: SvgIcons.searchIcon,
                         height: 20.h,
@@ -159,7 +157,6 @@ class _FollowReportState extends State<FollowReport> {
                     ),
                   ),
                 ),
-
                 30.hGap,
                 Center(
                   child: Row(
@@ -175,14 +172,21 @@ class _FollowReportState extends State<FollowReport> {
                           },
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              foregroundColor: selectedType == 'Followers' ? Colors.white : Colors.black,
-                              backgroundColor: selectedType == 'Followers' ? Colors.white : Colors.transparent, // Text color when selected
-                              elevation: selectedType == 'Followers' ? 5 : 0, // Elevation for selected state
+                              foregroundColor: selectedType == 'Followers'
+                                  ? Colors.white
+                                  : Colors.black,
+                              backgroundColor: selectedType == 'Followers'
+                                  ? Colors.white
+                                  : Colors.transparent,
+                              elevation: selectedType == 'Followers' ? 5 : 0,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               side: BorderSide(
-                                color: selectedType == 'Followers' ? Colors.white : Colors.transparent, // No border when unselected
+                                color: selectedType == 'Followers'
+                                    ? Colors.white
+                                    : Colors
+                                        .transparent, // No border when unselected
                               ),
                             ),
                             onPressed: () {
@@ -190,19 +194,19 @@ class _FollowReportState extends State<FollowReport> {
                                 selectedType = 'Followers'; // Select Followers
                               });
                             },
-                            child: Text(
-                              '$Follower followers ',
-                              // '$Following followers',
-                              style: style.bold18!.copyWith(
-                                color: selectedType == 'Followers' ?  Color(0xffAE6F29) : Colors.black, // Text color when selected
+                            child: TextWidget(
+                              textContent: '$Follower Followers ',
+                              tStyle: style.bold16!.copyWith(
+                                color: selectedType == 'Followers'
+                                    ? Color(0xffAE6F29)
+                                    : Colors.black, // Text color when selected
                               ),
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(width: 20), // Gap between the two containers
+                      20.wGap,
 
-                      // Following button
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -212,14 +216,24 @@ class _FollowReportState extends State<FollowReport> {
                           },
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              foregroundColor: selectedType == 'Following' ? Colors.white : Colors.black,
-                              backgroundColor: selectedType == 'Following' ? Colors.white : Colors.transparent, // Text color when selected
-                              elevation: selectedType == 'Following' ? 5 : 0, // Elevation for selected state
+                              foregroundColor: selectedType == 'Following'
+                                  ? Colors.white
+                                  : Colors.black,
+                              backgroundColor: selectedType == 'Following'
+                                  ? Colors.white
+                                  : Colors
+                                      .transparent, // Text color when selected
+                              elevation: selectedType == 'Following'
+                                  ? 5
+                                  : 0, // Elevation for selected state
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               side: BorderSide(
-                                color: selectedType == 'Following' ? Colors.white : Colors.transparent, // No border when unselected
+                                color: selectedType == 'Following'
+                                    ? Colors.white
+                                    : Colors
+                                        .transparent, // No border when unselected
                               ),
                             ),
                             onPressed: () {
@@ -227,19 +241,13 @@ class _FollowReportState extends State<FollowReport> {
                                 selectedType = 'Following'; // Select Following
                               });
                             },
-                            child: Text(
-
-                               '$Following Following',
-
-                              style: style.bold18!.copyWith(
-                                color: selectedType == 'Following' ?  Color(0xffAE6F29) : Colors.black, // Text color when selected
+                            child: TextWidget(
+                              textContent: '$Following Following',
+                              tStyle: style.bold16!.copyWith(
+                                color: selectedType == 'Followers'
+                                    ? Color(0xffAE6F29)
+                                    : Colors.black, // Text color when selected
                               ),
-
-
-                              // style: TextStyle(
-                              //   color: selectedType == 'Following' ?  Color(0xffAE6F29) : Colors.black, // Text color when selected
-                              //   fontSize: 16,
-                              // ),
                             ),
                           ),
                         ),
@@ -247,10 +255,7 @@ class _FollowReportState extends State<FollowReport> {
                     ],
                   ),
                 ),
-
-                SizedBox(height: 24), // Gap
-
-                // User Data & Images Grid Section
+                24.hGap,
                 Expanded(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
@@ -262,53 +267,45 @@ class _FollowReportState extends State<FollowReport> {
                         ),
                       ),
                       child: selectedType == 'Followers'
-                          ?   SingleChildScrollView(  // Make only the FollowingCards section scrollable
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,  // Align the children to the start of the column
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: followerList.map((FollowerData) {
-                            return Column(
-                              children: [
-                                FollowerCard(
-                              imagePath:FollowerData .imagePath,
-                              name: FollowerData.name,
-                              status: FollowerData.status,
-                              onButtonPressed: () {
-                                // Handle button action here, like follow/unfollow logic
-                              },
+                          ? SingleChildScrollView(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: followerList.map((FollowerData) {
+                                  return Column(
+                                    children: [
+                                      FollowerCard(
+                                        imagePath: FollowerData.imagePath,
+                                        name: FollowerData.name,
+                                        status: FollowerData.status,
+                                        onButtonPressed: () {},
+                                      ),
+                                      12.hGap,
+                                    ],
+                                  );
+                                }).toList(),
+                              ),
+                            )
+                          : SingleChildScrollView(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment
+                                    .start, // Align the children to the start of the column
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: followingList.map((followingData) {
+                                  return Column(
+                                    children: [
+                                      FollowingCards(
+                                        imagePath: followingData.imagePath,
+                                        name: followingData.name,
+                                        status: followingData.status,
+                                        onButtonPressed: () {},
+                                      ),
+                                      12.hGap,
+                                    ],
+                                  );
+                                }).toList(),
+                              ),
                             ),
-
-                                SizedBox(height: 12), // Adds 12 pixels of space between cards
-                              ],
-                            );
-                          }).toList(),
-                        ),
-                      )
-                          :
-
-                      SingleChildScrollView(  // Make only the FollowingCards section scrollable
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,  // Align the children to the start of the column
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: followingList.map((followingData) {
-                            return Column(
-                              children: [
-                                FollowingCards(
-                                  imagePath: followingData.imagePath,
-                                  name: followingData.name,
-                                  status: followingData.status,
-                                  onButtonPressed: () {
-                                    // Handle button action here, like follow/unfollow logic
-                                  },
-                                ),
-                                SizedBox(height: 12), // Adds 12 pixels of space between cards
-                              ],
-                            );
-                          }).toList(),
-                        ),
-                      ),
-
-
                     ),
                   ),
                 ),

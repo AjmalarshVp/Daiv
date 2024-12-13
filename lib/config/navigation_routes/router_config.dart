@@ -61,15 +61,17 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
-import 'package:video_player/video_player.dart';
-import '../../module/book_screen/presentation/screen/book_read_screen.dart';
-import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
+import '../../module/profile/presentation/screens/edit_profile.dart';
+import '../../module/profile/presentation/screens/follow.dart';
+import '../../module/profile/presentation/screens/mudras_report.dart';
+import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
 
 final router = GoRouter(
@@ -77,7 +79,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => ProfileLandingPage(),
+      builder: (context, state) => NotificationAll(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -435,5 +437,23 @@ final router = GoRouter(
       path: Routes.addressSettingsScreen,
       builder: (context, state) => AddressSettingsScreen(),
     ),
+
+    GoRoute(
+      path: Routes.mudrasReportScreen,
+      builder: (context, state) => Mudras_Report(),
+    ),
+    GoRoute(
+      path: Routes.editProfileScreen,
+      builder: (context, state) => Edir_PrPage(),
+    ),
+    GoRoute(
+      path: Routes.myOrdersScreen,
+      builder: (context, state) => MyOrders(),
+    ),
+   GoRoute(
+      path: Routes.followReport,
+      builder: (context, state) =>  FollowReport(type: ''),
+    ),
+
   ],
 );

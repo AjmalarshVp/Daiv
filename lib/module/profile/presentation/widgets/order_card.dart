@@ -33,9 +33,9 @@ class MyOrderCard extends StatelessWidget {
     } else if (status == "Pending") {
       navigateToPendingPage(context);
     } else if (status == "Successful") {
-      navigateToSuccessfulPage(context);    }
+      navigateToSuccessfulPage(context);
+    }
   }
-
 
 // Function for navigating to Pending Pooja Page
 
@@ -44,7 +44,8 @@ class MyOrderCard extends StatelessWidget {
     String poojariName = "Kishan Ji";
     String item = "Ordered";
     String orderid = "ABC123456";
-    String poojabio = "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi...";
+    String poojabio =
+        "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi...";
     String poojaName = "Baglamukhi Pooja Havan";
     String experience = "8";
     String rating = "4.3";
@@ -58,7 +59,8 @@ class MyOrderCard extends StatelessWidget {
       {'status': 'Out for Delivery', 'date': ''},
       {'status': 'Delivered', 'date': ''},
     ];
-    String poojaLocation = "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
+    String poojaLocation =
+        "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
     String poojaPrize = "2000";
     String items = "1000";
     String tax = "200";
@@ -67,7 +69,8 @@ class MyOrderCard extends StatelessWidget {
     String mudrasSaving = "100";
     String platformFee = "50";
     String totalAmount = "3000";
-    String poojaImage = AssetsPath.mudraTopCoin ; // Replace with actual image path
+    String poojaImage =
+        AssetsPath.mudraTopCoin; // Replace with actual image path
 
     // Navigate and pass data
     Navigator.push(
@@ -101,15 +104,13 @@ class MyOrderCard extends StatelessWidget {
     );
   }
 
-
-
-
   void navigateToPendingPage(BuildContext context) {
     // Dummy data to pass
     String poojariName = "Kishan Ji";
     String item = "Ordered";
     String orderid = "ABC123456";
-    String poojabio = "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi...";
+    String poojabio =
+        "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi...";
     String poojaName = "Baglamukhi Pooja Havan";
     String experience = "8";
     String rating = "4.3";
@@ -123,7 +124,8 @@ class MyOrderCard extends StatelessWidget {
       {'status': 'Out for Delivery', 'date': ''},
       {'status': 'Delivered', 'date': ''},
     ];
-    String poojaLocation = "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
+    String poojaLocation =
+        "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
     String poojaPrize = "2000";
     String items = "1000";
     String tax = "200";
@@ -132,7 +134,8 @@ class MyOrderCard extends StatelessWidget {
     String mudrasSaving = "100";
     String platformFee = "50";
     String totalAmount = "3000";
-    String poojaImage = "assets/quiz_card.png"; // Replace with actual image path
+    String poojaImage =
+        "assets/quiz_card.png"; // Replace with actual image path
 
     // Navigate and pass data
     Navigator.push(
@@ -172,7 +175,8 @@ class MyOrderCard extends StatelessWidget {
     String poojariName = "Kishan Ji";
     String item = "Booked Poojri";
     String orderid = "ABC123456";
-    String poojabio = "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi, a powerful goddess known for her ability to protect and annihilate negativity. Her puja vidhi involves specific rituals, mantras, and offerings that hold deep significance in Hindu tradition.";
+    String poojabio =
+        "Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi, a powerful goddess known for her ability to protect and annihilate negativity. Her puja vidhi involves specific rituals, mantras, and offerings that hold deep significance in Hindu tradition.";
     String poojaName = "Baglamukhi Pooja Havan";
     String experience = "8";
     String rating = "4.3";
@@ -186,7 +190,8 @@ class MyOrderCard extends StatelessWidget {
       {'status': 'Out for Delivery', 'date': ''},
       {'status': 'Delivered', 'date': ''},
     ];
-    String poojaLocation = "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
+    String poojaLocation =
+        "A-416/2, Greenfield Apartments, Bengaluru, Karnataka - 560102";
     String poojaPrize = "2000";
     String items = "1000";
     String tax = "200";
@@ -195,7 +200,8 @@ class MyOrderCard extends StatelessWidget {
     String mudrasSaving = "100";
     String platformFee = "50";
     String totalAmount = "3000";
-    String poojaImage = "assets/poojari_image.png"; // Replace with actual image path
+    String poojaImage =
+        "assets/poojari_image.png"; // Replace with actual image path
 
     // Navigate and pass data
     Navigator.push(
@@ -228,8 +234,6 @@ class MyOrderCard extends StatelessWidget {
       ),
     );
   }
-
-
 
   MyOrderCard({required this.data});
 
@@ -266,7 +270,6 @@ class MyOrderCard extends StatelessWidget {
                       // fontWeight: FontWeight.bold,
                       color: Colors.grey.shade600, // Apply the desired color
                     ),
-
                   ),
                   SizedBox(height: 4),
                   Text(
@@ -279,40 +282,35 @@ class MyOrderCard extends StatelessWidget {
                   ),
                   // Display location if available
 
-            if (data.location != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8.0),
-              child: Row(
-                children: [
-                  // Add the icon before the location text
+                  if (data.location != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            SvgIcons
+                                .location, // Replace with your actual icon asset
+                            height: 30, // Set the size of the icon as needed
+                            width: 30,
+                          ),
 
-              SvgPicture.asset(
-              SvgIcons.location, // Replace with your actual icon asset
-              height: 30, // Set the size of the icon as needed
-              width: 30,
-              // colorFilter: ColorFilter.mode(
-              // Color(0xFFAE6F29), // Apply the desired color
-              // BlendMode.srcIn,   // Choose the blend mode for color application
-              // ),
-              ),
-
-              SizedBox(width: 8), // Space between the icon and the text
-                  Text(
-                    '${data.location}',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFFAE6F29), // Apply the desired color
+                          SizedBox(
+                              width: 8), // Space between the icon and the text
+                          Text(
+                            '${data.location}',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color:
+                                  Color(0xFFAE6F29), // Apply the desired color
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
-
-          ],
-              ),
-            ),
-            // Right Column with status and ElevatedButton
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -324,42 +322,45 @@ class MyOrderCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     gradient: data.status == 'Successful'
                         ? LinearGradient(
-                      colors: [
-                        const Color(0x6615FF00).withOpacity(0.10), // Green with 10% opacity
-                        Colors.white,
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    )
+                            colors: [
+                              const Color(0x6615FF00)
+                                  .withOpacity(0.10), // Green with 10% opacity
+                              Colors.white,
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          )
                         : data.status == 'Pending'
-                        ? LinearGradient(
-                      colors: [
-                        Color(0x66E5E506), // Yellow with 40% opacity
-                        Colors.white,
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    )
-                        : data.status == 'Cancelled'
-                        ? LinearGradient(
-                      colors: [
-                        const Color(0x66FF0000).withOpacity(0.10), // Red with 10% opacity
-                        Colors.white,
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    )
-                        : LinearGradient(
-                      colors: [
-                        Colors.white, // Default gradient for other cases
-                        Colors.white,
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
-
+                            ? LinearGradient(
+                                colors: [
+                                  Color(0x66E5E506), // Yellow with 40% opacity
+                                  Colors.white,
+                                ],
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                              )
+                            : data.status == 'Cancelled'
+                                ? LinearGradient(
+                                    colors: [
+                                      const Color(0x66FF0000).withOpacity(
+                                          0.10), // Red with 10% opacity
+                                      Colors.white,
+                                    ],
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                  )
+                                : LinearGradient(
+                                    colors: [
+                                      Colors
+                                          .white, // Default gradient for other cases
+                                      Colors.white,
+                                    ],
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                  ),
                   ),
-                  child: Center( // Center the text
+                  child: Center(
+                    // Center the text
                     child: Text(
                       data.status,
                       style: TextStyle(
@@ -370,24 +371,17 @@ class MyOrderCard extends StatelessWidget {
                     ),
                   ),
                 ),
-
-
                 30.hGap,
-
-
                 CustomSvgIcons(
                   onTap: () {
-                    print("tapping ${ data.status}   ");
-                    handleOrderTap(context, data.status); // Call handleOrderTap with the status
+                    print("tapping ${data.status}   ");
+                    handleOrderTap(context,
+                        data.status); // Call handleOrderTap with the status
                   },
                   icon: SvgIcons.view_more,
                   height: 70,
                   width: 70,
                 ),
-
-
-
-
               ],
             ),
           ],
