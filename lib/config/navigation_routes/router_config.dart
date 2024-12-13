@@ -284,10 +284,6 @@ final router = GoRouter(
       builder: (context, state) => const StateListScreen(),
     ),
     GoRoute(
-      path: Routes.musicLandingPage,
-      builder: (context, state) => const MusicLandingScreen(),
-    ),
-    GoRoute(
       path: Routes.termsAndCondition,
       builder: (context, state) => const TermsAndConditions(),
     ),
