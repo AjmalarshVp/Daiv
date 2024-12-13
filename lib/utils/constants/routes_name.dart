@@ -31,8 +31,6 @@ class Routes {
   static const categoryVideo = '/categoryVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
-
-  static const videoPlayerScreen = '/videoPlayerScreen';
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';
