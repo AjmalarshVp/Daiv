@@ -66,26 +66,46 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
         ),
         bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
           builder: (context, state) {
-            print(".........AJmal");
             bool buttonValue =
                 state is ProceedButtonState ? state.isChange : false;
-            return Container(
-              height: 90,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                child: CommonElevatedButton(
-                  label: 'Proceed',
-                  bgColor: buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
-                  onPressed: () {},
-                ),
-              ),
-            );
+            String amount = state is ProceedButtonState ? state.amount : "";
+            return amount.isNotEmpty
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Container(
+                        height: 90,
+                        width: MediaQuery.of(context).size.width / 2,
+                        color: Colors.red,
+                        child: Text(amount),
+                      ),
+                      CommonElevatedButton(
+                        width: MediaQuery.of(context).size.width / 2,
+                        label: "Proceed",
+                        bgColor:
+                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        onPressed: () {},
+                      )
+                    ],
+                  )
+                : Container(
+                    height: 90,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      child: CommonElevatedButton(
+                        label: 'Proceed',
+                        bgColor:
+                            buttonValue ? const Color(0xFFAE6F29) : Colors.grey,
+                        onPressed: () {},
+                      ),
+                    ),
+                  );
           },
         ),
       ),
