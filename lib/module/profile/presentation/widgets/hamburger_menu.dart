@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
+import 'logout_dailog.dart';
 
 class HamburgerMenu {
   static void show(BuildContext context) {
@@ -54,7 +55,12 @@ class HamburgerMenu {
 
           break;
         case 'Logout':
-          context.go(Routes.authenticationScreen);
+          LogoutDailogWidget();
+
+          Navigator.of(context).pop();
+
+          print("close dilog");
+
 
           break;
         default:

@@ -97,6 +97,7 @@ class AssetsPath {
   static const tarotNumberCard = "assets/png/tarot_number_card.png";
   static const tarotOpenCard = "assets/png/tarot_open_card.png";
   static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
+  static const leo = "assets/png/Horoscope_leo";
 }
 
 class GifPath {

@@ -79,7 +79,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => NotificationAll(),
+      builder: (context, state) => ProfileLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
