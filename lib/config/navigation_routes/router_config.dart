@@ -49,6 +49,7 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
@@ -77,7 +78,6 @@ import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 
 import '../../module/seva/presentation/screens/donation_screen.dart';
 
-
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
@@ -88,6 +88,7 @@ import '../../module/profile/presentation/screens/follow.dart';
 import '../../module/profile/presentation/screens/mudras_report.dart';
 import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
+import '../../module/seva/presentation/screens/see_more_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -358,7 +359,9 @@ final router = GoRouter(
         builder: (context, state) => const CommunityInfoScreen()),
     GoRoute(
         path: Routes.exploreTemple,
-        builder: (context, state) => const ExploreTempleScreen()),
+        builder: (context, state) => ExploreTempleScreen(
+              sevaArgs: state.extra as SevaArgs,
+            )),
     GoRoute(
       path: Routes.accountSettingsScreen,
       builder: (context, state) => AccountSettingsScreen(),
@@ -390,6 +393,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.addAddressScreen,
       builder: (context, state) => AddNewAddressScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaSeeMoreScreen,
+      builder: (context, state) => SevaSeeMoreScreen(),
     ),
   ],
 );

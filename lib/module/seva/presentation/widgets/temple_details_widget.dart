@@ -1,6 +1,8 @@
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../data/temple_details.dart';
 
 class TempleDetailsWidget extends StatelessWidget {
@@ -76,14 +78,12 @@ class TempleDetailsWidget extends StatelessWidget {
               //  shadow:true
               //
               // )
-              CustomButton(label: 'Join',
+              CustomButton(
+                  label: 'Join',
                   textColor: Colors.black,
-                  bgColor:Colors.white ,
-                  onPressed: (){}
-                  )
-
-
-              ],
+                  bgColor: Colors.white,
+                  onPressed: () {})
+            ],
           ),
           SizedBox(height: 8),
           Text(
@@ -108,7 +108,9 @@ class TempleDetailsWidget extends StatelessWidget {
           ),
           SizedBox(height: 2),
           GestureDetector(
-            onTap: () {},
+            onTap: () {
+              context.push(Routes.sevaSeeMoreScreen);
+            },
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
@@ -148,9 +150,7 @@ class TempleDetailsWidget extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () {
-
-                },
+                onTap: () {},
                 child: CustomSvgIcons(
                   icon: SvgIcons.shareIcon,
                   height: 15,
@@ -164,7 +164,6 @@ class TempleDetailsWidget extends StatelessWidget {
     );
   }
 }
-
 
 class CustomButton extends StatelessWidget {
   final String label;
@@ -199,13 +198,12 @@ class CustomButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: shadow
               ? [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.4),
-              blurRadius: 16,
-              offset: Offset(0, 6),
-              spreadRadius: -2
-            ),
-          ]
+                  BoxShadow(
+                      color: Colors.grey.withOpacity(0.4),
+                      blurRadius: 16,
+                      offset: Offset(0, 6),
+                      spreadRadius: -2),
+                ]
               : [],
         ),
         child: Text(

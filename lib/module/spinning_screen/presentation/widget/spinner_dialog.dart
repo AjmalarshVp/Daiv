@@ -21,7 +21,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -80,7 +80,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -146,7 +146,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -217,7 +217,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 360.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [

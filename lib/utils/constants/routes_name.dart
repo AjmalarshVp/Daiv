@@ -70,4 +70,5 @@ class Routes {
   static const myOrdersScreen = '/myOrdersScreen';
   static const followReport = '/followReport';
   static const addAddressScreen = '/addAddressScreen';
+  static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
 }
