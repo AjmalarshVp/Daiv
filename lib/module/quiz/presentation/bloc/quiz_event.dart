@@ -9,5 +9,16 @@ class GetQuestionsEvent extends QuizEvent {
 }
 
 class NextQuestionEvent extends QuizEvent {
-  NextQuestionEvent();
+  final int queId;
+  final String ans;
+  final bool continuePost;
+  NextQuestionEvent({
+    required this.ans,
+    required this.queId,
+    this.continuePost = true,
+  });
+}
+
+class RequestAnswerPostEvent extends QuizEvent {
+  RequestAnswerPostEvent();
 }

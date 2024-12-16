@@ -19,3 +19,7 @@ class QuestionsState extends QuizState {
   @override
   List<Object> get props => [index];
 }
+
+class ResultState extends QuizState {
+  ResultState();
+}

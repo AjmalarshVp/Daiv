@@ -56,18 +56,23 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
           10.wGap,
           ValueListenableBuilder(
-              valueListenable: timeVal,
-              builder: (context, val, _) {
-                return TextWidget(
-                  textContent: formattedTime,
-                  tStyle: theme
-                      .extension<TextStyleThemeExtension>()!
-                      .regular16!
-                      .copyWith(
-                        color: Colors.black,
-                      ),
-                );
-              }),
+            valueListenable: timeVal,
+            builder: (context, val, _) {
+              if (val == 0) {
+                _bloc.add(
+                    NextQuestionEvent(ans: '', queId: 0, continuePost: false));
+              }
+              return TextWidget(
+                textContent: formattedTime,
+                tStyle: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .regular16!
+                    .copyWith(
+                      color: Colors.black,
+                    ),
+              );
+            },
+          ),
           10.wGap,
         ],
       ),
@@ -76,7 +81,12 @@ class _QuizScreenState extends State<QuizScreen> {
           create: (context) => _bloc,
           child: BlocBuilder<QuizBloc, QuizState>(
             builder: (context, state) {
+              answer.value = '';
               if (state is QuestionsState) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  timeVal.value = 30.0;
+                });
+
                 return Column(
                   children: [
                     24.hGap,
@@ -128,7 +138,14 @@ class _QuizScreenState extends State<QuizScreen> {
                                     // QuizDialogBox.showWellPlayedDialog(context);
                                     answer.value =
                                         state.question.options[index];
-                                    _bloc.add(NextQuestionEvent());
+
+                                    Future.delayed(
+                                            const Duration(milliseconds: 300))
+                                        .whenComplete(() {
+                                      _bloc.add(NextQuestionEvent(
+                                          ans: state.question.options[index],
+                                          queId: state.question.id));
+                                    });
                                   },
                                   child: DecoratedBox(
                                     decoration: BoxDecoration(
