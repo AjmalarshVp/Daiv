@@ -25,31 +25,26 @@ class CoinsCard extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-
-        width: 137,
-        margin: const EdgeInsets.only(
-          top: 1,
-          left: 1,
-          bottom: 1,
-        ),
-
+        width: 140.h,
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          // gradient: RadialGradient(
+          //   colors: [
+          //     const Color(0xffF3F1EB).withOpacity(0.100),
+          //     const Color(0xff67687C).withOpacity(0.100),
+          //   ],
+          //   stops: const [0, 100],
+          // ),
           color: Colors.white,
-
           boxShadow: [
             BoxShadow(
-              color: Colors.black38,
-              spreadRadius: 0,
-              blurRadius: 10,
-              // offset: const Offset(0, 5),
+              color: Colors.black12,
+              spreadRadius: 2,
+              blurRadius: 2,
             ),
-          ],
-          // gradient: theme.extension<CustomCardTheme>()!.gameCardGradient,
-          borderRadius: BorderRadius.circular(12),
+          ]
         ),
-
-
-
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [

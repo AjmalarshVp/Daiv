@@ -1,9 +1,9 @@
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
-import '../../data/seva_module.dart';
-import '../widgets/seva_widget.dart';
-import '../widgets/search_widget.dart';
+import 'package:daiv/module/seva/data/seva_module.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 
 class PrasadaListScreen extends StatefulWidget {
   const PrasadaListScreen({super.key});

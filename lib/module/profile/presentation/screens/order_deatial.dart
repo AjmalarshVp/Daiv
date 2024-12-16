@@ -98,7 +98,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
     return CustomScaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: "${widget.item}",
+          title: widget.item,
         ),
         body: Container(
           decoration: const BoxDecoration(
@@ -147,27 +147,31 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     if (widget.typeofOrder == 'Seva') 10.hGap,
                     if (widget.typeofOrder != 'Seva')
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.asset(
-                            AssetsPath.pujari, // Reference AssetsPath constant
-                            height: 150,
-                            // width: 150,
-                            fit: BoxFit.contain,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                              AssetsPath.pujari,
+                              height: 110,
+                              width: 90,
+                              fit: BoxFit.cover,
+                            ),
                           ),
-                          20.wGap,
+                          10.wGap,
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               TextWidget(
                                 textContent: widget.poojariName,
-                                tStyle: style.bold18!.copyWith(
+                                tStyle: style.bold16!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
                               8.hGap,
                               TextWidget(
                                 textContent: 'Experience  ${widget.experience}',
-                                tStyle: style.regular18!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.grey.shade500,
                                 ),
                               ),
@@ -176,22 +180,20 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 children: [
                                   TextWidget(
                                     textContent: 'Rating ${widget.rating}',
-                                    tStyle: style.regular18!.copyWith(
+                                    tStyle: style.regular13!.copyWith(
                                       color: Colors.grey.shade500,
                                     ),
                                   ),
                                   10.wGap,
                                   CustomSvgIcons(
                                     icon: SvgIcons.starIcon,
-                                    height: 25,
-                                    width: 25,
                                   ),
                                 ],
                               ),
                               8.hGap,
                               TextWidget(
                                 textContent: 'Order I ${widget.orderid}',
-                                tStyle: style.regular18!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.grey.shade500,
                                 ),
                               ),
@@ -204,25 +206,22 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                       text: TextSpan(
                         text: 'Date : ', // Heading text
                         style: TextStyle(
-                          fontWeight:
-                              FontWeight.bold, // Bold style for the heading
-                          color: Colors.black, // Text color
-                          fontSize: 20, // Font size
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                          fontSize: 14,
                         ),
                         children: [
                           TextSpan(
                             text: '${widget.date}', // Dynamic value
                             style: TextStyle(
-                              fontSize: 20, // Font size
-
-                              fontWeight: FontWeight
-                                  .normal, // Normal weight for the value
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    10.hGap,
+                    5.hGap,
                     RichText(
                       text: TextSpan(
                         text: 'Time: ', // Heading text
@@ -230,22 +229,20 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           fontWeight:
                               FontWeight.bold, // Bold style for the heading
                           color: Colors.black, // Text color
-                          fontSize: 20, // Font size
+                          fontSize: 14, // Font size
                         ),
                         children: [
                           TextSpan(
                             text: '${widget.Time}', // Dynamic value
                             style: TextStyle(
-                              fontSize: 20, // Font size
-
-                              fontWeight: FontWeight
-                                  .normal, // Normal weight for the value
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    20.hGap,
+                    10.hGap,
                     if (widget.status == 'Cancelled')
                       TextWidget(
                         textContent: 'Item Cancelled - Refund Successful',
@@ -253,7 +250,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.red,
                         ),
                       ),
-                    20.hGap,
+                    10.hGap,
                     if (widget.status == 'Cancelled')
                       Row(
                         children: [
@@ -336,8 +333,8 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     10.hGap,
                     if (widget.status != 'Cancelled')
                       Container(
-                        height: 50,
-                        width: 300,
+                        height: 40,
+                        width: 200,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
@@ -354,7 +351,8 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         ),
                         child: Padding(
                           padding: EdgeInsets.all(
-                              2), // Inner spacing for the gradient border
+                            2,
+                          ), // Inner spacing for the gradient border
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20),
@@ -375,9 +373,10 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     if (widget.status != 'Cancelled')
                       TextWidget(
                         textContent: ' ${widget.poojabio}',
-                        tStyle: style.regular10!.copyWith(
+                        tStyle: style.regular14!.copyWith(
                           color: Colors.grey.shade500,
                         ),
+                        tAlign: TextAlign.start,
                       ),
                     10.hGap,
                     if (widget.status != 'Cancelled')
@@ -389,7 +388,6 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                       ),
                     if (widget.status != 'Cancelled')
                       Container(
-                        height: 50,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
                           color: Colors.grey.shade100,
@@ -428,7 +426,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           currentStep: widget.statusDetails.length -
                               1, // Last step as the current
                           controlsBuilder: (context, details) =>
-                              SizedBox.shrink(), // Remove Next/Back buttons
+                              const SizedBox.shrink(), // Remove Next/Back buttons
                           steps: widget.statusDetails.map((detail) {
                             bool hasDate = detail['date'] != null &&
                                 detail['date']!.isNotEmpty;
@@ -469,46 +467,31 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                           color: Colors.black,
                         ),
                       ),
-                    10.hGap,
                     if (widget.typeofOrder != 'Seva')
                       TextWidget(
                         textContent: 'Location',
-                        tStyle: style.bold22!.copyWith(
+                        tStyle: style.semiBold20?.copyWith(
                           color: Colors.black,
+                        ) ?? const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     Container(
-                      height: 70,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Color(0xFFFFFFFF), // White
-                            Color(0x1E1E1E00), // Transparent gradient
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: Colors.white, // Background color
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Padding(
-                        padding: EdgeInsets.all(
-                            2), // Creates space for the inner white container
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white, // Background color
-                            borderRadius: BorderRadius.circular(20),
+                        padding: EdgeInsets.all(10),
+                        child: TextWidget(
+                          tAlign: TextAlign.start,
+                          textContent: widget.poojaLocation,
+                          tStyle: style.light15!.copyWith(
+                            color: Colors.black,
                           ),
-                          child: Padding(
-                            padding: EdgeInsets.all(10),
-                            child: TextWidget(
-                              textContent: widget.poojaLocation,
-                              tStyle: style.light15!.copyWith(
-                                color: Colors.black,
-                              ),
-                              overFlow: TextOverflow
-                                  .visible, // Ensures the text is visible if it overflows
-                            ),
-                          ),
+                          overFlow: TextOverflow
+                              .visible, // Ensures the text is visible if it overflows
                         ),
                       ),
                     ),
@@ -516,6 +499,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     if (widget.status != 'Cancelled')
                       Row(
                         children: [
+                          5.wGap,
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
@@ -523,7 +507,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 print("Call button clicked");
                               },
                               child: Container(
-                                height: 60, // Fixed height
+                                height: 35, // Fixed height
                                 decoration: BoxDecoration(
                                   color: Colors.white, // Background color
                                   borderRadius: BorderRadius.circular(
@@ -557,7 +541,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 print("Message button clicked");
                               },
                               child: Container(
-                                height: 60, // Fixed height
+                                height: 35, // Fixed height
                                 decoration: BoxDecoration(
                                   color: Colors.white, // Background color
                                   borderRadius: BorderRadius.circular(
@@ -583,6 +567,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ),
                             ),
                           ),
+                          5.wGap,
                         ],
                       ),
                     20.hGap,

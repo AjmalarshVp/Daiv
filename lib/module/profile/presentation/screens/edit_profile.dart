@@ -22,89 +22,88 @@ import '../../../authentication/presentation/widgets/otp_widget.dart';
 import '../widgets/Panchang_dd.dart';
 import '../widgets/profile_card.dart';
 
-class Edir_PrPage extends StatefulWidget {
-  const Edir_PrPage({super.key});
+class EditProfilePage extends StatefulWidget {
+  const EditProfilePage({super.key});
 
   @override
-  State<Edir_PrPage> createState() => _Edir_PrPageState();
+  State<EditProfilePage> createState() => _EditProfilePageState();
 }
 
-class _Edir_PrPageState extends State<Edir_PrPage> {
+class _EditProfilePageState extends State<EditProfilePage> {
+  final FocusNode nameFocus = FocusNode();
+  final FocusNode BioFocus = FocusNode();
+  final FocusNode emailFocus = FocusNode();
+  final FocusNode phoneNumberFocusNode = FocusNode();
+  SignInResModel? model;
+
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _bioController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
+  final ValueNotifier<String> selectDate = ValueNotifier<String>('');
+  final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
+  final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
+
+  final TextEditingController _emailController = TextEditingController();
+
+  // Variables for user data
+  String? userImage;
+  String userGender = 'male';
+  String? _selectedPanchang;
+
+  List<String> panchangItems = [
+    'Panchang 1',
+    'Panchang 2',
+    'Panchang 3',
+  ];
+  final ValueNotifier<int> effect = ValueNotifier<int>(
+      0); // 0 is for disable , 1 is for enable , 2 is for Error
+  SignInResModel dummyModel = SignInResModel(
+    userExists: false,
+    languageCode: "en",
+  );
+
+  bool isButtonVisible = false;
+
+  final ImagePicker _picker = ImagePicker();
+
+  Future<void> _openGallery() async {
+    final XFile? pickedFile =
+        await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      print('Picked image path: ${pickedFile.path}');
+    } else {
+      print('No image selected.');
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController.addListener(() {
+      setState(() {
+        isButtonVisible = _phoneController.text.length == 10;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    countryCode.dispose();
+    phoneNumberFocusNode.dispose();
+    effect.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final TextFieldValidators textFieldValidators =
         TextFieldValidators(context: context);
-    final FocusNode nameFocus = FocusNode();
-    final FocusNode BioFocus = FocusNode();
-    final FocusNode emailFocus = FocusNode();
-    final FocusNode phoneNumberFocusNode = FocusNode();
-    final SignInResModel model;
-
-    final TextEditingController _phonecontroller = TextEditingController();
-    final TextEditingController _nameController = TextEditingController();
-    final TextEditingController _bioController = TextEditingController();
-    final TextEditingController _dateController = TextEditingController();
-    final ValueNotifier<String> selectDate = ValueNotifier<String>('');
-    final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
-    final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
-
-    final TextEditingController _emailController = TextEditingController();
-
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
-    // Variables for user data
-    String? userImage;
-    String userGender = 'male';
-    String? _selectedPanchang;
-
-    List<String> panchangItems = [
-      'Panchang 1',
-      'Panchang 2',
-      'Panchang 3',
-    ];
-    final ValueNotifier<int> effect = ValueNotifier<int>(
-        0); // 0 is for disable , 1 is for enable , 2 is for Error
-    SignInResModel dummyModel = SignInResModel(
-      userExists: false,
-      languageCode: "en",
-    );
-
-    bool isButtonVisible = false;
-
-    @override
-    void initState() {
-      super.initState();
-      _phonecontroller.addListener(() {
-        setState(() {
-          isButtonVisible = _phonecontroller.text.length == 10;
-        });
-      });
-    }
-
-    @override
-    void dispose() {
-      _phonecontroller.dispose();
-      countryCode.dispose();
-      phoneNumberFocusNode.dispose();
-      effect.dispose();
-      _phonecontroller.dispose();
-      super.dispose();
-    }
-
-    final ImagePicker _picker = ImagePicker();
-
-    Future<void> _openGallery() async {
-      final XFile? pickedFile =
-          await _picker.pickImage(source: ImageSource.gallery);
-
-      if (pickedFile != null) {
-        print('Picked image path: ${pickedFile.path}');
-      } else {
-        print('No image selected.');
-      }
-    }
-
+    final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -128,11 +127,9 @@ class _Edir_PrPageState extends State<Edir_PrPage> {
                         Stack(
                           clipBehavior: Clip.none,
                           children: [
-                            Container(
-                              child: ProfileImageWidget(
-                                profilepic: userImage,
-                                gender: userGender,
-                              ),
+                            ProfileImageWidget(
+                              profilepic: userImage,
+                              gender: userGender,
                             ),
                             Positioned(
                               bottom: -20,
@@ -156,7 +153,7 @@ class _Edir_PrPageState extends State<Edir_PrPage> {
                     24.hGap,
                     CustomTextFormField(
                       textEditingController: _nameController,
-                      labelText: 'Enter Name',
+                      labelText: 'Name',
                       focusNode: nameFocus,
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(
@@ -189,213 +186,99 @@ class _Edir_PrPageState extends State<Edir_PrPage> {
                     ValueListenableBuilder(
                       valueListenable: effect,
                       builder: (BuildContext context, value, Widget? child) {
-                        return Column(
-                          children: [
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: (value == 0)
-                                      ? theme.disabledColor
-                                      : (value != 1)
-                                          ? Colors.red
-                                          : Colors.black.withOpacity(
-                                              0.20), // Valid number (can change to any color)
+                        return Container(
+                          margin: EdgeInsets.zero,
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          alignment: Alignment.topLeft,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: theme.disabledColor,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: size.width * 0.35,
+                                child: CountryCodePicker(
+                                  padding: EdgeInsets.only(right: 0.w),
+                                  textStyle: theme
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold16,
+                                  onChanged: (code) {
+                                    // countryCode.value = code.code ?? '+91';
+                                  },
+                                  flagWidth: 30,
+                                  initialSelection: 'IN',
+                                  hideSearch: true,
+                                  showCountryOnly: false,
+                                  alignLeft: false,
+                                  showDropDownButton: true,
+                                  dialogBackgroundColor: Colors.black,
+                                  dialogTextStyle: const TextStyle(
+                                    color: Colors.white,
+                                  ),
+                                  closeIcon: const Icon(
+                                    Icons.close,
+                                    color: Colors.white,
+                                  ),
+                                  barrierColor: Colors.black.withOpacity(0.20),
+                                  boxDecoration:
+                                      BoxDecoration(boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black,
+                                    ),
+                                  ], borderRadius: BorderRadius.circular(12)),
+                                  dialogSize: Size(
+                                      (MediaQuery.of(context).size.width * 0.4),
+                                      MediaQuery.of(context).size.height * 0.4),
                                 ),
                               ),
-                              child: Container(
-                                margin: const EdgeInsets.all(1.8),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 5),
-                                child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.25,
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.05,
-                                        child: CountryCodePicker(
-                                          padding: EdgeInsets.only(right: 0.w),
-                                          textStyle: theme
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .bold16!
-                                              .copyWith(
-                                                color: const Color(0xffACAEC3),
-                                              ),
-                                          onChanged: (code) {
-                                            countryCode.value =
-                                                code.code ?? '+91';
-                                          },
-                                          flagWidth: 23,
-                                          initialSelection: 'IN',
-                                          hideSearch: true,
-                                          showCountryOnly: false,
-                                          alignLeft: false,
-                                          showDropDownButton: true,
-                                          dialogBackgroundColor: Colors.black,
-                                          dialogTextStyle: const TextStyle(
-                                            color: Colors.white,
-                                          ),
-                                          closeIcon: const Icon(
-                                            Icons.close,
-                                            color: Colors.white,
-                                          ),
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.20),
-                                          boxDecoration: BoxDecoration(
-                                              boxShadow: const [
-                                                BoxShadow(
-                                                  color: Colors.black,
-                                                ),
-                                              ],
-                                              borderRadius:
-                                                  BorderRadius.circular(12)),
-                                          dialogSize: Size(
-                                              (MediaQuery.of(context)
-                                                      .size
-                                                      .width *
-                                                  0.4),
-                                              MediaQuery.of(context)
-                                                      .size
-                                                      .height *
-                                                  0.4),
-                                        ),
-                                      ),
-                                      // Divider
-                                      Container(
-                                        height: 20.h,
-                                        width: 1.w,
-                                        color: theme.dividerTheme.color,
-                                      ),
-                                      // Phone number input field
-                                      Center(
-                                        child: Container(
-                                          height: 40.h,
-                                          width: 160.w,
-                                          // padding: const EdgeInsets.only(bottom: 10.0),
-                                          child: TextField(
-                                            onChanged: (number) {
-                                              if (number.length < 10) {
-                                                effect.value =
-                                                    0; // Invalid or incomplete number
-                                              } else if (number.length == 10) {
-                                                effect.value =
-                                                    1; // Valid number
-                                                phoneNumberFocusNode.unfocus();
-                                              }
-                                            },
-                                            decoration: const InputDecoration(
-                                              filled: true,
-                                              fillColor: Colors.transparent,
-                                              border: InputBorder
-                                                  .none, // No border here
-                                              focusedBorder: InputBorder.none,
-                                              enabledBorder: InputBorder.none,
-                                              errorBorder: InputBorder.none,
-                                            ),
-                                            cursorColor: Colors.black,
-                                            style: const TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w400,
-                                              letterSpacing: 4,
-                                            ),
-                                            inputFormatters: [
-                                              LengthLimitingTextInputFormatter(
-                                                  10),
-                                              FilteringTextInputFormatter
-                                                  .digitsOnly,
-                                            ],
-                                            keyboardType: TextInputType.phone,
-                                            controller: _phonecontroller,
-                                            focusNode: phoneNumberFocusNode,
-                                          ),
-                                        ),
-                                      ),
-                                      if (value == 1)
-                                        TextButton(
-                                          onPressed: () {
-                                            if (_phonecontroller
-                                                .text.isNotEmpty) {
-                                              showModalBottomSheet(
-                                                context: context,
-                                                isScrollControlled: true,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.vertical(
-                                                    top: Radius.circular(20),
-                                                  ),
-                                                ),
-                                                builder: (context) {
-                                                  return FractionallySizedBox(
-                                                    heightFactor: 0.6,
-                                                    child: Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 16,
-                                                              vertical: 16),
-                                                      child: OtpWidget(
-                                                        triggerEvent: (event,
-                                                            {isReverse =
-                                                                false}) {},
-                                                        model: dummyModel,
-                                                        countryCode: "+91",
-                                                        remainingTime:
-                                                            ValueNotifier<int>(
-                                                                30),
-                                                        phoneNumber: int.tryParse(
-                                                                _phonecontroller
-                                                                    .text) ??
-                                                            0,
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
-                                              );
-                                            } else {
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                    content: Text(
-                                                        'Please enter a valid phone number')),
-                                              );
-                                            }
-                                          },
-                                          style: TextButton.styleFrom(
-                                            padding: EdgeInsets.zero,
-                                            alignment: Alignment.centerLeft,
-                                          ),
-                                          child: Container(
-                                            decoration: const BoxDecoration(
-                                              border: Border(
-                                                bottom: BorderSide(
-                                                  color: Color(0xffAE6F29),
-                                                  width:
-                                                      1.0, // Thickness of underline
-                                                ),
-                                              ),
-                                            ),
-                                            padding: const EdgeInsets.only(
-                                                bottom:
-                                                    2), // Space between text and underline
-                                            child: Text(
-                                              'Send OTP',
-                                              style: style.bold14!.copyWith(
-                                                color: Color(0xffAE6F29),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ]),
+                              Container(
+                                height: 20.h,
+                                width: 1.w,
+                                color: theme.dividerTheme.color,
                               ),
-                            ),
-                          ],
+                              SizedBox(
+                                width: 160.w,
+                                // padding: const EdgeInsets.only(bottom: 10.0),
+                                child: TextField(
+                                  onChanged: (number) {
+                                    // if (number.length < 10) {
+                                    //   effect.value = 0;  // Invalid or incomplete number
+                                    // } else if (number.length == 10) {
+                                    //   effect.value = 1;  // Valid number
+                                    //   phoneNumberFocusNode.unfocus();
+                                    // }
+                                  },
+                                  decoration: const InputDecoration(
+                                    filled: true,
+                                    fillColor: Colors.transparent,
+                                    border: InputBorder.none, // No border here
+                                    focusedBorder: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    errorBorder: InputBorder.none,
+                                  ),
+                                  cursorColor: Colors.black,
+                                  style: const TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    letterSpacing: 4,
+                                  ),
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(10),
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  keyboardType: TextInputType.phone,
+                                  controller: _phoneController,
+                                  // focusNode: phoneNumberFocusNode,
+                                ),
+                              ),
+                            ],
+                          ),
                         );
                       },
                     ),

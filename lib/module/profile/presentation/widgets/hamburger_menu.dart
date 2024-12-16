@@ -1,10 +1,11 @@
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
-import 'logout_dailog.dart';
 
 class HamburgerMenu {
   static void show(BuildContext context) {
@@ -30,11 +31,7 @@ class HamburgerMenu {
     void handleButtonPress(String label) {
       switch (label) {
         case 'My Orders':
-
-
-          context.go(Routes.myOrdersScreen);
-
-
+          context.push(Routes.myOrdersScreen);
           break;
         case 'Community Channel':
           break;
@@ -51,17 +48,10 @@ class HamburgerMenu {
         case 'Terms & Conditions':
           break;
         case 'Privacy Policy':
-          context.go(Routes.termsAndCondition);
-
+          context.push(Routes.termsAndCondition);
           break;
         case 'Logout':
-          LogoutDailogWidget();
-
-          Navigator.of(context).pop();
-
-          print("close dilog");
-
-
+          context.push(Routes.authenticationScreen);
           break;
         default:
           print("No action defined for $label");
@@ -76,7 +66,7 @@ class HamburgerMenu {
       ),
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,33 +75,30 @@ class HamburgerMenu {
                 alignment: Alignment.topRight,
                 child: CustomSvgIcons(
                   onTap: () {
-                    Navigator.of(context).pop();
+                    context.pop();
                   },
                   icon: SvgIcons.closeIcon,
                 ),
               ),
-              const SizedBox(height: 16),
+              10.hGap,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: buttonData1.map((button) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: TextButton.icon(
-                      icon: CustomSvgIcons(
-                        icon: button['icon'] as String,
-                        height: 30,
-                        width: 30,
+                  return TextButton.icon(
+                    icon: CustomSvgIcons(
+                      icon: button['icon'] as String,
+                      height: 30,
+                      width: 30,
+                    ),
+                    label: Text(
+                      button['label'] ?? '',
+                      style: style.bold14!.copyWith(
+                        color: Colors.black,
                       ),
-                      label: Text(
-                        button['label']! as String,
-                        style: style.bold18!.copyWith(
-                          color: Colors.black,
-                        ),
-                      ),
-                      onPressed: () => handleButtonPress(button['label']!),
-                      style: TextButton.styleFrom(
-                        alignment: Alignment.centerLeft,
-                      ),
+                    ),
+                    onPressed: () => handleButtonPress(button['label']!),
+                    style: TextButton.styleFrom(
+                      alignment: Alignment.centerLeft,
                     ),
                   );
                 }).toList(),
@@ -129,18 +116,15 @@ class HamburgerMenu {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: buttonData2.map((button) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: TextButton(
-                      onPressed: () => handleButtonPress(button['label']!),
-                      style: TextButton.styleFrom(
-                        alignment: Alignment.centerLeft,
-                      ),
-                      child: Text(
-                        button['label']!,
-                        style: style.bold18!.copyWith(
-                          color: Colors.black,
-                        ),
+                  return TextButton(
+                    onPressed: () => handleButtonPress(button['label']!),
+                    style: TextButton.styleFrom(
+                      alignment: Alignment.centerLeft,
+                    ),
+                    child: Text(
+                      button['label']!,
+                      style: style.bold14!.copyWith(
+                        color: Colors.black,
                       ),
                     ),
                   );
