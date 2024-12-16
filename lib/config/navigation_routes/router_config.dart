@@ -1,6 +1,7 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/add_new_address_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
+import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
@@ -49,6 +50,7 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
@@ -87,7 +89,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => NotificationAll(),
+      builder: (context, state) => DonationsCertificateScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -387,6 +389,14 @@ final router = GoRouter(
     GoRoute(
       path: Routes.notificationAllPage,
       builder: (context, state) => NotificationAll(),
+    ),
+    GoRoute(
+      path: Routes.deleteAccLandingScreen,
+      builder: (context, state) => DeleteAccountScreen(),
+    ),
+    GoRoute(
+      path: Routes.donationCertificateScreen,
+      builder: (context, state) => DonationsCertificateScreen(),
     ),
   ],
 );

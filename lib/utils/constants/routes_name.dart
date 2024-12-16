@@ -70,4 +70,6 @@ class Routes {
   static const myOrdersScreen = '/myOrdersScreen';
   static const followReport = '/followReport';
   static const addAddressScreen = '/addAddressScreen';
+  static const deleteAccLandingScreen = '/deleteAccLandingScreen';
+  static const donationCertificateScreen = '/donationCertificateScreen';
 }
