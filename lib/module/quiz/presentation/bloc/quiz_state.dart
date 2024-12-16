@@ -6,3 +6,16 @@ sealed class QuizState extends Equatable {
 }
 
 class QuizInitial extends QuizState {}
+
+class QuestionsState extends QuizState {
+  final Questions question;
+  final int index;
+  final int totalQues;
+  QuestionsState({
+    required this.question,
+    required this.index,
+    required this.totalQues,
+  });
+  @override
+  List<Object> get props => [index];
+}
