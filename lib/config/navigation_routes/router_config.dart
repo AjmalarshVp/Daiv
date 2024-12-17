@@ -387,9 +387,14 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
       builder: (context, state) => SevaSeeMoreScreen(),
-    ),    GoRoute(
+    ),
+    GoRoute(
       path: Routes.newDetailsScreen,
       builder: (context, state) => const NewDetailsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaCheckout,
+      builder: (context, state) => const CheckoutScreen(),
     ),
   ],
 );
