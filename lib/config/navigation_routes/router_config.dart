@@ -67,6 +67,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../module/book_screen/presentation/screen/book_read_screen.dart';
 import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+import '../../module/seva/presentation/screens/checkout_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,

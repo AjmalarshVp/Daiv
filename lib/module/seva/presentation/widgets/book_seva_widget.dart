@@ -24,17 +24,17 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
-        minAmount: '800',
+        minAmount: '800', description: '',
       ),
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Books',
-        minAmount: '800',
+        minAmount: '800', description: '',
       ),
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Clothes',
-        minAmount: '800',
+        minAmount: '800', description: '',
       ),
     ],
     "Prasadam":[
@@ -42,13 +42,14 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
         minAmount: '800',
+        description: ' Description: The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too. ',
       ),
     ],
     "Seva":[
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
-        minAmount: '800',
+        minAmount: '800', description: '',
       ),
     ],
   };
@@ -67,7 +68,7 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
           ),
         ),
         const SizedBox(height: 20),
-        _buildDropdownContainer('Donation', DropdownWidgetType.DonationDropDowm),
+        _buildDropdownContainer('Donation', DropdownWidgetType.DonationDropDown),
         _buildDropdownContainer('Prasadam', DropdownWidgetType.PrasadamDropdown),
         _buildDropdownContainer('Seva', DropdownWidgetType.SevaDropdown),
       ],

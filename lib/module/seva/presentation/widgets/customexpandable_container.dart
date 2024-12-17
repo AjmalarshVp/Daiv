@@ -30,7 +30,7 @@ class CustomExpandableContainer extends StatefulWidget {
 enum DropdownWidgetType {
   SevaDropdown,
   PrasadamDropdown,
-  DonationDropDowm,
+  DonationDropDown,
 }
 
 class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
@@ -41,12 +41,15 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
   void initState() {
     super.initState();
     _selectedValue = widget.initialValue;
+    if (widget.dropdownType == DropdownWidgetType.DonationDropDown) {
+      _isExpanded = true;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     const double collapsedHeight = 56.0;
-    const double optionHeight = 89.0;
+    const double optionHeight = 200.0;
     const int maxVisibleOptions = 10;
 
     double expandedHeight = (widget.items.length * optionHeight).clamp(
@@ -84,11 +87,18 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                     _selectedValue != null
                         ? _selectedValue!.title
                         : widget.label,
-                    style: const TextStyle(
+                    style: _isExpanded?
+                    const TextStyle(
+                      fontSize: 16,
+                      color: Color(0xFF8D8E9F),
+                      fontWeight: FontWeight.bold,
+                    ):
+                    const TextStyle(
                       fontSize: 16,
                       color: Color(0xFF363B4B),
                       fontWeight: FontWeight.bold,
-                    ),
+                    )
+
                   ),
                   CustomSvgIcons(
                     icon: _isExpanded
@@ -158,7 +168,7 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                         return const TempleExploreSevaWidget();
                       },
                     )
-                  : widget.dropdownType == DropdownWidgetType.DonationDropDowm
+                  : widget.dropdownType == DropdownWidgetType.DonationDropDown
                       ? ListView.builder(
                           physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
@@ -181,7 +191,7 @@ class _CustomExpandableContainerState extends State<CustomExpandableContainer> {
                           children: [
                             PincodeDeliveryWidget(),
                             Container(
-                              height: 100,
+                              // height: 200,
                               child: ListView.builder(
                                 physics: const NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
