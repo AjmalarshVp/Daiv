@@ -236,8 +236,8 @@ class _PrasadamDropdownWidgetState extends State<PrasadamDropdownWidget> {
 
   final Map<String, int> _weightCounters = {
     '500 grams': 1,
-    '750 grams': 0,
-    '1 kg': 0,
+    '750 grams': 1,
+    '1 kg': 1,
   };
 
   void _toggleVisibility() {
