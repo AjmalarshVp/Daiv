@@ -39,7 +39,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
       templeName: 'Meenakshi Amman Temple',
       title: 'Dedicated to Goddess Meenakshi and Lord Shiva',
       description:
-      'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+          'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
       rating: 4.9,
       reviewCount: 2900,
     ),
@@ -71,7 +71,6 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
         ),
         body: Stack(
           children: [
-
             SingleChildScrollView(
               child: Column(
                 children: [
@@ -81,16 +80,17 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                     templeDetails: templeDetails[0],
                     onJoinPressed: () {},
                   ),
-                  SizedBox(height: 5),
-                  const Padding(
-                    padding: EdgeInsets.all(16.0),
-                    child: BookSevaWidget(),
+                  const SizedBox(height: 5),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: BookSevaWidget(
+                      args: SevaArgs(filterValue: widget.sevaArgs.filterValue),
+                      // isFilter: true,
+                    ),
                   ),
                 ],
               ),
             ),
-
-
             if (isExpanded)
               Align(
                 alignment: Alignment.bottomCenter,
@@ -98,8 +98,7 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                   builder: (context, state) {
                     // Get the donation list from the state
                     List<Map<String, dynamic>> donationList =
-                    state is ProceedButtonState ? state.donationList : [];
-
+                        state is ProceedButtonState ? state.donationList : [];
 
                     double sheetHeight;
                     if (donationList.length == 1) {
@@ -111,7 +110,6 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                     }
 
                     return Container(
-
                       height: sheetHeight,
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -119,14 +117,14 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                       ),
                       child: Column(
                         children: [
-
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 12.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text(
+                                const Text(
                                   "Review",
                                   style: TextStyle(
                                     fontSize: 18,
@@ -147,19 +145,19 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                               ],
                             ),
                           ),
-
-                          SizedBox(height: 5),
-
+                          const SizedBox(height: 5),
                           Expanded(
                             child: BlocBuilder<SevaBloc, SevaState>(
                               builder: (context, state) {
-                                String amount =
-                                state is ProceedButtonState ? state.amount : "";
+                                String amount = state is ProceedButtonState
+                                    ? state.amount
+                                    : "";
                                 List<Map<String, dynamic>> donationList =
-                                state is ProceedButtonState ? state.donationList : [];
+                                    state is ProceedButtonState
+                                        ? state.donationList
+                                        : [];
 
                                 if (donationList.isNotEmpty) {
-
                                   return ListView.builder(
                                     itemCount: donationList.length,
                                     itemBuilder: (context, index) {
@@ -168,20 +166,32 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 16.0, vertical: 8.0),
                                         child: DonationItemCard(
-                                          title: item['title'] ?? 'Donation',
-                                          itemName: item['itemName'] ?? 'Item Name',
-                                          amount: '₹ ${item['amount']}',
-                                          onAddMorePressed: () {},
+                                          title: item.keys
+                                                  .toString()
+                                                  .replaceAll(
+                                                      RegExp(r'[()]'), '') ??
+                                              'itemName',
+                                          itemName: item.keys
+                                                  .toString()
+                                                  .replaceAll(
+                                                      RegExp(r'[()]'), '') ??
+                                              'itemName',
+                                          amount:
+                                              '₹ ${item.values.toString().replaceAll(RegExp(r'[()]'), '') ?? 'itemName'}',
+                                          onAddMorePressed: () {
+                                            print(
+                                                '₹ ${item.values.toString()}');
+                                          },
                                         ),
                                       );
                                     },
                                   );
                                 } else {
-
-                                  return Center(
+                                  return const Center(
                                     child: Text(
                                       'No donation items added',
-                                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                                      style: TextStyle(
+                                          fontSize: 16, color: Colors.grey),
                                     ),
                                   );
                                 }
@@ -196,7 +206,6 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
               ),
           ],
         ),
-
         bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
           builder: (context, state) {
             String amount = state is ProceedButtonState ? state.amount : "";
@@ -205,77 +214,80 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
 
             return donationList.isNotEmpty
                 ? Container(
-              height: 100.0,
-              color: Colors.white,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 20.0, vertical: 6.0),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment:
-                          MainAxisAlignment.spaceAround,
-                          children: [
-                            Text(
-                              '₹ ${amount}',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            GestureDetector(
-                              onTap: _toggleBottomSheet,
-                              child: Icon(
-                                isExpanded
-                                    ? Icons.keyboard_arrow_up
-                                    : Icons.keyboard_arrow_down,
+                    height: 100.0,
+                    color: Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 6.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Text(
+                                    '₹ ${amount}',
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  GestureDetector(
+                                    onTap: _toggleBottomSheet,
+                                    child: Icon(
+                                      isExpanded
+                                          ? Icons.keyboard_arrow_up
+                                          : Icons.keyboard_arrow_down,
+                                    ),
+                                  ),
+                                ],
                               ),
+                              Text(
+                                '${donationList.length} Items',
+                                style: const TextStyle(
+                                    fontSize: 12, color: Colors.grey),
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: CommonElevatedButton(
+                              label: 'Proceed',
+                              color: Colors.white,
+                              width: 200,
+                              height: 55,
+                              onPressed: () {
+                                context.push(Routes.newDetailsScreen);
+                              },
                             ),
-                          ],
-                        ),
-                        Text(
-                          '${donationList.length} Items',
-                          style:
-                          TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CommonElevatedButton(
-                        label: 'Proceed',
-                        color: Colors.white,
-                        width: 200,
-                        height: 55,
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-            )
+                  )
                 : Container(
-              height: 90,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 10, vertical: 3),
-                child: CommonElevatedButton(
-                  label: 'Proceed',
-                  bgColor: Colors.grey,
-                  onPressed: () {},
-                ),
-              ),
-            );
+                    height: 90,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      child: CommonElevatedButton(
+                        label: 'Proceed',
+                        bgColor: Colors.grey,
+                        onPressed: () {},
+                      ),
+                    ),
+                  );
           },
         ),
       ),

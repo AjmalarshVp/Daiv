@@ -53,6 +53,7 @@ import 'package:daiv/module/registration/presentation/screens/arguments/registra
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
+import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
@@ -382,6 +383,9 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
       builder: (context, state) => SevaSeeMoreScreen(),
+    ),    GoRoute(
+      path: Routes.newDetailsScreen,
+      builder: (context, state) => const NewDetailsScreen(),
     ),
   ],
 );
