@@ -1,3 +1,4 @@
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_dropdown_widget.dart';
 
@@ -7,19 +8,23 @@ import 'customexpandable_container.dart';
 import 'expansion_widget.dart';
 
 class BookSevaWidget extends StatefulWidget {
+  final SevaArgs args;
+
   const BookSevaWidget({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+    required this.args,
+  });
 
   @override
   State<BookSevaWidget> createState() => _BookSevaWidgetState();
 }
 
 class _BookSevaWidgetState extends State<BookSevaWidget> {
-  List<DropdownOption?> _dropdownValues = [null, null, null];
-  List<String> dropdownLabels = ['Donation', 'Prasadam', 'Seva'];
+  final List<DropdownOption?> _dropdownValues = [null, null, null];
+  final List<String> _dropdownLabels = ['Donation', 'Prasadam', 'Seva'];
+  late final List<String> _filterValues;
 
-  final Map<String, List<DropdownOption>> dropdownOptions = {
+  final Map<String, List<DropdownOption>> _dropdownOptions = {
     'Donation': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
@@ -37,14 +42,14 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         minAmount: '800',
       ),
     ],
-    "Prasadam":[
+    'Prasadam': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
         minAmount: '800',
       ),
     ],
-    "Seva":[
+    'Seva': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
@@ -54,40 +59,74 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
   };
 
   @override
+  void initState() {
+    super.initState();
+    _filterValues = widget.args.filterValue.isNotEmpty
+        ? widget.args.filterValue
+        : _dropdownLabels;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.only(left: 5, right: 10),
-          child: CommonSeeMoreListTile(
-            txt: 'Book Your Desired Seva',
-            isSeeMore: false,
-            onTap: () {},
-          ),
-        ),
+        _buildHeader(),
         const SizedBox(height: 20),
-        _buildDropdownContainer('Donation', DropdownWidgetType.DonationDropDowm),
-        _buildDropdownContainer('Prasadam', DropdownWidgetType.PrasadamDropdown),
-        _buildDropdownContainer('Seva', DropdownWidgetType.SevaDropdown),
+        ..._filterValues.map((label) {
+          final dropdownType = _getDropdownType(label);
+          return _buildDropdownContainer(label, dropdownType);
+        }).toList(),
       ],
     );
   }
 
-  Widget _buildDropdownContainer(String label, DropdownWidgetType dropdownType) {
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: CommonSeeMoreListTile(
+        txt: 'Book Your Desired Seva',
+        isSeeMore: false,
+        onTap: () {},
+      ),
+    );
+  }
+
+  Widget _buildDropdownContainer(
+      String label, DropdownWidgetType dropdownType) {
+    final int labelIndex = _dropdownLabels.indexOf(label);
+    final int filterIndex = _filterValues.indexOf(label);
+    final DropdownOption? initialValue =
+        filterIndex != -1 ? _dropdownValues[filterIndex] : null;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 24.0),
       child: CustomExpandableContainer(
         label: label,
-        initialValue: _dropdownValues[dropdownLabels.indexOf(label)],
+        initialValue: initialValue,
         onChanged: (DropdownOption? newValue) {
           setState(() {
-            _dropdownValues[dropdownLabels.indexOf(label)] = newValue;
+            _dropdownValues[labelIndex] = newValue;
           });
         },
-        items: dropdownOptions[label] ?? [],
+        items: _dropdownOptions[label] ?? [],
         dropdownType: dropdownType,
+        isFilter: widget.args.filterValue.length >= 3 ? false : true,
       ),
     );
+  }
+
+  DropdownWidgetType _getDropdownType(String label) {
+    print(label);
+    switch (label) {
+      case 'Donation':
+        return DropdownWidgetType.DonationDropDowm;
+      case 'Prasadam':
+        return DropdownWidgetType.PrasadamDropdown;
+      case 'Seva':
+        return DropdownWidgetType.SevaDropdown;
+      default:
+        return DropdownWidgetType.DonationDropDowm;
+    }
   }
 }
