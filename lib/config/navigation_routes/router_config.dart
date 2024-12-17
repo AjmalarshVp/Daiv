@@ -72,6 +72,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import '../../module/community_screen/presentation/widget/community_bottomsheet.dart';
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
@@ -85,7 +86,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const LeaveChannelBottomSheet(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
