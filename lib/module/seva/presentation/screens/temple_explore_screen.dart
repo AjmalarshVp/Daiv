@@ -1,4 +1,5 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_landing_explore_widget.dart';
 import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -47,7 +48,7 @@ class TempleExploreScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        title: Text(
+        title: const Text(
           'Explore Temples',
           style: TextStyle(
             color: Color(0xFF363B4B),
@@ -60,21 +61,21 @@ class TempleExploreScreen extends StatelessWidget {
             icon: CustomSvgIcons(icon: SvgIcons.searchIcon),
             onPressed: () {},
           ),
-          SizedBox(width: 0.01),
+          const SizedBox(width: 0.01),
           IconButton(
             icon: CustomSvgIcons(icon: SvgIcons.notificationIcon),
             onPressed: () {},
           ),
-          SizedBox(width: 0.01),
+          const SizedBox(width: 0.01),
           IconButton(
             icon: CustomSvgIcons(icon: SvgIcons.cart_icon),
             onPressed: () {},
           ),
-          SizedBox(width: 0.1),
+          const SizedBox(width: 0.1),
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(AssetsPath.bg),
             fit: BoxFit.cover,
@@ -83,17 +84,20 @@ class TempleExploreScreen extends StatelessWidget {
         child: Column(children: [
           Expanded(
             child: ListView.builder(
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
                 itemCount: temples.length,
                 itemBuilder: (context, index) {
                   final temple = temples[index];
                   return GestureDetector(
                     onTap: () {
-                      context.push(Routes.exploreTemple);
+                      context.push(Routes.exploreTemple,
+                          extra: SevaArgs(
+                              filterValue: ['Donation', 'Prasadam', 'Seva']));
                     },
                     child: Container(
-                        margin: EdgeInsets.symmetric(vertical: 10),
-                        padding: EdgeInsets.all(10),
+                        margin: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(8),
@@ -102,7 +106,7 @@ class TempleExploreScreen extends StatelessWidget {
                               color: Colors.grey.withOpacity(0.3),
                               blurRadius: 5,
                               spreadRadius: 2,
-                              offset: Offset(0, 3),
+                              offset: const Offset(0, 3),
                             ),
                           ],
                         ),
@@ -133,34 +137,34 @@ class TempleExploreScreen extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                SizedBox(height: 10),
+                                const SizedBox(height: 10),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       temple.name,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Color(0xFF363B4B),
                                       ),
                                     ),
-                                    SizedBox(height: 5),
+                                    const SizedBox(height: 5),
                                     Row(
                                       children: [
                                         Text(
                                           " ${temple.deity}",
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 14,
                                             color: Colors.black,
                                           ),
                                         ),
-                                        SizedBox(width: 10),
+                                        const SizedBox(width: 10),
                                         Row(
                                           children: [
                                             CustomSvgIcons(
                                                 icon: SvgIcons.starIcon),
-                                            SizedBox(width: 5),
+                                            const SizedBox(width: 5),
                                             Text(
                                               "${temple.rating} Ratings",
                                               style: TextStyle(
@@ -172,15 +176,15 @@ class TempleExploreScreen extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                    SizedBox(height: 5),
+                                    const SizedBox(height: 5),
                                     Row(
                                       children: [
                                         CustomSvgIcons(
                                             icon: SvgIcons.location_icon),
-                                        SizedBox(width: 5),
+                                        const SizedBox(width: 5),
                                         Text(
                                           temple.location,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 14,
                                             color: Colors.black,
                                           ),

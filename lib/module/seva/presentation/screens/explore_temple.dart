@@ -1,3 +1,5 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/presentation/screens/donation_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -5,8 +7,10 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../data/explore_temple.dart';
 import '../../data/temple_details.dart';
 import '../widgets/book_seva_widget.dart';
@@ -16,7 +20,9 @@ import '../widgets/temple_widgets.dart';
 import 'explore_temple.dart';
 
 class ExploreTempleScreen extends StatefulWidget {
-  const ExploreTempleScreen({super.key});
+  final SevaArgs sevaArgs;
+
+  const ExploreTempleScreen({super.key, required this.sevaArgs});
 
   @override
   State<ExploreTempleScreen> createState() => _ExploreTempleScreenState();
@@ -45,6 +51,12 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
   bool isExpanded = false;
 
   @override
+  void initState() {
+    if (widget.sevaArgs.filterValue.isNotEmpty) {}
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: SevaBloc(),
@@ -60,12 +72,16 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
               const SizedBox(height: 5),
               TempleDetailsWidget(
                 templeDetails: templeDetails[0],
-                onJoinPressed: () {},
+                onJoinPressed: () {
+                },
               ),
-              SizedBox(height: 5),
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child: BookSevaWidget(),
+              const SizedBox(height: 5),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: BookSevaWidget(
+                  args: SevaArgs(filterValue: widget.sevaArgs.filterValue),
+                  // isFilter: true,
+                ),
               ),
             ],
           ),
@@ -118,12 +134,11 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
         //   },
         // ),
 
-
         bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
           builder: (context, state) {
             String amount = state is ProceedButtonState ? state.amount : "";
             List<Map<String, int>> donationList =
-            state is ProceedButtonState ? state.donationList : [];
+                state is ProceedButtonState ? state.donationList : [];
 
             return donationList.isNotEmpty
                 ? Container(
@@ -146,8 +161,8 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                                     MainAxisAlignment.spaceAround,
                                 children: [
                                   Text(
-                                    '₹ ${amount}',
-                                    style: TextStyle(
+                                    '₹ $amount',
+                                    style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold),
                                   ),
@@ -168,8 +183,8 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                               ),
                               Text(
                                 '${donationList.length} Items',
-                                style:
-                                    TextStyle(fontSize: 12, color: Colors.grey),
+                                style: const TextStyle(
+                                    fontSize: 12, color: Colors.grey),
                               ),
                             ],
                           ),
@@ -208,25 +223,24 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
                 //         ],
                 //       )
                 : Container(
-              height: 90,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                child: CommonElevatedButton(
-                  label: 'Proceed',
-                  bgColor: Colors.grey,
-                  onPressed: () {},
-                ),
-              ),
-            );
+                    height: 90,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      child: CommonElevatedButton(
+                        label: 'Proceed',
+                        bgColor: Colors.grey,
+                        onPressed: () {},
+                      ),
+                    ),
+                  );
           },
         ),
-
-
       ),
     );
   }
