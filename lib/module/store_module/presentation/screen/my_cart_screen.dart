@@ -71,6 +71,7 @@ class _MyCartScreenState extends State<MyCartScreen> {
                           cartRating: cartItems[index]['productRating']!,
                           cartName: cartItems[index]['productName']!,
                           cartDelivery: cartItems[index]['productDelivery']!,
+                          cartoffer: cartItems[index]['productoffer']!
                         ),
                         SizedBox(height: 12), // Space between items
                       ],
@@ -81,10 +82,10 @@ class _MyCartScreenState extends State<MyCartScreen> {
               // SizedBox(height: 12),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12.0),
-                child: ShippingAddress(),
+                child: ShippingAddress(redeemText: 'Redeem 50 Mudras',),
               ),
               const Padding(
-                padding: EdgeInsets.only(left: 12.0), // Left padding
+                padding: EdgeInsets.only(left: 12.0),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
 
 class ShippingAddress extends StatefulWidget {
-  const ShippingAddress({Key? key}) : super(key: key);
+  final String redeemText;
+
+  const ShippingAddress({Key? key, required this.redeemText}) : super(key: key);
 
   @override
   _ShippingAddressState createState() => _ShippingAddressState();
@@ -74,12 +77,46 @@ class _ShippingAddressState extends State<ShippingAddress> {
                     ],
                   ),
                 ),
-                SizedBox(height: 12),
-                // Gradient Border Row
+              SizedBox(height: 24,),
+                CustomPaint(
+                  painter: GradientBorderPainter(),
+                  child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            SvgIcons.coupon,
+                            width: 24,
+                            height: 24,
+                          ),
+                          SizedBox(width: 8),
+                          const Text(
+                            'View Coupons & Offers',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SvgPicture.asset(
+                        SvgIcons.forwardArrow,
+                        width: 24,
+                        height: 24,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 24),
                 Container(
                   height: 52,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
+                    gradient: const LinearGradient(
                       colors: [
                         Color(0xFFAE6F29),
                         Color(0xFFF2CF66),
@@ -89,31 +126,35 @@ class _ShippingAddressState extends State<ShippingAddress> {
                     ),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  padding: EdgeInsets.all(1.5), // To show gradient border
+                  padding: EdgeInsets.all(1.5),
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child:Row(
+                    child:
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Left-side Image Asset
-                        Image.asset(
-                          AssetsPath.mudra,
-                          height: 24,
-                          width: 24,
-                          fit: BoxFit.contain,
-                        ),
-                        Text(
-                          'Reedem 50 mudras',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                          ),
+                        Row(
+                          children: [
+                            Image.asset(
+                              AssetsPath.mudra,
+                              height: 24,
+                              width: 24,
+                              fit: BoxFit.contain,
+                            ),
+                            SizedBox(width: 8),
+                             Text(
+                              widget.redeemText,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
                         ),
                         SvgPicture.asset(
                           isChecked

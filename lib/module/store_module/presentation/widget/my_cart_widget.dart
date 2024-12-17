@@ -10,6 +10,7 @@ class MyCartWidget extends StatefulWidget {
   final String cartRating;
   final String cartName;
   final String cartDelivery;
+  final String cartoffer;
 
 
   MyCartWidget({
@@ -18,6 +19,7 @@ class MyCartWidget extends StatefulWidget {
     required this.cartRating,
     required this.cartName,
     required this.cartDelivery,
+    required this.cartoffer,
   });
 
   @override
@@ -63,7 +65,6 @@ class _MyCartWidgetState extends State<MyCartWidget> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Product Name
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -79,7 +80,6 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 SizedBox(height: 4),
                 Row(
                   children: [
-                    // Product Price
                     Text(
                       widget.cartPrize.isNotEmpty ? widget.cartPrize : '₹0',
                       style: const TextStyle(
@@ -99,7 +99,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                     ),
                     SizedBox(width: 8),
                     Text(
-                      widget.cartPrize,
+                      widget.cartoffer,
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
@@ -132,14 +132,13 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 child: CustomPaint(
                   painter: GradientBorderPainter(),
                   child: Center(
-                    child: Text(
-                      '-',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: quantity > 0 ? Colors.black : Colors.grey, // Dimmed icon color when quantity is 0
-                      ),
+                    child: SvgPicture.asset(
+                      SvgIcons.minus,
+                      width: 11,
+                      // height: 24,
+                      color: quantity > 0 ? Colors.black : Colors.grey, // Dimmed icon color when quantity is 0
                     ),
+
                   ),
                 ),
               ),
@@ -176,7 +175,6 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                       '+',
                       style: TextStyle(
                         fontSize: 24,
-                        fontWeight: FontWeight.bold,
                         color: Colors.black,
                       ),
                     ),

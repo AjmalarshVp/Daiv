@@ -105,19 +105,6 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
             },
           ),
           SizedBox(width: 10),
-          // SvgPicture.asset(
-          //   SvgIcons.notificationIcon,
-          //   height: 20,
-          //   width: 20,
-          // ),
-          // SizedBox(width: 10),
-          // SvgPicture.asset(
-          //   SvgIcons.heart,
-          //   height: 20,
-          //   width: 20,
-          // ),
-          SizedBox(width: 10),
-
         ],
       ),
         body: Container(
