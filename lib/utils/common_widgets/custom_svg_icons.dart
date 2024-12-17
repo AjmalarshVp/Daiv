@@ -176,5 +176,9 @@ class SvgIcons {
   static String back_arrow = "assets/svg/back_arrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
   static String fire = "assets/svg/fire.svg";
+  static String Vector = "assets/svg/Vector.svg";
+  static String box = "assets/svg/box.svg";
+
+
 
 }

@@ -1,12 +1,17 @@
 import 'package:daiv/module/store_module/presentation/widget/product_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import '../../../../utils/constants/routes_name.dart';
+import '../widget/new_arrival_widget.dart';
 import '../widget/store_widget.dart';
+import 'more_categories_screen.dart';
 
 class StoreLandingScreen extends StatefulWidget {
   @override
@@ -16,44 +21,71 @@ class StoreLandingScreen extends StatefulWidget {
 
 class _StoreLandingScreenState extends State<StoreLandingScreen> {
   String? selectedCategoryName;
+  CarouselSliderController carouselSliderController = CarouselSliderController();
+
 
   final List<Map<String, String>> categories = [
     {'image': AssetsPath.kit, 'text': 'Samagri'},
-    {'image': AssetsPath.ganesha, 'text': 'Idols & Decor'},
-    {'image': AssetsPath.idols, 'text': 'Accessories & Others'},
-    {'image': AssetsPath.idols, 'text': 'Pujari'},
+    {'image': AssetsPath.ganesha, 'text': 'Pujari'},
+    {'image': AssetsPath.idols, 'text': 'Idols & Decor'},
+    {'image': AssetsPath.more, 'text': 'More'},
   ];
 
   final Map<String, List<Map<String, String>>> categoryProducts = {
     'Samagri': [
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo kit (small)','amount':'₹800',},
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Kalasha kit','amount':'₹800',},
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Rakhi kit','amount':'₹800',},
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹800',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo kit (small)','amount':'₹800','offer':'80% OFF','mrp':'160',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Kalasha kit','amount':'₹800','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Rakhi kit','amount':'₹800','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Shivaratri kit','amount':'₹800','offer':'50% OFF','mrp':'160',},
+
+    ],
+    'Pujari': [
+      {'image': 'https://web.s-cdn.boostkit.dev/webaction-files/5ac4f587beef72050ad4e284_product_images/lord-krishna-idol-3-feet-1-62e397c16c74b184412bddea.jpeg', 'text': '4.9(','productName': 'Ganesha Idol','amount':'₹800','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://urbancart.in/cdn/shop/products/4_d9e87893-58d8-442a-8164-8fa31948e552.jpg?v=1665816384&width=1200', 'text': '4.9','productName': 'Shiva Idol','amount':'₹800','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://apkamart.com/cdn/shop/files/krishna_statue_apkamart_1_c92d70f8-892d-48e2-a972-a1eaf5f2bebd.jpg?v=1729582367&width=1500', 'text': '4.9','productName': 'Sai Baba Idol','amount':'₹800','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://apkamart.com/cdn/shop/files/A63-2-_1_-Copy.jpg?v=1687423155&width=1100', 'text': '4.9(1205) Ratings','productName': 'Hanuman Idol','amount':'₹900','offer':'50% OFF','mrp':'160',},
 
     ],
     'Idols & Decor': [
-      {'image': 'https://web.s-cdn.boostkit.dev/webaction-files/5ac4f587beef72050ad4e284_product_images/lord-krishna-idol-3-feet-1-62e397c16c74b184412bddea.jpeg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹800',},
-      {'image': 'https://urbancart.in/cdn/shop/products/4_d9e87893-58d8-442a-8164-8fa31948e552.jpg?v=1665816384&width=1200', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹800',},
-      {'image': 'https://apkamart.com/cdn/shop/files/krishna_statue_apkamart_1_c92d70f8-892d-48e2-a972-a1eaf5f2bebd.jpg?v=1729582367&width=1500', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹800',},
-      {'image': 'https://apkamart.com/cdn/shop/files/A63-2-_1_-Copy.jpg?v=1687423155&width=1100', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹900',},
-
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Regular Puja kit','amount':'₹900','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Agarabatti kit','amount':'₹100','offer':'50% OFF','mrp':'160',},
     ],
-    'Accessories & Others': [
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹900',},
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹100',},
-    ],
-    'Pujari': [
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹700',},
-      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹600',},
+    'More': [
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Kalasha kit','amount':'₹700','offer':'50% OFF','mrp':'160',},
+      {'image': 'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg', 'text': '4.9(1205) Ratings','productName': 'Ganesha Combo','amount':'₹600','offer':'50% OFF','mrp':'160',},
     ],
   };
 
+  final List<Map<String, String>> newarrivals = [
+    {
+      'discountText': 'New Arrival',
+      'title': 'Ganesha combo kit',
+      'subtitle': 'Grace your space with Divine',
+      'buttonText': 'Shop Now',
+      'imagePath': AssetsPath.pujabsket,
+    },
+    {
+      'discountText': 'Get up to 40% off',
+      'title': 'Puja Essentials',
+      'subtitle': 'Grace your space with Divine \nEnergy',
+      'buttonText': 'Shop Now',
+      'imagePath': AssetsPath.pujabsket,
+    },
+  ];
+
+
   void onCategorySelected(String categoryName) {
     setState(() {
-      selectedCategoryName = selectedCategoryName == categoryName ? null : categoryName;
+      if (categoryName == "More") {
+            context.push(Routes.MainCategoriesScreen,
+
+        );
+      } else {
+        selectedCategoryName = selectedCategoryName == categoryName ? null : categoryName;
+      }
     });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +108,26 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Category selection
+                  Row(
+                    children: [
+                      Image.asset(
+                        AssetsPath.Group3,
+                        height: 30,
+                        width: 30,
+                        fit: BoxFit.cover,
+                      ),
+                      SizedBox(width: 10),
+                      const Text(
+                        'Explore divine essentials for every ritual.',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10),
                   Wrap(
                     spacing: 10.0,
                     runSpacing: 10.0,
@@ -90,8 +141,8 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                       );
                     }),
                   ),
-
                   if (selectedCategoryName != null) ...[
+                    SizedBox(height: 20),
                     Wrap(
                       runSpacing: 20.0,
                       spacing: 10.0,
@@ -103,7 +154,8 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                           categoryText: categoryProducts[selectedCategoryName!]![index]['text']!,
                           productName: categoryProducts[selectedCategoryName!]![index]['productName']!,
                           amount: categoryProducts[selectedCategoryName!]![index]['amount']!,
-
+                          offer: categoryProducts[selectedCategoryName!]![index]['offer']!,
+                          price: categoryProducts[selectedCategoryName!]![index]['mrp']!,
                         );
                       }).toList(),
                     ),
@@ -111,203 +163,42 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                   ]
                   else ...[
                     SizedBox(height: 20),
-                    Container(
-                      height: 219,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12), // Curved edges
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3), // Shadow color
-                            spreadRadius: 2,
-                            blurRadius: 8,
-                            offset: Offset(0, 3), // Shadow position
-                          ),
-                        ],
+                    CarouselSlider.builder(
+                      carouselController: carouselSliderController,
+                      itemCount: newarrivals.length,
+                      itemBuilder: (BuildContext context, int index, int realIndex) {
+                        final arrival = newarrivals[index];
+                        return NewArrival(
+                          image: arrival['imagePath']!,
+                          discountText: arrival['discountText']!,
+                          subtitle: arrival['subtitle']!,
+                        );
+                      },
+                      options: CarouselOptions(
+                        height: 230,
+                        enlargeCenterPage: true,
+                        autoPlay: true,
+                        autoPlayInterval: Duration(seconds: 3),
+                        autoPlayAnimationDuration: Duration(milliseconds: 800),
+                        viewportFraction: 1.0,
+                        initialPage: 0,
                       ),
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.black,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        SvgPicture.asset(
-                                          SvgIcons.fire,
-                                          height: 20,
-                                          width: 20,
-                                        ),
-                                        SizedBox(width: 8),
-                                        const Text(
-                                          'New arrival',
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Ganesha combo kit',
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Celebrate Ganesh Chaturthi\n with All-in-One Devotion!',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: CommonElevatedButton(
-                                  label: 'Shop Now',
-                                  color: Colors.white,
-                                  width: 93,
-                                  height: 42,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Image.asset(
-                            AssetsPath.lordganesha,
-                            height: 130,
-                            width: MediaQuery.of(context).size.width * 0.35,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Container(
-                      height: 230,
-                      // width: MediaQuery.of(context).size.width * 0.9, // 90% of screen width
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12), // Curved edges
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3), // Shadow color
-                            spreadRadius: 2,
-                            blurRadius: 8,
-                            offset: Offset(0, 3), // Shadow position
-                          ),
-                        ],
-                      ),
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.black,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        SvgPicture.asset(
-                                          SvgIcons.fire,
-                                          height: 20,
-                                          width: 20,
-                                        ),
-                                        SizedBox(width: 8),
-                                        const Text(
-                                          'Get upto 40% off',
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Puja Essentials',
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Grace your space with Divine \nEnergy',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: CommonElevatedButton(
-                                  label: 'Shop Now',
-                                  color: Colors.white,
-                                  width: 93,
-                                  height: 42,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Stack(
-                            children: [
-                              Image.asset(
-                                AssetsPath.pujabsket,
-                                height: 130,
-                                // width: MediaQuery.of(context).size.width * 0.4, // 35% of screen width
-                              ),
-                              Positioned(
-                                right: 60,
-                                top: 50,
-                                child: Image.asset(
-                                  AssetsPath.coconut,
-                                  height: 94,
-                                  width: 83,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    )
+
+                    // ListView.builder(
+                    //   itemCount: newarrivals.length,
+                    //   itemBuilder: (context, index) {
+                    //     // Get the data for each new arrival
+                    //     final arrival = newarrivals[index];
+                    //     return NewArrival(
+                    //       discountText: arrival['discountText']!,
+                    //       title: arrival['title']!,
+                    //       subtitle: arrival['subtitle']!,
+                    //       buttonText: arrival['buttonText']!,
+                    //       image: arrival['imagePath']!,
+                    //     );
+                    //   },
+                    // ),
                   ],
                 ],
               ),

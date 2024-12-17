@@ -61,6 +61,10 @@ import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
+import '../../module/store_module/presentation/screen/Product_detail_screen.dart';
+import '../../module/store_module/presentation/screen/arguments/product_details_args.dart';
+import '../../module/store_module/presentation/screen/more_categories_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/store_screen.dart';
 
 final router = GoRouter(
@@ -309,5 +313,17 @@ final router = GoRouter(
     GoRoute(
         path: Routes.reelsLandingScreen,
         builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+      path: Routes.productDetailScreen,
+      builder: (context, state) =>
+          ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    ),
+
+    GoRoute(
+        path: Routes.MainCategoriesScreen,
+        builder: (context, state) => MainCategoriesScreen()),
+    GoRoute(
+        path: Routes.ReviewScreen,
+        builder: (context, state) => ReviewScreen()),
   ],
 );

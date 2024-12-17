@@ -20,7 +20,8 @@ class StoreLandingWidget extends StatelessWidget {
         onCategorySelected(categoryText);
       },
       child: Container(
-        height: 40,
+        width: 84,
+        height: 74,
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : Colors.grey[200],
           borderRadius: BorderRadius.circular(8),
@@ -28,27 +29,32 @@ class StoreLandingWidget extends StatelessWidget {
               ? Border.all(color: Color(0xFFAE6F29), width: 2)
               : null,
         ),
-        padding: EdgeInsets.symmetric(horizontal: 26),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+        padding: EdgeInsets.all(8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Image.asset(
               imagePath,
-              height: 20,
-              width: 20,
+              height: 29.73,
+              width: 32,
             ),
-            SizedBox(width: 8),
+            SizedBox(height: 4),
             Text(
               categoryText,
+              textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: 11,
                 color: Colors.black,
                 fontWeight: FontWeight.w500,
               ),
+              // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
+              maxLines: 1,
+              softWrap: false,
             ),
           ],
         ),
-      ),
+      )
     );
   }
 }
