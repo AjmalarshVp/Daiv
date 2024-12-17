@@ -70,19 +70,7 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
-import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
-
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
-
-import '../../module/seva/presentation/screens/donation_screen.dart';
-
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
