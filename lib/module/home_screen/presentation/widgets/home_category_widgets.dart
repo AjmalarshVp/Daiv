@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,10 +15,16 @@ class HomeCategoryWidgets extends StatelessWidget {
     "Anand Kshetra"
   ];
   final List<String> image = [
-    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
-    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",
-    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
-    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640"
+    AssetsPath.homePoojaIcon,
+    AssetsPath.homeBookPrasadam,
+    AssetsPath.homeBookPurohit,
+    AssetsPath.homeGameIcon,
+  ];
+  final List<String> routes = [
+    Routes.gameLandingPage,
+    Routes.gameLandingPage,
+    Routes.gameLandingPage,
+    Routes.gameLandingPage
   ];
 
   @override
@@ -41,31 +48,26 @@ class HomeCategoryWidgets extends StatelessWidget {
           itemCount: 4,
           itemBuilder: (context, index) {
             return GestureDetector(
-              onTap: (){
-                context.push(Routes.gameLandingPage);
+              onTap: () {
+                context.push(routes[index]);
               },
               child: Container(
                 decoration: const BoxDecoration(
                     color: Colors.white,
                     border: Border(
                       top: BorderSide.none,
-                      // BorderSide(
-                      //     color: Colors.grey, width: 0.5),
-
                       left: BorderSide(color: Colors.grey, width: 0.5),
-                      // White border on left
-                      bottom: BorderSide(
-                          color: Colors.grey, width: 0.1), // No border on bottom
+                      bottom: BorderSide(color: Colors.grey, width: 0.1),
                     ),
                     borderRadius: BorderRadius.all(Radius.circular(10))),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Row(
                     children: [
-                      Image.network(
+                      Image.asset(
                         image[index],
-                        width: 50,
-                        height: 46,
+                        width: 60,
+                        height: 51,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left: 10),

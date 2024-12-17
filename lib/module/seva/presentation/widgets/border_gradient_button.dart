@@ -5,9 +5,14 @@ class BorderGradientButton extends StatelessWidget {
   final String txt;
   final void Function() onTap;
   final double width;
+  final Widget? widget;
 
   const BorderGradientButton(
-      {super.key, required this.txt, required this.onTap, this.width = 120});
+      {super.key,
+      required this.txt,
+      required this.onTap,
+      this.width = 120,
+      this.widget});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +41,7 @@ class BorderGradientButton extends StatelessWidget {
             Color(0xffCD9738)
           ]),
           onPressed: onTap,
-          child: Text(txt, style: const TextStyle(fontSize: 16)),
+          child: widget ?? Text(txt, style: const TextStyle(fontSize: 16)),
         ),
       ),
     );
