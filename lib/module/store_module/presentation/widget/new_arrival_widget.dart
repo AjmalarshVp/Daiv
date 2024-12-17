@@ -92,7 +92,7 @@ class _NewArrivalState extends State<NewArrival> {
               const SizedBox(height: 8),
                Text(
                 widget.subtitle,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   color: Colors.black,
                 ),

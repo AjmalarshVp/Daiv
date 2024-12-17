@@ -1,8 +1,12 @@
+import 'package:daiv/module/store_module/presentation/screen/write_review_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../widget/review_widget.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -48,20 +52,36 @@ class _ReviewScreenState extends State<ReviewScreen> {
       appBar: CustomAppBar(
         title: 'Reviews',
       ),
-      body: ListView.builder(
-        itemCount: reviews.length,
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: ReviewWidget(
-              reviewText: reviews[index]['review']!,
-              reviewerName: reviews[index]['user']!,
-              reviewDate: reviews[index]['date']!,
-              rating: reviews[index]['rating']!,
-              revieweimage: reviews[index]['review']!,
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              itemCount: reviews.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: ReviewWidget(
+                    reviewText: reviews[index]['review']!,
+                    reviewerName: reviews[index]['user']!,
+                    reviewDate: reviews[index]['date']!,
+                    rating: reviews[index]['rating']!,
+                    revieweimage: reviews[index]['review']!,
+                  ),
+                );
+              },
             ),
-          );
-        },
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: CommonElevatedButton(
+              onPressed: () {
+                context.push(Routes.WriteReview,
+                );
+              },
+              label: 'Write a Review',
+            ),
+          ),
+        ],
       ),
     );
   }

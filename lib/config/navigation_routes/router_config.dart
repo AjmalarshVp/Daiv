@@ -66,6 +66,7 @@ import '../../module/store_module/presentation/screen/arguments/product_details_
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/store_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -325,5 +326,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.ReviewScreen,
         builder: (context, state) => ReviewScreen()),
+    GoRoute(
+        path: Routes.WriteReview,
+        builder: (context, state) => WriteReview()),
   ],
 );
