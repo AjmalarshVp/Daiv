@@ -86,7 +86,7 @@ class _MyCartScreenState extends State<MyCartScreen> {
               const Padding(
                 padding: EdgeInsets.only(left: 12.0), // Left padding
                 child: Align(
-                  alignment: Alignment.centerLeft, 
+                  alignment: Alignment.centerLeft,
                   child: Text(
                     'Bill Summary(2 Items)',
                     style: TextStyle(
