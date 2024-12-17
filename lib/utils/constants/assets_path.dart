@@ -106,7 +106,9 @@ class AssetsPath {
   static const diwalikit = "assets/png/diwalikit.png";
   static const sticks = "assets/png/sticks.png";
   static const man = 'assets/png/man.png';
+  static const mudra = 'assets/png/mudra.png';
 
+  static const cartidol = 'assets/png/cartidol.png';
 
 
 

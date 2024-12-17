@@ -57,8 +57,7 @@ class _WriteReviewState extends State<WriteReview> {
               ),
               const SizedBox(height: 24),
 
-              // Review Write Text
-              Text(
+              const Text(
                 'Write Your Review',
                 style: TextStyle(
                   fontSize: 16,
@@ -73,7 +72,7 @@ class _WriteReviewState extends State<WriteReview> {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: Colors.grey),
                 ),
-                child: TextField(
+                child: const TextField(
                   maxLines: null,
                   expands: true,
                   decoration: InputDecoration(

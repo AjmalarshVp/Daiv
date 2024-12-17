@@ -12,6 +12,7 @@ import '../../../../utils/constants/routes_name.dart';
 import '../widget/new_arrival_widget.dart';
 import '../widget/store_widget.dart';
 import 'more_categories_screen.dart';
+import 'my_cart_screen.dart';
 
 class StoreLandingScreen extends StatefulWidget {
   @override
@@ -78,7 +79,6 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
     setState(() {
       if (categoryName == "More") {
             context.push(Routes.MainCategoriesScreen,
-
         );
       } else {
         selectedCategoryName = selectedCategoryName == categoryName ? null : categoryName;
@@ -92,8 +92,35 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: selectedCategoryName ?? 'Store',
+        action: [
+          IconButton(
+            icon: SvgPicture.asset(
+              SvgIcons.cart_icon,
+              height: 20,
+              width: 20,
+            ),
+            onPressed: () {
+              context.push(Routes.myCartScreen,
+              );
+            },
+          ),
+          SizedBox(width: 10),
+          // SvgPicture.asset(
+          //   SvgIcons.notificationIcon,
+          //   height: 20,
+          //   width: 20,
+          // ),
+          // SizedBox(width: 10),
+          // SvgPicture.asset(
+          //   SvgIcons.heart,
+          //   height: 20,
+          //   width: 20,
+          // ),
+          SizedBox(width: 10),
+
+        ],
       ),
-      body: Container(
+        body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(AssetsPath.bg),

@@ -46,6 +46,7 @@ import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -329,5 +330,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.WriteReview,
         builder: (context, state) => WriteReview()),
+    GoRoute(
+        path: Routes.myCartScreen,
+        builder: (context, state) => MyCartScreen()),
   ],
 );

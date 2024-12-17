@@ -55,6 +55,7 @@ class Routes {
   static const ReviewScreen = '/ReviewScreen';
   static const MainCategoriesScreen = '/MainCategoriesScreen';
   static const WriteReview = '/WriteReview';
+  static const myCartScreen = '/MyCartScreen';
 
 
 }
