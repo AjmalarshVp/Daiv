@@ -16,7 +16,7 @@ class TempleExploreSevaWidget extends StatefulWidget {
 
 class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
   bool isDateFieldVisible = false;
-  TextEditingController _dateController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
   final Set<DateTime> _markedDays = {
@@ -153,94 +153,102 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
       ),
       builder: (context) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              height: MediaQuery.of(context).size.height / 2,
-              width: double.infinity,
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF000000).withOpacity(0.14),
-                    blurRadius: 3,
-                    spreadRadius: 1,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: TableCalendar(
-                firstDay: DateTime(2020),
-                lastDay: DateTime(2030),
-                focusedDay: _focusedDay,
-                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                onDaySelected: (selectedDay, focusedDay) {
-                  setState(() {
-                    _selectedDay = selectedDay;
-                    _focusedDay = focusedDay;
-                  });
-                },
-                calendarStyle: CalendarStyle(
-                  defaultTextStyle:
-                      const TextStyle(color: Colors.black, fontSize: 16),
-                  weekendTextStyle:
-                      const TextStyle(color: Colors.black, fontSize: 16),
-                  todayDecoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.grey,
-                  ),
-                  selectedDecoration: BoxDecoration(
-                    color: Colors.grey,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.black,
-                      width: 2,
+        return StatefulBuilder(builder: (context, setState) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: MediaQuery.of(context).size.height / 2,
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF000000).withOpacity(0.14),
+                      blurRadius: 3,
+                      spreadRadius: 1,
+                      offset: const Offset(0, 5),
                     ),
-                  ),
-                  markersAlignment: Alignment.bottomCenter,
-                  markerDecoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
+                  ],
                 ),
-                daysOfWeekStyle: const DaysOfWeekStyle(
-                  weekendStyle: TextStyle(color: Colors.black),
-                  weekdayStyle: TextStyle(color: Colors.black),
-                ),
-                headerStyle: const HeaderStyle(
-                  formatButtonVisible: false,
-                  titleCentered: true,
-                  titleTextStyle: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
+                child: TableCalendar(
+                  firstDay: DateTime(2020),
+                  lastDay: DateTime(2030),
+                  focusedDay: _focusedDay,
+                  selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                  onDaySelected: (selectedDay, focusedDay) {
+                    setState(() {
+                      _selectedDay = selectedDay;
+                      _focusedDay = focusedDay;
+                    });
+                  },
+                  calendarStyle: CalendarStyle(
+                    defaultTextStyle:
+                        const TextStyle(color: Colors.black, fontSize: 16),
+                    // Default text for future dates
+                    weekendTextStyle:
+                        const TextStyle(color: Colors.black, fontSize: 16),
+                    todayDecoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor,
+                      // borderRadius: BorderRadius.circular(10),
+                    ),
+                    selectedDecoration: const BoxDecoration(
+                      color: Colors.grey,
+                    ),
+                    outsideDaysVisible: false,
                   ),
-                  leftChevronIcon:
-                      Icon(Icons.chevron_left, color: Colors.black),
-                  rightChevronIcon:
-                      Icon(Icons.chevron_right, color: Colors.black),
+                  calendarBuilders: CalendarBuilders(
+                    defaultBuilder: (context, day, focusedDay) {
+                      if (day.isBefore(
+                          DateTime.now().subtract(const Duration(days: 1)))) {
+                        return Center(
+                          child: Text(
+                            '${day.day}',
+                            style: const TextStyle(color: Colors.grey),
+                          ),
+                        );
+                      }
+                      return null;
+                    },
+                  ),
+                  daysOfWeekStyle: const DaysOfWeekStyle(
+                    weekendStyle: TextStyle(color: Colors.black),
+                    weekdayStyle: TextStyle(color: Colors.black),
+                  ),
+                  headerStyle: const HeaderStyle(
+                    formatButtonVisible: false,
+                    titleCentered: true,
+                    titleTextStyle: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                    ),
+                    leftChevronIcon:
+                        Icon(Icons.chevron_left, color: Colors.black),
+                    rightChevronIcon:
+                        Icon(Icons.chevron_right, color: Colors.black),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: CommonElevatedButton(
-                label: "Done",
-                onPressed: () {
-                  if (_selectedDay != null) {
-                    String formattedDate =
-                        DateFormat("dd/MM/yyyy").format(_selectedDay!);
-                    _dateController.text = formattedDate;
-                    Navigator.pop(context); // Close the bottom sheet
-                  }
-                },
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CommonElevatedButton(
+                  label: "Done",
+                  onPressed: () {
+                    if (_selectedDay != null) {
+                      String formattedDate =
+                          DateFormat("dd/MM/yyyy").format(_selectedDay!);
+                      _dateController.text = formattedDate;
+                      Navigator.pop(context); // Close the bottom sheet
+                    }
+                  },
+                ),
               ),
-            ),
-          ],
-        );
+            ],
+          );
+        });
       },
     );
   }
