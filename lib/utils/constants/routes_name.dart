@@ -71,4 +71,6 @@ class Routes {
   static const followReport = '/followReport';
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
+  static const newDetailsScreen = '/newDetailsScreen';
+  static const sevaCheckout = '/sevaCheckout';
 }
