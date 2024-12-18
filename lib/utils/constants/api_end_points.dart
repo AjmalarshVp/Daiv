@@ -13,4 +13,7 @@ class ApiEndPoints {
   static const getArti = "worship/artiSongs";
   static const searchArtiSong = "worship/artiSongs/search";
   static const postNewDeity = "worship/user/diety";
+  static const getBookCategories = "books/categories";
+  static const getBookPreviewById = "books/category";
+  static const getAboutBook = "books/";
 }

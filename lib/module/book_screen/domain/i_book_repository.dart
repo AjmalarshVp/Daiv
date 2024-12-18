@@ -1,0 +1,11 @@
+import 'package:daiv/module/book_screen/data/about_book_model.dart';
+import 'package:daiv/module/book_screen/data/book_category_model.dart';
+import 'package:daiv/module/book_screen/data/book_chapter_model.dart';
+import 'package:daiv/module/book_screen/data/book_preview_model.dart';
+
+abstract interface class IBookRepository {
+  Future<BookCategoryModel> getBookCategories();
+  Future<BookPreviewModel> getBookPreviewById(String id);
+  Future<AboutBookModel> getAboutBook(String id);
+  Future<BookChapterModel> getBookChapters(String id);
+}

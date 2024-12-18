@@ -9,10 +9,14 @@ import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
@@ -89,7 +93,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => DonationsCertificateScreen(),
+      builder: (context, state) => MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -250,8 +254,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.aboutBookScreen,
-      builder: (context, state) =>
-          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+      builder: (context, state) => AboutBookScreen(
+        book: state.extra as BooksResponse,
+      ),
     ),
     GoRoute(
       path: Routes.bookReadScreen,
@@ -259,8 +264,15 @@ final router = GoRouter(
           BookReadScreen(args: state.extra as BookReadScreenArgs),
     ),
     GoRoute(
+      path: Routes.booksListScreen,
+      builder: (context, state) =>
+          BooksListScreen(args: state.extra as BooksListScreenArgs),
+    ),
+    GoRoute(
       path: Routes.chapterListScreen,
-      builder: (context, state) => const ChapterListScreen(),
+      builder: (context, state) => ChapterListScreen(
+        args: state.extra as ChapterScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.sevaListScreen,

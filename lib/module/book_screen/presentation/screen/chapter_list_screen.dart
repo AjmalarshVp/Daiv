@@ -1,36 +1,95 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
+import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../widgets/chapter_list_widget.dart';
 
 class ChapterListScreen extends StatefulWidget {
-  const ChapterListScreen({super.key});
+  const ChapterListScreen({super.key, required this.args});
+
+  final ChapterScreenArgs args;
 
   @override
   State<ChapterListScreen> createState() => _BookIndexScreenState();
 }
 
 class _BookIndexScreenState extends State<ChapterListScreen> {
-  // List of chapters to display dynamically
-  final List<Map<String, String>> chapters = [
-    {'chapterNumber': '01', 'chapterTitle': 'The Melancholy of Arjuna'},
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Book Index',
+        title: widget.args.bookName,
       ),
-      body: ListView.builder(
-        itemCount: chapters.length,
-        itemBuilder: (context, index) {
-          final chapter = chapters[index];
-          return BookIndexWidget(
-            chapterNumber: int.parse(chapter['chapterNumber']!),
-            chapterTitle: chapter['chapterTitle']!,
-          );
-        },
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Table of Content', style: style.bold16),
+              20.hGap,
+              BlocProvider(
+                create: (context) => BooksBloc(BookRepositoryImpl())
+                  ..add(
+                    GetChaptersOfBookEvent(
+                      widget.args.bookId,
+                    ),
+                  ),
+                child: BlocBuilder<BooksBloc, BooksState>(
+                  builder: (context, state) {
+                    if (state is BookChaptersLoadedState) {
+                      final data = state.bookChapter.chapters;
+                      return Expanded(
+                        child: ListView.separated(
+                          itemCount: data.length,
+                          shrinkWrap: true,
+                          separatorBuilder: (ctx, idx) => 15.hGap,
+                          itemBuilder: (ctx, idx) => Container(
+                            width: double.maxFinite,
+                            height: 65,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: Colors.grey,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
+                                  style: style.bold14,
+                                ),
+                                Text(
+                                  data[idx].chapterName ?? '',
+                                  style: style.regular13?.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return const Center(child: CircularProgressIndicator());
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
