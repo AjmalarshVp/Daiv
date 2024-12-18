@@ -20,9 +20,13 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
 
   _getQuestionEvent(GetQuestionsEvent event, Emitter<QuizState> emit) async {
     List<Questions> data = await repository.getQuestions();
-    allQue.addAll(data);
-    emit(
-        QuestionsState(question: data.first, index: 0, totalQues: data.length));
+    if (data.isEmpty) {
+      emit(NoQuizForToday());
+    } else {
+      allQue.addAll(data);
+      emit(QuestionsState(
+          question: data.first, index: 0, totalQues: data.length));
+    }
   }
 
   _nextQuestionEvent(NextQuestionEvent event, Emitter<QuizState> emit) {

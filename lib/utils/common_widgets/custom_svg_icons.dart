@@ -174,16 +174,6 @@ class SvgIcons {
   static String location = 'assets/svg/location.svg';
   static String downloadicon = 'assets/svg/downloadicon.svg';
 
-
-
-
-
-
-
-
-
-
-
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
@@ -209,6 +199,18 @@ class SvgIcons {
   static String flagIndia = "assets/svg/india.svg";
   static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
+  static String fire = "assets/svg/fire.svg";
+  static String vector = "assets/svg/Vector.svg";
+  static String box = "assets/svg/box.svg";
+  static String plus = "assets/svg/plus.svg";
+  static String mudra = "assets/svg/mudra.svg";
+  static String checkbox = "assets/svg/checkbox.svg";
+  static String coupon = "assets/svg/coupon.svg";
+  static String minus = "assets/svg/minus.svg";
+  static String location1 = "assets/svg/location.svg";
+  static String edit = "assets/svg/location.svg";
+  static String delet = "assets/svg/location.svg";
+
   static String bookIcon = "assets/svg/book_icon.svg";
   static String communityIcon = "assets/svg/community_icon.svg";
   static String donationIcon = "assets/svg/donation_icon.svg";
@@ -221,7 +223,7 @@ class SvgIcons {
   static String videoIcon = "assets/svg/video_icon.svg";
   static String cutIcon = "assets/svg/cut_icon.svg";
   static String upwardArrow = "assets/svg/upwardArrow.svg";
-  static String box = "assets/svg/box.svg";
+  static String box1 = "assets/svg/box.svg";
   static String coin = "assets/svg/coin_icon.svg";
-
+  static String filledFav = "assets/svg/filled_heart.svg";
 }

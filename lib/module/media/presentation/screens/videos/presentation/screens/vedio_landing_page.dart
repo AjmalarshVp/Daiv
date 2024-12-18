@@ -24,7 +24,6 @@ class VideoLandingPage extends StatefulWidget {
 }
 
 class _VideoLandingPageState extends State<VideoLandingPage> {
-  final ValueNotifier<String> selectedIndex = ValueNotifier<String>('');
   late VideoBloc _bloc;
 
   @override
@@ -44,13 +43,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         onBackPressed: () {
-          if (selectedIndex.value.isEmpty) {
-            context.pop();
-          } else {
-            selectedIndex.value = '';
-            _bloc.add(GetAllCategory());
-            _bloc.add(GetAllTrendingVideo());
-          }
+          context.pop();
         },
         title: 'Video',
         action: [
@@ -83,15 +76,20 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                   },
                   builder: (context, state) {
                     if (state is RecentVideosState) {
+                      if (state.model.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
                       return RecentVideoWidget(
-                          categoryName: 'Continue Watching',
-                          data: state.model,
-                          onPressedThreeDot: (index) => _showCustomBottomSheet(
-                                context,
-                                context,
-                                false,
-                                index.videoId,
-                              ));
+                        categoryName: 'Continue Watching',
+                        data: state.model,
+                        onPressedThreeDot: (index) => _showCustomBottomSheet(
+                          context,
+                          context,
+                          false,
+                          index.videoId,
+                        ),
+                        onPop: () => _bloc.add(GetAllRecentVideo()),
+                      );
                     } else {
                       return const SizedBox.shrink();
                     }
@@ -104,6 +102,9 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                   },
                   builder: (context, state) {
                     if (state is TrendingVideosState) {
+                      if (state.model.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
                       return TrendingVideoWidget(
                         showMore: true,
                         categoryName: 'Trending Videos',
@@ -114,6 +115,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           index.favourite,
                           index.id,
                         ),
+                        onPop: () => _bloc.add(GetAllRecentVideo()),
                       );
                     } else {
                       return const SizedBox.shrink();
@@ -135,6 +137,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                             showMore: true,
                             categoryName: state.categoryModel[index].name,
                             id: state.categoryModel[index].id,
+                            onPop: () => _bloc.add(GetAllRecentVideo()),
                             onPressedThreeDot: (index) =>
                                 _showCustomBottomSheet(
                               context,
@@ -191,12 +194,6 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           },
                           builder: (context, state) {
                             if (state is FavState) {
-                              print(
-                                  '|-------------------------------------------------------|');
-                              print(
-                                  '|-------------            ${state.result}           ------------------|');
-                              print(
-                                  '|-------------------------------------------------------|');
                               return CustomSvgIcons(
                                 icon: state.result
                                     ? SvgIcons.favIcon

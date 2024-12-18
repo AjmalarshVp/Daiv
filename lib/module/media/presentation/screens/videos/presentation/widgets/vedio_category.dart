@@ -18,8 +18,10 @@ class VideoCategory extends StatelessWidget {
       required this.categoryName,
       this.showMore = false,
       required this.id,
-      required this.onPressedThreeDot});
+      required this.onPressedThreeDot,
+      required this.onPop});
   final Function(VideoContent index) onPressedThreeDot;
+  final VoidCallback onPop;
 
   final String categoryName;
   final bool showMore;
@@ -65,11 +67,13 @@ class VideoCategory extends StatelessWidget {
                       const Spacer(),
                       if (showMore)
                         GestureDetector(
-                          onTap: () => context.push(
-                            Routes.categoryVideo,
-                            extra: CategoryVideoArgument(
-                                model: state.model, name: categoryName),
-                          ),
+                          onTap: () => context
+                              .push(
+                                Routes.categoryVideo,
+                                extra: CategoryVideoArgument(
+                                    model: state.model, name: categoryName),
+                              )
+                              .whenComplete(onPop),
                           child: TextWidget(
                             textContent: 'Show More',
                             tStyle: style.medium14!.copyWith(
@@ -92,16 +96,18 @@ class VideoCategory extends StatelessWidget {
                       itemBuilder: (_, index) {
                         return GestureDetector(
                           onTap: () {
-                            context.push(
-                              Routes.videoPlayerScreen,
-                              extra: VideoArguments(
-                                url: state.model[index].videoUrl,
-                                title: state.model[index].title,
-                                isFav: false,
-                                id: state.model[index].id,
-                                desc: state.model[index].description,
-                              ),
-                            );
+                            context
+                                .push(
+                                  Routes.videoPlayerScreen,
+                                  extra: VideoArguments(
+                                    url: state.model[index].videoUrl,
+                                    title: state.model[index].title,
+                                    isFav: state.model[index].favourite,
+                                    id: state.model[index].id,
+                                    desc: state.model[index].description,
+                                  ),
+                                )
+                                .whenComplete(onPop);
                           },
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
