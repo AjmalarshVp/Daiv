@@ -88,7 +88,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const GlobalSearchScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -394,6 +394,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaCheckout,
       builder: (context, state) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: Routes.globalSearchScreen,
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
   ],
 );

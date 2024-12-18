@@ -48,6 +48,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
         action: [
           CustomSvgIcons(
             icon: SvgIcons.searchIcon,
+            onTap: () => context.push(Routes.globalSearchScreen),
           ),
           25.wGap,
           CustomSvgIcons(

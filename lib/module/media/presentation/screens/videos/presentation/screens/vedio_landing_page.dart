@@ -11,6 +11,7 @@ import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -55,6 +56,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
         action: [
           CustomSvgIcons(
             icon: SvgIcons.searchIcon,
+            onTap: () => context.push(Routes.globalSearchScreen),
           ),
           25.wGap,
           CustomSvgIcons(
