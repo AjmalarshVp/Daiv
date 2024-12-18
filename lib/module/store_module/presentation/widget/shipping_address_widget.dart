@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
+import '../../../../utils/constants/routes_name.dart';
 
 class ShippingAddress extends StatefulWidget {
   final String redeemText;
@@ -29,6 +31,14 @@ class _ShippingAddressState extends State<ShippingAddress> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const Text(
+                  'Shipping Address',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                ),
                 SizedBox(height: 8),
                 Container(
                   height: 52,
@@ -53,25 +63,30 @@ class _ShippingAddressState extends State<ShippingAddress> {
                       ),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              SvgIcons.plus,
-                              height: 24,
-                              width: 24,
-                              color: Colors.black,
-                            ),
-                            SizedBox(width: 8),
-                            const Text(
-                              'Add Address',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                        child: GestureDetector(
+                          onTap: () {
+                            context.push(Routes.AddAddressScreen);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset(
+                                SvgIcons.plus,
+                                height: 24,
+                                width: 24,
                                 color: Colors.black,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 8),
+                              const Text(
+                                'Add Address',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],

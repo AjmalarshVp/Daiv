@@ -63,7 +63,9 @@ import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 
 import '../../module/store_module/presentation/screen/Product_detail_screen.dart';
+import '../../module/store_module/presentation/screen/add_address_screen.dart';
 import '../../module/store_module/presentation/screen/arguments/product_details_args.dart';
+import '../../module/store_module/presentation/screen/change_address_screen.dart';
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/store_screen.dart';
@@ -333,5 +335,9 @@ final router = GoRouter(
     GoRoute(
         path: Routes.myCartScreen,
         builder: (context, state) => MyCartScreen()),
+    GoRoute(
+      path:Routes.AddAddressScreen,
+      builder: (context,state) => const AddAddressScreen()),
+
   ],
 );

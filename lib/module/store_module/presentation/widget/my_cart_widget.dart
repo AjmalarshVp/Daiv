@@ -70,7 +70,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   children: [
                     Text(
                       widget.cartName.isNotEmpty ? widget.cartName : 'Unknown Item',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                       ),

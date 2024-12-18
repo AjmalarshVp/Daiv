@@ -2,14 +2,10 @@ import 'package:flutter/material.dart';
 
 class GradientBorderContainer extends StatelessWidget {
   final Widget child;
-  final double borderRadius;
-  final double strokeWidth;
 
   const GradientBorderContainer({
     super.key,
     required this.child,
-    this.borderRadius = 12,
-    this.strokeWidth = 2.0,
   });
 
   @override
@@ -17,10 +13,7 @@ class GradientBorderContainer extends StatelessWidget {
     return CustomPaint(
       painter: GradientBorderPainter(),
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadius),
-        ),
-        padding: EdgeInsets.all(12),
+        padding: EdgeInsets.all(12), // Adjust padding based on the size you want inside
         child: child,
       ),
     );
@@ -42,6 +35,7 @@ class GradientBorderPainter extends CustomPainter {
     final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
     final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(12));
 
+    // Draw the rounded rectangle with gradient border
     canvas.drawRRect(rrect, paint);
   }
 

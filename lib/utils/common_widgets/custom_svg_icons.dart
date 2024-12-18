@@ -183,6 +183,9 @@ class SvgIcons {
   static String checkbox = "assets/svg/checkbox.svg";
   static String coupon = "assets/svg/coupon.svg";
   static String minus = "assets/svg/minus.svg";
+  static String location = "assets/svg/location.svg";
+  static String edit = "assets/svg/location.svg";
+  static String delet = "assets/svg/location.svg";
 
 
 
