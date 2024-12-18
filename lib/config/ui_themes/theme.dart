@@ -109,7 +109,7 @@ ThemeData themeData = ThemeData(
       greenColors: ColorPalette(),
       redColors: ColorPalette(),
       blackColor: ColorPalette(),
-      grayColors: ColorPalette(),
+      grayColors: ColorPalette(secondColor: const Color(0xff67687C)),
       orangeColors: ColorPalette(
         primary: const Color(0xffCD9738),
         secondColor: const Color(0xffEE9D48),
