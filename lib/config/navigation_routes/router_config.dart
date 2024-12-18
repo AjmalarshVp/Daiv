@@ -46,6 +46,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/edit_reel_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
@@ -61,6 +62,7 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -70,8 +72,7 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-import 'package:video_player/video_player.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
@@ -85,7 +86,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -219,7 +220,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.editReelScreen,
       builder: (context, state) => EditReelScreen(
-        videoPlayerController: state.extra as VideoPlayerController,
+        args: state.extra as EditReelScreenArgs,
       ),
     ),
     GoRoute(
@@ -383,7 +384,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
       builder: (context, state) => SevaSeeMoreScreen(),
-    ),    GoRoute(
+    ),
+    GoRoute(
       path: Routes.newDetailsScreen,
       builder: (context, state) => const NewDetailsScreen(),
     ),

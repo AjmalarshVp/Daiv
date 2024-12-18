@@ -1,9 +1,6 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -14,20 +11,23 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
 
+import 'arguments/edit_reel_screen_args.dart';
+
 class AddReelScreen extends StatefulWidget {
   const AddReelScreen({super.key});
 
   @override
-  _AddReelScreenState createState() => _AddReelScreenState();
+  AddReelScreenState createState() => AddReelScreenState();
 }
 
-class _AddReelScreenState extends State<AddReelScreen> {
+class AddReelScreenState extends State<AddReelScreen> {
   late CameraController _controller;
-  Future<void>? _initializeControllerFuture;
   FlashMode flashMode = FlashMode.off;
   VideoPlayerController? _videoPlayerController;
   bool _isRecording = false;
   final ImagePicker _picker = ImagePicker();
+
+  ValueNotifier<bool> initialised = ValueNotifier(false);
 
   @override
   void initState() {
@@ -42,7 +42,9 @@ class _AddReelScreenState extends State<AddReelScreen> {
       firstCamera,
       ResolutionPreset.high,
     );
-    _initializeControllerFuture = _controller.initialize();
+    await _controller.initialize();
+
+    initialised.value = true;
   }
 
   @override
@@ -113,9 +115,6 @@ class _AddReelScreenState extends State<AddReelScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
-    final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -133,10 +132,10 @@ class _AddReelScreenState extends State<AddReelScreen> {
           20.wGap,
         ],
       ),
-      body: FutureBuilder<void>(
-        future: _initializeControllerFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.done) {
+      body: ValueListenableBuilder<bool>(
+        valueListenable: initialised,
+        builder: (context, value, _) {
+          if (value) {
             return Column(
               children: [
                 Expanded(
@@ -188,14 +187,21 @@ class _AddReelScreenState extends State<AddReelScreen> {
                           if (recordedFile == null) {
                             _toggleRecording();
                           } else {
+                            XFile? reel = recordedFile;
                             setState(() {
                               recordedFile = null;
                               _isRecording = false;
                             });
-                            context.push(
-                              Routes.editReelScreen,
-                              extra: _videoPlayerController,
-                            );
+                            if (reel != null &&
+                                _videoPlayerController != null) {
+                              context.push(
+                                Routes.editReelScreen,
+                                extra: EditReelScreenArgs(
+                                    recordedFile: reel!,
+                                    videoPlayerController:
+                                        _videoPlayerController!),
+                              );
+                            }
                           }
                         },
                         child: recordedFile == null
@@ -203,7 +209,9 @@ class _AddReelScreenState extends State<AddReelScreen> {
                                 _isRecording
                                     ? Icons.stop
                                     : Icons.fiber_manual_record,
-                                color: _isRecording ? Colors.red : Colors.green,
+                                color: _isRecording
+                                    ? Colors.red
+                                    : const Color(0xffCD9738),
                                 size: 70,
                               )
                             : const Icon(
@@ -226,7 +234,6 @@ class _AddReelScreenState extends State<AddReelScreen> {
                   ),
               ],
             );
-            
           } else {
             return const Center(child: CircularProgressIndicator());
           }
@@ -235,6 +242,3 @@ class _AddReelScreenState extends State<AddReelScreen> {
     );
   }
 }
-
-
-

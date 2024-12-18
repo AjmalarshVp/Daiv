@@ -1,19 +1,22 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
+import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../utils/constants/routes_name.dart';
 import '../widgets/follow_count.dart';
 import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/mudra_card.dart';
 import '../widgets/profile_card.dart';
-import '../widgets/uploadcard.dart';
 
 class ProfileLandingPage extends StatefulWidget {
   const ProfileLandingPage({super.key});
@@ -127,7 +130,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                 10.hGap,
                 Expanded(
                   child: Container(
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(30),
                         topRight: Radius.circular(30),
@@ -142,45 +145,80 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                             following: userFollowing,
                           ),
                         ),
+                        20.hGap,
                         Expanded(
-                          child: GridView.builder(
-                            shrinkWrap: true,
-                            itemCount: 10,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              childAspectRatio: 0.5,
-                            ),
-                            itemBuilder: (ctx, idx) => idx == 0
-                                ? Container(
-                                    margin: EdgeInsets.all(4),
-                                    width: double.maxFinite,
-                                    height: double.maxFinite,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(14),
-                                      color: Colors.white,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black12,
-                                          spreadRadius: 3,
-                                          blurRadius: 2,
-                                        ),
-                                      ],
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.camera_alt_outlined),
-                                        5.hGap,
-                                        Text('Add Shan'),
-                                      ],
-                                    ),
-                                  )
-                                : MyPost(
-                                    onPressed: () {},
-                                    imagePath: AssetsPath.sha1,
+                          child: BlocProvider(
+                            create: (_) => ReelBloc(reelApi: ReelApiImpl())
+                              ..add(GetReels()),
+                            child: BlocBuilder<ReelBloc, ReelState>(
+                                builder: (context, state) {
+                              if (state is Reels) {
+                                return GridView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: 10,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    childAspectRatio: 0.5,
                                   ),
+                                  itemBuilder: (ctx, idx) => idx == 0
+                                      ? GestureDetector(
+                                          onTap: () => context
+                                              .push(Routes.addReelScreen),
+                                          child: Container(
+                                            margin: const EdgeInsets.all(4),
+                                            width: double.maxFinite,
+                                            height: double.maxFinite,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: const [
+                                                BoxShadow(
+                                                  color: Colors.black12,
+                                                  spreadRadius: 3,
+                                                  blurRadius: 2,
+                                                ),
+                                              ],
+                                            ),
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                const Icon(
+                                                    Icons.camera_alt_outlined),
+                                                5.hGap,
+                                                const Text('Add Clip'),
+                                              ],
+                                            ),
+                                          ),
+                                        )
+                                      : MyPost(
+                                          onPressed: () {},
+                                          reelUrl: AssetsPath.sha1,
+                                        ),
+                                );
+                              } else {
+                                return GridView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: 10,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    childAspectRatio: 0.5,
+                                  ),
+                                  itemBuilder: (ctx, idx) => Container(
+                                    margin: const EdgeInsets.all(4),
+                                    width: 100,
+                                    height: 100,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[350],
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                  ),
+                                );
+                              }
+                            }),
                           ),
                         ),
                         /* Column(

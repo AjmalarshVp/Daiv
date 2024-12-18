@@ -15,4 +15,6 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
+  static const addReels = "reels/upload";
+  static const getReels = "reels/all";
 }
