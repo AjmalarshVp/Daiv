@@ -16,7 +16,8 @@ class ReviewWidget extends StatefulWidget {
     required this.reviewerName,
     required this.reviewDate,
     required this.reviewText,
-    required this.rating, required this.revieweimage,
+    required this.rating,
+    required this.revieweimage,
   }) : super(key: key);
 
   @override
@@ -50,7 +51,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                         fontSize: 16.0,
                       ),
                     ),
-                     Text(
+                    Text(
                       widget.reviewDate,
                       style: const TextStyle(
                         fontSize: 12.0,
@@ -64,7 +65,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                 Row(
                   children: List.generate(5, (index) {
                     return SvgPicture.asset(
-                      index < widget.rating ? SvgIcons.starIcon : SvgIcons.Vector,
+                      index < widget.rating
+                          ? SvgIcons.starIcon
+                          : SvgIcons.vector,
                       height: 12,
                       width: 13,
                     );

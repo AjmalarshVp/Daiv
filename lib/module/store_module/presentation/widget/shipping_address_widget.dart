@@ -27,7 +27,8 @@ class _ShippingAddressState extends State<ShippingAddress> {
         children: [
           SizedBox(height: 12),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0,vertical: 8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -62,10 +63,11 @@ class _ShippingAddressState extends State<ShippingAddress> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         child: GestureDetector(
                           onTap: () {
-                            context.push(Routes.AddAddressScreen);
+                            context.push(Routes.addAddressScreen);
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -92,42 +94,44 @@ class _ShippingAddressState extends State<ShippingAddress> {
                     ],
                   ),
                 ),
-              SizedBox(height: 24,),
+                SizedBox(
+                  height: 24,
+                ),
                 CustomPaint(
                   painter: GradientBorderPainter(),
                   child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            SvgIcons.coupon,
-                            width: 24,
-                            height: 24,
-                          ),
-                          SizedBox(width: 8),
-                          const Text(
-                            'View Coupons & Offers',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            SvgPicture.asset(
+                              SvgIcons.coupon,
+                              width: 24,
+                              height: 24,
                             ),
-                          ),
-                        ],
-                      ),
-                      SvgPicture.asset(
-                        SvgIcons.forwardArrow,
-                        width: 24,
-                        height: 24,
-                      ),
-                    ],
+                            SizedBox(width: 8),
+                            const Text(
+                              'View Coupons & Offers',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SvgPicture.asset(
+                          SvgIcons.forwardArrow,
+                          width: 24,
+                          height: 24,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 24),
+                SizedBox(height: 24),
                 Container(
                   height: 52,
                   decoration: BoxDecoration(
@@ -148,8 +152,7 @@ class _ShippingAddressState extends State<ShippingAddress> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child:
-                    Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
@@ -161,7 +164,7 @@ class _ShippingAddressState extends State<ShippingAddress> {
                               fit: BoxFit.contain,
                             ),
                             SizedBox(width: 8),
-                             Text(
+                            Text(
                               widget.redeemText,
                               style: TextStyle(
                                 fontSize: 16,
@@ -177,7 +180,7 @@ class _ShippingAddressState extends State<ShippingAddress> {
                               : SvgIcons.checkbox,
                           height: 24,
                           width: 24,
-                          color: Colors.black,// Color for the tick/box
+                          color: Colors.black, // Color for the tick/box
                         ),
                       ],
                     ),

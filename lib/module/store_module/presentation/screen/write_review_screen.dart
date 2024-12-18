@@ -45,7 +45,9 @@ class _WriteReviewState extends State<WriteReview> {
                           });
                         },
                         child: SvgPicture.asset(
-                          index < _selectedRating ? SvgIcons.starIcon : SvgIcons.Vector, // Toggle icons
+                          index < _selectedRating
+                              ? SvgIcons.starIcon
+                              : SvgIcons.vector, // Toggle icons
                           width: 25,
                           height: 25,
                         ),
@@ -56,7 +58,6 @@ class _WriteReviewState extends State<WriteReview> {
                 }),
               ),
               const SizedBox(height: 24),
-
               const Text(
                 'Write Your Review',
                 style: TextStyle(
@@ -65,7 +66,6 @@ class _WriteReviewState extends State<WriteReview> {
                 ),
               ),
               const SizedBox(height: 8),
-
               Container(
                 height: 94,
                 decoration: BoxDecoration(
