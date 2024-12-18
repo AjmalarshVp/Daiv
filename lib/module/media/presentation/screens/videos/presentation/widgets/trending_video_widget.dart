@@ -15,18 +15,20 @@ class TrendingVideoWidget extends StatelessWidget {
       required this.categoryName,
       this.showMore = false,
       required this.data,
+      this.padding,
       required this.onPressedThreeDot});
   final String categoryName;
   final bool showMore;
   final List<VideoContent> data;
   final Function(VideoContent index) onPressedThreeDot;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Padding(
-      padding: EdgeInsets.only(left: 15.w),
+      padding: padding ?? EdgeInsets.only(left: 15.w),
       child: Column(
         children: [
           Row(

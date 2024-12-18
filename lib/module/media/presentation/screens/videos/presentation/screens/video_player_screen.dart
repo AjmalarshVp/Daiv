@@ -1,15 +1,19 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/options.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/vertical_options.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
@@ -37,6 +41,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   void initState() {
     _bloc = VideoBloc(VideoRepoImpl())
       ..add(SetRecentVideo(id: widget.videoArguments.id));
+    _bloc.add(GetAllTrendingVideo());
     // SystemChrome.setPreferredOrientations([
     //   DeviceOrientation.landscapeRight,
     //   DeviceOrientation.landscapeLeft,
@@ -372,6 +377,36 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                             },
                           ),
                           10.hGap,
+                          BlocProvider(
+                            create: (context) => _bloc,
+                            child: BlocBuilder<VideoBloc, VideoState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is TrendingVideosState);
+                              },
+                              builder: (context, state) {
+                                if (state is TrendingVideosState) {
+                                  if (state.model.isEmpty) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return TrendingVideoWidget(
+                                      padding: EdgeInsets.zero,
+                                      showMore: false,
+                                      categoryName: 'Trending Videos',
+                                      data: state.model,
+                                      onPressedThreeDot: (index) {
+                                        _showCustomBottomSheet(
+                                          context,
+                                          context,
+                                          index.favourite,
+                                          index.id,
+                                        );
+                                      });
+                                } else {
+                                  return const SizedBox.shrink();
+                                }
+                              },
+                            ),
+                          ),
                           // Expanded(
                           //   child: ListView.separated(
                           //     separatorBuilder: (context, i) {
@@ -486,6 +521,105 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
           ],
         ),
       ),
+    );
+  }
+
+  void _showCustomBottomSheet(
+    BuildContext ctx,
+    BuildContext blocCtx,
+    bool isFav,
+    int id,
+  ) {
+    final theme = Theme.of(context);
+
+    showModalBottomSheet(
+      backgroundColor: theme.cardColor,
+      elevation: 0,
+      context: ctx,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return CustomBottomSheetContent(
+          outerPadding: EdgeInsets.zero,
+          height: 120.h,
+          widget: SizedBox(
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              children: [
+                GestureDetector(
+                  onTap: () => _bloc.add(DoFavEvent(id: id.toString())),
+                  child: Row(
+                    children: [
+                      BlocProvider.value(
+                        value: blocCtx.read<VideoBloc>(),
+                        child: BlocBuilder<VideoBloc, VideoState>(
+                          buildWhen: (pre, cur) {
+                            return (cur is FavState);
+                          },
+                          builder: (context, state) {
+                            if (state is FavState) {
+                              return CustomSvgIcons(
+                                icon: state.result
+                                    ? SvgIcons.favIcon
+                                    : SvgIcons.heartIcon,
+                                color: theme
+                                    .extension<CustomColors>()!
+                                    .grayColors
+                                    .secondColor,
+                              );
+                            } else {
+                              return CustomSvgIcons(
+                                icon: isFav
+                                    ? SvgIcons.favIcon
+                                    : SvgIcons.heartIcon,
+                                color: theme
+                                    .extension<CustomColors>()!
+                                    .grayColors
+                                    .secondColor,
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                      10.wGap,
+                      TextWidget(
+                        textContent: 'Add to favourites',
+                        tStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold16!
+                            .copyWith(
+                              color: const Color(0xff2C2C39),
+                            ),
+                      )
+                    ],
+                  ),
+                ),
+                15.hGap,
+                Row(
+                  children: [
+                    CustomSvgIcons(
+                      icon: SvgIcons.shareIcon,
+                      color: theme
+                          .extension<CustomColors>()!
+                          .grayColors
+                          .secondColor,
+                    ),
+                    10.wGap,
+                    TextWidget(
+                      textContent: 'Share',
+                      tStyle: theme
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(
+                            color: const Color(0xff2C2C39),
+                          ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

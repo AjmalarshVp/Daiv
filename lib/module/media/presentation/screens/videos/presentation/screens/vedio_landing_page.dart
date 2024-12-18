@@ -187,12 +187,6 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           },
                           builder: (context, state) {
                             if (state is FavState) {
-                              print(
-                                  '|-------------------------------------------------------|');
-                              print(
-                                  '|-------------            ${state.result}           ------------------|');
-                              print(
-                                  '|-------------------------------------------------------|');
                               return CustomSvgIcons(
                                 icon: state.result
                                     ? SvgIcons.favIcon
