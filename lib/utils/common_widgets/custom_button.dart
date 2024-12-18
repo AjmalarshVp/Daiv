@@ -60,6 +60,7 @@ class CommonElevatedButton extends StatelessWidget {
         decoration: const BoxDecoration(
           borderRadius: _defaultBorderRadius,
           color: Color(0xffCD9738),
+
         ),
         child: Container(
           height: height ?? MediaQuery.of(context).size.height * 0.07,
@@ -137,7 +138,9 @@ class CommonElevatedButton extends StatelessWidget {
                               Theme.of(context)
                                   .extension<TextStyleThemeExtension>()!
                                   .bold14!,
+
                           textContent: label,
+
                         )
                       ],
                       if (suffixWidget != null) ...[

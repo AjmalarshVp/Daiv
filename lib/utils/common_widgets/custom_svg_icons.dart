@@ -96,10 +96,12 @@ class SvgIcons {
   static String favIcon = "assets/svg/favIcon.svg";
   static String starIcon = "assets/svg/star_iocnsvg.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
+  static String rightArrowIcon = "assets/svg/right_arrow_icon.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
   static String googleIcon = "assets/svg/google_icon.svg";
   static String searchIcon = "assets/svg/search_icon.svg";
   static String galleryIcon = "assets/svg/gallery_icon.svg";
+  static String thankYouIcon = "assets/svg/thank_you.svg";
   static String editIcon = "assets/svg/edit_icon.svg";
   static String musicIcon = "assets/svg/music_icon.svg";
   static String speakerIcon = "assets/svg/speaker_icon.svg";
@@ -156,6 +158,22 @@ class SvgIcons {
   static String favFilledIcon = "assets/svg/heart_icon.svg";
   static String backward10Second = "assets/svg/backward_10_seconds.svg";
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
+  static String camera = 'assets/svg/camera_Icon.svg';
+  static String drawerIcon = 'assets/svg/drawer_menu.svg';
+  static String femaleIcon = 'assets/svg/female_avatar.svg';
+  static String maleIcon = 'assets/svg/male_Avatar.svg';
+  static String othersIcon = 'assets/svg/others_Avatar.svg';
+  static String donations = 'assets/svg/Donations.svg';
+  static String help = 'assets/svg/Help_center.svg';
+  static String myorders = 'assets/svg/My_Orders.svg';
+  static String community = 'assets/svg/Community_Channel.svg';
+  static String languages = 'assets/svg/Languages.svg';
+  static String coupons = 'assets/svg/Coupons_Referrals.svg';
+  static String setting = 'assets/svg/Setting.svg';
+  static String view_more = 'assets/svg/view_more.svg';
+  static String location = 'assets/svg/location.svg';
+  static String downloadicon = 'assets/svg/downloadicon.svg';
+
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
@@ -165,6 +183,10 @@ class SvgIcons {
   static String boxalphabet = "assets/svg/boxalphabet.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
+  static String selectedImage = "assets/svg/selected_image.svg";
+  static String unselectedImage = "assets/svg/unselected_image.svg";
+  static String dropdownexpand = "assets/svg/expand_dropdown.svg";
+  static String dropdowncollapse = "assets/svg/collapse_dropdown.svg";
   static String filterIcon = "assets/svg/filter_icon.svg";
   static String sortingIcon = "assets/svg/sorting_icon.svg";
   static String heart = "assets/svg/heart.svg";
@@ -174,19 +196,34 @@ class SvgIcons {
   static String filter_icon = "assets/svg/filter_icon.svg";
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
+  static String flagIndia = "assets/svg/india.svg";
+  static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
   static String fire = "assets/svg/fire.svg";
-  static String Vector = "assets/svg/Vector.svg";
+  static String vector = "assets/svg/Vector.svg";
   static String box = "assets/svg/box.svg";
   static String plus = "assets/svg/plus.svg";
   static String mudra = "assets/svg/mudra.svg";
   static String checkbox = "assets/svg/checkbox.svg";
   static String coupon = "assets/svg/coupon.svg";
   static String minus = "assets/svg/minus.svg";
-  static String location = "assets/svg/location.svg";
+  static String location1 = "assets/svg/location.svg";
   static String edit = "assets/svg/location.svg";
   static String delet = "assets/svg/location.svg";
 
-
-
+  static String bookIcon = "assets/svg/book_icon.svg";
+  static String communityIcon = "assets/svg/community_icon.svg";
+  static String donationIcon = "assets/svg/donation_icon.svg";
+  static String poojaIcon = "assets/svg/pooja_kit.svg";
+  static String prasadamIcon = "assets/svg/prasadam_icon.svg";
+  static String pujariIcon = "assets/svg/pujari_icon.svg";
+  static String samagriIcon = "assets/svg/samagri_icon.svg";
+  static String sevaaIcon = "assets/svg/sevaa_icon.svg";
+  static String songIcon = "assets/svg/song_icon.svg";
+  static String videoIcon = "assets/svg/video_icon.svg";
+  static String cutIcon = "assets/svg/cut_icon.svg";
+  static String upwardArrow = "assets/svg/upwardArrow.svg";
+  static String box1 = "assets/svg/box.svg";
+  static String coin = "assets/svg/coin_icon.svg";
+  static String filledFav = "assets/svg/filled_heart.svg";
 }

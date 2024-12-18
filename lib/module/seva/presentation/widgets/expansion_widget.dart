@@ -30,12 +30,14 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
           duration: animationDuration,
           curve: Curves.easeInOut,
           decoration: BoxDecoration(
-            color: const Color(0xff141317),
+            color: Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isExpanded
-                  ? Theme.of(context).primaryColor // Border when expanded
-                  : const Color(0xff141317), // Border when collapsed
+                  ?  Colors.grey.shade200
+                  // Theme.of(context).primaryColor // Border when expanded
+                  : Colors.grey.shade200,
+              // const Color(0xff141317), // Border when collapsed
               width: 2.0,
             ),
           ),

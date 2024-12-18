@@ -85,15 +85,31 @@ ThemeData themeData = ThemeData(
         ],
         stops: const [0.40, 0.40, 100],
       ),
-      searchBoxGradient: const LinearGradient(colors: []),
-      musicBoxGradient: const LinearGradient(colors: []),
+      successBoxGradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[
+          const Color(0xff15FF00).withOpacity(0.5),
+          const Color(0xff15FF00).withOpacity(0.0),
+        ],
+        stops: const [0, 100],
+      ),
+      cancelBoxGradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[
+          const Color(0xffFF0000).withOpacity(0.5),
+          const Color(0xffFF0000).withOpacity(0.0),
+        ],
+        stops: const [0, 100],
+      ),
       productCardColor: Colors.black,
     ),
     CustomColors(
       greenColors: ColorPalette(),
       redColors: ColorPalette(),
       blackColor: ColorPalette(),
-      grayColors: ColorPalette(),
+      grayColors: ColorPalette(secondColor: const Color(0xff67687C)),
       orangeColors: ColorPalette(
         primary: const Color(0xffCD9738),
         secondColor: const Color(0xffEE9D48),

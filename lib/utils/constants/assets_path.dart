@@ -83,6 +83,12 @@ class AssetsPath {
   static const bhagavadgita = "assets/png/Bhagvadgita.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
+  static const sha1 = "assets/png/sha1.png";
+  static const sha2 = "assets/png/sha2.png";
+  static const sha3 = "assets/png/sha3.png";
+  static const sha4 = "assets/png/sha4.png";
+  static const sha5 = "assets/png/sha5.png";
+  static const pujari = "assets/png/pujari_booked.png";
   static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
   static const tarotCardSelectorCard =
       "assets/png/tarot_card_selector_card.png";
@@ -92,14 +98,14 @@ class AssetsPath {
   static const tarotOpenCard = "assets/png/tarot_open_card.png";
   static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
   static const accesories = "assets/png/accesories.png";
-  static const Ganesha = "assets/png/Ganesha.png";
+  static const ganesha = "assets/png/Ganesha.png";
   static const samagri = "assets/png/samagri.png";
   static const idols = "assets/png/idols.png";
   static const lordganesha = "assets/png/lordganesha.png";
   static const pujabsket = "assets/png/pujabasket.png";
   static const coconut = "assets/png/coconut.png";
   static const kit = "assets/png/kit.png";
-  static const ganesha = "assets/png/ganesha.png";
+  static const ganesha1 = "assets/png/ganesha.png";
   static const kalash = "assets/png/kalash.png";
   static const product = "assets/png/product.png";
   static const more = "assets/png/more.png";
@@ -112,8 +118,12 @@ class AssetsPath {
 
   static const cartidol = 'assets/png/cartidol.png';
 
-
-
+  static const homeBookPrasadam = "assets/png/home_book_prasadam.png";
+  static const homePoojaIcon = "assets/png/home_pooja.png";
+  static const homeBookPurohit = "assets/png/home_book_purohit.png";
+  static const homeGameIcon = "assets/png/home_game.png";
+  static const homeProductImage = "assets/png/home_product_image.png";
+  static const homeProductImage2 = "assets/png/home_product_image2.png";
 }
 
 class GifPath {

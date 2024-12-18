@@ -10,11 +10,15 @@ class CategoryButton extends StatelessWidget {
       required this.onPressed,
       required this.buttonIcon,
       required this.buttonName,
-      required this.isSelected});
+      required this.isSelected,
+      this.networkImage = false,
+      required this.size});
   final VoidCallback onPressed;
   final String buttonIcon;
   final String buttonName;
   final bool isSelected;
+  final bool networkImage;
+  final MainAxisSize size;
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +42,15 @@ class CategoryButton extends StatelessWidget {
             color: const Color(0xffE6E6E6),
           ),
           child: Row(
+            mainAxisSize: size,
             children: [
-              Image.asset(buttonIcon),
+              if (networkImage)
+                Image.network(
+                  buttonIcon,
+                  height: 20.h,
+                )
+              else
+                Image.asset(buttonIcon),
               10.wGap,
               TextWidget(
                 textContent: buttonName,
