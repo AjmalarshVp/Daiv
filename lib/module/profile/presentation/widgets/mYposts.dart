@@ -18,19 +18,15 @@ class MyPost extends StatefulWidget {
 class _MyPostState extends State<MyPost> {
   late VideoPlayerController _controller;
 
-  late Future<void> controller;
-
   // late XFile thumbnailFile;
 
   final ValueNotifier<bool> status = ValueNotifier(false);
 
   getThumbnail() async {
-    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl));
-
-    controller = _controller.initialize();
-
-    _controller.play();
-
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl))
+      ..initialize().then((_) {
+        status.value = true;
+      });
     // thumbnailFile = await VideoThumbnail.thumbnailFile(
     //   video: widget.reelUrl,
     //   thumbnailPath: (await getTemporaryDirectory()).path,
@@ -58,21 +54,20 @@ class _MyPostState extends State<MyPost> {
           color: Colors.grey[350],
           borderRadius: BorderRadius.circular(15),
         ),
-        child: FutureBuilder(
-            future: controller,
-            builder: (context, snapshot) {
-              print(snapshot.connectionState);
-              if (snapshot.connectionState == ConnectionState.waiting) {
+        child: ValueListenableBuilder(
+            valueListenable: status,
+            builder: (context, value, _) {
+              if (value) {
+                return ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: VideoPlayer(_controller));
+              } else {
                 return Container(
                   decoration: BoxDecoration(
                     color: Colors.grey[350],
                     borderRadius: BorderRadius.circular(15),
                   ),
                 );
-              } else {
-                return ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
-                    child: VideoPlayer(_controller));
               }
             }),
       ),
