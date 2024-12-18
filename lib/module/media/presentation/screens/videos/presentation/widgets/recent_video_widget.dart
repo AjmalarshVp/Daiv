@@ -14,11 +14,13 @@ class RecentVideoWidget extends StatelessWidget {
       required this.categoryName,
       this.showMore = false,
       required this.data,
-      required this.onPressedThreeDot});
+      required this.onPressedThreeDot,
+      required this.onPop});
   final String categoryName;
   final bool showMore;
   final List<RecentlyPlayedContent> data;
   final Function(RecentlyPlayedContent index) onPressedThreeDot;
+  final VoidCallback onPop;
 
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
@@ -63,16 +65,18 @@ class RecentVideoWidget extends StatelessWidget {
               itemBuilder: (_, index) {
                 return GestureDetector(
                   onTap: () {
-                    context.push(
-                      Routes.videoPlayerScreen,
-                      extra: VideoArguments(
-                        url: data[index].s3VideoPath,
-                        title: data[index].title,
-                        isFav: false,
-                        id: data[index].videoId,
-                        desc: data[index].title,
-                      ),
-                    );
+                    context
+                        .push(
+                          Routes.videoPlayerScreen,
+                          extra: VideoArguments(
+                            url: data[index].s3VideoPath,
+                            title: data[index].title,
+                            isFav: false,
+                            id: data[index].videoId,
+                            desc: data[index].title,
+                          ),
+                        )
+                        .whenComplete(onPop);
                   },
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

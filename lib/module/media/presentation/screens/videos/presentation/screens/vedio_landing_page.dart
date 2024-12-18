@@ -80,14 +80,16 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         return const SizedBox.shrink();
                       }
                       return RecentVideoWidget(
-                          categoryName: 'Continue Watching',
-                          data: state.model,
-                          onPressedThreeDot: (index) => _showCustomBottomSheet(
-                                context,
-                                context,
-                                false,
-                                index.videoId,
-                              ));
+                        categoryName: 'Continue Watching',
+                        data: state.model,
+                        onPressedThreeDot: (index) => _showCustomBottomSheet(
+                          context,
+                          context,
+                          false,
+                          index.videoId,
+                        ),
+                        onPop: () => _bloc.add(GetAllRecentVideo()),
+                      );
                     } else {
                       return const SizedBox.shrink();
                     }
@@ -100,6 +102,9 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                   },
                   builder: (context, state) {
                     if (state is TrendingVideosState) {
+                      if (state.model.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
                       return TrendingVideoWidget(
                         showMore: true,
                         categoryName: 'Trending Videos',
@@ -110,6 +115,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           index.favourite,
                           index.id,
                         ),
+                        onPop: () => _bloc.add(GetAllRecentVideo()),
                       );
                     } else {
                       return const SizedBox.shrink();
@@ -131,6 +137,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                             showMore: true,
                             categoryName: state.categoryModel[index].name,
                             id: state.categoryModel[index].id,
+                            onPop: () => _bloc.add(GetAllRecentVideo()),
                             onPressedThreeDot: (index) =>
                                 _showCustomBottomSheet(
                               context,
