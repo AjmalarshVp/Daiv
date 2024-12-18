@@ -1,0 +1,273 @@
+import 'package:country_code_picker/country_code_picker.dart';
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+class AuthWidget extends StatefulWidget {
+  const AuthWidget({super.key, required this.triggerEvent});
+  final void Function(AuthEvent event) triggerEvent;
+
+  @override
+  State<AuthWidget> createState() => _AuthWidgetState();
+}
+
+class _AuthWidgetState extends State<AuthWidget> {
+  final TextEditingController _controller = TextEditingController();
+  final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
+  final FocusNode phoneNumberFocusNode = FocusNode();
+  final ValueNotifier<int> effect = ValueNotifier<int>(
+      0); // 0 is for disable , 1 is for enable , 2 is for Error
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    countryCode.dispose();
+    phoneNumberFocusNode.dispose();
+    effect.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    return Column(
+      children: [
+        Text(
+          'Signup',
+          style: theme.extension<TextStyleThemeExtension>()!.bold22?.copyWith(
+                color: Colors.black,
+              ),
+        ),
+        38.hGap,
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: TextWidget(
+            textContent: 'Enter your phone number*',
+            tStyle: TextStyle(
+                color: Color(0xff8D8E9F),
+                fontSize: 16,
+                fontWeight: FontWeight.w400),
+          ),
+        ),
+        10.hGap,
+        ValueListenableBuilder(
+          valueListenable: effect,
+          builder: (BuildContext context, value, Widget? child) {
+            return Column(
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    gradient: (value != 0)
+                        ? LinearGradient(
+                            colors: [
+                              const Color(0xffAE6F29).withOpacity(0.10),
+                              const Color(0xffF2CF66).withOpacity(0.39),
+                              const Color(0xffFFEAAE).withOpacity(0.75),
+                              const Color(0xffCD9738).withOpacity(0.100),
+                            ],
+                          )
+                        : null,
+                  ),
+                  child: Container(
+                    margin: const EdgeInsets.all(1.8),
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: (value == 0)
+                            ? theme.disabledColor
+                            : (value != 1)
+                                ? Colors.red
+                                : Colors.transparent,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.35,
+                          height: MediaQuery.of(context).size.height * 0.05,
+                          child: CountryCodePicker(
+                            padding: EdgeInsets.only(right: 0.w),
+                            textStyle: theme
+                                .extension<TextStyleThemeExtension>()!
+                                .regular14!
+                                .copyWith(
+                                  color: const Color(0xffACAEC3),
+                                ),
+                            onChanged: (code) {
+                              countryCode.value = code.code ?? '+91';
+                            },
+                            flagWidth: 23,
+                            initialSelection: 'In',
+                            hideSearch: true,
+                            showCountryOnly: false,
+                            alignLeft: false,
+                            showDropDownButton: true,
+                            dialogBackgroundColor: Colors.black,
+                            dialogTextStyle: const TextStyle(
+                              color: Colors.white,
+                            ),
+                            closeIcon: const Icon(
+                              Icons.close,
+                              color: Colors.white,
+                            ),
+                            barrierColor: Colors.black.withOpacity(0.20),
+                            boxDecoration: BoxDecoration(boxShadow: const [
+                              BoxShadow(
+                                color: Colors.black,
+                              ),
+                            ], borderRadius: BorderRadius.circular(12)),
+                            dialogSize: Size(
+                                (MediaQuery.of(context).size.width * 0.4),
+                                MediaQuery.of(context).size.height * 0.4),
+                          ),
+                        ),
+                        Container(
+                          height: 20.h,
+                          width: 1.w,
+                          color: theme.dividerTheme.color,
+                        ),
+                        Container(
+                          height: 30.h,
+                          width: 160.w,
+                          padding: const EdgeInsets.only(bottom: 10.0),
+                          child: TextField(
+                            onChanged: (number) {
+                              if (number.length < 10) {
+                                effect.value = 0;
+                              } else if (number.length == 10) {
+                                effect.value = 1;
+                                phoneNumberFocusNode.unfocus();
+                              }
+                            },
+                            decoration: const InputDecoration(
+                              filled: true,
+                              fillColor: Colors.transparent,
+                              border: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              errorBorder: InputBorder.none,
+                            ),
+                            cursorColor: Colors.black,
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              letterSpacing: 4,
+                            ),
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(10),
+                              FilteringTextInputFormatter.digitsOnly
+                            ],
+                            keyboardType: TextInputType.phone,
+                            controller: _controller,
+                            focusNode: phoneNumberFocusNode,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+                20.hGap,
+                CommonElevatedButton(
+                  onPressed: () {
+                    if (_controller.text.length < 10) {
+                      effect.value = 2;
+                    } else {
+                      // function to trigger for otp
+                      widget.triggerEvent(
+                        GetOtpEvent(
+                          countryCode: countryCode.value,
+                          phoneNumber: int.parse(_controller.text),
+                        ),
+                      );
+                    }
+                  },
+                  label: 'Generate OTP',
+                  isDisable: (value == 0 || value == 2) ? true : false,
+                )
+              ],
+            );
+          },
+        ),
+        100.hGap,
+        const TextWidget(
+          textContent: '-Or Login with-',
+          tStyle: TextStyle(
+              color: Color(0xff8D8E9F),
+              fontSize: 12,
+              fontWeight: FontWeight.w400),
+        ),
+        (MediaQuery.of(context).size.height * 0.01).hGap,
+        SizedBox(
+          height: MediaQuery.of(context).size.height * 0.1,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomSvgIcons(
+                height: 40,
+                icon: SvgIcons.appleIcon,
+              ),
+              (MediaQuery.of(context).size.width * 0.1).wGap,
+              CustomSvgIcons(
+                height: 40,
+                icon: SvgIcons.googleIcon,
+              ),
+            ],
+          ),
+        ),
+        (MediaQuery.of(context).size.height * 0.02).hGap,
+        Text.rich(
+          maxLines: 2,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+              fontSize: 11, fontWeight: FontWeight.w500, height: 1.7.h),
+          const TextSpan(
+            children: <TextSpan>[
+              TextSpan(
+                text: "By continuing you agree to our\n",
+                style: TextStyle(
+                  color: Color(0xff8D8E9F),
+                ),
+              ),
+              TextSpan(
+                text: 'Terms & Conditions',
+                style: TextStyle(
+                  color: Colors.black,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.black38,
+                  decorationThickness: 2,
+                ),
+              ),
+              TextSpan(
+                text: '   |   ',
+                style: TextStyle(
+                  color: Colors.black,
+                ),
+              ),
+              TextSpan(
+                text: 'Privacy Policy',
+                style: TextStyle(
+                  color: Colors.black,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.black38,
+                  decorationThickness: 2,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

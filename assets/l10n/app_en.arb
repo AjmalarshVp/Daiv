@@ -1,3 +1,6 @@
 {
-  "skip": "Skip"
+  "skip": "Skip", "enterValidName": "Please enter valid name",
+  "enterValidEmail": "Please enter valid email",
+  "enterValidMobileNumber": "Please enter valid Number",
+  "enterValidPinCode": "Please enter valid PinCode",  "enterPhoneNumber": "Enter Phone Number",  "enterValidPincode": "Please enter valid PinCode", "nowPlaying": "Now playing"
 }

@@ -1,13 +1,343 @@
-import 'package:daiv/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
+import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
+import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
+import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
+import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
+import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
+import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
+import 'package:daiv/module/media/presentation/screens/media_lp.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/video_player_screen.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
+import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
+import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
+import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
+import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
+import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
+import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
+import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
+import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
+import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
+import '../../module/book_screen/presentation/screen/book_read_screen.dart';
+import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
+
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+
+import '../../module/store_module/presentation/screen/Product_detail_screen.dart';
+import '../../module/store_module/presentation/screen/add_address_screen.dart';
+import '../../module/store_module/presentation/screen/arguments/product_details_args.dart';
+import '../../module/store_module/presentation/screen/change_address_screen.dart';
+import '../../module/store_module/presentation/screen/more_categories_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
+import '../../module/store_module/presentation/screen/store_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
+      builder: (context, state) => StoreLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.walkThroughScreen,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.authenticationScreen,
+      builder: (context, state) => const AuthenticationScreen(),
+    ),
+    GoRoute(
+      path: Routes.loginSuccessScreen,
+      builder: (context, state) => const LoginSuccessScreen(),
+    ),
+    GoRoute(
+      path: Routes.registrationScreen,
+      builder: (context, state) => RegistrationScreen(
+        args: state.extra as RegistrationScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.splashLanguageScreen,
+      builder: (context, state) => const SplashLanguageScreen(),
+    ),
+    GoRoute(
+      path: Routes.homeScreen,
       builder: (context, state) => const HomeScreen(),
     ),
+    GoRoute(
+      path: Routes.mainTab,
+      builder: (context, state) => const MainTab(),
+    ),
+    GoRoute(
+      path: Routes.showCaseCreateTempleScreen,
+      builder: (context, state) => ShowCaseCreateTempleScreen(
+        isShownCase: state.extra as bool,
+      ),
+    ),
+    GoRoute(
+      path: Routes.templeScreen,
+      builder: (context, state) => const TempleScreen(),
+    ),
+    GoRoute(
+      path: Routes.astroLandingScreen,
+      builder: (context, state) => const AstroLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.astroDetailsScreen,
+      builder: (context, state) => const AstroDetailsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredSolutionsScreen,
+      builder: (context, state) => const SacredSolutionsScreen(),
+    ),
+    GoRoute(
+      path: Routes.talkToAstroleger,
+      builder: (context, state) => const TalkToAstrologerScreen(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLandingPage,
+      builder: (context, state) => const MemoryGameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLevelsPage,
+      builder: (context, state) => const MemoryGameLevelsScreen(),
+    ),
+    GoRoute(
+      path: Routes.memoryGameLevelScreen,
+      builder: (context, state) => const MemoryGameLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.quizLandingPage,
+      builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizScreen,
+      builder: (context, state) => const QuizScreen(),
+    ),
+    GoRoute(
+      path: Routes.gameLandingPage,
+      builder: (context, state) => const GameLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLandingScreen,
+      builder: (context, state) => const JumbleLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleLevelScreen,
+      builder: (context, state) => const JumbleLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.jumbleGameScreen,
+      builder: (context, state) => const JumbleGameScreen(),
+    ),
+    GoRoute(
+      path: Routes.spinningScreen,
+      builder: (context, state) => const BhagyaChakraSpinner(),
+    ),
+    GoRoute(
+      path: Routes.mudraHistoryScreen,
+      builder: (context, state) => const MudraHistoryScreen(),
+    ),
+    GoRoute(
+      path: Routes.videoLandingPage,
+      builder: (context, state) => const VideoLandingPage(),
+    ),
+    GoRoute(
+        path: Routes.songPlayerScreen,
+        builder: (context, state) => SongPlayer(
+              songs: state.extra as SongPLayerArguments,
+            )),
+    GoRoute(
+      path: Routes.videoPlayerScreen,
+      builder: (context, state) => VideoPlayerScreen(
+        videoArguments: state.extra as VideoArguments,
+      ),
+    ),
+    GoRoute(
+      path: Routes.categoryVideo,
+      builder: (context, state) => CategoryVideo(
+        name: state.extra as String,
+      ),
+    ),
+    GoRoute(
+      path: Routes.mediaLandingPage,
+      builder: (context, state) => const MediaLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.addReelScreen,
+      builder: (context, state) => const AddReelScreen(),
+    ),
+    GoRoute(
+      path: Routes.editReelScreen,
+      builder: (context, state) => EditReelScreen(
+        videoPlayerController: state.extra as VideoPlayerController,
+      ),
+    ),
+    GoRoute(
+      path: Routes.myReelsScreen,
+      builder: (context, state) => const MyReelsScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicListPage,
+      builder: (context, state) => MusicListScreen(
+        args: state.extra as MusicListArgs,
+      ),
+    ),
+    GoRoute(
+        path: Routes.createPlayList,
+        builder: (context, state) => const ListOfPlaylistScreen()),
+    // GoRoute(
+    //   path: Routes.categoryVideo,
+    //   builder: (context, state) => CategoryVideo(
+    //     name: state.extra as String,
+    //   ),
+    // ),
+    GoRoute(
+      path: Routes.booksScreen,
+      builder: (context, state) => const Books(),
+    ),
+    GoRoute(
+      path: Routes.addReelScreen,
+      builder: (context, state) => const AddReelScreen(),
+    ),
+    GoRoute(
+      path: Routes.aboutBookScreen,
+      builder: (context, state) =>
+          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.bookReadScreen,
+      builder: (context, state) =>
+          BookReadScreen(args: state.extra as BookReadScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.ChapterListScreen,
+      builder: (context, state) => const ChapterListScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaListScreen,
+      builder: (context, state) => const SevaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.prasadListScreen,
+      builder: (context, state) => const PrasadaListScreen(),
+    ),
+    GoRoute(
+      path: Routes.donationListScreen,
+      builder: (context, state) => const DonationListScreen(),
+    ),
+    GoRoute(
+      path: Routes.stateListScreen,
+      builder: (context, state) => const StateListScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicLandingPage,
+      builder: (context, state) => const MusicLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.termsAndCondition,
+      builder: (context, state) => const TermsAndConditions(),
+    ),
+    GoRoute(
+      path: Routes.privacyPolicy,
+      builder: (context, state) => const PrivacyPolicy(),
+    ),
+    GoRoute(
+      path: Routes.tarotCardScreen,
+      builder: (context, state) => const TarotCardScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredCardsScreen,
+      builder: (context, state) => const SacredCardsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sacredNumbersScreen,
+      builder: (context, state) => const SacredNumbersScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeExploreLandingScreen,
+      builder: (context, state) => TempleExploreScreen(),
+    ),
+    GoRoute(
+        path: Routes.reelsLandingScreen,
+        builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+      path: Routes.productDetailScreen,
+      builder: (context, state) =>
+          ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    ),
+
+    GoRoute(
+        path: Routes.MainCategoriesScreen,
+        builder: (context, state) => MainCategoriesScreen()),
+    GoRoute(
+        path: Routes.ReviewScreen,
+        builder: (context, state) => ReviewScreen()),
+    GoRoute(
+        path: Routes.WriteReview,
+        builder: (context, state) => WriteReview()),
+    GoRoute(
+        path: Routes.myCartScreen,
+        builder: (context, state) => MyCartScreen()),
+    GoRoute(
+      path:Routes.AddAddressScreen,
+      builder: (context,state) => const AddAddressScreen()),
+
   ],
 );

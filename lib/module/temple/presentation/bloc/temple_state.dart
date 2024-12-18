@@ -1,0 +1,35 @@
+part of 'temple_bloc.dart';
+
+sealed class TempleState extends Equatable {
+  @override
+  List<Object> get props => [];
+}
+
+class TempleInitial extends TempleState {}
+
+class FlowerShowerState extends TempleState {
+  final String leftAssets;
+  final String rightAssets;
+  FlowerShowerState({
+    required this.leftAssets,
+    required this.rightAssets,
+  });
+
+  @override
+  List<Object> get props => [leftAssets, rightAssets];
+}
+
+class TempleGodState extends TempleState {
+  final List<FrameDietyUrlMapList> gods;
+  final int len;
+  TempleGodState({required this.gods, required this.len});
+  @override
+  List<Object> get props => [len];
+}
+
+class AllArtiStata extends TempleState {
+  final List<ArtiSong> songs;
+  AllArtiStata({required this.songs});
+  @override
+  List<Object> get props => [songs];
+}

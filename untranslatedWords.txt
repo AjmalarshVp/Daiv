@@ -1,1 +1,21 @@
-{}
+{
+  "hi": [
+    "enterValidName",
+    "enterValidEmail",
+    "enterValidMobileNumber",
+    "enterValidPinCode",
+    "enterPhoneNumber",
+    "enterValidPincode",
+    "nowPlaying"
+  ],
+
+  "kn": [
+    "enterValidName",
+    "enterValidEmail",
+    "enterValidMobileNumber",
+    "enterValidPinCode",
+    "enterPhoneNumber",
+    "enterValidPincode",
+    "nowPlaying"
+  ]
+}
