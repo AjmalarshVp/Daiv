@@ -50,7 +50,7 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(
-                  color: Colors.grey, // Set the focused border color to grey
+                  color: Colors.grey, 
                   width: 1.0,
                 ),
                 borderRadius: BorderRadius.circular(8.0),

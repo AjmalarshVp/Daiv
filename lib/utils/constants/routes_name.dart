@@ -81,4 +81,7 @@ class Routes {
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
   static const sevaCheckout = '/sevaCheckout';
+  static const PujariListLandingScreen = '/PujariListLandingScreen';
+  static const categoryListScreen = '/categoryListScreen';
+
 }

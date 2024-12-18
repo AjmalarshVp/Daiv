@@ -88,7 +88,7 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                             'Indra and Vrata',
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.bold, // Bold text
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
@@ -98,7 +98,7 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                             'Rigveda',
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.normal, // Normal text
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ),

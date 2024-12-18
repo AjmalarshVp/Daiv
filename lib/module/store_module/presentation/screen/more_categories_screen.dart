@@ -11,13 +11,17 @@ class MainCategoriesScreen extends StatefulWidget {
   _MainCategoriesScreenState createState() => _MainCategoriesScreenState();
 }
 
-// Category to subcategories mapping
 final Map<String, List<Map<String, dynamic>>> categorySubcategories = {
   'Samagri': [
-    {'imagepath': AssetsPath.sticks, 'text': 'Pujari 1'},
-    {'imagepath': AssetsPath.kit, 'text': 'Samagri 1'},
-    {'imagepath': AssetsPath.diwalikit, 'text': 'Samagri 2'},
-    {'imagepath': AssetsPath.sticks, 'text': 'Pujari 1'},
+    {'imagepath': AssetsPath.sticks, 'text': 'Daily Puja kit'},
+    {'imagepath': AssetsPath.kit, 'text': 'Incense Sticks & cones'},
+    {'imagepath': AssetsPath.diwalikit, 'text': 'Holy Water (Ganga jal)'},
+    {'imagepath': AssetsPath.sticks, 'text': 'Diyas(oil Lamps) & Candles'},
+    {'imagepath': AssetsPath.diwalikit, 'text': 'Cotton wicks & Ghee'},
+    {'imagepath': AssetsPath.diwalikit, 'text': 'Ritual Bells & Ghantas'},
+    {'imagepath': AssetsPath.diwalikit, 'text': 'Turmeric & Sandalwood Paste'},
+    {'imagepath': AssetsPath.diwalikit, 'text': 'Sambrani & Havan Materials'},
+
 
   ],
   'Pujari': [
@@ -28,7 +32,7 @@ final Map<String, List<Map<String, dynamic>>> categorySubcategories = {
 
   ],
   'Idols & Decor': [
-    {'imagepath': AssetsPath.ganesha, 'text': 'Idol 1'},
+    {'imagepath': AssetsPath.ganesha1, 'text': 'Idol 1'},
     {'imagepath': AssetsPath.idols, 'text': 'Idol 2'},
     {'imagepath': AssetsPath.sticks, 'text': 'Pujari 1'},
 
@@ -42,23 +46,31 @@ final Map<String, List<Map<String, dynamic>>> categorySubcategories = {
 final List<Map<String, dynamic>> categories = [
   {'imagepath': AssetsPath.kit, 'text': 'Samagri'},
   {'imagepath': AssetsPath.idols, 'text': 'Pujari'},
-  {'imagepath': AssetsPath.ganesha, 'text': 'Idols & Decor'},
+  {'imagepath': AssetsPath.kit, 'text': 'Idols & Decor'},
   {'imagepath': AssetsPath.idols, 'text': 'Accesories & Others'},
 ];
 
 class _MainCategoriesScreenState extends State<MainCategoriesScreen> {
-  Map<String, bool> selectionState = {}; // Manage the selection state for each category
-  String? selectedCategory;  // Track selected category
+  Map<String, bool> selectionState = {};
+  String? selectedCategory;
   String? selectedCategoryImage;
 
-  // Function to handle category selection
+
+  @override
+  void initState() {
+    super.initState();
+    selectedCategory = 'Samagri';
+    selectedCategoryImage = categories.firstWhere(
+          (category) => category['text'] == 'Samagri',
+      orElse: () => {'imagepath': ''},
+    )['imagepath'];
+  }
   void onCategorySelected(String categoryName) {
     setState(() {
       if (selectedCategory == categoryName) {
         selectedCategory = null;
         selectedCategoryImage = null;
       } else {
-        // If another category is selected, unselect the previous one and select the new one
         selectedCategory = categoryName;
         selectedCategoryImage = categoryName;
       }
@@ -72,7 +84,6 @@ class _MainCategoriesScreenState extends State<MainCategoriesScreen> {
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Left Side: Categories List
           Expanded(
             child: Container(
               alignment: Alignment.topLeft,
