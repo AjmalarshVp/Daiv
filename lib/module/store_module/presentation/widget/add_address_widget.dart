@@ -49,7 +49,7 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
                 borderRadius: BorderRadius.circular(8.0),
               ),
               focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(
+                borderSide: const BorderSide(
                   color: Colors.grey, 
                   width: 1.0,
                 ),
