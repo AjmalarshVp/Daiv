@@ -52,19 +52,15 @@ class _GameLandingPageState extends State<GameLandingPage> {
               children: [
                 24.hGap,
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     CardButton(
-                      onPressed: () {
-                        context.push(Routes.memoryGameLandingPage);
-                      },
+                      onPressed: () {},
                       buttonName: 'Memory Match',
                       buttonIcon: AssetsPath.memoryGameIcon,
                     ),
                     CardButton(
-                      onPressed: () {
-                        context.push(Routes.jumbleLandingScreen);
-                      },
+                      onPressed: () {},
                       buttonName: 'Jumble Words',
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
@@ -119,7 +115,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   padding:
                       EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                   onPressed: () {},
-                  height: 420.h,
+                  height: 380.h,
                   widgets: Stack(
                     alignment: Alignment.center,
                     children: [

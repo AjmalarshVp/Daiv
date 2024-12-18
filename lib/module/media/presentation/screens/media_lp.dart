@@ -55,9 +55,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     CardButton(
-                      onPressed: () {
-                        context.push(Routes.videoLandingPage);
-                      },
+                      onPressed: () {},
                       buttonName: 'Videos',
                       buttonIcon: AssetsPath.videosicon,
                     ),
@@ -69,10 +67,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       buttonIcon: AssetsPath.booksicon,
                     ),
                     CardButton(
-                      onPressed: () {
-
-                        context.push(Routes.communityLandingPage);
-                      },
+                      onPressed: () {},
                       buttonName: 'Community',
                       buttonIcon: AssetsPath.communityicon,
                     ),

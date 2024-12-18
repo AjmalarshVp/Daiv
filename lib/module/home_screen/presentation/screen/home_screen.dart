@@ -76,29 +76,24 @@ class _HomeScreenState extends State<HomeScreen> {
     return CustomScaffold(
         appBar: AppBar(
           leadingWidth: 180,
-          leading: GestureDetector(
-            onTap: (){
-              context.push(Routes.profileLandingPage);
-            },
-            child: Row(
-              children: [
-                10.wGap,
-                const CircleAvatar(
-                  radius: 23,
-                  backgroundImage: AssetImage(AssetsPath.homeCate),
-                ),
-                10.wGap,
-                Text(
-                  "Hi, Arsh,",
-                  style: Theme.of(context)
-                      .extension<TextStyleThemeExtension>()
-                      ?.medium16!
-                      .copyWith(
-                        color: Colors.black,
-                      ),
-                )
-              ],
-            ),
+          leading: Row(
+            children: [
+              10.wGap,
+              const CircleAvatar(
+                radius: 23,
+                backgroundImage: AssetImage(AssetsPath.homeCate),
+              ),
+              10.wGap,
+              Text(
+                "Hi, Ashwika,",
+                style: Theme.of(context)
+                    .extension<TextStyleThemeExtension>()
+                    ?.medium16!
+                    .copyWith(
+                      color: Colors.black,
+                    ),
+              )
+            ],
           ),
         ),
 
@@ -126,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
               height: size.height,
               width: size.width,
               decoration: const BoxDecoration(
+                color: Colors.yellow,
                 image: DecorationImage(
                     image: AssetImage(AssetsPath.bg), fit: BoxFit.fitHeight),
               ),

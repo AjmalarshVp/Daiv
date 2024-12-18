@@ -1,11 +1,8 @@
-import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
-import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
-import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +43,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         initialSelectedTab: "Home",
         useSafeArea: true,
-        labels: const ["Home", "Astro", "Clips", "Media", "Seva", "Store"],
+        labels: const ["Home", "Astro", "Shan", "Samaj", "Seva", "Store"],
         icons: [
           SvgIcons.homeIcon,
           SvgIcons.astroIcon,
@@ -81,8 +78,8 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         children: const [
           HomeScreen(),
-          AstroLandingScreen(),
-          ReelsLandingPage(),
+          QuizLandingPage(),
+          HomeScreen(),
           MediaLandingPage(),
           SevaLandingScreen(),
           HomeScreen(),

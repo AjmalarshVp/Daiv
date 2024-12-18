@@ -1,16 +1,14 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
-import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/recent_video_widget.dart';
-import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/vedio_category.dart';
+import 'package:daiv/module/media/presentation/widgets/catogary_button.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,16 +22,8 @@ class VideoLandingPage extends StatefulWidget {
 }
 
 class _VideoLandingPageState extends State<VideoLandingPage> {
-  late VideoBloc _bloc;
-
-  @override
-  void initState() {
-    _bloc = VideoBloc(VideoRepoImpl())..add(GetAllCategory());
-    _bloc.add(GetAllRecentVideo());
-    _bloc.add(GetAllTrendingVideo());
-
-    super.initState();
-  }
+  final ValueNotifier<String> selectedIndex = ValueNotifier<String>('');
+  final VideoBloc _bloc = VideoBloc();
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +33,14 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         onBackPressed: () {
-          context.pop();
+          if (selectedIndex.value.isEmpty) {
+            context.pop();
+          } else {}
         },
         title: 'Video',
         action: [
           CustomSvgIcons(
             icon: SvgIcons.searchIcon,
-            onTap: () => context.push(Routes.globalSearchScreen),
           ),
           25.wGap,
           CustomSvgIcons(
@@ -69,194 +60,206 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                24.hGap,
-                BlocBuilder<VideoBloc, VideoState>(
-                  buildWhen: (pre, cur) {
-                    return (cur is RecentVideosState);
-                  },
-                  builder: (context, state) {
-                    if (state is RecentVideosState) {
-                      if (state.model.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return RecentVideoWidget(
-                        categoryName: 'Continue Watching',
-                        data: state.model,
-                        onPressedThreeDot: (index) => _showCustomBottomSheet(
-                          context,
-                          context,
-                          false,
-                          index.videoId,
-                        ),
-                        onPop: () => _bloc.add(GetAllRecentVideo()),
-                      );
-                    } else {
-                      return const SizedBox.shrink();
-                    }
-                  },
-                ),
-                24.hGap,
-                BlocBuilder<VideoBloc, VideoState>(
-                  buildWhen: (pre, cur) {
-                    return (cur is TrendingVideosState);
-                  },
-                  builder: (context, state) {
-                    if (state is TrendingVideosState) {
-                      if (state.model.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return TrendingVideoWidget(
-                        showMore: true,
-                        categoryName: 'Trending Videos',
-                        data: state.model,
-                        onPressedThreeDot: (index) => _showCustomBottomSheet(
-                          context,
-                          context,
-                          index.favourite,
-                          index.id,
-                        ),
-                        onPop: () => _bloc.add(GetAllRecentVideo()),
-                      );
-                    } else {
-                      return const SizedBox.shrink();
-                    }
-                  },
-                ),
-                24.hGap,
-                BlocBuilder<VideoBloc, VideoState>(
-                  buildWhen: (pre, cur) {
-                    return (cur is AllCategoryState);
-                  },
-                  builder: (context, state) {
-                    if (state is AllCategoryState) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children:
-                            List.generate(state.categoryModel.length, (index) {
-                          return VideoCategory(
-                            showMore: true,
-                            categoryName: state.categoryModel[index].name,
-                            id: state.categoryModel[index].id,
-                            onPop: () => _bloc.add(GetAllRecentVideo()),
-                            onPressedThreeDot: (index) =>
-                                _showCustomBottomSheet(
-                              context,
-                              context,
-                              index.favourite,
-                              index.id,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: ValueListenableBuilder(
+                      valueListenable: selectedIndex,
+                      builder: (context, val, _) {
+                        return Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                CategoryButton(
+                                  onPressed: () {
+                                    selectedIndex.value = 'Aarti';
+                                    _bloc.add(GetCategoryVideo());
+                                  },
+                                  buttonIcon: AssetsPath.aartiIcon,
+                                  buttonName: 'Aarti',
+                                  isSelected: (val == 'Aarti'),
+                                ),
+                                CategoryButton(
+                                  onPressed: () {
+                                    selectedIndex.value = 'Mantra';
+                                  },
+                                  buttonIcon: AssetsPath.mantraIcon,
+                                  buttonName: 'Mantra',
+                                  isSelected: (val == 'Mantra'),
+                                ),
+                                CategoryButton(
+                                  onPressed: () {
+                                    selectedIndex.value = 'Bhajan';
+                                  },
+                                  buttonIcon: AssetsPath.bhajanIcon,
+                                  buttonName: 'Bhajan',
+                                  isSelected: (val == 'Bhajan'),
+                                ),
+                              ],
                             ),
-                          );
-                        }),
+                            5.hGap,
+                            Row(
+                              children: [
+                                CategoryButton(
+                                  onPressed: () {
+                                    selectedIndex.value = 'Shloka';
+                                  },
+                                  buttonIcon: AssetsPath.shalokhaIcon,
+                                  buttonName: 'Shloka',
+                                  isSelected: (val == 'Shloka'),
+                                ),
+                                CategoryButton(
+                                  onPressed: () {
+                                    selectedIndex.value = 'Spiritual Speakers';
+                                    context.push(
+                                      Routes.videoPlayerScreen,
+                                      extra: VideoArguments(
+                                        url:
+                                            'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                                        title: 'anyThing',
+                                        isFav: false,
+                                        id: 0,
+                                      ),
+                                    );
+                                  },
+                                  buttonIcon: AssetsPath.spritualIcon,
+                                  buttonName: 'Spiritual Speakers',
+                                  isSelected: (val == 'Spiritual Speakers'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      }),
+                ),
+                24.hGap,
+                BlocBuilder<VideoBloc, VideoState>(
+                  builder: (context, state) {
+                    if (state is CategoryVideo) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: SizedBox(
+                          height: 590.h,
+                          child: ListView.separated(
+                            separatorBuilder: (context, i) {
+                              return 12.hGap;
+                            },
+                            itemCount: 4,
+                            itemBuilder: (_, index) {
+                              return Container(
+                                padding: EdgeInsets.only(right: 10.w),
+                                height: 120.h,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      height: 120.h,
+                                      width: 164.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        image: const DecorationImage(
+                                          image: AssetImage(
+                                            AssetsPath.yMari,
+                                          ),
+                                          fit: BoxFit.fill,
+                                        ),
+                                      ),
+                                      padding: EdgeInsets.only(
+                                          top: 82.h,
+                                          bottom: 12.h,
+                                          right: 12.w,
+                                          left: 98),
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: Colors.black,
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        child: TextWidget(
+                                          textContent: '05:30',
+                                          tStyle: style.medium14!.copyWith(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Column(
+                                      children: [
+                                        2.hGap,
+                                        SizedBox(
+                                          height: 36.h,
+                                          width: 126.w,
+                                          child: TextWidget(
+                                            textContent:
+                                                'Understanding Rahu  and Ketu',
+                                            tAlign: TextAlign.left,
+                                            overFlow: TextOverflow.ellipsis,
+                                            maxLines: 2,
+                                            tStyle: style.semiBold12!.copyWith(
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                        5.hGap,
+                                        SizedBox(
+                                          width: 126.w,
+                                          child: TextWidget(
+                                            textContent:
+                                                'Vorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                                            tAlign: TextAlign.left,
+                                            overFlow: TextOverflow.ellipsis,
+                                            maxLines: 4,
+                                            tStyle: style.regular11!.copyWith(
+                                              color: const Color(0xff67687C),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    CustomSvgIcons(
+                                      icon: SvgIcons.menuThreeDot,
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                       );
                     } else {
-                      return const SizedBox.shrink();
+                      return Column(
+                        children: [
+                          const VideoCategory(
+                            categoryName: 'Continue Watching',
+                          ),
+                          24.hGap,
+                          const VideoCategory(
+                            showMore: true,
+                            categoryName: 'Trending Videos',
+                          ),
+                          24.hGap,
+                          const VideoCategory(
+                            showMore: true,
+                            categoryName: 'Mantra',
+                          ),
+                          24.hGap,
+                          const VideoCategory(
+                            showMore: true,
+                            categoryName: 'Spiritual Speakers',
+                          ),
+                        ],
+                      );
                     }
                   },
-                ),
+                )
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  void _showCustomBottomSheet(
-    BuildContext ctx,
-    BuildContext blocCtx,
-    bool isFav,
-    int id,
-  ) {
-    final theme = Theme.of(context);
-
-    showModalBottomSheet(
-      backgroundColor: theme.cardColor,
-      elevation: 0,
-      context: ctx,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return CustomBottomSheetContent(
-          outerPadding: EdgeInsets.zero,
-          height: 120.h,
-          widget: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: [
-                GestureDetector(
-                  onTap: () => _bloc.add(DoFavEvent(id: id.toString())),
-                  child: Row(
-                    children: [
-                      BlocProvider.value(
-                        value: blocCtx.read<VideoBloc>(),
-                        child: BlocBuilder<VideoBloc, VideoState>(
-                          buildWhen: (pre, cur) {
-                            return (cur is FavState);
-                          },
-                          builder: (context, state) {
-                            if (state is FavState) {
-                              return CustomSvgIcons(
-                                icon: state.result
-                                    ? SvgIcons.favIcon
-                                    : SvgIcons.heartIcon,
-                                color: theme
-                                    .extension<CustomColors>()!
-                                    .grayColors
-                                    .secondColor,
-                              );
-                            } else {
-                              return CustomSvgIcons(
-                                icon: isFav
-                                    ? SvgIcons.favIcon
-                                    : SvgIcons.heartIcon,
-                                color: theme
-                                    .extension<CustomColors>()!
-                                    .grayColors
-                                    .secondColor,
-                              );
-                            }
-                          },
-                        ),
-                      ),
-                      10.wGap,
-                      TextWidget(
-                        textContent: 'Add to favourites',
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .bold16!
-                            .copyWith(
-                              color: const Color(0xff2C2C39),
-                            ),
-                      )
-                    ],
-                  ),
-                ),
-                15.hGap,
-                Row(
-                  children: [
-                    CustomSvgIcons(
-                      icon: SvgIcons.shareIcon,
-                      color: theme
-                          .extension<CustomColors>()!
-                          .grayColors
-                          .secondColor,
-                    ),
-                    10.wGap,
-                    TextWidget(
-                      textContent: 'Share',
-                      tStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .bold16!
-                          .copyWith(
-                            color: const Color(0xff2C2C39),
-                          ),
-                    )
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 }

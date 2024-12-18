@@ -1,10 +1,6 @@
 import 'dart:ui';
 
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../utils/constants/routes_name.dart';
 
 class CommunityDetailsScreen extends StatelessWidget {
   const CommunityDetailsScreen({super.key});
@@ -14,7 +10,6 @@ class CommunityDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-       automaticallyImplyLeading: false,
         title: Row(
           children: [
             IconButton(
@@ -220,90 +215,85 @@ class CommunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: (){
-        context.push(Routes.communityInfo);
-      },
-      child: Card(
-        margin: const EdgeInsets.only(bottom: 16.0),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.0),
-        ),
-        elevation: 4,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Stack for the image and the frosted curved effect
-            Stack(
-              children: [
-                // Background Image
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12.0),
-                  ),
-                  child: Image.network(
-                    'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16.0),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.0),
+      ),
+      elevation: 4,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Stack for the image and the frosted curved effect
+          Stack(
+            children: [
+              // Background Image
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12.0),
                 ),
-                // Custom curved glass effect
-                Positioned(
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: ClipPath(
-                    clipper: CurvedGlassClipper(),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-                      child: Container(
-                        height: 60,
-                        color:
-                            Colors.white.withOpacity(0.3), // Glass effect color
-                      ),
+                child: Image.network(
+                  'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              // Custom curved glass effect
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: ClipPath(
+                  clipper: CurvedGlassClipper(),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
+                    child: Container(
+                      height: 60,
+                      color:
+                          Colors.white.withOpacity(0.3), // Glass effect color
                     ),
                   ),
                 ),
+              ),
+            ],
+          ),
+
+          // Content below the curved section
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Timestamp and actions
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Uploaded on 24/10/2024',
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                    Row(
+                      children: [
+                        Icon(Icons.emoji_emotions_outlined,
+                            color: Colors.black),
+                        SizedBox(width: 4),
+                        Text('12k', style: TextStyle(color: Colors.black)),
+                        SizedBox(width: 16),
+                        Icon(Icons.share, color: Colors.black),
+                      ],
+                    ),
+                  ],
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'We are thrilled to invite you to join us for our Annual Diwali Festival at Sri Radha Krishna Temple on Saturday.',
+                  style: TextStyle(fontSize: 14, height: 1.5),
+                ),
               ],
             ),
-
-            // Content below the curved section
-            const Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Timestamp and actions
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Uploaded on 24/10/2024',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
-                      ),
-                      Row(
-                        children: [
-                          Icon(Icons.emoji_emotions_outlined,
-                              color: Colors.black),
-                          SizedBox(width: 4),
-                          Text('12k', style: TextStyle(color: Colors.black)),
-                          SizedBox(width: 16),
-                          Icon(Icons.share, color: Colors.black),
-                        ],
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'We are thrilled to invite you to join us for our Annual Diwali Festival at Sri Radha Krishna Temple on Saturday.',
-                    style: TextStyle(fontSize: 14, height: 1.5),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -10,7 +10,6 @@ class TextWidget extends StatelessWidget {
   final String? semanticsLabel;
   final TextOverflow? overFlow;
 
-
   const TextWidget({
     super.key,
     required this.textContent,
@@ -19,7 +18,6 @@ class TextWidget extends StatelessWidget {
     this.tAlign = TextAlign.center,
     this.maxLines,
     this.overFlow,
-
   });
 
   @override

@@ -125,9 +125,7 @@ class _AddReelScreenState extends State<AddReelScreen> {
           GestureDetector(
             onTap: _toggleFlash,
             child: CustomSvgIcons(
-              icon: flashMode == FlashMode.torch
-                  ? SvgIcons.astroIcon
-                  : SvgIcons.flashIcon,
+              icon: SvgIcons.flashIcon,
             ),
           ),
           20.wGap,
@@ -226,7 +224,6 @@ class _AddReelScreenState extends State<AddReelScreen> {
                   ),
               ],
             );
-            
           } else {
             return const Center(child: CircularProgressIndicator());
           }
@@ -235,6 +232,3 @@ class _AddReelScreenState extends State<AddReelScreen> {
     );
   }
 }
-
-
-
