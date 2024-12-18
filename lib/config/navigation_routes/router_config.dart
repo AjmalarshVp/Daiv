@@ -25,6 +25,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
@@ -89,7 +90,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
