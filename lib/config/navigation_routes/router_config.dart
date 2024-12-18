@@ -19,6 +19,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_detai
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/argumenets/jumble_word_args.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
@@ -61,6 +62,7 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -89,7 +91,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -181,7 +183,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.jumbleGameScreen,
-      builder: (context, state) => const JumbleGameScreen(),
+      builder: (context, state) => JumbleGameScreen(
+        jumbleWordArgs: state.extra as JumbleWordArgs,
+      ),
     ),
     GoRoute(
       path: Routes.spinningScreen,

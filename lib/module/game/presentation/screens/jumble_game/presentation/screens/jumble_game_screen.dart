@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_model.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/argumenets/jumble_word_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -11,7 +13,9 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class JumbleGameScreen extends StatefulWidget {
-  const JumbleGameScreen({super.key});
+  final JumbleWordArgs jumbleWordArgs;
+
+  const JumbleGameScreen({super.key, required this.jumbleWordArgs});
 
   @override
   State<JumbleGameScreen> createState() => _JumbleGameScreenState();
@@ -19,13 +23,13 @@ class JumbleGameScreen extends StatefulWidget {
 
 class _JumbleGameScreenState extends State<JumbleGameScreen> {
   List<String> sentence = [
-    'Bhaja',
-    'Madhumate',
-    'Govindam',
-    'Govindam',
-    'Bhaja',
-    'Bhaja',
-    'Govindam',
+    // 'Bhaja',
+    // 'Madhumate',
+    // 'Govindam',
+    // 'Govindam',
+    // 'Bhaja',
+    // 'Bhaja',
+    // 'Govindam',
   ];
   final List<int> selectedWord = [];
   final ValueNotifier<double> timeVal = ValueNotifier<double>(30);
@@ -67,6 +71,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
 
   @override
   void initState() {
+    sentence = widget.jumbleWordArgs.jumbleGame.jumbledWords ?? [];
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (timeVal.value > 0) {
         timeVal.value--;

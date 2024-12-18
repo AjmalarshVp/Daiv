@@ -42,7 +42,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             color: Colors.grey.withOpacity(0.3),
             spreadRadius: 2,
             blurRadius: 8,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -105,7 +105,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Maximum 5 people can be added',
                     style: TextStyle(
                       fontSize: 13,
@@ -114,7 +114,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                   ),
                   GestureDetector(
                     onTap: addNewContainer,
-                    child: Text(
+                    child: const Text(
                       '+add more',
                       style: TextStyle(
                         color: Color(0xFFA06329),
@@ -128,7 +128,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 ],
               ),
 
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             CustomTextField(
               label: 'Please enter your address for the prasad',
               isRequired: true,
@@ -139,7 +139,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 return null;
               },
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Container(
               margin: EdgeInsets.zero,
               padding: const EdgeInsets.symmetric(vertical: 5),
@@ -246,8 +246,8 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             //     return null;
             //   },
             // ),
-            SizedBox(height: 8),
-            Text(
+            const SizedBox(height: 8),
+            const Text(
               'Video of the seva will be sent to this whatsapp number',
               style: TextStyle(
                 fontSize: 13,
@@ -255,10 +255,10 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 color: Colors.black,
               ),
             ),
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
 
             Padding(
-              padding: EdgeInsets.all(0),
+              padding: const EdgeInsets.all(0),
               child: CommonElevatedButton(
                 label: 'Submit',
                 color: Colors.white,

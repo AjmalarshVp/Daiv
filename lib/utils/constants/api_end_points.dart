@@ -15,4 +15,5 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
+  static const getJumbleGame = "game/jumble/level";
 }
