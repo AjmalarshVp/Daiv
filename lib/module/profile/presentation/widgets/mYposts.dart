@@ -18,8 +18,6 @@ class MyPost extends StatefulWidget {
 class _MyPostState extends State<MyPost> {
   late VideoPlayerController _controller;
 
-  // late XFile thumbnailFile;
-
   final ValueNotifier<bool> status = ValueNotifier(false);
 
   getThumbnail() async {
@@ -27,13 +25,6 @@ class _MyPostState extends State<MyPost> {
       ..initialize().then((_) {
         status.value = true;
       });
-    // thumbnailFile = await VideoThumbnail.thumbnailFile(
-    //   video: widget.reelUrl,
-    //   thumbnailPath: (await getTemporaryDirectory()).path,
-    //   imageFormat: ImageFormat.WEBP,
-    //   maxHeight: 100,
-    //   quality: 100,
-    // );
   }
 
   @override
