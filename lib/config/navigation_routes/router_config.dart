@@ -64,6 +64,7 @@ import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -83,6 +84,12 @@ import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
 import '../../module/seva/presentation/screens/checkout_screen.dart';
 import '../../module/seva/presentation/screens/see_more_screen.dart';
+import '../../module/store_module/presentation/screen/Product_detail_screen.dart';
+import '../../module/store_module/presentation/screen/add_address_screen.dart';
+import '../../module/store_module/presentation/screen/arguments/product_details_args.dart';
+import '../../module/store_module/presentation/screen/more_categories_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -323,6 +330,26 @@ final router = GoRouter(
       builder: (context, state) => const ReelsLandingPage(),
     ),
     GoRoute(
+        path: Routes.reelsLandingScreen,
+        builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+      path: Routes.productDetailScreen,
+      builder: (context, state) =>
+          ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    ),
+    GoRoute(
+        path: Routes.mainCategoriesScreen,
+        builder: (context, state) => MainCategoriesScreen()),
+    GoRoute(
+        path: Routes.reviewScreen, builder: (context, state) => ReviewScreen()),
+    GoRoute(
+        path: Routes.writeReview, builder: (context, state) => WriteReview()),
+    GoRoute(
+        path: Routes.myCartScreen, builder: (context, state) => MyCartScreen()),
+    GoRoute(
+        path: Routes.addAddressScreen,
+        builder: (context, state) => const AddAddressScreen()),
+    GoRoute(
       path: Routes.helpCenterScreen,
       builder: (context, state) => const HelpCenterScreen(),
     ),
@@ -381,7 +408,7 @@ final router = GoRouter(
       builder: (context, state) => FollowReport(type: 'Followers'),
     ),
     GoRoute(
-      path: Routes.addAddressScreen,
+      path: Routes.addNewAddressScreen,
       builder: (context, state) => AddNewAddressScreen(),
     ),
     GoRoute(
