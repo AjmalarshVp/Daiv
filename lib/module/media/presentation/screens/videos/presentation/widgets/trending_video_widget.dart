@@ -14,10 +14,12 @@ class TrendingVideoWidget extends StatelessWidget {
       {super.key,
       required this.categoryName,
       this.showMore = false,
-      required this.data});
+      required this.data,
+      required this.onPressedThreeDot});
   final String categoryName;
   final bool showMore;
   final List<VideoContent> data;
+  final Function(VideoContent index) onPressedThreeDot;
 
   @override
   Widget build(BuildContext context) {
@@ -136,6 +138,7 @@ class TrendingVideoWidget extends StatelessWidget {
                             CustomSvgIcons(
                               height: 20.h,
                               icon: SvgIcons.menuThreeDot,
+                              onTap: () => onPressedThreeDot(data[index]),
                             ),
                             0.wGap,
                           ],

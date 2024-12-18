@@ -13,10 +13,12 @@ class RecentVideoWidget extends StatelessWidget {
       {super.key,
       required this.categoryName,
       this.showMore = false,
-      required this.data});
+      required this.data,
+      required this.onPressedThreeDot});
   final String categoryName;
   final bool showMore;
   final List<RecentlyPlayedContent> data;
+  final Function(RecentlyPlayedContent index) onPressedThreeDot;
 
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
@@ -130,6 +132,7 @@ class RecentVideoWidget extends StatelessWidget {
                             CustomSvgIcons(
                               height: 20.h,
                               icon: SvgIcons.menuThreeDot,
+                              onTap: () => onPressedThreeDot(data[index]),
                             ),
                             0.wGap,
                           ],

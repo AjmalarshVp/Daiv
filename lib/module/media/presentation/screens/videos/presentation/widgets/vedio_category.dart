@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
+import 'package:daiv/module/media/presentation/screens/videos/model/video_by_category_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
@@ -16,7 +17,9 @@ class VideoCategory extends StatelessWidget {
       {super.key,
       required this.categoryName,
       this.showMore = false,
-      required this.id});
+      required this.id,
+      required this.onPressedThreeDot});
+  final Function(VideoContent index) onPressedThreeDot;
 
   final String categoryName;
   final bool showMore;
@@ -159,6 +162,8 @@ class VideoCategory extends StatelessWidget {
                                     CustomSvgIcons(
                                       height: 20.h,
                                       icon: SvgIcons.menuThreeDot,
+                                      onTap: () =>
+                                          onPressedThreeDot(state.model[index]),
                                     ),
                                     0.wGap,
                                   ],

@@ -8,7 +8,6 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/widge
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
@@ -369,108 +368,108 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                             },
                           ),
                           10.hGap,
-                          Expanded(
-                            child: ListView.separated(
-                              separatorBuilder: (context, i) {
-                                return 12.hGap;
-                              },
-                              itemCount: 10,
-                              itemBuilder: (_, index) {
-                                return Container(
-                                  padding: EdgeInsets.only(right: 10.w),
-                                  height: 233.h,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        height: 185.h,
-                                        decoration: BoxDecoration(
-                                          color: Colors.grey,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          image: const DecorationImage(
-                                            image: AssetImage(
-                                              AssetsPath.yMari,
-                                            ),
-                                            fit: BoxFit.fill,
-                                          ),
-                                        ),
-                                        padding: EdgeInsets.only(
-                                          top: 147.h,
-                                          left: 277.w,
-                                          right: 12.w,
-                                          bottom: 12.h,
-                                        ),
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: Colors.black,
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          child: TextWidget(
-                                            textContent: '05:30',
-                                            tStyle: style.medium14!.copyWith(
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              SizedBox(
-                                                height: 18.h,
-                                                width: 307.w,
-                                                child: TextWidget(
-                                                  textContent:
-                                                      'Astrology & Your Life: Conversations with Gurus',
-                                                  tAlign: TextAlign.left,
-                                                  overFlow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 1,
-                                                  tStyle: style.semiBold12!
-                                                      .copyWith(
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 14.h,
-                                                child: TextWidget(
-                                                  textContent: '6.5k views',
-                                                  tAlign: TextAlign.left,
-                                                  overFlow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 1,
-                                                  tStyle:
-                                                      style.regular11!.copyWith(
-                                                    color:
-                                                        const Color(0xff67687C),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          const Spacer(),
-                                          CustomSvgIcons(
-                                            icon: SvgIcons.menuThreeDot,
-                                          ),
-                                          5.wGap,
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
+                          // Expanded(
+                          //   child: ListView.separated(
+                          //     separatorBuilder: (context, i) {
+                          //       return 12.hGap;
+                          //     },
+                          //     itemCount: 10,
+                          //     itemBuilder: (_, index) {
+                          //       return Container(
+                          //         padding: EdgeInsets.only(right: 10.w),
+                          //         height: 233.h,
+                          //         child: Column(
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           children: [
+                          //             Container(
+                          //               height: 185.h,
+                          //               decoration: BoxDecoration(
+                          //                 color: Colors.grey,
+                          //                 borderRadius:
+                          //                     BorderRadius.circular(12),
+                          //                 image: const DecorationImage(
+                          //                   image: AssetImage(
+                          //                     AssetsPath.yMari,
+                          //                   ),
+                          //                   fit: BoxFit.fill,
+                          //                 ),
+                          //               ),
+                          //               padding: EdgeInsets.only(
+                          //                 top: 147.h,
+                          //                 left: 277.w,
+                          //                 right: 12.w,
+                          //                 bottom: 12.h,
+                          //               ),
+                          //               child: Container(
+                          //                 alignment: Alignment.center,
+                          //                 decoration: BoxDecoration(
+                          //                   color: Colors.black,
+                          //                   borderRadius:
+                          //                       BorderRadius.circular(4),
+                          //                 ),
+                          //                 child: TextWidget(
+                          //                   textContent: '05:30',
+                          //                   tStyle: style.medium14!.copyWith(
+                          //                     color: Colors.white,
+                          //                   ),
+                          //                 ),
+                          //               ),
+                          //             ),
+                          //             Row(
+                          //               children: [
+                          //                 Column(
+                          //                   crossAxisAlignment:
+                          //                       CrossAxisAlignment.start,
+                          //                   children: [
+                          //                     SizedBox(
+                          //                       height: 18.h,
+                          //                       width: 307.w,
+                          //                       child: TextWidget(
+                          //                         textContent:
+                          //                             'Astrology & Your Life: Conversations with Gurus',
+                          //                         tAlign: TextAlign.left,
+                          //                         overFlow:
+                          //                             TextOverflow.ellipsis,
+                          //                         maxLines: 1,
+                          //                         tStyle: style.semiBold12!
+                          //                             .copyWith(
+                          //                           color: Colors.black,
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                     SizedBox(
+                          //                       height: 14.h,
+                          //                       child: TextWidget(
+                          //                         textContent: '6.5k views',
+                          //                         tAlign: TextAlign.left,
+                          //                         overFlow:
+                          //                             TextOverflow.ellipsis,
+                          //                         maxLines: 1,
+                          //                         tStyle:
+                          //                             style.regular11!.copyWith(
+                          //                           color:
+                          //                               const Color(0xff67687C),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ],
+                          //                 ),
+                          //                 const Spacer(),
+                          //                 CustomSvgIcons(
+                          //                   icon: SvgIcons.menuThreeDot,
+                          //                 ),
+                          //                 5.wGap,
+                          //               ],
+                          //             ),
+                          //           ],
+                          //         ),
+                          //       );
+                          //     },
+                          //   ),
+                          // ),
                         ],
                       ),
                     );
