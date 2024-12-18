@@ -1,8 +1,11 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import 'custom_text_field.dart';
 import 'custom_dropdown_field.dart';
@@ -261,6 +264,9 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 color: Colors.white,
                 width: MediaQuery.of(context).size.width,
                 height: 50,
+                onPressed: () {
+                  context.push(Routes.sevaCheckout);
+                },
               ),
             ),
           ],

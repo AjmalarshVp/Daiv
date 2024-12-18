@@ -25,6 +25,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
@@ -39,6 +40,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/screen
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
@@ -72,6 +74,7 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
 
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
@@ -79,6 +82,7 @@ import '../../module/profile/presentation/screens/follow.dart';
 import '../../module/profile/presentation/screens/mudras_report.dart';
 import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
+import '../../module/seva/presentation/screens/checkout_screen.dart';
 import '../../module/seva/presentation/screens/see_more_screen.dart';
 
 final router = GoRouter(
@@ -206,7 +210,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.categoryVideo,
       builder: (context, state) => CategoryVideo(
-        name: state.extra as String,
+        argument: state.extra as CategoryVideoArgument,
       ),
     ),
     GoRoute(
@@ -388,6 +392,14 @@ final router = GoRouter(
     GoRoute(
       path: Routes.newDetailsScreen,
       builder: (context, state) => const NewDetailsScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaCheckout,
+      builder: (context, state) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: Routes.globalSearchScreen,
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
   ],
 );

@@ -209,7 +209,19 @@ class SvgIcons {
   static String flagIndia = "assets/svg/india.svg";
   static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
+  static String bookIcon = "assets/svg/book_icon.svg";
+  static String communityIcon = "assets/svg/community_icon.svg";
+  static String donationIcon = "assets/svg/donation_icon.svg";
+  static String poojaIcon = "assets/svg/pooja_kit.svg";
+  static String prasadamIcon = "assets/svg/prasadam_icon.svg";
+  static String pujariIcon = "assets/svg/pujari_icon.svg";
+  static String samagriIcon = "assets/svg/samagri_icon.svg";
+  static String sevaaIcon = "assets/svg/sevaa_icon.svg";
+  static String songIcon = "assets/svg/song_icon.svg";
+  static String videoIcon = "assets/svg/video_icon.svg";
+  static String cutIcon = "assets/svg/cut_icon.svg";
   static String upwardArrow = "assets/svg/upwardArrow.svg";
   static String box = "assets/svg/box.svg";
+  static String coin = "assets/svg/coin_icon.svg";
 
 }

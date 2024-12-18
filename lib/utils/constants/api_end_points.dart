@@ -17,4 +17,10 @@ class ApiEndPoints {
   static const postQuizAnswer = "quiz/question/answer";
   static const addReels = "reels/upload";
   static const getReels = "reels/all";
+  static const getAllVideoCategory = "video/category";
+  static const getAllTrendingVideo = "video/trending-videos";
+  static const postRecent = "video/recentlyPlayed";
+  static const putFavVideo = "video/favourite";
+  static const getRecentlyPlayed = "video/recentlyPlayed";
+  static String getCategoryVideos(String id) => "video/$id/category";
 }

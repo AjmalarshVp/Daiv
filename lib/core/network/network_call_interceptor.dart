@@ -15,7 +15,8 @@ class NetworkCallInterceptors extends Interceptor {
         (options.path != ApiEndPoints.otpLogin) ||
         (options.path != ApiEndPoints.registerUser)) {
       options.headers.addAll({
-        "Authorization": "Bearer $token",
+        "Authorization":
+            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijk5OTk5OTk5OTkiLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoibmlraGlsIiwiUm9sZXMiOlsiUk9MRV9VU0VSIiwiUk9MRV9TWVNURU1fQURNSU4iLCJST0xFX1BVUk9ISVQiXSwic2lnblVwU3RhZ2UiOiJPTkJPQVJESU5HX0lOSVRJQVRFRCIsInVzZXJJZCI6MTcsImVtYWlsIjoibmlraGlsLmNAdmVjdG9yc3RhY2suY28iLCJzdWIiOiJuaWtoaWwuY0B2ZWN0b3JzdGFjay5jbyIsImlhdCI6MTczNDUwMjcxNSwiZXhwIjoxNzM0NTg5MTE1fQ.nr5BBVXJAHaZoPeOPUa1YACYm2wpH_3x29VgPSe961g",
       });
     }
 

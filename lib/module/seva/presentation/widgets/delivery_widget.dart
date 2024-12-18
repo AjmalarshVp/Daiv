@@ -31,6 +31,7 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
                     controller: _pincodeController,
                     decoration: InputDecoration(
                       hintText: 'Enter Pincode',
+                      hintStyle:TextStyle(color: Color(0xFF8D8E9F)) ,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
@@ -73,87 +74,8 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              CommonButton(
-                label: '500 grams',
-                onPressed: () {
-                  setState(() {
-                    _selectedWeight = '500 grams';
-                  });
-                },
-                isSelected: _selectedWeight == '500 grams',
-                height: 28,
-                width: 92,
-              ),
-              CommonButton(
-                label: '750 grams',
-                onPressed: () {
-                  setState(() {
-                    _selectedWeight = '750 grams';
-                  });
-                },
-                isSelected: _selectedWeight == '750 grams',
-                height: 28,
-                width: 92,
-              ),
-              CommonButton(
-                label: '1 kg',
-                onPressed: () {
-                  setState(() {
-                    _selectedWeight = '1 kg';
-                  });
-                },
-                isSelected: _selectedWeight == '1 kg',
-                height: 28,
-                width: 92,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
+
         ],
-      ),
-    );
-  }
-}
-
-class CommonButton extends StatelessWidget {
-  final String label;
-  final VoidCallback onPressed;
-  final bool isSelected;
-  final double width;
-  final double height;
-
-  const CommonButton({
-    required this.label,
-    required this.onPressed,
-    this.isSelected = false,
-    this.width = 100,
-    this.height = 40,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        side: BorderSide(
-          color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
-          width: 1.0,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-      ),
-      child: const Text(
-        'data',
-        style: TextStyle(
-          fontSize: 14,
-          color: Colors.black,
-        ),
       ),
     );
   }

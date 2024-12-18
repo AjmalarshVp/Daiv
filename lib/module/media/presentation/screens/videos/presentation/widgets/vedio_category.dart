@@ -1,17 +1,38 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
+import 'package:daiv/module/media/presentation/screens/videos/model/video_by_category_model.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class VideoCategory extends StatelessWidget {
   const VideoCategory(
-      {super.key, required this.categoryName, this.showMore = false});
+      {super.key,
+      required this.categoryName,
+      this.showMore = false,
+      required this.id,
+      required this.onPressedThreeDot});
+  final Function(VideoContent index) onPressedThreeDot;
+
   final String categoryName;
   final bool showMore;
+  final int id;
+  String formatSecondsToTime(int seconds) {
+    int minutes = seconds ~/ 60;
+    int remainingSeconds = seconds % 60;
+
+    String formattedMinutes = minutes.toString().padLeft(2, '0');
+    String formattedSeconds = remainingSeconds.toString().padLeft(2, '0');
+
+    return "$formattedMinutes:$formattedSeconds";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,114 +40,151 @@ class VideoCategory extends StatelessWidget {
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Padding(
       padding: EdgeInsets.only(left: 15.w),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              CustomSvgIcons(
-                icon: SvgIcons.categoryIcon,
-              ),
-              TextWidget(
-                textContent: categoryName,
-                tStyle: style.bold16!.copyWith(
-                  color: Colors.black,
-                ),
-              ),
-              const Spacer(),
-              if (showMore)
-                GestureDetector(
-                  onTap: () =>
-                      context.push(Routes.categoryVideo, extra: categoryName),
-                  child: TextWidget(
-                    textContent: 'Show More',
-                    tStyle: style.medium14!.copyWith(
-                      color: const Color(0xff8C5E26),
-                      decoration: TextDecoration.underline,
-                      decorationColor: const Color(0xff8C5E26),
-                    ),
-                  ),
-                ),
-              15.wGap,
-            ],
-          ),
-          12.hGap,
-          SizedBox(
-            height: 168.h,
-            width: MediaQuery.sizeOf(context).width,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: 4,
-              itemBuilder: (_, index) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: 120.h,
-                      width: 193.w,
-                      padding: EdgeInsets.only(
-                        top: 82.h,
-                        left: 127.w,
-                        bottom: 12.h,
-                        right: 12.w,
+      child: BlocProvider(
+        create: (context) => VideoBloc(VideoRepoImpl())
+          ..add(GetCategoryVideo(id: id.toString())),
+        child: BlocBuilder<VideoBloc, VideoState>(
+          builder: (context, state) {
+            if (state is CategoryVideos) {
+              if (state.model.isEmpty) {
+                return const SizedBox.shrink();
+              }
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.categoryIcon,
                       ),
-                      decoration: const BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(
-                            AssetsPath.domeImg2,
-                          ),
-                          fit: BoxFit.fill,
-                        ),
-                      ),
-                      child: Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
+                      TextWidget(
+                        textContent: categoryName,
+                        tStyle: style.bold16!.copyWith(
                           color: Colors.black,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: TextWidget(
-                          textContent: '05:30',
-                          tStyle: style.medium14!.copyWith(
-                            color: Colors.white,
-                          ),
                         ),
                       ),
-                    ),
-                    12.hGap,
-                    SizedBox(
-                      width: 193.w,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SizedBox(
-                            height: 36.h,
-                            width: 157.w,
-                            child: TextWidget(
-                              tAlign: TextAlign.left,
-                              overFlow: TextOverflow.ellipsis,
-                              maxLines: 2,
-                              textContent: 'Understanding Rahu and Ketu',
-                              tStyle: style.semiBold12!.copyWith(
-                                color: Colors.black,
-                              ),
+                      const Spacer(),
+                      if (showMore)
+                        GestureDetector(
+                          onTap: () => context.push(
+                            Routes.categoryVideo,
+                            extra: CategoryVideoArgument(
+                                model: state.model, name: categoryName),
+                          ),
+                          child: TextWidget(
+                            textContent: 'Show More',
+                            tStyle: style.medium14!.copyWith(
+                              color: const Color(0xff8C5E26),
+                              decoration: TextDecoration.underline,
+                              decorationColor: const Color(0xff8C5E26),
                             ),
                           ),
-                          CustomSvgIcons(
-                            height: 20.h,
-                            icon: SvgIcons.menuThreeDot,
+                        ),
+                      15.wGap,
+                    ],
+                  ),
+                  12.hGap,
+                  SizedBox(
+                    height: 168.h,
+                    width: MediaQuery.sizeOf(context).width,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: state.model.length,
+                      itemBuilder: (_, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            context.push(
+                              Routes.videoPlayerScreen,
+                              extra: VideoArguments(
+                                url: state.model[index].videoUrl,
+                                title: state.model[index].title,
+                                isFav: false,
+                                id: state.model[index].id,
+                                desc: state.model[index].description,
+                              ),
+                            );
+                          },
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                height: 120.h,
+                                width: 193.w,
+                                padding: EdgeInsets.only(
+                                  top: 82.h,
+                                  left: 127.w,
+                                  bottom: 12.h,
+                                  right: 12.w,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  image: DecorationImage(
+                                    image: NetworkImage(
+                                      state.model[index].thumbNailUrl,
+                                    ),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: Colors.black,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: TextWidget(
+                                    textContent: formatSecondsToTime(
+                                        state.model[index].durationInSecs),
+                                    tStyle: style.medium14!.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              12.hGap,
+                              SizedBox(
+                                width: 193.w,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    SizedBox(
+                                      height: 36.h,
+                                      width: 157.w,
+                                      child: TextWidget(
+                                        tAlign: TextAlign.left,
+                                        overFlow: TextOverflow.ellipsis,
+                                        maxLines: 2,
+                                        textContent: state.model[index].title,
+                                        tStyle: style.semiBold12!.copyWith(
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    ),
+                                    CustomSvgIcons(
+                                      height: 20.h,
+                                      icon: SvgIcons.menuThreeDot,
+                                      onTap: () =>
+                                          onPressedThreeDot(state.model[index]),
+                                    ),
+                                    0.wGap,
+                                  ],
+                                ),
+                              )
+                            ],
                           ),
-                          0.wGap,
-                        ],
-                      ),
-                    )
-                  ],
-                );
-              },
-              separatorBuilder: (context, i) {
-                return 8.wGap;
-              },
-            ),
-          )
-        ],
+                        );
+                      },
+                      separatorBuilder: (context, i) {
+                        return 8.wGap;
+                      },
+                    ),
+                  )
+                ],
+              );
+            } else {
+              return const SizedBox.shrink();
+            }
+          },
+        ),
       ),
     );
   }

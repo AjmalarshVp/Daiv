@@ -7,4 +7,31 @@ sealed class VideoState extends Equatable {
 
 class VideoInitial extends VideoState {}
 
-class CategoryVideo extends VideoState {}
+class AllCategoryState extends VideoState {
+  final List<VideoCategoryModel> categoryModel;
+  AllCategoryState({required this.categoryModel});
+}
+
+class CategoryVideos extends VideoState {
+  final List<VideoContent> model;
+  CategoryVideos({required this.model});
+  @override
+  List<Object> get props => [model];
+}
+
+class TrendingVideosState extends VideoState {
+  final List<VideoContent> model;
+  TrendingVideosState({required this.model});
+}
+
+class RecentVideosState extends VideoState {
+  final List<RecentlyPlayedContent> model;
+  RecentVideosState({required this.model});
+}
+
+class FavState extends VideoState {
+  final bool result;
+  FavState({required this.result});
+  @override
+  List<Object> get props => [result];
+}
