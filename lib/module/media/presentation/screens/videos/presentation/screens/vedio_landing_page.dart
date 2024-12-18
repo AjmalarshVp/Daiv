@@ -24,7 +24,6 @@ class VideoLandingPage extends StatefulWidget {
 }
 
 class _VideoLandingPageState extends State<VideoLandingPage> {
-  final ValueNotifier<String> selectedIndex = ValueNotifier<String>('');
   late VideoBloc _bloc;
 
   @override
@@ -44,13 +43,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         onBackPressed: () {
-          if (selectedIndex.value.isEmpty) {
-            context.pop();
-          } else {
-            selectedIndex.value = '';
-            _bloc.add(GetAllCategory());
-            _bloc.add(GetAllTrendingVideo());
-          }
+          context.pop();
         },
         title: 'Video',
         action: [
@@ -83,6 +76,9 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                   },
                   builder: (context, state) {
                     if (state is RecentVideosState) {
+                      if (state.model.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
                       return RecentVideoWidget(
                           categoryName: 'Continue Watching',
                           data: state.model,

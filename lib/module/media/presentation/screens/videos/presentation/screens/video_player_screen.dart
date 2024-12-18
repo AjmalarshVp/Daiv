@@ -301,7 +301,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                 builder: (context, horizon, _) {
                   if (!horizon) {
                     return Container(
-                      height: 630.h,
+                      height: 600.h,
                       padding: EdgeInsets.symmetric(vertical: 15.h),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,11 +332,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                           ValueListenableBuilder(
                             valueListenable: expansion,
                             builder: (context, value, _) {
-                              return Row(
+                              return Column(
                                 children: [
                                   AnimatedContainer(
                                     duration: const Duration(milliseconds: 300),
-                                    width: value ? 317.w : 279.w,
+                                    // width: value ? 317.w : 279.w,
                                     curve: Curves.easeInOut,
                                     child: TextWidget(
                                       maxLines: value ? null : 1,
@@ -349,17 +349,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                     ),
                                   ),
                                   if (!value)
-                                    GestureDetector(
-                                      onTap: () {
-                                        expansion.value = true;
-                                      },
-                                      child: TextWidget(
-                                        textContent: 'See More',
-                                        tStyle: style.medium14!.copyWith(
-                                          color: const Color(0xff8C5E26),
-                                          decoration: TextDecoration.underline,
-                                          decorationColor:
-                                              const Color(0xff8C5E26),
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          expansion.value = true;
+                                        },
+                                        child: TextWidget(
+                                          textContent: 'See More',
+                                          tStyle: style.medium14!.copyWith(
+                                            color: const Color(0xff8C5E26),
+                                            decoration:
+                                                TextDecoration.underline,
+                                            decorationColor:
+                                                const Color(0xff8C5E26),
+                                          ),
                                         ),
                                       ),
                                     ),
