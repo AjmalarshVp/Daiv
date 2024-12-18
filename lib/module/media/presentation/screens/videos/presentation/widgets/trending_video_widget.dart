@@ -15,18 +15,22 @@ class TrendingVideoWidget extends StatelessWidget {
       required this.categoryName,
       this.showMore = false,
       required this.data,
-      required this.onPressedThreeDot});
+      this.padding,
+      required this.onPressedThreeDot,
+      required this.onPop});
   final String categoryName;
   final bool showMore;
   final List<VideoContent> data;
   final Function(VideoContent index) onPressedThreeDot;
+  final EdgeInsets? padding;
+  final VoidCallback onPop;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Padding(
-      padding: EdgeInsets.only(left: 15.w),
+      padding: padding ?? EdgeInsets.only(left: 15.w),
       child: Column(
         children: [
           Row(
@@ -43,11 +47,13 @@ class TrendingVideoWidget extends StatelessWidget {
               const Spacer(),
               if (showMore)
                 GestureDetector(
-                  onTap: () => context.push(
-                    Routes.categoryVideo,
-                    extra:
-                        CategoryVideoArgument(model: data, name: categoryName),
-                  ),
+                  onTap: () => context
+                      .push(
+                        Routes.categoryVideo,
+                        extra: CategoryVideoArgument(
+                            model: data, name: categoryName),
+                      )
+                      .whenComplete(onPop),
                   child: TextWidget(
                     textContent: 'Show More',
                     tStyle: style.medium14!.copyWith(
@@ -70,16 +76,18 @@ class TrendingVideoWidget extends StatelessWidget {
               itemBuilder: (_, index) {
                 return GestureDetector(
                   onTap: () {
-                    context.push(
-                      Routes.videoPlayerScreen,
-                      extra: VideoArguments(
-                        url: data[index].videoUrl,
-                        title: data[index].title,
-                        isFav: false,
-                        id: data[index].id,
-                        desc: data[index].description,
-                      ),
-                    );
+                    context
+                        .push(
+                          Routes.videoPlayerScreen,
+                          extra: VideoArguments(
+                            url: data[index].videoUrl,
+                            title: data[index].title,
+                            isFav: data[index].favourite,
+                            id: data[index].id,
+                            desc: data[index].description,
+                          ),
+                        )
+                        .whenComplete(onPop);
                   },
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

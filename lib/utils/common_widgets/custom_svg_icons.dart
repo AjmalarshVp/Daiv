@@ -174,16 +174,6 @@ class SvgIcons {
   static String location = 'assets/svg/location.svg';
   static String downloadicon = 'assets/svg/downloadicon.svg';
 
-
-
-
-
-
-
-
-
-
-
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
@@ -223,5 +213,5 @@ class SvgIcons {
   static String upwardArrow = "assets/svg/upwardArrow.svg";
   static String box = "assets/svg/box.svg";
   static String coin = "assets/svg/coin_icon.svg";
-
+  static String filledFav = "assets/svg/filled_heart.svg";
 }
