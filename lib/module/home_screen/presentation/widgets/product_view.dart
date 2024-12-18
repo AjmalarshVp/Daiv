@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class HomeProductView extends StatefulWidget {
@@ -94,8 +95,7 @@ class _ProductCardState extends State<ProductCard> {
                         color: Colors.white,
                         borderRadius: BorderRadius.all(Radius.circular(10)),
                         image: DecorationImage(
-                            image: NetworkImage(
-                                "https://cycle.in/cdn/shop/files/LS1.jpg?v=1710827785&width=1280"),
+                            image: AssetImage(AssetsPath.homeProductImage),
                             fit: BoxFit.contain)),
                   ),
                 ),

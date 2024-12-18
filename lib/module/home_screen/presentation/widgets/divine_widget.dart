@@ -1,6 +1,9 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 
@@ -17,108 +20,113 @@ class _DivineWidgetState extends State<DivineWidget> {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
 
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-        decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-            border: Border.all(
-              color: const Color(0xffAE6F29).withOpacity(0.5),
-            )
+    return GestureDetector(
+      onTap: (){
+        context.push(Routes.tarotCardScreen);
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Container(
+          decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+              border: Border.all(
+                color: const Color(0xffAE6F29).withOpacity(0.5),
+              )
 
-            // GradientBoxBorder(
-            //   gradient: LinearGradient(
-            //     begin: Alignment.topLeft,
-            //     end: Alignment.bottomRight,
-            //     colors: [
-            //       // Colors.white,
-            //       Color(0xffAE6F29),
-            //       // Color(0xffAE6F29),
-            //       // Colors.white
-            //     ],
-            //   ),
-            //   width: 0.5,
-            // ),
-            ),
-        height: 130,
-        child: Stack(
-          children: [
-            Positioned(
-              top: 10,
-              right: 0,
-              child: Container(
-                height: 100,
-                width: 200,
-                decoration: const BoxDecoration(
-                    // color: Colors.red,
-                    image: DecorationImage(
-                        // colorFilter: ColorFilter.mode(Colors.white, BlendMode.color),
-                        image: AssetImage(AssetsPath.divine),
-                        fit: BoxFit.contain)),
+              // GradientBoxBorder(
+              //   gradient: LinearGradient(
+              //     begin: Alignment.topLeft,
+              //     end: Alignment.bottomRight,
+              //     colors: [
+              //       // Colors.white,
+              //       Color(0xffAE6F29),
+              //       // Color(0xffAE6F29),
+              //       // Colors.white
+              //     ],
+              //   ),
+              //   width: 0.5,
+              // ),
               ),
-            ),
-            Positioned(
-              top: 30,
-              right: 20,
-              child: CommonElevatedButton(
-                shadow: true,
-                label: "Explore Now",
-                width: 100,
-                height: 42,
-                labelTStyle: const TextStyle(color: Colors.white, fontSize: 12),
+          height: 130,
+          child: Stack(
+            children: [
+              Positioned(
+                top: 10,
+                right: 0,
+                child: Container(
+                  height: 100,
+                  width: 200,
+                  decoration: const BoxDecoration(
+                      // color: Colors.red,
+                      image: DecorationImage(
+                          // colorFilter: ColorFilter.mode(Colors.white, BlendMode.color),
+                          image: AssetImage(AssetsPath.divine),
+                          fit: BoxFit.contain)),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Row(
-                children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                            color: const Color(0xffE6E6E6),
-                            borderRadius: BorderRadius.circular(8)),
-                        height: 30,
-                        width: 120,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                "assets/svg/image 2866-4.png",
-                                height: 20,
-                                width: 20,
-                              ),
-                              Text(
-                                "Divine Message",
-                                style: theme
-                                    .extension<TextStyleThemeExtension>()
-                                    ?.medium12,
-                              )
-                            ],
+              Positioned(
+                top: 30,
+                right: 20,
+                child: CommonElevatedButton(
+                  shadow: true,
+                  label: "Explore Now",
+                  width: 100,
+                  height: 42,
+                  labelTStyle: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 15),
+                child: Row(
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                              color: const Color(0xffE6E6E6),
+                              borderRadius: BorderRadius.circular(8)),
+                          height: 30,
+                          width: 120,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Row(
+                              children: [
+                                Image.asset(
+                                  "assets/svg/image 2866-4.png",
+                                  height: 20,
+                                  width: 20,
+                                ),
+                                Text(
+                                  "Divine Message",
+                                  style: theme
+                                      .extension<TextStyleThemeExtension>()
+                                      ?.medium12,
+                                )
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width / 2,
-                        child: Text(
-                          'Tap to uncover your divine message',
-                          style: theme
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium18,
+                        const SizedBox(
+                          height: 10,
                         ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            )
-          ],
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width / 2,
+                          child: Text(
+                            'Tap to uncover your divine message',
+                            style: theme
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium18,
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

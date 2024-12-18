@@ -28,8 +28,9 @@ class Routes {
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
   static const memoryGameLevelScreen = '/memoryGameLevelScreen';
-  static const mediaLandingPage = '/mediaLandingPage';
   static const categoryVideo = '/categoryVideo';
+  static const mediaLandingPage = '/mediaLandingPage';
+  static const profileLandingPage = '/profileLandingPage';
   static const musicLandingPage = '/musicLandingPage';
   static const musicListPage = '/musicListPage';
   static const createPlayList = '/createPlayList';
@@ -38,7 +39,7 @@ class Routes {
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
   static const aboutBookScreen = '/aboutBookScreen';
-  static const ChapterListScreen = '/ChapterListScreen';
+  static const chapterListScreen = '/chapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
   static const donationListScreen = '/donationListScreen';
@@ -58,4 +59,26 @@ class Routes {
   static const myCartScreen = '/MyCartScreen';
 static const AddAddressScreen = '/AddAddressScreen';
 
+  static const exploreTemple = '/exploreTemple';
+  static const helpCenterScreen = '/helpCenterScreen';
+  static const raisedIssueScreen = '/raisedIssueScreen';
+  static const orderRelatedIssues = '/orderRelatedIssues';
+  static const reportIssueScreen = '/reportIssueScreen';
+  static const communityLandingPage = '/communityLandingPage';
+  static const communityDetailsScreen = '/communityDetailsScreen';
+  static const communityInfo = '/communityInfo';
+  static const profileScreen = '/profileScreen';
+  static const globalSearchScreen = '/globalSearchScreen';
+  static const notificationAllPage = '/NotificationAll';
+  static const accountSettingsScreen = '/accountSettingsScreen';
+  static const notificationSettingsScreen = '/notificationScreen';
+  static const addressSettingsScreen = '/addressSettingsScreen';
+  static const mudrasReportScreen = '/mudrasReportScreen';
+  static const editProfileScreen = '/editProfileScreen';
+  static const myOrdersScreen = '/myOrdersScreen';
+  static const followReport = '/followReport';
+  static const addAddressScreen = '/addAddressScreen';
+  static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
+  static const newDetailsScreen = '/newDetailsScreen';
+  static const sevaCheckout = '/sevaCheckout';
 }

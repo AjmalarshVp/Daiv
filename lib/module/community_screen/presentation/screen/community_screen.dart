@@ -1,10 +1,13 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CommunityChannel {
   final String title;
@@ -351,7 +354,9 @@ class ExploreChannelWidget extends StatelessWidget {
             Color(0xffCD9738)
           ]),
           child: const Text('Join', style: TextStyle(fontSize: 16)),
-          onPressed: () {},
+          onPressed: () {
+            context.push(Routes.communityDetailsScreen);
+          },
         ),
       ),
 
