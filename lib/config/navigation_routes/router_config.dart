@@ -49,6 +49,7 @@ import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/edit_reel_screen_args.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/my_reels_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
@@ -74,7 +75,6 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-import 'package:video_player/video_player.dart';
 
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
@@ -229,7 +229,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.myReelsScreen,
-      builder: (context, state) => const MyReelsScreen(),
+      builder: (context, state) => MyReelsScreen(
+        args: state.extra as MyReelsScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.musicListPage,

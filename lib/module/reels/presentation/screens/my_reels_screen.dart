@@ -1,6 +1,4 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -11,8 +9,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'arguments/my_reels_screen_args.dart';
+
 class MyReelsScreen extends StatefulWidget {
-  const MyReelsScreen({super.key});
+  const MyReelsScreen({super.key, required this.args});
+
+  final MyReelsScreenArgs args;
 
   @override
   State<MyReelsScreen> createState() => _MyReelsScreenState();
@@ -23,20 +25,20 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       appBar: CustomAppBar(
         title: 'Shan',
         titleStyle: style.bold18?.copyWith(
           color: Colors.white,
         ),
-        leadingWidget: Icon(
+        leadingWidget: const Icon(
           CupertinoIcons.back,
           color: Colors.white,
         ),
       ),
       body: PageView.builder(
-        itemCount: 5,
+        itemCount: widget.args.data.content.length,
+        controller: PageController(initialPage: widget.args.pageNumber),
         scrollDirection: Axis.vertical,
         itemBuilder: (ctx, idx) => Stack(
           children: [
@@ -62,17 +64,17 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                           children: [
                             Row(
                               children: [
-                                CircleAvatar(
+                                const CircleAvatar(
                                   backgroundImage: NetworkImage(
                                     'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
                                   ),
                                   radius: 18,
                                 ),
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    const Text(
                                       'Akira Malav',
                                       style: TextStyle(
                                         color: Colors.white,
@@ -99,8 +101,8 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 10),
-                            Text(
+                            const SizedBox(height: 10),
+                            const Text(
                               'Ganeshaya namaha',
                               style: TextStyle(color: Colors.white),
                             ),
@@ -111,7 +113,7 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                       Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Column(
+                          const Column(
                             children: [
                               Icon(Icons.favorite, color: Colors.red, size: 32),
                               SizedBox(height: 4),
@@ -122,7 +124,7 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                             ],
                           ),
                           20.hGap,
-                          Icon(
+                          const Icon(
                             Icons.share_outlined,
                             color: Colors.white,
                             size: 32,
@@ -220,7 +222,7 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                                 ),
                               );
                             },
-                            child: Icon(
+                            child: const Icon(
                               Icons.more_horiz,
                               size: 28,
                               color: Colors.white,
@@ -232,7 +234,7 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                     ],
                   ),
                   10.hGap,
-                  Row(
+                  const Row(
                     children: [
                       Expanded(
                         child: LinearProgressIndicator(

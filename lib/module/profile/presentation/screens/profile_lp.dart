@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/my_reels_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -195,7 +196,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                         )
                                       : MyPost(
                                           onPressed: () {
-                                            context.push(Routes.myReelsScreen);
+                                            context.push(Routes.myReelsScreen,
+                                                extra: MyReelsScreenArgs(
+                                                    pageNumber: idx + 1,
+                                                    data: state.data));
                                           },
                                           reelUrl: state.data.content[idx]
                                               .reelsVideo.filePath,
