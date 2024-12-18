@@ -1,10 +1,13 @@
-
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class SevaListScreen extends StatefulWidget {
   const SevaListScreen({super.key});
@@ -53,8 +56,9 @@ class SevaListScreenState extends State<SevaListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Select Seva',),
-
+      appBar: CustomAppBar(
+        title: 'Select Seva',
+      ),
       body: Column(
         children: [
           SearchWidget(
@@ -63,7 +67,6 @@ class SevaListScreenState extends State<SevaListScreen> {
               _filterSevas();
             },
           ),
-
           Expanded(
             child: ListView.builder(
               itemCount: filteredSevaList.length,
@@ -74,9 +77,20 @@ class SevaListScreenState extends State<SevaListScreen> {
           ),
           Padding(
             padding: EdgeInsets.all(16.0),
-            child: CommonElevatedButton(label: 'Apply'),
+            child: CommonElevatedButton(
+              label: 'Apply',
+              onPressed: () {
+                context.push(
+                  Routes.exploreTemple,
+                  extra: SevaArgs(
+                    filterValue: [
+                      'Seva',
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-
         ],
       ),
     );

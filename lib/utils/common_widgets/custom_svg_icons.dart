@@ -222,5 +222,6 @@ class SvgIcons {
   static String cutIcon = "assets/svg/cut_icon.svg";
   static String upwardArrow = "assets/svg/upwardArrow.svg";
   static String box = "assets/svg/box.svg";
+  static String coin = "assets/svg/coin_icon.svg";
 
 }
