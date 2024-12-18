@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-class MyPost extends StatefulWidget {
+class MyPost extends StatelessWidget {
   final VoidCallback onPressed;
   final String reelUrl;
 
@@ -12,31 +12,11 @@ class MyPost extends StatefulWidget {
   });
 
   @override
-  State<MyPost> createState() => _MyPostState();
-}
-
-class _MyPostState extends State<MyPost> {
-  late VideoPlayerController _controller;
-
-  final ValueNotifier<bool> status = ValueNotifier(false);
-
-  getThumbnail() async {
-    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl))
-      ..initialize().then((_) {
-        status.value = true;
-      });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    getThumbnail();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    VideoPlayerController controller =
+        VideoPlayerController.networkUrl(Uri.parse(reelUrl))..initialize();
     return GestureDetector(
-      onTap: widget.onPressed,
+      onTap: onPressed,
       child: Container(
         margin: const EdgeInsets.all(4),
         width: 100,
@@ -45,22 +25,10 @@ class _MyPostState extends State<MyPost> {
           color: Colors.grey[350],
           borderRadius: BorderRadius.circular(15),
         ),
-        child: ValueListenableBuilder(
-            valueListenable: status,
-            builder: (context, value, _) {
-              if (value) {
-                return ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
-                    child: VideoPlayer(_controller));
-              } else {
-                return Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey[350],
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                );
-              }
-            }),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(15),
+          child: VideoPlayer(controller),
+        ),
       ),
     );
   }

@@ -155,7 +155,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                               if (state is Reels) {
                                 return GridView.builder(
                                   shrinkWrap: true,
-                                  itemCount: 10,
+                                  itemCount: state.data.content.length,
                                   gridDelegate:
                                       const SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 3,
@@ -194,8 +194,11 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                           ),
                                         )
                                       : MyPost(
-                                          onPressed: () {},
-                                          reelUrl: AssetsPath.sha1,
+                                          onPressed: () {
+                                            context.push(Routes.myReelsScreen);
+                                          },
+                                          reelUrl: state.data.content[idx]
+                                              .reelsVideo.filePath,
                                         ),
                                 );
                               } else {
