@@ -126,6 +126,7 @@ class AssetsPath {
   static const homeProductImage2 = "assets/png/home_product_image2.png";
   static const saraswati = "assets/png/saraswati.png";
   static const festival = "assets/png/festival.png";
+  static const instrument = "assets/png/instrument.png";
 
 }
 

@@ -47,7 +47,7 @@ final List<Map<String, dynamic>> categories = [
   {'imagepath': AssetsPath.kit, 'text': 'Samagri'},
   {'imagepath': AssetsPath.idols, 'text': 'Pujari'},
   {'imagepath': AssetsPath.kit, 'text': 'Idols & Decor'},
-  {'imagepath': AssetsPath.idols, 'text': 'Accesories & Others'},
+  {'imagepath': AssetsPath.instrument, 'text': 'Accesories & Others'},
 ];
 
 class _MainCategoriesScreenState extends State<MainCategoriesScreen> {
