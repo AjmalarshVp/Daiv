@@ -15,4 +15,10 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
+  static const getAllVideoCategory = "video/category";
+  static const getAllTrendingVideo = "video/trending-videos";
+  static const postRecent = "video/recentlyPlayed";
+  static const putFavVideo = "video/favourite";
+  static const getRecentlyPlayed = "video/recentlyPlayed";
+  static String getCategoryVideos(String id) => "video/$id/category";
 }

@@ -61,6 +61,7 @@ class Routes {
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
   static const profileScreen = '/profileScreen';
+  static const globalSearchScreen = '/globalSearchScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';
   static const notificationSettingsScreen = '/notificationScreen';
@@ -71,4 +72,6 @@ class Routes {
   static const followReport = '/followReport';
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
+  static const newDetailsScreen = '/newDetailsScreen';
+  static const sevaCheckout = '/sevaCheckout';
 }
