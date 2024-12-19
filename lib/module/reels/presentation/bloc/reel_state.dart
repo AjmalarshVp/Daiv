@@ -14,6 +14,9 @@ class ReelAdded extends ReelState {}
 class Reels extends ReelState {
   Reels({required this.data});
   final ReelsModel data;
+
+  @override
+  List<Object> get props => [data.content.length];
 }
 
 class Error extends ReelState {

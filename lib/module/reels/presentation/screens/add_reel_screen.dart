@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -14,7 +15,9 @@ import 'package:video_player/video_player.dart';
 import 'arguments/edit_reel_screen_args.dart';
 
 class AddReelScreen extends StatefulWidget {
-  const AddReelScreen({super.key});
+  const AddReelScreen({super.key, required this.args});
+
+  final AddReelScreenArgs args;
 
   @override
   AddReelScreenState createState() => AddReelScreenState();
@@ -40,7 +43,7 @@ class AddReelScreenState extends State<AddReelScreen> {
     final firstCamera = cameras.first;
     _controller = CameraController(
       firstCamera,
-      ResolutionPreset.high,
+      ResolutionPreset.medium,
     );
     await _controller.initialize();
 
@@ -197,9 +200,10 @@ class AddReelScreenState extends State<AddReelScreen> {
                               context.push(
                                 Routes.editReelScreen,
                                 extra: EditReelScreenArgs(
-                                    recordedFile: reel!,
+                                    recordedFile: reel,
                                     videoPlayerController:
-                                        _videoPlayerController!),
+                                        _videoPlayerController!,
+                                    reelBlocCtx: widget.args.reelBlocCtx),
                               );
                             }
                           }

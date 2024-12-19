@@ -48,6 +48,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/edit_reel_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/my_reels_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
@@ -226,7 +227,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.addReelScreen,
-      builder: (context, state) => const AddReelScreen(),
+      builder: (context, state) => AddReelScreen(
+        args: state.extra as AddReelScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.editReelScreen,
