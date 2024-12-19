@@ -1,3 +1,4 @@
+import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -6,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/dailymix_model.dart';
 
 class DailyMixWidget extends StatefulWidget {
-  final List<DailyMixModel> mixes;
+  final List<SongResponseList> mixes;
 
   const DailyMixWidget({Key? key, required this.mixes}) : super(key: key);
 
@@ -23,7 +24,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
         GestureDetector(
           onTap: () {
             context.push(Routes.musicListPage,
-                extra: MusicListArgs(appBarName: "Daily Mix"));
+                extra: MusicListArgs(appBarName: "Daily Mix", songs: []));
           },
           child: CommonSeeMoreListTile(
             txt: 'Daily Mix',
@@ -39,7 +40,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
     );
   }
 
-  Widget _buildMixContainer(DailyMixModel mix) {
+  Widget _buildMixContainer(SongResponseList mix) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8.0),
       padding: const EdgeInsets.all(12.0),
@@ -58,7 +59,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
       child: Row(
         children: [
           Image.asset(
-            mix.image,
+            mix.songImage?.filePath ?? "",
             width: 40,
             height: 40,
             fit: BoxFit.cover,
@@ -68,7 +69,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                mix.text,
+                mix.songName ?? "",
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -76,7 +77,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
                 ),
               ),
               Text(
-                mix.artist,
+                mix.singerName ?? "",
                 style: const TextStyle(
                   fontSize: 12,
                   color: Colors.grey,

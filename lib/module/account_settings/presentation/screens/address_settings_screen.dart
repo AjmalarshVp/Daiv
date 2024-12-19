@@ -1,3 +1,4 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/account_settings/data/address_model.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
@@ -5,8 +6,10 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AddressSettingsScreen extends StatefulWidget {
   const AddressSettingsScreen({super.key});
@@ -54,22 +57,25 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
               padding: EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  Container(
-                    width: double.maxFinite,
-                    padding: EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(
-                        color: theme.disabledColor,
+                  GestureDetector(
+                    onTap: ()=> context.push(Routes.addAddressScreen),
+                    child: Container(
+                      width: double.maxFinite,
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: theme.disabledColor,
+                        ),
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      children: [
-                        Text('Add New Address'),
-                        5.wGap,
-                        Icon(Icons.add, color: theme.disabledColor),
-                      ],
+                      child: Row(
+                        children: [
+                          Text('Add New Address'),
+                          5.wGap,
+                          Icon(Icons.add, color: theme.disabledColor),
+                        ],
+                      ),
                     ),
                   ),
                   15.hGap,

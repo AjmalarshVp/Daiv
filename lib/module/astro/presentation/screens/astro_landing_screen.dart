@@ -1,3 +1,4 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
@@ -7,9 +8,11 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class AstroLandingScreen extends StatefulWidget {
@@ -268,26 +271,29 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         ],
                                       ),
                                       10.hGap,
-                                      Container(
-                                        alignment: Alignment.center,
-                                        width: double.maxFinite,
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.14),
-                                                blurRadius: 2,
-                                                spreadRadius: 2,
-                                                offset: const Offset(1, 3),
-                                              ),
-                                            ]),
-                                        padding: const EdgeInsets.all(15),
-                                        child: Text(
-                                          'View Details',
-                                          style: style.bold14,
+                                      GestureDetector(
+                                        onTap: () => context.push(Routes.astroDetailsScreen),
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          width: double.maxFinite,
+                                          decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 2,
+                                                  spreadRadius: 2,
+                                                  offset: const Offset(1, 3),
+                                                ),
+                                              ]),
+                                          padding: const EdgeInsets.all(15),
+                                          child: Text(
+                                            'View Details',
+                                            style: style.bold14,
+                                          ),
                                         ),
                                       ),
                                       10.hGap,
