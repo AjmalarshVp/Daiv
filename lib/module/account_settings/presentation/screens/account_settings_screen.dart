@@ -54,7 +54,9 @@ class AccountSettingsScreen extends StatelessWidget {
                   SettingWidget(
                     theme: theme,
                     style: style,
-                    onTap: () {},
+                    onTap: () {
+                      context.push(Routes.deleteAccLandingScreen);
+                    },
                     title: 'Delete Account',
                   ),
                   20.hGap,

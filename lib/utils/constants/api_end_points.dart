@@ -36,4 +36,8 @@ class ApiEndPoints {
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
   static String getCategoryVideos(String id) => "video/$id/category";
+  static const getBookCategories = "books/categories";
+  static const getBookPreviewById = "books/category";
+  static const getAboutBook = "books/";
+  static const getBookContent = "books/chapters/";
 }

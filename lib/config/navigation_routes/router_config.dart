@@ -2,6 +2,7 @@ import 'package:daiv/module/account_settings/presentation/screens/account_settin
 import 'package:daiv/module/account_settings/presentation/screens/add_new_address_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
+import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
@@ -9,12 +10,16 @@ import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
+import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
@@ -57,6 +62,7 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -79,6 +85,13 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
+import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
+import '../../module/seva/presentation/screens/donation_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
@@ -93,6 +106,7 @@ import '../../module/store_module/presentation/screen/arguments/product_details_
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/write_review_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -258,8 +272,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.aboutBookScreen,
-      builder: (context, state) =>
-          AboutBookScreen(args: state.extra as AboutBookScreenArgs),
+      builder: (context, state) => AboutBookScreen(
+        book: state.extra as BooksResponse,
+      ),
     ),
     GoRoute(
       path: Routes.bookReadScreen,
@@ -267,8 +282,15 @@ final router = GoRouter(
           BookReadScreen(args: state.extra as BookReadScreenArgs),
     ),
     GoRoute(
+      path: Routes.booksListScreen,
+      builder: (context, state) =>
+          BooksListScreen(args: state.extra as BooksListScreenArgs),
+    ),
+    GoRoute(
       path: Routes.chapterListScreen,
-      builder: (context, state) => const ChapterListScreen(),
+      builder: (context, state) => ChapterListScreen(
+        args: state.extra as ChapterScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.sevaListScreen,
@@ -417,6 +439,18 @@ final router = GoRouter(
       builder: (context, state) => AddNewAddressScreen(),
     ),
     GoRoute(
+      path: Routes.notificationAllPage,
+      builder: (context, state) => NotificationAll(),
+    ),
+    GoRoute(
+      path: Routes.deleteAccLandingScreen,
+      builder: (context, state) => DeleteAccountScreen(),
+    ),
+    GoRoute(
+      path: Routes.donationCertificateScreen,
+      builder: (context, state) => DonationsCertificateScreen(),
+    ),
+    GoRoute(
       path: Routes.sevaSeeMoreScreen,
       builder: (context, state) => SevaSeeMoreScreen(),
     ),
@@ -432,10 +466,11 @@ final router = GoRouter(
       path: Routes.playListSongs,
       builder: (context, state) => PlayListMusicScreen(
         args: state.extra as PlaySongsListArgs,
-      ),),
-        GoRoute(
+      ),
+    ),
+    GoRoute(
       path: Routes.globalSearchScreen,
-      builder: (context, state) => const GlobalSearchScreen(),
+      builder: (context, state) => GlobalSearchScreen(),
     ),
   ],
 );
