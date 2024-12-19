@@ -16,4 +16,16 @@ class AddReel extends ReelEvent {
   });
 }
 
+class GetMyReels extends ReelEvent {
+  GetMyReels({this.isMyProfile = false});
+
+  final bool isMyProfile;
+}
+
 class GetReels extends ReelEvent {}
+
+class DeleteReel extends ReelEvent {
+  DeleteReel({required this.id});
+
+  final int id;
+}

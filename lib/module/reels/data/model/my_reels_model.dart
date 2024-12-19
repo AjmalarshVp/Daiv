@@ -1,8 +1,8 @@
-class ReelsModel {
+class MyReelsModel {
   final int totalElements;
   final int totalPages;
   final int size;
-  final List<Content> content;
+  final List<MyReelContent> content;
   final int number;
   final Sort sort;
   final int numberOfElements;
@@ -11,7 +11,7 @@ class ReelsModel {
   final bool last;
   final bool empty;
 
-  ReelsModel({
+  MyReelsModel({
     required this.totalElements,
     required this.totalPages,
     required this.size,
@@ -25,12 +25,12 @@ class ReelsModel {
     required this.empty,
   });
 
-  factory ReelsModel.fromJson(Map<String, dynamic> json) => ReelsModel(
+  factory MyReelsModel.fromJson(Map<String, dynamic> json) => MyReelsModel(
         totalElements: json["totalElements"],
         totalPages: json["totalPages"],
         size: json["size"],
-        content:
-            List<Content>.from(json["content"].map((x) => Content.fromJson(x))),
+        content: List<MyReelContent>.from(
+            json["content"].map((x) => MyReelContent.fromJson(x))),
         number: json["number"],
         sort: Sort.fromJson(json["sort"]),
         numberOfElements: json["numberOfElements"],
@@ -41,32 +41,39 @@ class ReelsModel {
       );
 }
 
-class Content {
+class MyReelContent {
   final int id;
   final String description;
-  final ReelsVideo reelsVideo;
+  final MyReelsVideo reelsVideo;
+  final String fullName;
+  final String profilePicturePath;
 
-  Content({
+  MyReelContent({
     required this.id,
     required this.description,
     required this.reelsVideo,
+    required this.fullName,
+    required this.profilePicturePath,
   });
 
-  factory Content.fromJson(Map<String, dynamic> json) => Content(
+  factory MyReelContent.fromJson(Map<String, dynamic> json) => MyReelContent(
         id: json["id"],
         description: json["description"],
-        reelsVideo: ReelsVideo.fromJson(json["reelsVideo"]),
+        reelsVideo: MyReelsVideo.fromJson(json["reelsVideo"]),
+        fullName: json["fullName"],
+        profilePicturePath: json["profilePicturePath"] ??
+            'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
       );
 }
 
-class ReelsVideo {
+class MyReelsVideo {
   final String filePath;
 
-  ReelsVideo({
+  MyReelsVideo({
     required this.filePath,
   });
 
-  factory ReelsVideo.fromJson(Map<String, dynamic> json) => ReelsVideo(
+  factory MyReelsVideo.fromJson(Map<String, dynamic> json) => MyReelsVideo(
         filePath: json["filePath"],
       );
 }

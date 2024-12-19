@@ -11,7 +11,7 @@ import 'custom_text_widget.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool leading;
-  final List<Widget>? action;  // Corrected here
+  final List<Widget>? action; // Corrected here
   final bool centerTitle;
   void Function()? onBackPressed;
   final Color? backGroundColor;
@@ -22,12 +22,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool? leadingExpand;
   final PreferredSizeWidget? bottom;
   final TextStyle? titleStyle;
+  final Brightness? statusBarBrightness;
+  final Color? statusBarColor;
+  final Brightness? statusBarIconBrightness;
 
   CustomAppBar({
     super.key,
     required this.title,
     this.leading = true,
-    this.action,  // Corrected here
+    this.action, // Corrected here
     this.onBackPressed,
     this.centerTitle = false,
     this.leadingWidget,
@@ -38,6 +41,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingExpand = false,
     this.bottom,
     this.titleStyle,
+    this.statusBarBrightness,
+    this.statusBarColor,
+    this.statusBarIconBrightness,
   });
 
   @override
@@ -48,16 +54,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: leadingWidget ??
           (leading
               ? IconButton(
-            onPressed: onBackPressed ??
-                    () {
-                  context.pop();
-                },
-            icon: const Icon(
-              CupertinoIcons.back,
-              size: 25,
-              color: Colors.black,
-            ),
-          )
+                  onPressed: onBackPressed ??
+                      () {
+                        context.pop();
+                      },
+                  icon: const Icon(
+                    CupertinoIcons.back,
+                    size: 25,
+                    color: Colors.black,
+                  ),
+                )
               : null),
       backgroundColor: backGroundColor ?? Colors.transparent,
       elevation: 0,
@@ -69,20 +75,20 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         tStyle: titleStyle != null
             ? titleStyle!
             : centerTitle
-            ? Theme.of(context)
-            .extension<TextStyleThemeExtension>()!
-            .regular18!
-            .copyWith(color: Colors.black)
-            : Theme.of(context)
-            .extension<TextStyleThemeExtension>()!
-            .regular18!
-            .copyWith(color: Colors.black),
+                ? Theme.of(context)
+                    .extension<TextStyleThemeExtension>()!
+                    .regular18!
+                    .copyWith(color: Colors.black)
+                : Theme.of(context)
+                    .extension<TextStyleThemeExtension>()!
+                    .regular18!
+                    .copyWith(color: Colors.black),
       ),
-      actions: action,  // Corrected here
-      systemOverlayStyle: const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarBrightness: Brightness.light,
-          statusBarIconBrightness: Brightness.dark),
+      actions: action, // Corrected here
+      systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: statusBarColor ?? Colors.transparent,
+          statusBarBrightness: statusBarBrightness ?? Brightness.light,
+          statusBarIconBrightness: statusBarIconBrightness ?? Brightness.dark),
       bottom: bottom,
     );
   }

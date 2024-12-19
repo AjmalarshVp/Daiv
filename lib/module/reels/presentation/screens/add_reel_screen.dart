@@ -43,7 +43,7 @@ class AddReelScreenState extends State<AddReelScreen> {
     final firstCamera = cameras.first;
     _controller = CameraController(
       firstCamera,
-      ResolutionPreset.medium,
+      ResolutionPreset.max,
     );
     await _controller.initialize();
 

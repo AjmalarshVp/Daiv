@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-class MyPost extends StatelessWidget {
+class MyPost extends StatefulWidget {
   final VoidCallback onPressed;
   final String reelUrl;
 
@@ -12,11 +12,42 @@ class MyPost extends StatelessWidget {
   });
 
   @override
+  State<MyPost> createState() => _MyPostState();
+}
+
+class _MyPostState extends State<MyPost> {
+  late VideoPlayerController controller;
+
+  final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl))
+      ..initialize();
+
+    controller.play();
+
+    controller.addListener(() {
+      if (controller.value.isInitialized) {
+        isInitialised.value = true;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.pause();
+    controller.dispose();
+    isInitialised.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    VideoPlayerController controller =
-        VideoPlayerController.networkUrl(Uri.parse(reelUrl))..initialize();
     return GestureDetector(
-      onTap: onPressed,
+      onTap: widget.onPressed,
       child: Container(
         margin: const EdgeInsets.all(4),
         width: 100,
@@ -27,7 +58,18 @@ class MyPost extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(15),
-          child: VideoPlayer(controller),
+          child: AspectRatio(
+            aspectRatio: controller.value.aspectRatio,
+            child: ValueListenableBuilder<bool>(
+                valueListenable: isInitialised,
+                builder: (context, value, _) {
+                  if (value) {
+                    return VideoPlayer(controller);
+                  } else {
+                    return const SizedBox();
+                  }
+                }),
+          ),
         ),
       ),
     );

@@ -28,7 +28,8 @@ class ProfileLandingPage extends StatefulWidget {
 }
 
 class _ProfileLandingPageState extends State<ProfileLandingPage> {
-  final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())..add(GetReels());
+  final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())
+    ..add(GetMyReels(isMyProfile: true));
 
   @override
   void initState() {
@@ -160,7 +161,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                             create: (_) => reelBloc,
                             child: BlocBuilder<ReelBloc, ReelState>(
                                 builder: (context, state) {
-                              if (state is Reels) {
+                              if (state is MyReels) {
                                 if (state.data.content.isEmpty) {
                                   return GridView.builder(
                                     shrinkWrap: true,
@@ -253,8 +254,8 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                           onPressed: () {
                                             context.push(Routes.myReelsScreen,
                                                 extra: MyReelsScreenArgs(
-                                                    pageNumber: idx + 1,
-                                                    data: state.data));
+                                                    reelId: state
+                                                        .data.content[idx].id));
                                           },
                                           reelUrl: state.data.content[idx]
                                               .reelsVideo.filePath,

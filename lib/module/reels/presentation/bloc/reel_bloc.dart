@@ -1,7 +1,8 @@
 import 'package:camera/camera.dart';
 import 'package:daiv/core/network/network_response_model.dart';
-import 'package:daiv/module/reels/data/model/add_reel.dart';
-import 'package:daiv/module/reels/data/model/reels.dart';
+import 'package:daiv/module/reels/data/model/add_reel_model.dart';
+import 'package:daiv/module/reels/data/model/my_reels_model.dart';
+import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +15,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
 
   ReelBloc({required this.reelApi}) : super(EmptyState()) {
     on<AddReel>(_addReel);
+    on<GetMyReels>(_getMyReels);
     on<GetReels>(_getReels);
   }
 
@@ -33,6 +35,27 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
       } else {
         emit(Error(errorMessage: "Something went wrong."));
       }
+    } on NetworkResponseModel catch (e) {
+      emit(Error(errorMessage: e.message));
+    }
+  }
+
+  _getMyReels(GetMyReels reels, Emitter<ReelState> emit) async {
+    try {
+      MyReelsModel data = await reelApi.getMyReels();
+
+      if (reels.isMyProfile) {
+        data.content.insert(
+            0,
+            MyReelContent(
+                id: 0,
+                description: '',
+                reelsVideo: MyReelsVideo(filePath: ''),
+                fullName: '',
+                profilePicturePath:
+                    '')); // Adding dummy content to show Add Clip Widget at first index
+      }
+      emit(MyReels(data: data));
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
     }

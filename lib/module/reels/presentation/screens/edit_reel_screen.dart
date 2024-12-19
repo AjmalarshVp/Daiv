@@ -95,7 +95,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               CustomSnackBar(context: context, message: "Reel uploaded.")
                   .showSuccess();
               BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
-                  .add(GetReels());
+                  .add(GetMyReels(isMyProfile: true));
               context.pop();
               context.pop();
               context.pop();

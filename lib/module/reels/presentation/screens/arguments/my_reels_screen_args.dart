@@ -1,11 +1,7 @@
-import 'package:daiv/module/reels/data/model/reels.dart';
-
 class MyReelsScreenArgs {
   const MyReelsScreenArgs({
-    required this.pageNumber,
-    required this.data,
+    required this.reelId,
   });
 
-  final int pageNumber;
-  final ReelsModel data;
+  final int reelId;
 }

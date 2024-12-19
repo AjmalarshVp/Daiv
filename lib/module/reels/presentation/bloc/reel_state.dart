@@ -11,12 +11,17 @@ class Uploading extends ReelState {}
 
 class ReelAdded extends ReelState {}
 
-class Reels extends ReelState {
-  Reels({required this.data});
-  final ReelsModel data;
+class MyReels extends ReelState {
+  MyReels({required this.data});
+  final MyReelsModel data;
 
   @override
   List<Object> get props => [data.content.length];
+}
+
+class Reels extends ReelState {
+  Reels({required this.data});
+  final ReelsModel data;
 }
 
 class Error extends ReelState {

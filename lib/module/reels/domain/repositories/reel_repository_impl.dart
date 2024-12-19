@@ -1,7 +1,8 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
-import 'package:daiv/module/reels/data/model/add_reel.dart';
-import 'package:daiv/module/reels/data/model/reels.dart';
+import 'package:daiv/module/reels/data/model/add_reel_model.dart';
+import 'package:daiv/module/reels/data/model/my_reels_model.dart';
+import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 import 'package:dio/dio.dart';
@@ -24,6 +25,17 @@ class ReelApiImpl extends ReelApi {
   }
 
   @override
+  Future<MyReelsModel> getMyReels() async {
+    NetworkResponseModel response =
+        await networkService.get(endpoint: ApiEndPoints.getMyReels);
+
+    if (response.error) {
+      throw response;
+    }
+    return MyReelsModel.fromJson(response.body);
+  }
+
+  @override
   Future<ReelsModel> getReels() async {
     NetworkResponseModel response =
         await networkService.get(endpoint: ApiEndPoints.getReels);
@@ -32,5 +44,16 @@ class ReelApiImpl extends ReelApi {
       throw response;
     }
     return ReelsModel.fromJson(response.body);
+  }
+
+  @override
+  Future<bool> deleteReel(int id) async {
+    NetworkResponseModel response =
+        await networkService.delete(endpoint: ApiEndPoints.deleteReels(id));
+
+    if (response.error) {
+      throw response;
+    }
+    return true;
   }
 }
