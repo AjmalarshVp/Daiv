@@ -1,9 +1,9 @@
-class AboutBookScreenArgs {
-  final String bookName;
-  final String author;
-
-  AboutBookScreenArgs({
-    required this.bookName,
-    required this.author,
-  });
-}
+// class AboutBookScreenArgs {
+//   final String bookName;
+//   final String author;
+//
+//   AboutBookScreenArgs({
+//     required this.bookName,
+//     required this.author,
+//   });
+// }
