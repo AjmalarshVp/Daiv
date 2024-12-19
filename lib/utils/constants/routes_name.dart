@@ -39,6 +39,7 @@ class Routes {
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
   static const aboutBookScreen = '/aboutBookScreen';
+  static const booksListScreen = '/booksListScreen';
   static const chapterListScreen = '/chapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
@@ -52,6 +53,13 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const productDetailScreen = '/productDetailScreen';
+  static const reviewScreen = '/ReviewScreen';
+  static const mainCategoriesScreen = '/MainCategoriesScreen';
+  static const writeReview = '/WriteReview';
+  static const myCartScreen = '/MyCartScreen';
+  static const addNewAddressScreen = '/AddAddressScreen';
+
   static const exploreTemple = '/exploreTemple';
   static const helpCenterScreen = '/helpCenterScreen';
   static const raisedIssueScreen = '/raisedIssueScreen';
@@ -61,6 +69,7 @@ class Routes {
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
   static const profileScreen = '/profileScreen';
+  static const globalSearchScreen = '/globalSearchScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';
   static const notificationSettingsScreen = '/notificationScreen';
@@ -70,4 +79,10 @@ class Routes {
   static const myOrdersScreen = '/myOrdersScreen';
   static const followReport = '/followReport';
   static const addAddressScreen = '/addAddressScreen';
+  static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
+  static const newDetailsScreen = '/newDetailsScreen';
+  static const sevaCheckout = '/sevaCheckout';
+  static const playListSongs = '/playListSongs';
+  static const deleteAccLandingScreen = '/deleteAccLandingScreen';
+  static const donationCertificateScreen = '/donationCertificateScreen';
 }

@@ -52,7 +52,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
               children: [
                 24.hGap,
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CardButton(
                       onPressed: () {
@@ -83,7 +83,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizScreen);
+                    context.push(Routes.quizLandingPage);
                   },
                   height: 70.h,
                   widgets: Row(
@@ -119,7 +119,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   padding:
                       EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                   onPressed: () {},
-                  height: 380.h,
+                  height: 420.h,
                   widgets: Stack(
                     alignment: Alignment.center,
                     children: [

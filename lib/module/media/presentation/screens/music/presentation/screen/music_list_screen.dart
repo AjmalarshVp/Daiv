@@ -75,7 +75,7 @@ class _MusicListScreenState extends State<MusicListScreen> {
       body: ListView.builder(
         itemBuilder: (context, index) => MusicList(
           categoryName: "",
-          musicData: musicData["Katha"]!,
+          musicData: widget.args.songs,
         ),
       ),
     );

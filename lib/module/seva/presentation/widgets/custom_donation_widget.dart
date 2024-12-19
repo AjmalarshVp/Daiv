@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CustomDonationCard extends StatelessWidget {
+class CustomDonationCard extends StatefulWidget {
   final String title;
   final String description;
   final String amount;
@@ -11,6 +11,11 @@ class CustomDonationCard extends StatelessWidget {
     required this.amount,
   });
 
+  @override
+  State<CustomDonationCard> createState() => _CustomDonationCardState();
+}
+
+class _CustomDonationCardState extends State<CustomDonationCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -32,7 +37,7 @@ class CustomDonationCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            widget.title,
             style: TextStyle(
               fontSize: 15.0,
               fontWeight: FontWeight.bold,
@@ -40,7 +45,7 @@ class CustomDonationCard extends StatelessWidget {
           ),
           SizedBox(height: 6.0),
           Text(
-            description,
+            widget.description,
             style: TextStyle(
               fontSize: 13.0,
               color: Colors.grey,
@@ -48,7 +53,7 @@ class CustomDonationCard extends StatelessWidget {
           ),
           SizedBox(height: 6.0),
           Text(
-            amount,
+            widget.amount,
             style: TextStyle(
               fontSize: 13.0,
               fontWeight: FontWeight.bold,
