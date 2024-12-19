@@ -102,11 +102,11 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     try {
       List<SongResponseList> response = await repository.getDailyMix();
 
-      if (response.isNotEmpty) {
+      // if (response.isNotEmpty) {
         emit(DailyMixSongListState(songs: response));
-      } else {
-        emit(DailyMixHideLoadingIndicator());
-      }
+      // } else {
+      //   emit(DailyMixHideLoadingIndicator());
+      // }
     } on NetworkResponseModel {
       emit(DailyMixHideLoadingIndicator());
     }
