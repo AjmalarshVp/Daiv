@@ -77,6 +77,7 @@ import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_sc
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
+import 'package:daiv/module/store_module/presentation/screen/store_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -86,6 +87,9 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
+import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import '../../module/community_screen/presentation/widget/community_bottomsheet.dart';
 
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
@@ -107,7 +111,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
