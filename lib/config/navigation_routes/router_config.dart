@@ -87,7 +87,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => NotificationAll(),
+      builder: (context, state) => AccountSettingsScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
