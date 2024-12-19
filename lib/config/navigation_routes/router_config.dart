@@ -106,6 +106,7 @@ import '../../module/store_module/presentation/screen/arguments/product_details_
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/write_review_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -465,10 +466,11 @@ final router = GoRouter(
       path: Routes.playListSongs,
       builder: (context, state) => PlayListMusicScreen(
         args: state.extra as PlaySongsListArgs,
-      ),),
-        GoRoute(
+      ),
+    ),
+    GoRoute(
       path: Routes.globalSearchScreen,
-      builder: (context, state) => const GlobalSearchScreen(),
+      builder: (context, state) => GlobalSearchScreen(),
     ),
   ],
 );

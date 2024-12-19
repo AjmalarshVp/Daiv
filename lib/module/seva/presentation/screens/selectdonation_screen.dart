@@ -1,9 +1,12 @@
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class DonationListScreen extends StatefulWidget {
   const DonationListScreen({super.key});
@@ -73,7 +76,17 @@ class DonationListScreenState extends State<DonationListScreen> {
           ),
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: CommonElevatedButton(label: 'Apply'),
+            child: CommonElevatedButton(
+              label: 'Apply',
+              onPressed: () {
+                context.push(
+                  Routes.exploreTemple,
+                  extra: SevaArgs(
+                    filterValue: ['Donation'],
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),

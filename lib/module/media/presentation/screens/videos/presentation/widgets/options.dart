@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -55,7 +56,7 @@ class _OptionsState extends State<Options> {
   @override
   void initState() {
     isFav = widget.videoArguments.isFav;
-    _bloc = VideoBloc();
+    _bloc = VideoBloc(VideoRepoImpl());
     // widget.controller.addListener(() {
     //   if (widget.controller.value.isInitialized) {
     //     updateDateDuration.value =

@@ -138,8 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        context.push(Routes.songPlayerScreen,
-                            extra: SongPLayerArguments(index: 0, songs: songs));
+
                       },
                       child: const HomeScreenBannerWidget()),
                   HomeCategoryWidgets(),

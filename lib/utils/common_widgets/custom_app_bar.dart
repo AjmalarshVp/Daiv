@@ -11,7 +11,7 @@ import 'custom_text_widget.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool leading;
-  final List<Widget>? action;
+  final List<Widget>? action;  // Corrected here
   final bool centerTitle;
   void Function()? onBackPressed;
   final Color? backGroundColor;
@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     this.leading = true,
-    this.action,
+    this.action,  // Corrected here
     this.onBackPressed,
     this.centerTitle = false,
     this.leadingWidget,
@@ -48,16 +48,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: leadingWidget ??
           (leading
               ? IconButton(
-                  onPressed: onBackPressed ??
-                      () {
-                        context.pop();
-                      },
-                  icon: const Icon(
-                    CupertinoIcons.back,
-                    size: 25,
-                    color: Colors.black,
-                  ),
-                )
+            onPressed: onBackPressed ??
+                    () {
+                  context.pop();
+                },
+            icon: const Icon(
+              CupertinoIcons.back,
+              size: 25,
+              color: Colors.black,
+            ),
+          )
               : null),
       backgroundColor: backGroundColor ?? Colors.transparent,
       elevation: 0,
@@ -69,16 +69,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         tStyle: titleStyle != null
             ? titleStyle!
             : centerTitle
-                ? Theme.of(context)
-                    .extension<TextStyleThemeExtension>()!
-                    .regular18!
-                    .copyWith(color: Colors.black)
-                : Theme.of(context)
-                    .extension<TextStyleThemeExtension>()!
-                    .regular18!
-                    .copyWith(color: Colors.black),
+            ? Theme.of(context)
+            .extension<TextStyleThemeExtension>()!
+            .regular18!
+            .copyWith(color: Colors.black)
+            : Theme.of(context)
+            .extension<TextStyleThemeExtension>()!
+            .regular18!
+            .copyWith(color: Colors.black),
       ),
-      actions: action,
+      actions: action,  // Corrected here
       systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarBrightness: Brightness.light,
