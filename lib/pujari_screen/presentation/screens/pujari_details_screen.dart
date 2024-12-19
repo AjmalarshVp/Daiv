@@ -1,5 +1,6 @@
 import 'package:daiv/pujari_screen/presentation/widgets/textfield_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
@@ -24,28 +25,30 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final List<String> imageUrls = [
-      'https://asset.gecdesigns.com/img/wallpapers/cute-lord-ganesha-vector-illustration-lord-ganpati-images-happy-ganesh-chaturthi-sr05092407-cover.webp',
-      'https://via.placeholder.com/343x258.png?text=Image+2',
-      'https://via.placeholder.com/343x258.png?text=Image+3',
-      'https://via.placeholder.com/343x258.png?text=Image+3',
+      AssetsPath.details_image1,
+      AssetsPath.details_image1,
+      AssetsPath.details_image1,
+      AssetsPath.details_image1,
     ];
 
-    // Define dynamic dropdown options for the fields
     final List<Map<String, dynamic>> fields = [
       {
         'text': 'Select Religion',
         'hinttext':'Religion',
-        'dropdownItems': ['Hinduism', 'Islam', 'Christianity', 'Sikhism'], // Example dropdown items
+        'dropdownItems': ['Brahman', 'Kshatriya', 'Vaishya', 'Shudra','Dalits'],
+        'headline':'Choose Region',
       },
       {
         'text': 'Select State',
-        'hinttext':'Religion',
-        'dropdownItems': ['Area 1', 'Area 2', 'Area 3', 'Area 4'], // Example dropdown items
+        'hinttext':'State',
+        'dropdownItems': ['Karnataka','Maharashtra', 'Tamil Nadu', 'Kerala', 'Odisha','West Bengal'],
+        'headline':'Choose Region'
       },
       {
-        'text': 'Select Pujari Mode',
-        'hinttext':'Religion',
-        'dropdownItems': ['online','offline'], // Example dropdown items
+        'text': 'Online/Offline',
+        'hinttext':'Online/Offline',
+        'dropdownItems': ['online','offline'],
+        'headline':'Choose Region'
       },
     ];
 
@@ -67,22 +70,29 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                   description:
                   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut',
                 ),
-                SizedBox(height: 20),
-                CalendarFieldWidget(),
+                SizedBox(height: 16),
+                const CalendarTimePickerWidget(),
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: fields.length,
                   itemBuilder: (context, index) {
-                    // For each field, pass dropdown items dynamically
                     return TextfieldWidget(
                       text: fields[index]['text'],
-                      dropdownItems: fields[index]['dropdownItems'], hintText:  fields[index]['hinttext'], // Pass dynamic dropdown items
+                      dropdownItems: fields[index]['dropdownItems'],
+                      hintText: fields[index]['hinttext'],
+                      headline: fields[index]['headline'],
                     );
                   },
                   separatorBuilder: (context, index) {
                     return const SizedBox(height: 4);
                   },
+                ),
+                SizedBox(height: 16.0),
+
+                CommonElevatedButton(
+                  onPressed: () {},
+                  label: 'Select Pujari',
                 ),
               ],
             ),

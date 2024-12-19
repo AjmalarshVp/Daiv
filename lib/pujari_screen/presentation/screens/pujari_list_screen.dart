@@ -19,7 +19,6 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
   @override
   void initState() {
     super.initState();
-    // Set items dynamically based on categoryName
     pujariItems = _getPujariItemsBasedOnCategory(widget.args.categoryName);
   }
 
@@ -74,6 +73,12 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
       ),
       body: SafeArea(
         child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(AssetsPath.bg),
+              fit: BoxFit.cover,
+            ),
+          ),
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(16.0),

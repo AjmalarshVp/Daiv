@@ -173,6 +173,8 @@ class SvgIcons {
   static String view_more = 'assets/svg/view_more.svg';
   static String location = 'assets/svg/location.svg';
   static String downloadicon = 'assets/svg/downloadicon.svg';
+  static String calendar2 = 'assets/svg/calendar2.svg';
+  static String cross = 'assets/svg/cross.svg';
 
 
 

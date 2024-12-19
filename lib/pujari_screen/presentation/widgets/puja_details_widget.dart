@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 
 class PujaDetailsWidget extends StatefulWidget {
@@ -46,26 +46,37 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
         SizedBox(
           height: 258,
           child: PageView.builder(
-            itemCount: widget.imageUrls.length,
+            itemCount: widget.imageUrls.length + 1, // +1 to account for the first image
             onPageChanged: (index) {
               setState(() {
                 _currentIndex = index;
               });
             },
             itemBuilder: (context, index) {
-              return Image.network(
-                widget.imagePath,
-                width: 343,
-                height: 245,
-                fit: BoxFit.cover,
-              );
+              if (index == 0) {
+                // First slide - show imagePath
+                return Image.asset(
+                  widget.imagePath,
+                  width: 343,
+                  height: 245,
+                  fit: BoxFit.contain,
+                );
+              } else {
+                // Subsequent slides - show imageUrls
+                return Image.asset(
+                  widget.imageUrls[index - 1], // Subtract 1 to get the correct index for imageUrls
+                  width: 343,
+                  height: 245,
+                  fit: BoxFit.contain,
+                );
+              }
             },
           ),
         ),
         const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(widget.imageUrls.length, (index) {
+          children: List.generate(widget.imageUrls.length + 1, (index) {
             return AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               margin: const EdgeInsets.symmetric(horizontal: 4.0),
@@ -114,9 +125,9 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                 ],
               ),
               SizedBox(height: 8),
-               Text(
-                    widget.description,
-                style: TextStyle(
+              Text(
+                widget.description,
+                style: const TextStyle(
                   fontSize: 14,
                   fontFamily: 'Manrope',
                   color: Color(0xFF67687C),
@@ -124,7 +135,8 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                 ),
               ),
             ],
-        ),),
+          ),
+        ),
       ],
     );
   }

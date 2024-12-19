@@ -48,7 +48,7 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
       body: Container(
         width: double.infinity,
         height: MediaQuery.of(context).size.height,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(AssetsPath.bg),
             fit: BoxFit.cover,
