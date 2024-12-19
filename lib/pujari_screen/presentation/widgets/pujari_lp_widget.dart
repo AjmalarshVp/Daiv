@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/constants/assets_path.dart';
 import '../../../utils/constants/routes_name.dart';
 import '../arguments/puja_list_args.dart';
 
@@ -11,7 +11,6 @@ class PujariLandingWidget extends StatefulWidget {
   final String secondImage;
   final String firstButtonLabel;
   final String secondButtonLabel;
-
 
   PujariLandingWidget({
     super.key,
@@ -46,9 +45,10 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
               ),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.PujariListLandingScreen,
-                      extra: PoojatypeArgs(categoryName: widget.title,
-                         ));
+                  context.push(Routes.pujariListLandingScreen,
+                      extra: PoojatypeArgs(
+                        categoryName: widget.title,
+                      ));
                 },
                 child: const Text(
                   'See more',
@@ -86,11 +86,13 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distribute space
+                            mainAxisAlignment: MainAxisAlignment
+                                .spaceBetween, // Distribute space
                             children: [
                               Expanded(child: Container()),
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 8.0), // Button padding
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 8.0), // Button padding
                                 child: ElevatedButton(
                                   onPressed: () {
                                     print("${widget.firstButtonLabel} pressed");
@@ -143,22 +145,29 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distribute space
+                            mainAxisAlignment: MainAxisAlignment
+                                .spaceBetween, // Distribute space
                             children: [
-                              Expanded(child: Container()), // Empty container to push the button down
+                              Expanded(
+                                  child:
+                                      Container()), // Empty container to push the button down
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 8.0), // Button padding
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 8.0), // Button padding
                                 child: ElevatedButton(
                                   onPressed: () {
                                     print("${widget.firstButtonLabel} pressed");
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.white, // Button background color
+                                    backgroundColor:
+                                        Colors.white, // Button background color
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12), // Border radius of 12px
+                                      borderRadius: BorderRadius.circular(
+                                          12), // Border radius of 12px
                                     ),
                                     elevation: 34, // Drop shadow
-                                    shadowColor: Colors.black.withOpacity(0.5), // Shadow color with opacity
+                                    shadowColor: Colors.black.withOpacity(
+                                        0.5), // Shadow color with opacity
                                   ),
                                   child: Text(
                                     widget.firstButtonLabel,
@@ -170,7 +179,6 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                                   ),
                                 ),
                               ),
-
                             ],
                           ),
                         ),
