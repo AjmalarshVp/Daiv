@@ -34,11 +34,14 @@ import 'package:daiv/module/language/presentation/screens/splash_language_screen
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_music_screen.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
@@ -238,7 +241,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.createPlayList,
-      builder: (context, state) => const ListOfPlaylistScreen(),
+      builder: (context, state) => ListOfPlaylistScreen(
+        args: state.extra as PlayListArgs,
+      ),
     ),
     GoRoute(
       path: Routes.booksScreen,
@@ -395,6 +400,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaCheckout,
       builder: (context, state) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: Routes.playListSongs,
+      builder: (context, state) => PlayListMusicScreen(
+        args: state.extra as PlaySongsListArgs,
+      ),
     ),
   ],
 );

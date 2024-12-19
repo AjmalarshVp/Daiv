@@ -15,4 +15,19 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
+  static const musicCategory = "song/category/all";
+  static const musicCategoryById = "song/category/songs";
+  static const createPlayList = "song/playlist/create";
+  static const getAllPlayList = "song/all/playlist";
+  static const dailyMixMusic = "song/daily/mix";
+  static const getAllArtist = "singer/all/songs";
+  static const getAllAlbum = "album/all/songs";
+
+  static String addSongToPlayList(int songId, int playListId) {
+    return 'song/playlist/toggle/$songId/$playListId';
+  }
+
+  static String fetchPlayListSongById(int playListId) {
+    return 'song/playlist/$playListId';
+  }
 }
