@@ -124,6 +124,9 @@ class AssetsPath {
   static const homeGameIcon = "assets/png/home_game.png";
   static const homeProductImage = "assets/png/home_product_image.png";
   static const homeProductImage2 = "assets/png/home_product_image2.png";
+  static const saraswati = "assets/png/saraswati.png";
+  static const festival = "assets/png/festival.png";
+  static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
 }
 

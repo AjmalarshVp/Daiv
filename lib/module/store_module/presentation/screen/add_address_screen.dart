@@ -63,6 +63,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
+                              fontFamily: 'Manrope'
                             ),
                           ),
                         ],
@@ -107,6 +108,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
+                          fontFamily: 'Manrope'
                       ),
                     ),
                     Switch(

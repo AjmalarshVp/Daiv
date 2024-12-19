@@ -10,13 +10,14 @@ import '../../../../utils/common_widgets/custom_button.dart';
   final String image;
   final String discountText;
   final String subtitle;
+  final String title;
 
 
   const NewArrival({
   Key? key,
     required this.image,
     required this.discountText,
-    required this.subtitle,
+    required this.subtitle, required this.title,
   }) : super(key: key);
   @override
   _NewArrivalState createState() => _NewArrivalState();
@@ -26,7 +27,7 @@ class _NewArrivalState extends State<NewArrival> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 250,
+      height: 280,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Colors.white,
@@ -81,12 +82,13 @@ class _NewArrivalState extends State<NewArrival> {
                 ],
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Puja Essentials',
+               Text(
+                widget.title,
                 style: TextStyle(
                   fontSize: 24,
                   color: Colors.black,
                   fontWeight: FontWeight.bold,
+                  fontFamily: 'Manrope'
                 ),
               ),
               const SizedBox(height: 8),
@@ -112,13 +114,13 @@ class _NewArrivalState extends State<NewArrival> {
             children: [
               Image.asset(
                   widget.image,
-                height: 120,
+                height: 110,
               ),
               Positioned(
                 right: 60,
                 top: 50,
                 child: Image.asset(
-                  AssetsPath.ganesha,
+                  AssetsPath.ganesha1,
                   height: 94,
                   width: 63,
                 ),
