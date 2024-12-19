@@ -16,4 +16,5 @@ class ApiEndPoints {
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
+  static const getBookContent = "books/chapters/";
 }

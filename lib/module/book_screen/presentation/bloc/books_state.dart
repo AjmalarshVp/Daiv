@@ -53,3 +53,15 @@ final class BookChaptersErrorLoadingState extends BooksState {
 
   BookChaptersErrorLoadingState(this.error);
 }
+
+final class BookContentLoadedState extends BooksState {
+  final BookContentModel bookContent;
+
+  BookContentLoadedState(this.bookContent);
+}
+
+final class ErrorLoadingBookContentState extends BooksState {
+  final String error;
+
+  ErrorLoadingBookContentState(this.error);
+}

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:daiv/module/book_screen/data/about_book_model.dart';
 import 'package:daiv/module/book_screen/data/book_category_model.dart';
 import 'package:daiv/module/book_screen/data/book_chapter_model.dart';
+import 'package:daiv/module/book_screen/data/book_content_model.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/i_book_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,6 +18,7 @@ class BooksBloc extends Bloc<BooksEvent, BooksState> {
     on<GetBookPreviewByIdEvent>(_getBookPreviewByIdEvent);
     on<GetAboutBookEvent>(_getAboutBookEvent);
     on<GetChaptersOfBookEvent>(_getChaptersOfBookEvent);
+    on<GetBookContentEvent>(_getBookContentEvent);
   }
 
   void _getAllBooksCategories(
@@ -72,6 +74,18 @@ class BooksBloc extends Bloc<BooksEvent, BooksState> {
       return emit(BookChaptersLoadedState(res));
     } catch (e) {
       return emit(BookChaptersErrorLoadingState(e.toString()));
+    }
+  }
+
+  void _getBookContentEvent(
+    GetBookContentEvent event,
+    Emitter<BooksState> emit,
+  ) async {
+    try {
+      final res = await _bookRepository.getBookContent(event.id);
+      return emit(BookContentLoadedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingBookContentState(e.toString()));
     }
   }
 }

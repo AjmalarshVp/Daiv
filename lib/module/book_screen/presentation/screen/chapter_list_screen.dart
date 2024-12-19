@@ -1,12 +1,16 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../widgets/chapter_list_widget.dart';
 
@@ -53,31 +57,41 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                           itemCount: data.length,
                           shrinkWrap: true,
                           separatorBuilder: (ctx, idx) => 15.hGap,
-                          itemBuilder: (ctx, idx) => Container(
-                            width: double.maxFinite,
-                            height: 65,
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.grey,
+                          itemBuilder: (ctx, idx) => GestureDetector(
+                            onTap: () => context.push(
+                              Routes.bookReadScreen,
+                              extra: BookReadScreenArgs(
+                                bookName: widget.args.bookName ?? '',
+                                chapter: data[idx],
                               ),
-                              borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
-                                  style: style.bold14,
+                            child: Container(
+                              width: double.maxFinite,
+                              height: 65,
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Colors.grey,
                                 ),
-                                Text(
-                                  data[idx].chapterName ?? '',
-                                  style: style.regular13?.copyWith(
-                                    color: Colors.black,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
+                                    style: style.bold14,
                                   ),
-                                ),
-                              ],
+                                  Text(
+                                    data[idx].chapterName ?? '',
+                                    style: style.regular13?.copyWith(
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
