@@ -24,8 +24,8 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
 
   final List<Map<String, String>> categories = [
     {'image': AssetsPath.kit, 'text': 'Samagri'},
-    {'image': AssetsPath.ganesha, 'text': 'Pujari'},
-    {'image': AssetsPath.idols, 'text': 'Idols & Decor'},
+    {'image': AssetsPath.idols, 'text': 'Pujari'},
+    {'image': AssetsPath.ganesha1, 'text': 'Idols & Decor'},
     {'image': AssetsPath.more, 'text': 'More'},
   ];
 
@@ -154,7 +154,7 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
       'title': 'Ganesha combo kit',
       'subtitle': 'Grace your space with Divine',
       'buttonText': 'Shop Now',
-      'imagePath': AssetsPath.pujabsket,
+      'imagePath': AssetsPath.lordganesha,
     },
     {
       'discountText': 'Get up to 40% off',
@@ -229,6 +229,7 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
+                          fontFamily: 'Manrope',
                         ),
                       ),
                     ],
@@ -288,7 +289,7 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
                         return NewArrival(
                           image: arrival['imagePath']!,
                           discountText: arrival['discountText']!,
-                          subtitle: arrival['subtitle']!,
+                          subtitle: arrival['subtitle']!, title: arrival['title']!,
                         );
                       },
                       options: CarouselOptions(

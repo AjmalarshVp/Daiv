@@ -141,6 +141,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                     'No description available',
                 style: const TextStyle(
                   fontSize: 14,
+                  fontFamily: 'Manrope',
                   color: Color(0xFF67687C),
                 ),
               ),

@@ -175,6 +175,5 @@ class _ProductListWidgetState extends State<ProductListWidget> {
         ],
       ),
     );
-
   }
 }
