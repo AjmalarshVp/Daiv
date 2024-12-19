@@ -52,6 +52,13 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const productDetailScreen = '/productDetailScreen';
+  static const reviewScreen = '/ReviewScreen';
+  static const mainCategoriesScreen = '/MainCategoriesScreen';
+  static const writeReview = '/WriteReview';
+  static const myCartScreen = '/MyCartScreen';
+  static const addNewAddressScreen = '/AddAddressScreen';
+
   static const exploreTemple = '/exploreTemple';
   static const helpCenterScreen = '/helpCenterScreen';
   static const raisedIssueScreen = '/raisedIssueScreen';
@@ -61,6 +68,7 @@ class Routes {
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
   static const profileScreen = '/profileScreen';
+  static const globalSearchScreen = '/globalSearchScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';
   static const notificationSettingsScreen = '/notificationScreen';

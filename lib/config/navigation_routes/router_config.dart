@@ -25,6 +25,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/s
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
 import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
@@ -42,6 +43,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/screen
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_music_screen.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
@@ -64,6 +66,8 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -75,24 +79,27 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../module/book_screen/presentation/screen/book_read_screen.dart';
-import '../../module/book_screen/presentation/screen/chapter_list_screen.dart';
-import '../../module/seva/presentation/screens/checkout_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
 import '../../module/profile/presentation/screens/mudras_report.dart';
 import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
+import '../../module/seva/presentation/screens/checkout_screen.dart';
 import '../../module/seva/presentation/screens/see_more_screen.dart';
+import '../../module/store_module/presentation/screen/Product_detail_screen.dart';
+import '../../module/store_module/presentation/screen/add_address_screen.dart';
+import '../../module/store_module/presentation/screen/arguments/product_details_args.dart';
+import '../../module/store_module/presentation/screen/more_categories_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -212,7 +219,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.categoryVideo,
       builder: (context, state) => CategoryVideo(
-        name: state.extra as String,
+        argument: state.extra as CategoryVideoArgument,
       ),
     ),
     GoRoute(
@@ -328,6 +335,26 @@ final router = GoRouter(
       builder: (context, state) => const ReelsLandingPage(),
     ),
     GoRoute(
+        path: Routes.reelsLandingScreen,
+        builder: (context, state) => ReelsLandingPage()),
+    GoRoute(
+      path: Routes.productDetailScreen,
+      builder: (context, state) =>
+          ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    ),
+    GoRoute(
+        path: Routes.mainCategoriesScreen,
+        builder: (context, state) => MainCategoriesScreen()),
+    GoRoute(
+        path: Routes.reviewScreen, builder: (context, state) => ReviewScreen()),
+    GoRoute(
+        path: Routes.writeReview, builder: (context, state) => WriteReview()),
+    GoRoute(
+        path: Routes.myCartScreen, builder: (context, state) => MyCartScreen()),
+    GoRoute(
+        path: Routes.addAddressScreen,
+        builder: (context, state) => const AddAddressScreen()),
+    GoRoute(
       path: Routes.helpCenterScreen,
       builder: (context, state) => const HelpCenterScreen(),
     ),
@@ -386,7 +413,7 @@ final router = GoRouter(
       builder: (context, state) => FollowReport(type: 'Followers'),
     ),
     GoRoute(
-      path: Routes.addAddressScreen,
+      path: Routes.addNewAddressScreen,
       builder: (context, state) => AddNewAddressScreen(),
     ),
     GoRoute(
@@ -405,7 +432,10 @@ final router = GoRouter(
       path: Routes.playListSongs,
       builder: (context, state) => PlayListMusicScreen(
         args: state.extra as PlaySongsListArgs,
-      ),
+      ),),
+        GoRoute(
+      path: Routes.globalSearchScreen,
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
   ],
 );
