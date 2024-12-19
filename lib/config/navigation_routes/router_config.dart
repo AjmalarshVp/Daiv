@@ -63,7 +63,6 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
@@ -83,6 +82,11 @@ import '../../module/profile/presentation/screens/my_orders.dart';
 import '../../module/profile/presentation/screens/profile_lp.dart';
 import '../../module/seva/presentation/screens/checkout_screen.dart';
 import '../../module/seva/presentation/screens/see_more_screen.dart';
+import '../../pujari_screen/presentation/arguments/puja_details_args.dart';
+import '../../pujari_screen/presentation/arguments/pujari_screen_args.dart';
+import '../../pujari_screen/presentation/screens/pujari_details_screen.dart';
+import '../../pujari_screen/presentation/screens/pujari_list_screen.dart';
+import '../../pujari_screen/presentation/screens/pujari_lp_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -400,5 +404,16 @@ final router = GoRouter(
       path: Routes.globalSearchScreen,
       builder: (context, state) => const GlobalSearchScreen(),
     ),
+    GoRoute(
+        path: Routes.PujaDetailScreen,
+        builder: (context, state) => PujaDetailScreen(
+          args: state.extra as PoojadetailArgs,
+        )),
+    GoRoute(
+        path: Routes.PujariListLandingScreen,
+        builder: (context, state) => PujariListLandingScreen(
+          args: state.extra as PoojatypeArgs,
+        )),
+
   ],
 );

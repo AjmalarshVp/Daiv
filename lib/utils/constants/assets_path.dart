@@ -103,6 +103,16 @@ class AssetsPath {
   static const homeGameIcon = "assets/png/home_game.png";
   static const homeProductImage = "assets/png/home_product_image.png";
   static const homeProductImage2 = "assets/png/home_product_image2.png";
+  static const saraswati = "assets/png/saraswati.png";
+  static const homa = "assets/png/homa.png";
+  static const saraswati2 = "assets/png/saraswati2.png";
+  static const namakaranm = "assets/png/namakaranm.png";
+  static const jatakaranam = "assets/png/jatakaranam.png";
+  static const shradh1 = "assets/png/shradh1.png";
+  static const shradh2 = "assets/png/shradh2.png";
+  static const ganeshahoma = "assets/png/ganeshahoma.png";
+
+
 }
 
 class GifPath {

@@ -13,23 +13,30 @@ final List<Map<String, dynamic>> dynamicList = [
   {
     'title': 'Homa',
     'firstImage': AssetsPath.saraswati,
-    'secondImage': AssetsPath.saraswati,
-    'firstButtonLabel': 'Homa Details',
-    'secondButtonLabel': 'Homa Booking',
+    'secondImage': AssetsPath.saraswati2,
+    'firstButtonLabel': 'Saraswati Homa',
+    'secondButtonLabel': 'Saraswati Homa',
   },
   {
     'title': 'Festival Puja',
-    'firstImage': AssetsPath.festival,
-    'secondImage': AssetsPath.saraswati,
+    'firstImage': AssetsPath.ganeshahoma,
+    'secondImage': AssetsPath.saraswati2,
     'firstButtonLabel': 'Ganesha Puja',
     'secondButtonLabel': 'Saraswati Homa',
   },
   {
     'title': 'Samskara',
-    'firstImage': AssetsPath.saraswati,
-    'secondImage': AssetsPath.saraswati,
-    'firstButtonLabel': 'Samskara Details',
-    'secondButtonLabel': 'Samskara Booking',
+    'firstImage': AssetsPath.namakaranm,
+    'secondImage': AssetsPath.jatakaranam,
+    'firstButtonLabel': 'namakaranam',
+    'secondButtonLabel': 'jatakaranam',
+  },
+  {
+    'title': 'Shradh',
+    'firstImage': AssetsPath.shradh1,
+    'secondImage': AssetsPath.shradh2,
+    'firstButtonLabel': 'Shradh',
+    'secondButtonLabel': 'Shradh',
   },
 ];
 
@@ -40,10 +47,10 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
       appBar: CustomAppBar(title: 'Pujari Landing'),
       body: Container(
         width: double.infinity,
-        height: MediaQuery.of(context).size.height, // Full screen height
+        height: MediaQuery.of(context).size.height,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AssetsPath.bg), // Replace with your image path
+            image: AssetImage(AssetsPath.bg),
             fit: BoxFit.cover,
           ),
         ),
