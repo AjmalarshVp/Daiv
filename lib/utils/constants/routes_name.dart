@@ -72,4 +72,6 @@ class Routes {
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
+  static const meditationLevelScreen = '/meditationLevelScreen';
+
 }
