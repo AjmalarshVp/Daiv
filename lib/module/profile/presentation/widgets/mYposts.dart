@@ -27,8 +27,6 @@ class _MyPostState extends State<MyPost> {
     controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl))
       ..initialize();
 
-    controller.play();
-
     controller.addListener(() {
       if (controller.value.isInitialized) {
         isInitialised.value = true;
