@@ -21,4 +21,8 @@ class ApiEndPoints {
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
   static String getCategoryVideos(String id) => "video/$id/category";
+  static String getGameByID(String id) => "memory/match/level/$id";
+  static String postGameCompleted(String id) =>
+      "memory/match/level/$id/complete";
+  static String getMemoryGameLevel = "memory/match/all/level";
 }

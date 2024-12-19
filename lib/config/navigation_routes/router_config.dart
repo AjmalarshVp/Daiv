@@ -22,9 +22,9 @@ import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
-import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_landing_page.dart';
-import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_level_screen.dart';
-import 'package:daiv/module/games/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_landing_page.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_levels_screen.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_screen.dart';
 import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
@@ -63,7 +63,6 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
@@ -96,7 +95,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -175,8 +174,8 @@ final router = GoRouter(
       builder: (context, state) => const MemoryGameLevelsScreen(),
     ),
     GoRoute(
-      path: Routes.memoryGameLevelScreen,
-      builder: (context, state) => const MemoryGameLevelScreen(),
+      path: Routes.memoryGameScreen,
+      builder: (context, state) => const MemoryGameScreen(),
     ),
     GoRoute(
       path: Routes.quizLandingPage,

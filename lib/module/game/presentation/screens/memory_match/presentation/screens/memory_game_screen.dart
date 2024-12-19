@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
@@ -9,14 +10,14 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
-class MemoryGameLevelScreen extends StatefulWidget {
-  const MemoryGameLevelScreen({super.key});
+class MemoryGameScreen extends StatefulWidget {
+  const MemoryGameScreen({super.key});
 
   @override
-  State<MemoryGameLevelScreen> createState() => _MemoryGameLevelScreenState();
+  State<MemoryGameScreen> createState() => _MemoryGameScreenState();
 }
 
-class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
+class _MemoryGameScreenState extends State<MemoryGameScreen>
     with SingleTickerProviderStateMixin {
   late List<String> _cardData;
   late List<bool> _cardFlipped;
@@ -235,7 +236,8 @@ class _MemoryGameLevelScreenState extends State<MemoryGameLevelScreen>
       ),
       child: _cardFlipped[index]
           ? Text(
-              _cardData[index],
+              _cardData[
+                  index], // here change text to image --------------------------------------------------
               style: const TextStyle(fontSize: 24, color: Colors.black),
             )
           : null,
