@@ -56,6 +56,9 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/edit_reel_screen_args.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/my_reels_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/edit_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
@@ -83,7 +86,6 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-import 'package:video_player/video_player.dart';
 
 import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
@@ -242,17 +244,21 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.addReelScreen,
-      builder: (context, state) => const AddReelScreen(),
+      builder: (context, state) => AddReelScreen(
+        args: state.extra as AddReelScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.editReelScreen,
       builder: (context, state) => EditReelScreen(
-        videoPlayerController: state.extra as VideoPlayerController,
+        args: state.extra as EditReelScreenArgs,
       ),
     ),
     GoRoute(
       path: Routes.myReelsScreen,
-      builder: (context, state) => const MyReelsScreen(),
+      builder: (context, state) => MyReelsScreen(
+        args: state.extra as MyReelsScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.musicListPage,

@@ -15,6 +15,8 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
+  static const addReels = "reels/upload";
+  static const getMyReels = "reels/all";
   static const musicCategory = "song/category/all";
   static const musicCategoryById = "song/category/songs";
   static const createPlayList = "song/playlist/create";
@@ -30,12 +32,15 @@ class ApiEndPoints {
   static String fetchPlayListSongById(int playListId) {
     return 'song/playlist/$playListId';
   }
+
   static const getAllVideoCategory = "video/category";
   static const getAllTrendingVideo = "video/trending-videos";
   static const postRecent = "video/recentlyPlayed";
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
   static String getCategoryVideos(String id) => "video/$id/category";
+  static String deleteReels(int id) => "reels/delete/$id";
+  static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
