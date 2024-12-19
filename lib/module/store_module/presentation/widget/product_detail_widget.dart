@@ -79,7 +79,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                 widget.imagePath,
                 width: 343,
                 height: 245,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
               );
             },
           ),
