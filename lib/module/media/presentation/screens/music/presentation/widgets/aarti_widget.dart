@@ -26,46 +26,13 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
           GestureDetector(
             onTap: () {
               context.push(Routes.musicListPage,
-                  extra: MusicListArgs(appBarName: "Popular Arati"));
+                  extra: MusicListArgs(appBarName: "Popular Arati", songs: []));
             },
             child:  CommonSeeMoreListTile(
               txt: "Popular Arati",
               isSeeMore: false, onTap: () {  },
             ),
           ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-
-          // Row(
-          //   children: [
-          //     Image.asset(
-          //       "assets/png/Group 3.png",
-          //       width: 20,
-          //       height: 20,
-          //       fit: BoxFit.cover,
-          //     ),
-          //     const SizedBox(width: 12),
-          //     const Text(
-          //       "Popular Arati",
-          //       style: TextStyle(
-          //         fontSize: 18,
-          //         fontWeight: FontWeight.bold,
-          //         color: Colors.black87,
-          //       ),
-          //     ),
-          //   ],
-          // ),
-          // const Text(
-          //       "Show More",
-          //       style: TextStyle(
-          //         fontSize: 14,
-          //         color: Colors.brown,
-          //         decoration: TextDecoration.underline,
-          //       ),
-          //     ),
-          //   ],
-          // ),
           const SizedBox(height: 12),
           SizedBox(
             height: 120,

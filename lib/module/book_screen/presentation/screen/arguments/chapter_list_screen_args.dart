@@ -1,11 +1,9 @@
 class ChapterScreenArgs {
-  final String chapterName;
+  final String bookId;
   final String bookName;
 
   ChapterScreenArgs({
-    required this.chapterName,
+    required this.bookId,
     required this.bookName,
-
-
   });
 }

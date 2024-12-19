@@ -97,6 +97,27 @@ class AssetsPath {
   static const tarotNumberCard = "assets/png/tarot_number_card.png";
   static const tarotOpenCard = "assets/png/tarot_open_card.png";
   static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
+  static const accesories = "assets/png/accesories.png";
+  static const ganesha = "assets/png/Ganesha.png";
+  static const samagri = "assets/png/samagri.png";
+  static const idols = "assets/png/idols.png";
+  static const lordganesha = "assets/png/lordganesha.png";
+  static const pujabsket = "assets/png/pujabasket.png";
+  static const coconut = "assets/png/coconut.png";
+  static const kit = "assets/png/kit.png";
+  static const ganesha1 = "assets/png/ganesha.png";
+  static const kalash = "assets/png/kalash.png";
+  static const product = "assets/png/product.png";
+  static const more = "assets/png/more.png";
+  static const diwalikit = "assets/png/diwalikit.png";
+  static const sticks = "assets/png/sticks.png";
+  static const man = 'assets/png/man.png';
+  static const mudra = 'assets/png/mudra.png';
+  static const location = 'assets/png/location.png';
+  static const flag = 'assets/png/flag.png';
+
+  static const cartidol = 'assets/png/cartidol.png';
+
   static const homeBookPrasadam = "assets/png/home_book_prasadam.png";
   static const homePoojaIcon = "assets/png/home_pooja.png";
   static const homeBookPurohit = "assets/png/home_book_purohit.png";
@@ -104,6 +125,10 @@ class AssetsPath {
   static const homeProductImage = "assets/png/home_product_image.png";
   static const homeProductImage2 = "assets/png/home_product_image2.png";
   static const meditation = "assets/png/meditation.png";
+  static const saraswati = "assets/png/saraswati.png";
+  static const festival = "assets/png/festival.png";
+  static const instrument = "assets/png/instrument.png";
+  static const leo = "assets/png/Horoscope_leo";
 }
 
 class GifPath {

@@ -4,8 +4,39 @@ sealed class MusicEvent {
   MusicEvent();
 }
 
-class CreateUserPlaylist extends MusicEvent {
-  CreateUserPlaylist({required this.playlistName});
+class FetchMusicCategory extends MusicEvent {}
 
-  final String playlistName;
+class FetchMusicCategoryById extends MusicEvent {
+  final int id;
+
+  FetchMusicCategoryById({required this.id});
+}
+
+class CreatePlaylist extends MusicEvent {
+  final String name;
+
+  CreatePlaylist({required this.name});
+}
+
+class GetUserAllPlayList extends MusicEvent {}
+
+class GetDailyMixSong extends MusicEvent {}
+
+class GetAlbumSongs extends MusicEvent {}
+
+class GetArtist extends MusicEvent {}
+
+class AddSongToPlayList extends MusicEvent {
+  final int songId;
+  final int playListId;
+
+  AddSongToPlayList({required this.playListId, required this.songId});
+}
+
+class FetchPlayListSongById extends MusicEvent {
+  final int playListId;
+
+  FetchPlayListSongById({
+    required this.playListId,
+  });
 }
