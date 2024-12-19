@@ -108,10 +108,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const LeaveChannelBottomSheet(),),
-      GoRoute(
-      path: Routes.store_screen,
-      builder: (context, state) => StoreLandingScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
