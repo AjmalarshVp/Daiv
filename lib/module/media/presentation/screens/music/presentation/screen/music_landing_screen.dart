@@ -176,11 +176,11 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
   @override
   void initState() {
     _musicBloc = MusicBloc(repository: MusicRepositoryImpl())
-      ..add(FetchMusicCategory())
-      ..add(GetDailyMixSong())
-      ..add(GetAlbumSongs())
-      ..add(GetArtist())
-      ..add(GetUserAllPlayList());
+      // ..add(FetchMusicCategory())
+      ..add(GetDailyMixSong());
+      // ..add(GetAlbumSongs())
+      // ..add(GetArtist())
+      // ..add(GetUserAllPlayList());
     songs = parseSongs(jsonString);
 
     super.initState();
@@ -219,6 +219,9 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
           if (state is DailyMixSongListState) {
             isDailyMix = false;
             DailyMixSongs = state.songs;
+            print("...................................ajmal");
+            print(DailyMixSongs);
+
           }
           if (state is UserPlaylist) {
             playlist = state.playList;

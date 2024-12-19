@@ -27,6 +27,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<GetArtist>(_getAllArtist);
     on<AddSongToPlayList>(_addSongToPlayList);
     on<FetchPlayListSongById>(_getPlayList);
+    on<AddToSongFav>(_addToFav);
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -102,7 +103,6 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       List<SongResponseList> response = await repository.getDailyMix();
 
       if (response.isNotEmpty) {
-        emit(DailyMixHideLoadingIndicator());
         emit(DailyMixSongListState(songs: response));
       } else {
         emit(DailyMixHideLoadingIndicator());
@@ -175,6 +175,23 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       } else {
         emit(HideLoadingIndicator());
       }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _addToFav(AddToSongFav event, emit) async {
+    emit(ShowLoadingIndicator());
+
+    try {
+      bool response = await repository.toggleFav(event.songId);
+      //
+      // if (response) {
+      emit(HideLoadingIndicator());
+      emit(AddedToFavState(isFav: response));
+      // } else {
+      //   emit(HideLoadingIndicator());
+      // }
     } on NetworkResponseModel {
       emit(HideLoadingIndicator());
     }

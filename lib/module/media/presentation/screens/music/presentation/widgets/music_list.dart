@@ -63,16 +63,15 @@ class _MusicListState extends State<MusicList> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // ClipRRect(
-                  //   borderRadius: BorderRadius.circular(8),
-                  //   child: Image.n(
-                  //     music['image']!,
-                  //     // Assuming the image URL is provided in the 'image' field of the JSON data
-                  //     width: 50,
-                  //     height: 50,
-                  //     fit: BoxFit.cover,
-                  //   ),
-                  // ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.network(
+                      music.songImage?.filePath??"",
+                      width: 50,
+                      height: 50,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                   const SizedBox(width: 10),
                   // Space between image and text
 
@@ -105,7 +104,9 @@ class _MusicListState extends State<MusicList> {
                           showAddToQueue: false,
                           onAddToQueueTap: () {},
                           onAddToFavouritesTap: () {
-                            print('Add to Favourites tapped');
+                            musicBloc.add(AddToSongFav(
+                                songId: widget.musicData[index].id ?? 0));
+                            Navigator.pop(context);
                           },
                           onShareTap: () {
                             print('Share tapped');
@@ -114,11 +115,16 @@ class _MusicListState extends State<MusicList> {
                             context.push(Routes.createPlayList,
                                 extra: PlayListArgs(
                                     songId: widget.musicData[index].id ?? 0));
-                          });
+                          },
+                          isFav: widget.musicData[index].favourite ?? false);
                     },
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CustomSvgIcons(icon: SvgIcons.horizontalThreeDots),
+                    child: Container(
+                      width: 50,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child:
+                            CustomSvgIcons(icon: SvgIcons.horizontalThreeDots),
+                      ),
                     ),
                   ),
                   // PopupMenuButton<String>(

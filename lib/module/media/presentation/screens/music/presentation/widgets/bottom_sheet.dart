@@ -8,6 +8,7 @@ void showOptions({
   VoidCallback? onAddToPlayListTap,
   VoidCallback? onShareTap,
   bool showAddToQueue = false,
+  bool? isFav = false,
 }) {
   showModalBottomSheet(
     context: context,
@@ -53,11 +54,10 @@ void showOptions({
             leading: CustomSvgIcons(
               width: 24.0,
               height: 24.0,
-              icon: SvgIcons.heart,
+              icon: isFav! ? SvgIcons.filledFav : SvgIcons.favIcon,
             ),
             title: const Text('Add to Favourites'),
             onTap: () {
-              Navigator.pop(context);
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
             },
           ),

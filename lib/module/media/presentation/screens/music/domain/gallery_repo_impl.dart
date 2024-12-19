@@ -150,4 +150,17 @@ class MusicRepositoryImpl extends MusicRepository {
 
     return songs;
   }
+
+  @override
+  Future<bool> toggleFav(int songId) async {
+    NetworkResponseModel response =
+        await networkService.post(endpoint: ApiEndPoints.toggleSongFav(songId));
+    if (response.error) {
+      return false;
+    }
+    // SongModel songModel = SongModel.fromJson(response.body);
+    // List<SongResponseList> songs = songModel.songResponseList ?? [];
+
+    return response.body ?? false;
+  }
 }

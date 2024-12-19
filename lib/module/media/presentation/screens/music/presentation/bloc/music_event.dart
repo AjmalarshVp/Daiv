@@ -40,3 +40,9 @@ class FetchPlayListSongById extends MusicEvent {
     required this.playListId,
   });
 }
+
+class AddToSongFav extends MusicEvent {
+  final int songId;
+
+  AddToSongFav({required this.songId});
+}

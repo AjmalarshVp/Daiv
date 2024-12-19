@@ -30,11 +30,17 @@ class ApiEndPoints {
   static String fetchPlayListSongById(int playListId) {
     return 'song/playlist/$playListId';
   }
+
+  static String toggleSongFav(int songId) {
+    return 'song/favourite/$songId';
+  }
+
   static const getAllVideoCategory = "video/category";
   static const getAllTrendingVideo = "video/trending-videos";
   static const postRecent = "video/recentlyPlayed";
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
+
   static String getCategoryVideos(String id) => "video/$id/category";
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";

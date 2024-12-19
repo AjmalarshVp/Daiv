@@ -60,11 +60,23 @@ class DailyMixSongListState extends MusicState {
 class ShowLoadingIndicator extends MusicState {}
 
 class HideLoadingIndicator extends MusicState {}
+
 class DailyMixLoadingIndicator extends MusicState {}
+
 class DailyMixHideLoadingIndicator extends MusicState {}
 
 class PlayListSongs extends MusicState {
   final List<SongResponseList> songs;
 
   PlayListSongs({required this.songs});
+}
+
+class FavLoadingIndicator extends MusicState {}
+
+class HideFavLoading extends MusicState {}
+
+class AddedToFavState extends MusicState {
+  final bool isFav;
+
+  AddedToFavState({required this.isFav});
 }

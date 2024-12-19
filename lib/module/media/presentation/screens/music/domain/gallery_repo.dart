@@ -22,4 +22,6 @@ abstract class MusicRepository {
   Future<bool> addSongToPlaylist(int songId, int playListId);
 
   Future<List<SongResponseList>> getPlayListById(int playListId);
+
+  Future<bool> toggleFav(int songId);
 }

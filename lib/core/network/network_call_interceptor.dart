@@ -8,8 +8,8 @@ class NetworkCallInterceptors extends Interceptor {
   @override
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    String? token =
-        await SecureStorage().read(key: SecureStorageEnum.token.name);
+    String? token ="eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijk5OTk5OTk5OTkiLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoibmlraGlsIiwiUm9sZXMiOlsiUk9MRV9TWVNURU1fQURNSU4iLCJST0xFX1BVUk9ISVQiLCJST0xFX1VTRVIiXSwic2lnblVwU3RhZ2UiOiJPTkJPQVJESU5HX0lOSVRJQVRFRCIsInVzZXJJZCI6MTcsImVtYWlsIjoibmlraGlsLmNAdmVjdG9yc3RhY2suY28iLCJzdWIiOiJuaWtoaWwuY0B2ZWN0b3JzdGFjay5jbyIsImlhdCI6MTczNDU4ODEwNiwiZXhwIjoxNzM0Njc0NTA2fQ.wj6-X28imQAV8WfCivWQR_JJ-9f857W_6u-KxyeUeCc";
+        // await SecureStorage().read(key: SecureStorageEnum.token.name);
     if ((options.path != ApiEndPoints.logIn) ||
         (options.path != ApiEndPoints.verifyOtp) ||
         (options.path != ApiEndPoints.otpLogin) ||
