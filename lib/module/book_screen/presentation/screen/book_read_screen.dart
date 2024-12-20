@@ -63,13 +63,8 @@ class _BookReadScreenState extends State<BookReadScreen> {
       }
     }
 
-    // Add the last page
     if (currentPage.isNotEmpty) {
       _pages.add(currentPage);
-    }
-
-    for (var i in _pages) {
-      print(i);
     }
   }
 
@@ -102,7 +97,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
               child: GestureDetector(
-                onTap: () => _showOptions(context), // Show options on tap
+                onTap: () => _showOptions(context),
                 child: SvgPicture.asset(
                   SvgIcons.calender,
                   height: 24,
