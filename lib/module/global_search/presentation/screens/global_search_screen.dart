@@ -1,13 +1,17 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
+import 'package:daiv/module/global_search/presentation/widgets/community_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
 import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/prasadam_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/purohit_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/store_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/video_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -170,14 +174,19 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                       },
                     ),
                     24.hGap,
-                    TextWidget(
-                      textContent: 'Trending Searches',
-                      tStyle: style.bold16!,
-                    ),
-                    12.hGap,
+                    SevaCard(),
+                    24.hGap,
+                    PurohitCard(),
+                    24.hGap,
+                    StoreCard(),
+                    24.hGap,
+                    PrasadmCard(),
+                    24.hGap,
                     MusicCard(),
                     24.hGap,
                     VideoCard(),
+                    24.hGap,
+                    CommunitySearchCard(),
                     15.hGap,
                   ],
                 ),

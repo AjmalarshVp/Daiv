@@ -3,7 +3,9 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 class VideoCard extends StatelessWidget {
   const VideoCard({super.key});
@@ -15,9 +17,25 @@ class VideoCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextWidget(
-          textContent: 'Videos',
-          tStyle: style.bold16!,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            TextWidget(
+              textContent: 'Videos',
+              tStyle: style.bold16!,
+            ),
+            GestureDetector(
+              onTap: () => context.push(Routes.videoLandingPage),
+              child: TextWidget(
+                textContent: 'See More',
+                tStyle: style.medium14!.copyWith(
+                  color: const Color(0xff8C5E26),
+                  decoration: TextDecoration.underline,
+                  decorationColor: const Color(0xff8C5E26),
+                ),
+              ),
+            ),
+          ],
         ),
         12.hGap,
         SizedBox(
