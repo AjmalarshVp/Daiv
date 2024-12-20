@@ -22,6 +22,7 @@ import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/arguments/memory_game_argu.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_levels_screen.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_screen.dart';
@@ -175,7 +176,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.memoryGameScreen,
-      builder: (context, state) => const MemoryGameScreen(),
+      builder: (context, state) => MemoryGameScreen(
+        images: state.extra as MemoryGameArgument,
+      ),
     ),
     GoRoute(
       path: Routes.quizLandingPage,

@@ -21,8 +21,7 @@ class MemoryGameBloc extends Bloc<MemoryGameEvent, MemoryGameState> {
 
   _postCompleteGameEvent(
       PostCompleteGameEvent event, Emitter<MemoryGameState> emit) async {
-    // List<MemoryGameModel> images = await repository.postGameCompletion(
-    //     event.id.toString(), event.duration);
-    // emit(MemoryGameStartState(allImage: images));
+    bool res = await repository.postGameCompletion(
+        event.id.toString(), event.duration);
   }
 }

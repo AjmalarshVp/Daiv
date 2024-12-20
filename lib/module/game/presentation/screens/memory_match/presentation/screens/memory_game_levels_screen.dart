@@ -1,5 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/domain/memory_game_repo_impl.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/model/memory_game_model.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/arguments/memory_game_argu.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/bloc/memory_game_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -75,8 +77,12 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                 (index) => LevelWidget(
                                   theme: theme,
                                   style: style,
-                                  level: state.allImage[index].currentLevel
-                                      .toString(),
+                                  level: state.allImage[index].id.toString(),
+                                  isLocked: (index == 0)
+                                      ? false
+                                      : !state.allImage[index].completed,
+                                  images: state.allImage[index].allImages,
+                                  id: state.allImage[index].id,
                                 ),
                               ),
                             );
@@ -85,76 +91,6 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                           }
                         },
                       ),
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      //   children: [
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '1',
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '2',
-                      //       isLocked: true,
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '3',
-                      //       isLocked: true,
-                      //     ),
-                      //   ],
-                      // ),
-                      // 10.hGap,
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      //   children: [
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '4',
-                      //       isLocked: true,
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '5',
-                      //       isLocked: true,
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '6',
-                      //       isLocked: true,
-                      //     ),
-                      //   ],
-                      // ),
-                      // 10.hGap,
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      //   children: [
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '7',
-                      //       isLocked: true,
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '8',
-                      //       isLocked: true,
-                      //     ),
-                      //     LevelWidget(
-                      //       theme: theme,
-                      //       style: style,
-                      //       level: '9',
-                      //       isLocked: true,
-                      //     ),
-                      //   ],
-                      // ),
                     ],
                   ),
                 ),
@@ -174,19 +110,26 @@ class LevelWidget extends StatelessWidget {
     required this.style,
     required this.level,
     this.isLocked = false,
+    required this.images,
+    required this.id,
   });
 
   final ThemeData theme;
   final TextStyleThemeExtension style;
   final String level;
   final bool isLocked;
+  final List<AllGameImage> images;
+  final int id;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         if (!isLocked) {
-          context.push(Routes.memoryGameScreen);
+          context.push(
+            Routes.memoryGameScreen,
+            extra: MemoryGameArgument(image: images, id: id),
+          );
         }
       },
       child: Container(

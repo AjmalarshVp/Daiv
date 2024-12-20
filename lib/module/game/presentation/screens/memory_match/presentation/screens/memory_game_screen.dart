@@ -3,6 +3,10 @@ import 'dart:math';
 
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/domain/memory_game_repo_impl.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/model/memory_game_model.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/arguments/memory_game_argu.dart';
+import 'package:daiv/module/game/presentation/screens/memory_match/presentation/bloc/memory_game_bloc.dart';
 import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -11,7 +15,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class MemoryGameScreen extends StatefulWidget {
-  const MemoryGameScreen({super.key});
+  const MemoryGameScreen({super.key, required this.images});
+  final MemoryGameArgument images;
 
   @override
   State<MemoryGameScreen> createState() => _MemoryGameScreenState();
@@ -19,7 +24,8 @@ class MemoryGameScreen extends StatefulWidget {
 
 class _MemoryGameScreenState extends State<MemoryGameScreen>
     with SingleTickerProviderStateMixin {
-  late List<String> _cardData;
+  late MemoryGameBloc _bloc;
+  late List<AllGameImage> _cardData;
   late List<bool> _cardFlipped;
   late List<bool> _cardMatched;
 
@@ -31,12 +37,14 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
   @override
   void initState() {
     super.initState();
+    _bloc = MemoryGameBloc(MemoryGameRepoImpl());
     _initializeGame();
   }
 
   void _initializeGame() {
-    _cardData = List<String>.generate(3, (index) => '🦄${index + 1}');
-    _cardData = [..._cardData, ..._cardData]; // duplication is happening here
+    _cardData = widget.images.image;
+    // _cardData = List<String>.generate(3, (index) => '🦄${index + 1}');
+    // _cardData = [..._cardData, ..._cardData]; // duplication is happening here
     _cardData.shuffle(Random());
     _cardFlipped = List<bool>.filled(_cardData.length, false);
     _cardMatched = List<bool>.filled(_cardData.length, false);
@@ -85,7 +93,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
     final firstIndex = _firstSelectedIndex!;
     final secondIndex = _secondSelectedIndex!;
 
-    if (_cardData[firstIndex] == _cardData[secondIndex]) {
+    if (_cardData[firstIndex].pairId == _cardData[secondIndex].pairId) {
       setState(() {
         _cardMatched[firstIndex] = true;
         _cardMatched[secondIndex] = true;
@@ -235,10 +243,9 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         ),
       ),
       child: _cardFlipped[index]
-          ? Text(
-              _cardData[
-                  index], // here change text to image --------------------------------------------------
-              style: const TextStyle(fontSize: 24, color: Colors.black),
+          ? Image.network(
+              _cardData[index]
+                  .filePath, // here change text to image --------------------------------------------------
             )
           : null,
     );
@@ -251,6 +258,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
     if (completed) {
       _timer.cancel(); // Stop the timer
       // _showWinDialog();
+      _bloc.add(PostCompleteGameEvent(
+          id: widget.images.id, duration: _remainingTime));
       GameDialogBox.showWohDialog(
         context,
         desc: 'Congratulations Level Up',

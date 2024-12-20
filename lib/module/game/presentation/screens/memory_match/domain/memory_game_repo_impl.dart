@@ -37,17 +37,19 @@ class MemoryGameRepoImpl extends MemoryGameRepo {
   }
 
   @override
-  postGameCompletion(String id, int sec) async {
+  Future<bool> postGameCompletion(String id, int sec) async {
     try {
-      NetworkResponseModel responseModel =
-          await _service.get(endpoint: ApiEndPoints.postGameCompleted(id));
+      NetworkResponseModel responseModel = await _service
+          .get(endpoint: ApiEndPoints.postGameCompleted(id), queryParameters: {
+        'noOfPoints': 10,
+        'timeDuration': sec,
+      });
       if (responseModel.error) {
         throw responseModel;
       }
-      // MemoryGameModel model = MemoryGameModel.fromJson(responseModel.body);
-      // return model.allImages;
+      return true;
     } catch (e) {
-      // return [];
+      return false;
     }
   }
 }
