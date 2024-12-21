@@ -22,6 +22,7 @@ class ApiEndPoints {
   static const dailyMixMusic = "song/daily/mix";
   static const getAllArtist = "singer/all/songs";
   static const getAllAlbum = "album/all/songs";
+  static const getTarotData = "tarot/get/tarot/data";
 
   static String addSongToPlayList(int songId, int playListId) {
     return 'song/playlist/toggle/$songId/$playListId';

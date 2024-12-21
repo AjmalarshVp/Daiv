@@ -2,7 +2,7 @@ import 'package:daiv/module/media/presentation/screens/music/data/song_model.dar
 
 class MusicListArgs {
   final String appBarName;
-  final List<SongResponseList> songs;
+  final List<dynamic> songs;
 
   MusicListArgs({required this.appBarName, required this.songs});
 }

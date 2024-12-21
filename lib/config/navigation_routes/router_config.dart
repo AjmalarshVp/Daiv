@@ -43,6 +43,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/albums_artists_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
@@ -471,6 +472,11 @@ final router = GoRouter(
     GoRoute(
       path: Routes.globalSearchScreen,
       builder: (context, state) => GlobalSearchScreen(),
+    ),
+    GoRoute(
+      path: Routes.albumsArtistsListScreen,
+      builder: (context, state) =>
+          AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs),
     ),
   ],
 );
