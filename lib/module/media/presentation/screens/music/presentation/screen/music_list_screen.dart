@@ -14,57 +14,6 @@ class MusicListScreen extends StatefulWidget {
 }
 
 class _MusicListScreenState extends State<MusicListScreen> {
-  final Map<String, List<Map<String, String>>> musicData = {
-    "Katha": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Aarti": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Bhajan": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Chalisa": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-  };
-
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(

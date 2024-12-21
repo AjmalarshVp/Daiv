@@ -7,8 +7,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
-import '../../data/arati_model.dart';
+
 import '../arguments/play_songs_list.dart';
 
 class PlayListWidget extends StatefulWidget {
@@ -71,7 +70,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
                 scrollDirection: Axis.horizontal,
                 itemCount: widget.playlist.length,
                 itemBuilder: (context, index) {
-                  return _buildAratiContainer(widget.playlist[index]);
+                  return _buildAratiContainer(widget.playlist[index], index);
                 },
               ),
             ),
@@ -81,7 +80,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
     );
   }
 
-  Widget _buildAratiContainer(PlayListData arati) {
+  Widget _buildAratiContainer(PlayListData arati, int index) {
     return GestureDetector(
       onTap: () {
         context.push(Routes.playListSongs,
@@ -105,7 +104,16 @@ class _PlayListWidgetState extends State<PlayListWidget> {
               offset: const Offset(0, 5),
             ),
           ],
-          image: const DecorationImage(
+          image:
+              // arati.songs!.isNotEmpty &&
+              //         arati.songs![index].songImage!.filePath!.isNotEmpty
+              //     ? DecorationImage(
+              //         image: NetworkImage(
+              //             arati.songs?[index].songImage?.filePath ?? ""),
+              //         fit: BoxFit.cover,
+              //       )
+              //     :
+              DecorationImage(
             image: AssetImage(AssetsPath.musicicon),
             fit: BoxFit.cover,
           ),

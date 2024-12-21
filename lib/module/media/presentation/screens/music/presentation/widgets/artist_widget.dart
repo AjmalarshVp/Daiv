@@ -1,8 +1,14 @@
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/artist_seemore_screen_args.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/module/temple/model/arti_model.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../../../../utils/constants/routes_name.dart';
 import '../../data/artist_model.dart';
 
 class ArtistWidget extends StatefulWidget {
-  final List<ArtistModel> artistList;
+  final List<Content> artistList;
 
   const ArtistWidget({Key? key, required this.artistList}) : super(key: key);
 
@@ -18,41 +24,21 @@ class _ArtistWidgetState extends State<ArtistWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Image.asset(
-                    "assets/png/Group 3.png", // Adjust path if needed
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.cover,
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    "Popular Artists",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                "Show More",
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.brown,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ],
+          GestureDetector(
+            onTap: () {},
+            child: CommonSeeMoreListTile(
+              txt: "Popular Artists",
+              isSeeMore: true,
+              onTap: () {
+                context.push(Routes.artistSeeMoreScreen,
+                    extra: ArtistSeeMoreArgs(artist: widget.artistList));
+              },
+            ),
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 120, // Set a fixed height for the ListView to prevent overflow
+            height: 140,
+            // Set a fixed height for the ListView to prevent overflow
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: widget.artistList.length,
@@ -66,15 +52,16 @@ class _ArtistWidgetState extends State<ArtistWidget> {
     );
   }
 
-  Widget _buildArtistContainer(ArtistModel artist) {
+  Widget _buildArtistContainer(Content artist) {
     return Container(
       margin: const EdgeInsets.only(right: 12.0),
       width: 120,
       height: 120,
       decoration: BoxDecoration(
+        // color: Colors.red,
         borderRadius: BorderRadius.circular(8),
         image: DecorationImage(
-          image: AssetImage(artist.imagePath),
+          image: NetworkImage(artist.singerImage?.filePath ?? ""),
           fit: BoxFit.cover,
         ),
       ),
@@ -84,11 +71,11 @@ class _ArtistWidgetState extends State<ArtistWidget> {
             bottom: 8,
             left: 8,
             child: Text(
-              artist.artistname,
+              artist.singerName ?? "fff",
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
-                fontSize: 14,
+                fontSize: 11,
               ),
             ),
           ),

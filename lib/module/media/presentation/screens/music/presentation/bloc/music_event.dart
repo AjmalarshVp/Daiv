@@ -24,8 +24,6 @@ class GetDailyMixSong extends MusicEvent {}
 
 class GetAlbumSongs extends MusicEvent {}
 
-class GetArtist extends MusicEvent {}
-
 class AddSongToPlayList extends MusicEvent {
   final int songId;
   final int playListId;
@@ -46,3 +44,8 @@ class AddToSongFav extends MusicEvent {
 
   AddToSongFav({required this.songId});
 }
+
+class GetAlbum extends MusicEvent {}
+
+class GetArtist extends MusicEvent {}
+class GetAllArtist extends MusicEvent {}

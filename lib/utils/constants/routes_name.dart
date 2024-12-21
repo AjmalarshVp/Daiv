@@ -85,4 +85,6 @@ class Routes {
   static const playListSongs = '/playListSongs';
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';
+  static const albumSeeMoreScreen = '/albumSeeMoreScreen';
+  static const artistSeeMoreScreen = '/artistSeeMoreScreen';
 }

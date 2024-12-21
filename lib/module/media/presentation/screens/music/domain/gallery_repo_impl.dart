@@ -1,11 +1,15 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/artist_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/create_playlist_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/dailymix_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/create_playlist.dart';
+import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 import 'package:dio/dio.dart';
 
@@ -91,8 +95,8 @@ class MusicRepositoryImpl extends MusicRepository {
       return [];
     }
 
-    SongModel songModel = SongModel.fromJson(response.body);
-    List<SongResponseList> songs = songModel.songResponseList ?? [];
+    DailyMixSongs songModel = DailyMixSongs.fromJson(response.body);
+    List<SongResponseList> songs = songModel.content ?? [];
 
     return songs;
   }
@@ -162,5 +166,29 @@ class MusicRepositoryImpl extends MusicRepository {
     // List<SongResponseList> songs = songModel.songResponseList ?? [];
 
     return response.body ?? false;
+  }
+
+  @override
+  Future<AlbumModel> getAlbum() async {
+    NetworkResponseModel response =
+        await networkService.get(endpoint: ApiEndPoints.getAllAlbum);
+    if (response.error) {
+      return AlbumModel();
+    }
+    AlbumModel songModel = AlbumModel.fromJson(response.body);
+
+    return songModel;
+  }
+
+  @override
+  Future<ArtistMode> getAllArtist() async {
+    NetworkResponseModel response =
+        await networkService.get(endpoint: ApiEndPoints.getAllArtist);
+    if (response.error) {
+      return ArtistMode();
+    }
+    ArtistMode songModel = ArtistMode.fromJson(response.body);
+
+    return songModel;
   }
 }

@@ -1,12 +1,14 @@
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/album_seemore_screen_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
-import '../../data/arati_model.dart';
 
 class PopularAratiWidget extends StatefulWidget {
-  final List<PopularAratiModel> aratiList;
+  final List<AlbumData> aratiList;
 
   const PopularAratiWidget({Key? key, required this.aratiList})
       : super(key: key);
@@ -26,11 +28,15 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
           GestureDetector(
             onTap: () {
               context.push(Routes.musicListPage,
-                  extra: MusicListArgs(appBarName: "Popular Arati", songs: []));
+                  extra: MusicListArgs(appBarName: "Popular Album", songs: []));
             },
-            child:  CommonSeeMoreListTile(
-              txt: "Popular Arati",
-              isSeeMore: false, onTap: () {  },
+            child: CommonSeeMoreListTile(
+              txt: "Popular Album",
+              isSeeMore: true,
+              onTap: () {
+                context.push(Routes.albumSeeMoreScreen,
+                    extra: AlbumSeeMoreArgs(albumData: widget.aratiList));
+              },
             ),
           ),
           const SizedBox(height: 12),
@@ -49,7 +55,7 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
     );
   }
 
-  Widget _buildAratiContainer(PopularAratiModel arati) {
+  Widget _buildAratiContainer(AlbumData arati) {
     return Container(
       margin: const EdgeInsets.only(right: 12.0),
       width: 120,
@@ -57,7 +63,7 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         image: DecorationImage(
-          image: AssetImage(arati.imagePath),
+          image: NetworkImage(arati.albumImage?.filePath ?? ""),
           fit: BoxFit.cover,
         ),
       ),
@@ -67,7 +73,7 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
             bottom: 8,
             left: 8,
             child: Text(
-              arati.aratiName,
+              arati.albumName ?? '',
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,

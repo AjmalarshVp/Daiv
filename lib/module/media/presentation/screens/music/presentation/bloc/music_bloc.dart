@@ -1,4 +1,6 @@
 import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/artist_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/create_playlist_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
@@ -28,6 +30,8 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<AddSongToPlayList>(_addSongToPlayList);
     on<FetchPlayListSongById>(_getPlayList);
     on<AddToSongFav>(_addToFav);
+    on<GetAlbum>(_getAlbum);
+    on<GetAllArtist>(_getArtist);
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -103,7 +107,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       List<SongResponseList> response = await repository.getDailyMix();
 
       // if (response.isNotEmpty) {
-        emit(DailyMixSongListState(songs: response));
+      emit(DailyMixSongListState(songs: response));
       // } else {
       //   emit(DailyMixHideLoadingIndicator());
       // }
@@ -194,6 +198,31 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       // }
     } on NetworkResponseModel {
       emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getAlbum(GetAlbum event, emit) async {
+    emit(AlbumLoadingIndicator());
+
+    try {
+      AlbumModel response = await repository.getAlbum();
+
+      emit(HideAlbumLoading());
+      emit(GetAlbumState(albumModel: response));
+    } on NetworkResponseModel {
+      emit(HideAlbumLoading());
+    }
+  }
+
+  Future<void> _getArtist(GetAllArtist event, emit) async {
+    emit(ArtistLoadingIndicator());
+    try {
+      ArtistMode response = await repository.getAllArtist();
+
+      emit(HideArtistLoading());
+      emit(GetArtistState(artistMode: response));
+    } on NetworkResponseModel {
+      emit(HideArtistLoading());
     }
   }
 }

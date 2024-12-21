@@ -1,7 +1,10 @@
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
+import 'package:daiv/module/temple/model/arti_model.dart';
 
+import '../data/artist_model.dart';
 import '../data/create_playlist_model.dart';
 
 abstract class MusicRepository {
@@ -24,4 +27,8 @@ abstract class MusicRepository {
   Future<List<SongResponseList>> getPlayListById(int playListId);
 
   Future<bool> toggleFav(int songId);
+
+  Future<AlbumModel> getAlbum();
+
+  Future<ArtistMode> getAllArtist();
 }

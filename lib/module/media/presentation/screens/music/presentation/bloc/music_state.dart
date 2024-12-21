@@ -80,3 +80,22 @@ class AddedToFavState extends MusicState {
 
   AddedToFavState({required this.isFav});
 }
+
+class GetAlbumState extends MusicState {
+  final AlbumModel albumModel;
+
+  GetAlbumState({required this.albumModel});
+}
+
+class GetArtistState extends MusicState {
+  final ArtistMode artistMode;
+
+  GetArtistState({required this.artistMode});
+}
+
+class AlbumLoadingIndicator extends MusicState {}
+
+class HideAlbumLoading extends MusicState {}
+class ArtistLoadingIndicator extends MusicState {}
+
+class HideArtistLoading extends MusicState {}

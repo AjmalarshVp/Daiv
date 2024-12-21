@@ -39,6 +39,8 @@ import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/album_seemore_screen_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/artist_seemore_screen_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
@@ -47,6 +49,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/screen
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/artist_see_more_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_music_screen.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
@@ -89,6 +92,7 @@ import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dar
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
+import '../../module/media/presentation/screens/music/presentation/widgets/album_see_more_screen.dart';
 import '../../module/seva/presentation/screens/donation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
@@ -470,7 +474,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.globalSearchScreen,
-      builder: (context, state) => GlobalSearchScreen(),
+      builder: (context, state) => const GlobalSearchScreen(),
+    ),
+    GoRoute(
+      path: Routes.albumSeeMoreScreen,
+      builder: (context, state) => AlbumSeeMoreScreen(
+        args: state.extra as AlbumSeeMoreArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.artistSeeMoreScreen,
+      builder: (context, state) => ArtistSeeMoreScreen(
+        args: state.extra as ArtistSeeMoreArgs,
+      ),
     ),
   ],
 );
