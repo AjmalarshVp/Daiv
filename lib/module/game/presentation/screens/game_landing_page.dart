@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/game/presentation/widgets/card_button.dart';
@@ -20,6 +22,47 @@ class GameLandingPage extends StatefulWidget {
 }
 
 class _GameLandingPageState extends State<GameLandingPage> {
+  final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
+
+  final Map<int, double> data = {
+    0: 0.0,
+    10: 30.0,
+    15: 60.0,
+    20: 90.0,
+    25: 120.0,
+    30: 150.0,
+    35: 180.0,
+    40: 210.0,
+    45: 240.0,
+    50: 270.0,
+    55: 300.0,
+    60: 330.0,
+  };
+
+  void animateRotation(ValueNotifier<double> rotationNotifier,
+      Duration duration, int stopValue, int totalRotation) {
+    double currentRotation = 0.0;
+    int rotationTime = totalRotation;
+    const int steps = 360; // Divide the animation into 360 steps
+    final interval = duration.inMilliseconds ~/ steps;
+
+    Timer.periodic(Duration(milliseconds: interval), (timer) {
+      currentRotation += 1.0;
+      if (currentRotation > 360.0) {
+        currentRotation = 0.0;
+        if (rotationTime > 0) {
+          rotationTime--;
+        }
+      }
+
+      rotationNotifier.value = currentRotation % 360;
+
+      if (currentRotation == data[stopValue] && rotationTime == 0) {
+        timer.cancel(); // Stop after completing 360 degrees
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -142,53 +185,44 @@ class _GameLandingPageState extends State<GameLandingPage> {
                           )
                         ],
                       ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      Stack(
+                        alignment: Alignment.center,
                         children: [
                           Image.asset(
-                            AssetsPath.spinnerImage,
+                            'assets/images/game_spinner1.png',
                           ),
-                          CommonElevatedButton(
-                            width: 163.w,
-                            label: "Spin Now",
+                          ValueListenableBuilder(
+                              valueListenable: rotations,
+                              builder: (context, val, _) {
+                                return Transform.rotate(
+                                  angle: (val) * (3.14159265359 / 180),
+                                  alignment: Alignment.center,
+                                  child: Container(
+                                    width: 15.w,
+                                    height: 215.h,
+                                    decoration: const BoxDecoration(
+                                      image: DecorationImage(
+                                          alignment: Alignment.topCenter,
+                                          image: AssetImage(
+                                              'assets/images/game_pointer.png')),
+                                      // color: Colors.green,
+                                    ),
+                                  ),
+                                );
+                              }),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: CommonElevatedButton(
+                              onPressed: () {
+                                animateRotation(rotations,
+                                    const Duration(seconds: 1), 55, 3);
+                              },
+                              width: 163.w,
+                              label: "Spin Now",
+                            ),
                           )
                         ],
                       ),
-                      // Positioned(
-                      //   bottom: 100.h,
-                      //   left: 30.w,
-                      //   child: Container(
-                      //     height: 60.h,
-                      //     width: 250.w,
-                      //     decoration: BoxDecoration(
-                      //       gradient: LinearGradient(
-                      //         begin: Alignment.topLeft,
-                      //         end: Alignment.bottomRight,
-                      //         colors: [
-                      //           const Color(0xFFFFFFFF).withOpacity(0.60),
-                      //           const Color(0xFFFFFFFF).withOpacity(0.10),
-                      //         ],
-                      //       ),
-                      //       borderRadius: BorderRadius.circular(12),
-                      //     ),
-                      //     child: Column(
-                      //       children: [
-                      //         TextWidget(
-                      //           textContent: 'Wohooo!',
-                      //           tStyle: style.bold28PrimaryColor!.copyWith(
-                      //             color: Colors.black,
-                      //           ),
-                      //         ),
-                      //         TextWidget(
-                      //           textContent: 'Earned 50 Mudras !!!',
-                      //           tStyle: style.regular14!.copyWith(
-                      //             color: Colors.black,
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // )
                     ],
                   ),
                 )
