@@ -9,12 +9,6 @@ class InitialState extends MusicState {
   InitialState();
 }
 
-class ShowAllShakePlaylist extends MusicState {
-  final List<Song> song;
-
-  ShowAllShakePlaylist({required this.song});
-}
-
 class ShowArtistSongs extends MusicState {
   final GetArtistAlbumByIdModel artistOrAlbumSongs;
 
@@ -22,15 +16,15 @@ class ShowArtistSongs extends MusicState {
 }
 
 class UserPlaylistCreateState extends MusicState {
-  final String msg;
+  final CreatePlaylistModel playlistModel;
 
-  UserPlaylistCreateState({required this.msg});
+  UserPlaylistCreateState({required this.playlistModel});
 }
 
 class UserPlaylist extends MusicState {
-  final List<Song> content;
+  final List<PlayListData> playList;
 
-  UserPlaylist({required this.content});
+  UserPlaylist({required this.playList});
 }
 
 class SongAddedToPlaylistState extends MusicState {
@@ -43,4 +37,34 @@ class TrendingSongs extends MusicState {
   final List<Song> trendingSongs;
 
   TrendingSongs({required this.trendingSongs});
+}
+
+class FetchMusicCategoryState extends MusicState {
+  final List<MusicCategory> musicCategory;
+
+  FetchMusicCategoryState({required this.musicCategory});
+}
+
+class FetchMusicCategoryByIdState extends MusicState {
+  final List<SongResponseList> songResponseList;
+
+  FetchMusicCategoryByIdState({required this.songResponseList});
+}
+
+class DailyMixSongListState extends MusicState {
+  final List<SongResponseList> songs;
+
+  DailyMixSongListState({required this.songs});
+}
+
+class ShowLoadingIndicator extends MusicState {}
+
+class HideLoadingIndicator extends MusicState {}
+class DailyMixLoadingIndicator extends MusicState {}
+class DailyMixHideLoadingIndicator extends MusicState {}
+
+class PlayListSongs extends MusicState {
+  final List<SongResponseList> songs;
+
+  PlayListSongs({required this.songs});
 }

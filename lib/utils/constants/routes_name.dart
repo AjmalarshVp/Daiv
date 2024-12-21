@@ -39,6 +39,7 @@ class Routes {
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
   static const aboutBookScreen = '/aboutBookScreen';
+  static const booksListScreen = '/booksListScreen';
   static const chapterListScreen = '/chapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
@@ -80,5 +81,12 @@ class Routes {
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
+  static const meditationLevelScreen = '/meditationLevelScreen';
+
   static const sevaCheckout = '/sevaCheckout';
+  static const pujariListLandingScreen = '/PujariListLandingScreen';
+  static const categoryListScreen = '/categoryListScreen';
+  static const playListSongs = '/playListSongs';
+  static const deleteAccLandingScreen = '/deleteAccLandingScreen';
+  static const donationCertificateScreen = '/donationCertificateScreen';
 }

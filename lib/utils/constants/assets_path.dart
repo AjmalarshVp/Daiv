@@ -124,6 +124,11 @@ class AssetsPath {
   static const homeGameIcon = "assets/png/home_game.png";
   static const homeProductImage = "assets/png/home_product_image.png";
   static const homeProductImage2 = "assets/png/home_product_image2.png";
+  static const meditation = "assets/png/meditation.png";
+  static const saraswati = "assets/png/saraswati.png";
+  static const festival = "assets/png/festival.png";
+  static const instrument = "assets/png/instrument.png";
+  static const leo = "assets/png/Horoscope_leo";
 }
 
 class GifPath {
@@ -140,4 +145,6 @@ class GifPath {
   static const moneyIcon = "assets/png/money_icon.png";
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
+  // static const meditationGif = "assets/gif/meditation.gif";
+
 }

@@ -1,21 +1,25 @@
-import 'package:daiv/common_import.dart';
-import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../utils/constants/assets_path.dart';
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
 class NotificationCardS extends StatelessWidget {
   const NotificationCardS({
     super.key,
     required this.onPressed,
-    required this.mudras,
+    required this.title,
+    required this.timestamp,
+    required this.description,
+    required this.buttonText,
+    required this.imagePath,
   });
 
   final VoidCallback onPressed;
-  final int mudras;
+  final String title;
+  final String timestamp;
+  final String description;
+  final String buttonText;
+  final String imagePath;
 
   @override
   Widget build(BuildContext context) {
@@ -34,109 +38,91 @@ class NotificationCardS extends StatelessWidget {
               offset: const Offset(0, 5),
             ),
           ],
-          gradient: theme.extension<CustomCardTheme>()!.gameCardGradient,
+          // gradient: LinearGradient(
+          //   colors: [Colors.blue.shade300, Colors.blue.shade700],
+          //   begin: Alignment.topLeft,
+          //   end: Alignment.bottomRight,
+          // ),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Container(
-          margin: const EdgeInsets.only(
-            top: 1,
-            left: 1,
-            bottom: 1,
-          ),
+          margin: const EdgeInsets.all(1),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Container(
-            // width: 140.h,
-            // height: 90.w,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              // gradient: RadialGradient(
-              //   colors: [
-              //     const Color(0xffF3F1EB).withOpacity(0.100),
-              //     const Color(0xff67687C).withOpacity(0.100),
-              //   ],
-              //   stops: const [0, 100],
-              // ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Column(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Use AssetsPath for the image
-
                     TextWidget(
-                      textContent: "Title",
+                      textContent: title,
                       tStyle: style.extraBold18!.copyWith(
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    10.hGap,
+                    const SizedBox(height: 10),
                     TextWidget(
-                      textContent: "Time stamp",
+                      textContent: timestamp,
                       tStyle: style.regular11!.copyWith(
                         color: Colors.grey.shade500,
                       ),
                     ),
-                    15.hGap,
-            Text(
-              "Description: You and your partner will have a great day as the moon's position is right below the numon stars",
-              style: style.regular11!.copyWith(color: Colors.black),
-              textAlign: TextAlign.start,
-              softWrap: true,
-              maxLines: null,
-              overflow: TextOverflow.visible,
-            ),
-
-
-
-                    15.hGap,
-
+                    const SizedBox(height: 10),
+                    TextWidget(
+                      textContent: description,
+                      tStyle: style.regular14!.copyWith(
+                        color: Colors.black,
+                        // fontWeight: FontWeight.bold,
+                      ),
+                      tAlign: TextAlign.left,
+                    ),
+                    const SizedBox(height: 10),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: onPressed,
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero, // Remove default padding
-                        alignment:
-                            Alignment.centerLeft, // Align text to the left
+                        alignment: Alignment.centerLeft,
                       ),
                       child: Container(
                         decoration: const BoxDecoration(
                           border: Border(
                             bottom: BorderSide(
                               color: Color(0xffAE6F29),
-                              width: 1.0, // Thickness of underline
+                              width: 1.0,
                             ),
                           ),
                         ),
-                        padding: const EdgeInsets.only(
-                            bottom: 2), // Space between text and underline
+                        padding: const EdgeInsets.only(bottom: 2),
                         child: TextWidget(
-                          textContent: "Text Button",
+                          textContent: buttonText,
                           tStyle: style.regular14!.copyWith(
-                              color: Color(0xffAE6F29),
-                              fontWeight: FontWeight.bold),
+                            color: Color(0xffAE6F29),
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
-
-                20.wGap,
-
-                Image.asset(
-                  AssetsPath.mudraTopCoin, // Reference AssetsPath constant
-                  height: 100,
-                  width: 100,
-                  fit: BoxFit.contain,
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 20),
+              // Display the image only if it exists
+              imagePath.isNotEmpty
+                  ? Image.asset(
+                imagePath,
+                height: 120,
+                width: 120,
+                fit: BoxFit.contain,
+              )
+                  : const SizedBox.shrink(), // If no image, do not show anything
+            ],
           ),
         ),
       ),

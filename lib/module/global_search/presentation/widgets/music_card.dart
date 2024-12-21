@@ -14,9 +14,22 @@ class MusicCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextWidget(
-          textContent: 'Music',
-          tStyle: style.bold16!,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            TextWidget(
+              textContent: 'Music',
+              tStyle: style.bold16!,
+            ),
+            TextWidget(
+              textContent: 'See More',
+              tStyle: style.medium14!.copyWith(
+                color: const Color(0xff8C5E26),
+                decoration: TextDecoration.underline,
+                decorationColor: const Color(0xff8C5E26),
+              ),
+            ),
+          ],
         ),
         12.hGap,
         SizedBox(

@@ -1,4 +1,9 @@
+import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/create_playlist_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
 import 'package:equatable/equatable.dart';
 
@@ -13,11 +18,165 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   List<Song> songs = [];
 
   MusicBloc({required this.repository}) : super(InitialState()) {
-    on<CreateUserPlaylist>(_createUserPlaylist);
+    on<FetchMusicCategory>(_fetchCategory);
+    on<FetchMusicCategoryById>(_fetchCategoryById);
+    on<CreatePlaylist>(_createPlaylist);
+    on<GetUserAllPlayList>(_getAllPlayList);
+    on<GetDailyMixSong>(_getDailyMix);
+    on<GetAlbumSongs>(_getAllAlbumSongs);
+    on<GetArtist>(_getAllArtist);
+    on<AddSongToPlayList>(_addSongToPlayList);
+    on<FetchPlayListSongById>(_getPlayList);
   }
 
-  _createUserPlaylist(
-      CreateUserPlaylist event, Emitter<MusicState> emit) async {
-    try {} catch (e) {}
+  Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
+    emit(ShowLoadingIndicator());
+
+    try {
+      List<MusicCategory> response = await repository.getMusicCategory();
+
+      if (response.isNotEmpty) {
+        emit(HideLoadingIndicator());
+        emit(FetchMusicCategoryState(musicCategory: response));
+      } else {
+        emit(HideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _fetchCategoryById(FetchMusicCategoryById event, emit) async {
+    emit(ShowLoadingIndicator());
+
+    try {
+      List<SongResponseList> response =
+          await repository.getMusicCategoryById(event.id);
+
+      if (response.isNotEmpty) {
+        emit(HideLoadingIndicator());
+        emit(FetchMusicCategoryByIdState(songResponseList: response));
+      } else {
+        emit(HideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _createPlaylist(CreatePlaylist event, emit) async {
+    try {
+      CreatePlaylistModel response =
+          await repository.createPlayList(event.name);
+      if (response.id != null) {
+        await _getAllPlayList(GetUserAllPlayList(), emit);
+      } else {
+        emit(HideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getAllPlayList(GetUserAllPlayList event, emit) async {
+    emit(ShowLoadingIndicator());
+
+    try {
+      List<PlayListData> response = await repository.getPlayList();
+
+      if (response.isNotEmpty) {
+        emit(HideLoadingIndicator());
+        emit(UserPlaylist(playList: response));
+      } else {
+        emit(HideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getDailyMix(GetDailyMixSong event, emit) async {
+    emit(DailyMixLoadingIndicator());
+
+    try {
+      List<SongResponseList> response = await repository.getDailyMix();
+
+      if (response.isNotEmpty) {
+        emit(DailyMixHideLoadingIndicator());
+        emit(DailyMixSongListState(songs: response));
+      } else {
+        emit(DailyMixHideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getAllAlbumSongs(GetAlbumSongs event, emit) async {
+    emit(DailyMixLoadingIndicator());
+
+    try {
+      List<SongResponseList> response = await repository.getDailyMix();
+
+      if (response.isNotEmpty) {
+        emit(DailyMixHideLoadingIndicator());
+        emit(DailyMixSongListState(songs: response));
+      } else {
+        emit(DailyMixHideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getAllArtist(GetArtist event, emit) async {
+    emit(DailyMixLoadingIndicator());
+
+    try {
+      List<SongResponseList> response = await repository.getDailyMix();
+
+      if (response.isNotEmpty) {
+        emit(DailyMixHideLoadingIndicator());
+        emit(DailyMixSongListState(songs: response));
+      } else {
+        emit(DailyMixHideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _addSongToPlayList(AddSongToPlayList event, emit) async {
+    // emit(DailyMixLoadingIndicator());
+
+    try {
+      bool response =
+          await repository.addSongToPlaylist(event.songId, event.playListId);
+      if (response) {
+        emit(DailyMixHideLoadingIndicator());
+      } else {
+        emit(DailyMixHideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _getPlayList(FetchPlayListSongById event, emit) async {
+    emit(ShowLoadingIndicator());
+
+    try {
+      List<SongResponseList> response =
+          await repository.getPlayListById(event.playListId);
+
+      if (response.isNotEmpty) {
+        emit(HideLoadingIndicator());
+        emit(PlayListSongs(songs: response));
+      } else {
+        emit(HideLoadingIndicator());
+      }
+    } on NetworkResponseModel {
+      emit(HideLoadingIndicator());
+    }
   }
 }
