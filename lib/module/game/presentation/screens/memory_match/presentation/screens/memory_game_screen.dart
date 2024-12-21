@@ -263,7 +263,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
       GameDialogBox.showWohDialog(
         context,
         desc: 'Congratulations Level Up',
-        buttonName: 'Level 2',
+        buttonName: 'Level ${widget.images.nextId}',
       );
     }
     return completed;

@@ -80,9 +80,12 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                   level: state.allImage[index].id.toString(),
                                   isLocked: (index == 0)
                                       ? false
-                                      : !state.allImage[index].completed,
+                                      : !state.allImage[index].locked,
                                   images: state.allImage[index].allImages,
                                   id: state.allImage[index].id,
+                                  nextId: (index < state.allImage.length - 1)
+                                      ? state.allImage[index + 1].id
+                                      : null,
                                 ),
                               ),
                             );
@@ -112,6 +115,7 @@ class LevelWidget extends StatelessWidget {
     this.isLocked = false,
     required this.images,
     required this.id,
+    this.nextId,
   });
 
   final ThemeData theme;
@@ -120,6 +124,7 @@ class LevelWidget extends StatelessWidget {
   final bool isLocked;
   final List<AllGameImage> images;
   final int id;
+  final int? nextId;
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +133,7 @@ class LevelWidget extends StatelessWidget {
         if (!isLocked) {
           context.push(
             Routes.memoryGameScreen,
-            extra: MemoryGameArgument(image: images, id: id),
+            extra: MemoryGameArgument(image: images, id: id, nextId: nextId),
           );
         }
       },
