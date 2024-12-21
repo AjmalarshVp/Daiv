@@ -40,7 +40,7 @@ class MemoryGameRepoImpl extends MemoryGameRepo {
   Future<bool> postGameCompletion(String id, int sec) async {
     try {
       NetworkResponseModel responseModel = await _service
-          .get(endpoint: ApiEndPoints.postGameCompleted(id), queryParameters: {
+          .post(endpoint: ApiEndPoints.postGameCompleted(id), queryParameters: {
         'noOfPoints': 10,
         'timeDuration': sec,
       });
