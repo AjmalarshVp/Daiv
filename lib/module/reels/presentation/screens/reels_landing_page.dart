@@ -38,7 +38,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 color: Colors.white,
               ),
             ),
-            280.wGap,
+            const Spacer(),
             GestureDetector(
               onTap: () => context.push(Routes.profileLandingPage),
               child: const Icon(

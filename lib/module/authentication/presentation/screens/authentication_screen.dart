@@ -141,14 +141,13 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       },
                       listener: (BuildContext context, AuthState state) {
                         if (state is VerificationSuccessState) {
-                          if (state.isOldUser) {
-                            // context.go(Routes.mainTab);
-                            context.push(Routes.loginSuccessScreen);
-                          } else {
-                            context.push(Routes.registrationScreen,
-                                extra: RegistrationScreenArgs(
-                                    phoneNumber: state.phoneNumber));
-                          }
+                          context.push(
+                            Routes.loginSuccessScreen,
+                            extra: RegistrationScreenArgs(
+                              phoneNumber: state.phoneNumber,
+                              needRegister: !state.isOldUser,
+                            ),
+                          );
                         } else if (state is TryAgainState) {
                           // CustomSnackBar(
                           //         context: context, message: state.errorMessage)

@@ -166,7 +166,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: (value == '')
+                                        color: (value == 'null')
                                             ? Colors.red
                                             : themeData.disabledColor,
                                       ),
@@ -212,7 +212,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               20.hGap,
                               CustomTextFormField(
                                 textEditingController: _emailController,
-                                labelText: 'Email ID',
+                                labelText: 'Email ID*',
                                 focusNode: emailFocus,
                                 validator: (value) =>
                                     textFieldValidators.validateEmail(value),
@@ -314,20 +314,34 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ),
                         ),
                         const Spacer(),
-                        CommonElevatedButton(
-                          onPressed: () {
-                            _bloc.add(CreateAccount(
-                                name: _nameController.text,
-                                email: _emailController.text,
-                                gender: selectedGender.value.toUpperCase(),
-                                phoneNumber: widget.args.phoneNumber,
-                                dob: backendFormat.format(
-                                    frontendFormat.parse(selectDate.value)),
-                                languageCode: "en_US"));
-                          },
-                          label: 'Continue',
-                          isDisable: false,
-                        ),
+                        ValueListenableBuilder(
+                            valueListenable: selectDate,
+                            builder: (context, val, _) {
+                              return CommonElevatedButton(
+                                onPressed: () {
+                                  if (val == '') {
+                                    selectDate.value = 'null';
+                                  } else {
+                                    if (_formKey.currentState!.validate()) {
+                                      _bloc.add(CreateAccount(
+                                          name: _nameController.text,
+                                          email: _emailController.text,
+                                          gender: selectedGender.value
+                                              .toUpperCase(),
+                                          phoneNumber: widget.args.phoneNumber,
+                                          dob: backendFormat.format(
+                                              frontendFormat
+                                                  .parse(selectDate.value)),
+                                          languageCode: "en_US"));
+                                    }
+                                  }
+                                },
+                                label: 'Continue',
+                                isDisable: (_nameController.text.isEmpty ||
+                                    _emailController.text.isEmpty ||
+                                    val.isEmpty),
+                              );
+                            }),
                         20.hGap,
                       ],
                     ),

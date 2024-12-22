@@ -97,7 +97,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 children: [
                   32.hGap,
                   Container(
-                    height: 40.h,
+                    height: 45.h,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),

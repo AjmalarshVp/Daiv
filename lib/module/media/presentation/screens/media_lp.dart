@@ -28,6 +28,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
+        leading: false,
         title: 'Media',
         action: [
           CustomSvgIcons(icon: SvgIcons.searchIcon),

@@ -19,7 +19,7 @@ class MainTab extends StatefulWidget {
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
-  MotionTabBarController? _motionTabBarController;
+  late MotionTabBarController _motionTabBarController;
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void dispose() {
     super.dispose();
-    _motionTabBarController!.dispose();
+    _motionTabBarController.dispose();
   }
 
   @override
@@ -70,7 +70,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
           setState(() {
-            _motionTabBarController!.index = value;
+            _motionTabBarController.index = value;
           });
         },
       ),
