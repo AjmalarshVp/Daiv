@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
@@ -8,13 +7,15 @@ import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/albums_artists_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/arati_model.dart';
-import '../../data/artist_model.dart';
+import '../../data/album_model.dart' as album;
+import '../../data/artist_model.dart' as artist;
 import '../../data/category_model.dart';
 import '../../data/dailymix_model.dart';
 import '../arguments/song_player_argumets.dart';
@@ -58,90 +59,14 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
         artist: "Aarav Nair"),
   ];
 
-  final List<PopularAratiModel> aarti = [
-    PopularAratiModel(imagePath: 'assets/png/song_1.png', aratiName: 'Arati 1'),
-    PopularAratiModel(imagePath: 'assets/png/song_2.png', aratiName: 'Arati 2'),
-    PopularAratiModel(imagePath: 'assets/png/song_3.png', aratiName: 'Arati 3'),
-    PopularAratiModel(imagePath: 'assets/png/song_1.png', aratiName: 'Arati 1'),
-    PopularAratiModel(imagePath: 'assets/png/song_2.png', aratiName: 'Arati 2'),
-    PopularAratiModel(imagePath: 'assets/png/song_3.png', aratiName: 'Arati 3'),
-  ];
-
-  List<ArtistModel> artistList = [
-    ArtistModel(
-      imagePath: "assets/png/artist_1.png",
-      artistname: "Artist One",
-    ),
-    ArtistModel(
-      imagePath: "assets/png/artist_2.png",
-      artistname: "Artist Two",
-    ),
-    ArtistModel(
-      imagePath: "assets/png/artist_3.png",
-      artistname: "Artist Three",
-    ),
-    ArtistModel(
-      imagePath: "assets/png/artist_1.png",
-      artistname: "Artist Four",
-    ),
-    ArtistModel(
-      imagePath: "assets/png/artist_2.png",
-      artistname: "Artist Five",
-    ),
-  ];
-
-  String? selectedCategoryName;
-
-  final Map<String, List<Map<String, String>>> musicData = {
-    "Katha": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Aarti": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Bhajan": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-    "Chalisa": [
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-      {
-        "title": "Shiva Parvati Song",
-        "artist": "Ashwika Singh",
-        "image": "assets/png/mahadev_1.png"
-      },
-    ],
-  };
+  // final List<PopularAlbumModel> aarti = [
+  //   PopularAlbumModel(imagePath: 'assets/png/song_1.png', albumName: 'Arati 1'),
+  //   PopularAlbumModel(imagePath: 'assets/png/song_2.png', albumName: 'Arati 2'),
+  //   PopularAlbumModel(imagePath: 'assets/png/song_3.png', albumName: 'Arati 3'),
+  //   PopularAlbumModel(imagePath: 'assets/png/song_1.png', albumName: 'Arati 1'),
+  //   PopularAlbumModel(imagePath: 'assets/png/song_2.png', albumName: 'Arati 2'),
+  //   PopularAlbumModel(imagePath: 'assets/png/song_3.png', albumName: 'Arati 3'),
+  // ];
 
   final jsonString = '''
   [
@@ -167,11 +92,13 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
   late MusicBloc _musicBloc;
   List<MusicCategory> musicCategory = [];
   List<SongResponseList> songResponseList = [];
-  List<SongResponseList> DailyMixSongs = [];
+  List<SongResponseList> dailyMixSongs = [];
   bool isCategoryLoading = true;
   bool showCategoryMusic = false;
   bool isDailyMix = true;
   List<PlayListData> playlist = [];
+  album.AlbumModel? albums;
+  artist.ArtistModel? artists;
 
   @override
   void initState() {
@@ -218,10 +145,16 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
           }
           if (state is DailyMixSongListState) {
             isDailyMix = false;
-            DailyMixSongs = state.songs;
+            dailyMixSongs = state.songs;
           }
           if (state is UserPlaylist) {
             playlist = state.playList;
+          }
+          if (state is FetchPopularAlbumsState) {
+            albums = state.albums;
+          }
+          if (state is FetchArtistsState) {
+            artists = state.artists;
           }
         },
         child: Scaffold(
@@ -238,16 +171,19 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                         ? const Center(
                             child: CircularProgressIndicator(),
                           )
-                        : CategoryGrid(
-                            categories: musicCategory,
-                            onCategorySelected: (categoryName) {
-                              print("categoryName........$categoryName");
-                              _musicBloc.add(
-                                  FetchMusicCategoryById(id: categoryName));
-                              // setState(() {
-                              //   selectedCategoryName = categoryName;
-                              // });
-                            },
+                        : Visibility(
+                            visible: musicCategory.isNotEmpty,
+                            child: CategoryGrid(
+                              categories: musicCategory,
+                              onCategorySelected: (categoryName) {
+                                print("categoryName........$categoryName");
+                                _musicBloc.add(
+                                    FetchMusicCategoryById(id: categoryName));
+                                // setState(() {
+                                //   selectedCategoryName = categoryName;
+                                // });
+                              },
+                            ),
                           ),
 
                     // CreatePlaylistWidget
@@ -285,21 +221,101 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8.0, vertical: 8.0),
                         child: GestureDetector(
-                            onTap: () {
-                            },
+                            onTap: () {},
                             child: isDailyMix
                                 ? const Center(
                                     child: CircularProgressIndicator(),
                                   )
-                                : DailyMixWidget(mixes: DailyMixSongs)),
+                                : DailyMixWidget(mixes: dailyMixSongs)),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 8.0),
-                        child: GestureDetector(
-                            onTap: () {},
-                            child: PopularAratiWidget(aratiList: aarti)),
-                      ),
+                      if (albums != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8.0, vertical: 8.0),
+                          child: PopularAlbumsWidget(albums: albums!),
+                        ),
+                      if (artists != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CommonSeeMoreListTile(
+                                txt: "Popular Artists",
+                                isSeeMore: true,
+                                onTap: () {
+                                  context.push(Routes.albumsArtistsListScreen,
+                                      extra: AlbumsArtistListArgs(
+                                        null,
+                                        artists,
+                                        'Popular Artists',
+                                        false,
+                                      ));
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                              SizedBox(
+                                height: 120,
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: artists?.content.length ?? 0,
+                                  itemBuilder: (context, index) {
+                                    final artist = artists?.content[index];
+                                    return GestureDetector(
+                                      onTap: () {
+                                        context.push(
+                                          Routes.musicListPage,
+                                          extra: MusicListArgs(
+                                            appBarName:
+                                                artist?.singerName ?? '',
+                                            songs:
+                                                artist?.songResponseList ?? [],
+                                          ),
+                                        );
+                                      },
+                                      child: Container(
+                                        margin:
+                                            const EdgeInsets.only(right: 12.0),
+                                        width: 120,
+                                        height: 120,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          image: DecorationImage(
+                                            image: NetworkImage(
+                                                artist?.singerImage?.filePath ??
+                                                    ''),
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        child: Stack(
+                                          children: [
+                                            Positioned(
+                                              bottom: 8,
+                                              left: 8,
+                                              child: Text(
+                                                artist?.singerName ?? '',
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                     ]
                   ],
                 );

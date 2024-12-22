@@ -1,0 +1,22 @@
+import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:daiv/module/community_screen/domain/i_community_repository.dart';
+import 'package:daiv/utils/constants/api_end_points.dart';
+
+final class CommunityRepositoryImpl implements ICommunityRepository {
+  final _networkService = NetworkService();
+  @override
+  Future<CommunityTempleModel> getCommunities() async {
+    final res =
+        await _networkService.get(endpoint: ApiEndPoints.getCommunities);
+    return CommunityTempleModel.fromJson(res.body);
+  }
+
+  @override
+  Future<bool> joinCommunity(String commId) async {
+    final res = await _networkService.put(
+      endpoint: '${ApiEndPoints.joinCommunity}/$commId',
+    );
+    return res.code == 200 && res.body;
+  }
+}

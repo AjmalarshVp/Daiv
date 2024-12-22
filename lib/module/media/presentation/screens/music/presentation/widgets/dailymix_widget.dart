@@ -9,7 +9,7 @@ import '../../data/dailymix_model.dart';
 class DailyMixWidget extends StatefulWidget {
   final List<SongResponseList> mixes;
 
-  const DailyMixWidget({Key? key, required this.mixes}) : super(key: key);
+  const DailyMixWidget({super.key, required this.mixes});
 
   @override
   State<DailyMixWidget> createState() => _DailyMixWidgetState();
@@ -58,7 +58,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
       ),
       child: Row(
         children: [
-          Image.asset(
+          Image.network(
             mix.songImage?.filePath ?? "",
             width: 40,
             height: 40,

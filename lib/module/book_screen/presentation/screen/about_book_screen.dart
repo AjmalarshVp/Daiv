@@ -36,11 +36,14 @@ class _BookreadState extends State<AboutBookScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Align(
-                alignment: Alignment.bottomRight,
-                child: CustomSvgIcons(
-                  icon: SvgIcons.shareIcon,
-                  color: Colors.grey,
+              GestureDetector(
+                onTap: () {},
+                child: Align(
+                  alignment: Alignment.bottomRight,
+                  child: CustomSvgIcons(
+                    icon: SvgIcons.shareIcon,
+                    color: Colors.grey,
+                  ),
                 ),
               ),
               Image.network(

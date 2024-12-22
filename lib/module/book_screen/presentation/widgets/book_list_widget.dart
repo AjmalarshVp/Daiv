@@ -19,6 +19,8 @@ class BookListWidget extends StatefulWidget {
 }
 
 class BookListWidgetState extends State<BookListWidget> {
+  bool isLiked = false;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -43,22 +45,28 @@ class BookListWidgetState extends State<BookListWidget> {
               ),
             ),
             8.hGap,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  widget.book.bookName ?? '',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  isLiked = !isLiked;
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    widget.book.bookName ?? '',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                SvgPicture.asset(
-                  SvgIcons.favIcon,
-                  width: 20,
-                  height: 20,
-                ),
-              ],
+                  CustomSvgIcons(
+                    icon: isLiked ? SvgIcons.filledFav : SvgIcons.favIcon,
+                    color: Theme.of(context).primaryColor,
+                  ),
+                ],
+              ),
             ),
             Text(
               widget.book.authorName ?? '',

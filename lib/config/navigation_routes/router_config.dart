@@ -19,6 +19,7 @@ import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dar
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
@@ -43,6 +44,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/albums_artists_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_landing_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/music_list_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/play_list_screen.dart';
@@ -383,7 +385,9 @@ final router = GoRouter(
         builder: (context, state) => const CommunityDetailsScreen()),
     GoRoute(
         path: Routes.communityInfo,
-        builder: (context, state) => const CommunityInfoScreen()),
+        builder: (context, state) => CommunityInfoScreen(
+          community: state.extra as Content,
+        )),
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => ExploreTempleScreen(
@@ -478,6 +482,11 @@ final router = GoRouter(
       path: Routes.productDetailScreen,
       builder: (context, state) =>
           ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    ),
+    GoRoute(
+      path: Routes.albumsArtistsListScreen,
+      builder: (context, state) =>
+          AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs),
     ),
   ],
 );

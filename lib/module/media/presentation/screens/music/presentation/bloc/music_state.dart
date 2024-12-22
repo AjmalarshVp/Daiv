@@ -68,3 +68,15 @@ class PlayListSongs extends MusicState {
 
   PlayListSongs({required this.songs});
 }
+
+final class FetchPopularAlbumsState extends MusicState{
+  final album.AlbumModel albums;
+
+  FetchPopularAlbumsState(this.albums);
+}
+
+final class FetchArtistsState extends MusicState{
+  final artist.ArtistModel artists;
+
+  FetchArtistsState(this.artists);
+}

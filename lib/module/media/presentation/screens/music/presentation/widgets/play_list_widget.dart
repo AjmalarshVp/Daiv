@@ -8,7 +8,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
-import '../../data/arati_model.dart';
+import '../../data/album_model.dart';
 import '../arguments/play_songs_list.dart';
 
 class PlayListWidget extends StatefulWidget {

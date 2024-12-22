@@ -24,6 +24,7 @@ class ApiEndPoints {
   static const dailyMixMusic = "song/daily/mix";
   static const getAllArtist = "singer/all/songs";
   static const getAllAlbum = "album/all/songs";
+  static const getTarotData = "tarot/get/tarot/data";
 
   static String addSongToPlayList(int songId, int playListId) {
     return 'song/playlist/toggle/$songId/$playListId';
@@ -48,4 +49,6 @@ class ApiEndPoints {
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
   static const getBookContent = "books/chapters/";
+  static const getCommunities = "temple/user/temple";
+  static const joinCommunity = "temple/join/";
 }

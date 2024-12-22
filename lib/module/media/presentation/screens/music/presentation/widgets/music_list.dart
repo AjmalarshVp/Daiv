@@ -14,7 +14,7 @@ import 'bottom_sheet.dart';
 
 class MusicList extends StatefulWidget {
   final String categoryName;
-  final List<SongResponseList> musicData;
+  final List<dynamic> musicData;
 
   const MusicList({
     Key? key,

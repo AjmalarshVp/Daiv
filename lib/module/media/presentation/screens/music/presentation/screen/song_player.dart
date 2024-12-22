@@ -53,6 +53,7 @@ class _SongPlayerState extends State<SongPlayer>
   @override
   void dispose() {
     _controller.dispose();
+    _service.dispose();
     super.dispose();
   }
 
@@ -145,10 +146,8 @@ class _SongPlayerState extends State<SongPlayer>
                                         CrossAxisAlignment.start,
                                     children: [
                                       TextWidget(
-                                        textContent: widget
-                                                .songs
-                                                .songs[index.value]
-                                                .songName ??
+                                        textContent: widget.songs
+                                                .songs[index.value].songName ??
                                             "",
                                         tStyle: style.medium20!,
                                       ),

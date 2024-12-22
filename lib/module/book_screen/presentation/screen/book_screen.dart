@@ -23,12 +23,6 @@ class Books extends StatefulWidget {
 }
 
 class _BooksState extends State<Books> {
-  final List<String> categories = [
-    'Mythological stories of India',
-    'Sacred Books',
-    'Rituals and Puja'
-  ];
-
   BookCategoryModel? bookCategories;
   BookPreviewModel? bookPreviews;
   bool isLoading = false;
