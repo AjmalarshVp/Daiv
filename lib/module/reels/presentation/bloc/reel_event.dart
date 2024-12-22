@@ -1,0 +1,31 @@
+part of 'reel_bloc.dart';
+
+sealed class ReelEvent {
+  const ReelEvent();
+}
+
+class AddReel extends ReelEvent {
+  final String description;
+  final XFile reelsVideo;
+  final int duration;
+
+  AddReel({
+    required this.description,
+    required this.reelsVideo,
+    required this.duration,
+  });
+}
+
+class GetMyReels extends ReelEvent {
+  GetMyReels({this.isMyProfile = false});
+
+  final bool isMyProfile;
+}
+
+class GetReels extends ReelEvent {}
+
+class DeleteReel extends ReelEvent {
+  DeleteReel({required this.id});
+
+  final int id;
+}

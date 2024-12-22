@@ -3,12 +3,11 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gif/gif.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../../utils/constants/routes_name.dart';
 
 class MemoryGameLandingPage extends StatefulWidget {
   const MemoryGameLandingPage({super.key});
@@ -71,7 +70,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                             color: Colors.white,
                           ),
                           onPressed: () {
-                            context.push(Routes.memoryGameLevelScreen);
+                            context.push(Routes.memoryGameLevelsPage);
                           },
                         ),
                       ),

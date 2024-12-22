@@ -16,16 +16,8 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  goToSignup(BuildContext context) async {
-    await Future.delayed(const Duration(seconds: 3));
-    if (context.mounted) {
-      context.go(Routes.walkThroughScreen);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    goToSignup(context);
     return CustomScaffold(
       body: BlocProvider(
         create: (BuildContext context) =>

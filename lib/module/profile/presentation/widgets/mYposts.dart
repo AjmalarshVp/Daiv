@@ -1,34 +1,72 @@
 import 'package:flutter/material.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:video_player/video_player.dart';
 
-import '../../../../utils/constants/assets_path.dart';
-
-class MyPost extends StatelessWidget {
+class MyPost extends StatefulWidget {
   final VoidCallback onPressed;
-  final String imagePath; // Accepting the image path as a parameter
+  final String reelUrl;
 
   const MyPost({
-    Key? key,
+    super.key,
     required this.onPressed,
-    required this.imagePath, // Accept image path as a parameter
-  }) : super(key: key);
+    required this.reelUrl,
+  });
+
+  @override
+  State<MyPost> createState() => _MyPostState();
+}
+
+class _MyPostState extends State<MyPost> {
+  late VideoPlayerController controller;
+
+  final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = VideoPlayerController.networkUrl(Uri.parse(widget.reelUrl))
+      ..initialize();
+
+    controller.addListener(() {
+      if (controller.value.isInitialized) {
+        isInitialised.value = true;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.pause();
+    controller.dispose();
+    isInitialised.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
     return GestureDetector(
-      onTap: onPressed,
+      onTap: widget.onPressed,
       child: Container(
-        margin: EdgeInsets.all(4),
+        margin: const EdgeInsets.all(4),
         width: 100,
         height: 100,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Colors.grey[350],
           borderRadius: BorderRadius.circular(15),
-          image: DecorationImage(
-            image: AssetImage(imagePath),
-            fit: BoxFit.cover,
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(15),
+          child: AspectRatio(
+            aspectRatio: controller.value.aspectRatio,
+            child: ValueListenableBuilder<bool>(
+                valueListenable: isInitialised,
+                builder: (context, value, _) {
+                  if (value) {
+                    return VideoPlayer(controller);
+                  } else {
+                    return const SizedBox();
+                  }
+                }),
           ),
         ),
       ),

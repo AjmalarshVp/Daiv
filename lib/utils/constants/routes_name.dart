@@ -27,7 +27,7 @@ class Routes {
   static const talkToAstroleger = '/talkToAstrolegerScreen';
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
-  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const memoryGameScreen = '/memoryGameScreen';
   static const categoryVideo = '/categoryVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
@@ -81,7 +81,11 @@ class Routes {
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
+  static const meditationLevelScreen = '/meditationLevelScreen';
+
   static const sevaCheckout = '/sevaCheckout';
+  static const pujariListLandingScreen = '/PujariListLandingScreen';
+  static const categoryListScreen = '/categoryListScreen';
   static const playListSongs = '/playListSongs';
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';

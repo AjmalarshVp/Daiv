@@ -18,6 +18,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/constants/tune_assets.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,6 +34,8 @@ class TempleScreen extends StatefulWidget {
 class _TempleScreenState extends State<TempleScreen>
     with TickerProviderStateMixin {
   final AudioPlayerService _playerService = AudioPlayerService();
+  final ValueNotifier<bool> isPlaying = ValueNotifier<bool>(false);
+
   late TempleBloc _bloc;
   final TextEditingController _searchMusic = TextEditingController();
   final List<String> selectedIndex = [];
@@ -120,7 +123,7 @@ class _TempleScreenState extends State<TempleScreen>
                     },
                   ),
                 ),
-                150.hGap,
+                210.hGap,
                 SizedBox(
                   height: 300.h,
                   child: Stack(
@@ -137,7 +140,7 @@ class _TempleScreenState extends State<TempleScreen>
                               return Stack(
                                 children: [
                                   Positioned(
-                                    top: 5.h,
+                                    top: 20.h,
                                     left: 100.w,
                                     child: Container(
                                       height: 182.h,
@@ -162,7 +165,7 @@ class _TempleScreenState extends State<TempleScreen>
                               return Stack(
                                 children: [
                                   Positioned(
-                                    top: 68.h,
+                                    top: 80.h,
                                     left: 76.w,
                                     child: Container(
                                       height: 121.h,
@@ -182,7 +185,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 68.h,
+                                    top: 80.h,
                                     right: 72.w,
                                     child: Container(
                                       height: 121.h,
@@ -247,7 +250,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 95.h,
+                                    top: 105.h,
                                     left: 135.w,
                                     child: Container(
                                       height: 93.h,
@@ -312,7 +315,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 95.h,
+                                    top: 105.h,
                                     left: 98.w,
                                     child: Container(
                                       height: 93.h,
@@ -332,7 +335,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 95.h,
+                                    top: 105.h,
                                     right: 98.w,
                                     child: Container(
                                       height: 93.h,
@@ -397,7 +400,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 110.h,
+                                    top: 120.h,
                                     left: 71.w,
                                     child: Container(
                                       height: 77.h,
@@ -417,7 +420,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 110.h,
+                                    top: 120.h,
                                     right: 142.5.w,
                                     child: Container(
                                       height: 77.h,
@@ -437,7 +440,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     ),
                                   ),
                                   Positioned(
-                                    top: 110.h,
+                                    top: 120.h,
                                     right: 70.w,
                                     child: Container(
                                       height: 77.h,
@@ -533,7 +536,7 @@ class _TempleScreenState extends State<TempleScreen>
                         },
                       ),
                       Positioned(
-                        bottom: 0.h,
+                        bottom: -10.h,
                         child: CustomLottieAnimation(
                           height: 180.h,
                           width: 270.w,
@@ -602,7 +605,9 @@ class _TempleScreenState extends State<TempleScreen>
           children: [
             PngCardButton(
               buttonIcon: AssetsPath.shankIcon,
-              onPressed: () {},
+              onPressed: () {
+                _playerService.playTune(TunePath.shankSound);
+              },
             ),
             PngCardButton(
               buttonIcon: AssetsPath.diyaIcon,
@@ -622,6 +627,7 @@ class _TempleScreenState extends State<TempleScreen>
               onPressed: () {
                 _bellController.reset();
                 _bellController.forward();
+                _playerService.playTune(TunePath.bellSound);
               },
             ),
             CardButton(
@@ -675,7 +681,7 @@ class _TempleScreenState extends State<TempleScreen>
                 ),
                 24.hGap,
                 Container(
-                  height: 40.h,
+                  height: 45.h,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
@@ -754,61 +760,78 @@ class _TempleScreenState extends State<TempleScreen>
                       } else {
                         return SizedBox(
                           height: 300.h,
-                          child: ListView.builder(
-                            itemCount: state.songs.length,
-                            itemBuilder: (context, index) {
-                              return SizedBox(
-                                height: 40.h,
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      height: 33.h,
-                                      width: 33.w,
-                                      decoration: BoxDecoration(
-                                        image: DecorationImage(
-                                          image: NetworkImage(state
-                                              .songs[index].thumbArtiFileUrl),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                    ),
-                                    20.wGap,
-                                    TextWidget(
-                                      textContent: state.songs[index].title,
-                                      tStyle: theme
-                                          .extension<TextStyleThemeExtension>()!
-                                          .medium14!
-                                          .copyWith(
-                                            color: Colors.black,
-                                          ),
-                                    ),
-                                    const Spacer(),
-                                    CustomSvgIcons(
-                                      height: 15.h,
-                                      icon: SvgIcons.playIcon,
-                                      onTap: () {
-                                        if (_playerService.isPlaying) {
-                                          _playerService.stopAudio();
-                                        } else {
-                                          List<String> songUrls = [];
-                                          for (var i in state.songs) {
-                                            songUrls.add(i.artiFileUrl);
-                                          }
-
-                                          _playerService.playAudio(
-                                            AudioArguments(
-                                              songsUrl: songUrls,
-                                              index: index,
+                          child: ValueListenableBuilder(
+                              valueListenable: isPlaying,
+                              builder: (context, isPLayingSong, _) {
+                                return ListView.builder(
+                                  itemCount: state.songs.length,
+                                  itemBuilder: (context, index) {
+                                    return SizedBox(
+                                      height: 40.h,
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            height: 33.h,
+                                            width: 33.w,
+                                            decoration: BoxDecoration(
+                                              image: DecorationImage(
+                                                image: NetworkImage(state
+                                                    .songs[index]
+                                                    .thumbArtiFileUrl),
+                                                fit: BoxFit.fill,
+                                              ),
                                             ),
-                                          );
-                                        }
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
+                                          ),
+                                          20.wGap,
+                                          TextWidget(
+                                            textContent:
+                                                state.songs[index].title,
+                                            tStyle: theme
+                                                .extension<
+                                                    TextStyleThemeExtension>()!
+                                                .medium14!
+                                                .copyWith(
+                                                  color: Colors.black,
+                                                ),
+                                          ),
+                                          const Spacer(),
+                                          CustomSvgIcons(
+                                            height: 15.h,
+                                            touchableHeight: 20.h,
+                                            touchableWidth: 20.w,
+                                            icon: isPLayingSong
+                                                ? (index ==
+                                                        _playerService
+                                                            .songIndex)
+                                                    ? SvgIcons.pauseIcon
+                                                    : SvgIcons.playIcon
+                                                : SvgIcons.playIcon,
+                                            onTap: () {
+                                              if (_playerService.isPlaying) {
+                                                _playerService.stopAudio();
+                                                isPlaying.value = false;
+                                              } else {
+                                                List<String> songUrls = [];
+                                                for (var i in state.songs) {
+                                                  songUrls.add(i.artiFileUrl);
+                                                }
+
+                                                _playerService.playAudio(
+                                                  AudioArguments(
+                                                    songsUrl: songUrls,
+                                                    index: index,
+                                                  ),
+                                                );
+                                                isPlaying.value = true;
+                                              }
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                );
+                              }),
                         );
                       }
                     } else {

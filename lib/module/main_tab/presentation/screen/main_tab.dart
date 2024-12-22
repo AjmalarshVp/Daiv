@@ -3,10 +3,9 @@ import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
-import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
-import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/store_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +19,7 @@ class MainTab extends StatefulWidget {
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
-  MotionTabBarController? _motionTabBarController;
+  late MotionTabBarController _motionTabBarController;
 
   @override
   void initState() {
@@ -36,7 +35,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void dispose() {
     super.dispose();
-    _motionTabBarController!.dispose();
+    _motionTabBarController.dispose();
   }
 
   @override
@@ -71,7 +70,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
           setState(() {
-            _motionTabBarController!.index = value;
+            _motionTabBarController.index = value;
           });
         },
       ),
@@ -79,13 +78,13 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         physics: const NeverScrollableScrollPhysics(),
         // swipe navigation handling is not supported
         controller: _motionTabBarController,
-        children: const [
-          HomeScreen(),
-          AstroLandingScreen(),
-          ReelsLandingPage(),
-          MediaLandingPage(),
-          SevaLandingScreen(),
-          HomeScreen(),
+        children: [
+          const HomeScreen(),
+          const AstroLandingScreen(),
+          const ReelsLandingPage(),
+          const MediaLandingPage(),
+          const SevaLandingScreen(),
+          StoreLandingScreen(),
         ],
       ),
     );

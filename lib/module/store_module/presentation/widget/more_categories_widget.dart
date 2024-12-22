@@ -4,13 +4,13 @@ class MoreCategoryPage extends StatefulWidget {
   final String imagepath;
   final String text;
   final Function(String) onCategorySelected;
-  final bool isSelected; // Receive the `isSelected` value
+  final bool isSelected;
 
   MoreCategoryPage({
     required this.imagepath,
     required this.text,
     required this.onCategorySelected,
-    required this.isSelected, // Receive `isSelected` value
+    required this.isSelected,
   });
 
   @override
@@ -18,13 +18,13 @@ class MoreCategoryPage extends StatefulWidget {
 }
 
 class _MoreCategoryPageState extends State<MoreCategoryPage> {
-  bool _isSelected = false;
-
   @override
-  void initState() {
-    super.initState();
-    // Initialize local state with the parent passed `isSelected`
-    _isSelected = widget.isSelected;
+  void didUpdateWidget(covariant MoreCategoryPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isSelected != oldWidget.isSelected) {
+      setState(() {
+      });
+    }
   }
 
   @override
@@ -34,22 +34,18 @@ class _MoreCategoryPageState extends State<MoreCategoryPage> {
       children: [
         GestureDetector(
           onTap: () {
-            // Call the parent function and pass the category name
             widget.onCategorySelected(widget.text);
-
-            // Toggle the selection state locally
-            setState(() {
-              _isSelected = !_isSelected;
-            });
           },
           child: Container(
             width: 105,
             height: 53,
             decoration: BoxDecoration(
-              color: _isSelected ? Color(0xFFCD9738) : Colors.transparent, // Update background color
+              color: widget.isSelected
+                  ? const Color(0xFFCD9738)
+                  : Colors.transparent, // Update background color
               border: Border.all(
-                color: Color(0xFFCFCFCF),
-                width: 1,  // Border width
+                color: const Color(0xFFCFCFCF),
+                width: 1, // Border width
               ),
             ),
             child: Row(
@@ -61,13 +57,14 @@ class _MoreCategoryPageState extends State<MoreCategoryPage> {
                   width: 32,
                   height: 32,
                 ),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     widget.text,
                     style: TextStyle(
                       fontSize: 11,
-                      color: _isSelected ? Colors.white : Colors.black, // Update text color
+                      fontFamily: 'Manrope',
+                      color: widget.isSelected ? Colors.white : Colors.black, // Update text color
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
