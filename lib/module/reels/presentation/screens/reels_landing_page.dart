@@ -8,6 +8,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
 
 class ReelsLandingPage extends StatefulWidget {
   const ReelsLandingPage({super.key});
@@ -18,6 +19,7 @@ class ReelsLandingPage extends StatefulWidget {
 
 class _ReelsLandingPageState extends State<ReelsLandingPage> {
   final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())..add(GetReels());
+  late VideoPlayerController playerController;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,12 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             ),
             const Spacer(),
             GestureDetector(
-              onTap: () => context.push(Routes.profileLandingPage),
+              onTap: () {
+                if (playerController.value.isPlaying) {
+                  playerController.pause();
+                }
+                context.push(Routes.profileLandingPage);
+              },
               child: const Icon(
                 Icons.camera_alt_outlined,
                 color: Colors.white,
@@ -57,8 +64,12 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             return PageView.builder(
               itemCount: 5,
               scrollDirection: Axis.vertical,
-              itemBuilder: (ctx, idx) =>
-                  ReelsPlayer(reelContent: state.data.content[idx]),
+              itemBuilder: (ctx, idx) => ReelsPlayer(
+                reelContent: state.data.content[idx],
+                player: (VideoPlayerController controller) {
+                  playerController = controller;
+                },
+              ),
             );
           } else {
             return Container(
