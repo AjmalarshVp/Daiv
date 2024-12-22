@@ -27,7 +27,7 @@ class Routes {
   static const talkToAstroleger = '/talkToAstrolegerScreen';
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
-  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const memoryGameScreen = '/memoryGameScreen';
   static const categoryVideo = '/categoryVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';

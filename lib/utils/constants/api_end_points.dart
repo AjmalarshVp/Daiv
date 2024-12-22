@@ -39,6 +39,9 @@ class ApiEndPoints {
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
   static String getCategoryVideos(String id) => "video/$id/category";
+  static String getGameByID(String id) => "memory/match/level/$id";
+  static String postGameCompleted(String id) => "memory/match/$id/complete";
+  static String getMemoryGameLevel = "memory/match/all/level";
   static String deleteReels(int id) => "reels/delete/$id";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
