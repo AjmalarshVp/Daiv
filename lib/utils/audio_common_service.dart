@@ -41,6 +41,15 @@ class AudioPlayerService {
     });
   }
 
+  Future<void> playTune(String assetPath) async {
+    try {
+      await _audioPlayer.setAsset(assetPath); // Use setAsset for local files
+      _audioPlayer.play();
+    } catch (e) {
+      debugPrint('Error playing audio: $e');
+    }
+  }
+
   // Pause the audio
   Future<void> pauseAudio() async {
     await _audioPlayer.pause();

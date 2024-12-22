@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -9,15 +10,24 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginSuccessScreen extends StatelessWidget {
-  const LoginSuccessScreen({super.key});
+  const LoginSuccessScreen({super.key, required this.args});
+  final RegistrationScreenArgs args;
 
   @override
   Widget build(BuildContext context) {
     Future.delayed(const Duration(seconds: 3)).then((onValue) {
       if (context.mounted) {
-        context.push(
-          Routes.mainTab,
-        );
+        if (args.needRegister) {
+          context.push(Routes.registrationScreen,
+              extra: RegistrationScreenArgs(
+                phoneNumber: args.phoneNumber,
+                needRegister: args.needRegister,
+              ));
+        } else {
+          context.push(
+            Routes.mainTab,
+          );
+        }
       }
     });
     final theme = Theme.of(context);
