@@ -41,4 +41,6 @@ class ApiEndPoints {
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
   static const getBookContent = "books/chapters/";
+  static const getCommunities = "temple/user/temple";
+  static const joinCommunity = "temple/join/";
 }

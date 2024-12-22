@@ -20,6 +20,7 @@ import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_li
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
@@ -401,7 +402,9 @@ final router = GoRouter(
         builder: (context, state) => const CommunityDetailsScreen()),
     GoRoute(
         path: Routes.communityInfo,
-        builder: (context, state) => const CommunityInfoScreen()),
+        builder: (context, state) => CommunityInfoScreen(
+          community: state.extra as Content,
+        )),
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => ExploreTempleScreen(

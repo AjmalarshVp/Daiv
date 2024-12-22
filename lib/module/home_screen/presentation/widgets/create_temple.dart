@@ -119,7 +119,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
 class UnicornOutlineButton extends StatelessWidget {
   final _GradientPainter _painter;
   final Widget _child;
-  final VoidCallback _callback;
+  final VoidCallback? _callback;
   final double _radius;
 
   UnicornOutlineButton({
@@ -128,7 +128,7 @@ class UnicornOutlineButton extends StatelessWidget {
     required double radius,
     required Gradient gradient,
     required Widget child,
-    required VoidCallback onPressed,
+    required VoidCallback? onPressed,
   })  : _painter = _GradientPainter(
             strokeWidth: strokeWidth, radius: radius, gradient: gradient),
         _child = child,

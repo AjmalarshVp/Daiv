@@ -1,68 +1,114 @@
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 
-class CommunityInfoScreen extends StatelessWidget {
-  const CommunityInfoScreen({super.key});
+class CommunityInfoScreen extends StatefulWidget {
+  const CommunityInfoScreen({super.key, required this.community});
+  final Content community;
+
+  @override
+  State<CommunityInfoScreen> createState() => _CommunityInfoScreenState();
+}
+
+class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
+  List<String> templeImages = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _getTempleImages();
+  }
+
+  void _getTempleImages() {
+    for (var i in widget.community.deityPhoto) {
+      templeImages.add(i.filePath ?? '');
+    }
+    for (var i in widget.community.interiorPhoto) {
+      templeImages.add(i.filePath ?? '');
+    }
+    for (var i in widget.community.exteriorPhoto) {
+      templeImages.add(i.filePath ?? '');
+    }
+    for (var i in widget.community.eventsPhoto) {
+      templeImages.add(i.filePath ?? '');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:CustomAppBar(title: "Community Info"),
+      appBar: CustomAppBar(title: "Community Info"),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Profile Section
-            const Center(
+            Center(
               child: Column(
                 children: [
                   CircleAvatar(
                     radius: 50,
                     backgroundImage: NetworkImage(
-                      'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
+                      widget.community.templeThumbnail?.filePath ?? '',
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
-                    'Isha Foundation',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    widget.community.templeName ?? '',
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    '12,325 Members',
-                    style: TextStyle(color: Colors.grey),
+                    '${widget.community.followerCount} Members',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-
             // Description Section
-            const Text(
-              'Description',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Visibility(
+              visible: widget.community.mythology?.isNotEmpty ?? false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Description',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.community.mythology ?? '',
+                    style: const TextStyle(
+                        fontSize: 13, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Isha Foundation is a nonprofit organization founded by Sadhguru Jaggi Vasudev. It focuses on spiritual growth, environmental initiatives, and community service...',
-              style: TextStyle(fontSize: 16, height: 1.5),
-            ),
-            const SizedBox(height: 16),
-
             // History Section
-            const Text(
-              'History of the temple',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Visibility(
+              visible: widget.community.templeHistory?.isNotEmpty ?? false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'History of the temple',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${widget.community.templeHistory}',
+                    style: TextStyle(fontSize: 16, height: 1.5),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Isha Foundation, founded in 1992 by Sadhguru Jaggi Vasudev in Coimbatore, India, began as an organization promoting yoga, meditation, and inner well-being...',
-              style: TextStyle(fontSize: 16, height: 1.5),
-            ),
-            const SizedBox(height: 16),
 
             // Media Section
             const Text(
@@ -78,15 +124,15 @@ class CommunityInfoScreen extends StatelessWidget {
                 crossAxisSpacing: 8,
                 mainAxisSpacing: 8,
               ),
-              itemCount: 9,
+              itemCount: templeImages.length,
               // Number of images
               itemBuilder: (context, index) {
                 return Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    image: const DecorationImage(
+                    image: DecorationImage(
                       image: NetworkImage(
-                        'https://t3.ftcdn.net/jpg/06/18/51/68/360_F_618516899_5MTPaCA96bARDcFysmB2XZYfzuOiJrtx.jpg', // Replace with actual URL
+                        templeImages[index],
                       ),
                       fit: BoxFit.cover,
                     ),
@@ -95,29 +141,40 @@ class CommunityInfoScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 16),
-
             // Mute Notification Toggle
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Mute Notification',
-                  style: TextStyle(fontSize: 16),
-                ),
-                Switch(
-                  activeTrackColor: const Color(0xff8C5E26),
-                  activeColor: Colors.white,
-                  value: true,
-                  onChanged: (value) {
-                    // Handle toggle
-                  },
-                ),
-              ],
+            Visibility(
+              visible: widget.community.join ?? false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Mute Notification',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                      Switch(
+                        activeTrackColor: const Color(0xff8C5E26),
+                        activeColor: Colors.white,
+                        value: true,
+                        onChanged: (value) {
+                          // Handle toggle
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Leave Button
+                  Center(child: CommonElevatedButton(label: "Leave Channel")),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-
-            // Leave Button
-            Center(child: CommonElevatedButton(label: "Leave Channel")),
+            Visibility(
+              child: CommonElevatedButton(
+                label: 'Join',
+              ),
+            ),
           ],
         ),
       ),
