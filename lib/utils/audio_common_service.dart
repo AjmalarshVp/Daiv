@@ -27,9 +27,20 @@ class AudioPlayerService {
     queue = allSong;
     songIndex = allSong.index;
     try {
+      print('|-------------------------------------------------------|');
+      print('|-------------            1           ------------------|');
+      print('|-------------------------------------------------------|');
       await _audioPlayer.setUrl(
           queue.songsUrl[allSong.index]); // Use setAsset for local files
-      _audioPlayer.play();
+      print(
+          '|---------------------${_audioPlayer.load()}----------------------------------|');
+      print(
+          '|-------------            ${queue.songsUrl[allSong.index]}           ------------------|');
+      print('|-------------------------------------------------------|');
+      await _audioPlayer.play();
+      print('|-------------------------------------------------------|');
+      print('|-------------            3           ------------------|');
+      print('|-------------------------------------------------------|');
       intStreamController.value = 0;
     } catch (e) {
       debugPrint('${queue.songsUrl[allSong.index]}Error playing audio: $e');

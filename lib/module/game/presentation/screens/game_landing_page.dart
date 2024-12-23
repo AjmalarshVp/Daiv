@@ -112,7 +112,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
                     CardButton(
-                      onPressed: () {},
+                      onPressed: () =>
+                          context.push(Routes.meditationLandingScreen),
                       buttonName: 'Path to devotion',
                       buttonIcon: AssetsPath.devotionGameIcon,
                     ),
