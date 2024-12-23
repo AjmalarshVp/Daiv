@@ -7,8 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelsPlayer extends StatefulWidget {
-  const ReelsPlayer({super.key, required this.reelContent});
-
+  const ReelsPlayer(
+      {super.key, required this.reelContent, required this.player});
+  final Function(VideoPlayerController contro) player;
   final ReelContent reelContent;
   @override
   State<ReelsPlayer> createState() => _ReelsPlayerState();
@@ -30,7 +31,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
       ..initialize();
 
     controller.play();
-
+    widget.player.call(controller);
     controller.addListener(() {
       if (controller.value.isInitialized) {
         isInitialised.value = true;
