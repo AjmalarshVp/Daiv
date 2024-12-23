@@ -165,6 +165,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             onTap: () {
                               context.push(
                                 Routes.communityDetailsScreen,
+                                extra: communityList[index],
                               );
                             },
                           );

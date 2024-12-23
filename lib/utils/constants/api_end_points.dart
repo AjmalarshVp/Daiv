@@ -51,4 +51,6 @@ class ApiEndPoints {
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
+  static String getCommunityPosts(String templeId) =>
+      "community/post/$templeId/all";
 }

@@ -382,7 +382,9 @@ final router = GoRouter(
         builder: (context, state) => CommunityScreen()),
     GoRoute(
         path: Routes.communityDetailsScreen,
-        builder: (context, state) => const CommunityDetailsScreen()),
+        builder: (context, state) => CommunityDetailsScreen(
+          community: state.extra as Content,
+        )),
     GoRoute(
         path: Routes.communityInfo,
         builder: (context, state) => CommunityInfoScreen(

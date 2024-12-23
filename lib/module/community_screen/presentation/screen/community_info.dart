@@ -139,7 +139,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:CustomAppBar(title: "Community Info"),
+      appBar: CustomAppBar(title: "Community Info"),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(

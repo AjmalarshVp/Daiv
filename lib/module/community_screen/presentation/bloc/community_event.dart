@@ -9,3 +9,9 @@ final class JoinCommunityEvent extends CommunityEvent{
 
   JoinCommunityEvent(this.commId);
 }
+
+final class GetCommunityPostsEvent extends CommunityEvent{
+  final String templeId;
+
+  GetCommunityPostsEvent(this.templeId);
+}
