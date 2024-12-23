@@ -17,6 +17,7 @@ class PujariShippingAddressWidget extends StatefulWidget {
 
 class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidget> {
   bool isChecked = false;
+  final TextEditingController _usernameController = TextEditingController(); // Controller for the username text field
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
         children: [
           SizedBox(height: 12),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0,vertical: 8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -65,8 +66,7 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
                         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         child: GestureDetector(
                           onTap: () {
-                            context.push(Routes.PujariAddAddressScreen,
-                            );
+                            context.push(Routes.PujariAddAddressScreen);
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -93,7 +93,7 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
                     ],
                   ),
                 ),
-                SizedBox(height: 24,),
+                SizedBox(height: 24),
                 Container(
                   height: 52,
                   decoration: BoxDecoration(
@@ -114,8 +114,7 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child:
-                    Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
@@ -147,15 +146,13 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
                         ),
                       ],
                     ),
-
                   ),
                 ),
-                SizedBox(height: 24,),
-                Column(
+                SizedBox(height: 24),
+                const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Add your text here
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
                         'Add special puja instructions',
@@ -163,42 +160,70 @@ class _PujariShippingAddressWidgetState extends State<PujariShippingAddressWidge
                           fontSize: 18,
                           fontFamily: 'Cabinet Grotesk',
                           fontWeight: FontWeight.w500,
-                          color: Colors.black, // Text color
+                          color: Colors.black,
                         ),
                       ),
                     ),
-                    CustomPaint(
-                      painter: GradientBorderPainter(),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.transparent, // Transparent background
-                          border: Border.all(
+                    // CustomPaint(
+                    //   painter: GradientBorderPainter(),
+                    //   child: Container(
+                    //     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                    //     decoration: BoxDecoration(
+                    //       color: Colors.transparent,
+                    //       border: Border.all(
+                    //         color: Colors.grey,
+                    //         width: 1,
+                    //       ),
+                    //       borderRadius: BorderRadius.circular(12),
+                    //     ),
+                    //     child: const Row(
+                    //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //       children: [
+                    //         Row(
+                    //           children: [
+                    //             Text(
+                    //               'Text',
+                    //               style: TextStyle(
+                    //                 fontSize: 16,
+                    //                 color: Colors.grey,
+                    //               ),
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 0),
+                  child: SizedBox(
+                    // width: 373,
+                    child: TextField(
+                      controller: _usernameController,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.grey,
+                            width: 1.0,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
                             color: Colors.grey,
                             width: 1,
                           ),
-                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Text' ,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                        hintText: 'Text',
+                        hintStyle: TextStyle(color: Colors.grey),
                       ),
                     ),
-                  ],
-                )
+                  ),
+                ),
+                SizedBox(height: 24),
               ],
             ),
           ),

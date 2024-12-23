@@ -56,7 +56,7 @@ class _SimilarProductsState extends State<SimilarProducts> {
                   children: [
                     Text(
                       widget.productName,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
