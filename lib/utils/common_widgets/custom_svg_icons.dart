@@ -175,6 +175,9 @@ class SvgIcons {
   static String downloadicon = 'assets/svg/downloadicon.svg';
   static String calendar2 = 'assets/svg/calendar2.svg';
   static String cross = 'assets/svg/cross.svg';
+  static String plus2 = 'assets/svg/plus.svg';
+  static String mudra2 = 'assets/svg/mudrasvg.svg';
+  static String checkbox2 = 'assets/svg/checkbox.svg';
 
 
 

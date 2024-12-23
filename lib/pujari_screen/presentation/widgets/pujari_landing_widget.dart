@@ -84,7 +84,7 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(widget.firstImage),
-                                fit: BoxFit.cover,
+                                fit: BoxFit.contain,
                               ),
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -135,7 +135,7 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      color: Colors.white, // Set the background color to white
+                      color: Colors.white,
                       child: CustomPaint(
                         painter: GradientBorderPainter(),
                         child: Padding(
@@ -146,7 +146,7 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(widget.secondImage),
-                                fit: BoxFit.cover,
+                                fit: BoxFit.contain,
                               ),
                               borderRadius: BorderRadius.circular(8),
                             ),

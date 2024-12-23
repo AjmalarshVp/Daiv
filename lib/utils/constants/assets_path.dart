@@ -106,12 +106,21 @@ class AssetsPath {
   static const saraswati = "assets/png/saraswati.png";
   static const homa = "assets/png/homa.png";
   static const saraswati2 = "assets/png/saraswati2.png";
-  static const namakaranm = "assets/png/namakaranm.png";
+  static const namakaran = "assets/png/namakaran.png";
   static const jatakaranam = "assets/png/jatakaranam.png";
   static const shradh1 = "assets/png/shradh1.png";
   static const shradh2 = "assets/png/shradh2.png";
   static const ganeshahoma = "assets/png/ganeshahoma.png";
   static const details_image1 = "assets/png/details_image1.png";
+  static const ramkishan = "assets/png/ramkishan.png";
+  static const ramkishan2 = "assets/png/ramkishan2.png";
+  static const ramkishan3 = "assets/png/ramkishan3.png";
+  static const ramkishan4 = "assets/png/ramkishan4.png";
+  static const profileimage = "assets/png/profileimage.png";
+  static const photovedio = "assets/png/photovedio.png";
+  static const diwalikit = "assets/png/diwalikit.png";
+  static const bookedpujari = "assets/png/bookedpujari.png";
+  static const mudrapng = "assets/png/mudrapng.png";
 
 
 }

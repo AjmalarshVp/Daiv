@@ -70,6 +70,10 @@ import 'package:daiv/module/temple/presentation/screens/create_temple/presentati
 import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
+import 'package:daiv/pujari_screen/presentation/arguments/my_cart_pujari_args.dart';
+import 'package:daiv/pujari_screen/presentation/arguments/select_pujari_args.dart';
+import 'package:daiv/pujari_screen/presentation/screens/cart_without_address_screen.dart';
+import 'package:daiv/pujari_screen/presentation/screens/select_pujari_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
@@ -84,9 +88,14 @@ import '../../module/seva/presentation/screens/checkout_screen.dart';
 import '../../module/seva/presentation/screens/see_more_screen.dart';
 import '../../pujari_screen/presentation/arguments/puja_details_args.dart';
 import '../../pujari_screen/presentation/arguments/pujari_screen_args.dart';
+import '../../pujari_screen/presentation/screens/cart_without_address_screen.dart';
+import '../../pujari_screen/presentation/screens/cart_without_address_screen.dart';
+import '../../pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
+import '../../pujari_screen/presentation/screens/pujari_add_address_screen.dart';
 import '../../pujari_screen/presentation/screens/pujari_details_screen.dart';
 import '../../pujari_screen/presentation/screens/pujari_list_screen.dart';
-import '../../pujari_screen/presentation/screens/pujari_lp_screen.dart';
+import '../../pujari_screen/presentation/screens/pujari_landing_screen.dart';
+import '../../pujari_screen/presentation/screens/pujari_profile_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -414,6 +423,28 @@ final router = GoRouter(
         builder: (context, state) => PujariListLandingScreen(
           args: state.extra as PoojatypeArgs,
         )),
+    GoRoute(
+      path: Routes.SelectPujariScreen,
+      builder: (context, state) => const SelectPujariScreen(),
+    ),
+    GoRoute(
+      path: Routes.MyCartPujariScreen,
+      builder: (context, state) =>  MyCartPujariScreen(
+        args: state.extra as MyCartPujariArgs,
 
+      ),
+    ),
+    GoRoute(
+      path: Routes.PujariProfileScreen,
+      builder: (context, state) => PujariProfileScreen(args: state.extra as SelectPujariArgs,),
+    ),
+    GoRoute(
+      path: Routes.PujariAddAddressScreen,
+      builder: (context, state) => const PujariAddAddressScreen(),
+    ),
+    GoRoute(
+      path: Routes.CartWithoutAddressScreen,
+      builder: (context, state) =>  CartWithoutAddressScreen(args: state.extra as MyCartPujariArgs,),
+    ),
   ],
 );

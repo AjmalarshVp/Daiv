@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../utils/common_widgets/common_border_widget.dart';
@@ -35,88 +34,101 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.text,
+            widget.text,  // Your label for the dropdown
             style: const TextStyle(
               fontWeight: FontWeight.w500,
               fontSize: 18,
-              // fontFamily: 'Cabinet Grotesk',
               color: Colors.black,
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
-            child: CustomPaint(
-              painter: GradientBorderPainter(),
-              child: SizedBox(
-                width: 373,
-                height: 50,
-                child: DropdownButtonFormField<String>(
-                  borderRadius: BorderRadius.circular(12),
-                  decoration: const InputDecoration(
-                    contentPadding: EdgeInsets.symmetric(horizontal: 10.0),
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
+            child: SizedBox(
+              width: 373,
+              height: 52,
+              child: DropdownButtonFormField<String>(
+                borderRadius: BorderRadius.circular(12),
+                decoration: const InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 10.0),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFFB0B0B0)),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
-                  value: _selectedItem,
-                  hint: Text(
-                    widget.hintText,
-                    style: const TextStyle(
-                      color: Color(0xFFB0B0B0),
-                    ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFFB0B0B0)),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
-                  onChanged: (newValue) {
-                    setState(() {
-                      _selectedItem = newValue;
-                    });
-                  },
-                  selectedItemBuilder: (BuildContext context) {
-                    return widget.dropdownItems.map((item) {
-                      return Text(
-                        item,
-                        style: const TextStyle(color: Colors.black,
-                          fontSize: 14,
-                          fontFamily: 'Manrope',
-                          fontWeight: FontWeight.w600,
-                        ),
-                      );
-                    }).toList();
-                  },
-                  items: [
-                     DropdownMenuItem<String>(
-                      value: null,
-                      enabled: false,
-                      child: Text(
-                       widget.headline,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                          fontFamily: 'Manrope',
-                          fontSize: 16,
-                        ),
+                ),
+                value: _selectedItem ?? widget.dropdownItems.first,
+                hint: Text(
+                  widget.hintText,
+                  style: const TextStyle(
+                    color: Color(0xFFB0B0B0),
+                  ),
+                ),
+                onChanged: (newValue) {
+                  setState(() {
+                    _selectedItem = newValue;
+                    print("Selected item: $_selectedItem");
+                  });
+
+                  FocusScope.of(context).requestFocus(FocusNode());
+                },
+                selectedItemBuilder: (BuildContext context) {
+                  return widget.dropdownItems.map((item) {
+                    return Text(
+                      _selectedItem ?? widget.hintText,  // Show selected item or hint text
+                      style: TextStyle(
+                        color: _selectedItem == null ? Color(0xFFB0B0B0) : Colors.black, // Dim color for hint text and black for selected text
+                        fontSize: 14,
+                        fontFamily: 'Manrope',
+                        fontWeight: FontWeight.w600,
                       ),
-                    ),
-                    ...widget.dropdownItems.map((item) {
-                      return DropdownMenuItem<String>(
-                        value: item,
-                        child: DropdownMenuItemContent(
-                          text: item,
-                          isSelected: _selectedItem == item,
-                          onSelect: (String value) {
-                            setState(() {
-                              _selectedItem = value;
-                            });
-                            Navigator.pop(context);
-                          },
+                    );
+                  }).toList();
+                },
+                items: [
+                  // Custom dropdown item that contains the headline
+                  DropdownMenuItem<String>(
+                    value: '',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.headline,  // Display the headline inside the dropdown
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.black,
+                          ),
                         ),
-                      );
-                    }).toList(),
-                  ],
-                  dropdownColor: Colors.white,
-                  icon: SvgPicture.asset(
-                    SvgIcons.downwardArrow,
-                    height: 6,
-                    width: 10,
+                        Divider(), // Optional: a separator for visual clarity
+                      ],
+                    ),
                   ),
+                  // Add the dropdown items from the list
+                  ...widget.dropdownItems.map((item) {
+                    return DropdownMenuItem<String>(
+                      value: item,
+                      child: DropdownMenuItemContent(
+                        text: item,
+                        isSelected: _selectedItem == item,
+                        onSelect: (String value) {
+                          setState(() {
+                            _selectedItem = value;
+                            print("Selected item inside dropdown: $_selectedItem");
+                          });
+                          FocusScope.of(context).requestFocus(FocusNode());
+                        },
+                      ),
+                    );
+                  }).toList(),
+                ],
+                dropdownColor: Colors.white,
+                icon: SvgPicture.asset(
+                  SvgIcons.downwardArrow,
+                  height: 6,
+                  width: 10,
                 ),
               ),
             ),

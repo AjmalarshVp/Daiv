@@ -35,7 +35,7 @@ class _PujariListWidgetState extends State<PujariListWidget> {
                   context.push(Routes.PujaDetailScreen,
                     extra: PoojadetailArgs(
                       pujaType: widget.firstButtonLabel,
-                      imagePath:widget.firstImage// Pass the button label
+                      imagePath:widget.firstImage
                     ),
                   );
                 },
@@ -49,7 +49,7 @@ class _PujariListWidgetState extends State<PujariListWidget> {
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(widget.firstImage),
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                         ),
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -87,7 +87,6 @@ class _PujariListWidgetState extends State<PujariListWidget> {
                   ),
                 ),
               ),
-
               SizedBox(height: 10),
             ],
           ),

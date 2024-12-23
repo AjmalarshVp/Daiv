@@ -46,7 +46,7 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
         SizedBox(
           height: 258,
           child: PageView.builder(
-            itemCount: widget.imageUrls.length + 1, // +1 to account for the first image
+            itemCount: widget.imageUrls.length + 1,
             onPageChanged: (index) {
               setState(() {
                 _currentIndex = index;
@@ -54,7 +54,6 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
             },
             itemBuilder: (context, index) {
               if (index == 0) {
-                // First slide - show imagePath
                 return Image.asset(
                   widget.imagePath,
                   width: 343,
@@ -62,9 +61,8 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                   fit: BoxFit.contain,
                 );
               } else {
-                // Subsequent slides - show imageUrls
                 return Image.asset(
-                  widget.imageUrls[index - 1], // Subtract 1 to get the correct index for imageUrls
+                  widget.imageUrls[index - 1],
                   width: 343,
                   height: 245,
                   fit: BoxFit.contain,

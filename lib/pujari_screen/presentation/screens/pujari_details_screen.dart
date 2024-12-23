@@ -1,11 +1,14 @@
+import 'package:daiv/pujari_screen/presentation/screens/select_pujari_screen.dart';
 import 'package:daiv/pujari_screen/presentation/widgets/textfield_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 
+import '../../../utils/constants/routes_name.dart';
 import '../arguments/puja_details_args.dart';
 import '../widgets/calender_field_widget.dart';
 import '../widgets/puja_details_widget.dart';
@@ -21,6 +24,7 @@ class PujaDetailScreen extends StatefulWidget {
 
 class _ProductDetailScreenState extends State<PujaDetailScreen> {
   String? selectedCategory;
+  List<String?> selectedValues = [null, null, null]; // Track selections for each dropdown
 
   @override
   Widget build(BuildContext context) {
@@ -34,21 +38,28 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
     final List<Map<String, dynamic>> fields = [
       {
         'text': 'Select Religion',
-        'hinttext':'Religion',
-        'dropdownItems': ['Brahman', 'Kshatriya', 'Vaishya', 'Shudra','Dalits'],
-        'headline':'Choose Region',
+        'hinttext': 'Religion',
+        'dropdownItems': ['Brahman', 'Kshatriya', 'Vaishya', 'Shudra', 'Dalits'],
+        'headline': 'Choose Region',
       },
       {
         'text': 'Select State',
-        'hinttext':'State',
-        'dropdownItems': ['Karnataka','Maharashtra', 'Tamil Nadu', 'Kerala', 'Odisha','West Bengal'],
-        'headline':'Choose Region'
+        'hinttext': 'State',
+        'dropdownItems': [
+          'Karnataka',
+          'Maharashtra',
+          'Tamil Nadu',
+          'Kerala',
+          'Odisha',
+          'West Bengal'
+        ],
+        'headline': 'Choose Region',
       },
       {
         'text': 'Online/Offline',
-        'hinttext':'Online/Offline',
-        'dropdownItems': ['online','offline'],
-        'headline':'Choose Region'
+        'hinttext': 'Online/Offline',
+        'dropdownItems': ['online', 'offline'],
+        'headline': 'Choose Region',
       },
     ];
 
@@ -71,7 +82,11 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut',
                 ),
                 SizedBox(height: 16),
-                const CalendarTimePickerWidget(),
+                const CalendarTimePickerWidget(
+                  text: 'Select Puja Date/Time',
+                  timeslot: 'Choose Time Slot',
+                  date: 'Choose Date',
+                ),
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -88,12 +103,15 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                     return const SizedBox(height: 4);
                   },
                 ),
-                SizedBox(height: 16.0),
-
-                CommonElevatedButton(
-                  onPressed: () {},
-                  label: 'Select Pujari',
-                ),
+                SizedBox(height: 30),
+            CommonElevatedButton(
+              onPressed: () {
+                context.push(
+                  Routes.SelectPujariScreen,
+                );
+              },
+              label: 'Select Pujari', // Label of the button
+            ),
               ],
             ),
           ),

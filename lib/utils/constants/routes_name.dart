@@ -75,7 +75,11 @@ class Routes {
   static const newDetailsScreen = '/newDetailsScreen';
   static const sevaCheckout = '/sevaCheckout';
   static const PujariListLandingScreen = '/PujariListLandingScreen';
-
   static const PujaDetailScreen = '/PujaDetailScreen';
+  static const SelectPujariScreen = '/SelectPujariScreen';
+  static const PujariProfileScreen = '/PujariProfileScreen';
+  static const MyCartPujariScreen = '/MyCartPujariScreen';
+  static const PujariAddAddressScreen = '/PujariAddAddressScreen';
+  static const CartWithoutAddressScreen = '/CartWithoutAddressScreen';
 
 }

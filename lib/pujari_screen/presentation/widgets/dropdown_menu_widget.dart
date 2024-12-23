@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/common_widgets/custom_svg_icons.dart';
-
-
 
 class DropdownMenuItemContent extends StatelessWidget {
   final String text;
@@ -29,6 +25,7 @@ class DropdownMenuItemContent extends StatelessWidget {
             onChanged: (String? value) {
               if (value != null) {
                 onSelect(value);
+                Navigator.pop(context);
               }
             },
             activeColor: const Color(0xFFCD9738),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../utils/constants/assets_path.dart';
 import '../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../widgets/pujari_lp_widget.dart'; // Import the PujariLandingWidget
+import '../widgets/pujari_landing_widget.dart'; // Import the PujariLandingWidget
 
 class PujariLandingScreen extends StatefulWidget {
   @override
@@ -26,8 +26,8 @@ final List<Map<String, dynamic>> dynamicList = [
   },
   {
     'title': 'Samskara',
-    'firstImage': AssetsPath.namakaranm,
-    'secondImage': AssetsPath.jatakaranam,
+    'firstImage': AssetsPath.namakaran,
+    'secondImage': AssetsPath.namakaran,
     'firstButtonLabel': 'namakaranam',
     'secondButtonLabel': 'jatakaranam',
   },
