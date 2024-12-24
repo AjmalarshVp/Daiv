@@ -13,6 +13,8 @@ class CommunityBloc extends Bloc<CommunityEvent, CommunityState> {
   CommunityBloc(this._repository) : super(CommunityInitialState()) {
     on<GetCommunityEvent>(_getCommunityEvent);
     on<GetCommunityPostsEvent>(_getCommunityPostsEvent);
+    on<JoinCommunityEvent>(_joinCommunityEvent);
+    on<LikeCommunityPostEvent>(_likeCommunityPostEvent);
   }
 
   void _getCommunityEvent(
@@ -39,6 +41,31 @@ class CommunityBloc extends Bloc<CommunityEvent, CommunityState> {
       return emit(CommunityPostsFetchedState(res));
     } catch (e) {
       return emit(ErrorLoadingCommunityPostsState(e.toString()));
+    }
+  }
+
+  void _joinCommunityEvent(
+    JoinCommunityEvent event,
+    Emitter<CommunityState> emit,
+  ) async {
+    emit(CommunitiesLoadingState());
+    try {
+      final res = await _repository.joinCommunity(event.commId);
+      return emit(CommunityJoinedState(res));
+    } catch (e) {
+      return emit(CommunityJoinedState(false));
+    }
+  }
+
+  void _likeCommunityPostEvent(
+    LikeCommunityPostEvent event,
+    Emitter<CommunityState> emit,
+  ) async {
+    try {
+      final res = await _repository.likeCommunityPost(event.commPostId);
+      return emit(CommunityPostLikedState(res));
+    } catch (e) {
+      return emit(CommunityPostLikedState(false));
     }
   }
 }

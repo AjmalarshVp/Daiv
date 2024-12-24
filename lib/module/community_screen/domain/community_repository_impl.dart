@@ -28,4 +28,12 @@ final class CommunityRepositoryImpl implements ICommunityRepository {
     );
     return CommunityPostsModel.fromJson(res.body);
   }
+
+  @override
+  Future<bool> likeCommunityPost(String communityPostId) async {
+    final res = await _networkService.put(
+      endpoint: '${ApiEndPoints.likeCommunity}$communityPostId',
+    );
+    return res.code == 200 && res.body;
+  }
 }

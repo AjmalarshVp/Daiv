@@ -5,4 +5,5 @@ abstract interface class ICommunityRepository{
   Future<CommunityTempleModel> getCommunities();
   Future<bool> joinCommunity(String commId);
   Future<CommunityPostsModel> getCommunityDetails(String templeId);
+  Future<bool> likeCommunityPost(String communityPostId);
 }

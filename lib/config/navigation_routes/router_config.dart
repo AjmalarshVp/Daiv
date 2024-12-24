@@ -20,9 +20,11 @@ import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -383,13 +385,13 @@ final router = GoRouter(
     GoRoute(
         path: Routes.communityDetailsScreen,
         builder: (context, state) => CommunityDetailsScreen(
-          community: state.extra as Content,
-        )),
+              community: state.extra as Content,
+            )),
     GoRoute(
         path: Routes.communityInfo,
         builder: (context, state) => CommunityInfoScreen(
-          community: state.extra as Content,
-        )),
+              community: state.extra as Content,
+            )),
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => ExploreTempleScreen(
@@ -489,6 +491,11 @@ final router = GoRouter(
       path: Routes.albumsArtistsListScreen,
       builder: (context, state) =>
           AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs),
+    ),
+    GoRoute(
+      path: Routes.viewTempleImageScreen,
+      builder: (context, state) =>
+          TempleImageViewScreen(args: state.extra as TempleImageViewScreenArgs),
     ),
   ],
 );

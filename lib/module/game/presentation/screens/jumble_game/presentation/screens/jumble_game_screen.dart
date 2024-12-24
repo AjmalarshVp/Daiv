@@ -43,7 +43,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
   bool isTextOverflowing(String text, TextStyle style, double maxWidth) {
     final TextPainter textPainter = TextPainter(
       text: TextSpan(text: text, style: style),
-      maxLines: 1, // Adjust for multi-line checks
+      maxLines: 1,
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: maxWidth);
 
@@ -51,7 +51,10 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
   }
 
   removeLastWordIfMatches(
-      List<String> input, List<String> input2, String word) {
+    List<String> input,
+    List<String> input2,
+    String word,
+  ) {
     if (input2.contains(word)) {
       int i = input2.lastIndexOf(word);
       input2.removeAt(i);
@@ -83,7 +86,6 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
       appBar: CustomAppBar(
         title: 'Level 1',
         action: [
-          10.wGap,
           ValueListenableBuilder(
             valueListenable: timeVal,
             builder: (context, val, _) {
@@ -106,7 +108,6 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Column(
             children: [
-              16.hGap,
               DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
@@ -115,7 +116,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                       .outLineDisableBorderGradient,
                 ),
                 child: Container(
-                  height: 176.h,
+                  height: 180.h,
                   margin: const EdgeInsets.all(1),
                   padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                   decoration: BoxDecoration(
@@ -123,10 +124,16 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                     color: Colors.white,
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Image.asset(
-                        AssetsPath.dome1Img,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          AssetsPath.dome1Img,
+                          width: 100,
+                          height: 140,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                       Column(
                         children: [
@@ -184,13 +191,16 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           color: Colors.black,
                         ),
                   ),
+                  10.wGap,
                   Container(
-                    height: 35.h,
-                    width: 323.w,
+                    height: 45.h,
+                    width: 310.w,
                     alignment: Alignment.centerLeft,
                     padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      image: const DecorationImage(
+                        fit: BoxFit.cover,
                         image: AssetImage(
                           AssetsPath.notePad,
                         ),
@@ -211,6 +221,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                       },
                     ),
                   ),
+                  10.wGap,
                 ],
               ),
               8.hGap,
@@ -218,12 +229,14 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Container(
-                    height: 35.h,
-                    width: 323.w,
+                    height: 45.h,
+                    width: 310.w,
                     alignment: Alignment.centerLeft,
                     padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      image: const DecorationImage(
+                        fit: BoxFit.cover,
                         image: AssetImage(
                           AssetsPath.notePad,
                         ),
@@ -244,6 +257,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                       },
                     ),
                   ),
+                  10.wGap,
                   TextWidget(
                     textContent: '||',
                     tStyle: theme
@@ -254,6 +268,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           color: Colors.black,
                         ),
                   ),
+                  10.wGap,
                 ],
               ),
               24.hGap,
@@ -279,7 +294,10 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                               selection.value--;
 
                               removeLastWordIfMatches(
-                                  result.value, result2.value, sentence[index]);
+                                result.value,
+                                result2.value,
+                                sentence[index],
+                              );
                             } else {
                               selectedWord.add(index);
                               selection.value++;
@@ -288,12 +306,13 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                 sentence[index]
                               ];
                               bool check = isTextOverflowing(
-                                  val.join(' '),
-                                  theme
-                                      .extension<TextStyleThemeExtension>()!
-                                      .semiBold12!
-                                      .copyWith(color: Colors.black),
-                                  323.w);
+                                val.join(' '),
+                                theme
+                                    .extension<TextStyleThemeExtension>()!
+                                    .semiBold12!
+                                    .copyWith(color: Colors.black),
+                                310.w - 50,
+                              );
                               if (!check) {
                                 result.value.add(sentence[index]);
                               } else {
@@ -345,52 +364,40 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
               ),
               const Spacer(),
               ValueListenableBuilder(
-                  valueListenable: selection,
-                  builder: (context, val, _) {
-                    return DecoratedBox(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.2),
-                            spreadRadius: 6,
-                            blurRadius: 10,
-                            offset: const Offset(
-                                0, 3), // changes position of shadow
+                valueListenable: selection,
+                builder: (context, val, _) {
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.2),
+                          spreadRadius: 6,
+                          blurRadius: 10,
+                          offset: const Offset(
+                            0,
+                            3,
                           ),
-                        ],
-                        borderRadius: BorderRadius.circular(10),
-                        gradient: result.value.isNotEmpty
-                            ? theme
-                                .extension<CustomCardTheme>()!
-                                .outLineBorderGradient
-                            : null,
-                        color:
-                            result.value.isEmpty ? theme.disabledColor : null,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(1.0),
-                        child: CommonElevatedButton(
-                          label: 'Check',
-                          bgColor: Colors.white,
-                          onPressed: () {
-                            // if (true) {
-                            //   GameDialogBox.showWohDialog(
-                            //     context,
-                            //     buttonName: 'Level ${2}',
-                            //     desc: 'Congratulations Levelled Up',
-                            //   );
-                            // } else {
-                            //   GameDialogBox.showFailureDialog(
-                            //     context,
-                            //     desc: 'Try again, make it count!',
-                            //     buttonName: 'Try again!',
-                            //   );
-                            // }
-                          },
                         ),
+                      ],
+                      borderRadius: BorderRadius.circular(10),
+                      gradient: result.value.isNotEmpty
+                          ? theme
+                              .extension<CustomCardTheme>()!
+                              .outLineBorderGradient
+                          : null,
+                      color: result.value.isEmpty ? theme.disabledColor : null,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(1.0),
+                      child: CommonElevatedButton(
+                        label: 'Check',
+                        bgColor: Colors.white,
+                        onPressed: () {},
                       ),
-                    );
-                  }),
+                    ),
+                  );
+                },
+              ),
               15.hGap,
             ],
           ),

@@ -35,3 +35,9 @@ final class ErrorLoadingCommunityPostsState extends CommunityState {
 
   ErrorLoadingCommunityPostsState(this.error);
 }
+
+final class CommunityPostLikedState extends CommunityState {
+  final bool isLiked;
+
+  CommunityPostLikedState(this.isLiked);
+}

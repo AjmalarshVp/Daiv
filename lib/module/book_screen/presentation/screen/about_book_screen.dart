@@ -46,11 +46,22 @@ class _BookreadState extends State<AboutBookScreen> {
                   ),
                 ),
               ),
-              Image.network(
-                widget.book.thumbnailUrl ?? '',
-                width: 126,
-                height: 180,
-                fit: BoxFit.cover,
+              BlocProvider(
+                create: (context) => BooksBloc(BookRepositoryImpl())
+                  ..add(GetAboutBookEvent(widget.book.bookId.toString())),
+                child: BlocBuilder<BooksBloc, BooksState>(
+                  builder: (context, state) {
+                    if (state is AboutBookLoadedState) {
+                      return Image.network(
+                        state.aboutBook.coverImageUrl ?? '',
+                        width: 126,
+                        height: 180,
+                        fit: BoxFit.cover,
+                      );
+                    }
+                    return const Center(child: CircularProgressIndicator());
+                  },
+                ),
               ),
               const SizedBox(height: 16),
               Text(

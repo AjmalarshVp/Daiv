@@ -1,10 +1,18 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
+import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
+import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
   const CommunityInfoScreen({super.key, required this.community});
+
   final Content community;
 
   @override
@@ -13,10 +21,12 @@ class CommunityInfoScreen extends StatefulWidget {
 
 class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
+  bool isJoined = false;
 
   @override
   void initState() {
     super.initState();
+    isJoined = widget.community.join ?? false;
     _getTempleImages();
   }
 
@@ -35,7 +45,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
     }
   }
 
-  void _showLeaveBottomSheet(BuildContext context) {
+  void _showLeaveBottomSheet(BuildContext context, VoidCallback? onLeave) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true, // Allows custom height for bottom sheet
@@ -91,10 +101,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       label: "Leave",
                       bgColor: Colors.transparent,
                       // No need for a background color here
-                      onPressed: () {
-                        Navigator.pop(context); // Close the bottom sheet
-                        // Add your logic here for leaving the channel
-                      },
+                      onPressed: onLeave,
                     ),
                   ),
                 ),
@@ -227,14 +234,27 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               itemCount: templeImages.length,
               // Number of images
               itemBuilder: (context, index) {
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        templeImages[index],
+                return GestureDetector(
+                  onTap: () {
+                    context.push(
+                      Routes.viewTempleImageScreen,
+                      extra: TempleImageViewScreenArgs(
+                        image: templeImages[index],
+                        templeThumbImage:
+                            widget.community.templeThumbnail?.filePath ?? '',
+                        templeName: widget.community.templeName ?? '',
                       ),
-                      fit: BoxFit.cover,
+                    );
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      image: DecorationImage(
+                        image: NetworkImage(
+                          templeImages[index],
+                        ),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 );
@@ -243,37 +263,80 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             const SizedBox(height: 16),
 
             // Mute Notification Toggle
-            Visibility(
-              visible: widget.community.join ?? false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            BlocProvider(
+              create: (context) => CommunityBloc(CommunityRepositoryImpl()),
+              child: BlocConsumer<CommunityBloc, CommunityState>(
+                listener: (context, state) {
+                  if (state is CommunityJoinedState) {
+                    isJoined = state.isJoin;
+                  } else {
+                    isJoined = false;
+                  }
+                },
+                builder: (context, state) {
+                  return Column(
                     children: [
-                      const Text(
-                        'Mute Notification',
-                        style: TextStyle(fontSize: 16),
+                      Visibility(
+                        visible: isJoined,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'Mute Notification',
+                                  style: TextStyle(fontSize: 16),
+                                ),
+                                Switch(
+                                  activeTrackColor: const Color(0xff8C5E26),
+                                  activeColor: Colors.white,
+                                  value: true,
+                                  onChanged: (value) {
+                                    // Handle toggle
+                                  },
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            // Leave Button
+                            Center(
+                              child: CommonElevatedButton(
+                                label: "Leave Channel",
+                                onPressed: () {
+                                  _showLeaveBottomSheet(
+                                    context,
+                                    () {
+                                      context.read<CommunityBloc>().add(
+                                            JoinCommunityEvent(
+                                              widget.community.id.toString(),
+                                            ),
+                                          );
+                                      Navigator.pop(
+                                          context); // Close the bottom sheet
+                                      // Add your logic here for leaving the channel
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      Switch(
-                        activeTrackColor: const Color(0xff8C5E26),
-                        activeColor: Colors.white,
-                        value: true,
-                        onChanged: (value) {
-                          // Handle toggle
-                        },
+                      Visibility(
+                        visible: !isJoined,
+                        child: CommonElevatedButton(
+                          label: 'Join',
+                          onPressed: () {
+                            context.read<CommunityBloc>().add(
+                                JoinCommunityEvent(
+                                    widget.community.id.toString()));
+                          },
+                        ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 16),
-                  // Leave Button
-                  Center(child: CommonElevatedButton(label: "Leave Channel")),
-                ],
-              ),
-            ),
-            Visibility(
-              child: CommonElevatedButton(
-                label: 'Join',
+                  );
+                },
               ),
             ),
           ],

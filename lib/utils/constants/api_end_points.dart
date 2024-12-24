@@ -48,9 +48,14 @@ class ApiEndPoints {
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
+  static const continueBookRead = "books/continue-reading";
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
   static String getCommunityPosts(String templeId) =>
       "community/post/$templeId/all";
+  static const addBookFavorite = "books/favorite/create";
+  static const removeBookFavorite = "books/favorites/";
+  static const likeCommunity = "community/post/like/";
+  static const addBookToContinueReading = "books/continue-reading/add";
 }
