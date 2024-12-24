@@ -14,7 +14,9 @@ class MemoryGameRepoImpl extends MemoryGameRepo {
       if (responseModel.error) {
         throw responseModel;
       }
+
       MemoryGameModel model = MemoryGameModel.fromJson(responseModel.body);
+
       return model.content;
     } catch (e) {
       return [];

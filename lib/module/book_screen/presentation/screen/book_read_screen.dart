@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 
@@ -24,6 +25,32 @@ class _BookReadScreenState extends State<BookReadScreen> {
   final List<String> _pages = <String>[];
   final _pageController = PageController();
   int currentPage = 1;
+  bool isSpeaking = false;
+
+  final FlutterTts flutterTts = FlutterTts();
+
+  @override
+  void dispose() {
+    super.dispose();
+    flutterTts.stop();
+  }
+
+  Future<void> _speak(String text) async {
+    if (text.isNotEmpty) {
+      if (!isSpeaking) {
+        await flutterTts.setLanguage("en-US");
+        await flutterTts.setPitch(1.0);
+        await flutterTts.setSpeechRate(0.5);
+        flutterTts.speak(text).then((v) {
+          isSpeaking = true;
+        });
+      } else {
+        flutterTts.pause().then((v) {
+          isSpeaking = false;
+        });
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -97,7 +124,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
               child: GestureDetector(
-                onTap: () => _showOptions(context),
+                onTap: () {
+                  _speak(_pages[currentPage - 1]);
+                },
                 child: SvgPicture.asset(
                   SvgIcons.calender,
                   height: 24,
@@ -123,7 +152,6 @@ class _BookReadScreenState extends State<BookReadScreen> {
             if (state is BookContentLoadedState) {
               _chapterContent = state.bookContent.chapterContent ?? '';
               _pages.clear();
-              // _splitTextIntoPages();
               final res = PageDistribution(
                 style: style.regular14!,
                 text: _chapterContent,

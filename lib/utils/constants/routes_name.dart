@@ -85,11 +85,19 @@ class Routes {
   static const showCaseMeditationScreen = '/showCaseMeditationScreen';
 
   static const sevaCheckout = '/sevaCheckout';
-  static const pujariListLandingScreen = '/PujariListLandingScreen';
+  static const pujaDetailScreen = '/pujaDetailScreen';
+  static const selectPujariScreen = '/selectPujariScreen';
+  static const pujariProfileScreen = '/sujariProfileScreen';
+  static const myCartPujariScreen = '/myCartPujariScreen';
+  static const pujariAddAddressScreen = '/pujariAddAddressScreen';
+  static const cartWithoutAddressScreen = '/cartWithoutAddressScreen';
+
+  static const pujariListLandingScreen = '/pujariListLandingScreen';
   static const categoryListScreen = '/categoryListScreen';
   static const playListSongs = '/playListSongs';
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
+  static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
 }
