@@ -129,6 +129,18 @@ class AssetsPath {
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
+  static const aquariusIcon = "assets/png/Aquarius.png";
+  static const ariesIcon = "assets/png/Aries.png";
+  static const cancerIcon = "assets/png/Cancer.png";
+  static const capricornIcon = "assets/png/Capricorn.png";
+  static const geminiIcon = "assets/png/Gemini.png";
+  static const leoIcon = "assets/png/Leo.png";
+  static const libraIcon = "assets/png/Libra.png";
+  static const piscesIcon = "assets/png/Pisces.png";
+  static const sagittariusIcon = "assets/png/Sagittarius.png";
+  static const scorpioIcon = "assets/png/Scorpio.png";
+  static const taurusIcon = "assets/png/Taurus.png";
+  static const virgoIcon = "assets/png/Virgo.png";
 }
 
 class GifPath {

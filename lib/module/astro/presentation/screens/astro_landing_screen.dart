@@ -27,18 +27,18 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   late final TabController _tabController;
   final tabs = ['Horoscope', 'Panchang', 'Calendar'];
   List<RashiModel> rashiList = [
-    RashiModel(rashiName: 'Aries', icon: SvgIcons.ariesIcon),
-    RashiModel(rashiName: 'Taurus', icon: SvgIcons.taurusIcon),
-    RashiModel(rashiName: 'Gemini', icon: SvgIcons.geminiIcon),
-    RashiModel(rashiName: 'Cancer', icon: SvgIcons.cancerIcon),
-    RashiModel(rashiName: 'Leo', icon: SvgIcons.leoIcon),
-    RashiModel(rashiName: 'Virgo', icon: SvgIcons.virgoIcon),
-    RashiModel(rashiName: 'Libra', icon: SvgIcons.libraIcon),
-    RashiModel(rashiName: 'Scorpio', icon: SvgIcons.scorpioIcon),
-    RashiModel(rashiName: 'Sagittarius', icon: SvgIcons.sagittariusIcon),
-    RashiModel(rashiName: 'Capricorn', icon: SvgIcons.capricornIcon),
-    RashiModel(rashiName: 'Aquarius', icon: SvgIcons.aquariusIcon),
-    RashiModel(rashiName: 'Pisces', icon: SvgIcons.piscesIcon),
+    RashiModel(rashiName: 'Aries', icon: AssetsPath.ariesIcon),
+    RashiModel(rashiName: 'Taurus', icon: AssetsPath.taurusIcon),
+    RashiModel(rashiName: 'Gemini', icon: AssetsPath.geminiIcon),
+    RashiModel(rashiName: 'Cancer', icon: AssetsPath.cancerIcon),
+    RashiModel(rashiName: 'Leo', icon: AssetsPath.leoIcon),
+    RashiModel(rashiName: 'Virgo', icon: AssetsPath.virgoIcon),
+    RashiModel(rashiName: 'Libra', icon: AssetsPath.libraIcon),
+    RashiModel(rashiName: 'Scorpio', icon: AssetsPath.scorpioIcon),
+    RashiModel(rashiName: 'Sagittarius', icon: AssetsPath.sagittariusIcon),
+    RashiModel(rashiName: 'Capricorn', icon: AssetsPath.capricornIcon),
+    RashiModel(rashiName: 'Aquarius', icon: AssetsPath.aquariusIcon),
+    RashiModel(rashiName: 'Pisces', icon: AssetsPath.piscesIcon),
   ];
 
   bool isRashiSelected = false;
@@ -272,7 +272,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       ),
                                       10.hGap,
                                       GestureDetector(
-                                        onTap: () => context.push(Routes.astroDetailsScreen),
+                                        onTap: () => context
+                                            .push(Routes.astroDetailsScreen),
                                         child: Container(
                                           alignment: Alignment.center,
                                           width: double.maxFinite,
@@ -342,9 +343,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                 ),
                                               ],
                                             ),
-                                            child: CustomSvgIcons(
-                                              icon: rashiList[idx].icon,
-                                              height: 40,
+                                            child: Image.asset(
+                                              rashiList[idx].icon,
+                                              height: 20,
+                                              width: 20,
+                                              fit: BoxFit.contain,
                                             ),
                                           ),
                                           5.hGap,

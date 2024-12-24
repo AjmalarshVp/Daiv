@@ -64,4 +64,5 @@ class ApiEndPoints {
   static const removeBookFavorite = "books/favorites/";
   static const likeCommunity = "community/post/like/";
   static const addBookToContinueReading = "books/continue-reading/add";
+  static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
 }
