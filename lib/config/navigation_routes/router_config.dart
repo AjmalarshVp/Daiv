@@ -103,7 +103,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const AstroLandingScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -163,8 +163,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.astroDetailsScreen,
-      builder: (context, state) => const AstroDetailsScreen(),
+      builder: (context, state) {
+        final extras = state.extra as Map<String, dynamic>? ?? {};
+        final zodiac = extras['zodiac'] as String? ?? '';
+        final icon = extras['icon'] as String? ?? ''; // Retrieve the icon parameter
+        return AstroDetailsScreen(
+          zodiac: zodiac,
+          icon: icon, // Pass icon to your screen
+        );
+      },
     ),
+
+
+
     GoRoute(
       path: Routes.sacredSolutionsScreen,
       builder: (context, state) => const SacredSolutionsScreen(),
