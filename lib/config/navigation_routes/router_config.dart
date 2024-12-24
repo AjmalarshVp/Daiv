@@ -12,7 +12,6 @@ import 'package:daiv/module/authentication/presentation/screens/login_success_sc
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
@@ -72,7 +71,6 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
@@ -84,14 +82,7 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
-import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dart';
-import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
-import '../../module/seva/presentation/screens/donation_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
 import '../../module/profile/presentation/screens/follow.dart';
@@ -106,14 +97,13 @@ import '../../module/store_module/presentation/screen/arguments/product_details_
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/write_review_screen.dart';
-import 'package:daiv/module/global_search/presentation/screens/global_search_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -390,7 +380,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.reportIssueScreen,
-      builder: (context, state) => const ReportIssueScreen(),
+      builder: (context, state) => const ReportAnIssueScreen(),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
