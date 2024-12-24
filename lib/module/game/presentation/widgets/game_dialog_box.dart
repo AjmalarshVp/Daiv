@@ -201,7 +201,7 @@ class GameDialogBox {
   }
 
   static showWohDialog(BuildContext context,
-      {String? buttonName, String? desc,Widget}) {
+      {String? buttonName, String? desc}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,

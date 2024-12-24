@@ -1,45 +1,40 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/presentation/widget/meditation_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
-import 'package:daiv/module/meditation/presentation/widget/meditation_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-class MeditationScreen extends StatefulWidget {
-  const MeditationScreen({Key? key}) : super(key: key);
+class MeditationLandingScreen extends StatefulWidget {
+  const MeditationLandingScreen({super.key});
 
   @override
-  State<MeditationScreen> createState() => _MeditationScreenState();
+  State<MeditationLandingScreen> createState() =>
+      _MeditationLandingScreenState();
 }
 
-class _MeditationScreenState extends State<MeditationScreen> {
+class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: CustomAppBar(title: 'Mindful Arcade'),
-      ),
+    return CustomScaffold(
+      appBar: CustomAppBar(title: 'Mindful Arcade'),
       body: Stack(
         children: [
-
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(AssetsPath.jumbleLandingBg),
                 fit: BoxFit.cover,
               ),
             ),
           ),
-
           Positioned(
             top: 160,
             left: 80,
             child: Image.asset(AssetsPath.meditation),
           ),
-
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
@@ -48,10 +43,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const MeditationContainer(),
-
                   const SizedBox(height: 5),
-
-
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: CommonElevatedButton(

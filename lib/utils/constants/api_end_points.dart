@@ -51,4 +51,6 @@ class ApiEndPoints {
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
+  static const getMeditationLevels = "/meditation";
+  static const meditationLevelCompleted = "/meditation/add-user-level";
 }

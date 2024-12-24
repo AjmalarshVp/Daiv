@@ -27,6 +27,10 @@ import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_level_screen.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/presentation/argument/meditation_argument.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/presentation/screens/meditation_landing_screen.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/presentation/screens/meditation_levels_screen.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/presentation/screens/meditation_screen.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/arguments/memory_game_argu.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/presentation/screens/memory_game_levels_screen.dart';
@@ -386,8 +390,8 @@ final router = GoRouter(
     GoRoute(
         path: Routes.communityInfo,
         builder: (context, state) => CommunityInfoScreen(
-          community: state.extra as Content,
-        )),
+              community: state.extra as Content,
+            )),
     GoRoute(
         path: Routes.exploreTemple,
         builder: (context, state) => ExploreTempleScreen(
@@ -487,6 +491,20 @@ final router = GoRouter(
       path: Routes.albumsArtistsListScreen,
       builder: (context, state) =>
           AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs),
+    ),
+    GoRoute(
+      path: Routes.meditationLandingScreen,
+      builder: (context, state) => const MeditationLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.meditationLevelScreen,
+      builder: (context, state) => const MeditationLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.showCaseMeditationScreen,
+      builder: (context, state) => ShowCaseMeditationScreen(
+        argument: state.extra as MeditationArgument,
+      ),
     ),
   ],
 );

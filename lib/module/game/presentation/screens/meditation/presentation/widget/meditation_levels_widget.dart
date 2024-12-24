@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:flutter/material.dart';
 
 class MeditationLevelWidget extends StatefulWidget {
   final bool isUnlocked;
   final int levelNumber;
 
   const MeditationLevelWidget({
-    Key? key,
+    super.key,
     required this.isUnlocked,
     required this.levelNumber,
-  }) : super(key: key);
+  });
 
   @override
   State<MeditationLevelWidget> createState() => _MeditationLevelWidgetState();

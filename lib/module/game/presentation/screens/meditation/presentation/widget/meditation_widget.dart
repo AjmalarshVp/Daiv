@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MeditationContainer extends StatefulWidget {
-  const MeditationContainer({Key? key}) : super(key: key);
+  const MeditationContainer({super.key});
 
   @override
   State<MeditationContainer> createState() => _MeditationContainerState();
@@ -18,10 +18,10 @@ class _MeditationContainerState extends State<MeditationContainer> {
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Column(
+      child: const Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
+          Text(
             "Mindful Arcade",
             style: TextStyle(
               fontSize: 24,
@@ -29,8 +29,8 @@ class _MeditationContainerState extends State<MeditationContainer> {
               color: Colors.black,
             ),
           ),
-          const SizedBox(height: 10),
-          const Text(
+          SizedBox(height: 10),
+          Text(
             '"Tune in, focus, and let the sound guide you to serenity!"',
             textAlign: TextAlign.center,
             style: TextStyle(

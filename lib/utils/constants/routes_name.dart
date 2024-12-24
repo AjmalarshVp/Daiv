@@ -82,6 +82,7 @@ class Routes {
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
   static const meditationLevelScreen = '/meditationLevelScreen';
+  static const showCaseMeditationScreen = '/showCaseMeditationScreen';
 
   static const sevaCheckout = '/sevaCheckout';
   static const pujariListLandingScreen = '/PujariListLandingScreen';
@@ -90,4 +91,5 @@ class Routes {
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
+  static const meditationLandingScreen = '/meditationScreen';
 }
