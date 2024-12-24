@@ -5,5 +5,6 @@ enum SecureStorageEnum {
   placeSelected,
   selectedLocale,
   fcmToken,
-  templeShowCase
+  templeShowCase,
+  meditationShowCase
 }

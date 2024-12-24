@@ -115,17 +115,31 @@ class AssetsPath {
   static const mudra = 'assets/png/mudra.png';
   static const location = 'assets/png/location.png';
   static const flag = 'assets/png/flag.png';
-
   static const cartidol = 'assets/png/cartidol.png';
-
   static const homeBookPrasadam = "assets/png/home_book_prasadam.png";
   static const homePoojaIcon = "assets/png/home_pooja.png";
   static const homeBookPurohit = "assets/png/home_book_purohit.png";
   static const homeGameIcon = "assets/png/home_game.png";
   static const homeProductImage = "assets/png/home_product_image.png";
   static const homeProductImage2 = "assets/png/home_product_image2.png";
-  static const meditation = "assets/png/meditation.png";
   static const saraswati = "assets/png/saraswati.png";
+  static const homa = "assets/png/homa.png";
+  static const saraswati2 = "assets/png/saraswati2.png";
+  static const namakaran = "assets/png/namakaran.png";
+  static const jatakaranam = "assets/png/jatakaranam.png";
+  static const shradh1 = "assets/png/shradh1.png";
+  static const shradh2 = "assets/png/shradh2.png";
+  static const ganeshahoma = "assets/png/ganeshahoma.png";
+  static const details_image1 = "assets/png/details_image1.png";
+  static const ramkishan = "assets/png/ramkishan.png";
+  static const ramkishan2 = "assets/png/ramkishan2.png";
+  static const ramkishan3 = "assets/png/ramkishan3.png";
+  static const ramkishan4 = "assets/png/ramkishan4.png";
+  static const profileimage = "assets/png/profileimage.png";
+  static const photovedio = "assets/png/photovedio.png";
+  static const bookedpujari = "assets/png/bookedpujari.png";
+  static const mudrapng = "assets/png/mudrapng.png";
+  static const meditation = "assets/png/meditation.png";
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
@@ -158,5 +172,4 @@ class GifPath {
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
   // static const meditationGif = "assets/gif/meditation.gif";
-
 }
