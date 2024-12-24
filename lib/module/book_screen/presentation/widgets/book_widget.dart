@@ -8,19 +8,17 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../screen/books_list_screen.dart';
-
-// import '../screen/books_list_screen.dart';
-
 class BookBannerWidget extends StatefulWidget {
   const BookBannerWidget({
     super.key,
     required this.categoryName,
     required this.bookPreview,
+    this.onShowAllTap,
   });
 
   final String categoryName;
   final List<BooksResponse> bookPreview;
+  final VoidCallback? onShowAllTap;
 
   @override
   _BookBannerWidgetState createState() => _BookBannerWidgetState();
@@ -56,15 +54,7 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                 ],
               ),
               GestureDetector(
-                onTap: () {
-                  context.push(
-                    Routes.booksListScreen,
-                    extra: BooksListScreenArgs(
-                      categoryName: widget.categoryName,
-                      bookPreview: widget.bookPreview,
-                    ),
-                  );
-                },
+                onTap: widget.onShowAllTap,
                 child: Text(
                   'Show All',
                   style: style.regular14?.copyWith(
@@ -88,6 +78,12 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                   author: widget.bookPreview[idx].authorName ?? '',
                   image: widget.bookPreview[idx].thumbnailUrl ?? '',
                   name: widget.bookPreview[idx].bookName ?? '',
+                  onTap: (){
+                    context.push(
+                      Routes.aboutBookScreen,
+                      extra: widget.bookPreview[idx],
+                    );
+                  },
                 ),
                 separatorBuilder: (ctx, idx) => 15.wGap,
               ),
@@ -109,46 +105,51 @@ class ShowBookWidget extends StatelessWidget {
     required this.image,
     required this.name,
     required this.author,
+    this.onTap,
   });
 
   final String image;
   final String name;
   final String author;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8.0),
-          child: Image.network(
-            image,
-            height: 140,
-            width: 120,
-            fit: BoxFit.cover,
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8.0),
+            child: Image.network(
+              image,
+              height: 140,
+              width: 120,
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
-        Text(
-          name,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
+          Text(
+            name,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+            maxLines: 1,
+            textAlign: TextAlign.left,
+            overflow: TextOverflow.ellipsis,
           ),
-          maxLines: 1,
-          textAlign: TextAlign.left,
-          overflow: TextOverflow.ellipsis,
-        ),
-        Text(
-          author,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.normal,
-            color: Theme.of(context).disabledColor,
+          Text(
+            author,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.normal,
+              color: Theme.of(context).disabledColor,
+            ),
+            textAlign: TextAlign.left,
           ),
-          textAlign: TextAlign.left,
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -231,4 +231,5 @@ class SvgIcons {
   static String box1 = "assets/svg/box.svg";
   static String coin = "assets/svg/coin_icon.svg";
   static String filledFav = "assets/svg/filled_heart.svg";
+  static String likeIcon = "assets/svg/Icon_set.svg";
 }

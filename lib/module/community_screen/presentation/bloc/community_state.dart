@@ -23,3 +23,21 @@ final class CommunityJoinedState extends CommunityState {
 
   CommunityJoinedState(this.isJoin);
 }
+
+final class CommunityPostsFetchedState extends CommunityState {
+  final CommunityPostsModel communityPosts;
+
+  CommunityPostsFetchedState(this.communityPosts);
+}
+
+final class ErrorLoadingCommunityPostsState extends CommunityState {
+  final String error;
+
+  ErrorLoadingCommunityPostsState(this.error);
+}
+
+final class CommunityPostLikedState extends CommunityState {
+  final bool isLiked;
+
+  CommunityPostLikedState(this.isLiked);
+}

@@ -20,9 +20,11 @@ import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -101,6 +103,7 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
@@ -116,13 +119,29 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
+
+import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
+import '../../module/profile/presentation/screens/edit_profile.dart';
+import '../../module/profile/presentation/screens/follow.dart';
+import '../../module/profile/presentation/screens/mudras_report.dart';
+import '../../module/profile/presentation/screens/my_orders.dart';
+import '../../module/profile/presentation/screens/profile_lp.dart';
+import '../../module/seva/presentation/screens/checkout_screen.dart';
+import '../../module/seva/presentation/screens/see_more_screen.dart';
+import '../../module/store_module/presentation/screen/arguments/category_list_args.dart';
+import '../../module/store_module/presentation/screen/category_list_screen.dart';
+import '../../module/store_module/presentation/screen/more_categories_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => PujariLandingScreen(),
+      builder: (context, state) => SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -387,14 +406,16 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.reportIssueScreen,
-      builder: (context, state) => const ReportIssueScreen(),
+      builder: (context, state) => const ReportAnIssueScreen(),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
         builder: (context, state) => CommunityScreen()),
     GoRoute(
         path: Routes.communityDetailsScreen,
-        builder: (context, state) => const CommunityDetailsScreen()),
+        builder: (context, state) => CommunityDetailsScreen(
+              community: state.extra as Content,
+            )),
     GoRoute(
         path: Routes.communityInfo,
         builder: (context, state) => CommunityInfoScreen(
@@ -499,6 +520,11 @@ final router = GoRouter(
       path: Routes.albumsArtistsListScreen,
       builder: (context, state) =>
           AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs),
+    ),
+    GoRoute(
+      path: Routes.viewTempleImageScreen,
+      builder: (context, state) =>
+          TempleImageViewScreen(args: state.extra as TempleImageViewScreenArgs),
     ),
     GoRoute(
       path: Routes.meditationLandingScreen,

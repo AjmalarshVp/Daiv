@@ -98,5 +98,6 @@ class Routes {
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
+  static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
 }

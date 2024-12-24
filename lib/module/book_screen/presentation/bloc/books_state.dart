@@ -65,3 +65,9 @@ final class ErrorLoadingBookContentState extends BooksState {
 
   ErrorLoadingBookContentState(this.error);
 }
+
+final class ContinueReadBooksFetchedState extends BooksState{
+  final BookContinueReadModel continueReadBooks;
+
+  ContinueReadBooksFetchedState(this.continueReadBooks);
+}

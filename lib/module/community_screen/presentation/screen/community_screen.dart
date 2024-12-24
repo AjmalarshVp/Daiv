@@ -163,9 +163,18 @@ class _CommunityScreenState extends State<CommunityScreen> {
                           return CommunityChannelWidget(
                             community: communityList[index],
                             onTap: () {
-                              context.push(
+                              context
+                                  .push(
                                 Routes.communityDetailsScreen,
-                              );
+                                extra: communityList[index],
+                              )
+                                  .then((v) {
+                                if (context.mounted) {
+                                  context
+                                      .read<CommunityBloc>()
+                                      .add(GetCommunityEvent());
+                                }
+                              });
                             },
                           );
                         },
@@ -221,13 +230,28 @@ class _CommunityScreenState extends State<CommunityScreen> {
                           return ExploreChannelWidget(
                             channel: exploreCommList[index],
                             onTap: () {
-                              context.push(
+                              context
+                                  .push(
                                 Routes.communityInfo,
                                 extra: exploreCommList[index],
-                              );
+                              )
+                                  .then((v) {
+                                if (context.mounted) {
+                                  context
+                                      .read<CommunityBloc>()
+                                      .add(GetCommunityEvent());
+                                }
+                              });
                             },
                             onJoinTap: () {
-                              print('on join ${index}');
+                              context.read<CommunityBloc>().add(
+                                    JoinCommunityEvent(
+                                      exploreCommList[index].id.toString(),
+                                    ),
+                                  );
+                              context
+                                  .read<CommunityBloc>()
+                                  .add(GetCommunityEvent());
                             },
                           );
                         },
@@ -244,6 +268,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
   }
 
   void _filterOutCommunities(List<Content> content) {
+    communityList.clear();
+    exploreCommList.clear();
     for (var i in content) {
       if (i.join ?? false) {
         communityList.add(i);
@@ -279,33 +305,8 @@ class CommunityChannelWidget extends StatelessWidget {
               .copyWith(color: Colors.black)),
       subtitle: Text(
         community.mythology ?? '',
-        style: themeData
-            .extension<TextStyleThemeExtension>()!
-            .regular13!
-            .copyWith(color: Colors.black),
-      ),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            '22/12/2024',
-            style: themeData
-                .extension<TextStyleThemeExtension>()!
-                .medium12!
-                .copyWith(color: Colors.black),
-          ),
-          5.hGap,
-          if (2 > 0)
-            CircleAvatar(
-              radius: 12,
-              backgroundColor: const Color(0xffCA843A),
-              child: Text(
-                2.toString(),
-                style: const TextStyle(color: Colors.black, fontSize: 12),
-              ),
-            ),
-        ],
+        style:
+            themeData.extension<TextStyleThemeExtension>()!.regular14lightGrey,
       ),
     );
   }

@@ -55,6 +55,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     valueListenable: selectedFlower,
                     builder: (context, val, _) {
                       return GridView.builder(
+                        itemCount: 9,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
@@ -65,30 +66,21 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                         itemBuilder: (BuildContext context, int index) {
                           return GestureDetector(
                             onTap: () {
-                              // selectedFlower.value = index;
-                              context.push(Routes.jumbleGameScreen);
+                              if (index == 0) {
+                                context.push(Routes.jumbleGameScreen);
+                              }
                             },
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(12),
-                                color:
-                                    // val == index
-                                    //     ? const Color(0xffCD9738)
-                                    //     :
-                                    null,
+                                color: null,
                               ),
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
-                                  gradient:
-                                      // val == index
-                                      //     ? theme
-                                      //         .extension<CustomCardTheme>()!
-                                      //         .outLineBorderGradient
-                                      //     :
-                                      theme
-                                          .extension<CustomCardTheme>()!
-                                          .outLineDisableBorderGradient,
+                                  gradient: theme
+                                      .extension<CustomCardTheme>()!
+                                      .outLineDisableBorderGradient,
                                 ),
                                 child: Container(
                                   height: 112.h,
@@ -109,7 +101,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                                             : SvgIcons.lockIcon,
                                       ),
                                       TextWidget(
-                                        textContent: 'Level $index',
+                                        textContent: 'Level ${index + 1}',
                                         tStyle: style.regular16!.copyWith(
                                           color: Colors.black,
                                         ),

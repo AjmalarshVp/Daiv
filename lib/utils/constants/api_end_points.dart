@@ -13,6 +13,9 @@ class ApiEndPoints {
   static const getArti = "worship/artiSongs";
   static const searchArtiSong = "worship/artiSongs/search";
   static const postNewDeity = "worship/user/diety";
+  static const getFaq = "user/profiles/faq";
+  static const getAllRaisedIssue = "user/profiles/help-center/all";
+
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
   static const addReels = "reels/upload";
@@ -24,6 +27,7 @@ class ApiEndPoints {
   static const dailyMixMusic = "song/daily/mix";
   static const getAllArtist = "singer/all/songs";
   static const getAllAlbum = "album/all/songs";
+  static const getdeleteAccReason = "user/profiles/all/delete/reason";
   static const getTarotData = "tarot/get/tarot/data";
 
   static String addSongToPlayList(int songId, int playListId) {
@@ -37,6 +41,8 @@ class ApiEndPoints {
   static const getAllVideoCategory = "video/category";
   static const getAllTrendingVideo = "video/trending-videos";
   static const postRecent = "video/recentlyPlayed";
+  static const postDeleteAccount = "user/profiles/user/delete/request";
+  static const postSaveReportAnIssue = "user/profiles/user-help";
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
   static String getCategoryVideos(String id) => "video/$id/category";
@@ -48,9 +54,17 @@ class ApiEndPoints {
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
+  static const continueBookRead = "books/continue-reading";
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
   static const getMeditationLevels = "/meditation";
   static const meditationLevelCompleted = "/meditation/add-user-level";
+  static String getCommunityPosts(String templeId) =>
+      "community/post/$templeId/all";
+  static const addBookFavorite = "books/favorite/create";
+  static const removeBookFavorite = "books/favorites/";
+  static const likeCommunity = "community/post/like/";
+  static const addBookToContinueReading = "books/continue-reading/add";
+  static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
 }
