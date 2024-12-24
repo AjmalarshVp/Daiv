@@ -26,8 +26,8 @@ final List<Map<String, dynamic>> dynamicList = [
   },
   {
     'title': 'Samskara',
-    'firstImage': AssetsPath.namakaran,
-    'secondImage': AssetsPath.namakaran,
+    'firstImage': AssetsPath.shradh1,
+    'secondImage': AssetsPath.shradh1,
     'firstButtonLabel': 'namakaranam',
     'secondButtonLabel': 'jatakaranam',
   },

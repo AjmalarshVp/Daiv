@@ -66,7 +66,7 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
     ],
     "Samskara": [
       {
-        "image": AssetsPath.namakaran,
+        "image": AssetsPath.shradh1,
         "buttonName": "Lakshmi Puja",
         'secondImage': AssetsPath.shradh1,
         "secondButtonLabel": "Samskara"

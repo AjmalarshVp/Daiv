@@ -125,7 +125,6 @@ class AssetsPath {
   static const saraswati = "assets/png/saraswati.png";
   static const homa = "assets/png/homa.png";
   static const saraswati2 = "assets/png/saraswati2.png";
-  static const namakaran = "assets/png/namakaran.png";
   static const jatakaranam = "assets/png/jatakaranam.png";
   static const shradh1 = "assets/png/shradh1.png";
   static const shradh2 = "assets/png/shradh2.png";
