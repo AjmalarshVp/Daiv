@@ -100,4 +100,5 @@ class Routes {
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
   static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
+  static const sevaRaisedIssue = '/sevaRaisedIssue';
 }

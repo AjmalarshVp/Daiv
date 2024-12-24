@@ -41,7 +41,7 @@ import 'package:daiv/module/global_search/presentation/screens/global_search_scr
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
-import 'package:daiv/module/help_center/presentation/screens/report_issue_screen.dart';
+import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
@@ -75,7 +75,6 @@ import 'package:daiv/module/pujari_screen/presentation/screens/cart_without_addr
 import 'package:daiv/module/pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_details_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_landing_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_list_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/select_pujari_screen.dart';
@@ -119,29 +118,15 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-import 'package:video_player/video_player.dart';
-import '../../module/help_center/presentation/screens/report_an_issue.dart';
 
-import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
-import '../../module/profile/presentation/screens/edit_profile.dart';
-import '../../module/profile/presentation/screens/follow.dart';
-import '../../module/profile/presentation/screens/mudras_report.dart';
-import '../../module/profile/presentation/screens/my_orders.dart';
-import '../../module/profile/presentation/screens/profile_lp.dart';
-import '../../module/seva/presentation/screens/checkout_screen.dart';
-import '../../module/seva/presentation/screens/see_more_screen.dart';
-import '../../module/store_module/presentation/screen/arguments/category_list_args.dart';
-import '../../module/store_module/presentation/screen/category_list_screen.dart';
-import '../../module/store_module/presentation/screen/more_categories_screen.dart';
-import '../../module/store_module/presentation/screen/review_list_screen.dart';
-import '../../module/store_module/presentation/screen/write_review_screen.dart';
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => SplashScreen(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -574,6 +559,12 @@ final router = GoRouter(
       path: Routes.cartWithoutAddressScreen,
       builder: (context, state) => CartWithoutAddressScreen(
         args: state.extra as MyCartPujariArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.sevaRaisedIssue,
+      builder: (context, state) => SevaRaisedIssue(
+        issues: state.extra as List<String>,
       ),
     ),
   ],
