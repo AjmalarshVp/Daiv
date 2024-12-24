@@ -76,10 +76,9 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                 (index) => LevelWidget(
                                   theme: theme,
                                   style: style,
-                                  level: state.allImage[index].id.toString(),
-                                  isLocked: (index == 0)
-                                      ? false
-                                      : !state.allImage[index].locked,
+                                  level: state.allImage[index].sequenceLevel
+                                      .toString(),
+                                  isLocked: state.allImage[index].locked,
                                   images: state.allImage[index].allImages,
                                   id: state.allImage[index].id,
                                   nextId: (index < state.allImage.length - 1)
@@ -87,7 +86,8 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                       : null,
                                   onTap: () {
                                     if (!state.allImage[index].locked) {
-                                      context.push(
+                                      context
+                                          .push(
                                         Routes.memoryGameScreen,
                                         extra: MemoryGameArgument(
                                           image:
@@ -98,7 +98,10 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                               ? state.allImage[index + 1].id
                                               : null,
                                         ),
-                                      );
+                                      )
+                                          .whenComplete(() {
+                                        _bloc.add(GetMemoryGameEvent());
+                                      });
                                     }
                                   },
                                 ),

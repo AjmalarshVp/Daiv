@@ -62,8 +62,9 @@ class GameLevels {
   DateTime createdAt;
   DateTime updatedAt;
   int currentLevel;
-  bool completed;
+  int sequenceLevel;
   bool locked;
+  bool completed;
 
   GameLevels({
     required this.id,
@@ -71,29 +72,36 @@ class GameLevels {
     required this.createdAt,
     required this.updatedAt,
     required this.currentLevel,
-    required this.completed,
+    required this.sequenceLevel,
     required this.locked,
+    required this.completed,
   });
 
   factory GameLevels.fromJson(Map<String, dynamic> json) => GameLevels(
         id: json["id"],
-        allImages: List<AllGameImage>.from(
-            json["allImages"].map((x) => AllGameImage.fromJson(x))),
+        allImages: json["allImages"] == null
+            ? []
+            : List<AllGameImage>.from(
+                json["allImages"]!.map((x) => AllGameImage.fromJson(x))),
         createdAt: DateTime.parse(json["createdAt"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
         currentLevel: json["currentLevel"],
-        completed: json["completed"],
+        sequenceLevel: json["sequenceLevel"],
         locked: json["locked"],
+        completed: json["completed"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "allImages": List<dynamic>.from(allImages.map((x) => x.toJson())),
+        "allImages": allImages == null
+            ? []
+            : List<dynamic>.from(allImages.map((x) => x.toJson())),
         "createdAt": createdAt.toIso8601String(),
         "updatedAt": updatedAt.toIso8601String(),
         "currentLevel": currentLevel,
-        "completed": completed,
+        "sequenceLevel": sequenceLevel,
         "locked": locked,
+        "completed": completed,
       };
 }
 
