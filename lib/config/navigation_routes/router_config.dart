@@ -103,6 +103,7 @@ import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
@@ -132,8 +133,6 @@ import '../../module/seva/presentation/screens/see_more_screen.dart';
 import '../../module/store_module/presentation/screen/arguments/category_list_args.dart';
 import '../../module/store_module/presentation/screen/category_list_screen.dart';
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
-import '../../pujari_screen/presentation/arguments/puja_list_args.dart';
-import '../../pujari_screen/presentation/screens/pujari_list_screen.dart';
 import '../../module/store_module/presentation/screen/review_list_screen.dart';
 import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
