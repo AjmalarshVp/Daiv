@@ -143,6 +143,7 @@ class AssetsPath {
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
+  static const coinIcon = "assets/png/coin_icon.png";
   static const aquariusIcon = "assets/png/Aquarius.png";
   static const ariesIcon = "assets/png/Aries.png";
   static const cancerIcon = "assets/png/Cancer.png";

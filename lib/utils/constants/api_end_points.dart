@@ -60,6 +60,8 @@ class ApiEndPoints {
   static const joinCommunity = "temple/join/";
   static const getMeditationLevels = "/meditation";
   static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const getTryLuck = "try/lock/all";
+  static const postLuck = "try/lock/award";
   static String getCommunityPosts(String templeId) =>
       "community/post/$templeId/all";
   static const addBookFavorite = "books/favorite/create";
