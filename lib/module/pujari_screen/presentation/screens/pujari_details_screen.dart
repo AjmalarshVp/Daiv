@@ -1,17 +1,14 @@
-import 'package:daiv/pujari_screen/presentation/screens/select_pujari_screen.dart';
-import 'package:daiv/pujari_screen/presentation/widgets/textfield_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/arguments/puja_details_args.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/calender_field_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/puja_details_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/textfield_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../utils/common_widgets/custom_button.dart';
-
-import '../../../utils/constants/routes_name.dart';
-import '../arguments/puja_details_args.dart';
-import '../widgets/calender_field_widget.dart';
-import '../widgets/puja_details_widget.dart';
 
 class PujaDetailScreen extends StatefulWidget {
   const PujaDetailScreen({required this.args, super.key});
@@ -24,7 +21,11 @@ class PujaDetailScreen extends StatefulWidget {
 
 class _ProductDetailScreenState extends State<PujaDetailScreen> {
   String? selectedCategory;
-  List<String?> selectedValues = [null, null, null]; // Track selections for each dropdown
+  List<String?> selectedValues = [
+    null,
+    null,
+    null
+  ]; // Track selections for each dropdown
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +40,13 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
       {
         'text': 'Select Religion',
         'hinttext': 'Religion',
-        'dropdownItems': ['Brahman', 'Kshatriya', 'Vaishya', 'Shudra', 'Dalits'],
+        'dropdownItems': [
+          'Brahman',
+          'Kshatriya',
+          'Vaishya',
+          'Shudra',
+          'Dalits'
+        ],
         'headline': 'Choose Region',
       },
       {
@@ -79,7 +86,7 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                   categoryText: widget.args.pujaType,
                   imagePath: widget.args.imagePath,
                   description:
-                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut',
+                      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut',
                 ),
                 SizedBox(height: 16),
                 const CalendarTimePickerWidget(
@@ -104,14 +111,14 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                   },
                 ),
                 SizedBox(height: 30),
-            CommonElevatedButton(
-              onPressed: () {
-                context.push(
-                  Routes.SelectPujariScreen,
-                );
-              },
-              label: 'Select Pujari', // Label of the button
-            ),
+                CommonElevatedButton(
+                  onPressed: () {
+                    context.push(
+                      Routes.selectPujariScreen,
+                    );
+                  },
+                  label: 'Select Pujari', // Label of the button
+                ),
               ],
             ),
           ),

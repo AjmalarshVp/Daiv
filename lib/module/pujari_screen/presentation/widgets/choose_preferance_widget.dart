@@ -1,5 +1,5 @@
+import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
 
 class CreatePreferWidget extends StatefulWidget {
   final String prize;

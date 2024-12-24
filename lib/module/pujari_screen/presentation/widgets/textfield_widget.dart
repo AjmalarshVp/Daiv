@@ -1,7 +1,7 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/common_widgets/custom_svg_icons.dart';
+
 import 'dropdown_menu_widget.dart';
 
 class TextfieldWidget extends StatefulWidget {
@@ -34,7 +34,7 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.text,  // Your label for the dropdown
+            widget.text, // Your label for the dropdown
             style: const TextStyle(
               fontWeight: FontWeight.w500,
               fontSize: 18,
@@ -77,9 +77,13 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
                 selectedItemBuilder: (BuildContext context) {
                   return widget.dropdownItems.map((item) {
                     return Text(
-                      _selectedItem ?? widget.hintText,  // Show selected item or hint text
+                      _selectedItem ??
+                          widget.hintText, // Show selected item or hint text
                       style: TextStyle(
-                        color: _selectedItem == null ? Color(0xFFB0B0B0) : Colors.black, // Dim color for hint text and black for selected text
+                        color: _selectedItem == null
+                            ? Color(0xFFB0B0B0)
+                            : Colors
+                                .black, // Dim color for hint text and black for selected text
                         fontSize: 14,
                         fontFamily: 'Manrope',
                         fontWeight: FontWeight.w600,
@@ -95,7 +99,8 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.headline,  // Display the headline inside the dropdown
+                          widget
+                              .headline, // Display the headline inside the dropdown
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
@@ -116,7 +121,6 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
                         onSelect: (String value) {
                           setState(() {
                             _selectedItem = value;
-                            print("Selected item inside dropdown: $_selectedItem");
                           });
                           FocusScope.of(context).requestFocus(FocusNode());
                         },

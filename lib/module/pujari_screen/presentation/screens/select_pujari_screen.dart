@@ -1,9 +1,8 @@
+import 'package:daiv/module/pujari_screen/presentation/widgets/select_pujari_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-
-import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../utils/common_widgets/custom_scaffold.dart';
-import '../widgets/select_pujari_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({Key? key}) : super(key: key);
@@ -18,51 +17,44 @@ class _SelectPujariScreenState extends State<SelectPujariScreen> {
       "image": AssetsPath.ramkishan,
       "text": "4.9 (1205)Ratings",
       "productName": "Ramkishan Ji",
-      'experiance':'Experiance : 8 years',
-      'place':'Bangalore',
+      'experiance': 'Experiance : 8 years',
+      'place': 'Bangalore',
     },
     {
       "image": AssetsPath.ramkishan2,
       "text": "4.9 (1205)Ratings",
       "productName": "Ramkishan Ji",
-      'experiance':'Experiance : 8 years',
-      'place':'Pune',
-
+      'experiance': 'Experiance : 8 years',
+      'place': 'Pune',
     },
     {
       "image": AssetsPath.ramkishan3,
       "text": "4.9 (1205)Ratings",
       "productName": "Ramkishan Ji",
       "amount": "50",
-      'experiance':'Experiance : 8 years',
-      'place':'Bangalore',
-
-
+      'experiance': 'Experiance : 8 years',
+      'place': 'Bangalore',
     },
     {
       "image": AssetsPath.ramkishan4,
       "text": "4.9 (1205) Ratings",
       "productName": "Ramkishan Ji",
-      'experiance':'Experiance: 8 years',
-      'place':'Pune',
-
+      'experiance': 'Experiance: 8 years',
+      'place': 'Pune',
     },
     {
       "image": AssetsPath.ramkishan2,
       "text": "4.9 (1205) Ratings",
       "productName": "Ramkishan Ji",
-      'experiance':'Experiance: 8 years',
-      'place':'Mumbai',
-
+      'experiance': 'Experiance: 8 years',
+      'place': 'Mumbai',
     },
-
     {
       "image": AssetsPath.ramkishan4,
       "text": "4.9 (1205)Ratings",
       "productName": "Ramkishan Ji",
-      'experiance':'Experiance: 8 years',
-      'place':'Bangalore',
-
+      'experiance': 'Experiance: 8 years',
+      'place': 'Bangalore',
     }
   ];
 
@@ -83,13 +75,13 @@ class _SelectPujariScreenState extends State<SelectPujariScreen> {
                 alignment: WrapAlignment.center,
                 children: List.generate(
                   products.length,
-                      (index) {
+                  (index) {
                     return SelectPujariWidget(
                       imagePath: products[index]['image']!,
                       categoryText: products[index]['text']!,
                       productName: products[index]['productName']!,
                       experiance: products[index]['experiance']!,
-                      place:  products[index]['place']!,
+                      place: products[index]['place']!,
                     );
                   },
                 ).toList(),

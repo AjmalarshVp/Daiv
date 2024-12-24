@@ -1,8 +1,9 @@
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/constants/assets_path.dart';
-import '../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../widgets/pujari_landing_widget.dart'; // Import the PujariLandingWidget
+
+import '../widgets/pujari_lp_widget.dart';
 
 class PujariLandingScreen extends StatefulWidget {
   @override
@@ -13,30 +14,23 @@ final List<Map<String, dynamic>> dynamicList = [
   {
     'title': 'Homa',
     'firstImage': AssetsPath.saraswati,
-    'secondImage': AssetsPath.saraswati2,
-    'firstButtonLabel': 'Saraswati Homa',
-    'secondButtonLabel': 'Saraswati Homa',
+    'secondImage': AssetsPath.saraswati,
+    'firstButtonLabel': 'Homa Details',
+    'secondButtonLabel': 'Homa Booking',
   },
   {
     'title': 'Festival Puja',
-    'firstImage': AssetsPath.ganeshahoma,
-    'secondImage': AssetsPath.saraswati2,
+    'firstImage': AssetsPath.festival,
+    'secondImage': AssetsPath.saraswati,
     'firstButtonLabel': 'Ganesha Puja',
     'secondButtonLabel': 'Saraswati Homa',
   },
   {
     'title': 'Samskara',
-    'firstImage': AssetsPath.namakaran,
-    'secondImage': AssetsPath.namakaran,
-    'firstButtonLabel': 'namakaranam',
-    'secondButtonLabel': 'jatakaranam',
-  },
-  {
-    'title': 'Shradh',
-    'firstImage': AssetsPath.shradh1,
-    'secondImage': AssetsPath.shradh2,
-    'firstButtonLabel': 'Shradh',
-    'secondButtonLabel': 'Shradh',
+    'firstImage': AssetsPath.saraswati,
+    'secondImage': AssetsPath.saraswati,
+    'firstButtonLabel': 'Samskara Details',
+    'secondButtonLabel': 'Samskara Booking',
   },
 ];
 
@@ -47,10 +41,10 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
       appBar: CustomAppBar(title: 'Pujari Landing'),
       body: Container(
         width: double.infinity,
-        height: MediaQuery.of(context).size.height,
-        decoration: const BoxDecoration(
+        height: MediaQuery.of(context).size.height, // Full screen height
+        decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
+            image: AssetImage(AssetsPath.bg), // Replace with your image path
             fit: BoxFit.cover,
           ),
         ),
@@ -71,7 +65,8 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
                     const SizedBox(width: 5),
                     const Text(
                       'Explore puja types and book purohit',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -85,7 +80,8 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
                       firstImage: dynamicList[index]['firstImage'],
                       secondImage: dynamicList[index]['secondImage'],
                       firstButtonLabel: dynamicList[index]['firstButtonLabel'],
-                      secondButtonLabel: dynamicList[index]['secondButtonLabel'],
+                      secondButtonLabel: dynamicList[index]
+                          ['secondButtonLabel'],
                     );
                   },
                 ),

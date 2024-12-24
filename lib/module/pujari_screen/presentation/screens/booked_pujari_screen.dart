@@ -1,11 +1,11 @@
+import 'package:daiv/module/pujari_screen/presentation/widgets/booked_pujari_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_bill_summary_widget.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../utils/common_widgets/custom_button.dart';
-import '../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../utils/constants/assets_path.dart';
-import '../widgets/booked_pujari_widget.dart';
-import '../widgets/pujari_bill_summary_widget.dart';
 
 class BookedPujariScreen extends StatefulWidget {
   @override
@@ -20,16 +20,17 @@ final List<Map<String, String>> information = [
     'years': '8 Years',
     'order': 'Order :',
     'orderID': 'ABCD1234',
-    'Date':'Date:7th october 2024',
-    'time':'Time: 7:30 AM',
-    'ratings':'Ratings:',
-    'rate':'4.2',
-    'headline1':'Puja Description',
-    'headline2':'Puja Samagri',
-    'description':'Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi, a powerful goddess known for her ability to protect and annihilate negativity. Her puja vidhi involves specific rituals, mantras, and offerings that hold deep significance in Hindu tradition.',
-    'headline3':'Puja Location',
-    'location':'A-416/2, Greenfield Apartments, Whitfield, \nBengaluru, Karnataka - 560102\nContact - 9608904357',
-
+    'Date': 'Date:7th october 2024',
+    'time': 'Time: 7:30 AM',
+    'ratings': 'Ratings:',
+    'rate': '4.2',
+    'headline1': 'Puja Description',
+    'headline2': 'Puja Samagri',
+    'description':
+        'Maa Baglamukhi Puja is a sacred Hindu ritual dedicated to the worship of Maa Baglamukhi, a powerful goddess known for her ability to protect and annihilate negativity. Her puja vidhi involves specific rituals, mantras, and offerings that hold deep significance in Hindu tradition.',
+    'headline3': 'Puja Location',
+    'location':
+        'A-416/2, Greenfield Apartments, Whitfield, \nBengaluru, Karnataka - 560102\nContact - 9608904357',
   },
 ];
 
@@ -102,21 +103,23 @@ class _BookedPujariScreenState extends State<BookedPujariScreen> {
                       return PujariBillSummaryWidget(
                         itemName: items[index]['itemName'] ?? '',
                         itemAmount: itemAmount,
-                        itemAmountColor: isNegative ? Colors.green : Colors.black,
+                        itemAmountColor:
+                            isNegative ? Colors.green : Colors.black,
                       );
                     },
                   ),
                 ),
               ),
 
-              SizedBox(height: 16,),
+              SizedBox(
+                height: 16,
+              ),
               Container(
                 width: 393,
                 height: 53,
                 child: CommonElevatedButton(
                   label: 'Download Receipt',
                 ),
-
               ),
             ],
           ),

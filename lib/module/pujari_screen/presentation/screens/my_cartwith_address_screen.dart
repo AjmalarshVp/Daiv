@@ -1,22 +1,19 @@
-import 'package:daiv/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
-import 'package:daiv/pujari_screen/presentation/widgets/pujari_bill_summary_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/module/pujari_screen/presentation/arguments/my_cart_pujari_args.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/my_cart_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_bill_summary_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_shipping_address_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../../utils/constants/assets_path.dart';
-import '../../../utils/constants/routes_name.dart';
-import '../arguments/my_cart_pujari_args.dart';
-import '../widgets/my_cart_widget.dart';
-import '../widgets/pujari_shipping_address_widget.dart';
-import 'cart_without_address_screen.dart';
 
 class MyCartPujariScreen extends StatefulWidget {
   final MyCartPujariArgs args;
-  const MyCartPujariScreen({Key? key, required this.args,}) : super(key: key);
+  const MyCartPujariScreen({
+    Key? key,
+    required this.args,
+  }) : super(key: key);
 
   @override
   _MyCartPujariScreenState createState() => _MyCartPujariScreenState();
@@ -34,13 +31,11 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
     },
   ];
 
-
   List<String> itemDetails = [
     'Scheduled for 7 Oct 2024',
     'Time : 05:00 AM',
     'Offline',
   ];
-
 
   final List<Map<String, String>> items = [
     {'itemName': 'Item total', 'itemAmount': '₹1400'},
@@ -50,7 +45,6 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
     {'itemName': 'Saving using Mudras', 'itemAmount': '-50'},
     {'itemName': 'Total Amount', 'itemAmount': '₹1350'},
   ];
-
 
   @override
   Widget build(BuildContext context) {
@@ -68,12 +62,13 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                 itemCount: cartItems.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 8.0, horizontal: 12.0),
                     child: Column(
                       children: [
                         MyCartWidget(
-                            cartImage: widget.args.imagepath,
-                            PujariName: widget.args.pujariName,
+                          cartImage: widget.args.imagepath,
+                          PujariName: widget.args.pujariName,
                           selectedPrize: widget.args.selectedPrize,
                           selectedPreference: widget.args.selectedPreference,
                           mode: itemDetails[2],
@@ -88,9 +83,13 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                child: PujariShippingAddressWidget(redeemText: 'Redeem 50 Mudras',),
+                child: PujariShippingAddressWidget(
+                  redeemText: 'Redeem 50 Mudras',
+                ),
               ),
-              SizedBox(height: 16,),
+              SizedBox(
+                height: 16,
+              ),
               const Padding(
                 padding: EdgeInsets.only(left: 12.0),
                 child: Align(
@@ -116,11 +115,15 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                   return PujariBillSummaryWidget(
                     itemName: items[index]['itemName'] ?? '',
                     itemAmount: itemAmount,
-                    itemAmountColor: isNegative ? Colors.green : Colors.black, // Apply red color for negative amounts
+                    itemAmountColor: isNegative
+                        ? Colors.green
+                        : Colors.black, // Apply red color for negative amounts
                   );
                 },
               ),
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: CommonElevatedButton(

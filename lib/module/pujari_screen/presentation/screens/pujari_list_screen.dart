@@ -1,17 +1,17 @@
+import 'package:daiv/module/pujari_screen/presentation/arguments/puja_list_args.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_list_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/constants/assets_path.dart';
-import '../arguments/pujari_screen_args.dart';
-import '../arguments/puja_list_args.dart';
-import '../widgets/pujari_list_widget.dart';
 
 class PujariListLandingScreen extends StatefulWidget {
   PujariListLandingScreen({super.key, required this.args});
-  final PoojatypeArgs args;
+  final PujaListArgs args;
 
   @override
-  _PujariListLandingScreenState createState() => _PujariListLandingScreenState();
+  _PujariListLandingScreenState createState() =>
+      _PujariListLandingScreenState();
 }
 
 class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
@@ -45,24 +45,69 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
       },
     ],
     "Festival Puja": [
-      {"image": AssetsPath.ganeshahoma, "buttonName": "Ganesha puja", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Festival"},
-      {"image": AssetsPath.shradh1, "buttonName": "Explore", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Learn"},
-      {"image": AssetsPath.shradh2, "buttonName": "Namakaran", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Celebrate"},
+      {
+        "image": AssetsPath.ganeshahoma,
+        "buttonName": "Ganesha puja",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Festival"
+      },
+      {
+        "image": AssetsPath.shradh1,
+        "buttonName": "Explore",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Learn"
+      },
+      {
+        "image": AssetsPath.shradh2,
+        "buttonName": "Namakaran",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Celebrate"
+      },
     ],
     "Samskara": [
-      {"image": AssetsPath.namakaran, "buttonName": "Lakshmi Puja", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Samskara"},
-      {"image": AssetsPath.jatakaranam, "buttonName": "Durga Puja", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Durga"},
-      {"image": AssetsPath.jatakaranam, "buttonName": "Puja Preparation", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Prepare"},
+      {
+        "image": AssetsPath.namakaran,
+        "buttonName": "Lakshmi Puja",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Samskara"
+      },
+      {
+        "image": AssetsPath.jatakaranam,
+        "buttonName": "Durga Puja",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Durga"
+      },
+      {
+        "image": AssetsPath.jatakaranam,
+        "buttonName": "Puja Preparation",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Prepare"
+      },
     ],
     "Shradh": [
-      {"image": AssetsPath.shradh2, "buttonName": "Vedic Mantras", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Learn Mantras"},
-      {"image": AssetsPath.shradh2, "buttonName": "Astrology", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Astrology"},
-      {"image": AssetsPath.shradh1, "buttonName": "Vedic Teachings", 'secondImage': AssetsPath.shradh1, "secondButtonLabel": "Teachings"},
+      {
+        "image": AssetsPath.shradh2,
+        "buttonName": "Vedic Mantras",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Learn Mantras"
+      },
+      {
+        "image": AssetsPath.shradh2,
+        "buttonName": "Astrology",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Astrology"
+      },
+      {
+        "image": AssetsPath.shradh1,
+        "buttonName": "Vedic Teachings",
+        'secondImage': AssetsPath.shradh1,
+        "secondButtonLabel": "Teachings"
+      },
     ],
   };
 
-
-  List<Map<String, String>> _getPujariItemsBasedOnCategory(String categoryName) {
+  List<Map<String, String>> _getPujariItemsBasedOnCategory(
+      String categoryName) {
     return categoryItems[categoryName] ?? [];
   }
 

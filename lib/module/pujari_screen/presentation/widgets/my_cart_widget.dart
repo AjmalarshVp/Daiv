@@ -1,8 +1,5 @@
+import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
 
 class MyCartWidget extends StatefulWidget {
   final String cartImage;
@@ -13,18 +10,14 @@ class MyCartWidget extends StatefulWidget {
   final String timeslot;
   final String mode;
 
-
   MyCartWidget({
     required this.cartImage,
     required this.PujariName,
     required this.selectedPrize,
-    required this. selectedPreference,
+    required this.selectedPreference,
     required this.mode,
     required this.timeslot,
     required this.scheduleDate,
-
-
-
   });
 
   @override
@@ -134,31 +127,34 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  widget.scheduleDate ,
+                  widget.scheduleDate,
                   style: const TextStyle(
                     fontSize: 15,
                     color: Colors.black,
                   ),
                 ),
                 SizedBox(height: 4),
-                 Text(
-                  widget.timeslot ,
+                Text(
+                  widget.timeslot,
                   style: TextStyle(
                     fontSize: 15,
                     color: Colors.black,
                   ),
                 ),
                 SizedBox(height: 4),
-                 Text(
+                Text(
                   widget.mode,
                   style: TextStyle(
                     fontSize: 15,
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 4,),
+                SizedBox(
+                  height: 4,
+                ),
                 Container(
-                  padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: Colors.grey,
@@ -172,11 +168,10 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                       Text(
                         'Bhaglamukhi Pooja Havan',
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                          fontFamily: 'Manrope'
-                        ),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                            fontFamily: 'Manrope'),
                       ),
                     ],
                   ),

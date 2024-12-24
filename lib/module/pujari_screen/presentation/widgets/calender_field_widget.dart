@@ -1,8 +1,7 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:table_calendar/table_calendar.dart';
-
-import '../../../utils/common_widgets/custom_svg_icons.dart';
 
 extension DateTimeCompare on DateTime {
   bool isSameDay(DateTime other) {
@@ -81,7 +80,7 @@ class _CalendarTimePickerWidgetState extends State<CalendarTimePickerWidget> {
                     setState(() {
                       _selectedDate = selectedDay;
                       _dateController.text =
-                      "${selectedDay.day.toString().padLeft(2, '0')}/${selectedDay.month.toString().padLeft(2, '0')}/${selectedDay.year}";
+                          "${selectedDay.day.toString().padLeft(2, '0')}/${selectedDay.month.toString().padLeft(2, '0')}/${selectedDay.year}";
                     });
                   },
                   calendarStyle: const CalendarStyle(
@@ -127,8 +126,6 @@ class _CalendarTimePickerWidgetState extends State<CalendarTimePickerWidget> {
                     ),
                   ),
                 ),
-
-
               ],
             ),
           ),

@@ -1,39 +1,43 @@
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../utils/constants/assets_path.dart';
 
 class PujariProfileWidget extends StatefulWidget {
-final String productName;
-final String imagePath;
-final String experiance;
-final String place;
-final String aboutText;
-final String ratings;
-final String headline1;
-final String headline2;
-final  String headline3;
-final List<String> texts;
-final List<String> rituals;
-final List<String> languages;
-final String about;
+  final String productName;
+  final String imagePath;
+  final String experiance;
+  final String place;
+  final String aboutText;
+  final String ratings;
+  final String headline1;
+  final String headline2;
+  final String headline3;
+  final List<String> texts;
+  final List<String> rituals;
+  final List<String> languages;
+  final String about;
 
-  const PujariProfileWidget({Key? key,
-    required this.productName,
-    required this.experiance,
-    required this.place,
-    required this.aboutText,
-    required this.ratings,
-    required this.headline1,
-    required this.headline2,
-    required this.headline3,
-    required this.texts,
-    required this.rituals, required this.languages, required this.imagePath, required this.about}) : super(key: key);
+  const PujariProfileWidget(
+      {Key? key,
+      required this.productName,
+      required this.experiance,
+      required this.place,
+      required this.aboutText,
+      required this.ratings,
+      required this.headline1,
+      required this.headline2,
+      required this.headline3,
+      required this.texts,
+      required this.rituals,
+      required this.languages,
+      required this.imagePath,
+      required this.about})
+      : super(key: key);
 
   @override
   _PujariProfileWidgetState createState() => _PujariProfileWidgetState();
 }
-
 
 class _PujariProfileWidgetState extends State<PujariProfileWidget> {
   bool showMore = false;
@@ -106,7 +110,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-               Text(
+              Text(
                 widget.productName,
                 style: const TextStyle(
                   fontSize: 24,
@@ -117,12 +121,14 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               ),
               Row(
                 children: [
-                SvgPicture.asset(
-                SvgIcons.favIcon,
-                height: 20,
-                width: 20,
-              ),
-              SizedBox(width: 20,),
+                  SvgPicture.asset(
+                    SvgIcons.favIcon,
+                    height: 20,
+                    width: 20,
+                  ),
+                  SizedBox(
+                    width: 20,
+                  ),
                   SvgPicture.asset(
                     SvgIcons.shareIcon,
                     height: 20,
@@ -132,15 +138,15 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               ),
             ],
           ),
-
           const SizedBox(height: 2),
-           Text(
-          widget.experiance,
+          Text(
+            widget.experiance,
             style: const TextStyle(
               fontSize: 11,
               color: Color(0xFF67687C),
               fontWeight: FontWeight.w500,
-              fontFamily: 'Manrope',     ),
+              fontFamily: 'Manrope',
+            ),
           ),
           const SizedBox(height: 4),
           Row(
@@ -152,7 +158,9 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
                 width: 16,
                 fit: BoxFit.cover,
               ),
-              SizedBox(width: 2,),
+              SizedBox(
+                width: 2,
+              ),
               Text(
                 widget.ratings,
                 style: const TextStyle(
@@ -164,7 +172,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
             ],
           ),
           const SizedBox(height: 4),
-           Text(
+          Text(
             widget.place,
             style: const TextStyle(
               fontSize: 14,
@@ -174,7 +182,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
             ),
           ),
           const SizedBox(height: 6),
-           Text(
+          Text(
             widget.about,
             style: TextStyle(
               fontSize: 16,
@@ -183,8 +191,8 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
             ),
           ),
           const SizedBox(height: 4),
-           Text(
-          widget.aboutText,
+          Text(
+            widget.aboutText,
             style: const TextStyle(
               fontSize: 11,
               color: Colors.grey,

@@ -1,10 +1,10 @@
+import 'package:daiv/module/pujari_screen/presentation/arguments/select_pujari_args.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/constants/routes_name.dart';
-import '../arguments/select_pujari_args.dart';
 
 class SelectPujariWidget extends StatefulWidget {
   final String imagePath;
@@ -12,7 +12,6 @@ class SelectPujariWidget extends StatefulWidget {
   final String categoryText;
   final String productName;
   final String place;
-
 
   const SelectPujariWidget({
     required this.imagePath,
@@ -89,7 +88,9 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),
-                        const SizedBox(height: 2,),
+                        const SizedBox(
+                          height: 2,
+                        ),
                         Text(
                           widget.place,
                           style: const TextStyle(
@@ -111,7 +112,9 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                               width: 16,
                               fit: BoxFit.cover,
                             ),
-                            SizedBox(width: 2,),
+                            SizedBox(
+                              width: 2,
+                            ),
                             Text(
                               widget.categoryText,
                               style: const TextStyle(
@@ -125,22 +128,23 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                         const SizedBox(height: 4),
                         GestureDetector(
                           onTap: () {
-                            context.push(Routes.PujariProfileScreen,
+                            context.push(
+                              Routes.pujariProfileScreen,
                               extra: SelectPujariArgs(
-                                  pujariName: widget.productName,
-                                  experiance:widget.experiance,
-                                place:widget.place,
-                                ratings:widget.categoryText,
+                                pujariName: widget.productName,
+                                experiance: widget.experiance,
+                                place: widget.place,
+                                ratings: widget.categoryText,
                                 imagepath: widget.imagePath,
                               ),
-                                );
+                            );
                           },
                           child: const Text(
                             "See Profile",
                             style: TextStyle(
                               color: Color(0xFFFFA06329),
                               decoration: TextDecoration.underline,
-                              decorationColor:Color(0xFFFFA06329),
+                              decorationColor: Color(0xFFFFA06329),
                             ),
                           ),
                         ),
@@ -160,7 +164,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
               ),
             ],
           ),
-
         ],
       ),
     );

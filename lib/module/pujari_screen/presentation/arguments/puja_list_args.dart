@@ -1,8 +1,7 @@
-class PoojatypeArgs {
+class PujaListArgs {
   final String categoryName;
 
-
-  PoojatypeArgs({
+  PujaListArgs({
     required this.categoryName,
   });
 }

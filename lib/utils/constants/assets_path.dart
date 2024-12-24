@@ -115,9 +115,7 @@ class AssetsPath {
   static const mudra = 'assets/png/mudra.png';
   static const location = 'assets/png/location.png';
   static const flag = 'assets/png/flag.png';
-
   static const cartidol = 'assets/png/cartidol.png';
-
   static const homeBookPrasadam = "assets/png/home_book_prasadam.png";
   static const homePoojaIcon = "assets/png/home_pooja.png";
   static const homeBookPurohit = "assets/png/home_book_purohit.png";
@@ -139,11 +137,9 @@ class AssetsPath {
   static const ramkishan4 = "assets/png/ramkishan4.png";
   static const profileimage = "assets/png/profileimage.png";
   static const photovedio = "assets/png/photovedio.png";
-  static const diwalikit = "assets/png/diwalikit.png";
   static const bookedpujari = "assets/png/bookedpujari.png";
   static const mudrapng = "assets/png/mudrapng.png";
   static const meditation = "assets/png/meditation.png";
-  static const saraswati = "assets/png/saraswati.png";
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
@@ -164,5 +160,4 @@ class GifPath {
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
   // static const meditationGif = "assets/gif/meditation.gif";
-
 }

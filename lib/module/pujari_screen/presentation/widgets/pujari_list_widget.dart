@@ -1,9 +1,8 @@
+import 'package:daiv/module/pujari_screen/presentation/arguments/puja_details_args.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../arguments/puja_details_args.dart';
-import '../screens/pujari_details_screen.dart';
 
 class PujariListWidget extends StatefulWidget {
   final String firstImage;
@@ -32,11 +31,11 @@ class _PujariListWidgetState extends State<PujariListWidget> {
             children: [
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.PujaDetailScreen,
+                  context.push(
+                    Routes.pujaDetailScreen,
                     extra: PoojadetailArgs(
-                      pujaType: widget.firstButtonLabel,
-                      imagePath:widget.firstImage
-                    ),
+                        pujaType: widget.firstButtonLabel,
+                        imagePath: widget.firstImage),
                   );
                 },
                 child: CustomPaint(

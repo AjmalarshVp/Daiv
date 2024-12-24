@@ -1,9 +1,8 @@
+import 'package:daiv/module/pujari_screen/presentation/arguments/puja_list_args.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../utils/common_widgets/common_border_widget.dart';
-import '../../../utils/constants/routes_name.dart';
-import '../arguments/puja_list_args.dart';
 
 class PujariLandingWidget extends StatefulWidget {
   final String title;
@@ -46,7 +45,7 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
               GestureDetector(
                 onTap: () {
                   context.push(Routes.pujariListLandingScreen,
-                      extra: PoojatypeArgs(
+                      extra: PujaListArgs(
                         categoryName: widget.title,
                       ));
                 },
