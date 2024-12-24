@@ -283,11 +283,13 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                   Align(
                                     alignment: Alignment.bottomCenter,
                                     child: CommonElevatedButton(
-                                      onPressed: () {
+                                      onPressed: () async {
                                         controller.add(randomIndex);
 
                                         _bloc.add(PostLuckPoints(
                                             id: state.data[randomIndex].id));
+                                        await Future.delayed(
+                                            const Duration(seconds: 2));
                                         earnedMudras.value = state
                                             .data[randomIndex].coins
                                             .toString();
