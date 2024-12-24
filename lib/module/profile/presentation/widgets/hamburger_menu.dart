@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
+import 'logout_dailog.dart';
 
 class HamburgerMenu {
   static void show(BuildContext context) {
@@ -44,13 +45,22 @@ class HamburgerMenu {
         case 'Donations':
           break;
         case 'Help Centre':
+          context.push(Routes.helpCenterScreen);
+
           break;
         case 'Terms & Conditions':
+          context.push(Routes.termsAndCondition);
+
           break;
         case 'Privacy Policy':
-          context.push(Routes.termsAndCondition);
           break;
         case 'Logout':
+          context.pop();
+
+          LogoutDailogWidget.show(context);
+
+
+
           SecureStorage().deleteAll();
           context.go(Routes.authenticationScreen);
           break;

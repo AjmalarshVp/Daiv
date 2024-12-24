@@ -92,6 +92,8 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
 
 import '../../module/notification_all/presentation/screens/notification_all_panel.dart';
 import '../../module/profile/presentation/screens/edit_profile.dart';
@@ -106,6 +108,8 @@ import '../../module/store_module/presentation/screen/category_list_screen.dart'
 import '../../module/store_module/presentation/screen/more_categories_screen.dart';
 import '../../pujari_screen/presentation/arguments/puja_list_args.dart';
 import '../../pujari_screen/presentation/screens/pujari_list_screen.dart';
+import '../../module/store_module/presentation/screen/review_list_screen.dart';
+import '../../module/store_module/presentation/screen/write_review_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -377,7 +381,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.reportIssueScreen,
-      builder: (context, state) => const ReportIssueScreen(),
+      builder: (context, state) => const ReportAnIssueScreen(),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
