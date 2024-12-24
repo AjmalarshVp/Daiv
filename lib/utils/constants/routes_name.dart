@@ -27,7 +27,7 @@ class Routes {
   static const talkToAstroleger = '/talkToAstrolegerScreen';
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
-  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const memoryGameScreen = '/memoryGameScreen';
   static const categoryVideo = '/categoryVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
@@ -39,6 +39,7 @@ class Routes {
   static const booksScreen = '/booksScreen';
   static const bookReadScreen = '/bookReadScreen';
   static const aboutBookScreen = '/aboutBookScreen';
+  static const booksListScreen = '/booksListScreen';
   static const chapterListScreen = '/chapterListScreen';
   static const sevaListScreen = '/sevaListScreen';
   static const prasadListScreen = '/prasadListScreen';
@@ -52,6 +53,13 @@ class Routes {
   static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
+  static const productDetailScreen = '/productDetailScreen';
+  static const reviewScreen = '/ReviewScreen';
+  static const mainCategoriesScreen = '/MainCategoriesScreen';
+  static const writeReview = '/WriteReview';
+  static const myCartScreen = '/MyCartScreen';
+  static const addNewAddressScreen = '/AddAddressScreen';
+
   static const exploreTemple = '/exploreTemple';
   static const helpCenterScreen = '/helpCenterScreen';
   static const raisedIssueScreen = '/raisedIssueScreen';
@@ -73,6 +81,9 @@ class Routes {
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
+  static const meditationLevelScreen = '/meditationLevelScreen';
+  static const showCaseMeditationScreen = '/showCaseMeditationScreen';
+
   static const sevaCheckout = '/sevaCheckout';
   static const PujariListLandingScreen = '/PujariListLandingScreen';
   static const PujaDetailScreen = '/PujaDetailScreen';
@@ -82,4 +93,11 @@ class Routes {
   static const PujariAddAddressScreen = '/PujariAddAddressScreen';
   static const CartWithoutAddressScreen = '/CartWithoutAddressScreen';
 
+  static const pujariListLandingScreen = '/PujariListLandingScreen';
+  static const categoryListScreen = '/categoryListScreen';
+  static const playListSongs = '/playListSongs';
+  static const deleteAccLandingScreen = '/deleteAccLandingScreen';
+  static const donationCertificateScreen = '/donationCertificateScreen';
+  static const albumsArtistsListScreen = '/albumsArtistsListScreen';
+  static const meditationLandingScreen = '/meditationScreen';
 }

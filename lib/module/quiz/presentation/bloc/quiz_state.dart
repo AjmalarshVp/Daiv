@@ -20,6 +20,10 @@ class QuestionsState extends QuizState {
   List<Object> get props => [index];
 }
 
+class NoQuizForToday extends QuizState {
+  NoQuizForToday();
+}
+
 class ResultState extends QuizState {
   ResultState();
 }

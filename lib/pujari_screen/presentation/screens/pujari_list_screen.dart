@@ -3,6 +3,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import '../../../utils/constants/assets_path.dart';
 import '../arguments/pujari_screen_args.dart';
+import '../arguments/puja_list_args.dart';
 import '../widgets/pujari_list_widget.dart';
 
 class PujariListLandingScreen extends StatefulWidget {

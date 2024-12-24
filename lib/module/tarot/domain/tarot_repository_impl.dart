@@ -1,0 +1,23 @@
+import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/tarot/data/tarot_model.dart';
+import 'package:daiv/module/tarot/domain/i_tarot_repository.dart';
+import 'package:daiv/utils/constants/api_end_points.dart';
+
+final class TarotRepositoryImpl implements ITarotRepository {
+  final _networkService = NetworkService();
+
+  @override
+  Future<TarotModel> getTarotData({
+    required String date,
+    bool isText = false,
+  }) async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getTarotData,
+      queryParameters: {
+        'currentDate': date,
+        'tarotType': isText ? 'TEXT' : 'NUMBER',
+      },
+    );
+    return TarotModel.fromJson(res.body);
+  }
+}

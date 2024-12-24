@@ -1,19 +1,21 @@
+import 'package:daiv/module/book_screen/data/book_preview_model.dart';
+import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
+import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../utils/constants/routes_name.dart';
-import 'arguments/about_book_screen_args.dart';
 
 class AboutBookScreen extends StatefulWidget {
-  const AboutBookScreen({required this.args, super.key});
+  const AboutBookScreen({required this.book, super.key});
 
-  final AboutBookScreenArgs args;
+  final BooksResponse book;
 
   @override
   State<AboutBookScreen> createState() => _BookreadState();
@@ -26,7 +28,7 @@ class _BookreadState extends State<AboutBookScreen> {
   Widget build(BuildContext context) {
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: widget.args.bookName,
+        title: widget.book.bookName ?? '',
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -34,66 +36,85 @@ class _BookreadState extends State<AboutBookScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const SizedBox(width: 60),
-                  SvgPicture.asset(
-                    SvgIcons.shareIcon,
+              GestureDetector(
+                onTap: () {},
+                child: Align(
+                  alignment: Alignment.bottomRight,
+                  child: CustomSvgIcons(
+                    icon: SvgIcons.shareIcon,
+                    color: Colors.grey,
                   ),
-                ],
-              ),
-              // Image
-              Image.asset(
-                AssetsPath.bhagavadgita,
-                width: 160,
-                height: 200,
-                fit: BoxFit.cover,
-              ),
-              const SizedBox(height: 16), // Space between elements
-
-              Text(
-                widget.args.bookName,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-              ),
-              Text(
-                widget.args.author,
-                style: const TextStyle(fontSize: 16),
-              ),
-              const SizedBox(height: 16),
-              Container(
-                width: 342,
-                height: 55,
-                child: CommonElevatedButton(
-                  onPressed: () {
-                    context.push(Routes.chapterListScreen).then((_) {
-                      if (mounted) {
-                        setState(() {
-                          hasStartedReading = true;
-                        });
-                      }
-                    });
-                  },
-                  label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
                 ),
               ),
-              const SizedBox(height: 16),
-              const Row(
-                children: [
-                  Text(
-                    'About the Book: ',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                ],
+              Image.network(
+                widget.book.thumbnailUrl ?? '',
+                width: 126,
+                height: 180,
+                fit: BoxFit.cover,
               ),
-              const SizedBox(height: 8),
-              const Text(
-                'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe.',
-                textAlign: TextAlign.justify,
-                style: TextStyle(fontSize: 16, height: 1.5),
+              const SizedBox(height: 16),
+              Text(
+                widget.book.bookName ?? '',
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              ),
+              Text(
+                widget.book.authorName ?? '',
+                style: const TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+              const SizedBox(height: 16),
+              CommonElevatedButton(
+                shadow: true,
+                onPressed: () {
+                  context
+                      .push(
+                    Routes.chapterListScreen,
+                    extra: ChapterScreenArgs(
+                      bookName: widget.book.bookName ?? '',
+                      bookId: widget.book.bookId.toString(),
+                    ),
+                  )
+                      .then((_) {
+                    if (mounted) {
+                      setState(() {
+                        hasStartedReading = true;
+                      });
+                    }
+                  });
+                },
+                label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
+              ),
+              20.hGap,
+              const Align(
+                alignment: Alignment.bottomLeft,
+                child: Text(
+                  'About Book',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                  ),
+                ),
+              ),
+              10.hGap,
+              BlocProvider(
+                create: (context) => BooksBloc(BookRepositoryImpl())
+                  ..add(GetAboutBookEvent(widget.book.bookId.toString())),
+                child: BlocBuilder<BooksBloc, BooksState>(
+                  builder: (context, state) {
+                    if (state is AboutBookLoadedState) {
+                      return Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          state.aboutBook.about ?? '',
+                          textAlign: TextAlign.left,
+                        ),
+                      );
+                    }
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  },
+                ),
               ),
             ],
           ),

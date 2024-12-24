@@ -24,10 +24,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
+    final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
+        leading: false,
         title: 'Media',
         action: [
           CustomSvgIcons(icon: SvgIcons.searchIcon),
@@ -36,187 +37,139 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
           const SizedBox(width: 15), // Gap between icons
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Image.asset(
+              AssetsPath.signUpCover,
+              fit: BoxFit.cover,
+              width: double.maxFinite,
+              height: size.height,
             ),
-            fit: BoxFit.fill,
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Column(
-              children: [
-                24.hGap,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SingleChildScrollView(
+                child: Column(
                   children: [
-                    CardButton(
-                      onPressed: () {
-                        context.push(Routes.videoLandingPage);
-                      },
-                      buttonName: 'Videos',
-                      buttonIcon: AssetsPath.videosicon,
-                    ),
-                    CardButton(
-                      onPressed: () {
-                        context.push(Routes.booksScreen);
-                      },
-                      buttonName: 'Books',
-                      buttonIcon: AssetsPath.booksicon,
-                    ),
-                    CardButton(
-                      onPressed: () {
-
-                        context.push(Routes.communityLandingPage);
-                      },
-                      buttonName: 'Community',
-                      buttonIcon: AssetsPath.communityicon,
-                    ),
-                    CardButton(
-                      onPressed: () {
-                        context.push(Routes.musicLandingPage);
-                      },
-                      buttonName: 'Music',
-                      buttonIcon: AssetsPath.musicicon,
-                    ),
-                  ],
-                ),
-                24.hGap,
-                Row(
-                  children: [
-                    10.wGap,
-                    SizedBox(
-                        width: 25,
-                        child: Image.asset(
-                          "assets/png/Group 3.png",
-                          fit: BoxFit.contain,
-                        )),
-                    10.wGap,
-                    Text(
-                      "Continue reading",
-                      style: themeData
-                          .extension<TextStyleThemeExtension>()
-                          ?.bold18!
-                          .copyWith(color: Colors.black),
-                    ),
-                  ],
-                ),
-                10.hGap,
-
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      BookButtonCard(
-                        onPressed: () {},
-                        thumbnail: AssetsPath.god1,
-                        bookname: "Bagavath Gita in English",
-                        author: "Anuradha paudwal",
-                        chapters: "Chapter 2",
-                      ),
-                      10.wGap,
-                      BookButtonCard(
-                        onPressed: () {},
-                        thumbnail: AssetsPath.god2,
-                        bookname: "Bagavath Gita in English",
-                        author: "Anuradha paudwal",
-                        chapters: "Chapter 3",
-                      ),
-                    ],
-                  ),
-                ),
-                // SizedBox(
-                //   height: 20,
-                // ),
-                24.hGap,
-                Row(
-                  children: [
-                    10.wGap,
-                    SizedBox(
-                        width: 25,
-                        child: Image.asset(
-                          "assets/png/Group 3.png",
-                          fit: BoxFit.contain,
-                        )),
-                    20.wGap,
-                    Text(
-                      "Daily mix",
-                      style: themeData
-                          .extension<TextStyleThemeExtension>()
-                          ?.bold18!
-                          .copyWith(color: Colors.black),
-                    ),
-                  ],
-                ),
-
-                10.hGap,
-                SizedBox(
-                  height: 400,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
+                        Expanded(
+                          child: CardButton(
+                            onPressed: () {
+                              context.push(Routes.videoLandingPage);
+                            },
+                            buttonName: 'Videos',
+                            buttonIcon: AssetsPath.videosicon,
+                          ),
                         ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
+                        5.wGap,
+                        Expanded(
+                          child: CardButton(
+                            onPressed: () {
+                              context.push(Routes.booksScreen);
+                            },
+                            buttonName: 'Books',
+                            buttonIcon: AssetsPath.booksicon,
+                          ),
                         ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
+                        5.wGap,
+                        Expanded(
+                          child: CardButton(
+                            onPressed: () {
+                              context.push(Routes.communityLandingPage);
+                            },
+                            buttonName: 'Community',
+                            buttonIcon: AssetsPath.communityicon,
+                          ),
                         ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
-                        ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
-                        ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
-                        ),
-                        const SizedBox(height: 10),
-                        DailyMixButtonCard(
-                          onPressed: () {},
-                          thumbnail: AssetsPath.god3,
-                          songname: "Ragas to start your Day",
-                          artist: "Artist: Aarav Nair",
+                        5.wGap,
+                        Expanded(
+                          child: CardButton(
+                            onPressed: () {
+                              context.push(Routes.musicLandingPage);
+                            },
+                            buttonName: 'Music',
+                            buttonIcon: AssetsPath.musicicon,
+                          ),
                         ),
                       ],
                     ),
-                  ),
+                    24.hGap,
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 25,
+                          child: Image.asset(
+                            "assets/png/Group 3.png",
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        10.wGap,
+                        Text(
+                          "Continue reading",
+                          style: themeData
+                              .extension<TextStyleThemeExtension>()
+                              ?.bold16,
+                        ),
+                      ],
+                    ),
+                    10.hGap,
+                    SizedBox(
+                      height: 120.h,
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: 10,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (ctx, idx) => BookButtonCard(
+                          onPressed: () {},
+                          thumbnail:
+                              'https://www.bhagavad-gita.us/wp-content/uploads/2012/10/gita-02.jpg',
+                          bookname: "Bagavath Gita in English",
+                          author: "Anuradha paudwal",
+                          chapters: "Chapter 2",
+                        ),
+                        separatorBuilder: (ctx, idx) => 20.wGap,
+                      ),
+                    ),
+                    24.hGap,
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 25,
+                          child: Image.asset(
+                            "assets/png/Group 3.png",
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        10.wGap,
+                        Text(
+                          "Daily mix",
+                          style: themeData
+                              .extension<TextStyleThemeExtension>()
+                              ?.bold16,
+                        ),
+                      ],
+                    ),
+                    10.hGap,
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: 10,
+                      itemBuilder: (ctx, idx) => DailyMixButtonCard(
+                        onPressed: () {},
+                        thumbnail:
+                            'https://i.pinimg.com/736x/5f/53/ee/5f53ee1daab0fbb804068d13717f8adc.jpg',
+                        songname: "Ragas to start your Day",
+                        artist: "Artist: Aarav Nair",
+                      ),
+                      separatorBuilder: (ctx, idx) => 10.hGap,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

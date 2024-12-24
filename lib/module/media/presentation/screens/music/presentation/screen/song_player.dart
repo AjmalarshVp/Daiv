@@ -40,7 +40,7 @@ class _SongPlayerState extends State<SongPlayer>
     index = ValueNotifier<int>(widget.songs.index);
     List<String> songUrls = [];
     for (var i in widget.songs.songs) {
-      songUrls.add(i.songUrl);
+      songUrls.add(i.songAudio?.filePath ?? "");
     }
     _service
         .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
@@ -53,6 +53,7 @@ class _SongPlayerState extends State<SongPlayer>
   @override
   void dispose() {
     _controller.dispose();
+    _service.dispose();
     super.dispose();
   }
 
@@ -106,7 +107,9 @@ class _SongPlayerState extends State<SongPlayer>
                         ],
                         image: DecorationImage(
                           image: NetworkImage(
-                            widget.songs.songs[index.value].thumbnailUrl,
+                            widget.songs.songs[index.value].songImage
+                                    ?.filePath ??
+                                "",
                           ),
                           fit: BoxFit.cover,
                         ),
@@ -143,13 +146,17 @@ class _SongPlayerState extends State<SongPlayer>
                                         CrossAxisAlignment.start,
                                     children: [
                                       TextWidget(
-                                        textContent: widget
-                                            .songs.songs[index.value].title,
+                                        textContent: widget.songs
+                                                .songs[index.value].songName ??
+                                            "",
                                         tStyle: style.medium20!,
                                       ),
                                       TextWidget(
-                                        textContent: widget.songs
-                                            .songs[index.value].artistName,
+                                        textContent: widget
+                                                .songs
+                                                .songs[index.value]
+                                                .singerName ??
+                                            "",
                                         tStyle: style.regular14lightGrey!
                                             .copyWith(fontSize: 16),
                                       ),

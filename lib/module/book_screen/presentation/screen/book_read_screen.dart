@@ -1,6 +1,12 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
+import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/service/page_separator_service.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/common_widgets/custom_scaffold.dart';
@@ -13,7 +19,261 @@ class BookReadScreen extends StatefulWidget {
 }
 
 class _BookReadScreenState extends State<BookReadScreen> {
-  ValueNotifier<int> _fontSize = ValueNotifier<int>(15);
+  final _fontSize = ValueNotifier<int>(15);
+  String _chapterContent = '';
+  final List<String> _pages = <String>[];
+  final _pageController = PageController();
+  int currentPage = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    currentPage = 1;
+    _pageController.addListener(() {
+      setState(() {
+        currentPage = _pageController.page!.toInt() + 1;
+      });
+    });
+  }
+
+  void _splitTextIntoPages() {
+    final renderBox = context.findRenderObject() as RenderBox;
+    final screenWidth = renderBox.size.width;
+    final screenHeight = renderBox.size.height - 410;
+    final textStyle =
+        Theme.of(context).extension<TextStyleThemeExtension>()!.regular14!;
+
+    final TextPainter textPainter = TextPainter(
+      textDirection: TextDirection.ltr,
+    );
+    final List<String> words = _chapterContent.split(' ');
+
+    String currentPage = '';
+    _pages.clear();
+
+    for (var word in words) {
+      final testPage = currentPage.isEmpty ? word : '$currentPage $word';
+      textPainter.text = TextSpan(text: testPage, style: textStyle);
+      textPainter.layout(maxWidth: screenWidth);
+      if (textPainter.height > screenHeight) {
+        _pages.add(currentPage);
+        currentPage = word;
+      } else {
+        currentPage = testPage;
+      }
+    }
+
+    if (currentPage.isNotEmpty) {
+      _pages.add(currentPage);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
+    return BlocProvider(
+      create: (context) => BooksBloc(BookRepositoryImpl())
+        ..add(
+          GetBookContentEvent(widget.args.chapter.chapterId.toString()),
+        ),
+      child: CustomScaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+          title: Text(
+            widget.args.bookName,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: GestureDetector(
+                onTap: () => _showOptions(context),
+                child: SvgPicture.asset(
+                  SvgIcons.calender,
+                  height: 24,
+                  width: 24,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: GestureDetector(
+                onTap: () => _showOptions(context), // Show options on tap
+                child: SvgPicture.asset(
+                  SvgIcons.alphabet,
+                  height: 24,
+                  width: 24,
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: BlocConsumer<BooksBloc, BooksState>(
+          listener: (context, state) {
+            if (state is BookContentLoadedState) {
+              _chapterContent = state.bookContent.chapterContent ?? '';
+              _pages.clear();
+              // _splitTextIntoPages();
+              final res = PageDistribution(
+                style: style.regular14!,
+                text: _chapterContent,
+                width: MediaQuery.sizeOf(context).width,
+                height: MediaQuery.sizeOf(context).height - 150,
+              );
+              _pages.addAll(res.paginate());
+            }
+          },
+          builder: (context, state) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _fontSize,
+                  builder: (context, fontSize, child) {
+                    return _pages.isEmpty
+                        ? const Center(child: CircularProgressIndicator())
+                        : Column(
+                            children: [
+                              Expanded(
+                                child: PageView.builder(
+                                  controller: _pageController,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemCount: _pages.length,
+                                  itemBuilder: (ctx, idx) => Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Ch:${widget.args.chapter.chapterNumber.toString().padLeft(2, '0')} - ${widget.args.chapter.chapterName}',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xFF8C5E26),
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      Expanded(
+                                        child: Text(
+                                          _pages[idx],
+                                          textAlign: TextAlign.justify,
+                                          style: TextStyle(
+                                            fontSize: fontSize.toDouble(),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (currentPage > 1) {
+                                        _pageController.previousPage(
+                                            duration: const Duration(
+                                                milliseconds: 500),
+                                            curve: Curves.easeIn);
+                                      }
+                                    },
+                                    child: Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        CupertinoIcons.back,
+                                        color: currentPage == 1
+                                            ? theme.disabledColor
+                                            : Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                  Column(
+                                    children: [
+                                      Text(
+                                        'Page',
+                                        style: style.regular12?.copyWith(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      // if (_pageController.positions.isNotEmpty)
+                                      Row(
+                                        children: [
+                                          Text('$currentPage'),
+                                          Text(
+                                            '/',
+                                            style: style.regular14?.copyWith(
+                                              color: theme.disabledColor,
+                                            ),
+                                          ),
+                                          Text(
+                                            '${_pages.length}',
+                                            style: style.regular14?.copyWith(
+                                              color: theme.disabledColor,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (currentPage < _pages.length) {
+                                        _pageController.nextPage(
+                                            duration: const Duration(
+                                                milliseconds: 400),
+                                            curve: Curves.easeIn);
+                                      }
+                                    },
+                                    child: Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        CupertinoIcons.forward,
+                                        color: currentPage == _pages.length
+                                            ? theme.disabledColor
+                                            : Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          );
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 
   void _showOptions(BuildContext context) {
     showModalBottomSheet(
@@ -120,82 +380,6 @@ class _BookReadScreenState extends State<BookReadScreen> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomScaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        title: Text(
-          widget.args.bookName,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: GestureDetector(
-              onTap: () => _showOptions(context), // Show options on tap
-              child: SvgPicture.asset(
-                SvgIcons.calender,
-                height: 24,
-                width: 24,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: GestureDetector(
-              onTap: () => _showOptions(context), // Show options on tap
-              child: SvgPicture.asset(
-                SvgIcons.alphabet,
-                height: 24,
-                width: 24,
-              ),
-            ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: ValueListenableBuilder<int>(
-            valueListenable: _fontSize,
-            builder: (context, fontSize, child) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 16),
-                  Text(
-                    widget.args.chapterName,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.brown,
-                      fontSize: 20,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'The Bhagavad Gita, often referred to simply as the Gita, is one of the most revered texts in Hindu philosophy. It is a 700-verse conversation between Prince Arjuna and Lord Krishna, found within the Indian epic, the Mahabharata. The Gita provides timeless wisdom on the nature of life, duty, and the path to spiritual enlightenment, making it a profound spiritual guide for millions across the globe. Krishna presents various paths to liberation, starting with Karma Yoga (selfless action), which emphasizes performing one’s duties without attachment to outcomes. He also introduces Bhakti Yoga (devotion) and Jnana Yoga (knowledge) as paths to spiritual liberation.',
-                    textAlign: TextAlign.justify,
-                    style:
-                        TextStyle(fontSize: fontSize.toDouble(), height: 1.5),
-                  ),
-                ],
-              );
-            },
-          ),
         ),
       ),
     );
