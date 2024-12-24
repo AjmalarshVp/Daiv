@@ -1,8 +1,9 @@
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/constants/assets_path.dart';
-import '../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../widgets/pujari_lp_widget.dart'; // Import the PujariLandingWidget
+
+import '../widgets/pujari_lp_widget.dart';
 
 class PujariLandingScreen extends StatefulWidget {
   @override
@@ -10,7 +11,6 @@ class PujariLandingScreen extends StatefulWidget {
 }
 
 final List<Map<String, dynamic>> dynamicList = [
-
   {
     'title': 'Homa',
     'firstImage': AssetsPath.saraswati,
@@ -65,7 +65,8 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
                     const SizedBox(width: 5),
                     const Text(
                       'Explore puja types and book purohit',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -79,7 +80,8 @@ class _PujariLandingScreenState extends State<PujariLandingScreen> {
                       firstImage: dynamicList[index]['firstImage'],
                       secondImage: dynamicList[index]['secondImage'],
                       firstButtonLabel: dynamicList[index]['firstButtonLabel'],
-                      secondButtonLabel: dynamicList[index]['secondButtonLabel'],
+                      secondButtonLabel: dynamicList[index]
+                          ['secondButtonLabel'],
                     );
                   },
                 ),

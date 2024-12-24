@@ -173,6 +173,11 @@ class SvgIcons {
   static String view_more = 'assets/svg/view_more.svg';
   static String location = 'assets/svg/location.svg';
   static String downloadicon = 'assets/svg/downloadicon.svg';
+  static String calendar2 = 'assets/svg/calendar2.svg';
+  static String cross = 'assets/svg/cross.svg';
+  static String plus2 = 'assets/svg/plus.svg';
+  static String mudra2 = 'assets/svg/mudrasvg.svg';
+  static String checkbox2 = 'assets/svg/checkbox.svg';
 
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
