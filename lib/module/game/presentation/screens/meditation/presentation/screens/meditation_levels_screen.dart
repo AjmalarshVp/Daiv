@@ -101,14 +101,20 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
                                       }
 
                                       if (mounted) {
-                                        context.push(
+                                        context
+                                            .push(
                                           Routes.showCaseMeditationScreen,
                                           extra: MeditationArgument(
                                             isCaseShown: !onValue,
                                             modelData:
                                                 state.data.meditations[index],
+                                            nextId: state.data
+                                                .meditations[index + 1].level,
                                           ),
-                                        );
+                                        )
+                                            .whenComplete(() {
+                                          _bloc.add(GetMeditationLevel());
+                                        });
                                       }
                                     });
                                   }

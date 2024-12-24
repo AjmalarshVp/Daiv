@@ -4,6 +4,7 @@ import 'package:daiv/module/game/presentation/screens/meditation/domain/meditati
 import 'package:daiv/module/game/presentation/screens/meditation/model/meditation_level_model.dart';
 import 'package:daiv/module/game/presentation/screens/meditation/presentation/argument/meditation_argument.dart';
 import 'package:daiv/module/game/presentation/screens/meditation/presentation/bloc/meditation_bloc.dart';
+import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
@@ -21,15 +22,20 @@ class ShowCaseMeditationScreen extends StatelessWidget {
     return Scaffold(
       body: ShowCaseWidget(
         enableShowcase: argument.isCaseShown,
-        builder: (context) => MeditationScreen(meditation: argument.modelData),
+        builder: (context) => MeditationScreen(
+          meditation: argument.modelData,
+          nextLevel: argument.nextId,
+        ),
       ),
     );
   }
 }
 
 class MeditationScreen extends StatefulWidget {
-  const MeditationScreen({super.key, required this.meditation});
+  const MeditationScreen(
+      {super.key, required this.meditation, required this.nextLevel});
   final Meditation meditation;
+  final int? nextLevel;
 
   @override
   State<MeditationScreen> createState() => _MeditationScreenState();
@@ -48,34 +54,29 @@ class _MeditationScreenState extends State<MeditationScreen> {
   @override
   void initState() {
     _meditationBloc = MeditationBloc(MeditationRepoImpl());
-    print('|-------------------------------------------------------|');
-    print(
-        '|-------------            ${widget.meditation.music}           ------------------|');
-    print('|-------------------------------------------------------|');
+
     startMusic();
 
     super.initState();
   }
 
   startMusic() async {
-    print('|-------------------------------------------------------|');
-    print(
-        '|-------------            ${_player.isPlaying}           ------------------|');
-    print('|-------------------------------------------------------|');
     await _player.playAudio(
-      AudioArguments(songsUrl: [widget.meditation.music], index: 0),
+      AudioArguments(
+          songsUrl: [widget.meditation.music],
+          index: 0,
+          onEnd: () {
+            GameDialogBox.showWohDialog(
+              context,
+              buttonName: 'Level ${widget.nextLevel}',
+              desc: 'Congratulations Levelled Up',
+            );
+          }),
     );
   }
 
   stopMusic() async {
     await _player.stopAudio();
-    print('|-------------------------------------------------------|');
-    print('|-------------            7           ------------------|');
-    print('|-------------------------------------------------------|');
-    _player.dispose();
-    print('|-------------------------------------------------------|');
-    print('|-------------            8           ------------------|');
-    print('|-------------------------------------------------------|');
   }
 
   @override
@@ -150,8 +151,8 @@ class _MeditationScreenState extends State<MeditationScreen> {
                           ),
                           2.wGap,
                           TextWidget(
-                            textContent: formatDuration(
-                                _player.totalDuration! - snap.requireData),
+                            textContent: formatDuration(_player.totalDuration ??
+                                const Duration(seconds: 0) - snap.requireData),
                             tStyle: style.medium16!.copyWith(
                               color: Colors.black,
                             ),
