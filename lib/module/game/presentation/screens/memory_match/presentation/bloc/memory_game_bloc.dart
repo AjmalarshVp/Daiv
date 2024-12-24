@@ -16,6 +16,7 @@ class MemoryGameBloc extends Bloc<MemoryGameEvent, MemoryGameState> {
   _getMemoryGameEvent(
       GetMemoryGameEvent event, Emitter<MemoryGameState> emit) async {
     List<GameLevels> images = await repository.getAllGameLevel();
+
     emit(MemoryGameStartState(allImage: images));
   }
 
