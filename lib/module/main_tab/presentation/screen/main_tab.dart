@@ -5,7 +5,7 @@ import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/store_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/store_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 

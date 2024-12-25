@@ -21,12 +21,12 @@ class _CategoriesListState extends State<CategoriesList> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child:GestureDetector(
+      child: GestureDetector(
         onTap: () {
-          context.push(
-            Routes.categoryListScreen,
-              extra: CategoryListArgs(categoryName: widget.selectedCategory,
-          ));
+          context.push(Routes.categoryListScreen,
+              extra: CategoryListArgs(
+                categoryName: widget.selectedCategory,
+              ));
         },
         child: Container(
           height: 120,
@@ -52,7 +52,6 @@ class _CategoriesListState extends State<CategoriesList> {
                   style: const TextStyle(
                     fontSize: 8,
                     fontWeight: FontWeight.w400,
-                    fontFamily: 'Manrope',
                   ),
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
@@ -63,8 +62,6 @@ class _CategoriesListState extends State<CategoriesList> {
           ),
         ),
       ),
-
-
     );
   }
 }

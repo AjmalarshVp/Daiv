@@ -225,15 +225,25 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(categories.length, (index) {
-                      return StoreLandingWidget(
-                        imagePath: categories[index]['image']!,
-                        categoryText: categories[index]['text']!,
+                    children: [
+                      StoreLandingWidget(
+                        imagePath: categories[0]['image']!,
+                        categoryText: categories[0]['text']!,
                         onCategorySelected: () {},
-                        isSelected:
-                            selectedCategoryName == categories[index]['text'],
-                      );
-                    }),
+                      ),
+                      StoreLandingWidget(
+                        imagePath: categories[1]['image']!,
+                        categoryText: categories[1]['text']!,
+                        onCategorySelected: () {},
+                      ),
+                      StoreLandingWidget(
+                        imagePath: categories[2]['image']!,
+                        categoryText: categories[2]['text']!,
+                        onCategorySelected: () {
+                          context.push(Routes.mainCategoriesScreen);
+                        },
+                      )
+                    ],
                   ),
                   20.hGap,
                   CarouselSlider.builder(

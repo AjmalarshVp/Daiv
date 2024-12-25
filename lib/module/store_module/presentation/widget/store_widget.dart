@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 class StoreLandingWidget extends StatelessWidget {
   final String imagePath;
   final String categoryText;
-  final bool isSelected;
   final void Function() onCategorySelected;
 
   const StoreLandingWidget({
@@ -12,7 +11,6 @@ class StoreLandingWidget extends StatelessWidget {
     required this.imagePath,
     required this.categoryText,
     required this.onCategorySelected,
-    required this.isSelected,
   });
 
   @override
@@ -22,7 +20,7 @@ class StoreLandingWidget extends StatelessWidget {
           onCategorySelected.call();
         },
         child: Container(
-          width: 100.w,
+          width: 90.w,
           decoration: BoxDecoration(
             color: const Color(0xFFE6E6E6),
             borderRadius: BorderRadius.circular(8),
