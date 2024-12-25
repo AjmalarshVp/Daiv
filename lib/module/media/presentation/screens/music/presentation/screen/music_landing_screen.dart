@@ -12,11 +12,13 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/screen
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
 import '../../data/category_model.dart';
@@ -162,8 +164,17 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
         },
         child: Scaffold(
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            title: const Text("Music"),
+          appBar: CustomAppBar(
+            title: "Music",
+            action: [
+              CustomSvgIcons(icon: SvgIcons.searchIcon),
+              const SizedBox(width: 25), // Gap between icons
+              CustomSvgIcons(icon: SvgIcons.notificationdot),
+              const SizedBox(width: 15), // Gap between icons
+              CustomSvgIcons(icon: SvgIcons.heart),
+              const SizedBox(width: 15), // Gap between icons
+
+            ],
           ),
           body: SingleChildScrollView(
             child: BlocBuilder<MusicBloc, MusicState>(
