@@ -305,7 +305,6 @@ class _FilterWidgetState extends State<FilterWidget> {
                                             fit: BoxFit.fill,
                                           ),
                                         const SizedBox(width: 8),
-                                        // Display the option name
                                         Expanded(
                                           child: categories[
                                                       selectedCategoryIndex] ==

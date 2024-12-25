@@ -143,6 +143,11 @@ class AssetsPath {
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
+  static const jammu = "assets/png/j&k.png";
+  static const rajastan = "assets/png/rajastan.png";
+  static const himachal = "assets/png/hp.png";
+  static const punjab = "assets/png/punjab.png";
+
 }
 
 class GifPath {

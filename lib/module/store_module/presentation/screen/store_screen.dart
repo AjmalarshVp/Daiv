@@ -9,6 +9,10 @@ import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../../../seva_filter/presentation/screen/widgets/filter_widget.dart';
+import '../../../seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
+import '../../../store_filter/presentation/widgets/store_filter_widget.dart';
+import '../../../store_filter/presentation/widgets/store_sort_filter_widget.dart';
 import '../widget/new_arrival_widget.dart';
 import '../widget/store_widget.dart';
 
@@ -63,6 +67,24 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
             'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Shivaratri kit',
+        'amount': '₹800',
+        'offer': '50% OFF',
+        'mrp': '160',
+      },
+      {
+        'image':
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'text': '4.9(1205) Ratings',
+        'productName': 'Rakhi kit',
+        'amount': '₹800',
+        'offer': '50% OFF',
+        'mrp': '160',
+      },
+      {
+        'image':
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'text': '4.9(1205) Ratings',
+        'productName': 'Rakhi kit',
         'amount': '₹800',
         'offer': '50% OFF',
         'mrp': '160',
@@ -126,26 +148,6 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
         'mrp': '160',
       },
     ],
-    'More': [
-      {
-        'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
-        'text': '4.9(1205) Ratings',
-        'productName': 'Kalasha kit',
-        'amount': '₹700',
-        'offer': '50% OFF',
-        'mrp': '160',
-      },
-      {
-        'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
-        'text': '4.9(1205) Ratings',
-        'productName': 'Ganesha Combo',
-        'amount': '₹600',
-        'offer': '50% OFF',
-        'mrp': '160',
-      },
-    ],
   };
 
   final List<Map<String, String>> newarrivals = [
@@ -199,131 +201,136 @@ class _StoreLandingScreenState extends State<StoreLandingScreen> {
           SizedBox(width: 10),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.cover,
+      body: SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(AssetsPath.bg),
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Image.asset(
-                        AssetsPath.Group3,
-                        height: 30,
-                        width: 30,
-                        fit: BoxFit.cover,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Image.asset(
+                          AssetsPath.Group3,
+                          height: 30,
+                          width: 30,
+                          fit: BoxFit.cover,
+                        ),
+                        SizedBox(width: 10),
+                        const Text(
+                          'Explore divine essentials for every ritual.',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                            fontFamily: 'Manrope',
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    Wrap(
+                      spacing: 10.0,
+                      runSpacing: 10.0,
+                      alignment: WrapAlignment.start,
+                      children: List.generate(categories.length, (index) {
+                        return StoreLandingWidget(
+                          imagePath: categories[index]['image']!,
+                          categoryText: categories[index]['text']!,
+                          onCategorySelected: onCategorySelected,
+                          isSelected:
+                              selectedCategoryName == categories[index]['text'],
+                        );
+                      }),
+                    ),
+                    if (selectedCategoryName != null) ...[
+                      SizedBox(height: 20),
+                      Wrap(
+                        runSpacing: 20.0,
+                        spacing: 10.0,
+                        children: List.generate(
+                            categoryProducts[selectedCategoryName!]?.length ?? 0,
+                            (index) {
+                          return ProductListWidget(
+                            categoryName: selectedCategoryName!,
+                            imagePath:
+                                categoryProducts[selectedCategoryName!]![index]
+                                    ['image']!,
+                            categoryText:
+                                categoryProducts[selectedCategoryName!]![index]
+                                    ['text']!,
+                            productName:
+                                categoryProducts[selectedCategoryName!]![index]
+                                    ['productName']!,
+                            amount:
+                                categoryProducts[selectedCategoryName!]![index]
+                                    ['amount']!,
+                            offer: categoryProducts[selectedCategoryName!]![index]
+                                ['offer']!,
+                            price: categoryProducts[selectedCategoryName!]![index]
+                                ['mrp']!,
+                          );
+                        }).toList(),
                       ),
-                      SizedBox(width: 10),
-                      const Text(
-                        'Explore divine essentials for every ritual.',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                          fontFamily: 'Manrope',
+                    ] else ...[
+                      SizedBox(height: 20),
+                      CarouselSlider.builder(
+                        carouselController: carouselSliderController,
+                        itemCount: newarrivals.length,
+                        itemBuilder:
+                            (BuildContext context, int index, int realIndex) {
+                          final arrival = newarrivals[index];
+                          return NewArrival(
+                            image: arrival['imagePath']!,
+                            discountText: arrival['discountText']!,
+                            subtitle: arrival['subtitle']!, title: arrival['title']!,
+                          );
+                        },
+                        options: CarouselOptions(
+                          height: 230,
+                          enlargeCenterPage: true,
+                          autoPlay: true,
+                          autoPlayInterval: Duration(seconds: 3),
+                          autoPlayAnimationDuration: Duration(milliseconds: 800),
+                          viewportFraction: 1.0,
+                          initialPage: 0,
                         ),
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  Wrap(
-                    spacing: 10.0,
-                    runSpacing: 10.0,
-                    alignment: WrapAlignment.start,
-                    children: List.generate(categories.length, (index) {
-                      return StoreLandingWidget(
-                        imagePath: categories[index]['image']!,
-                        categoryText: categories[index]['text']!,
-                        onCategorySelected: onCategorySelected,
-                        isSelected:
-                            selectedCategoryName == categories[index]['text'],
-                      );
-                    }),
-                  ),
-                  if (selectedCategoryName != null) ...[
-                    SizedBox(height: 20),
-                    Wrap(
-                      runSpacing: 20.0,
-                      spacing: 10.0,
-                      children: List.generate(
-                          categoryProducts[selectedCategoryName!]?.length ?? 0,
-                          (index) {
-                        return ProductListWidget(
-                          categoryName: selectedCategoryName!,
-                          imagePath:
-                              categoryProducts[selectedCategoryName!]![index]
-                                  ['image']!,
-                          categoryText:
-                              categoryProducts[selectedCategoryName!]![index]
-                                  ['text']!,
-                          productName:
-                              categoryProducts[selectedCategoryName!]![index]
-                                  ['productName']!,
-                          amount:
-                              categoryProducts[selectedCategoryName!]![index]
-                                  ['amount']!,
-                          offer: categoryProducts[selectedCategoryName!]![index]
-                              ['offer']!,
-                          price: categoryProducts[selectedCategoryName!]![index]
-                              ['mrp']!,
-                        );
-                      }).toList(),
-                    ),
-                  ] else ...[
-                    SizedBox(height: 20),
-                    CarouselSlider.builder(
-                      carouselController: carouselSliderController,
-                      itemCount: newarrivals.length,
-                      itemBuilder:
-                          (BuildContext context, int index, int realIndex) {
-                        final arrival = newarrivals[index];
-                        return NewArrival(
-                          image: arrival['imagePath']!,
-                          discountText: arrival['discountText']!,
-                          subtitle: arrival['subtitle']!, title: arrival['title']!,
-                        );
-                      },
-                      options: CarouselOptions(
-                        height: 230,
-                        enlargeCenterPage: true,
-                        autoPlay: true,
-                        autoPlayInterval: Duration(seconds: 3),
-                        autoPlayAnimationDuration: Duration(milliseconds: 800),
-                        viewportFraction: 1.0,
-                        initialPage: 0,
-                      ),
-                    )
 
-                    // ListView.builder(
-                    //   itemCount: newarrivals.length,
-                    //   itemBuilder: (context, index) {
-                    //     // Get the data for each new arrival
-                    //     final arrival = newarrivals[index];
-                    //     return NewArrival(
-                    //       discountText: arrival['discountText']!,
-                    //       title: arrival['title']!,
-                    //       subtitle: arrival['subtitle']!,
-                    //       buttonText: arrival['buttonText']!,
-                    //       image: arrival['imagePath']!,
-                    //     );
-                    //   },
-                    // ),
+                      // ListView.builder(
+                      //   itemCount: newarrivals.length,
+                      //   itemBuilder: (context, index) {
+                      //     // Get the data for each new arrival
+                      //     final arrival = newarrivals[index];
+                      //     return NewArrival(
+                      //       discountText: arrival['discountText']!,
+                      //       title: arrival['title']!,
+                      //       subtitle: arrival['subtitle']!,
+                      //       buttonText: arrival['buttonText']!,
+                      //       image: arrival['imagePath']!,
+                      //     );
+                      //   },
+                      // ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
         ),
+
       ),
+      bottomNavigationBar: const StoreSortFilterWidget(),
     );
+
   }
 }
