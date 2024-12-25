@@ -27,6 +27,8 @@ class TrendingVideosState extends VideoState {
 class RecentVideosState extends VideoState {
   final List<RecentlyPlayedContent> model;
   RecentVideosState({required this.model});
+  @override
+  List<Object> get props => [model];
 }
 
 class FavState extends VideoState {

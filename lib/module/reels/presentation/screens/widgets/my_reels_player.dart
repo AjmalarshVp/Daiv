@@ -1,12 +1,12 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/data/model/my_reels_model.dart';
+import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
@@ -206,13 +206,15 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       shadow: true,
                                                       label: 'Delete',
                                                       onPressed: () {
-                                                        BlocProvider.of<
-                                                                    ReelBloc>(
-                                                                context)
-                                                            .add(DeleteReel(
-                                                                id: widget
-                                                                    .reelContent
-                                                                    .id));
+                                                        final bloc = ReelBloc(
+                                                            reelApi:
+                                                                ReelApiImpl());
+                                                        bloc
+                                                          ..add(DeleteReel(
+                                                              id: widget
+                                                                  .reelContent
+                                                                  .id));
+                                                        context.pop();
                                                       },
                                                     ),
                                                   ),
@@ -223,6 +225,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                 children: [
                                                   Expanded(
                                                     child: CommonElevatedButton(
+                                                      onPressed: () =>
+                                                          context.pop(),
                                                       shadow: true,
                                                       isBorderEnable: true,
                                                       label: 'Cancel',
