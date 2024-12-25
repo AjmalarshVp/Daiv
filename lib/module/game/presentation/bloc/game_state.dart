@@ -8,6 +8,6 @@ sealed class GameState extends Equatable {
 class GameInitial extends GameState {}
 
 class ShowLuckState extends GameState {
-  final List<Lucks> data;
+  final List<TryLock> data;
   ShowLuckState({required this.data});
 }

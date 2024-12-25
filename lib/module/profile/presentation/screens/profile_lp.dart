@@ -252,10 +252,15 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                         )
                                       : MyPost(
                                           onPressed: () {
-                                            context.push(Routes.myReelsScreen,
-                                                extra: MyReelsScreenArgs(
-                                                    reelId: state
-                                                        .data.content[idx].id));
+                                            context
+                                                .push(Routes.myReelsScreen,
+                                                    extra: MyReelsScreenArgs(
+                                                        reelId: state.data
+                                                            .content[idx].id))
+                                                .whenComplete(() {
+                                              reelBloc.add(GetMyReels(
+                                                  isMyProfile: true));
+                                            });
                                           },
                                           reelUrl: state.data.content[idx]
                                               .reelsVideo.filePath,

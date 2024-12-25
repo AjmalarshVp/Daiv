@@ -12,6 +12,8 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
   List<Questions> allQue = [];
   List<Answer> answerModel = [];
   int index = 0;
+  int correctAns = 0;
+
   QuizBloc(this.repository) : super(QuizInitial()) {
     on<GetQuestionsEvent>(_getQuestionEvent);
     on<NextQuestionEvent>(_nextQuestionEvent);
@@ -32,6 +34,9 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
   _nextQuestionEvent(NextQuestionEvent event, Emitter<QuizState> emit) {
     if (event.continuePost) {
       answerModel.add(Answer(questionId: event.queId, answer: event.ans));
+      if (allQue[index].answer == event.ans) {
+        correctAns++;
+      }
     }
 
     index++;
@@ -40,7 +45,8 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
           question: allQue[index], index: index, totalQues: allQue.length));
     } else {
       //result logics----------
-      emit(ResultState());
+      emit(
+          ResultState(correctAnswer: correctAns, totalQuestion: allQue.length));
     }
     if (event.continuePost) {
       add(RequestAnswerPostEvent());

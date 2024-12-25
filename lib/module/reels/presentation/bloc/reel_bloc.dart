@@ -17,6 +17,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     on<AddReel>(_addReel);
     on<GetMyReels>(_getMyReels);
     on<GetReels>(_getReels);
+    on<DeleteReel>(_deleteReels);
   }
 
   _addReel(AddReel addReel, Emitter<ReelState> emit) async {
@@ -66,6 +67,14 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
       ReelsModel data = await reelApi.getReels();
 
       emit(Reels(data: data));
+    } on NetworkResponseModel catch (e) {
+      emit(Error(errorMessage: e.message));
+    }
+  }
+
+  _deleteReels(DeleteReel reels, Emitter<ReelState> emit) async {
+    try {
+      bool data = await reelApi.deleteReel(reels.id);
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
     }

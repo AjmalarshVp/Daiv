@@ -1,11 +1,10 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -118,7 +117,10 @@ class _MusicListState extends State<MusicList> {
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: CustomSvgIcons(icon: SvgIcons.horizontalThreeDots),
+                      child: CustomSvgIcons(
+                          touchableWidth: 80.w,
+                          touchableHeight: 80.h,
+                          icon: SvgIcons.horizontalThreeDots),
                     ),
                   ),
                   // PopupMenuButton<String>(

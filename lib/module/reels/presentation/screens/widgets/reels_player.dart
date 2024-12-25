@@ -8,8 +8,12 @@ import 'package:video_player/video_player.dart';
 
 class ReelsPlayer extends StatefulWidget {
   const ReelsPlayer(
-      {super.key, required this.reelContent, required this.player});
+      {super.key,
+      required this.reelContent,
+      required this.player,
+      required this.onLike});
   final Function(VideoPlayerController contro) player;
+  final Function(int id) onLike;
   final ReelContent reelContent;
   @override
   State<ReelsPlayer> createState() => _ReelsPlayerState();
@@ -138,15 +142,23 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Column(
-                        children: [
-                          Icon(Icons.favorite, color: Colors.red, size: 32),
-                          SizedBox(height: 4),
-                          Text(
-                            '123',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ],
+                      GestureDetector(
+                        onTap: () =>
+                            widget.onLike.call(widget.reelContent.reels.id),
+                        child: Column(
+                          children: [
+                            CustomSvgIcons(
+                                icon:
+                                    widget.reelContent.userReelInteraction.liked
+                                        ? SvgIcons.filledFav
+                                        : SvgIcons.filledFav),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.reelContent.reels.likeCount.toString(),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
                       ),
                       20.hGap,
                       const Icon(
