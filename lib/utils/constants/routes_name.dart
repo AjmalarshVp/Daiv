@@ -99,4 +99,11 @@ class Routes {
   static const donationCertificateScreen = '/donationCertificateScreen';
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
   static const meditationLandingScreen = '/meditationScreen';
+  static const addressLandingScreen = '/addressLandingScreen';
+  static const cartScreen = '/cartScreen';
+  static const productDetailsScreen = '/productDetailsScreen';
+  static const eCommFavouriteScreen = '/eCommFavouriteScreen';
+  static const productSortFilterScreen = '/productSortFilterScreen';
+  static const productsAndCategoryScreen = '/productsAndCategoryScreen';
+  static const productsScreen = '/productsScreen';
 }

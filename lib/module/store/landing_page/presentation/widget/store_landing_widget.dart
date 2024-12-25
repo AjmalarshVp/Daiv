@@ -16,27 +16,31 @@ class StoreLandingWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: () {
-          onCategorySelected.call();
-        },
-        child: Container(
-          width: 90.w,
-          decoration: BoxDecoration(
-            color: const Color(0xFFE6E6E6),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              8.5.hGap,
-              Image.asset(
-                imagePath,
-                width: 45,
-                height: 45,
-                fit: BoxFit.contain,
-              ),
-              Text(
+      onTap: () {
+        onCategorySelected.call();
+      },
+      child: Container(
+        width: 90.w,
+        height: 118.h,
+        decoration: BoxDecoration(
+          color: const Color(0xFFE6E6E6),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            8.5.hGap,
+            Image.asset(
+              imagePath,
+              width: 45,
+              height: 45,
+              fit: BoxFit.contain,
+            ),
+            5.hGap,
+            SizedBox(
+              width: 90.w,
+              child: Text(
                 categoryText,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
@@ -45,12 +49,13 @@ class StoreLandingWidget extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
                 // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
-                maxLines: 1,
-                softWrap: false,
+                maxLines: 2,
               ),
-              8.5.hGap,
-            ],
-          ),
-        ));
+            ),
+            8.5.hGap,
+          ],
+        ),
+      ),
+    );
   }
 }

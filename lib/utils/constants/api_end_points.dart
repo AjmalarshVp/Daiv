@@ -53,4 +53,26 @@ class ApiEndPoints {
   static const joinCommunity = "temple/join/";
   static const getMeditationLevels = "/meditation";
   static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const addNewAddress = "e-commerce/user/address/add";
+  static const deleteAddress = "e-commerce/user/address/delete";
+  static const getAllAddress = "e-commerce/user/address/all";
+  static const updateAddress = "e-commerce/user/address/update";
+  static const addToCart = "e-commerce/user/cart/add-product";
+  static const getCart = "e-commerce/user/cart";
+  static const eCommFavourites = "e-commerce/favourites";
+  static const eCommAddFavourite = "e-commerce/favourites/add";
+  static const eCommDeleteFavourite = "e-commerce/favourites/delete";
+  static const eCommProductDetails = "e-commerce/products/details";
+  static const eCommCategories = "e-commerce/product/categories";
+  static String eCommSubCategories(int categoryId) =>
+      'e-commerce/product/category/$categoryId/sub-categories';
+
+  static String eCommProductsByCategory(int categoryId) =>
+      'e-commerce/products/category/$categoryId';
+
+  static String eCommProductsBySubCategory(int subCategoryId) =>
+      'e-commerce/products/sub-category/$subCategoryId';
+
+  static String eCommProductReviews(int productId) =>
+      'e-commerce/products/$productId/feedbacks';
 }

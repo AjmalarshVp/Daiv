@@ -1,33 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../utils/constants/routes_name.dart';
-import '../screen/arguments/category_list_args.dart';
 
 class CategoriesList extends StatefulWidget {
   final String selectedCategory;
-  final String imagepath;
+  final String imagePath;
 
-  CategoriesList({
+  const CategoriesList({
+    super.key,
     required this.selectedCategory,
-    required this.imagepath,
+    required this.imagePath,
   });
 
   @override
-  _CategoriesListState createState() => _CategoriesListState();
+  CategoriesListState createState() => CategoriesListState();
 }
 
-class _CategoriesListState extends State<CategoriesList> {
+class CategoriesListState extends State<CategoriesList> {
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: GestureDetector(
-        onTap: () {
-          context.push(Routes.categoryListScreen,
-              extra: CategoryListArgs(
-                categoryName: widget.selectedCategory,
-              ));
-        },
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Center(
         child: Container(
           height: 120,
           width: 130,
@@ -39,8 +34,8 @@ class _CategoriesListState extends State<CategoriesList> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset(
-                widget.imagepath,
+              Image.network(
+                widget.imagePath,
                 height: 32,
                 width: 32,
                 fit: BoxFit.contain,

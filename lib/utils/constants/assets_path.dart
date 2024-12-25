@@ -142,6 +142,7 @@ class AssetsPath {
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
+  static const plainBg = "assets/png/plain_bg.png";
 }
 
 class GifPath {

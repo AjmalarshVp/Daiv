@@ -5,7 +5,7 @@ import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/store_landing_screen.dart';
+import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -78,12 +78,12 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         physics: const NeverScrollableScrollPhysics(),
         // swipe navigation handling is not supported
         controller: _motionTabBarController,
-        children: [
-          const HomeScreen(),
-          const AstroLandingScreen(),
-          const ReelsLandingPage(),
-          const MediaLandingPage(),
-          const SevaLandingScreen(),
+        children: const [
+          HomeScreen(),
+          AstroLandingScreen(),
+          ReelsLandingPage(),
+          MediaLandingPage(),
+          SevaLandingScreen(),
           StoreLandingScreen(),
         ],
       ),

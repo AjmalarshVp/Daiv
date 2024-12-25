@@ -1,6 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:daiv/module/store/landing_page/presentation/widget/store_landing_widget.dart';
 import 'package:daiv/module/store_module/presentation/widget/new_arrival_widget.dart';
-import 'package:daiv/module/store_module/presentation/widget/store_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -234,7 +234,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                       StoreLandingWidget(
                         imagePath: categories[1]['image']!,
                         categoryText: categories[1]['text']!,
-                        onCategorySelected: () {},
+                        onCategorySelected: () {
+                          context.push(Routes.productsAndCategoryScreen);
+                        },
                       ),
                       StoreLandingWidget(
                         imagePath: categories[2]['image']!,
