@@ -216,6 +216,7 @@ class SvgIcons {
   static String location1 = "assets/svg/location.svg";
   static String edit = "assets/svg/location.svg";
   static String delet = "assets/svg/location.svg";
+  static String favoriteheart = "assets/svg/gold_heart.svg";
 
   static String bookIcon = "assets/svg/book_icon.svg";
   static String communityIcon = "assets/svg/community_icon.svg";
@@ -233,4 +234,5 @@ class SvgIcons {
   static String coin = "assets/svg/coin_icon.svg";
   static String filledFav = "assets/svg/filled_heart.svg";
   static String likeIcon = "assets/svg/Icon_set.svg";
+  static String forward_arow = "assets/svg/forward_icon.svg";
 }
