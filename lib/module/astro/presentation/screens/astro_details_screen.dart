@@ -13,7 +13,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../data/models/astro_prediction_model.dart';
-import '../../domain/astro_prediction_repository.dart';
+import '../../domain/astro_prediction_repository_impl.dart';
 import 'astro_landing_screen.dart';
 import 'bloc/astro_prediction_bloc.dart';
 import 'bloc/astro_prediction_event.dart';

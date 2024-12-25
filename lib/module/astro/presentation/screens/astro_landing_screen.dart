@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
+import 'package:daiv/module/astro/domain/i_astro_panchang_repository.dart';
 import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_bloc.dart';
 import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -17,9 +18,15 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../../data/models/astro_panchang_model.dart';
 import '../../data/models/astro_prediction_model.dart';
-import '../../domain/astro_prediction_repository.dart';
+import '../../domain/astro_panchang_repository_impl.dart';
+import '../../domain/astro_prediction_repository_impl.dart';
 
+import 'astro_pp.dart';
+import 'bloc/astro_panchang_bloc.dart';
+import 'bloc/astro_panchang_event.dart';
+import 'bloc/astro_panchang_state.dart';
 import 'bloc/astro_prediction_event.dart';
 
 class AstroLandingScreen extends StatefulWidget {
@@ -68,29 +75,65 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     _tabController = TabController(length: tabs.length, vsync: this);
   }
 
+  // @override
+  // build(BuildContext context) {
+  //   zodiac = currSelectedRashi?.rashiName ?? '';
+  //
+  //   final theme = Theme.of(context);
+  //   final style = theme.extension<TextStyleThemeExtension>()!;
+  //   final size = MediaQuery.sizeOf(context);
+  //
+  //   return BlocProvider(
+  //     create: (context) => AstroPredictionBloc(
+  //       AstroPredictionRepositoryImpl(
+  //         NetworkService(),
+  //       ),
+  //     ),
+  //     child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
+  //       listener: (context, state) {
+  //         if (state is AstroPredictionErrorState) {
+  //           ScaffoldMessenger.of(context).showSnackBar(
+  //             SnackBar(content: Text(state.message)),
+  //           );
+  //         }
+  //       },
+  //       builder: (context, state) {
+  //         return CustomScaffold(
+
+
   @override
-  build(BuildContext context) {
+  Widget build(BuildContext context) {
     zodiac = currSelectedRashi?.rashiName ?? '';
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
 
-    return BlocProvider(
-      create: (context) => AstroPredictionBloc(
-        AstroPredictionRepositoryImpl(
-          NetworkService(),
-        ),
-      ),
-      child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
-        listener: (context, state) {
-          if (state is AstroPredictionErrorState) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
-          }
-        },
-        builder: (context, state) {
+    return MultiBlocProvider(
+        providers: [
+          BlocProvider<AstroPredictionBloc>(
+            create: (context) => AstroPredictionBloc(
+              AstroPredictionRepositoryImpl(
+                NetworkService(),
+              ),
+            ),
+          ),
+          BlocProvider<AstroPanchangBloc>(
+            create: (context) => AstroPanchangBloc(
+              AstroPanchangRepositoryImpl(
+                NetworkService(),
+              ),
+            ),
+          ),
+        ],
+        child: BlocBuilder<AstroPredictionBloc, AstroPredictionState>(
+        builder: (context, predictionState) {
+      // Access AstroPredictionBloc state here
+
+      return BlocBuilder<AstroPanchangBloc, AstroPanchangState>(
+        builder: (context, panchangState) {
+          // Access AstroPanchangBloc state here
+
           return CustomScaffold(
             appBar: CustomAppBar(
               title: 'Hi, Ashwika!!',
@@ -129,6 +172,65 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                     padding: const EdgeInsets.all(8.0),
                     child: Column(
                       children: [
+                        // Container(
+                        //   alignment: Alignment.center,
+                        //   decoration: BoxDecoration(
+                        //     color: Colors.white54,
+                        //     borderRadius: BorderRadius.circular(10),
+                        //   ),
+                        //   padding: const EdgeInsets.all(3),
+                        //   child: TabBar(
+                        //     tabAlignment: TabAlignment.fill,
+                        //     controller: _tabController,
+                        //     dividerColor:
+                        //         const Color(0xffF7F7F7).withOpacity(0.02),
+                        //     labelColor: theme.primaryColor,
+                        //     // isScrollable: true,
+                        //     labelStyle: theme
+                        //         .extension<TextStyleThemeExtension>()!
+                        //         .bold14,
+                        //     unselectedLabelStyle: theme
+                        //         .extension<TextStyleThemeExtension>()!
+                        //         .bold14
+                        //         ?.copyWith(
+                        //           color: const Color(0xFF8D8E9F),
+                        //         ),
+                        //     unselectedLabelColor: theme
+                        //         .extension<BottomNavigationBarThemeData>()
+                        //         ?.unselectedItemColor,
+                        //     indicatorWeight: 0,
+                        //     indicator: BoxDecoration(
+                        //       border: Border.all(
+                        //         color: const Color(0xffF7F7F7),
+                        //       ),
+                        //       borderRadius: BorderRadius.circular(10),
+                        //       color: Colors.white,
+                        //       boxShadow: [
+                        //         BoxShadow(
+                        //           color:
+                        //               const Color(0xFF000000).withOpacity(0.14),
+                        //           blurRadius: 3,
+                        //           spreadRadius: 1,
+                        //           offset: const Offset(0, 5),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //     indicatorSize: TabBarIndicatorSize.tab,
+                        //     indicatorColor: Colors.grey,
+                        //     indicatorPadding: EdgeInsets.zero,
+                        //     padding: EdgeInsets.zero,
+                        //     labelPadding: EdgeInsets.zero,
+                        //     onTap: (index) {},
+                        //     tabs: List.generate(
+                        //       tabs.length,
+                        //       (index) => Tab(
+                        //         text: tabs[index],
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+
+
                         Container(
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
@@ -139,33 +241,24 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                           child: TabBar(
                             tabAlignment: TabAlignment.fill,
                             controller: _tabController,
-                            dividerColor:
-                                const Color(0xffF7F7F7).withOpacity(0.02),
+                            dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
                             labelColor: theme.primaryColor,
-                            // isScrollable: true,
-                            labelStyle: theme
-                                .extension<TextStyleThemeExtension>()!
-                                .bold14,
+                            labelStyle: theme.extension<TextStyleThemeExtension>()!.bold14,
                             unselectedLabelStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold14
-                                ?.copyWith(
-                                  color: const Color(0xFF8D8E9F),
-                                ),
+                                ?.copyWith(color: const Color(0xFF8D8E9F)),
                             unselectedLabelColor: theme
                                 .extension<BottomNavigationBarThemeData>()
                                 ?.unselectedItemColor,
                             indicatorWeight: 0,
                             indicator: BoxDecoration(
-                              border: Border.all(
-                                color: const Color(0xffF7F7F7),
-                              ),
+                              border: Border.all(color: const Color(0xffF7F7F7)),
                               borderRadius: BorderRadius.circular(10),
                               color: Colors.white,
                               boxShadow: [
                                 BoxShadow(
-                                  color:
-                                      const Color(0xFF000000).withOpacity(0.14),
+                                  color: const Color(0xFF000000).withOpacity(0.14),
                                   blurRadius: 3,
                                   spreadRadius: 1,
                                   offset: const Offset(0, 5),
@@ -177,15 +270,24 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                             indicatorPadding: EdgeInsets.zero,
                             padding: EdgeInsets.zero,
                             labelPadding: EdgeInsets.zero,
-                            onTap: (index) {},
+                            onTap: (index) {
+                              if (index == 1) { // Check if the second tab is selected
+                                final date = selectedDate; // Ensure this is available in the scope
+                                print("Fetching Panchang data for date: $date");
+
+                                // Dispatch event to AstroPanchangBloc
+                                context.read<AstroPanchangBloc>().add(FetchAstroPanchangEvent(date));
+                              }
+                            },
                             tabs: List.generate(
                               tabs.length,
-                              (index) => Tab(
+                                  (index) => Tab(
                                 text: tabs[index],
                               ),
                             ),
                           ),
                         ),
+
                         10.hGap,
                         Expanded(
                           child: TabBarView(
@@ -300,21 +402,24 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               ],
                                             ),
                                             Row(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 CustomSvgIcons(
-                                                  icon: currSelectedRashi?.icon ?? '',
+                                                  icon:
+                                                      currSelectedRashi?.icon ??
+                                                          '',
                                                   height: 40,
                                                 ),
                                                 10.wGap,
-                                                
-                                                Expanded(
-                                                    child:
-                                                    PredictionText(
-                                                      textExtractor: (prediction) => prediction.totalScoreText, // Example
-                                                      style: style.medium14,
-                                                    ),
 
+                                                Expanded(
+                                                  child: PredictionText(
+                                                    textExtractor: (prediction) =>
+                                                        prediction
+                                                            .totalScoreText, // Example
+                                                    style: style.medium14,
+                                                  ),
                                                 )
                                                 // Expanded(
                                                 //   child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
@@ -349,27 +454,20 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                 // ),
                                               ],
                                             ),
-
                                             10.hGap,
                                             GestureDetector(
-                                              onTap: () =>
-
-
-
-
-
-
-
-
-                                                  context.push(
-                                                    Routes.astroDetailsScreen,
-                                                    extra: {
-                                                      'zodiac': (currSelectedRashi?.rashiName ?? '').toUpperCase(),
-                                                      'icon': (currSelectedRashi?.icon ?? ''), // Pass the icon name here
-                                                    },
-                                                  ),
-
-
+                                              onTap: () => context.push(
+                                                Routes.astroDetailsScreen,
+                                                extra: {
+                                                  'zodiac': (currSelectedRashi
+                                                              ?.rashiName ??
+                                                          '')
+                                                      .toUpperCase(),
+                                                  'icon': (currSelectedRashi
+                                                          ?.icon ??
+                                                      ''), // Pass the icon name here
+                                                },
+                                              ),
                                               child: Container(
                                                 alignment: Alignment.center,
                                                 width: double.maxFinite,
@@ -440,7 +538,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               print(currSelectedRashi
                                                       ?.rashiName ??
                                                   '');
-                                              print("abbu");
+
                                               print((currSelectedRashi
                                                       ?.rashiName ??
                                                   ''));
@@ -797,26 +895,33 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                   ],
                                 ),
                               ),
+
+
+
+
+
+
+
                               SingleChildScrollView(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text.rich(
-                                      TextSpan(
-                                        text: 'Today ',
-                                        style: style.regular16,
-                                        children: [
-                                          TextSpan(
-                                            text: '(Maha shivrathri)',
-                                            style: style.bold16,
-                                          ),
-                                        ],
-                                      ),
+
+                                    PanchangText(
+                                      textExtractor: (panchang) => "${panchang.day}",
+                                      style: style.bold16,
+                                      defaultMessage: "",
                                     ),
-                                    Text(
-                                      'Tue, 12th Nov 2024',
+
+                                    PanchangText(
+                                      textExtractor: (panchang) => "${panchang.date}",
                                       style: style.regular14,
+                                      defaultMessage: "",
                                     ),
+
+
+
+
                                     10.hGap,
                                     Container(
                                       width: double.maxFinite,
@@ -849,10 +954,17 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               const Text('-'),
                                               10.wGap,
                                               Expanded(
-                                                  child: Text(
-                                                'Shukla Dwadeshi',
-                                                style: style.regular14lightGrey,
-                                              )),
+                                                  child:PanchangText(
+                                                    textExtractor: (panchang) => "${panchang.tithi}",
+                                                    style: style.regular14lightGrey,
+                                                    defaultMessage: "",
+                                                  ),)
+
+
+
+
+
+
                                             ],
                                           ),
                                           10.hGap,
@@ -869,10 +981,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               const Text('-'),
                                               10.wGap,
                                               Expanded(
-                                                  child: Text(
-                                                'Utra Bhadrapad',
-                                                style: style.regular14lightGrey,
-                                              )),
+                                                  child: PanchangText(
+                                                    textExtractor: (panchang) => "${panchang.nakshatra}",
+                                                    style: style.regular14lightGrey,
+                                                    defaultMessage: "",
+                                                  )),
                                             ],
                                           ),
                                           10.hGap,
@@ -889,10 +1002,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               const Text('-'),
                                               10.wGap,
                                               Expanded(
-                                                  child: Text(
-                                                'Shukla-Paksha',
-                                                style: style.regular14lightGrey,
-                                              )),
+                                                  child: PanchangText(
+                                                    textExtractor: (panchang) => "${panchang.paksha}",
+                                                    style: style.regular14lightGrey,
+                                                    defaultMessage: "",
+                                                  )),
                                             ],
                                           ),
                                           10.hGap,
@@ -909,10 +1023,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               const Text('-'),
                                               10.wGap,
                                               Expanded(
-                                                  child: Text(
-                                                'Bava',
-                                                style: style.regular14lightGrey,
-                                              )),
+                                                  child: PanchangText(
+                                                    textExtractor: (panchang) => "${panchang.karma}",
+                                                    style: style.regular14lightGrey,
+                                                    defaultMessage: "",
+                                                  )),
                                             ],
                                           ),
                                           10.hGap,
@@ -929,11 +1044,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               const Text('-'),
                                               10.wGap,
                                               Expanded(
-                                                child: Text(
-                                                  'Harshan till 7:09:47 PM',
-                                                  style:
-                                                      style.regular14lightGrey,
-                                                ),
+                                                child: PanchangText(
+                                                  textExtractor: (panchang) => "${panchang.yoga}",
+                                                  style: style.regular14lightGrey,
+                                                  defaultMessage: "",
+                                                )
                                               ),
                                             ],
                                           ),
@@ -959,7 +1074,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       ),
                                       child: Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Sun Position',
@@ -971,47 +1086,47 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                     boxShadow: [
                                                       BoxShadow(
                                                         color: const Color(
-                                                                0xFF000000)
+                                                            0xFF000000)
                                                             .withOpacity(0.14),
                                                         blurRadius: 3,
                                                         spreadRadius: 1,
                                                         offset:
-                                                            const Offset(0, 5),
+                                                        const Offset(0, 5),
                                                       ),
                                                     ],
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                    CrossAxisAlignment
+                                                        .start,
                                                     children: [
                                                       Container(
                                                         decoration:
-                                                            BoxDecoration(
-                                                                boxShadow: [
+                                                        BoxDecoration(
+                                                            boxShadow: [
                                                               BoxShadow(
                                                                 color: const Color(
-                                                                        0xFF000000)
+                                                                    0xFF000000)
                                                                     .withOpacity(
-                                                                        0.14),
+                                                                    0.14),
                                                                 blurRadius: 3,
                                                                 spreadRadius: 1,
                                                                 offset:
-                                                                    const Offset(
-                                                                        0, 5),
+                                                                const Offset(
+                                                                    0, 5),
                                                               ),
                                                             ],
-                                                                shape: BoxShape
-                                                                    .circle),
+                                                            shape: BoxShape
+                                                                .circle),
                                                         child: CustomSvgIcons(
                                                           icon: SvgIcons
                                                               .sunriseIcon,
@@ -1019,10 +1134,13 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '6:29 AM(Sunrise)',
+
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.sunPosition.start}",
                                                         style: style.bold14,
-                                                      ),
+                                                        defaultMessage: "",
+                                                      )
+
                                                     ],
                                                   ),
                                                 ),
@@ -1031,47 +1149,47 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                     boxShadow: [
                                                       BoxShadow(
                                                         color: const Color(
-                                                                0xFF000000)
+                                                            0xFF000000)
                                                             .withOpacity(0.14),
                                                         blurRadius: 3,
                                                         spreadRadius: 1,
                                                         offset:
-                                                            const Offset(0, 5),
+                                                        const Offset(0, 5),
                                                       ),
                                                     ],
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                    CrossAxisAlignment
+                                                        .start,
                                                     children: [
                                                       Container(
                                                         decoration:
-                                                            BoxDecoration(
-                                                                boxShadow: [
+                                                        BoxDecoration(
+                                                            boxShadow: [
                                                               BoxShadow(
                                                                 color: const Color(
-                                                                        0xFF000000)
+                                                                    0xFF000000)
                                                                     .withOpacity(
-                                                                        0.14),
+                                                                    0.14),
                                                                 blurRadius: 3,
                                                                 spreadRadius: 1,
                                                                 offset:
-                                                                    const Offset(
-                                                                        0, 5),
+                                                                const Offset(
+                                                                    0, 5),
                                                               ),
                                                             ],
-                                                                shape: BoxShape
-                                                                    .circle),
+                                                            shape: BoxShape
+                                                                .circle),
                                                         child: CustomSvgIcons(
                                                           icon: SvgIcons
                                                               .sunsetIcon,
@@ -1079,10 +1197,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '6:29 PM(Sunset)',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.sunPosition.end}",
                                                         style: style.bold14,
-                                                      ),
+                                                        defaultMessage: "",
+                                                      )
                                                     ],
                                                   ),
                                                 ),
@@ -1111,7 +1230,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       ),
                                       child: Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Moon Position',
@@ -1123,47 +1242,47 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                     boxShadow: [
                                                       BoxShadow(
                                                         color: const Color(
-                                                                0xFF000000)
+                                                            0xFF000000)
                                                             .withOpacity(0.14),
                                                         blurRadius: 3,
                                                         spreadRadius: 1,
                                                         offset:
-                                                            const Offset(0, 5),
+                                                        const Offset(0, 5),
                                                       ),
                                                     ],
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                    CrossAxisAlignment
+                                                        .start,
                                                     children: [
                                                       Container(
                                                         decoration:
-                                                            BoxDecoration(
-                                                                boxShadow: [
+                                                        BoxDecoration(
+                                                            boxShadow: [
                                                               BoxShadow(
                                                                 color: const Color(
-                                                                        0xFF000000)
+                                                                    0xFF000000)
                                                                     .withOpacity(
-                                                                        0.14),
+                                                                    0.14),
                                                                 blurRadius: 3,
                                                                 spreadRadius: 1,
                                                                 offset:
-                                                                    const Offset(
-                                                                        0, 5),
+                                                                const Offset(
+                                                                    0, 5),
                                                               ),
                                                             ],
-                                                                shape: BoxShape
-                                                                    .circle),
+                                                            shape: BoxShape
+                                                                .circle),
                                                         child: CustomSvgIcons(
                                                           icon: SvgIcons
                                                               .moonriseIcon,
@@ -1171,10 +1290,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '6:29 PM(Moonrise)',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.moonPosition.start}",
                                                         style: style.bold14,
-                                                      ),
+                                                        defaultMessage: "",
+                                                      )
                                                     ],
                                                   ),
                                                 ),
@@ -1183,47 +1303,47 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                     boxShadow: [
                                                       BoxShadow(
                                                         color: const Color(
-                                                                0xFF000000)
+                                                            0xFF000000)
                                                             .withOpacity(0.14),
                                                         blurRadius: 3,
                                                         spreadRadius: 1,
                                                         offset:
-                                                            const Offset(0, 5),
+                                                        const Offset(0, 5),
                                                       ),
                                                     ],
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                    CrossAxisAlignment
+                                                        .start,
                                                     children: [
                                                       Container(
                                                         decoration:
-                                                            BoxDecoration(
-                                                                boxShadow: [
+                                                        BoxDecoration(
+                                                            boxShadow: [
                                                               BoxShadow(
                                                                 color: const Color(
-                                                                        0xFF000000)
+                                                                    0xFF000000)
                                                                     .withOpacity(
-                                                                        0.14),
+                                                                    0.14),
                                                                 blurRadius: 3,
                                                                 spreadRadius: 1,
                                                                 offset:
-                                                                    const Offset(
-                                                                        0, 5),
+                                                                const Offset(
+                                                                    0, 5),
                                                               ),
                                                             ],
-                                                                shape: BoxShape
-                                                                    .circle),
+                                                            shape: BoxShape
+                                                                .circle),
                                                         child: CustomSvgIcons(
                                                           icon: SvgIcons
                                                               .moonsetIcon,
@@ -1231,10 +1351,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '6:29 AM(Moonset)',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.moonPosition.end}",
                                                         style: style.bold14,
-                                                      ),
+                                                        defaultMessage: "",
+                                                      )
                                                     ],
                                                   ),
                                                 ),
@@ -1272,7 +1393,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       ),
                                       child: Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Auspicious Timing',
@@ -1284,11 +1405,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                   ),
                                                   child: Column(
@@ -1298,11 +1419,13 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         style: style.bold14,
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46:32 AM',
+
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.amritKaal?.start}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
+
                                                       4.hGap,
                                                       Text(
                                                         'To',
@@ -1310,10 +1433,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             .regular14lightGrey,
                                                       ),
                                                       4.hGap,
-                                                      Text(
-                                                        '11:37:10 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.amritKaal?.end}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                     ],
                                                   ),
@@ -1323,11 +1446,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                   ),
                                                   child: Column(
@@ -1337,10 +1460,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         style: style.bold14,
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46:32 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.brahmaMuhurta}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                       4.hGap,
                                                       Text(
@@ -1349,10 +1472,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             .regular14lightGrey,
                                                       ),
                                                       4.hGap,
-                                                      Text(
-                                                        '11:37:10 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.brahmaMuhurta}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                     ],
                                                   ),
@@ -1391,7 +1514,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                       ),
                                       child: Column(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Inauspicious Timing',
@@ -1403,11 +1526,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                   ),
                                                   child: Column(
@@ -1417,10 +1540,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         style: style.bold14,
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46:32 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.gulikaKaal}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                       4.hGap,
                                                       Text(
@@ -1429,10 +1552,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             .regular14lightGrey,
                                                       ),
                                                       4.hGap,
-                                                      Text(
-                                                        '11:37:10 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.gulikaKaal}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                     ],
                                                   ),
@@ -1442,11 +1565,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                               Expanded(
                                                 child: Container(
                                                   padding:
-                                                      const EdgeInsets.all(10),
+                                                  const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
+                                                    BorderRadius.circular(
+                                                        14),
                                                     color: Colors.white,
                                                   ),
                                                   child: Column(
@@ -1456,10 +1579,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         style: style.bold14,
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46:32 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.rahuKaal}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                       4.hGap,
                                                       Text(
@@ -1468,10 +1591,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             .regular14lightGrey,
                                                       ),
                                                       4.hGap,
-                                                      Text(
-                                                        '11:37:10 AM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.rahuKaal}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                     ],
                                                   ),
@@ -1486,7 +1609,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                   ],
                                 ),
                               ),
-                              SingleChildScrollView(
+
+
+//abbu end
+                    SingleChildScrollView(
                                 child: Column(
                                   children: [
                                     Container(
@@ -1934,11 +2060,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             ),
           );
         },
-      ),
+      );}),
     );
   }
 }
-
 
 //
 // class PredictionText extends StatelessWidget {
@@ -2020,7 +2145,8 @@ class PredictionText extends StatelessWidget {
           return Text(
             textExtractor(prediction),
             style: style?.copyWith(
-              color: colorExtractor != null ? colorExtractor!(prediction) : null,
+              color:
+                  colorExtractor != null ? colorExtractor!(prediction) : null,
             ),
           );
         } else if (state is AstroPredictionLoadingState) {
@@ -2040,3 +2166,45 @@ class PredictionText extends StatelessWidget {
     );
   }
 }
+
+
+
+class PanchangText extends StatelessWidget {
+  final String Function(AstroPanchang panchang) textExtractor;
+  final TextStyle? style;
+  final String defaultMessage;
+
+  const PanchangText({
+    Key? key,
+    required this.textExtractor,
+    this.style,
+    this.defaultMessage = 'No Panchang data available.',
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AstroPanchangBloc, AstroPanchangState>(
+      builder: (context, state) {
+        if (state is AstroPanchangLoadedState) {
+          final panchang = state.panchang;
+          return Text(
+            textExtractor(panchang),
+            style: style,
+          );
+        } else if (state is AstroPanchangErrorState) {
+          return Text(
+            'Error: ${state.message}',
+            style: style?.copyWith(color: Colors.red),
+          );
+        } else {
+          return Text(
+            defaultMessage,
+            style: style,
+          );
+        }
+      },
+    );
+  }
+}
+
+
