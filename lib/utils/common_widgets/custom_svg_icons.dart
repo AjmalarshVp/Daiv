@@ -232,4 +232,7 @@ class SvgIcons {
   static String coin = "assets/svg/coin_icon.svg";
   static String filledFav = "assets/svg/filled_heart.svg";
   static String likeIcon = "assets/svg/Icon_set.svg";
+
+  static String whitethreedots = "assets/svg/whitethreedots.svg";
+
 }

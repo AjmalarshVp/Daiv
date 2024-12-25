@@ -9,6 +9,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'bottom_sheet.dart';
 
@@ -27,6 +28,7 @@ class MusicList extends StatefulWidget {
 }
 
 class _MusicListState extends State<MusicList> {
+  bool _isSharing = false;
   late MusicBloc musicBloc;
 
   @override
@@ -47,9 +49,13 @@ class _MusicListState extends State<MusicList> {
           final music = widget.musicData[index];
           return GestureDetector(
             onTap: () {
-              context.push(Routes.songPlayerScreen,
-                  extra:
-                      SongPLayerArguments(index: 0, songs: widget.musicData));
+              context.push(
+                Routes.songPlayerScreen,
+                extra: SongPLayerArguments(
+                  index: 0,
+                  songs: widget.musicData,
+                ),
+              );
             },
             child: Container(
               width: 343,
@@ -58,24 +64,11 @@ class _MusicListState extends State<MusicList> {
               margin: const EdgeInsets.symmetric(vertical: 6.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                // color: Colors.grey[200], // You can change the color as per your design
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // ClipRRect(
-                  //   borderRadius: BorderRadius.circular(8),
-                  //   child: Image.n(
-                  //     music['image']!,
-                  //     // Assuming the image URL is provided in the 'image' field of the JSON data
-                  //     width: 50,
-                  //     height: 50,
-                  //     fit: BoxFit.cover,
-                  //   ),
-                  // ),
                   const SizedBox(width: 10),
-                  // Space between image and text
-
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,50 +90,43 @@ class _MusicListState extends State<MusicList> {
                       ],
                     ),
                   ),
-
                   GestureDetector(
                     onTap: () {
                       showOptions(
-                          context: context,
-                          showAddToQueue: false,
-                          onAddToQueueTap: () {},
-                          onAddToFavouritesTap: () {
-                            print('Add to Favourites tapped');
-                          },
-                          onShareTap: () {
-                            print('Share tapped');
-                          },
-                          onAddToPlayListTap: () {
-                            context.push(Routes.createPlayList,
-                                extra: PlayListArgs(
-                                    songId: widget.musicData[index].id ?? 0));
-                          });
+                        context: context,
+                        showAddToQueue: true,
+                        onAddToQueueTap: () {
+                          print('Add to Queue tapped');
+                        },
+                        onAddToFavouritesTap: () {
+                          print('Add to Favourites tapped');
+                        },
+                        onShareTap: () async {
+                          if (!_isSharing) {
+                            setState(() {
+                              _isSharing = true;
+                            });
+                            await Share.share('Check out this song: ${music.songName}');
+                            setState(() {
+                              _isSharing = false;
+                            });
+                          }
+                        },
+                        onAddToPlayListTap: () {
+                          context.push(
+                            Routes.createPlayList,
+                            extra: PlayListArgs(
+                              songId: music.id ?? 0,
+                            ),
+                          );
+                        },
+                      );
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: CustomSvgIcons(icon: SvgIcons.horizontalThreeDots),
                     ),
-                  ),
-                  // PopupMenuButton<String>(
-                  //   onSelected: (String value) {
-                  //     showOptions(
-                  //       context: context,
-                  //       showAddToQueue: true,
-                  //       onAddToQueueTap: () {
-                  //         print('Add to Queue tapped');
-                  //       },
-                  //       onAddToFavouritesTap: () {
-                  //         print('Add to Favourites tapped');
-                  //       },
-                  //       onShareTap: () {
-                  //         print('Share tapped');
-                  //       },
-                  //     );
-                  //   },
-                  //   itemBuilder: (BuildContext context) {
-                  //     return [];
-                  //   },
-                  // ),
+                  )
                 ],
               ),
             ),

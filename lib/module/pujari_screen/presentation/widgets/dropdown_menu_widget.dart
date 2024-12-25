@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class DropdownMenuItemContent extends StatelessWidget {
   final String text;
@@ -16,20 +15,25 @@ class DropdownMenuItemContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => onSelect(text),
-      child: Row(
+      onTap: () {
+        onSelect(text); // Call the onSelect callback to update the selected value
+        Navigator.pop(context); // Close the popup
+      },      child: Row(
         children: [
-          Radio<String>(
-            value: text,
-            groupValue: isSelected ? text : null,
-            onChanged: (String? value) {
-              if (value != null) {
-                onSelect(value);
-                Navigator.pop(context);
-              }
-            },
-            activeColor: const Color(0xFFCD9738),
+          Container(
+            height: 20,
+            width: 20,
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xffcd9738)),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isSelected ? Icons.circle : null,
+              color: const Color(0xffcd9738),
+              size: 15,
+            ),
           ),
+          SizedBox(width: 10),
           Text(text),
         ],
       ),
