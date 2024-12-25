@@ -47,8 +47,12 @@ class FetchMusicCategoryState extends MusicState {
 
 class FetchMusicCategoryByIdState extends MusicState {
   final List<SongResponseList> songResponseList;
+  final int id;
 
-  FetchMusicCategoryByIdState({required this.songResponseList});
+  FetchMusicCategoryByIdState({
+    required this.songResponseList,
+    required this.id,
+  });
 }
 
 class DailyMixSongListState extends MusicState {
@@ -60,7 +64,9 @@ class DailyMixSongListState extends MusicState {
 class ShowLoadingIndicator extends MusicState {}
 
 class HideLoadingIndicator extends MusicState {}
+
 class DailyMixLoadingIndicator extends MusicState {}
+
 class DailyMixHideLoadingIndicator extends MusicState {}
 
 class PlayListSongs extends MusicState {
@@ -69,13 +75,13 @@ class PlayListSongs extends MusicState {
   PlayListSongs({required this.songs});
 }
 
-final class FetchPopularAlbumsState extends MusicState{
+final class FetchPopularAlbumsState extends MusicState {
   final album.AlbumModel albums;
 
   FetchPopularAlbumsState(this.albums);
 }
 
-final class FetchArtistsState extends MusicState{
+final class FetchArtistsState extends MusicState {
   final artist.ArtistModel artists;
 
   FetchArtistsState(this.artists);

@@ -53,7 +53,7 @@ class _SongPlayerState extends State<SongPlayer>
   @override
   void dispose() {
     _controller.dispose();
-    _service.dispose();
+    _service.stopAudio();
     super.dispose();
   }
 

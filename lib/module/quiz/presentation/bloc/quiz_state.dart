@@ -25,5 +25,7 @@ class NoQuizForToday extends QuizState {
 }
 
 class ResultState extends QuizState {
-  ResultState();
+  final int correctAnswer;
+  final int totalQuestion;
+  ResultState({required this.correctAnswer, required this.totalQuestion});
 }

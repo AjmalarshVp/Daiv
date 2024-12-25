@@ -59,6 +59,7 @@ class ReelContent {
 
 class Reel {
   final int id;
+  final int likeCount;
   final String description;
   final ReelsVideo reelsVideo;
   final String duration;
@@ -69,6 +70,7 @@ class Reel {
 
   Reel({
     required this.id,
+    required this.likeCount,
     required this.description,
     required this.reelsVideo,
     required this.duration,
@@ -80,6 +82,7 @@ class Reel {
 
   factory Reel.fromJson(Map<String, dynamic> json) => Reel(
         id: json["id"],
+        likeCount: json["likeCount"],
         description: json["description"],
         reelsVideo: ReelsVideo.fromJson(json["reelsVideo"]),
         duration: json["duration"],
