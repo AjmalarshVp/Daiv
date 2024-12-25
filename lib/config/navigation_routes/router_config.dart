@@ -120,13 +120,14 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../module/help_center/presentation/screens/report_an_issue.dart';
+import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const OnboardingScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -215,6 +216,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizLandingPage,
       builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizLp,
+      builder: (context, state) => const QuizLp(),
     ),
     GoRoute(
       path: Routes.jumbleLevelScreen,
