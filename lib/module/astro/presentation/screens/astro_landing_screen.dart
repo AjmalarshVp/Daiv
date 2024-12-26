@@ -23,7 +23,6 @@ import '../../data/models/astro_prediction_model.dart';
 import '../../domain/astro_panchang_repository_impl.dart';
 import '../../domain/astro_prediction_repository_impl.dart';
 
-import 'astro_pp.dart';
 import 'bloc/astro_panchang_bloc.dart';
 import 'bloc/astro_panchang_event.dart';
 import 'bloc/astro_panchang_state.dart';
@@ -756,137 +755,174 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text('Panchang',
-                                                  style: style.bold14),
-                                              const Icon(
-                                                  CupertinoIcons.forward),
-                                            ],
-                                          ),
+
                                           10.hGap,
-                                          Text.rich(
-                                            TextSpan(
-                                              text: 'Today',
-                                              style: style.medium12,
-                                              children: [
-                                                TextSpan(
-                                                  text: ' (Ganesh Chathurthi)',
-                                                  style: style.bold14,
+                                          Container(
+                                            width: double.maxFinite,
+                                            padding: const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(14),
+                                              color: Colors.white,
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: const Color(0xFF000000)
+                                                      .withOpacity(0.14),
+                                                  blurRadius: 3,
+                                                  spreadRadius: 1,
+                                                  offset: const Offset(0, 5),
                                                 ),
                                               ],
                                             ),
-                                          ),
-                                          4.hGap,
-                                          Text(
-                                            'Krishna Paksha Pratipada',
-                                            style: style.medium12?.copyWith(
-                                              color: theme.primaryColor,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                  MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      'Panchang',
+                                                      style: style.bold16,
+                                                    ),
+                                                    const Icon(
+                                                        CupertinoIcons.forward),
+                                                  ],
+                                                ),
+                                                10.hGap,
+
+
+                                                PanchangText(
+                                                  textExtractor: (panchang) => "${panchang.date}",
+                                                  style: style.bold14,
+                                                  defaultMessage: "",
+                                                ),
+
+
+
+
+                                                5.hGap,
+                                                PanchangText(
+                                                  textExtractor: (panchang) => "${panchang.paksha}",
+                                                  style: style.regular14?.copyWith(
+                                                    color: theme.primaryColor,
+                                                  ),
+                                                  defaultMessage: "",
+                                                ),
+
+
+                                                10.hGap,
+                                                Row(
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        padding:
+                                                        const EdgeInsets.all(10),
+                                                        decoration: BoxDecoration(
+                                                          borderRadius:
+                                                          BorderRadius.circular(
+                                                              14),
+                                                          color: Colors.white,
+                                                          border: Border.all(
+                                                            color: theme.disabledColor
+                                                                .withOpacity(0.3),
+                                                          ),
+                                                          gradient: LinearGradient(
+                                                            begin:
+                                                            Alignment.centerLeft,
+                                                            end: Alignment.center,
+                                                            colors: [
+                                                              const Color(0xFF63FF14)
+                                                                  .withOpacity(0.1),
+                                                              Colors.white
+                                                                  .withOpacity(0.3),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                          children: [
+                                                            Text(
+                                                              'Shubh Muhurat',
+                                                              style: style.bold14
+                                                                  ?.copyWith(
+                                                                color: const Color(
+                                                                    0xFF63FF14),
+                                                              ),
+                                                            ),
+                                                            7.hGap,
+                                                            PanchangText(
+                                                              textExtractor: (panchang) {
+                                                                final start = panchang.amritKaal?.start ?? "";
+                                                                final end = panchang.amritKaal?.end ?? "";
+                                                                return (start.isNotEmpty && end.isNotEmpty)
+                                                                    ? "$start $end"
+                                                                    : start.isNotEmpty
+                                                                    ? start
+                                                                    : end;
+                                                              },
+                                                              style: style.regular14lightGrey,
+                                                              defaultMessage: "",
+                                                            ),
+
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    10.wGap,
+                                                    Expanded(
+                                                      child: Container(
+                                                        padding:
+                                                        const EdgeInsets.all(10),
+                                                        decoration: BoxDecoration(
+                                                          borderRadius:
+                                                          BorderRadius.circular(
+                                                              14),
+                                                          color: Colors.white,
+                                                          border: Border.all(
+                                                            color: theme.disabledColor
+                                                                .withOpacity(0.3),
+                                                          ),
+                                                          gradient: LinearGradient(
+                                                            begin:
+                                                            Alignment.centerLeft,
+                                                            end: Alignment.center,
+                                                            colors: [
+                                                              Colors.red
+                                                                  .withOpacity(0.1),
+                                                              Colors.white
+                                                                  .withOpacity(0.3),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                          children: [
+                                                            Text(
+                                                              'Rahu Kaal',
+                                                              style: style.bold14
+                                                                  ?.copyWith(
+                                                                color: Colors.red,
+                                                              ),
+                                                            ),
+                                                            7.hGap,
+                                                            PanchangText(
+                                                              textExtractor: (panchang) => "${panchang.rahuKaal}",
+                                                              style: style
+                                                                  .regular14lightGrey,                                                        defaultMessage: "",
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
                                             ),
-                                          ),
-                                          10.hGap,
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            15),
-                                                    gradient: LinearGradient(
-                                                      stops: const [-6, 6],
-                                                      begin: Alignment.topLeft,
-                                                      end:
-                                                          Alignment.bottomRight,
-                                                      colors: [
-                                                        const Color(0xFF63FF14)
-                                                            .withOpacity(0.1),
-                                                        Colors.white
-                                                            .withOpacity(0.3),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  padding:
-                                                      const EdgeInsets.all(10),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Shubh Muhurth',
-                                                        style: style.bold12
-                                                            ?.copyWith(
-                                                          color: const Color(
-                                                              0xFF009945),
-                                                        ),
-                                                      ),
-                                                      5.hGap,
-                                                      Text(
-                                                        '10:46 AM - 12:11 PM',
-                                                        style: style.medium12
-                                                            ?.copyWith(
-                                                          color: style
-                                                              .regular14lightGrey
-                                                              ?.color,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                              8.wGap,
-                                              Expanded(
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            15),
-                                                    gradient: LinearGradient(
-                                                      stops: const [-6, 6],
-                                                      begin: Alignment.topLeft,
-                                                      end:
-                                                          Alignment.bottomRight,
-                                                      colors: [
-                                                        const Color(0xFFFF0D0D)
-                                                            .withOpacity(0.1),
-                                                        Colors.white
-                                                            .withOpacity(0.3),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  padding:
-                                                      const EdgeInsets.all(10),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Rahu Kaal',
-                                                        style: style.bold12
-                                                            ?.copyWith(
-                                                          color: const Color(
-                                                              0xFFFF0D0D),
-                                                        ),
-                                                      ),
-                                                      5.hGap,
-                                                      Text(
-                                                        '10:46 AM - 12:11 PM',
-                                                        style: style.medium12
-                                                            ?.copyWith(
-                                                          color: style
-                                                              .regular14lightGrey
-                                                              ?.color,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
                                           ),
                                           15.hGap,
                                         ],
@@ -1541,22 +1577,30 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                       ),
                                                       7.hGap,
                                                       PanchangText(
-                                                        textExtractor: (panchang) => "${panchang.gulikaKaal}",
-                                                        style: style
-                                                            .regular14lightGrey,                                                        defaultMessage: "",
+                                                        textExtractor: (panchang) {
+                                                          final timeRange = panchang.gulikaKaal;
+                                                          if (timeRange.contains(" to ")) {
+                                                            final parts = timeRange.split(" to ");
+                                                            return "${parts[0]}\n     To \n${parts[1]}";
+                                                          }
+                                                          return timeRange; // Fallback if the expected format is not found
+                                                        },
+                                                        style: style.regular14lightGrey,
+                                                        defaultMessage: "",
                                                       ),
-                                                      4.hGap,
-                                                      Text(
-                                                        'To',
-                                                        style: style
-                                                            .regular14lightGrey,
-                                                      ),
-                                                      4.hGap,
-                                                      PanchangText(
-                                                        textExtractor: (panchang) => "${panchang.gulikaKaal}",
-                                                        style: style
-                                                            .regular14lightGrey,                                                        defaultMessage: "",
-                                                      ),
+                                                      ////break reponce with  /n
+                                                      // 4.hGap,
+                                                      // Text(
+                                                      //   'To',
+                                                      //   style: style
+                                                      //       .regular14lightGrey,
+                                                      // ),
+                                                      // 4.hGap,
+                                                      // PanchangText(
+                                                      //   textExtractor: (panchang) => "${panchang.gulikaKaal}",
+                                                      //   style: style
+                                                      //       .regular14lightGrey,                                                        defaultMessage: "",
+                                                      // ),
                                                     ],
                                                   ),
                                                 ),
@@ -1580,22 +1624,28 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                       ),
                                                       7.hGap,
                                                       PanchangText(
-                                                        textExtractor: (panchang) => "${panchang.rahuKaal}",
-                                                        style: style
-                                                            .regular14lightGrey,                                                        defaultMessage: "",
+                                                        textExtractor: (panchang) {
+                                                          final timeRange = panchang.rahuKaal;
+                                                          if (timeRange.contains(" to ")) {
+                                                            final parts = timeRange.split(" to ");
+                                                            return "${parts[0]}\n     To \n${parts[1]}";
+                                                          }
+                                                          return timeRange; // Fallback if the expected format is not found
+                                                        },
+                                                        style: style.regular14lightGrey,
+                                                        defaultMessage: "",
                                                       ),
-                                                      4.hGap,
-                                                      Text(
-                                                        'To',
-                                                        style: style
-                                                            .regular14lightGrey,
-                                                      ),
-                                                      4.hGap,
-                                                      PanchangText(
-                                                        textExtractor: (panchang) => "${panchang.rahuKaal}",
-                                                        style: style
-                                                            .regular14lightGrey,                                                        defaultMessage: "",
-                                                      ),
+                                                      // Text(
+                                                      //   'To',
+                                                      //   style: style
+                                                      //       .regular14lightGrey,
+                                                      // ),
+                                                      // 4.hGap,
+                                                      // PanchangText(
+                                                      //   textExtractor: (panchang) => "${panchang.rahuKaal}",
+                                                      //   style: style
+                                                      //       .regular14lightGrey,                                                        defaultMessage: "",
+                                                      // ),
                                                     ],
                                                   ),
                                                 ),
@@ -1754,23 +1804,23 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                             ],
                                           ),
                                           10.hGap,
-                                          Text.rich(
-                                            TextSpan(
-                                              text: '18th August 2024 ',
-                                              children: [
-                                                TextSpan(
-                                                  text: '(Mahashivrathri)',
-                                                  style: style.bold14,
-                                                ),
-                                              ],
-                                            ),
+
+                                          PanchangText(
+                                            textExtractor: (panchang) => "${panchang.date}",
+                                            style: style.bold14,
+                                            defaultMessage: "",
                                           ),
+
+
+
+
                                           5.hGap,
-                                          Text(
-                                            'Krishna Paksha Pratipada',
+                                          PanchangText(
+                                            textExtractor: (panchang) => "${panchang.paksha}",
                                             style: style.regular14?.copyWith(
                                               color: theme.primaryColor,
                                             ),
+                                            defaultMessage: "",
                                           ),
                                           10.hGap,
                                           Row(
@@ -1814,11 +1864,20 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46 AM - 12:11 PM',
-                                                        style: style
-                                                            .regular14lightGrey,
+                                                      PanchangText(
+                                                        textExtractor: (panchang) {
+                                                          final start = panchang.amritKaal?.start ?? "";
+                                                          final end = panchang.amritKaal?.end ?? "";
+                                                          return (start.isNotEmpty && end.isNotEmpty)
+                                                              ? "$start $end"
+                                                              : start.isNotEmpty
+                                                              ? start
+                                                              : end;
+                                                        },
+                                                        style: style.regular14lightGrey,
+                                                        defaultMessage: "",
                                                       ),
+
                                                     ],
                                                   ),
                                                 ),
@@ -1862,10 +1921,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         ),
                                                       ),
                                                       7.hGap,
-                                                      Text(
-                                                        '10:46 AM - 12:11 PM',
+                                                      PanchangText(
+                                                        textExtractor: (panchang) => "${panchang.rahuKaal}",
                                                         style: style
-                                                            .regular14lightGrey,
+                                                            .regular14lightGrey,                                                        defaultMessage: "",
                                                       ),
                                                     ],
                                                   ),
