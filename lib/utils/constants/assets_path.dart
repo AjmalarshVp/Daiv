@@ -29,6 +29,7 @@ class AssetsPath {
   static const memoryGameIcon = "assets/png/memory_icon.png";
   static const jumbleGameIcon = "assets/png/jumble_icon.png";
   static const devotionGameIcon = "assets/png/devotion_icon.png";
+  static const mindfulArcadeIcon = "assets/png/mindful_arcade.png";
   static const quizGameIcon = "assets/png/quiz_icon.png";
   static const findGameIcon = "assets/png/find_icon.png";
   static const spinnerImage = "assets/png/spinner.png";
@@ -46,6 +47,7 @@ class AssetsPath {
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
   static const sevaBanner = "assets/png/seva_baaner.png";
+  static const quizLp = "assets/png/quiz_lp.png";
 
   static const devi = 'assets/png/devi_one.png';
   static const god1 = "assets/png/god_1.png";
@@ -143,6 +145,7 @@ class AssetsPath {
   static const festival = "assets/png/festival.png";
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
+  static const coinIcon = "assets/png/coin_icon.png";
   static const aquariusIcon = "assets/png/Aquarius.png";
   static const ariesIcon = "assets/png/Aries.png";
   static const cancerIcon = "assets/png/Cancer.png";

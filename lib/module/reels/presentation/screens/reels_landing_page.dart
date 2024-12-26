@@ -69,6 +69,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 player: (VideoPlayerController controller) {
                   playerController = controller;
                 },
+                onLike: (int id) {},
               ),
             );
           } else {

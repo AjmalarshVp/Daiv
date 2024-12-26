@@ -55,7 +55,8 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 
   Widget buildTouchableIcons(BuildContext context) {
     if (widget.expandTouchable) {
-      return SizedBox(
+      return Container(
+        color: Colors.greenAccent,
         height: widget.touchableHeight ?? 40,
         width: widget.touchableWidth ?? 40,
         child: buildStack(context),
@@ -201,6 +202,7 @@ class SvgIcons {
   static String filter_icon = "assets/svg/filter_icon.svg";
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
+  static String auth_backarrow = "assets/svg/auth_backIcon.svg";
   static String flagIndia = "assets/svg/india.svg";
   static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
@@ -215,6 +217,7 @@ class SvgIcons {
   static String location1 = "assets/svg/location.svg";
   static String edit = "assets/svg/location.svg";
   static String delet = "assets/svg/location.svg";
+  static String favoriteheart = "assets/svg/gold_heart.svg";
 
   static String bookIcon = "assets/svg/book_icon.svg";
   static String communityIcon = "assets/svg/community_icon.svg";
@@ -232,4 +235,13 @@ class SvgIcons {
   static String coin = "assets/svg/coin_icon.svg";
   static String filledFav = "assets/svg/filled_heart.svg";
   static String likeIcon = "assets/svg/Icon_set.svg";
+  static String mudrasIcon = "assets/svg/mudras_icon.svg";
+
+
+  static String whitethreedots = "assets/svg/whitethreedots.svg";
+  static String notificationdot = 'assets/svg/notificationdot.svg';
+
+  static String forward_arow = "assets/svg/forward_icon.svg";
+  static String circleIcon = "assets/svg/circle_icon.svg";
+
 }

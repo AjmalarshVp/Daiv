@@ -1,13 +1,11 @@
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import 'dropdown_menu_widget.dart';
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import 'dropdown_menu_widget.dart'; // Assuming this contains DropdownMenuItemContent
 
 class TextfieldWidget extends StatefulWidget {
   final String text;
   final String hintText;
-  final String headline;
   final List<String> dropdownItems;
 
   const TextfieldWidget({
@@ -15,7 +13,6 @@ class TextfieldWidget extends StatefulWidget {
     required this.text,
     required this.dropdownItems,
     required this.hintText,
-    required this.headline,
   }) : super(key: key);
 
   @override
@@ -71,19 +68,16 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
                     _selectedItem = newValue;
                     print("Selected item: $_selectedItem");
                   });
-
                   FocusScope.of(context).requestFocus(FocusNode());
                 },
                 selectedItemBuilder: (BuildContext context) {
                   return widget.dropdownItems.map((item) {
                     return Text(
-                      _selectedItem ??
-                          widget.hintText, // Show selected item or hint text
+                      _selectedItem ?? widget.hintText, // Show selected item or hint text
                       style: TextStyle(
                         color: _selectedItem == null
                             ? Color(0xFFB0B0B0)
-                            : Colors
-                                .black, // Dim color for hint text and black for selected text
+                            : Colors.black, // Dim color for hint text and black for selected text
                         fontSize: 14,
                         fontFamily: 'Manrope',
                         fontWeight: FontWeight.w600,
@@ -91,43 +85,21 @@ class _TextfieldWidgetState extends State<TextfieldWidget> {
                     );
                   }).toList();
                 },
-                items: [
-                  // Custom dropdown item that contains the headline
-                  DropdownMenuItem<String>(
-                    value: '',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget
-                              .headline, // Display the headline inside the dropdown
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: Colors.black,
-                          ),
-                        ),
-                        Divider(), // Optional: a separator for visual clarity
-                      ],
+                items: widget.dropdownItems.map((item) {
+                  return DropdownMenuItem<String>(
+                    value: item,
+                    child: DropdownMenuItemContent(
+                      text: item,
+                      isSelected: _selectedItem == item,
+                      onSelect: (String value) {
+                        setState(() {
+                          _selectedItem = value;
+                        });
+                        FocusScope.of(context).requestFocus(FocusNode());
+                      },
                     ),
-                  ),
-                  // Add the dropdown items from the list
-                  ...widget.dropdownItems.map((item) {
-                    return DropdownMenuItem<String>(
-                      value: item,
-                      child: DropdownMenuItemContent(
-                        text: item,
-                        isSelected: _selectedItem == item,
-                        onSelect: (String value) {
-                          setState(() {
-                            _selectedItem = value;
-                          });
-                          FocusScope.of(context).requestFocus(FocusNode());
-                        },
-                      ),
-                    );
-                  }).toList(),
-                ],
+                  );
+                }).toList(),
                 dropdownColor: Colors.white,
                 icon: SvgPicture.asset(
                   SvgIcons.downwardArrow,

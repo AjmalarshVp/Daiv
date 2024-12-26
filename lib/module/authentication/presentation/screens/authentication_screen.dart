@@ -79,7 +79,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             _triggerNewEvent(InitiateAuthEvent());
                           }
                         },
-                        icon: SvgIcons.backArrowIcon,
+                        icon: SvgIcons.auth_backarrow,
                       ),
                     ],
                   ),
@@ -105,9 +105,6 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   100.hGap,
                   Image.asset(
                     AssetsPath.daivLogo,
-                    width: 100.w,
-                    height: 100.h,
-                    fit: BoxFit.fill,
                   ),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 10),

@@ -8,3 +8,12 @@ class SpinnerStartEvent extends SpinnerEvent {
 
   SpinnerStartEvent({required this.value});
 }
+
+class GetBhagyaEvent extends SpinnerEvent {
+  GetBhagyaEvent();
+}
+
+class PostBhagyaPoints extends SpinnerEvent {
+  final int id;
+  PostBhagyaPoints({required this.id});
+}
