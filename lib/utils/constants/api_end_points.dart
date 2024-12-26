@@ -68,4 +68,5 @@ class ApiEndPoints {
   static const addBookToContinueReading = "books/continue-reading/add";
   static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
   static const getJumbleWordsLevels = "game/levels/page";
+  static const getSevaByItem = 'temple/user/order/booking-items';
 }

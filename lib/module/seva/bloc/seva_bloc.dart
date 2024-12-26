@@ -1,9 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
-import 'package:meta/meta.dart';
 
 part 'seva_event.dart';
-
 part 'seva_state.dart';
 
 class SevaBloc extends Bloc<SevaEvent, SevaState> {
