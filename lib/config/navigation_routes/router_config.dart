@@ -81,7 +81,6 @@ import 'package:daiv/module/pujari_screen/presentation/screens/cart_without_addr
 import 'package:daiv/module/pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_details_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_landing_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_list_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/select_pujari_screen.dart';
@@ -127,13 +126,14 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../module/help_center/presentation/screens/report_an_issue.dart';
+import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  SplashScreen(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -222,6 +222,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizLandingPage,
       builder: (context, state) => const QuizLandingPage(),
+    ),
+    GoRoute(
+      path: Routes.quizLp,
+      builder: (context, state) => const QuizLp(),
     ),
     GoRoute(
       path: Routes.jumbleLevelScreen,

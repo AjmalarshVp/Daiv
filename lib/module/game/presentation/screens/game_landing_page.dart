@@ -103,10 +103,37 @@ class _GameLandingPageState extends State<GameLandingPage> {
       appBar: CustomAppBar(
         title: 'Anand Kshetra',
         action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          const SizedBox(width: 25), // Gap between icons
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          const SizedBox(width: 15), // Gap between icons
+         Padding(
+           padding: const EdgeInsets.all(8.0),
+           child: Container(
+             height: 36,
+             width: 140,
+             decoration: BoxDecoration(
+               color: Color(0xFFFFFFFF)
+             ),
+             child: Row(
+               children: [
+                 const Padding(
+                   padding: EdgeInsets.only(left: 8.0),
+                   child: Text(
+                     "Mudras: 224",
+                     style: TextStyle(
+                       color: Color(0xff020101),
+                       fontSize: 14,
+                       fontWeight: FontWeight.w700,
+                     ),
+                   ),
+                 ),
+                 Padding(
+                   padding: const EdgeInsets.only(left: 8.0),
+                   child: Image.asset(
+                     AssetsPath.mudrasIcon
+                   )
+                 ),
+               ],
+             ),
+           ),
+         )
         ],
       ),
       body: Container(
@@ -144,8 +171,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                     CardButton(
                       onPressed: () =>
                           context.push(Routes.meditationLandingScreen),
-                      buttonName: 'Path to devotion',
-                      buttonIcon: AssetsPath.devotionGameIcon,
+                      buttonName: 'Mindful Arcade',
+                      buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),
                     CardButton(
                       onPressed: () {},
@@ -157,7 +184,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizLandingPage);
+                    context.push(Routes.quizLp);
                   },
                   height: 70.h,
                   widgets: Row(
