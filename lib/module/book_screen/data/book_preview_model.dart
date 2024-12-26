@@ -33,24 +33,28 @@ class BooksResponse {
     required this.bookName,
     required this.authorName,
     required this.thumbnailUrl,
+    required this.favourite,
   });
 
   final num? bookId;
   final String? bookName;
   final String? authorName;
   final String? thumbnailUrl;
+  final bool? favourite;
 
   BooksResponse copyWith({
     num? bookId,
     String? bookName,
     String? authorName,
     String? thumbnailUrl,
+    bool? favorite,
   }) {
     return BooksResponse(
       bookId: bookId ?? this.bookId,
       bookName: bookName ?? this.bookName,
       authorName: authorName ?? this.authorName,
       thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
+      favourite: favorite ?? this.favourite,
     );
   }
 
@@ -60,6 +64,7 @@ class BooksResponse {
       bookName: json["bookName"],
       authorName: json["authorName"],
       thumbnailUrl: json["thumbnailUrl"],
+      favourite: json["favourite"],
     );
   }
 
@@ -68,5 +73,6 @@ class BooksResponse {
         "bookName": bookName,
         "authorName": authorName,
         "thumbnailUrl": thumbnailUrl,
+        "favourite": favourite,
       };
 }

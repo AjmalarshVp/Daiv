@@ -159,8 +159,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                       ),
                     ),
                     SizedBox(
-                        height: size.height * 0.15,
-                        child: SevaCategoryWidget()),
+                      height: size.height * 0.15,
+                      child: SevaCategoryWidget(),
+                    ),
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),
                       child: CommonSeeMoreListTile(

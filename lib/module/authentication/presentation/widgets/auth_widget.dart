@@ -50,11 +50,11 @@ class _AuthWidgetState extends State<AuthWidget> {
         const Align(
           alignment: Alignment.centerLeft,
           child: TextWidget(
-            textContent: 'Enter your phone number*',
+            textContent: 'Enter your Phone Number*',
             tStyle: TextStyle(
-                color: Color(0xff8D8E9F),
-                fontSize: 16,
-                fontWeight: FontWeight.w400),
+                color: Color(0xff2C2C39),
+                fontSize: 14,
+                fontWeight: FontWeight.w700),
           ),
         ),
         10.hGap,
@@ -100,9 +100,9 @@ class _AuthWidgetState extends State<AuthWidget> {
                             padding: EdgeInsets.only(right: 0.w),
                             textStyle: theme
                                 .extension<TextStyleThemeExtension>()!
-                                .regular14!
+                                .semiBold16!
                                 .copyWith(
-                                  color: const Color(0xffACAEC3),
+                                  color: const Color(0xff020101),
                                 ),
                             onChanged: (code) {
                               countryCode.value = code.code ?? '+91';
@@ -162,7 +162,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             style: const TextStyle(
                               color: Colors.black,
                               fontSize: 14,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: FontWeight.w600,
                               letterSpacing: 4,
                             ),
                             inputFormatters: [

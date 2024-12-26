@@ -15,6 +15,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 class VideoLandingPage extends StatefulWidget {
   const VideoLandingPage({super.key});
@@ -45,7 +46,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
         onBackPressed: () {
           context.pop();
         },
-        title: 'Video',
+        title: 'Videos',
         action: [
           CustomSvgIcons(
             icon: SvgIcons.searchIcon,
@@ -231,26 +232,31 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                   ),
                 ),
                 15.hGap,
-                Row(
-                  children: [
-                    CustomSvgIcons(
-                      icon: SvgIcons.shareIcon,
-                      color: theme
-                          .extension<CustomColors>()!
-                          .grayColors
-                          .secondColor,
-                    ),
-                    10.wGap,
-                    TextWidget(
-                      textContent: 'Share',
-                      tStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .bold16!
-                          .copyWith(
-                            color: const Color(0xff2C2C39),
-                          ),
-                    )
-                  ],
+                GestureDetector(
+                  onTap: () async {
+                    Share.share('_');
+                  },
+                  child: Row(
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.shareIcon,
+                        color: theme
+                            .extension<CustomColors>()!
+                            .grayColors
+                            .secondColor,
+                      ),
+                      10.wGap,
+                      TextWidget(
+                        textContent: 'Share',
+                        tStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold16!
+                            .copyWith(
+                              color: const Color(0xff2C2C39),
+                            ),
+                      )
+                    ],
+                  ),
                 ),
               ],
             ),

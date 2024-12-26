@@ -4,12 +4,17 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelsPlayer extends StatefulWidget {
   const ReelsPlayer(
-      {super.key, required this.reelContent, required this.player});
+      {super.key,
+      required this.reelContent,
+      required this.player,
+      required this.onLike});
   final Function(VideoPlayerController contro) player;
+  final Function(int id) onLike;
   final ReelContent reelContent;
   @override
   State<ReelsPlayer> createState() => _ReelsPlayerState();
@@ -17,10 +22,19 @@ class ReelsPlayer extends StatefulWidget {
 
 class _ReelsPlayerState extends State<ReelsPlayer> {
   late VideoPlayerController controller;
-
+  bool _isSharing = false;
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+
+  // void _shareContent() {
+  //   if (!_hasShared) {
+  //     setState(() {
+  //       _hasShared = true; // Mark as shared
+  //     });
+  //     Share.share('Check out this cool content!');
+  //   }
+  // }
 
   @override
   void initState() {
@@ -138,19 +152,44 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Column(
-                        children: [
-                          Icon(Icons.favorite, color: Colors.red, size: 32),
-                          SizedBox(height: 4),
-                          Text(
-                            '123',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ],
+                      GestureDetector(
+                        onTap: () =>
+                            widget.onLike.call(widget.reelContent.reels.id),
+                        child: Column(
+                          children: [
+                            CustomSvgIcons(
+                                icon:
+                                    widget.reelContent.userReelInteraction.liked
+                                        ? SvgIcons.filledFav
+                                        : SvgIcons.filledFav),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.reelContent.reels.likeCount.toString(),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ),
+                      20.hGap,
+                      GestureDetector(
+                        onTap: () async {
+                          if (!_isSharing) {
+                            _isSharing = true;
+                            await Share.share(': ${widget.reelContent.reels.reelsVideo}');
+                            Future.delayed(const Duration(seconds: 1), () {
+                              _isSharing = false;
+                            });
+                          }
+                        },
+                        child: const Icon(
+                          Icons.share_outlined,
+                          color: Colors.white,
+                          size: 32,
+                        ),
                       ),
                       20.hGap,
                       const Icon(
-                        Icons.share_outlined,
+                        Icons.more_vert,
                         color: Colors.white,
                         size: 32,
                       ),

@@ -1,5 +1,9 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:share_plus/share_plus.dart';
+
+
+
 
 void showOptions({
   required BuildContext context,
@@ -8,6 +12,8 @@ void showOptions({
   VoidCallback? onAddToPlayListTap,
   VoidCallback? onShareTap,
   bool showAddToQueue = false,
+  bool isSharing = false,
+
 }) {
   showModalBottomSheet(
     context: context,
@@ -68,10 +74,13 @@ void showOptions({
               icon: SvgIcons.shareIcon,
             ),
             title: const Text('Share'),
-            onTap: () {
-              Navigator.pop(context);
-              if (onShareTap != null) onShareTap();
-            },
+            onTap: () async {
+              if (!isSharing) {
+                isSharing = true;
+              await Share.share('share');
+                isSharing = false;
+              }
+            }
           ),
         ],
       ),

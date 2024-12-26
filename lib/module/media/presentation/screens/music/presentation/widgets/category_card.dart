@@ -1,17 +1,17 @@
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/category_model.dart';
-
 class CategoryGrid extends StatefulWidget {
   final List<MusicCategory> categories;
   final Function(int) onCategorySelected;
+  int? selectedId;
 
-  const CategoryGrid({
-    Key? key,
+  CategoryGrid({
+    super.key,
     required this.categories,
     required this.onCategorySelected,
-  }) : super(key: key);
+    this.selectedId,
+  });
 
   @override
   State<CategoryGrid> createState() => _CategoryGridState();
@@ -38,7 +38,7 @@ class _CategoryGridState extends State<CategoryGrid> {
           itemCount: widget.categories.length,
           itemBuilder: (context, index) {
             final category = widget.categories[index];
-            final isSelected = selectedCategoryIndex == index;
+            final isSelected = widget.selectedId == widget.categories[index].id;
 
             print("selectedCategoryIndex");
             print(category);

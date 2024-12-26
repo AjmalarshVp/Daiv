@@ -68,7 +68,6 @@ class AddReelScreenState extends State<AddReelScreen> {
     });
   }
 
-  // Method to pick video from gallery
   Future<void> _pickVideo() async {
     final XFile? video = await _picker.pickVideo(source: ImageSource.gallery);
 
@@ -102,7 +101,7 @@ class AddReelScreenState extends State<AddReelScreen> {
       final file = await _controller.stopVideoRecording();
       setState(() {
         recordedFile = file;
-        _isRecording = false; // Stop recording
+        _isRecording = false;
       });
       _playVideo(); // Play the recorded video
     } else {

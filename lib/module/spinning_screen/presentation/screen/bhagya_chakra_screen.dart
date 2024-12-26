@@ -1,16 +1,21 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/spinning_screen/domain/BhagyaChakraRepoImpl.dart';
 import 'package:daiv/module/spinning_screen/presentation/bloc/spinner_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../widget/spinning_widget.dart';
+
 import '../widget/spinner_dialog.dart';
+import '../widget/spinning_widget.dart';
 
 class BhagyaChakraSpinner extends StatefulWidget {
   const BhagyaChakraSpinner({super.key});
@@ -26,12 +31,12 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late SpinnerBloc _spinnerBloc;
 
   final List<String> petalTexts = [
-    "You will have a good day",
-    'You are lucky today',
-    'You’ve earned 10 Mudras',
-    'You’ve earned 15 Mudras',
-    'Better Luck next time',
-    'You’ve earned 50 Mudras',
+    "",
+    '',
+    '',
+    '',
+    '',
+    '',
   ];
 
   @override
@@ -50,9 +55,10 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
             value: petalTexts[_result.value],
           );
         }
+        _spinnerBloc.add(PostBhagyaPoints(id: idx));
       },
     );
-    _spinnerBloc = SpinnerBloc();
+    _spinnerBloc = SpinnerBloc(BhagyaChakraRepoImpl())..add(GetBhagyaEvent());
   }
 
   void _startAndStopWheel() {
@@ -71,12 +77,18 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => SpinnerBloc(),
+      create: (context) => _spinnerBloc,
       child: BlocListener<SpinnerBloc, SpinnerState>(
         listener: (context, state) {
-          if (state is SpinnerValueState) {
-            print("state.............${state.value}");
+          if (state is ShowBhagyaState) {
+            petalTexts.clear();
+            for (var action in state.data) {
+              petalTexts.add(action.name);
+            }
+            setState(() {});
           }
         },
         child: Scaffold(
@@ -88,11 +100,13 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
             decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(
-                      AssetsPath.bg,
-                    ),
-                    fit: BoxFit.cover)),
+              image: DecorationImage(
+                image: AssetImage(
+                  AssetsPath.bg,
+                ),
+                fit: BoxFit.cover,
+              ),
+            ),
             alignment: Alignment.center,
             child: Stack(
               children: [
@@ -126,32 +140,130 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     const SizedBox(height: 50),
                     Stack(
+                      alignment: Alignment.center,
                       children: [
+                        GestureDetector(
+                          // onTap: _startAndStopWheel,
+                          // Start and stop the wheel
+                          child: Image.asset(
+                            'assets/images/wit_ce.png',
+                            height: 400,
+                          ),
+                        ),
+
+                        ...[
+                          Positioned(
+                            top: 65.h,
+                            child: SizedBox(
+                              width: 90.w,
+                              child: TextWidget(
+                                textContent: petalTexts[0],
+                                maxLines: 3,
+                                tAlign: TextAlign.center,
+                                tStyle: style.regular14!.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 140.h,
+                            right: 25.w,
+                            child: Transform.rotate(
+                              angle: 45,
+                              child: SizedBox(
+                                width: 90.w,
+                                child: TextWidget(
+                                  textContent: petalTexts[1],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 270.h,
+                            right: 10.w,
+                            child: Transform.rotate(
+                              angle: 200,
+                              child: SizedBox(
+                                width: 90.w,
+                                child: TextWidget(
+                                  textContent: petalTexts[2],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 65.h,
+                            child: SizedBox(
+                              width: 90.w,
+                              child: TextWidget(
+                                textContent: petalTexts[3],
+                                maxLines: 3,
+                                tStyle: style.regular14!.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 280.h,
+                            left: 20.w,
+                            child: Transform.rotate(
+                              angle: -200,
+                              child: SizedBox(
+                                width: 90.w,
+                                child: TextWidget(
+                                  textContent: petalTexts[4],
+                                  maxLines: 3,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 140.h,
+                            left: 25.w,
+                            child: Transform.rotate(
+                              angle: -45,
+                              child: SizedBox(
+                                width: 90.w,
+                                child: TextWidget(
+                                  textContent: petalTexts[5],
+                                  maxLines: 3,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                         // The spinning wheel
                         BhagyaChakraWheel(
                           controller: _wheelController,
                           onResult: (result) {
                             _result.value = result;
                           },
-                          child: Image.asset('assets/images/wit_ce.png',
-                              width: MediaQuery.of(context).size.width,
-                              height: MediaQuery.of(context).size.height / 2),
-                        ),
-                        Positioned(
-                          top: MediaQuery.of(context).size.height * 0.15,
-                          right: 0,
-                          left: 0,
-                          child: Container(
-                            // alignment: Alignment.centerLeft,
-                            child: GestureDetector(
-                              onTap: _startAndStopWheel,
-                              // Start and stop the wheel
-                              child: Image.asset(
-                                'assets/images/Group 1686561294.png',
-                                height: 160,
-                              ),
-                            ),
+                          child: Image.asset(
+                            'assets/images/Group 1686561294.png',
+                            height: 160,
                           ),
+                          // child: Image.asset('assets/images/wit_ce.png',
+                          //     width: MediaQuery.of(context).size.width,
+                          //     height: MediaQuery.of(context).size.height / 2),
                         ),
                       ],
                     ),

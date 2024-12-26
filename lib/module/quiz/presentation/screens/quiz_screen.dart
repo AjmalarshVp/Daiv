@@ -5,6 +5,7 @@ import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/quiz/domain/quiz_repo_impl.dart';
 import 'package:daiv/module/quiz/presentation/bloc/quiz_bloc.dart';
+import 'package:daiv/module/quiz/presentation/widgets/dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -79,7 +80,29 @@ class _QuizScreenState extends State<QuizScreen> {
       body: SafeArea(
         child: BlocProvider(
           create: (context) => _bloc,
-          child: BlocBuilder<QuizBloc, QuizState>(
+          child: BlocConsumer<QuizBloc, QuizState>(
+            listenWhen: (pre, cur) {
+              return (cur is ResultState);
+            },
+            listener: (context, state) {
+              if (state is ResultState) {
+                if (state.correctAnswer == state.totalQuestion) {
+                  QuizDialogBox.showWohDialog(context);
+                }
+                if (state.correctAnswer == 1) {
+                  QuizDialogBox.showWellPlayedDialog(context);
+                }
+                if (state.correctAnswer == 0) {
+                  QuizDialogBox.showFailureDialog(context);
+                }
+                if (state.correctAnswer == 2) {
+                  QuizDialogBox.showNiceJobDialog(context);
+                }
+                if (state.correctAnswer == 2) {
+                  QuizDialogBox.showNiceJobDialog(context);
+                }
+              }
+            },
             builder: (context, state) {
               answer.value = '';
               if (state is QuestionsState) {
@@ -105,7 +128,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     ),
                     24.hGap,
                     Container(
-                      height: 109.h,
+                      height: 119.h,
                       alignment: Alignment.center,
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
                       decoration: const BoxDecoration(
