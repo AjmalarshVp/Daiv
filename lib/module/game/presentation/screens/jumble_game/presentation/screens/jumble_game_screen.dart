@@ -2,16 +2,21 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_result_model.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_word_game_model.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/domain/jumble_game_repository_impl.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/bloc/jumble_bloc.dart';
+import 'package:daiv/module/quiz/presentation/widgets/dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class JumbleGameScreen extends StatefulWidget {
   const JumbleGameScreen({super.key});
@@ -21,12 +26,11 @@ class JumbleGameScreen extends StatefulWidget {
 }
 
 class _JumbleGameScreenState extends State<JumbleGameScreen> {
-  List<String> sentence = [];
-  final List<int> selectedWord = [];
+  List<String> availableWords = [];
+  List<List<String>> rows = [];
+  Set<String> selectedWords = {};
   final ValueNotifier<double> timeVal = ValueNotifier<double>(30);
-  final ValueNotifier<int> selection = ValueNotifier<int>(0);
-  List<ValueNotifier<List<String>>> results = [];
-  late Timer timer;
+  late Timer? timer;
 
   String get formattedTime {
     int minutes = timeVal.value ~/ 60;
@@ -34,33 +38,31 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
-  bool isTextOverflowing(String text, TextStyle style, double maxWidth) {
-    final TextPainter textPainter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      maxLines: 1,
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: maxWidth);
-
-    return textPainter.didExceedMaxLines;
+  void initializeGame(List<String> words, int rowCount) {
+    availableWords = List.from(words);
+    rows = List.generate(rowCount, (index) => []);
   }
 
-  removeLastWordIfMatches(
-    List<String> input,
-    List<String> input2,
-    String word,
-    int index,
-  ) {
-    if (input2.contains(word)) {
-      int i = input2.lastIndexOf(word);
-      input2.removeAt(i);
-
-      results[index].value = input2;
-    } else if (input.contains(word)) {
-      int i = input.lastIndexOf(word);
-      input.removeAt(i);
-
-      results[index].value = input;
-    }
+  void onWordTapped(String word, JumbleWordGameModel data) {
+    setState(() {
+      if (selectedWords.contains(word)) {
+        // Remove word from rows and selected list
+        selectedWords.remove(word);
+        for (var row in rows) {
+          row.remove(word);
+        }
+      } else {
+        // Add word to first available row
+        for (int i = 0; i < rows.length; i++) {
+          if (rows[i].length <
+              data.rowIndexAndWordCounts[i].wordCount!.toInt()) {
+            rows[i].add(word);
+            selectedWords.add(word);
+            break;
+          }
+        }
+      }
+    });
   }
 
   @override
@@ -71,6 +73,9 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
   JumbleWordGameModel? jumbleWordData;
   bool isLoading = false;
   String errorMessage = "No game found. Please come back later";
+  bool isTimesUp = false;
+  bool isResultsChecking = false;
+  JumbleGameResultModel? jumbleGameResult;
 
   @override
   Widget build(BuildContext context) {
@@ -85,20 +90,214 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
           }
           if (state is JumbleGameLevelFetchedState) {
             jumbleWordData = state.gameData;
-            sentence.clear();
-            sentence.addAll(jumbleWordData?.jumbledWords ?? []);
-            for (var i in jumbleWordData?.rowIndexAndWordCounts ?? []) {
-              results.add(ValueNotifier<List<String>>([]));
+            if (jumbleWordData != null) {
+              initializeGame(jumbleWordData!.jumbledWords,
+                  jumbleWordData!.rowCount!.toInt());
+              isLoading = false;
+              timer = Timer.periodic(const Duration(seconds: 1), (_) {
+                if (timeVal.value > 0) {
+                  timeVal.value--;
+                } else {
+                  isTimesUp = true;
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext ctx) {
+                      return Dialog(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 15.w, vertical: 15.h),
+                          decoration: BoxDecoration(
+                              color: const Color(0xff878585),
+                              borderRadius: BorderRadius.circular(12)),
+                          height: 370.h,
+                          width: 250.w,
+                          child: Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: CustomSvgIcons(
+                                  height: 30.h,
+                                  onTap: () => context.pop(),
+                                  icon: SvgIcons.closeCircleIcon,
+                                ),
+                              ),
+                              TextWidget(
+                                textContent: 'Oh no!',
+                                tStyle: theme
+                                    .extension<TextStyleThemeExtension>()!
+                                    .bold28PrimaryColor!
+                                    .copyWith(
+                                      color: Colors.white,
+                                    ),
+                              ),
+                              TextWidget(
+                                textContent: 'Time is up!',
+                                tStyle: theme
+                                    .extension<TextStyleThemeExtension>()!
+                                    .regular14!
+                                    .copyWith(
+                                      color: Colors.white,
+                                    ),
+                              ),
+                              const Spacer(),
+                              CommonElevatedButton(
+                                width: 135.w,
+                                label: 'Try again',
+                                bgColor: Colors.white,
+                                onPressed: () {
+                                  ctx.pop();
+                                  ctx.pushReplacement(Routes.jumbleGameScreen);
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                  return timer?.cancel();
+                }
+              });
             }
-            isLoading = false;
-            timer = Timer.periodic(const Duration(seconds: 1), (_) {
-              if (timeVal.value > 0) {
-                timeVal.value--;
-              }
-            });
           }
           if (state is ErrorFetchingJumbleDataState) {
             isLoading = false;
+          }
+          if (state is JumbleGameResultsCheckingState) {
+            isResultsChecking = true;
+          }
+          if (state is JumbleGameResultsFetchedState) {
+            jumbleGameResult = state.results;
+            isResultsChecking = false;
+            if (jumbleGameResult != null) {
+              if (jumbleGameResult!.currentAttemptSuccessful! &&
+                  jumbleGameResult!.gameCompleted!) {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return Dialog(
+                      backgroundColor: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 15.w, vertical: 15.h),
+                        decoration: BoxDecoration(
+                            color: const Color(0xff878585),
+                            borderRadius: BorderRadius.circular(12)),
+                        height: 370.h,
+                        width: 250.w,
+                        child: Column(
+                          children: [
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: CustomSvgIcons(
+                                height: 30.h,
+                                onTap: () => context.pop(),
+                                icon: SvgIcons.closeCircleIcon,
+                              ),
+                            ),
+                            TextWidget(
+                              textContent: 'Wohooo!',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold28PrimaryColor!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            TextWidget(
+                              textContent: 'Earned 50 Mudras !!',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .regular14!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            const Spacer(),
+                            TextWidget(
+                              textContent: 'Congratulations! Levelled up',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .regular14!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            CommonElevatedButton(
+                              width: 135.w,
+                              label:
+                                  'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
+                              bgColor: Colors.white,
+                              onPressed: () {
+                                context.pop();
+                                context.pop();
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              } else {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext ctx) {
+                    return Dialog(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 15.w, vertical: 15.h),
+                        decoration: BoxDecoration(
+                            color: const Color(0xff878585),
+                            borderRadius: BorderRadius.circular(12)),
+                        height: 370.h,
+                        width: 250.w,
+                        child: Column(
+                          children: [
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: CustomSvgIcons(
+                                height: 30.h,
+                                onTap: () => context.pop(),
+                                icon: SvgIcons.closeCircleIcon,
+                              ),
+                            ),
+                            TextWidget(
+                              textContent: 'Oh no!',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold28PrimaryColor!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            TextWidget(
+                              textContent: 'Try again, make it count!',
+                              tStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .regular14!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            const Spacer(),
+                            CommonElevatedButton(
+                              width: 135.w,
+                              label: 'Try again',
+                              bgColor: Colors.white,
+                              onPressed: () {
+                                ctx.pop();
+                                ctx.pushReplacement(Routes.jumbleGameScreen);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }
+            }
           }
         },
         builder: (context, state) {
@@ -214,178 +413,139 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                         shrinkWrap: true,
                         itemBuilder: (ctx, idx) {
                           if (idx % 2 == 0) {
-                            return LeftSideLineRow(
-                              theme: theme,
-                              selection: selection,
-                              result: results[idx],
-                            );
+                            return _buildLeftSideRow(theme, idx);
                           } else {
-                            return RightSideLineRow(
-                              theme: theme,
-                              selection: selection,
-                              result: results[idx],
-                            );
+                            return _buildRightSideRow(theme, idx);
                           }
                         },
                         separatorBuilder: (ctx, idx) => 8.hGap,
-                        itemCount: jumbleWordData?.rowCount?.toInt() ?? 0,
+                        itemCount: rows.length,
                       ),
                       24.hGap,
                       SizedBox(
                         height: 300.h,
-                        child: ValueListenableBuilder(
-                          valueListenable: selection,
-                          builder: (context, value, _) {
-                            return GridView.builder(
-                              itemCount: sentence.length,
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
-                                childAspectRatio: 2.9,
-                                crossAxisSpacing: 5,
-                                mainAxisSpacing: 5,
-                              ),
-                              itemBuilder: (BuildContext context, int index) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    if (selectedWord.contains(index)) {
-                                      selectedWord.remove(index);
-                                      selection.value--;
-                                    } else {
-                                      selectedWord.add(index);
-                                      selection.value++;
-                                      List<String> val = [
-                                        ...results[index].value,
-                                        sentence[index]
-                                      ];
-                                      print('value is $val');
+                        child: GridView.builder(
+                          itemCount: availableWords.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            childAspectRatio: 2.9,
+                            crossAxisSpacing: 5,
+                            mainAxisSpacing: 5,
+                          ),
+                          itemBuilder: (BuildContext context, int index) {
+                            return GestureDetector(
+                              onTap: !isTimesUp
+                                  ? () {
+                                      final word = availableWords[index];
+                                      onWordTapped(word, jumbleWordData!);
                                     }
-                                    // if (selectedWord.contains(index)) {
-                                    //   selectedWord.remove(index);
-                                    //   selection.value--;
-                                    //
-                                    //   removeLastWordIfMatches(
-                                    //     results[index].value,
-                                    //     results[index].value,
-                                    //     sentence[index],
-                                    //     index,
-                                    //   );
-                                    // } else {
-                                    //   selectedWord.add(index);
-                                    //   selection.value++;
-                                    //   List<String> val = [
-                                    //     ...results[index].value,
-                                    //     sentence[index]
-                                    //   ];
-                                    //   bool check = isTextOverflowing(
-                                    //     val.join(' '),
-                                    //     theme
-                                    //         .extension<
-                                    //             TextStyleThemeExtension>()!
-                                    //         .semiBold12!
-                                    //         .copyWith(color: Colors.black),
-                                    //     310.w - 50,
-                                    //   );
-                                    //   if (!check) {
-                                    //     results[index]
-                                    //         .value
-                                    //         .add(sentence[index]);
-                                    //   } else {
-                                    //     results[index]
-                                    //         .value
-                                    //         .add(sentence[index]);
-                                    //   }
-                                    // }
-                                  },
+                                  : null,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    gradient: selectedWords
+                                            .contains(availableWords[index])
+                                        ? null
+                                        : theme
+                                            .extension<CustomCardTheme>()!
+                                            .outLineDisableBorderGradient,
+                                  ),
                                   child: Container(
+                                    height: 44.h,
+                                    width: 107.w,
+                                    margin: const EdgeInsets.all(1),
+                                    alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(12),
+                                      color: selectedWords
+                                              .contains(availableWords[index])
+                                          ? const Color(0xffD0CBBD)
+                                          : Colors.white,
                                     ),
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        gradient: selectedWord.contains(index)
-                                            ? null
-                                            : theme
-                                                .extension<CustomCardTheme>()!
-                                                .outLineDisableBorderGradient,
-                                      ),
-                                      child: Container(
-                                        height: 44.h,
-                                        width: 107.w,
-                                        margin: const EdgeInsets.all(1),
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          color: selectedWord.contains(index)
-                                              ? const Color(0xffD0CBBD)
-                                              : Colors.white,
-                                        ),
-                                        child: TextWidget(
-                                          textContent: sentence[index],
-                                          tStyle: theme
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .semiBold12!
-                                              .copyWith(
-                                                color: Colors.black,
-                                              ),
-                                        ),
-                                      ),
+                                    child: TextWidget(
+                                      textContent: availableWords[index],
+                                      tStyle: theme
+                                          .extension<TextStyleThemeExtension>()!
+                                          .semiBold12!
+                                          .copyWith(
+                                            color: Colors.black,
+                                          ),
                                     ),
                                   ),
-                                );
-                              },
+                                ),
+                              ),
                             );
                           },
                         ),
                       ),
                       const Spacer(),
-                      ValueListenableBuilder(
-                        valueListenable: selection,
-                        builder: (context, val, _) {
-                          return DecoratedBox(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey.withOpacity(0.2),
-                                  spreadRadius: 6,
-                                  blurRadius: 10,
-                                  offset: const Offset(
-                                    0,
-                                    3,
-                                  ),
-                                ),
-                              ],
-                              borderRadius: BorderRadius.circular(10),
-                              gradient: sentence.length == selectedWord.length
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.grey.withOpacity(0.2),
+                              spreadRadius: 6,
+                              blurRadius: 10,
+                              offset: const Offset(
+                                0,
+                                3,
+                              ),
+                            ),
+                          ],
+                          borderRadius: BorderRadius.circular(10),
+                          gradient:
+                              availableWords.length == selectedWords.length
                                   ? theme
                                       .extension<CustomCardTheme>()!
                                       .outLineBorderGradient
                                   : null,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(1.0),
-                              child: CommonElevatedButton(
-                                label: 'Check',
-                                bgColor: Colors.white,
-                                labelTStyle:
-                                    sentence.length == selectedWord.length
-                                        ? const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          )
-                                        : TextStyle(
-                                            fontWeight: FontWeight.normal,
-                                            color: theme.disabledColor,
-                                            fontSize: 16,
-                                          ),
-                                onPressed: () {},
-                              ),
-                            ),
-                          );
-                        },
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(1.0),
+                          child: CommonElevatedButton(
+                            label: 'Check',
+                            bgColor: Colors.white,
+                            isDisable: isResultsChecking,
+                            labelTStyle:
+                                availableWords.length == selectedWords.length
+                                    ? const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      )
+                                    : TextStyle(
+                                        fontWeight: FontWeight.normal,
+                                        color: theme.disabledColor,
+                                        fontSize: 16,
+                                      ),
+                            onPressed: () {
+                              if (availableWords.length ==
+                                  selectedWords.length) {
+                                List<Map<String, dynamic>> resultRows = [];
+                                int idx = 1;
+                                for (var i in rows) {
+                                  resultRows.add({
+                                    "rowNumber": idx++,
+                                    "shloka": i.join(' ').trim(),
+                                  });
+                                }
+                                print('result map $resultRows');
+                                context.read<JumbleBloc>().add(
+                                      CheckJumbleGameResultEvent(
+                                        level: jumbleWordData!.nextLevel
+                                            .toString(),
+                                        languageCode: "en_US",
+                                        shlokaRows: resultRows,
+                                      ),
+                                    );
+                              }
+                            },
+                          ),
+                        ),
                       ),
                       15.hGap,
                     ],
@@ -401,40 +561,16 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
       ),
     );
   }
-}
 
-class LeftSideLineRow extends StatelessWidget {
-  const LeftSideLineRow({
-    super.key,
-    required this.theme,
-    required this.selection,
-    required this.result,
-  });
-
-  final ThemeData theme;
-  final ValueNotifier<int> selection;
-  final ValueNotifier<List<String>> result;
-
-  @override
-  Widget build(BuildContext context) {
+  Row _buildRightSideRow(ThemeData theme, int rowIndex) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        TextWidget(
-          textContent: '||',
-          tStyle: theme
-              .extension<TextStyleThemeExtension>()!
-              .extraLight18!
-              .copyWith(
-                fontSize: 25,
-                color: Colors.black,
-              ),
-        ),
         10.wGap,
         Container(
           height: 45.h,
           width: 310.w,
-          alignment: Alignment.centerLeft,
+          alignment: Alignment.center,
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
@@ -445,75 +581,35 @@ class LeftSideLineRow extends StatelessWidget {
               ),
             ),
           ),
-          child: ValueListenableBuilder(
-            valueListenable: selection,
-            builder: (context, val, _) {
-              return TextWidget(
-                textContent: result.value.join(' '),
-                tStyle: theme
-                    .extension<TextStyleThemeExtension>()!
-                    .semiBold12!
-                    .copyWith(
-                      color: Colors.black,
-                    ),
-              );
-            },
+          child: TextWidget(
+            textContent: rows[rowIndex].join(' '),
+            tStyle: theme
+                .extension<TextStyleThemeExtension>()!
+                .semiBold12!
+                .copyWith(
+                  color: Colors.black,
+                ),
           ),
         ),
         10.wGap,
+        TextWidget(
+          textContent: '||',
+          tStyle: theme
+              .extension<TextStyleThemeExtension>()!
+              .extraLight18!
+              .copyWith(
+                fontSize: 25,
+                color: Colors.black,
+              ),
+        ),
       ],
     );
   }
-}
 
-class RightSideLineRow extends StatelessWidget {
-  const RightSideLineRow({
-    super.key,
-    required this.theme,
-    required this.selection,
-    required this.result,
-  });
-
-  final ThemeData theme;
-  final ValueNotifier<int> selection;
-  final ValueNotifier<List<String>> result;
-
-  @override
-  Widget build(BuildContext context) {
+  Row _buildLeftSideRow(ThemeData theme, int rowIndex) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        10.wGap,
-        Container(
-          height: 45.h,
-          width: 310.w,
-          alignment: Alignment.centerLeft,
-          padding: EdgeInsets.symmetric(horizontal: 15.w),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            image: const DecorationImage(
-              fit: BoxFit.cover,
-              image: AssetImage(
-                AssetsPath.notePad,
-              ),
-            ),
-          ),
-          child: ValueListenableBuilder(
-            valueListenable: selection,
-            builder: (context, val, _) {
-              return TextWidget(
-                textContent: result.value.join(' '),
-                tStyle: theme
-                    .extension<TextStyleThemeExtension>()!
-                    .semiBold12!
-                    .copyWith(
-                      color: Colors.black,
-                    ),
-              );
-            },
-          ),
-        ),
-        10.wGap,
         TextWidget(
           textContent: '||',
           tStyle: theme
@@ -524,6 +620,35 @@ class RightSideLineRow extends StatelessWidget {
                 color: Colors.black,
               ),
         ),
+        10.wGap,
+        Container(
+          height: 45.h,
+          width: 310.w,
+          alignment: Alignment.center,
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            image: const DecorationImage(
+              fit: BoxFit.cover,
+              image: AssetImage(
+                AssetsPath.notePad,
+              ),
+            ),
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: TextWidget(
+              textContent: rows[rowIndex].join(' '),
+              tStyle: theme
+                  .extension<TextStyleThemeExtension>()!
+                  .semiBold12!
+                  .copyWith(
+                    color: Colors.black,
+                  ),
+            ),
+          ),
+        ),
+        10.wGap,
       ],
     );
   }
