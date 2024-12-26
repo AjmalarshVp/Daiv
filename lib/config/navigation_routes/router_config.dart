@@ -25,6 +25,12 @@ import 'package:daiv/module/community_screen/presentation/screen/community_detai
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/product_seemore_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/pujari_seemore_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/temple_seemore_screen.dart';
+import 'package:daiv/module/favourites/presentation/screens/video_seemore_screen.dart';
 import 'package:daiv/module/game/presentation/screens/game_landing_page.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_game_screen.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/screens/jumble_landing_screen.dart';
@@ -75,6 +81,7 @@ import 'package:daiv/module/pujari_screen/presentation/screens/cart_without_addr
 import 'package:daiv/module/pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_details_screen.dart';
+import 'package:daiv/module/pujari_screen/presentation/screens/pujari_landing_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_list_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/select_pujari_screen.dart';
@@ -127,7 +134,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const OnboardingScreen(),
+      builder: (context, state) =>  SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -571,6 +578,34 @@ final router = GoRouter(
       builder: (context, state) => SevaRaisedIssue(
         issues: state.extra as List<String>,
       ),
+    ),
+    GoRoute(
+      path: Routes.bookShowmore,
+      builder: (context, state) => const BookSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaCheckout,
+      builder: (context, state) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: Routes.musicShowmore,
+      builder: (context, state) => const MusicSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.videoShowmore,
+      builder: (context, state) => const VideoSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.templeShowmore,
+      builder: (context, state) => const TempleSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.productShowmore,
+      builder: (context, state) => const ProductSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.pujariShowmore,
+      builder: (context, state) => const PujariSeemoreScreen(),
     ),
   ],
 );

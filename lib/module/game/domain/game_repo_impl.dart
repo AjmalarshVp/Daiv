@@ -7,7 +7,7 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 class GameRepoImpl extends GameRepo {
   final NetworkService _service = NetworkService();
   @override
-  Future<List<Lucks>> getYourLucks() async {
+  Future<List<TryLock>> getYourLucks() async {
     try {
       NetworkResponseModel model = await _service.get(
         endpoint: ApiEndPoints.getTryLuck,
@@ -16,8 +16,14 @@ class GameRepoImpl extends GameRepo {
       if (model.error) {
         throw model;
       }
+      print('|-------------------------------------------------------|');
+      print('|-------------            1           ------------------|');
+      print('|-------------------------------------------------------|');
       TryLuckModel data = TryLuckModel.fromJson(model.body);
-      return data.content;
+      print('|-------------------------------------------------------|');
+      print('|-------------            2           ------------------|');
+      print('|-------------------------------------------------------|');
+      return data.tryLocks;
     } catch (e) {
       return [];
     }

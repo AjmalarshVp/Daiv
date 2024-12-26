@@ -55,7 +55,8 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 
   Widget buildTouchableIcons(BuildContext context) {
     if (widget.expandTouchable) {
-      return SizedBox(
+      return Container(
+        color: Colors.greenAccent,
         height: widget.touchableHeight ?? 40,
         width: widget.touchableWidth ?? 40,
         child: buildStack(context),
@@ -216,6 +217,7 @@ class SvgIcons {
   static String location1 = "assets/svg/location.svg";
   static String edit = "assets/svg/location.svg";
   static String delet = "assets/svg/location.svg";
+  static String favoriteheart = "assets/svg/gold_heart.svg";
 
   static String bookIcon = "assets/svg/book_icon.svg";
   static String communityIcon = "assets/svg/community_icon.svg";
@@ -235,4 +237,9 @@ class SvgIcons {
   static String likeIcon = "assets/svg/Icon_set.svg";
   static String mudrasIcon = "assets/svg/mudras_icon.svg";
 
+
+  static String whitethreedots = "assets/svg/whitethreedots.svg";
+  static String notificationdot = 'assets/svg/notificationdot.svg';
+
+  static String forward_arow = "assets/svg/forward_icon.svg";
 }

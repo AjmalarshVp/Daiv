@@ -14,6 +14,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
@@ -99,7 +100,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: Column(
           children: [
@@ -124,9 +125,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                             },
                             child: Stack(
                               children: [
-                                SizedBox(
-                                  height: MediaQuery.of(context).size.height,
-                                  width: MediaQuery.of(context).size.width,
+                                Center(
+                                  // height: MediaQuery.of(context).size.height,
+                                  // width: MediaQuery.of(context).size.width,
                                   child: AspectRatio(
                                     aspectRatio:
                                         _playerController.value.aspectRatio,
@@ -352,6 +353,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                 ),
                                 10.wGap,
                                 CustomSvgIcons(
+                                  onTap: () {
+                                    Share.share('_');
+                                  },
                                   color: const Color(0xff67687C),
                                   icon: SvgIcons.shareIcon,
                                 ),

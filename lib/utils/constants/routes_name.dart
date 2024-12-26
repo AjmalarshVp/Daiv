@@ -103,4 +103,10 @@ class Routes {
   static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
+  static const bookShowmore = '/bookShowmore';
+  static const musicShowmore = '/musicShowmore';
+  static const videoShowmore = '/videoShowmore';
+  static const templeShowmore = '/templeShowmore';
+  static const productShowmore = '/productShowmore';
+  static const pujariShowmore = '/pujariShowmore';
 }
