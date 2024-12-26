@@ -20,10 +20,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
   void _addedToCart(AddToCart event, Emitter<CartState> emit) async {
     try {
-      await cartApi.addToCart(AddToCartModel(
-          quantity: event.quantity,
-          productId: event.productId,
-          variantId: event.variantId));
+      await cartApi.addToCart(
+          AddToCartModel(quantity: event.quantity, productId: event.productId));
       CartModel response = await cartApi.getCart();
       emit(Cart(data: response));
     } on NetworkResponseModel catch (e) {

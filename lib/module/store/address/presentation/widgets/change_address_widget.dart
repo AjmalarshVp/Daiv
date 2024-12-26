@@ -2,7 +2,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../utils/common_widgets/custom_border_widget.dart';
+import '../../../../../utils/common_widgets/custom_border_widget.dart';
 
 class ChangeAddressWidget extends StatefulWidget {
   const ChangeAddressWidget({Key? key}) : super(key: key);

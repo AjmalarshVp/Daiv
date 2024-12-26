@@ -1,5 +1,10 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
+import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
+import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
+import 'package:daiv/module/store/categories/presentation/screens/arguments/more_categories_screen.dart';
 import 'package:daiv/module/store/landing_page/presentation/widget/store_landing_widget.dart';
+import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import 'package:daiv/module/store_module/presentation/widget/new_arrival_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -8,6 +13,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class StoreLandingScreen extends StatefulWidget {
@@ -179,103 +185,114 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScaffold(
-      appBar: CustomAppBar(
-        title: 'Hi, Ashwika!!',
-        leadingWidget: Container(
-          width: 44,
-          height: 44,
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              fit: BoxFit.cover,
-              image: NetworkImage(
-                'https://engineering.unl.edu/images/staff/Kayla-Person.jpg',
+    return BlocProvider(
+      create: (BuildContext context) =>
+          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+      child: CustomScaffold(
+        appBar: CustomAppBar(
+          title: 'Hi, Ashwika!!',
+          leadingWidget: Container(
+            width: 44,
+            height: 44,
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: NetworkImage(
+                  'https://engineering.unl.edu/images/staff/Kayla-Person.jpg',
+                ),
               ),
             ),
           ),
+          action: [
+            CustomSvgIcons(icon: SvgIcons.searchIcon),
+            15.wGap,
+            CustomSvgIcons(
+              icon: SvgIcons.favIcon,
+              color: const Color(0xff67687c),
+            ),
+            15.wGap,
+            const CartIcon(),
+            15.wGap,
+          ],
         ),
-        action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          15.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.favIcon,
-            color: const Color(0xff67687c),
-          ),
-          15.wGap,
-          CustomSvgIcons(icon: SvgIcons.cart_icon),
-          15.wGap,
-        ],
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        body: BlocBuilder<CartBloc, CartState>(builder: (context, state) {
+          return Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(AssetsPath.bg),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      StoreLandingWidget(
-                        imagePath: categories[0]['image']!,
-                        categoryText: categories[0]['text']!,
-                        onCategorySelected: () {},
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          StoreLandingWidget(
+                            imagePath: categories[0]['image']!,
+                            categoryText: categories[0]['text']!,
+                            onCategorySelected: () {},
+                          ),
+                          StoreLandingWidget(
+                            imagePath: categories[1]['image']!,
+                            categoryText: categories[1]['text']!,
+                            onCategorySelected: () {
+                              context.push(Routes.productsAndCategoryScreen,
+                                  extra: ProductsCategoryScreenArgs(
+                                      context: context));
+                            },
+                          ),
+                          StoreLandingWidget(
+                            imagePath: categories[2]['image']!,
+                            categoryText: categories[2]['text']!,
+                            onCategorySelected: () {
+                              context.push(Routes.mainCategoriesScreen,
+                                  extra: MoreCategoriesScreenArgs(
+                                      context: context));
+                            },
+                          )
+                        ],
                       ),
-                      StoreLandingWidget(
-                        imagePath: categories[1]['image']!,
-                        categoryText: categories[1]['text']!,
-                        onCategorySelected: () {
-                          context.push(Routes.productsAndCategoryScreen);
+                      20.hGap,
+                      CarouselSlider.builder(
+                        carouselController: carouselSliderController,
+                        itemCount: newarrivals.length,
+                        itemBuilder:
+                            (BuildContext context, int index, int realIndex) {
+                          final arrival = newarrivals[index];
+                          return NewArrival(
+                            image: arrival['imagePath']!,
+                            discountText: arrival['discountText']!,
+                            subtitle: arrival['subtitle']!,
+                            title: arrival['title']!,
+                          );
                         },
-                      ),
-                      StoreLandingWidget(
-                        imagePath: categories[2]['image']!,
-                        categoryText: categories[2]['text']!,
-                        onCategorySelected: () {
-                          context.push(Routes.mainCategoriesScreen);
-                        },
+                        options: CarouselOptions(
+                          height: 230,
+                          enlargeCenterPage: true,
+                          autoPlay: true,
+                          autoPlayInterval: Duration(seconds: 3),
+                          autoPlayAnimationDuration:
+                              Duration(milliseconds: 800),
+                          viewportFraction: 1.0,
+                          initialPage: 0,
+                        ),
                       )
                     ],
                   ),
-                  20.hGap,
-                  CarouselSlider.builder(
-                    carouselController: carouselSliderController,
-                    itemCount: newarrivals.length,
-                    itemBuilder:
-                        (BuildContext context, int index, int realIndex) {
-                      final arrival = newarrivals[index];
-                      return NewArrival(
-                        image: arrival['imagePath']!,
-                        discountText: arrival['discountText']!,
-                        subtitle: arrival['subtitle']!,
-                        title: arrival['title']!,
-                      );
-                    },
-                    options: CarouselOptions(
-                      height: 230,
-                      enlargeCenterPage: true,
-                      autoPlay: true,
-                      autoPlayInterval: Duration(seconds: 3),
-                      autoPlayAnimationDuration: Duration(milliseconds: 800),
-                      viewportFraction: 1.0,
-                      initialPage: 0,
-                    ),
-                  )
-                ],
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }

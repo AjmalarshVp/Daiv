@@ -1,9 +1,6 @@
-import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +12,6 @@ class CartIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeData = Theme.of(context);
-
     return GestureDetector(
       onTap: () {
         context.push(Routes.cartScreen,
@@ -43,20 +38,16 @@ class CartIcon extends StatelessWidget {
                     child: Container(
                       height: 20.h,
                       width: 20.w,
-                      decoration: BoxDecoration(
-                        color: themeData
-                            .extension<CustomColors>()!
-                            .redColors
-                            .secondColor!,
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(9),
-                        ),
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                          shape: BoxShape.circle, color: Colors.black),
+                      child: Text(
+                        '${state.data.cartItems.length}',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold),
                       ),
-                      child: TextWidget(
-                          textContent: '${state.data.cartItems.length}',
-                          tStyle: themeData
-                              .extension<TextStyleThemeExtension>()!
-                              .regular12!),
                     ),
                   );
                 }

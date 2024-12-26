@@ -47,10 +47,10 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
     final themeData = Theme.of(context);
 
     num price = widget.product.price;
-    num discount = widget.product.discount;
-    num discountedPrice = price - discount;
-    bool showOff = discount != 0.0;
-    String off = ((discount * 100) / price).toStringAsFixed(2);
+    num sellingPrice = widget.product.sellingPrice;
+    num discountedPrice = price - sellingPrice;
+    bool showOff = price > sellingPrice;
+    String off = ((discountedPrice * 100) / price).toStringAsFixed(2);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),

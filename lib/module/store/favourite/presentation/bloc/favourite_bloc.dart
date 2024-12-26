@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/store/favourite/data/model/favourite_model.dart';
 import 'package:daiv/module/store/favourite/domain/repositories/favourite_api.dart';
-import 'package:daiv/module/store/products/data/model/products_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,7 +11,7 @@ part 'favourite_state.dart';
 
 class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
   final FavouriteApi favouriteApi;
-  late ProductListModel _response;
+  late FavouriteModel _response;
 
   FavouriteBloc({required this.favouriteApi}) : super(InitialState()) {
     on<GetFavourites>(_getFavourites);
@@ -44,7 +44,7 @@ class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
     try {
       await favouriteApi.deleteFavourite(event.productId);
       if (event.getFavourite) {
-        _response.response.removeWhere((p) => p.productId == event.productId);
+        _response.products.removeWhere((p) => p.productId == event.productId);
         emit(FavouriteDeleted(productId: event.productId));
         emit(Favourites(data: _response));
       } else {

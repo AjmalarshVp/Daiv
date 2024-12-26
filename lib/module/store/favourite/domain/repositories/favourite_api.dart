@@ -1,7 +1,7 @@
-import 'package:daiv/module/store/products/data/model/products_model.dart';
+import 'package:daiv/module/store/favourite/data/model/favourite_model.dart';
 
 abstract class FavouriteApi {
-  Future<ProductListModel> getFavourites();
+  Future<FavouriteModel> getFavourites();
   Future<bool> addFavourite(int productId);
   Future<bool> deleteFavourite(int productId);
 }

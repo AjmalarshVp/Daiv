@@ -21,8 +21,7 @@ class CartItem {
   final String image;
   final int quantity;
   final num price;
-  final num discount;
-  final Variant? variant;
+  final num sellingPrice;
   final num finalPrice;
 
   CartItem({
@@ -32,8 +31,7 @@ class CartItem {
     required this.image,
     required this.quantity,
     required this.price,
-    required this.discount,
-    required this.variant,
+    required this.sellingPrice,
     required this.finalPrice,
   });
 
@@ -44,42 +42,7 @@ class CartItem {
         image: json["image"],
         quantity: json["quantity"],
         price: json["price"],
-        discount: json["discount"],
-        variant:
-            json["variant"] != null ? Variant.fromJson(json["variant"]) : null,
+        sellingPrice: json["sellingPrice"],
         finalPrice: json["finalPrice"],
-      );
-}
-
-class Variant {
-  final int variantId;
-  final String? colorCode;
-  final String? colorName;
-  final String? sizeCode;
-  final num? size;
-  final String? sizeUnit;
-  final num additionalPrice;
-  final num discount;
-
-  Variant({
-    required this.variantId,
-    required this.colorCode,
-    required this.colorName,
-    required this.sizeCode,
-    required this.size,
-    required this.sizeUnit,
-    required this.additionalPrice,
-    required this.discount,
-  });
-
-  factory Variant.fromJson(Map<String, dynamic> json) => Variant(
-        variantId: json["variantId"],
-        colorCode: json["colorCode"],
-        colorName: json["colorName"],
-        sizeCode: json["sizeCode"],
-        size: json["size"],
-        sizeUnit: json["sizeUnit"],
-        additionalPrice: json["additionalPrice"],
-        discount: json["discount"],
       );
 }

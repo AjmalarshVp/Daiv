@@ -143,6 +143,7 @@ class AssetsPath {
   static const instrument = "assets/png/instrument.png";
   static const leo = "assets/png/Horoscope_leo";
   static const plainBg = "assets/png/plain_bg.png";
+  static const user = "assets/png/user.png";
 }
 
 class GifPath {

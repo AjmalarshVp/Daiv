@@ -1,30 +1,30 @@
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/assets_path.dart';
+import '../../../../../utils/common_widgets/custom_svg_icons.dart';
 
 class ReviewWidget extends StatefulWidget {
   final int rating;
   final String reviewerName;
   final String reviewDate;
   final String reviewText;
-  final String revieweimage;
+  final String? profilePic;
 
   const ReviewWidget({
-    Key? key,
+    super.key,
     required this.reviewerName,
     required this.reviewDate,
     required this.reviewText,
     required this.rating,
-    required this.revieweimage,
-  }) : super(key: key);
+    required this.profilePic,
+  });
 
   @override
-  _ReviewWidgetState createState() => _ReviewWidgetState();
+  ReviewWidgetState createState() => ReviewWidgetState();
 }
 
-class _ReviewWidgetState extends State<ReviewWidget> {
+class ReviewWidgetState extends State<ReviewWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -32,10 +32,27 @@ class _ReviewWidgetState extends State<ReviewWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircleAvatar(
-            radius: 24.0,
-            backgroundImage: AssetImage(AssetsPath.kit),
-          ),
+          if (widget.profilePic == null)
+            Image.asset(width: 40, height: 40, AssetsPath.user)
+          else
+            CircleAvatar(
+              radius: 24,
+              child: ClipOval(
+                child: Image.network(
+                  width: 40,
+                  height: 40,
+                  widget.profilePic!,
+                  errorBuilder: (context, _, __) {
+                    return Image.asset(width: 40, height: 40, AssetsPath.user);
+                  },
+                  loadingBuilder: (context, child, __) {
+                    return SizedBox(
+                      child: child,
+                    );
+                  },
+                ),
+              ),
+            ),
           const SizedBox(width: 16.0),
           Expanded(
             child: Column(

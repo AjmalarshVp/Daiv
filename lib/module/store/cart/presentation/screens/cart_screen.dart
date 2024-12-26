@@ -1,19 +1,13 @@
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
-import 'package:daiv/module/store/address/presentation/bloc/address_bloc.dart';
-import 'package:daiv/module/store/cart/data/model/cart_model.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
-import 'package:daiv/module/store/cart/presentation/widgets/cart_item_card.dart';
+import 'package:daiv/module/store/cart/presentation/widgets/my_cart_widget.dart';
+import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import 'arguments/cart_screen_args.dart';
 
@@ -42,214 +36,77 @@ class _CartScreenState extends State<CartScreen> {
               return const SizedBox();
             }
             return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(15.0),
+              child: SafeArea(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
+                    ListView.builder(
                       shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: state.data.cartItems.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        List<CartItem> cartItems = state.data.cartItems;
-                        return ProductItemWidget(
-                          product: cartItems[index],
-                          onQuantityChanged: (int quantity) {},
-                        );
-                      },
-                      separatorBuilder: (BuildContext context, int index) {
-                        return Divider(
-                          color: themeData.cardColor,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8.0, horizontal: 12.0),
+                          child: Column(
+                            children: [
+                              MyCartWidget(
+                                  cartImage: state.data.cartItems[index].image,
+                                  cartPrize: state.data.cartItems[index].price
+                                      .toString(),
+                                  cartRating: "",
+                                  cartName:
+                                      state.data.cartItems[index].productName,
+                                  cartDelivery:
+                                      state.data.cartItems[index].productName,
+                                  cartOffer:
+                                      state.data.cartItems[index].productName),
+                              12.hGap,
+                            ],
+                          ),
                         );
                       },
                     ),
-                    25.hGap,
-                    BlocProvider(
-                      create: (context) =>
-                          AddressBloc(addressRepo: AddressRepoImpl())
-                            ..add(GetDefaultAddress()),
-                      child: BlocConsumer<AddressBloc, AddressState>(
-                        listener: (context, state) {
-                          isDisabled.value = false;
-                        },
-                        builder: (context, state) {
-                          if (state is DefaultAddressState) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "Shipping Address",
-                                      style: themeData
-                                          .extension<TextStyleThemeExtension>()!
-                                          .semiBold18!,
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        context
-                                            .push(Routes.addressLandingScreen);
-                                      },
-                                      child: Text(
-                                        "Change",
-                                        style: themeData
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .medium20!
-                                            .copyWith(
-                                                fontSize: 15,
-                                                decoration:
-                                                    TextDecoration.underline),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                10.hGap,
-                                Text(
-                                  state.address.name,
-                                  style: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .medium20!
-                                      .copyWith(
-                                        fontSize: 14,
-                                      ),
-                                ),
-                                10.hGap,
-                                Text(
-                                  "${state.address.addressLine1}, ${state.address.addressLine2}, ${state.address.city}, ${state.address.state} - ${state.address.pinCode}",
-                                  style: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .medium20!
-                                      .copyWith(
-                                          fontSize: 14,
-                                          color: const Color(0xffACAEC3)),
-                                ),
-                                15.hGap,
-                              ],
-                            );
-                          } else {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "Shipping Address",
-                                      style: themeData
-                                          .extension<TextStyleThemeExtension>()!
-                                          .semiBold18!,
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        context
-                                            .push(Routes.addressLandingScreen);
-                                      },
-                                      child: Text(
-                                        "Add",
-                                        style: themeData
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .medium20!
-                                            .copyWith(
-                                                fontSize: 15,
-                                                decoration:
-                                                    TextDecoration.underline),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                10.hGap,
-                                Text(
-                                  "No address added.",
-                                  style: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .medium20!
-                                      .copyWith(
-                                          fontSize: 14,
-                                          color: const Color(0xffACAEC3)),
-                                ),
-                                15.hGap,
-                              ],
-                            );
-                          }
-                        },
+                    // SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.0),
+                      child: ShippingAddress(
+                        redeemText: 'Redeem 50 Mudras',
                       ),
                     ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextWidget(
-                            textContent: 'Pricing details',
-                            tStyle: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .semiBold18!),
-                        12.hGap,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            TextWidget(
-                                textContent: 'Shipping charge',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .regular12!),
-                            TextWidget(
-                                textContent: 'Free',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .regular12!
-                                    .copyWith(color: themeData.primaryColor)),
-                          ],
+                    const Padding(
+                      padding: EdgeInsets.only(left: 12.0),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Bill Summary(2 Items)',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
+                          ),
                         ),
-                        10.hGap,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                TextWidget(
-                                    textContent: 'Amount ',
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .regular12!),
-                                TextWidget(
-                                    textContent: '(inclusive of taxes)',
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .regular12Grey!),
-                              ],
-                            ),
-                            TextWidget(
-                                textContent: '₹ ${state.data.totalCartPrice}',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .regular12!),
-                          ],
-                        ),
-                        10.hGap,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            TextWidget(
-                                textContent: 'You Pay',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .bold16!),
-                            TextWidget(
-                                textContent: '₹ ${state.data.totalCartPrice}',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .bold16!),
-                          ],
-                        ),
-                        100.hGap,
-                      ],
-                    )
+                      ),
+                    ),
+                    SizedBox(height: 12),
+                    // ListView.builder(
+                    //   shrinkWrap: true,
+                    //   physics: const NeverScrollableScrollPhysics(),
+                    //   itemCount: items.length,
+                    //   itemBuilder: (context, index) {
+                    //     String itemAmount = items[index]['itemAmount'] ?? '';
+                    //     // Check if the amount is negative
+                    //     bool isNegative = itemAmount.contains('-');
+                    //
+                    //     return BillSummaryWidget(
+                    //       itemName: items[index]['itemName'] ?? '',
+                    //       itemAmount: itemAmount,
+                    //       itemAmountColor: isNegative
+                    //           ? Colors.red
+                    //           : Colors
+                    //               .black, // Apply red color for negative amounts
+                    //     );
+                    //   },
+                    // ),
                   ],
                 ),
               ),

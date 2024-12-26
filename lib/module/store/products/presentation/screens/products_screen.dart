@@ -1,6 +1,5 @@
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/module/store/favourite/domain/repositories/favourite_api_impl.dart';
@@ -50,9 +49,8 @@ class _ProductsScreenState extends State<ProductsScreen>
   @override
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
-    return BlocProvider(
-      create: (BuildContext context) =>
-          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+    return BlocProvider.value(
+      value: BlocProvider.of<CartBloc>(widget.args.context!),
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: widget.args.name,
@@ -84,6 +82,8 @@ class _ProductsScreenState extends State<ProductsScreen>
             BlocProvider(
                 create: (BuildContext context) =>
                     FavouriteBloc(favouriteApi: FavouriteApiImpl())),
+            BlocProvider.value(
+                value: BlocProvider.of<CartBloc>(widget.args.context)),
           ],
           child: Column(
             children: [

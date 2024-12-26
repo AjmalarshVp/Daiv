@@ -45,11 +45,6 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
             icon: SvgIcons.searchIcon,
           ),
           20.wGap,
-          CustomSvgIcons(
-            onTap: () {},
-            icon: SvgIcons.favIcon,
-          ),
-          20.wGap,
           const CartIcon(),
           20.wGap,
         ]),

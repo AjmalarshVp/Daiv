@@ -1,19 +1,14 @@
 import 'package:daiv/module/store_module/presentation/screen/review_list_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/review_list_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
-import '../../../../utils/constants/routes_name.dart';
+import '../../../store/review/presentation/widget/review_widget.dart';
 import '../widget/product_description_widget.dart';
 import '../widget/product_detail_widget.dart';
 import '../widget/product_specefication_widget.dart';
-import '../widget/review_widget.dart';
 import '../widget/similar_product_widget.dart';
 import 'arguments/product_details_args.dart';
 
@@ -30,15 +25,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   String? selectedCategory;
   @override
   Widget build(BuildContext context) {
-
     final List<String> imageUrls = [
       'https://asset.gecdesigns.com/img/wallpapers/cute-lord-ganesha-vector-illustration-lord-ganpati-images-happy-ganesh-chaturthi-sr05092407-cover.webp',
       'https://via.placeholder.com/343x258.png?text=Image+2',
       'https://via.placeholder.com/343x258.png?text=Image+3',
       'https://via.placeholder.com/343x258.png?text=Image+3',
     ];
-
-
 
     final List<Map<String, String>> productDetails = [
       {'brand': 'Units', 'description': '1.00 count'},
@@ -58,8 +50,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     ];
 
     final List<Map<String, dynamic>> reviews = [
-      {'reviewerName': 'Manoj Sharma', 'date': '11/10/2024', 'reviewText': 'The Puja Kit is really nice and affordable. They also sent which has all the steps of Ganesh Pooja', 'rating': 4,'image':'https://via.placeholder.com/343x258.png?text=Image+3',},
-      {'reviewerName': 'Nishita Priya', 'date': '12/07/2024', 'reviewText': 'The Puja Kit is really nice and affordable. They also sent which has all the steps of Ganesh Pooja', 'rating': 3,'image':'',},
+      {
+        'reviewerName': 'Manoj Sharma',
+        'date': '11/10/2024',
+        'reviewText':
+            'The Puja Kit is really nice and affordable. They also sent which has all the steps of Ganesh Pooja',
+        'rating': 4,
+        'image': 'https://via.placeholder.com/343x258.png?text=Image+3',
+      },
+      {
+        'reviewerName': 'Nishita Priya',
+        'date': '12/07/2024',
+        'reviewText':
+            'The Puja Kit is really nice and affordable. They also sent which has all the steps of Ganesh Pooja',
+        'rating': 3,
+        'image': '',
+      },
     ];
     final List<Map<String, dynamic>> products = [
       {
@@ -67,15 +73,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         'rating': 5,
         'price': '₹800',
         'image': AssetsPath.product,
-        'productRating':'4.9 ratings'
-
+        'productRating': '4.9 ratings'
       },
       {
         'name': 'Festive Rangoli',
         'rating': 5,
         'price': '₹800',
         'image': AssetsPath.kit,
-        'productRating':'4.9 ratings',
+        'productRating': '4.9 ratings',
       },
     ];
 
@@ -98,10 +103,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   offer: widget.args.offer,
                   price: widget.args.price,
                   imagePath: widget.args.imagePath,
-                  rating:4,
+                  rating: 4,
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 2.0, bottom: 2.0),
+                  padding: const EdgeInsets.only(
+                      left: 16.0, right: 16.0, top: 2.0, bottom: 2.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -136,7 +142,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height:8),
+                SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -155,15 +161,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         itemCount: productSpecefication.length,
                         itemBuilder: (context, index) {
                           return ProductSpeceficationWidget(
-                            information: productSpecefication[index]['information']!,
-                            specification: productSpecefication[index]['specification']!,
+                            information: productSpecefication[index]
+                                ['information']!,
+                            specification: productSpecefication[index]
+                                ['specification']!,
                           );
                         },
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height:8),
+                SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -189,7 +197,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 reviewText: reviews[index]['reviewText']!,
                                 rating: reviews[index]['rating']!,
                                 reviewDate: reviews[index]['date']!,
-                                revieweimage: reviews[index]['image']!,
+                                profilePic: reviews[index]['image']!,
                               ),
                               const SizedBox(height: 16),
                             ],
@@ -199,8 +207,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () {
-                          },
+                          onPressed: () {},
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.zero,
                             minimumSize: const Size(0, 0),
@@ -211,7 +218,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) =>  ReviewScreen(), // Use the widget directly
+                                  builder: (context) =>
+                                      ReviewScreen(), // Use the widget directly
                                 ),
                               );
                             },
@@ -227,13 +235,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                       const Text(
+                      const Text(
                         'Similar Products',
                         style: TextStyle(
-                          fontSize: 24,
-                          color: Colors.black,
-                            fontWeight: FontWeight.bold
-                        ),
+                            fontSize: 24,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
                         height: 100,
@@ -248,7 +255,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 rating: products[index]['rating']!,
                                 productPrize: products[index]['price']!,
                                 image: products[index]['image']!,
-                                productRating: products[index]['productRating']!,
+                                productRating: products[index]
+                                    ['productRating']!,
                               ),
                             );
                           },
@@ -258,13 +266,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                           Text(
+                          Text(
                             widget.args.amount,
                             style: const TextStyle(
                                 fontSize: 24,
                                 color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
+                                fontWeight: FontWeight.bold),
                           ),
                           SizedBox(width: 12),
                           Expanded(

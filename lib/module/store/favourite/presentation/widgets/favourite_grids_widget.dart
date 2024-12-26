@@ -1,198 +1,182 @@
-import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/store/favourite/presentation/bloc/favourite_bloc.dart';
+import 'package:daiv/module/store/favourite/data/model/favourite_model.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
-import 'package:daiv/module/store/products/data/model/products_model.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class FavouriteGridsWidget extends StatelessWidget {
   const FavouriteGridsWidget(
       {super.key, required this.data, this.isScrollable = false});
-  final ProductListModel data;
+  final FavouriteModel data;
   final bool isScrollable;
 
   @override
   Widget build(BuildContext context) {
-    final themeData = Theme.of(context);
-    return GridView.builder(
-        physics: (isScrollable) ? null : const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: 0.75,
-        ),
-        itemCount: data.response.length,
-        itemBuilder: (_, index) {
-          ProductOverview product = data.response[index];
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 15.w),
+      child: GridView.builder(
+          physics: (isScrollable) ? null : const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 0.09,
+          ),
+          itemCount: data.products.length,
+          itemBuilder: (_, index) {
+            FavProductOverview product = data.products[index];
 
-          bool showOff = product.sellingPrice == product.mrp;
+            bool showOff = product.sellingPrice < product.mrp;
 
-          String off =
-              (((product.mrp - product.sellingPrice) * 100) / product.mrp)
-                  .toStringAsFixed(2);
+            String off =
+                (((product.mrp - product.sellingPrice) * 100) / product.mrp)
+                    .ceil()
+                    .toString();
 
-          return GestureDetector(
-              onTap: () => context.push(Routes.productDetailsScreen,
-                  extra: ProductDetailsScreenArgs(
-                      productId: product.productId, context: context)),
-              child: Column(
-                children: [
-                  Container(
-                    height: 157.h,
-                    width: 163.w,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.w, vertical: 13.h),
-                          child: Image.network(
-                            product.imageUrl,
-                            errorBuilder: (ctx, _, __) {
-                              return const SizedBox();
-                            },
-                            loadingBuilder: (ctx, child, loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-                              return const SizedBox();
-                            },
-                          ),
-                        ),
-                        Positioned(
-                          left: 8.w,
-                          bottom: 8.h,
-                          child: Visibility(
-                            visible: product.rating != '0',
-                            child: Container(
-                              width: 45.w,
-                              height: 20.h,
-                              decoration: BoxDecoration(
-                                color: themeData.cardColor.withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(10),
+            return Column(
+              children: [
+                Stack(
+                  children: [
+                    GradientBorderContainer(
+                      child: Container(
+                        height: 245.h,
+                        width: 162.w,
+                        padding: const EdgeInsets.all(12.0),
+                        child: GestureDetector(
+                          onTap: () => context.push(Routes.productDetailsScreen,
+                              extra: ProductDetailsScreenArgs(
+                                  productId: product.productId,
+                                  context: context)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                height: 130.h,
+                                width: 138.w,
+                                child: Image.network(
+                                  product.image1,
+                                  errorBuilder: (context, _, __) {
+                                    return const SizedBox();
+                                  },
+                                  loadingBuilder: (context, child, __) {
+                                    return SizedBox(
+                                      child: child,
+                                    );
+                                  },
+                                ),
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                              12.hGap,
+                              Text(
+                                product.productName,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                              ),
+                              Row(
                                 children: [
                                   SvgPicture.asset(
                                     SvgIcons.starIcon,
-                                    height: 13.h,
-                                    width: 13.w,
+                                    height: 16,
+                                    width: 16,
+                                    fit: BoxFit.cover,
                                   ),
-                                  4.wGap,
-                                  TextWidget(
-                                    textContent: product.rating.toString(),
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .medium11!
-                                        .copyWith(
-                                          fontFamily:
-                                              GoogleFonts.inter().fontFamily,
-                                        ),
-                                  )
+                                  Text(
+                                    "  ${product.rating} ",
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xffACAEC3),
+                                    ),
+                                  ),
+                                  Text(
+                                    "(${product.ratingCount}) Ratings",
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xffACAEC3),
+                                    ),
+                                  ),
                                 ],
                               ),
-                            ),
+                              4.hGap,
+                              Row(
+                                children: [
+                                  Text(
+                                    "₹${product.sellingPrice}",
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                  if (showOff) ...[
+                                    4.wGap,
+                                    Text(
+                                      "₹${product.mrp}",
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color(0xff8D8E9F),
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                    ),
+                                    2.5.wGap,
+                                    Text(
+                                      "$off% OFF",
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFCD9738),
+                                      ),
+                                    ),
+                                  ]
+                                ],
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  8.hGap,
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: 126.w,
-                              child: TextWidget(
-                                textContent: product.productName,
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .regular14!,
-                                maxLines: 2,
-                                overFlow: TextOverflow.ellipsis,
-                                tAlign: TextAlign.start,
-                              ),
-                            ),
-                            1.hGap,
-                            Row(
-                              children: [
-                                TextWidget(
-                                  textContent: '₹${product.sellingPrice}',
-                                  tStyle: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .semiBold14!,
-                                ),
-                                4.wGap,
-                                if (showOff)
-                                  TextWidget(
-                                    textContent: '₹${product.mrp}',
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .regular12Grey!
-                                        .copyWith(
-                                            fontFamily:
-                                                GoogleFonts.inter().fontFamily,
-                                            decoration:
-                                                TextDecoration.lineThrough,
-                                            decorationColor: themeData
-                                                .extension<CustomColors>()!
-                                                .grayColors
-                                                .secondColor),
-                                  ),
-                              ],
-                            ),
-                            1.hGap,
-                            if (showOff)
-                              TextWidget(
-                                textContent: '$off% OFF',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .medium16PrimaryColor!
-                                    .copyWith(fontSize: 11),
-                              ),
-                          ],
+                    Positioned(
+                      top: 20,
+                      right: 10,
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: SvgPicture.asset(
+                          SvgIcons.favIcon,
+                          height: 20,
+                          width: 20,
                         ),
-                        CustomSvgIcons(
-                          onTap: () {
-                            BlocProvider.of<FavouriteBloc>(context)
-                                .add(DeleteFavourite(
-                              productId: product.productId,
-                              getFavourite: true,
-                            ));
-                          },
-                          icon: product.favourite
-                              ? SvgIcons.favFilledIcon
-                              : SvgIcons.favIcon,
-                          color: themeData
-                              .extension<CustomColors>()!
-                              .greenColors
-                              .secondColor,
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
-              ));
-        });
+                  ],
+                ),
+                20.hGap,
+                CommonElevatedButton(
+                  label: 'Add to Bag',
+                  width: double.infinity,
+                  height: 40.h,
+                  onPressed: () {
+                    // Add your cart functionality here
+                  },
+                ),
+              ],
+            );
+          }),
+    );
   }
 }

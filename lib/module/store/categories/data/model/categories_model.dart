@@ -40,7 +40,7 @@ class Category {
 
   factory Category.fromJson(Map<String, dynamic> json) => Category(
         categoryId: json["categoryId"],
-        icon: json["icon"],
+        icon: json["icon"] ?? "",
         categoryName: json["categoryName"],
       );
 }

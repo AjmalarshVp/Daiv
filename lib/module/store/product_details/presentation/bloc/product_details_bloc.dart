@@ -22,30 +22,16 @@ class ProductDetailsBloc
     try {
       response = await productDetailsApi.getProductDetails(event.productId);
 
-      int selectedVariantId = -1;
-      num price;
-      num discountedPrice;
-      num discount;
-      bool showOff;
-      String off;
-      List<String> images;
-
-      images = response.imagesUrl;
-      price = response.sellingPrice;
-      discount = response.mrp - response.sellingPrice;
-      discountedPrice = price - discount;
-      showOff = discount != 0.0;
-      off = ((discount * 100) / price).toStringAsFixed(2);
+      List<String> images = response.imagesUrl;
+      num discount = response.mrp - response.sellingPrice;
+      bool showOff = discount != 0.0;
+      String off =
+          (((response.mrp - response.sellingPrice) * 100) / response.mrp)
+              .ceil()
+              .toString();
 
       emit(ProductDetails(
-          details: response,
-          selectedVariantId: selectedVariantId,
-          price: price,
-          discount: discount,
-          discountedPrice: discountedPrice,
-          showOff: showOff,
-          off: off,
-          images: images));
+          details: response, showOff: showOff, off: off, images: images));
     } on NetworkResponseModel catch (e) {
       emit(ProductDetailsError(errorMessage: e.message));
     }

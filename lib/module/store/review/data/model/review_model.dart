@@ -1,6 +1,6 @@
 class ReviewModel {
   final List<ReviewAndFeedback> reviewAndFeedbacks;
-  final num? rating;
+  final num rating;
   final int feedbacksCount;
   final int pageNumber;
   final int pageSize;
@@ -22,7 +22,7 @@ class ReviewModel {
   factory ReviewModel.fromJson(Map<String, dynamic> json) => ReviewModel(
         reviewAndFeedbacks: List<ReviewAndFeedback>.from(
             json["feedbacks"].map((x) => ReviewAndFeedback.fromJson(x))),
-        rating: json["rating"],
+        rating: json["rating"] ?? 0,
         feedbacksCount: json["feedbacksCount"],
         pageNumber: json["pageNumber"],
         pageSize: json["pageSize"],
@@ -36,22 +36,22 @@ class ReviewAndFeedback {
   final String name;
   final String? profilePicUrl;
   final int rating;
-  final List<String> images;
   final String comments;
+  final String date;
 
   ReviewAndFeedback({
     required this.name,
     required this.profilePicUrl,
     required this.rating,
-    required this.images,
     required this.comments,
+    required this.date,
   });
   factory ReviewAndFeedback.fromJson(Map<String, dynamic> json) =>
       ReviewAndFeedback(
         name: json["name"] ?? '',
         profilePicUrl: json["profilePicUrl"],
         rating: json["rating"],
-        images: List<String>.from(json["images"].map((x) => x)),
         comments: json["comments"],
+        date: json["date"] ?? '',
       );
 }

@@ -59,8 +59,8 @@ class ProductDetailsModel {
         gst: json["gst"],
         gstUnit: json["gstUnit"],
         shippingCost: json["shippingCost"],
-        inStock: json["inStock"],
+        inStock: true,
         isFavourite: json["isFavourite"],
-        rating: json["rating"] ?? 0,
+        rating: 3.6,
       );
 }

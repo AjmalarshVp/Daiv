@@ -1,7 +1,9 @@
+import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/categories/data/model/categories_model.dart';
 import 'package:daiv/module/store/categories/domain/repositories/category_api_impl.dart';
 import 'package:daiv/module/store/categories/presentation/bloc/category/category_bloc.dart';
 import 'package:daiv/module/store/categories/presentation/bloc/sub_category/sub_category_bloc.dart';
+import 'package:daiv/module/store/categories/presentation/screens/arguments/more_categories_screen.dart';
 import 'package:daiv/module/store/categories/presentation/widget/category_list_widget.dart';
 import 'package:daiv/module/store/categories/presentation/widget/more_categories_widget.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
@@ -14,7 +16,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MoreCategoriesScreen extends StatefulWidget {
-  const MoreCategoriesScreen({super.key});
+  const MoreCategoriesScreen({super.key, required this.args});
+
+  final MoreCategoriesScreenArgs args;
 
   @override
   MoreCategoriesScreenState createState() => MoreCategoriesScreenState();
@@ -36,6 +40,8 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
           BlocProvider(
               create: (BuildContext context) =>
                   SubCategoryBloc(categoryApi: CategoryApiImpl())),
+          BlocProvider.value(
+              value: BlocProvider.of<CartBloc>(widget.args.context)),
         ],
         child:
             BlocBuilder<CategoryBloc, CategoryState>(builder: (context, state) {
@@ -118,7 +124,8 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                             subCategoryId: state.data
                                                 .content[index].subCategoryId,
                                             name: state.data.content[index]
-                                                .subCategoryName));
+                                                .subCategoryName,
+                                            context: widget.args.context));
                                   },
                                   child: CategoriesList(
                                     selectedCategory: state
