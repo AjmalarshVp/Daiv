@@ -100,7 +100,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             padding: EdgeInsets.only(right: 0.w),
                             textStyle: theme
                                 .extension<TextStyleThemeExtension>()!
-                                .bold16!
+                                .semiBold16!
                                 .copyWith(
                                   color: const Color(0xff020101),
                                 ),
@@ -162,7 +162,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             style: const TextStyle(
                               color: Colors.black,
                               fontSize: 14,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: FontWeight.w600,
                               letterSpacing: 4,
                             ),
                             inputFormatters: [
