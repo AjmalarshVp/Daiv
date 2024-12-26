@@ -21,7 +21,7 @@ class StoreLandingWidget extends StatelessWidget {
       },
       child: Container(
         width: 90.w,
-        height: 118.h,
+        height: 80.h,
         decoration: BoxDecoration(
           color: const Color(0xFFE6E6E6),
           borderRadius: BorderRadius.circular(8),
@@ -30,29 +30,29 @@ class StoreLandingWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            8.5.hGap,
+            9.hGap,
             Image.asset(
               imagePath,
-              width: 45,
-              height: 45,
+              width: 30.w,
+              height: 30.w,
               fit: BoxFit.contain,
             ),
             5.hGap,
             SizedBox(
-              width: 90.w,
+              width: 86.w,
               child: Text(
                 categoryText,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 12,
                   color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
                 // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
-                maxLines: 2,
+                maxLines: 1,
               ),
             ),
-            8.5.hGap,
+            9.hGap,
           ],
         ),
       ),

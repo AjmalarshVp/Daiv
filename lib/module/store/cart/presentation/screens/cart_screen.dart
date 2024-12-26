@@ -7,6 +7,7 @@ import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_item_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -31,7 +32,7 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
-    return Scaffold(
+    return CustomScaffold(
       appBar: CustomAppBar(title: "My Cart"),
       body: BlocProvider.value(
         value: BlocProvider.of<CartBloc>(widget.args.context),

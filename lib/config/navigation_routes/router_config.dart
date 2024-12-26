@@ -105,9 +105,13 @@ import 'package:daiv/module/store/address/presentation/screens/add_address_scree
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
 import 'package:daiv/module/store/categories/presentation/screens/more_categories_screen.dart';
+import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
+import 'package:daiv/module/store/favourite/presentation/screens/favourite_screen.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_and_category_screen.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_screen.dart';
+import 'package:daiv/module/store/sort_and_filter/presentation/screens/arguments/sort_filter_screen_args.dart';
+import 'package:daiv/module/store/sort_and_filter/presentation/screens/sort_filter_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
@@ -565,13 +569,25 @@ final router = GoRouter(
     GoRoute(
       path: Routes.productsScreen,
       builder: (context, state) => ProductsScreen(
-        args: state as ProductsScreenArgs,
+        args: state.extra as ProductsScreenArgs,
       ),
     ),
     GoRoute(
       path: Routes.cartScreen,
       builder: (context, state) => CartScreen(
-        args: state as CartScreenArgs,
+        args: state.extra as CartScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.eCommFavouriteScreen,
+      builder: (context, state) => FavouriteScreen(
+        args: state.extra as FavouriteScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.productSortFilterScreen,
+      builder: (context, state) => SortFilterScreen(
+        args: state.extra as SortFilterScreenArgs,
       ),
     ),
   ],

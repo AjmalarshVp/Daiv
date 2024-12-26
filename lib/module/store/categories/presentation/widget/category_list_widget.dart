@@ -39,6 +39,19 @@ class CategoriesListState extends State<CategoriesList> {
                 height: 32,
                 width: 32,
                 fit: BoxFit.contain,
+                errorBuilder: (context, _, __) {
+                  return const SizedBox(
+                    width: 32,
+                    height: 32,
+                  );
+                },
+                loadingBuilder: (context, child, __) {
+                  return SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: child,
+                  );
+                },
               ),
               const SizedBox(height: 8),
               Flexible(

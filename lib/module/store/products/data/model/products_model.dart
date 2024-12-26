@@ -33,7 +33,7 @@ class ProductOverview {
   final String imageUrl;
   final num mrp;
   final num sellingPrice;
-  final int rating;
+  final num rating;
   final int ratingCount;
   final bool inStock;
   final bool favourite;

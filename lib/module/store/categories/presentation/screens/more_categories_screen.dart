@@ -50,90 +50,93 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
             }
 
             return SafeArea(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: content.length,
-                      itemBuilder: (context, index) {
-                        return ValueListenableBuilder<int>(
-                            valueListenable: selectedCategory,
-                            builder: (buildContext, value, child) {
-                              return GestureDetector(
-                                onTap: () {
-                                  selectedCategory.value =
-                                      content[index].categoryId;
+              child: Padding(
+                padding: EdgeInsets.only(top: 20.h),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: content.length,
+                        itemBuilder: (context, index) {
+                          return ValueListenableBuilder<int>(
+                              valueListenable: selectedCategory,
+                              builder: (buildContext, value, child) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    selectedCategory.value =
+                                        content[index].categoryId;
 
-                                  BlocProvider.of<SubCategoryBloc>(context).add(
-                                      GetSubCategories(
-                                          categoryId:
-                                              content[index].categoryId));
-                                },
-                                child: MoreCategoryPage(
-                                  imagePath: content[index].icon,
-                                  text: content[index].categoryName,
-                                  isSelected: selectedCategory.value ==
-                                      content[index]
-                                          .categoryId, // Update selection
-                                ),
-                              );
-                            });
-                      },
+                                    BlocProvider.of<SubCategoryBloc>(context)
+                                        .add(GetSubCategories(
+                                            categoryId:
+                                                content[index].categoryId));
+                                  },
+                                  child: MoreCategoryPage(
+                                    imagePath: content[index].icon,
+                                    text: content[index].categoryName,
+                                    isSelected: selectedCategory.value ==
+                                        content[index]
+                                            .categoryId, // Update selection
+                                  ),
+                                );
+                              });
+                        },
+                      ),
                     ),
-                  ),
-                  Container(
-                    color: const Color(0xFFCFCFCF),
-                    height: double.infinity,
-                    width: 1,
-                  ),
-                  16.wGap,
-                  Expanded(
-                    flex: 2,
-                    child: BlocBuilder<SubCategoryBloc, SubCategoryState>(
-                        builder: (context, state) {
-                      if (state is SubCategories) {
-                        return Container(
-                          alignment: Alignment.topLeft,
-                          child: GridView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                              childAspectRatio: 1,
+                    Container(
+                      color: const Color(0xFFCFCFCF),
+                      height: double.infinity,
+                      width: 1,
+                    ),
+                    16.wGap,
+                    Expanded(
+                      flex: 2,
+                      child: BlocBuilder<SubCategoryBloc, SubCategoryState>(
+                          builder: (context, state) {
+                        if (state is SubCategories) {
+                          return Container(
+                            alignment: Alignment.topLeft,
+                            child: GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                mainAxisSpacing: 10,
+                                crossAxisSpacing: 10,
+                                childAspectRatio: 1,
+                              ),
+                              itemCount: state.data.content.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    context.push(Routes.productsScreen,
+                                        extra: ProductsScreenArgs(
+                                            subCategoryId: state.data
+                                                .content[index].subCategoryId,
+                                            name: state.data.content[index]
+                                                .subCategoryName));
+                                  },
+                                  child: CategoriesList(
+                                    selectedCategory: state
+                                        .data.content[index].subCategoryName,
+                                    imagePath: state.data.content[index].icon,
+                                  ),
+                                );
+                              },
                             ),
-                            itemCount: state.data.content.length,
-                            itemBuilder: (context, index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  context.push(Routes.productsScreen,
-                                      extra: ProductsScreenArgs(
-                                          subCategoryId: state.data
-                                              .content[index].subCategoryId,
-                                          name: state.data.content[index]
-                                              .subCategoryName));
-                                },
-                                child: CategoriesList(
-                                  selectedCategory:
-                                      state.data.content[index].subCategoryName,
-                                  imagePath: state.data.content[index].icon,
-                                ),
-                              );
-                            },
-                          ),
-                        );
-                      } else {
-                        return Container();
-                      }
-                    }),
-                  ),
-                  16.wGap,
-                ],
+                          );
+                        } else {
+                          return Container();
+                        }
+                      }),
+                    ),
+                    16.wGap,
+                  ],
+                ),
               ),
             );
           }

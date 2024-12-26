@@ -42,6 +42,19 @@ class MoreCategoryPageState extends State<MoreCategoryPage> {
             widget.imagePath,
             width: 32,
             height: 32,
+            errorBuilder: (context, _, __) {
+              return const SizedBox(
+                width: 32,
+                height: 32,
+              );
+            },
+            loadingBuilder: (context, child, __) {
+              return SizedBox(
+                width: 32,
+                height: 32,
+                child: child,
+              );
+            },
           ),
           10.wGap,
           Expanded(

@@ -36,7 +36,6 @@ class _SortFilterScreenState extends State<SortFilterScreen> {
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
     final keys = [
-      "Sort By",
       "Price",
       "Discounts",
     ];
@@ -48,84 +47,86 @@ class _SortFilterScreenState extends State<SortFilterScreen> {
       body: BlocProvider.value(
         value: BlocProvider.of<SortAndFilterBloc>(widget.args.context)
           ..add(GetFilters()),
-        child: Container(
-          color: themeData.cardColor,
-          child: Row(
-            children: [
-              SizedBox(
-                width: 108.w,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 24.h),
-                  child: Column(
-                    children: List<Widget>.generate(
-                      keys.length,
-                      (index) => GestureDetector(
-                        onTap: () {
-                          selectedIndex.value = index;
-                        },
-                        child: ValueListenableBuilder<int>(
-                            valueListenable: selectedIndex,
-                            builder: (context, value, _) {
-                              return Container(
-                                width: 108.w,
-                                height: 52.h,
-                                padding: EdgeInsets.only(left: 16.w),
-                                alignment: Alignment.centerLeft,
-                                decoration: BoxDecoration(
-                                  color: (value == index)
-                                      ? themeData.primaryColor
-                                      : themeData.dividerTheme.color,
-                                  border: Border(
-                                    top: BorderSide(
-                                      color:
-                                          themeData.cardColor, // Border color
-                                      width: 3.0, // Border width
+        child: SafeArea(
+          child: Container(
+            color: themeData.cardColor,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 108.w,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 24.h),
+                    child: Column(
+                      children: List<Widget>.generate(
+                        keys.length,
+                        (index) => GestureDetector(
+                          onTap: () {
+                            selectedIndex.value = index;
+                          },
+                          child: ValueListenableBuilder<int>(
+                              valueListenable: selectedIndex,
+                              builder: (context, value, _) {
+                                return Container(
+                                  width: 108.w,
+                                  height: 52.h,
+                                  padding: EdgeInsets.only(left: 16.w),
+                                  alignment: Alignment.centerLeft,
+                                  decoration: BoxDecoration(
+                                    color: (value == index)
+                                        ? themeData.primaryColor
+                                        : themeData.dividerTheme.color,
+                                    border: Border(
+                                      top: BorderSide(
+                                        color:
+                                            themeData.cardColor, // Border color
+                                        width: 3.0, // Border width
+                                      ),
                                     ),
                                   ),
-                                ),
-                                child: TextWidget(
-                                    textContent: keys[index],
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .regular14!),
-                              );
-                            }),
+                                  child: TextWidget(
+                                      textContent: keys[index],
+                                      tStyle: themeData
+                                          .extension<TextStyleThemeExtension>()!
+                                          .regular14!),
+                                );
+                              }),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              VerticalDivider(
-                color: themeData.dividerTheme.color,
-                width: 1.w,
-              ),
-              BlocBuilder<SortAndFilterBloc, SortAndFilterState>(
-                  builder: (context, state) {
-                if (state is Filters) {
-                  selectedSortBy.value = state.selectedSortBy;
-                  selectedMin.value = state.selectedMin;
-                  selectedMax.value = state.selectedMax;
-                  selectedDiscount.value = state.selectedDiscount;
-                }
+                VerticalDivider(
+                  color: themeData.dividerTheme.color,
+                  width: 1.w,
+                ),
+                BlocBuilder<SortAndFilterBloc, SortAndFilterState>(
+                    builder: (context, state) {
+                  if (state is Filters) {
+                    selectedSortBy.value = state.selectedSortBy;
+                    selectedMin.value = state.selectedMin;
+                    selectedMax.value = state.selectedMax;
+                    selectedDiscount.value = state.selectedDiscount;
+                  }
 
-                return Container(
-                  width: 265.w,
-                  padding: EdgeInsets.only(top: 24.h, left: 10.w),
-                  child: ValueListenableBuilder<int>(
-                      valueListenable: selectedIndex,
-                      builder: (context, value, _) {
-                        return [
-                          SortByWidget(selectedSortBy: selectedSortBy),
-                          PriceRangeWidget(
-                            selectedMax: selectedMax,
-                            selectedMin: selectedMin,
-                          ),
-                          DiscountWidget(selectedDiscount: selectedDiscount)
-                        ][selectedIndex.value];
-                      }),
-                );
-              })
-            ],
+                  return Container(
+                    width: 265.w,
+                    padding: EdgeInsets.only(top: 24.h, left: 10.w),
+                    child: ValueListenableBuilder<int>(
+                        valueListenable: selectedIndex,
+                        builder: (context, value, _) {
+                          return [
+                            SortByWidget(selectedSortBy: selectedSortBy),
+                            PriceRangeWidget(
+                              selectedMax: selectedMax,
+                              selectedMin: selectedMin,
+                            ),
+                            DiscountWidget(selectedDiscount: selectedDiscount)
+                          ][selectedIndex.value];
+                        }),
+                  );
+                })
+              ],
+            ),
           ),
         ),
       ),

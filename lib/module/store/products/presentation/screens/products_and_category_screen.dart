@@ -26,6 +26,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ProductsAndCategoryScreen extends StatefulWidget {
   const ProductsAndCategoryScreen({super.key});
@@ -93,7 +94,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
           child: SafeArea(
             child: Column(
               children: [
-                30.hGap,
+                20.hGap,
                 BlocBuilder<CategoryBloc, CategoryState>(
                     builder: (context, state) {
                   if (state is Categories) {
@@ -171,55 +172,106 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                     builder: (context, state) {
                   if (state is Products) {
                     return Container(
-                      height: 84.h,
-                      color: themeData
-                          .extension<CustomColors>()!
-                          .blackColor
-                          .secondColor,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 18.h),
-                      child: GestureDetector(
-                        onTap: () {
-                          context.push(Routes.productSortFilterScreen,
-                              extra: SortFilterScreenArgs(
-                                  subCategoryId: selectedCategory.value,
-                                  context: context));
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: themeData
-                                .extension<CustomColors>()!
-                                .blackColor
-                                .thirdColor,
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(16),
+                      margin: const EdgeInsets.only(top: 1),
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(15.0),
+                            topRight: Radius.circular(15.0)),
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.shade300,
+                            blurRadius: 2.0,
+                            spreadRadius: 0.0,
+                            offset: const Offset(0.0, 0.0),
+                          )
+                        ],
+                      ),
+                      child: Container(
+                        height: 84.h,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: themeData
+                              .extension<CustomColors>()!
+                              .blackColor
+                              .secondColor,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            GestureDetector(
+                              onTap: () {},
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CustomSvgIcons(icon: SvgIcons.sortingIcon),
+                                  5.wGap,
+                                  TextWidget(
+                                      textContent: "Sort",
+                                      tStyle: TextStyle(
+                                          fontFamily:
+                                              GoogleFonts.manrope().fontFamily,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w600,
+                                          color: const Color(0xffAE6F29))),
+                                  BlocBuilder<SortAndFilterBloc,
+                                          SortAndFilterState>(
+                                      builder: (context, state) {
+                                    if (state is Filters && state.count > 0) {
+                                      return TextWidget(
+                                          textContent: ' (${state.count})',
+                                          tStyle: themeData
+                                              .extension<
+                                                  TextStyleThemeExtension>()!
+                                              .medium18!);
+                                    }
+                                    return const SizedBox();
+                                  }),
+                                ],
+                              ),
                             ),
-                            border: Border.all(color: themeData.disabledColor),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              CustomSvgIcons(icon: SvgIcons.filterIcon),
-                              2.wGap,
-                              TextWidget(
-                                  textContent: "Sort and Filter",
-                                  tStyle: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .medium18!),
-                              BlocBuilder<SortAndFilterBloc,
-                                      SortAndFilterState>(
-                                  builder: (context, state) {
-                                if (state is Filters && state.count > 0) {
-                                  return TextWidget(
-                                      textContent: ' (${state.count})',
-                                      tStyle: themeData
-                                          .extension<TextStyleThemeExtension>()!
-                                          .medium18!);
-                                }
-                                return const SizedBox();
-                              }),
-                            ],
-                          ),
+                            Container(
+                              height: 36,
+                              width: 1,
+                              color: const Color(0xffE6E6E6),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                context.push(Routes.productSortFilterScreen,
+                                    extra: SortFilterScreenArgs(
+                                        subCategoryId: selectedCategory.value,
+                                        context: context));
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CustomSvgIcons(icon: SvgIcons.filterIcon),
+                                  5.wGap,
+                                  TextWidget(
+                                      textContent: "Filter",
+                                      tStyle: TextStyle(
+                                          fontFamily:
+                                              GoogleFonts.manrope().fontFamily,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w600,
+                                          color: const Color(0xffAE6F29))),
+                                  BlocBuilder<SortAndFilterBloc,
+                                          SortAndFilterState>(
+                                      builder: (context, state) {
+                                    if (state is Filters && state.count > 0) {
+                                      return TextWidget(
+                                          textContent: ' (${state.count})',
+                                          tStyle: themeData
+                                              .extension<
+                                                  TextStyleThemeExtension>()!
+                                              .medium18!);
+                                    }
+                                    return const SizedBox();
+                                  }),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     );
