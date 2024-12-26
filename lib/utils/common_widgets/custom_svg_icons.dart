@@ -236,6 +236,7 @@ class SvgIcons {
   static String likeIcon = "assets/svg/Icon_set.svg";
 
   static String whitethreedots = "assets/svg/whitethreedots.svg";
+  static String notificationdot = 'assets/svg/notificationdot.svg';
 
   static String forward_arow = "assets/svg/forward_icon.svg";
 }

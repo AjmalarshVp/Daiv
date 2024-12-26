@@ -133,7 +133,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  PujariLandingScreen(),
+      builder: (context, state) =>  SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
