@@ -17,6 +17,7 @@ class ApiEndPoints {
   static const getAllRaisedIssue = "user/profiles/help-center/all";
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
+  static const getCalendarEvents = "calendar/get/all";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";

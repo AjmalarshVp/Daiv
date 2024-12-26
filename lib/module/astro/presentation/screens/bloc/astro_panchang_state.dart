@@ -1,6 +1,7 @@
 import '../../../data/models/astro_panchang_model.dart';
 
-abstract class AstroPanchangState {}
+abstract class AstroPanchangState {
+}
 
 class AstroPanchangLoadingState extends AstroPanchangState {}
 
