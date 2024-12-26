@@ -127,7 +127,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const OnboardingScreen(),
+      builder: (context, state) => const GameLandingPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
