@@ -77,6 +77,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   extra: FavouriteScreenArgs(context: favouriteContext));
             },
             icon: SvgIcons.favIcon,
+            color: const Color(0xff67687c),
           ),
           20.wGap,
           const CartIcon(),
@@ -116,291 +117,335 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        height: 370.h,
-                        decoration: BoxDecoration(
-                          color: themeData
-                              .extension<CustomCardTheme>()!
-                              .productCardColor,
-                          borderRadius: BorderRadius.circular(12),
+                      SizedBox(
+                        height: 258,
+                        child: PageView.builder(
+                          itemCount: details.imagesUrl.length,
+                          onPageChanged: (index) {
+                            setState(() {
+                              _currentIndex = index;
+                            });
+                          },
+                          itemBuilder: (context, index) {
+                            return Image.network(
+                              widget.imagePath,
+                              width: 343,
+                              height: 245,
+                              fit: BoxFit.contain,
+                            );
+                          },
                         ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children:
+                            List.generate(widget.imageUrls.length, (index) {
+                          return AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                            width: _currentIndex == index ? 12.0 : 8.0,
+                            height: 8.0,
+                            decoration: BoxDecoration(
+                              color: _currentIndex == index
+                                  ? Color(0xFF8C5E26)
+                                  : Colors.grey,
+                              shape: BoxShape.circle,
+                            ),
+                          );
+                        }),
+                      ),
+                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CarouselSlider(
-                              items: List<Widget>.generate(
-                                state.images.length,
-                                (index) => Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 15.h),
-                                  child: Image.network(
-                                    state.images[index],
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.productName,
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
                                   ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                              ),
-                              carouselController: _controller,
-                              options: CarouselOptions(
-                                autoPlay: true,
-                                enlargeFactor: 0.3,
-                                viewportFraction: 1,
-                                enableInfiniteScroll: false,
-                                height: 350.h,
-                                onPageChanged: (index, _) {
-                                  _sliderController.value = index;
-                                },
+                                const Spacer(),
+                                SvgPicture.asset(
+                                  SvgIcons.favIcon,
+                                  height: 24,
+                                  width: 24,
+                                ),
+                                const SizedBox(
+                                  width: 20,
+                                ),
+                                SvgPicture.asset(
+                                  SvgIcons.shareIcon,
+                                  height: 24,
+                                  width: 24,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              getProductDescription[widget.productName] ??
+                                  'No description available',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'Manrope',
+                                color: Color(0xFF67687C),
                               ),
                             ),
+                            SizedBox(height: 8),
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(
-                                state.images.length,
-                                (index) {
-                                  return ValueListenableBuilder(
-                                      valueListenable: _sliderController,
-                                      builder: (BuildContext context, value,
-                                          Widget? child) {
-                                        return Container(
-                                          width: 8.w,
-                                          height: 8.h,
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 3),
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: value == index
-                                                ? themeData.primaryColor
-                                                : themeData
-                                                    .bottomNavigationBarTheme
-                                                    .unselectedItemColor,
+                              children: [
+                                Row(
+                                  children: List.generate(5, (index) {
+                                    return SvgPicture.asset(
+                                      index < widget.rating
+                                          ? SvgIcons.starIcon
+                                          : SvgIcons.vector,
+                                      height: 12,
+                                      width: 13,
+                                    );
+                                  }),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  widget.categoryText,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 8),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.mrp,
+                                  style: const TextStyle(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  widget.price,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.black,
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  widget.offer,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFFCD9738),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 8),
+                            const Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Add Quantity',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                GestureDetector(
+                                  onTap: decrementQuantity,
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.2),
+                                          blurRadius: 4,
+                                          offset: Offset(2, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: const Center(
+                                      child: Text(
+                                        '-',
+                                        style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Container(
+                                  width: 60,
+                                  height: 40,
+                                  child: Center(
+                                    child: Text(
+                                      quantity.toString().padLeft(2, '0'),
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                GestureDetector(
+                                  onTap: incrementQuantity,
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.2),
+                                          blurRadius: 4,
+                                          offset: Offset(2, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: const Center(
+                                      child: Text(
+                                        '+',
+                                        style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Check Delivery',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 230,
+                                      child: TextFormField(
+                                        decoration: InputDecoration(
+                                          border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
                                           ),
-                                        );
-                                      });
-                                },
-                              ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide:
+                                                BorderSide(color: Colors.grey),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderSide:
+                                                BorderSide(color: Colors.grey),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      width: 70,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                Colors.white.withOpacity(0.3),
+                                            spreadRadius: 2,
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Center(
+                                        child: Text(
+                                          'Check',
+                                          style: TextStyle(
+                                            color: Color(0xFFACAEC3),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    SvgPicture.asset(
+                                      SvgIcons.box,
+                                      height: 16.0,
+                                      width: 16.0,
+                                    ),
+                                    SizedBox(width: 8),
+                                    const Text(
+                                      'Expected Delivery by 7 days',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Color(0xff67687C),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 24),
+                                const Text(
+                                  'Product Description',
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
                       ),
-                      15.hGap,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          TextWidget(
-                            textContent: details.productName,
-                            tStyle: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .semiBold18!,
-                          ),
-                          CustomSvgIcons(
-                            icon: SvgIcons.shareIcon,
-                          )
-                        ],
-                      ),
-                      5.hGap,
-                      Row(
-                        children: [
-                          TextWidget(
-                            textContent: '₹  ${state.discountedPrice}',
-                            tStyle: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .regular18!,
-                          ),
-                          4.wGap,
-                          if (state.showOff) ...[
-                            TextWidget(
-                              textContent: '₹  ${state.price}',
-                              tStyle: themeData
-                                  .extension<TextStyleThemeExtension>()!
-                                  .regularGrey14!
-                                  .copyWith(
-                                      fontFamily:
-                                          GoogleFonts.inter().fontFamily,
-                                      decoration: TextDecoration.lineThrough,
-                                      decorationColor: themeData
-                                          .extension<CustomColors>()!
-                                          .grayColors
-                                          .secondColor),
-                            ),
-                            4.wGap,
-                            TextWidget(
-                              textContent: '${state.off}% OFF',
-                              tStyle: themeData
-                                  .extension<TextStyleThemeExtension>()!
-                                  .medium16PrimaryColor!,
-                            ),
-                          ]
-                        ],
-                      ),
-                      10.hGap,
-                      TextWidget(
-                        textContent: "Product Description",
-                        tStyle: themeData
-                            .extension<TextStyleThemeExtension>()!
-                            .semiBold18!,
-                      ),
-                      12.hGap,
-                      TextWidget(
-                        textContent: details.description,
-                        tStyle: themeData
-                            .extension<TextStyleThemeExtension>()!
-                            .regular14lightGrey!
-                            .copyWith(height: 1.6),
-                        tAlign: TextAlign.start,
-                      ),
-                      25.hGap,
-                      TextWidget(
-                        textContent: "Reviews",
-                        tStyle: themeData
-                            .extension<TextStyleThemeExtension>()!
-                            .semiBold18!,
-                      ),
-                      10.hGap,
-                      Row(
-                        children: [
-                          Row(
-                            children: List.generate(5, (index) {
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 5.0),
-                                child: CustomSvgIcons(
-                                  icon: (double.parse(details.rating) > index)
-                                      ? SvgIcons.starIcon
-                                      : SvgIcons.starIcon,
-                                ),
-                              );
-                            }),
-                          ),
-                          5.wGap,
-                          TextWidget(
-                            textContent: '${details.rating} out of 5',
-                            tStyle: themeData
-                                .extension<TextStyleThemeExtension>()!
-                                .regular14!,
-                          ),
-                        ],
-                      ),
-                      5.hGap,
-                      15.hGap,
-                      BlocBuilder<ReviewBloc, ReviewState>(
-                          builder: (context, state) {
-                        if (state is Reviews &&
-                            state.data.reviewAndFeedbacks.isNotEmpty) {
-                          ReviewAndFeedback reviewAndFeedback =
-                              state.data.reviewAndFeedbacks.first;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  TextWidget(
-                                    textContent: ' (${details.feedbacksCount})',
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .bold14!,
-                                  ),
-                                ],
-                              ),
-                              5.hGap,
-                              SizedBox(
-                                height: 50.h,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        if (reviewAndFeedback.profilePicUrl !=
-                                            null) ...[
-                                          ClipOval(
-                                            child: Image.network(
-                                              reviewAndFeedback.profilePicUrl!,
-                                              width: 40,
-                                              height: 40,
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ] else ...[
-                                          Container(
-                                            height: 30.h,
-                                            width: 30.w,
-                                            decoration: const BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              image: DecorationImage(
-                                                image: AssetImage(
-                                                    AssetsPath.profileimage),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                        10.wGap,
-                                        TextWidget(
-                                          textContent: reviewAndFeedback.name,
-                                          tStyle: themeData
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .bold14!,
-                                          overFlow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                                    Column(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        Row(
-                                          children: List.generate(5, (index) {
-                                            return Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 5.0),
-                                              child: CustomSvgIcons(
-                                                icon:
-                                                    (reviewAndFeedback.rating >
-                                                            index)
-                                                        ? SvgIcons.starIcon
-                                                        : SvgIcons.starIcon,
-                                              ),
-                                            );
-                                          }),
-                                        ),
-                                        2.hGap,
-                                        TextWidget(
-                                          textContent:
-                                              '${reviewAndFeedback.rating}',
-                                          tStyle: themeData
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .semiBold12!,
-                                        )
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              5.hGap,
-                              TextWidget(
-                                textContent: reviewAndFeedback.comments,
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .regular14lightGrey!,
-                              ),
-                              15.hGap,
-                              GestureDetector(
-                                onTap: () => context.push(Routes.reviewScreen,
-                                    extra: ReviewScreenArgs(
-                                        productId: widget.args.productId)),
-                                child: TextWidget(
-                                  textContent: "View All Reviews",
-                                  tStyle: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .semiBold12Gray!
-                                      .copyWith(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                ),
-                              ),
-                            ],
-                          );
-                        }
-                        return const SizedBox();
-                      }),
-                      120.hGap,
                     ],
                   ),
                 ),
@@ -412,7 +457,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         bottomSheet: BlocBuilder<ProductDetailsBloc, ProductDetailsState>(
             builder: (context, state) {
           if (state is ProductDetails) {
-            favourite.value ??= state.details.favourite;
+            favourite.value ??= state.details.isFavourite;
             return Container(
               height: 84.h,
               padding: EdgeInsets.symmetric(horizontal: 15.h, vertical: 10.h),

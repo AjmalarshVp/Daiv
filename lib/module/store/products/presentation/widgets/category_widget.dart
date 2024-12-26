@@ -21,12 +21,15 @@ class CategoryWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         gradient: isSelected
-            ? const LinearGradient(colors: [
-                Color(0xffAE6F29),
-                Color(0xffF2CF66),
-                Color(0xffFFEAAE),
-                Color(0xffCD9738)
-              ])
+            ? const LinearGradient(
+                colors: [
+                  Color(0xffAE6F29),
+                  Color(0xffF2CF66),
+                  Color(0xffFFEAAE),
+                  Color(0xffCD9738)
+                ],
+                begin: Alignment.topLeft,
+              )
             : null,
         color: const Color(0xffE6E6E6),
       ),

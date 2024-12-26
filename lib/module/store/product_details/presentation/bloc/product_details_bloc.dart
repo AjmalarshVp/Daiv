@@ -30,9 +30,9 @@ class ProductDetailsBloc
       String off;
       List<String> images;
 
-      images = response.images;
-      price = response.price;
-      discount = response.discount;
+      images = response.imagesUrl;
+      price = response.sellingPrice;
+      discount = response.mrp - response.sellingPrice;
       discountedPrice = price - discount;
       showOff = discount != 0.0;
       off = ((discount * 100) / price).toStringAsFixed(2);

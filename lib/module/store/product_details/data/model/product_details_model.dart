@@ -2,27 +2,43 @@ class ProductDetailsModel {
   final int productId;
   final String productName;
   final String description;
-  final num price;
-  final num discount;
-  final bool favourite;
-  final int feedbacksCount;
-  final String rating;
+  final String featuresBenefits;
+  final List<String> imagesUrl;
+  final String thumbnailUrl;
+  final String videoUrl;
+  final String keywordsTags;
+  final String unit;
+  final int packUnitVolume;
+  final String packUnit;
+  final num mrp;
+  final num sellingPrice;
+  final num gst;
+  final String gstUnit;
+  final num shippingCost;
   final bool inStock;
-  final List<String> images;
-  final List<Variant> variants;
+  final bool isFavourite;
+  final num rating;
 
   ProductDetailsModel({
     required this.productId,
     required this.productName,
     required this.description,
-    required this.price,
-    required this.discount,
-    required this.favourite,
-    required this.feedbacksCount,
-    required this.rating,
+    required this.featuresBenefits,
+    required this.imagesUrl,
+    required this.thumbnailUrl,
+    required this.videoUrl,
+    required this.keywordsTags,
+    required this.unit,
+    required this.packUnitVolume,
+    required this.packUnit,
+    required this.mrp,
+    required this.sellingPrice,
+    required this.gst,
+    required this.gstUnit,
+    required this.shippingCost,
     required this.inStock,
-    required this.images,
-    required this.variants,
+    required this.isFavourite,
+    required this.rating,
   });
 
   factory ProductDetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -30,55 +46,21 @@ class ProductDetailsModel {
         productId: json["productId"],
         productName: json["productName"],
         description: json["description"],
-        price: json["price"],
-        discount: json["discount"],
-        favourite: json["favourite"],
-        feedbacksCount: json["feedbacksCount"],
-        rating: json["rating"]?.toInt().toString() ?? '0',
+        featuresBenefits: json["featuresBenefits"],
+        imagesUrl: List<String>.from(json["imagesUrl"].map((x) => x)),
+        thumbnailUrl: json["thumbnailUrl"],
+        videoUrl: json["videoUrl"],
+        keywordsTags: json["keywordsTags"],
+        unit: json["unit"],
+        packUnitVolume: json["packUnitVolume"],
+        packUnit: json["packUnit"],
+        mrp: json["mrp"],
+        sellingPrice: json["sellingPrice"],
+        gst: json["gst"],
+        gstUnit: json["gstUnit"],
+        shippingCost: json["shippingCost"],
         inStock: json["inStock"],
-        images: json["images"] != null
-            ? List<String>.from(json["images"].map((x) => x))
-            : [],
-        variants: List<Variant>.from(
-            json["variants"].map((x) => Variant.fromJson(x))),
-      );
-}
-
-class Variant {
-  final int variantId;
-  final String colorCode;
-  final String colorName;
-  final String sizeCode;
-  final num size;
-  final String sizeUnit;
-  final List<String> images;
-  final num additionalPrice;
-  final num discount;
-  final bool inStock;
-
-  Variant({
-    required this.variantId,
-    required this.colorCode,
-    required this.colorName,
-    required this.sizeCode,
-    required this.size,
-    required this.sizeUnit,
-    required this.images,
-    required this.additionalPrice,
-    required this.discount,
-    required this.inStock,
-  });
-
-  factory Variant.fromJson(Map<String, dynamic> json) => Variant(
-        variantId: json["variantId"],
-        colorCode: json["colorCode"] ?? '',
-        colorName: json["colorName"] ?? '',
-        sizeCode: json["sizeCode"] ?? '',
-        size: json["size"] ?? '',
-        sizeUnit: json["sizeUnit"] ?? '',
-        images: List<String>.from(json["images"].map((x) => x)),
-        additionalPrice: json["additionalPrice"],
-        discount: json["discount"],
-        inStock: json["inStock"],
+        isFavourite: json["isFavourite"],
+        rating: json["rating"] ?? 0,
       );
 }

@@ -107,6 +107,8 @@ import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
 import 'package:daiv/module/store/categories/presentation/screens/more_categories_screen.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/favourite_screen.dart';
+import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
+import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_and_category_screen.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_screen.dart';
@@ -588,6 +590,12 @@ final router = GoRouter(
       path: Routes.productSortFilterScreen,
       builder: (context, state) => SortFilterScreen(
         args: state.extra as SortFilterScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.productDetailsScreen,
+      builder: (context, state) => ProductDetailsScreen(
+        args: state.extra as ProductDetailsScreenArgs,
       ),
     ),
   ],
