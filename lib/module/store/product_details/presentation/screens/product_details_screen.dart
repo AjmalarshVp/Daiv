@@ -1,7 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
@@ -11,22 +8,18 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
-import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
-import 'package:daiv/module/store/review/presentation/screens/arguments/review_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'arguments/product_details_screen_args.dart';
 
@@ -38,11 +31,26 @@ class ProductDetailsScreen extends StatefulWidget {
 }
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
-  final CarouselSliderController _controller = CarouselSliderController();
-  final ValueNotifier<int> _sliderController = ValueNotifier<int>(0);
   final ValueNotifier<bool?> favourite = ValueNotifier(null);
 
   BuildContext? favouriteContext;
+
+  int _currentIndex = 0;
+  int quantity = 0;
+
+  void decrementQuantity() {
+    if (quantity > 0) {
+      setState(() {
+        quantity--;
+      });
+    }
+  }
+
+  void incrementQuantity() {
+    setState(() {
+      quantity++;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +136,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           },
                           itemBuilder: (context, index) {
                             return Image.network(
-                              widget.imagePath,
+                              details.imagesUrl[index],
                               width: 343,
                               height: 245,
                               fit: BoxFit.contain,
@@ -140,7 +148,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children:
-                            List.generate(widget.imageUrls.length, (index) {
+                            List.generate(details.imagesUrl.length, (index) {
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 300),
                             margin: const EdgeInsets.symmetric(horizontal: 4.0),
@@ -148,7 +156,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             height: 8.0,
                             decoration: BoxDecoration(
                               color: _currentIndex == index
-                                  ? Color(0xFF8C5E26)
+                                  ? const Color(0xFF8C5E26)
                                   : Colors.grey,
                               shape: BoxShape.circle,
                             ),
@@ -165,7 +173,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.productName,
+                                  details.productName,
                                   style: const TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
@@ -190,23 +198,21 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 8),
+                            8.hGap,
                             Text(
-                              getProductDescription[widget.productName] ??
-                                  'No description available',
+                              details.description,
                               style: const TextStyle(
                                 fontSize: 14,
-                                fontFamily: 'Manrope',
                                 color: Color(0xFF67687C),
                               ),
                             ),
-                            SizedBox(height: 8),
+                            8.hGap,
                             Row(
                               children: [
                                 Row(
                                   children: List.generate(5, (index) {
                                     return SvgPicture.asset(
-                                      index < widget.rating
+                                      index < details.rating
                                           ? SvgIcons.starIcon
                                           : SvgIcons.vector,
                                       height: 12,
@@ -216,7 +222,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  widget.categoryText,
+                                  details.rating.toString(),
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.black,
@@ -224,12 +230,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 8),
+                            8.hGap,
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.mrp,
+                                  "₹${details.sellingPrice}",
                                   style: const TextStyle(
                                     fontSize: 28,
                                     fontWeight: FontWeight.bold,
@@ -238,7 +244,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ),
                                 const SizedBox(width: 10),
                                 Text(
-                                  widget.price,
+                                  "₹${details.mrp}",
                                   style: const TextStyle(
                                     fontSize: 11,
                                     color: Colors.black,
@@ -247,7 +253,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ),
                                 const SizedBox(width: 10),
                                 Text(
-                                  widget.offer,
+                                  "₹${state.off}",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
@@ -467,47 +473,47 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ValueListenableBuilder(
-                      valueListenable: favourite,
-                      builder: (context, value, _) {
-                        return Container(
-                          width: 51.w,
-                          height: 48.h,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(8)),
-                            border: Border.all(
-                              color: themeData
-                                  .extension<CustomColors>()!
-                                  .grayColors
-                                  .thirdColor!,
-                            ),
-                          ),
-                          child: CustomSvgIcons(
-                            onTap: () {
-                              if (value == true) {
-                                BlocProvider.of<FavouriteBloc>(context)
-                                    .add(DeleteFavourite(
-                                  productId: state.details.productId,
-                                  getFavourite: false,
-                                ));
-                              } else {
-                                BlocProvider.of<FavouriteBloc>(context)
-                                    .add(AddFavourite(
-                                  productId: state.details.productId,
-                                ));
-                              }
-                            },
-                            icon: (value == true)
-                                ? SvgIcons.favFilledIcon
-                                : SvgIcons.favIcon,
-                            color: themeData
-                                .extension<CustomColors>()!
-                                .greenColors
-                                .secondColor,
-                          ),
-                        );
-                      }),
+                  // ValueListenableBuilder(
+                  //     valueListenable: favourite,
+                  //     builder: (context, value, _) {
+                  //       return Container(
+                  //         width: 51.w,
+                  //         height: 48.h,
+                  //         decoration: BoxDecoration(
+                  //           borderRadius:
+                  //               const BorderRadius.all(Radius.circular(8)),
+                  //           border: Border.all(
+                  //             color: themeData
+                  //                 .extension<CustomColors>()!
+                  //                 .grayColors
+                  //                 .thirdColor!,
+                  //           ),
+                  //         ),
+                  //         child: CustomSvgIcons(
+                  //           onTap: () {
+                  //             if (value == true) {
+                  //               BlocProvider.of<FavouriteBloc>(context)
+                  //                   .add(DeleteFavourite(
+                  //                 productId: state.details.productId,
+                  //                 getFavourite: false,
+                  //               ));
+                  //             } else {
+                  //               BlocProvider.of<FavouriteBloc>(context)
+                  //                   .add(AddFavourite(
+                  //                 productId: state.details.productId,
+                  //               ));
+                  //             }
+                  //           },
+                  //           icon: (value == true)
+                  //               ? SvgIcons.favFilledIcon
+                  //               : SvgIcons.favIcon,
+                  //           color: themeData
+                  //               .extension<CustomColors>()!
+                  //               .greenColors
+                  //               .secondColor,
+                  //         ),
+                  //       );
+                  //     }),
                   30.wGap,
                   if (state.details.inStock)
                     BlocBuilder<CartBloc, CartState>(
