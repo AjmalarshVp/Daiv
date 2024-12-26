@@ -109,6 +109,7 @@ import 'package:daiv/module/store_module/presentation/screen/arguments/category_
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/category_list_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/more_categories_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
@@ -203,8 +204,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.astroDetailsScreen,
-      builder: (context, state) => const AstroDetailsScreen(),
+      builder: (context, state) {
+        final extras = state.extra as Map<String, dynamic>? ?? {};
+        final zodiac = extras['zodiac'] as String? ?? '';
+        final icon = extras['icon'] as String? ?? ''; // Retrieve the icon parameter
+        return AstroDetailsScreen(
+          zodiac: zodiac,
+          icon: icon, // Pass icon to your screen
+        );
+      },
     ),
+
+
+
     GoRoute(
       path: Routes.sacredSolutionsScreen,
       builder: (context, state) => const SacredSolutionsScreen(),

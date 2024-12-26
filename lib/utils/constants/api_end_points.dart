@@ -15,6 +15,8 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getFaq = "user/profiles/faq";
   static const getAllRaisedIssue = "user/profiles/help-center/all";
+  static const getAstroPredictions = "astro/predictions";
+  static const getAstroPanchang = "astro/panchang";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
