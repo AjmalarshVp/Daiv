@@ -69,4 +69,6 @@ class ApiEndPoints {
   static const likeCommunity = "community/post/like/";
   static const addBookToContinueReading = "books/continue-reading/add";
   static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
+  static const getTryBhagya = "bhagya/chakra/all";
+  static const postBhagya = "bhagya/chakra/spin/award";
 }
