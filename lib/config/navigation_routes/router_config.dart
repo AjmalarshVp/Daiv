@@ -101,23 +101,8 @@ import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
-import 'package:daiv/module/store/address/presentation/screens/add_address_screen.dart';
-import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
-import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
 import 'package:daiv/module/store/categories/presentation/screens/arguments/more_categories_screen.dart';
 import 'package:daiv/module/store/categories/presentation/screens/more_categories_screen.dart';
-import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
-import 'package:daiv/module/store/favourite/presentation/screens/favourite_screen.dart';
-import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
-import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
-import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
-import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
-import 'package:daiv/module/store/products/presentation/screens/products_and_category_screen.dart';
-import 'package:daiv/module/store/products/presentation/screens/products_screen.dart';
-import 'package:daiv/module/store/review/presentation/screens/arguments/review_screen_args.dart';
-import 'package:daiv/module/store/review/presentation/screens/review_screen.dart';
-import 'package:daiv/module/store/sort_and_filter/presentation/screens/arguments/sort_filter_screen_args.dart';
-import 'package:daiv/module/store/sort_and_filter/presentation/screens/sort_filter_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
@@ -566,50 +551,6 @@ final router = GoRouter(
       path: Routes.cartWithoutAddressScreen,
       builder: (context, state) => CartWithoutAddressScreen(
         args: state.extra as MyCartPujariArgs,
-      ),
-    ),
-    GoRoute(
-        path: Routes.ecommAddressLandingScreen,
-        builder: (context, state) => const AddAddressScreen()),
-    GoRoute(
-        path: Routes.productsAndCategoryScreen,
-        builder: (context, state) => ProductsAndCategoryScreen(
-              args: state.extra as ProductsCategoryScreenArgs,
-            )),
-    GoRoute(
-      path: Routes.productsScreen,
-      builder: (context, state) => ProductsScreen(
-        args: state.extra as ProductsScreenArgs,
-      ),
-    ),
-    GoRoute(
-      path: Routes.cartScreen,
-      builder: (context, state) => CartScreen(
-        args: state.extra as CartScreenArgs,
-      ),
-    ),
-    GoRoute(
-      path: Routes.eCommFavouriteScreen,
-      builder: (context, state) => FavouriteScreen(
-        args: state.extra as FavouriteScreenArgs,
-      ),
-    ),
-    GoRoute(
-      path: Routes.productSortFilterScreen,
-      builder: (context, state) => SortFilterScreen(
-        args: state.extra as SortFilterScreenArgs,
-      ),
-    ),
-    GoRoute(
-      path: Routes.productDetailsScreen,
-      builder: (context, state) => ProductDetailsScreen(
-        args: state.extra as ProductDetailsScreenArgs,
-      ),
-    ),
-    GoRoute(
-      path: Routes.reviewScreen,
-      builder: (context, state) => ReviewScreen(
-        args: state.extra as ReviewScreenArgs,
       ),
     ),
   ],
