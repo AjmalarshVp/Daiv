@@ -105,7 +105,7 @@ class Routes {
   static const cartScreen = '/cartScreen';
   static const productDetailsScreen = '/productDetailsScreen';
   static const eCommFavouriteScreen = '/eCommFavouriteScreen';
-  static const productSortFilterScreen = '/productSortFilterScreen';
+  static const productFilterScreen = '/productFilterScreen';
   static const productsAndCategoryScreen = '/productsAndCategoryScreen';
   static const productsScreen = '/productsScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
@@ -115,4 +115,5 @@ class Routes {
   static const templeShowmore = '/templeShowmore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
+  static const pujariLandingScreen = '/pujariLandingScreen';
 }

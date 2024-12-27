@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-class StoreSortWidget extends StatefulWidget {
+class ProductSortWidget extends StatefulWidget {
   final int selectedIndex;
 
-  const StoreSortWidget({super.key, this.selectedIndex = -1});
+  const ProductSortWidget({super.key, this.selectedIndex = -1});
 
   @override
-  StoreSortWidgetState createState() => StoreSortWidgetState();
+  ProductSortWidgetState createState() => ProductSortWidgetState();
 }
 
-class StoreSortWidgetState extends State<StoreSortWidget> {
+enum SortByEnum { popularity, newest, highPrice, lowPrice, reviews }
+
+class ProductSortWidgetState extends State<ProductSortWidget> {
   final List<String> sortingValue = [
-    "Recommended",
-    "New Arrivals",
     "Popularity",
-    "Customer Rating",
+    "Ratings (Low to High)",
+    "Ratings (High to Low)",
     "Price (Low to High)",
     "Price (High to Low)"
   ];
@@ -49,6 +51,7 @@ class StoreSortWidgetState extends State<StoreSortWidget> {
           setState(() {
             selectedIndex = index;
           });
+          context.pop();
         },
       ),
     );

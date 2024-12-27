@@ -1,4 +1,4 @@
-import 'package:daiv/module/store/sort_and_filter/presentation/widgets/sort_by_widget.dart';
+import 'package:daiv/module/store/sort_and_filter/presentation/widgets/product_sort_widget.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

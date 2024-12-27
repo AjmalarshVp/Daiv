@@ -66,8 +66,8 @@ class ApiEndPoints {
   static const deleteAddress = "e-commerce/user/address/delete";
   static const getAllAddress = "e-commerce/user/address/all";
   static const updateAddress = "e-commerce/user/address/update";
-  static const addToCart = "e-commerce/user/cart/add-product";
-  static const getCart = "e-commerce/user/cart";
+  static const addToCart = "e-commerce/cart/add-product";
+  static const getCart = "e-commerce/cart";
   static const eCommFavourites = "e-commerce/favourites";
   static const eCommAddFavourite = "e-commerce/favourites/add";
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
@@ -97,4 +97,5 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
+  static const eCommerceBanner = '/e-commerce/banner';
 }

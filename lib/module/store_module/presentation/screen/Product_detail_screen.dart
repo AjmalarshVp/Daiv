@@ -273,7 +273,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold),
                           ),
-                          SizedBox(width: 12),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: CommonElevatedButton(
                               label: 'Add to cart',

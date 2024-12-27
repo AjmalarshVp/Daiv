@@ -1,5 +1,4 @@
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/module/store/favourite/domain/repositories/favourite_api_impl.dart';
@@ -10,16 +9,15 @@ import 'package:daiv/module/store/products/presentation/bloc/products/products_b
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/widgets/product_grids_widget.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/bloc/sort_and_filter/sort_and_filter_bloc.dart';
+import 'package:daiv/module/store/sort_and_filter/presentation/widgets/store_sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen({super.key, required this.args});
@@ -133,78 +131,7 @@ class _ProductsScreenState extends State<ProductsScreen>
                             .blackColor
                             .secondColor,
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          GestureDetector(
-                            onTap: () {},
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CustomSvgIcons(icon: SvgIcons.sortingIcon),
-                                5.wGap,
-                                TextWidget(
-                                    textContent: "Sort",
-                                    tStyle: TextStyle(
-                                        fontFamily:
-                                            GoogleFonts.manrope().fontFamily,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                        color: const Color(0xffAE6F29))),
-                                BlocBuilder<SortAndFilterBloc,
-                                        SortAndFilterState>(
-                                    builder: (context, state) {
-                                  if (state is Filters && state.count > 0) {
-                                    return TextWidget(
-                                        textContent: ' (${state.count})',
-                                        tStyle: themeData
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .medium18!);
-                                  }
-                                  return const SizedBox();
-                                }),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            height: 36,
-                            width: 1,
-                            color: const Color(0xffE6E6E6),
-                          ),
-                          GestureDetector(
-                            onTap: () {},
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CustomSvgIcons(icon: SvgIcons.filterIcon),
-                                5.wGap,
-                                TextWidget(
-                                    textContent: "Filter",
-                                    tStyle: TextStyle(
-                                        fontFamily:
-                                            GoogleFonts.manrope().fontFamily,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                        color: const Color(0xffAE6F29))),
-                                BlocBuilder<SortAndFilterBloc,
-                                        SortAndFilterState>(
-                                    builder: (context, state) {
-                                  if (state is Filters && state.count > 0) {
-                                    return TextWidget(
-                                        textContent: ' (${state.count})',
-                                        tStyle: themeData
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .medium18!);
-                                  }
-                                  return const SizedBox();
-                                }),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: const StoreSortFilterWidget(),
                     ),
                   );
                 }

@@ -47,6 +47,7 @@ import 'package:daiv/module/global_search/presentation/screens/global_search_scr
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
+import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -81,10 +82,12 @@ import 'package:daiv/module/pujari_screen/presentation/screens/cart_without_addr
 import 'package:daiv/module/pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_details_screen.dart';
+import 'package:daiv/module/pujari_screen/presentation/screens/pujari_landing_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_list_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/pujari_screen/presentation/screens/select_pujari_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
+import 'package:daiv/module/quiz/presentation/screens/quiz_lp.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
@@ -109,7 +112,7 @@ import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
-import 'package:daiv/module/store/address/presentation/screens/add_address_screen.dart';
+import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
 import 'package:daiv/module/store/categories/presentation/screens/arguments/more_categories_screen.dart';
@@ -124,8 +127,7 @@ import 'package:daiv/module/store/products/presentation/screens/products_and_cat
 import 'package:daiv/module/store/products/presentation/screens/products_screen.dart';
 import 'package:daiv/module/store/review/presentation/screens/arguments/review_screen_args.dart';
 import 'package:daiv/module/store/review/presentation/screens/review_screen.dart';
-import 'package:daiv/module/store/sort_and_filter/presentation/screens/arguments/sort_filter_screen_args.dart';
-import 'package:daiv/module/store/sort_and_filter/presentation/screens/sort_filter_screen.dart';
+import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
@@ -140,9 +142,6 @@ import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_po
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../module/help_center/presentation/screens/report_an_issue.dart';
-import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -635,7 +634,7 @@ final router = GoRouter(
     ),
     GoRoute(
         path: Routes.ecommAddressLandingScreen,
-        builder: (context, state) => const AddAddressScreen()),
+        builder: (context, state) => const ShippingAddressScreen()),
     GoRoute(
         path: Routes.productsAndCategoryScreen,
         builder: (context, state) => ProductsAndCategoryScreen(
@@ -660,10 +659,8 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.productSortFilterScreen,
-      builder: (context, state) => SortFilterScreen(
-        args: state.extra as SortFilterScreenArgs,
-      ),
+      path: Routes.productFilterScreen,
+      builder: (context, state) => const StoreFilterScreen(),
     ),
     GoRoute(
       path: Routes.productDetailsScreen,
@@ -676,6 +673,10 @@ final router = GoRouter(
       builder: (context, state) => ReviewScreen(
         args: state.extra as ReviewScreenArgs,
       ),
+    ),
+    GoRoute(
+      path: Routes.pujariLandingScreen,
+      builder: (context, state) => const PujariLandingScreen(),
     ),
   ],
 );

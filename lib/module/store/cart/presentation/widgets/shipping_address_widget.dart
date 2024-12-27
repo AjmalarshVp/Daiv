@@ -39,58 +39,46 @@ class ShippingAddressState extends State<ShippingAddress> {
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 8),
-                Container(
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: Color(0xFFFFFFFF),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(2, 2),
-                      ),
-                    ],
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Container(
-                          width: 20,
+                8.hGap,
+                GestureDetector(
+                  onTap: () {
+                    context.push(Routes.ecommAddressLandingScreen);
+                  },
+                  child: Container(
+                    height: 52,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFFFF),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 8,
+                          offset: const Offset(2, 2),
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
-                        child: GestureDetector(
-                          onTap: () {
-                            context.push(Routes.ecommAddressLandingScreen);
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                SvgIcons.plus,
-                                height: 24,
-                                width: 24,
-                                color: Colors.black,
-                              ),
-                              const SizedBox(width: 8),
-                              const Text(
-                                'Add Address',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
+                      ],
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          SvgIcons.plus,
+                          height: 24,
+                          width: 24,
+                          color: Colors.black,
+                        ),
+                        8.wGap,
+                        const Text(
+                          'Add Address',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 // SizedBox(
