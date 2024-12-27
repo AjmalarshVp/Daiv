@@ -19,6 +19,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<ProceedButton>(_onProceedButton);
     on<GetDataBasedOnType>(_getDataBasedOnType);
     on<GetTempleByItem>(_getTempleByItem);
+    on<GetSevaByTempleEvent>(_getSevaByTempleEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -87,6 +88,21 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(TempleDataByItemFetchedState(templeData: res));
     } catch (e) {
       return emit(TempleDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _getSevaByTempleEvent(
+    GetSevaByTempleEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getTempleSevasByTempleId(
+        templeId: event.templeId,
+        item: event.item,
+      );
+      return emit(TempleSevaDataLoadedState(res));
+    } catch (e) {
+      return emit(TempleSevaDataErrorFetchingState(e.toString()));
     }
   }
 }

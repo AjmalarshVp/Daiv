@@ -52,3 +52,9 @@ final class TempleSevaDataLoadedState extends SevaState {
 
   TempleSevaDataLoadedState(this.templeData);
 }
+
+final class TempleSevaDataErrorFetchingState extends SevaState{
+  final String error;
+
+  TempleSevaDataErrorFetchingState(this.error);
+}

@@ -2,18 +2,33 @@ import 'package:flutter/material.dart';
 
 class GradientBorderContainer extends StatelessWidget {
   final Widget child;
+  final double? height;
+  final double? width;
+  final List<Color>? gradientColors;
+  final EdgeInsetsGeometry? padding;
 
   const GradientBorderContainer({
     super.key,
     required this.child,
+    this.width,
+    this.height,
+    this.gradientColors,
+    this.padding,
   });
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: GradientBorderPainter(),
+      painter: GradientBorderPainter(
+        colors: gradientColors,
+      ),
       child: Container(
-        padding: EdgeInsets.all(12), // Adjust padding based on the size you want inside
+        alignment: Alignment.center,
+        height: height,
+        width: width,
+        padding: padding ?? EdgeInsets.all(
+          12,
+        ),
         child: child,
       ),
     );
@@ -21,11 +36,14 @@ class GradientBorderContainer extends StatelessWidget {
 }
 
 class GradientBorderPainter extends CustomPainter {
+  final List<Color>? colors;
+
+  GradientBorderPainter({this.colors});
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
       ..shader = LinearGradient(
-        colors: [Colors.white, Color(0x1E1E1E)],
+        colors: colors ?? [Colors.white, const Color(0x1E1E1E)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
