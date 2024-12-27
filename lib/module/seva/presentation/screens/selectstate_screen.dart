@@ -1,3 +1,4 @@
+import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
@@ -13,44 +14,17 @@ class StateListScreen extends StatefulWidget {
 }
 
 class StateListScreenState extends State<StateListScreen> {
-  final List<Seva> stateList = [
-    Seva(name: 'Jammu and Kashmir', image: 'assets/png/jammu.png'),
-    Seva(name: 'Himachal Pradesh', image: 'assets/png/himachal.png'),
-    Seva(name: 'Punjab', image: 'assets/png/punjab.png'),
-    Seva(name: 'Haryana', image: 'assets/png/haryana.png'),
-    Seva(name: 'Uttarakhand', image: 'assets/png/uttarakhand.png'),
-    Seva(name: 'Uttar Pradesh', image: 'assets/png/uttar_pradesh.png'),
-    Seva(name: 'Rajasthan', image: 'assets/png/rajasthan.png'),
-    Seva(name: 'Gujarat', image: 'assets/png/gujarat.png'),
-    Seva(name: 'Maharastra', image: 'assets/png/maharastra.png'),
-    Seva(name: 'Goa', image: 'assets/png/goa.png'),
-    Seva(name: 'Madhya Pradesh', image: 'assets/png/madhya_pradesh.png'),
-    Seva(name: 'Chattisgarh', image: 'assets/png/chattisgarh.png'),
-    Seva(name: 'Bihar', image: 'assets/png/bihar.png'),
-    Seva(name: 'Jarkhand', image: 'assets/png/jarkhand.png'),
-    Seva(name: 'West Bengal', image: 'assets/png/west_bengal.png'),
-    Seva(name: 'Odisha', image: 'assets/png/odisha.png'),
-    Seva(name: 'Arunachal Pradesh', image: 'assets/png/arunachal_pradesh.png'),
-
-  ];
-
-  List<Seva> filteredStateList = [];
+  List<Content> filteredStateList = [];
   TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    filteredStateList = stateList;
     searchController.addListener(_filterStates);
   }
 
   void _filterStates() {
     String query = searchController.text.toLowerCase();
-    setState(() {
-      filteredStateList = stateList
-          .where((state) => state.name.toLowerCase().contains(query))
-          .toList();
-    });
   }
 
   @override
@@ -79,7 +53,11 @@ class StateListScreenState extends State<StateListScreen> {
             child: ListView.builder(
               itemCount: filteredStateList.length,
               itemBuilder: (context, index) {
-                return SevaModuleWidget(seva: filteredStateList[index]);
+                return SevaModuleWidget(
+                  seva: filteredStateList[index],
+                  isSelected: false,
+                  onSelectionChange: (v) {},
+                );
               },
             ),
           ),

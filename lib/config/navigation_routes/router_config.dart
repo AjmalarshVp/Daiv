@@ -96,9 +96,11 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/explore_temple.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -362,7 +364,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.templeExploreLandingScreen,
-      builder: (context, state) => TempleExploreScreen(),
+      builder: (context, state) => TempleExploreScreen(
+        args: state.extra as TempleExploreArgs,
+      ),
     ),
     GoRoute(
       path: Routes.profileLandingPage,
@@ -431,8 +435,8 @@ final router = GoRouter(
             )),
     GoRoute(
         path: Routes.exploreTemple,
-        builder: (context, state) => ExploreTempleScreen(
-              sevaArgs: state.extra as SevaArgs,
+        builder: (context, state) => SevaTempleScreen(
+              sevaArgs: state.extra as SevaTempleScreenArgs,
             )),
     GoRoute(
       path: Routes.accountSettingsScreen,

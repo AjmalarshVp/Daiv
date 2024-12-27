@@ -20,3 +20,23 @@ class ProceedButton extends SevaEvent {
       required this.amount,
       required this.donationModel});
 }
+
+final class GetDataBasedOnType extends SevaEvent {
+  final String itemType;
+
+  GetDataBasedOnType(this.itemType);
+}
+
+final class GetTempleByItem extends SevaEvent {
+  final String item;
+  final String itemId;
+
+  GetTempleByItem({required this.item, required this.itemId});
+}
+
+final class GetSevaByTempleEvent extends SevaEvent {
+  final String templeId;
+  final String item;
+
+  GetSevaByTempleEvent({required this.templeId, required this.item});
+}

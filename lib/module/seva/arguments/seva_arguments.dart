@@ -1,5 +1,5 @@
 class SevaArgs {
-  List<String> filterValue;
+  final String sevaItemId;
 
-  SevaArgs({required this.filterValue});
+  SevaArgs({required this.sevaItemId});
 }
