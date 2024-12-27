@@ -28,8 +28,8 @@ class BannersModel {
 
 class BannerModel {
   final int bannerId;
-  final int productId;
-  final int subCategoryId;
+  final int? productId;
+  final int? subCategoryId;
   final String image;
 
   BannerModel({

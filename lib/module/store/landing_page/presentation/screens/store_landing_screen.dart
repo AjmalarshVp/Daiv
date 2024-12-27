@@ -8,6 +8,7 @@ import 'package:daiv/module/store/landing_page/domain/repository/store_landing_p
 import 'package:daiv/module/store/landing_page/presentation/bloc/banner/banner_bloc.dart';
 import 'package:daiv/module/store/landing_page/presentation/widget/store_landing_widget.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
+import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -27,8 +28,8 @@ class StoreLandingScreen extends StatefulWidget {
 
 class StoreLandingScreenState extends State<StoreLandingScreen> {
   String? selectedCategoryName;
-  CarouselSliderController carouselSliderController =
-      CarouselSliderController();
+
+  final ValueNotifier<int> _currentIndex = ValueNotifier(0);
 
   final List<Map<String, String>> categories = [
     {'image': AssetsPath.idols, 'text': 'Pujari'},
@@ -49,6 +50,12 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
     });
   }
 
+  void updateDot(int index) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _currentIndex.value = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -58,18 +65,8 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
         appBar: CustomAppBar(
           title: 'Hi, Ashwika!!',
           leadingWidget: Container(
-            width: 44,
-            height: 44,
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image: NetworkImage(
-                  'https://engineering.unl.edu/images/staff/Kayla-Person.jpg',
-                ),
-              ),
-            ),
+            margin: const EdgeInsets.symmetric(horizontal: 7),
+            child: Image.asset(AssetsPath.user),
           ),
           action: [
             CustomSvgIcons(icon: SvgIcons.searchIcon),
@@ -137,35 +134,83 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                         child: BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                           if (state is Banners) {
-                            return CarouselSlider.builder(
-                              carouselController: carouselSliderController,
-                              itemCount: state.data.banners.length,
-                              itemBuilder: (BuildContext context, int index,
-                                  int realIndex) {
-                                final BannerModel banner =
-                                    state.data.banners[index];
-                                return Image.network(
-                                  banner.image,
-                                  errorBuilder: (context, _, __) {
-                                    return const SizedBox();
-                                  },
-                                  loadingBuilder: (context, child, __) {
-                                    return SizedBox(
-                                      child: child,
+                            return Column(
+                              children: [
+                                CarouselSlider.builder(
+                                  itemCount: state.data.banners.length,
+                                  itemBuilder: (BuildContext context, int index,
+                                      int realIndex) {
+                                    final BannerModel banner =
+                                        state.data.banners[index];
+                                    updateDot(index);
+                                    return GestureDetector(
+                                      onTap: () {
+                                        if (state.data.banners[index]
+                                                .subCategoryId !=
+                                            null) {
+                                          context.push(
+                                            Routes.productsScreen,
+                                            extra: ProductsScreenArgs(
+                                                context: context,
+                                                subCategoryId: state
+                                                    .data
+                                                    .banners[index]
+                                                    .subCategoryId!,
+                                                name: 'Products'),
+                                          );
+                                        }
+                                      },
+                                      child: Image.network(
+                                        banner.image,
+                                        errorBuilder: (context, _, __) {
+                                          return const SizedBox();
+                                        },
+                                        loadingBuilder: (context, child, __) {
+                                          return SizedBox(
+                                            child: child,
+                                          );
+                                        },
+                                      ),
                                     );
                                   },
-                                );
-                              },
-                              options: CarouselOptions(
-                                height: 230,
-                                enlargeCenterPage: true,
-                                autoPlay: true,
-                                autoPlayInterval: const Duration(seconds: 3),
-                                autoPlayAnimationDuration:
-                                    const Duration(milliseconds: 800),
-                                viewportFraction: 1.0,
-                                initialPage: 0,
-                              ),
+                                  options: CarouselOptions(
+                                    height: 230,
+                                    enlargeCenterPage: true,
+                                    autoPlay: true,
+                                    autoPlayInterval:
+                                        const Duration(seconds: 3),
+                                    autoPlayAnimationDuration:
+                                        const Duration(milliseconds: 800),
+                                    viewportFraction: 1.0,
+                                    initialPage: 0,
+                                  ),
+                                ),
+                                10.hGap,
+                                ValueListenableBuilder(
+                                  valueListenable: _currentIndex,
+                                  builder: (context, value, _) {
+                                    return Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: List.generate(
+                                          state.data.banners.length, (index) {
+                                        return Container(
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 4.0),
+                                          width: value == index ? 12.0 : 8.0,
+                                          height: 8.0,
+                                          decoration: BoxDecoration(
+                                            color: value == index
+                                                ? const Color(0xFF8C5E26)
+                                                : Colors.grey,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        );
+                                      }),
+                                    );
+                                  },
+                                ),
+                              ],
                             );
                           } else {
                             return const SizedBox();
