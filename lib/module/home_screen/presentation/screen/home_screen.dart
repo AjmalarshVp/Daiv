@@ -1,16 +1,12 @@
 import 'dart:convert';
 
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -57,15 +53,9 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
-
-
-
   List<Song> parseSongs(String jsonString) {
-    final List<dynamic> jsonList =
-        json.decode(jsonString);
-    return jsonList
-        .map((jsonItem) => Song.fromJson(jsonItem))
-        .toList();
+    final List<dynamic> jsonList = json.decode(jsonString);
+    return jsonList.map((jsonItem) => Song.fromJson(jsonItem)).toList();
   }
 
   @override
@@ -77,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           leadingWidth: 180,
           leading: GestureDetector(
-            onTap: (){
+            onTap: () {
               context.push(Routes.profileLandingPage);
             },
             child: Row(
@@ -137,10 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     height: 85,
                   ),
                   GestureDetector(
-                      onTap: () {
-
-                      },
-                      child: const HomeScreenBannerWidget()),
+                      onTap: () {}, child: const HomeScreenBannerWidget()),
                   HomeCategoryWidgets(),
                   const SpinnerWidget(),
                   const HomeProductView(),
