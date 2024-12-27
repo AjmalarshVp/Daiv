@@ -70,51 +70,58 @@ class _PujariLandingWidgetState extends State<PujariLandingWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CustomPaint(
-                      painter: GradientBorderPainter(),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 190,
-                          width: 150,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(widget.firstImage),
-                              fit: BoxFit.cover,
+                    GestureDetector(
+                      onTap: () {
+                        print("CustomPaint tapped!");
+                        context.push(Routes.pujariListLandingScreen,
+                            extra: PujaListArgs(
+                              categoryName: widget.title,
+                            ));
+                      },
+                      child: CustomPaint(
+                        painter: GradientBorderPainter(),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            height: 190,
+                            width: 150,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(widget.firstImage),
+                                fit: BoxFit.cover,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment
-                                .spaceBetween, // Distribute space
-                            children: [
-                              Expanded(child: Container()),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 8.0), // Button padding
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    print("${widget.firstButtonLabel} pressed");
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distribute space
+                              children: [
+                                Expanded(child: Container()),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8.0), // Button padding
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      print("${widget.firstButtonLabel} pressed");
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      elevation: 34, // Drop shadow
+                                      shadowColor: Colors.black.withOpacity(0.5),
                                     ),
-                                    elevation: 34, // Drop shadow
-                                    shadowColor: Colors.black.withOpacity(0.5),
-                                  ),
-                                  child: Text(
-                                    widget.firstButtonLabel,
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
+                                    child: Text(
+                                      widget.firstButtonLabel,
+                                      style: const TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

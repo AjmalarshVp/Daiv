@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
+import '../../../seva_filter/presentation/screen/widgets/filter_widget.dart';
 import '../widget/product_list_widget.dart';
 import 'arguments/category_list_args.dart';
 
@@ -126,8 +127,11 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
               },
             ),
           ),
+
         ),
       ),
+      bottomNavigationBar: const FilterWidget(),
+
     );
   }
 }

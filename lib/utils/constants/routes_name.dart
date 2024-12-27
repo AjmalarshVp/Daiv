@@ -93,7 +93,6 @@ class Routes {
   static const myCartPujariScreen = '/myCartPujariScreen';
   static const pujariAddAddressScreen = '/pujariAddAddressScreen';
   static const cartWithoutAddressScreen = '/cartWithoutAddressScreen';
-
   static const pujariListLandingScreen = '/pujariListLandingScreen';
   static const categoryListScreen = '/categoryListScreen';
   static const playListSongs = '/playListSongs';

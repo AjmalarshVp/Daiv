@@ -126,6 +126,8 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/splash_screen/presentation/screen/splash_screen.dart';
+import '../../module/store_module/presentation/screen/store_screen.dart';
 import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
