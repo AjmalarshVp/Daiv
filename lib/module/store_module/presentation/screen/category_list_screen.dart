@@ -1,8 +1,9 @@
-import 'package:daiv/module/store_module/presentation/widget/product_list_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../utils/common_widgets/custom_app_bar.dart';
+import '../../../../utils/common_widgets/custom_scaffold.dart';
+import '../../../seva_filter/presentation/screen/widgets/filter_widget.dart';
+import '../widget/product_list_widget.dart';
 import 'arguments/category_list_args.dart';
 
 class CategoryListScreen extends StatefulWidget {
@@ -15,14 +16,13 @@ class CategoryListScreen extends StatefulWidget {
 }
 
 class _CategoryListWidgetState extends State<CategoryListScreen> {
-  String? selectedCategoryName =
-      'Samagri'; // Set a default value for selectedCategoryName
+  String? selectedCategoryName = 'Samagri';  // Set a default value for selectedCategoryName
 
   final Map<String, List<Map<String, String>>> categoryProducts = {
     'Samagri': [
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Ganesha Combo kit (small)',
         'amount': '₹800',
@@ -31,7 +31,7 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
       },
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Kalasha kit',
         'amount': '₹800',
@@ -40,7 +40,7 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
       },
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Rakhi kit',
         'amount': '₹800',
@@ -49,7 +49,7 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
       },
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Shivaratri kit',
         'amount': '₹800',
@@ -57,10 +57,12 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
         'mrp': '160',
       },
     ],
+
+
     'Idols & Decor': [
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Regular Puja kit',
         'amount': '₹900',
@@ -69,7 +71,7 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
       },
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Agarabatti kit',
         'amount': '₹100',
@@ -78,9 +80,10 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
       },
     ],
     'More': [
+
       {
         'image':
-            'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
+        'https://m.media-amazon.com/images/I/71X5kaIkAXL._AC_UF894,1000_QL80_.jpg',
         'text': '4.9(1205) Ratings',
         'productName': 'Ganesha Combo',
         'amount': '₹600',
@@ -98,7 +101,9 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
     final categoryName = selectedCategoryName ?? 'Samagri';
 
     return CustomScaffold(
-      appBar: CustomAppBar(title: widget.args.categoryName),
+      appBar: CustomAppBar(
+        title: widget.args.categoryName
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Wrap(
@@ -106,17 +111,14 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
             spacing: 10.0,
             children: List.generate(
               categoryProducts[categoryName]?.length ?? 0,
-              (index) {
+                  (index) {
                 return Padding(
-                  padding: const EdgeInsets.only(
-                      left: 16.0), // Left side padding only
+                  padding: const EdgeInsets.only(left: 16.0), // Left side padding only
                   child: ProductListWidget(
                     categoryName: categoryName,
                     imagePath: categoryProducts[categoryName]![index]['image']!,
-                    categoryText: categoryProducts[categoryName]![index]
-                        ['text']!,
-                    productName: categoryProducts[categoryName]![index]
-                        ['productName']!,
+                    categoryText: categoryProducts[categoryName]![index]['text']!,
+                    productName: categoryProducts[categoryName]![index]['productName']!,
                     amount: categoryProducts[categoryName]![index]['amount']!,
                     offer: categoryProducts[categoryName]![index]['offer']!,
                     price: categoryProducts[categoryName]![index]['mrp']!,
@@ -125,8 +127,11 @@ class _CategoryListWidgetState extends State<CategoryListScreen> {
               },
             ),
           ),
+
         ),
       ),
+      bottomNavigationBar: const FilterWidget(),
+
     );
   }
 }

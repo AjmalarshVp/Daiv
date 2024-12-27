@@ -15,27 +15,32 @@ class DropdownMenuItemContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        onSelect(text); // Call the onSelect callback to update the selected value
-        Navigator.pop(context); // Close the popup
-      },      child: Row(
-        children: [
-          Container(
-            height: 20,
-            width: 20,
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xffcd9738)),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
+      onTap: () => onSelect(text),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFCD9738).withOpacity(0.2) : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+          border: isSelected
+              ? Border.all(color: const Color(0xFFCD9738), width: 2)
+              : Border.all(color: Colors.grey.shade300, width: 1),
+        ),
+        child: Row(
+          children: [
+            Icon(
               isSelected ? Icons.circle : null,
-              color: const Color(0xffcd9738),
-              size: 15,
+              color: isSelected ? const Color(0xFFCD9738) : Colors.grey,
             ),
-          ),
-          SizedBox(width: 10),
-          Text(text),
-        ],
+            const SizedBox(width: 10),
+            Text(
+              text,
+              style: TextStyle(
+                color: isSelected ? const Color(0xFFCD9738) : Colors.black,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

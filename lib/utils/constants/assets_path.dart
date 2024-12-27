@@ -146,6 +146,10 @@ class AssetsPath {
   static const leo = "assets/png/Horoscope_leo";
   static const plainBg = "assets/png/plain_bg.png";
   static const user = "assets/png/user.png";
+  static const jammu = "assets/png/j&k.png";
+  static const rajastan = "assets/png/rajastan.png";
+  static const himachal = "assets/png/hp.png";
+  static const punjab = "assets/png/punjab.png";
   static const coinIcon = "assets/png/coin_icon.png";
   static const aquariusIcon = "assets/png/Aquarius.png";
   static const ariesIcon = "assets/png/Aries.png";
