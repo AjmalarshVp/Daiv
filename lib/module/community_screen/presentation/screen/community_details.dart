@@ -9,12 +9,14 @@ import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/constants/routes_name.dart';
 
 class CommunityDetailsScreen extends StatefulWidget {
@@ -61,51 +63,113 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
         builder: (context, state) {
           return Scaffold(
             backgroundColor: Colors.white,
-            appBar: AppBar(
-              automaticallyImplyLeading: true,
-              leading: IconButton(
-                onPressed: () => context.pop(),
-                icon: const Icon(
-                  Icons.arrow_back_ios_new,
-                  size: 18,
-                ),
-              ),
-              title: GestureDetector(
-                onTap: () {
-                  context.push(Routes.communityInfo, extra: widget.community);
-                },
-                child: Row(
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(50), // Adjust height here
+              child: AppBar(
+                automaticallyImplyLeading: true,
+                leading: Row(
+                  // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
                   children: [
-                    CircleAvatar(
-                      radius: 15,
-                      backgroundImage: NetworkImage(
-                        widget.community.templeThumbnail?.filePath ?? '',
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Text(
-                      '${widget.community.templeName}',
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                    IconButton(
+                      onPressed: () => context.pop(),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 15,
                       ),
                     ),
                   ],
                 ),
+                title: GestureDetector(
+                  onTap: () {
+                    context.push(Routes.communityInfo, extra: widget.community);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 15,
+                        backgroundImage: NetworkImage(
+                          widget.community.templeThumbnail?.filePath ?? '',
+                        ),
+                      ),
+                      const SizedBox(width: 10), // Space between the image and text
+                      Text(
+                        '${widget.community.templeName}',
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                centerTitle: false,
+                backgroundColor: Colors.white,
+                elevation: 0,
+                actions: [
+                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
+                  20.wGap,
+                  CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
+                  20.wGap,
+                ],
+
               ),
-              centerTitle: false,
-              backgroundColor: Colors.white,
-              elevation: 0,
-              actions: [
-                CustomSvgIcons(icon: SvgIcons.notificationIcon),
-                10.wGap,
-                CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
-                10.wGap,
-              ],
             ),
+
+
+
+
+
+            // CustomAppBar(
+            //   automaticallyImplyLeading: true,
+            //   leading: Row(
+            //     // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
+            //     children: [
+            //       IconButton(
+            //         onPressed: () => context.pop(),
+            //         icon: const Icon(
+            //           Icons.arrow_back_ios_new,
+            //           size: 15,
+            //         ),
+            //       ),
+            //     ],
+            //   ),
+            //   title: GestureDetector(
+            //     onTap: () {
+            //       context.push(Routes.communityInfo, extra: widget.community);
+            //     },
+            //     child: Row(
+            //       mainAxisAlignment: MainAxisAlignment.start,
+            //       children: [
+            //         CircleAvatar(
+            //           radius: 15,
+            //           backgroundImage: NetworkImage(
+            //             widget.community.templeThumbnail?.filePath ?? '',
+            //           ),
+            //         ),
+            //         const SizedBox(width: 10), // Space between the image and text
+            //         Text(
+            //           '${widget.community.templeName}',
+            //           style: const TextStyle(
+            //             color: Colors.black,
+            //             fontSize: 16,
+            //             fontWeight: FontWeight.bold,
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // centerTitle: false,
+            //   backgroundColor: Colors.white,
+            //   elevation: 0,
+            //   actions: [
+            //     CustomSvgIcons(icon: SvgIcons.notificationIcon),
+            //     20.wGap,
+            //     CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
+            //     20.wGap,
+            //   ],
+            // ),
             body: communityPosts != null && communityPosts!.content.isNotEmpty
                 ? ListView.builder(
                     padding: const EdgeInsets.all(16.0),

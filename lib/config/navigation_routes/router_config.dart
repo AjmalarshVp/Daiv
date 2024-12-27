@@ -125,6 +125,7 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
@@ -605,6 +606,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariShowmore,
       builder: (context, state) => const PujariSeemoreScreen(),
+    ),
+    GoRoute(
+      path: Routes.exploreListScreen,
+      builder: (context, state) =>  ExploreListScreen(data: [],),
     ),
   ],
 );

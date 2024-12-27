@@ -8,6 +8,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class MyReelsPlayer extends StatefulWidget {
@@ -20,6 +21,7 @@ class MyReelsPlayer extends StatefulWidget {
 
 class _MyReelsPlayerState extends State<MyReelsPlayer> {
   late VideoPlayerController controller;
+  bool _isSharing = false;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -147,11 +149,26 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                         ],
                       ),
                       20.hGap,
-                      const Icon(
-                        Icons.share_outlined,
-                        color: Colors.white,
-                        size: 32,
+                      GestureDetector(
+                        onTap: ()
+                          async {
+                            if (!_isSharing) {
+                              setState(() {
+                                _isSharing = true;
+                              });
+                              await Share.share('Check out this song:');
+                              setState(() {
+                                _isSharing = false;
+                              });
+                            }
+                            },
+                        child: const Icon(
+                          Icons.share_outlined,
+                          color: Colors.white,
+                          size: 32,
+                        ),
                       ),
+
                       20.hGap,
                       GestureDetector(
                         onTap: () {
