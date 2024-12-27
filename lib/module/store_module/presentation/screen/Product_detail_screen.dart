@@ -2,14 +2,11 @@ import 'package:daiv/module/store_module/presentation/screen/review_list_screen.
 import 'package:daiv/module/store_module/presentation/screen/review_list_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
-import '../../../../utils/constants/routes_name.dart';
+import '../../../seva_filter/presentation/screen/widgets/filter_widget.dart';
 import '../widget/product_description_widget.dart';
 import '../widget/product_detail_widget.dart';
 import '../widget/product_specefication_widget.dart';
@@ -285,7 +282,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ),
         ),
+
       ),
+      // bottomNavigationBar: const FilterWidget(),
+
     );
   }
 }

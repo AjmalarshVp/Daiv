@@ -279,7 +279,7 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
                             ),
                           );
                         },
-                        label: 'Validity Selection',
+                        label: 'Validate Selection',
                       ),
                     ),
                   ],

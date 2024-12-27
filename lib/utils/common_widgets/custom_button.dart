@@ -2,7 +2,7 @@ import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 
-import '../../common_import.dart';
+import 'package:daiv/common_import.dart';
 import 'custom_text_widget.dart';
 
 class CommonElevatedButton extends StatelessWidget {
@@ -60,7 +60,6 @@ class CommonElevatedButton extends StatelessWidget {
         decoration: const BoxDecoration(
           borderRadius: _defaultBorderRadius,
           color: Color(0xffCD9738),
-
         ),
         child: Container(
           height: height ?? MediaQuery.of(context).size.height * 0.07,
@@ -119,17 +118,7 @@ class CommonElevatedButton extends StatelessWidget {
                               : Theme.of(context)
                                   .extension<TextStyleThemeExtension>()!
                                   .bold16!
-                                  .copyWith(
-                                      color: isDisable
-                                          ? Colors.white
-                                          : isBorderEnable
-                                              ? Colors.white
-                                              : Theme.of(context)
-                                                  .extension<
-                                                      ButtonWithBorder>()!
-                                                  .buttonStyle
-                                                  .textStyle!
-                                                  .color),
+                                  .copyWith(color: Colors.white),
                           textContent: label,
                         )
                       ] else ...[
@@ -138,9 +127,7 @@ class CommonElevatedButton extends StatelessWidget {
                               Theme.of(context)
                                   .extension<TextStyleThemeExtension>()!
                                   .bold14!,
-
                           textContent: label,
-
                         )
                       ],
                       if (suffixWidget != null) ...[
