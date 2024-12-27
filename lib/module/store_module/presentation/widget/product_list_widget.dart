@@ -168,7 +168,6 @@ class _ProductListWidgetState extends State<ProductListWidget> {
             width: double.infinity,
             height: 29,
             onPressed: () {
-              // Add your cart functionality here
             },
           ),
         ],

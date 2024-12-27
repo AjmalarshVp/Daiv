@@ -95,8 +95,11 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                           id: state.allImage[index].id,
                                           nextId: (index <
                                                   state.allImage.length - 1)
-                                              ? state.allImage[index + 1].id
+                                              ? state.allImage[index + 1]
+                                                  .sequenceLevel
                                               : null,
+                                          currentLevel: state
+                                              .allImage[index].sequenceLevel,
                                         ),
                                       )
                                           .whenComplete(() {

@@ -15,6 +15,8 @@ class ApiEndPoints {
   static const postNewDeity = "worship/user/diety";
   static const getFaq = "user/profiles/faq";
   static const getAllRaisedIssue = "user/profiles/help-center/all";
+  static const getAstroPredictions = "astro/predictions";
+  static const getAstroPanchang = "astro/panchang";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
@@ -69,4 +71,8 @@ class ApiEndPoints {
   static const likeCommunity = "community/post/like/";
   static const addBookToContinueReading = "books/continue-reading/add";
   static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
+  static const getTryBhagya = "bhagya/chakra/all";
+  static const postBhagya = "bhagya/chakra/spin/award";
+  static const getJumbleWordsLevels = "game/levels/page";
+  static const getSevaByItem = 'temple/user/order/booking-items';
 }

@@ -114,6 +114,7 @@ import 'package:daiv/module/store_module/presentation/screen/arguments/category_
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/category_list_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/more_categories_screen.dart';
+import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
@@ -125,7 +126,8 @@ import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_cond
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../module/community_screen/presentation/screen/explore_channels_list_screen.dart';
+import '../../module/splash_screen/presentation/screen/splash_screen.dart';
+import '../../module/store_module/presentation/screen/store_screen.dart';
 import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/quiz/presentation/screens/quiz_lp.dart';
 
@@ -196,8 +198,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.astroDetailsScreen,
-      builder: (context, state) => const AstroDetailsScreen(),
+      builder: (context, state) {
+        final extras = state.extra as Map<String, dynamic>? ?? {};
+        final zodiac = extras['zodiac'] as String? ?? '';
+        final icon = extras['icon'] as String? ?? ''; // Retrieve the icon parameter
+        return AstroDetailsScreen(
+          zodiac: zodiac,
+          icon: icon, // Pass icon to your screen
+        );
+      },
     ),
+
+
+
     GoRoute(
       path: Routes.sacredSolutionsScreen,
       builder: (context, state) => const SacredSolutionsScreen(),
@@ -606,10 +619,6 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariShowmore,
       builder: (context, state) => const PujariSeemoreScreen(),
-    ),
-    GoRoute(
-      path: Routes.exploreListScreen,
-      builder: (context, state) =>  ExploreListScreen(data: [],),
     ),
   ],
 );
