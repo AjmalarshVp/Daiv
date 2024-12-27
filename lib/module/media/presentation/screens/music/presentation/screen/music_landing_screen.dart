@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
@@ -8,22 +9,24 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/albums_artists_list_screen.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
 import '../../data/category_model.dart';
 import '../../data/dailymix_model.dart';
-import '../arguments/song_player_argumets.dart';
 import '../widgets/aarti_widget.dart';
 import '../widgets/category_card.dart';
 import '../widgets/create_playlist.dart';
 import '../widgets/dailymix_widget.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 
 class MusicLandingScreen extends StatefulWidget {
   const MusicLandingScreen({super.key});
@@ -92,6 +95,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
   late MusicBloc _musicBloc;
   List<MusicCategory> musicCategory = [];
   List<SongResponseList> songResponseList = [];
+  int? selectedTab;
   List<SongResponseList> dailyMixSongs = [];
   bool isCategoryLoading = true;
   bool showCategoryMusic = false;
@@ -136,6 +140,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
           if (state is FetchMusicCategoryByIdState) {
             showCategoryMusic = true;
             songResponseList = state.songResponseList;
+            selectedTab = state.id;
           }
           if (state is DailyMixLoadingIndicator) {
             isDailyMix = true;
@@ -159,8 +164,17 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
         },
         child: Scaffold(
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            title: const Text("Music"),
+          appBar: CustomAppBar(
+            title: "Music",
+            action: [
+              CustomSvgIcons(icon: SvgIcons.searchIcon),
+              const SizedBox(width: 25), // Gap between icons
+              CustomSvgIcons(icon: SvgIcons.notificationdot),
+              const SizedBox(width: 15), // Gap between icons
+              CustomSvgIcons(icon: SvgIcons.heart),
+              const SizedBox(width: 15), // Gap between icons
+
+            ],
           ),
           body: SingleChildScrollView(
             child: BlocBuilder<MusicBloc, MusicState>(
@@ -174,14 +188,12 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                         : Visibility(
                             visible: musicCategory.isNotEmpty,
                             child: CategoryGrid(
+                              selectedId: selectedTab,
                               categories: musicCategory,
                               onCategorySelected: (categoryName) {
                                 print("categoryName........$categoryName");
                                 _musicBloc.add(
                                     FetchMusicCategoryById(id: categoryName));
-                                // setState(() {
-                                //   selectedCategoryName = categoryName;
-                                // });
                               },
                             ),
                           ),
@@ -220,13 +232,11 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8.0, vertical: 8.0),
-                        child: GestureDetector(
-                            onTap: () {},
-                            child: isDailyMix
-                                ? const Center(
-                                    child: CircularProgressIndicator(),
-                                  )
-                                : DailyMixWidget(mixes: dailyMixSongs)),
+                        child: isDailyMix
+                            ? const Center(
+                                child: CircularProgressIndicator(),
+                              )
+                            : DailyMixWidget(mixes: dailyMixSongs),
                       ),
                       if (albums != null)
                         Padding(

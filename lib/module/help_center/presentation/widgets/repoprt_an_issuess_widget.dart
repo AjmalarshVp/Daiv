@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../common_import.dart';
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
+
+import '../bloc/report_an_issue__bloc.dart';
+import '../bloc/report_an_issue__state.dart';
+
+class ReporAnIssuesListWidget extends StatelessWidget {
+  final ValueChanged<int?> onReasonSelected;
+  final int? selectedReasonId;
+
+  const ReporAnIssuesListWidget({
+    Key? key,
+    required this.onReasonSelected,
+    this.selectedReasonId,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyleThemeExtension textStyleExtension =
+    Theme.of(context).extension<TextStyleThemeExtension>()!;
+
+    return BlocBuilder<ReporAnIssueBloc, ReportAnIssueState>(
+      builder: (context, state) {
+        if (state is ReportAnIssueLoadingState) {
+          return const Center(child: Text("Loading..."));
+        } else if (state is ReportAnIssueLoadedState) {
+          final issues = state.issues; // Using issues instead of reasons
+
+          return ListView.separated(
+            separatorBuilder: (context, index) => const SizedBox(height: 10),
+            itemCount: issues.length,
+            itemBuilder: (context, i) {
+              final issue = issues[i]; // Access issue object
+              return Align(
+                alignment: Alignment.centerLeft, // Align to the left
+                child: Container(
+                  margin: const EdgeInsets.all(1),
+                  child: ReporAnIssuesList(
+                    title: issue.name, // Using name from RaisedIssue model
+                    value: issue.id,
+                    groupValue: selectedReasonId ?? 0, // Use selectedReasonId from parent
+                    onChanged: (int? selectedValue) {
+                      onReasonSelected(selectedValue); // Notify the parent widget
+                    },
+                    theme: textStyleExtension,
+                    style: textStyleExtension.regular18,
+                  ),
+                ),
+              );
+            },
+          );
+        } else if (state is ReportAnIssueErrorState) {
+          return Center(child: Text(state.message));
+        } else {
+          return const Center(child: Text('No issues available.'));
+        }
+      },
+    );
+  }
+}
+
+class ReporAnIssuesList extends StatelessWidget {
+  final String title;
+  final int value;
+  final int groupValue;
+  final ValueChanged<int?> onChanged;
+  final TextStyleThemeExtension theme;
+  final TextStyle? style;
+
+  const ReporAnIssuesList({
+    Key? key,
+    required this.title,
+    required this.value,
+    required this.groupValue,
+    required this.onChanged,
+    required this.theme,
+    this.style,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+      title: Padding(
+        padding: const EdgeInsets.all(1.0),
+        child: TextWidget(
+          textContent: title,
+          tStyle: GoogleFonts.manrope(
+            fontSize: 15.0,
+            fontWeight: FontWeight.w600,
+            height: 19.6 / 16.0,
+            color: const Color(0xff363B4B),
+            decoration: TextDecoration.none,
+          ),
+          tAlign: TextAlign.start,
+        ),
+      ),
+      leading: Transform.scale(
+        scale: 1.5,
+        child: Radio<int>(
+          value: value,
+          groupValue: groupValue,
+          onChanged: onChanged,
+          activeColor: const Color(0xffEC9F4F),
+        ),
+      ),
+      visualDensity: VisualDensity.compact,
+      minLeadingWidth: 0,
+    );
+  }
+}

@@ -103,7 +103,7 @@ class _ProductDetailScreenState extends State<PujaDetailScreen> {
                       text: fields[index]['text'],
                       dropdownItems: fields[index]['dropdownItems'],
                       hintText: fields[index]['hinttext'],
-                      headline: fields[index]['headline'],
+                      // headline: fields[index]['headline'],
                     );
                   },
                   separatorBuilder: (context, index) {

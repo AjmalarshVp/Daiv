@@ -92,7 +92,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               CustomProgressDialog.show(context, "Uploading...");
             }
             if (state is ReelAdded) {
-              CustomSnackBar(context: context, message: "Reel uploaded.")
+              CustomSnackBar(context: context, message: "Uploaded Successfully!.")
                   .showSuccess();
               BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
                   .add(GetMyReels(isMyProfile: true));
@@ -260,7 +260,16 @@ class _EditReelScreenState extends State<EditReelScreen> {
                   'Choose Aarti Song',
                   style: style.bold14,
                 ),
-                const Icon(Icons.close),
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                    },
+                  child: const Icon(
+                    Icons.close,
+
+                    size: 32,
+                  ),
+                )
               ],
             ),
             7.hGap,
