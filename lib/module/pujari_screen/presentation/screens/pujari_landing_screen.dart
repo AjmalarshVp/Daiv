@@ -1,50 +1,45 @@
-import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_landing_widget.dart'; // Import the PujariLandingWidget
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_lp_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
 class PujariLandingScreen extends StatefulWidget {
+  const PujariLandingScreen({super.key});
+
   @override
-  _PujariLandingScreenState createState() => _PujariLandingScreenState();
+  PujariLandingScreenState createState() => PujariLandingScreenState();
 }
 
 final List<Map<String, dynamic>> dynamicList = [
   {
     'title': 'Homa',
     'firstImage': AssetsPath.saraswati,
-    'secondImage': AssetsPath.saraswati2,
-    'firstButtonLabel': 'Saraswati Homa',
-    'secondButtonLabel': 'Saraswati Homa',
+    'secondImage': AssetsPath.saraswati,
+    'firstButtonLabel': 'Homa Details',
+    'secondButtonLabel': 'Homa Booking',
   },
   {
     'title': 'Festival Puja',
-    'firstImage': AssetsPath.ganeshahoma,
-    'secondImage': AssetsPath.saraswati2,
+    'firstImage': AssetsPath.festival,
+    'secondImage': AssetsPath.saraswati,
     'firstButtonLabel': 'Ganesha Puja',
     'secondButtonLabel': 'Saraswati Homa',
   },
   {
     'title': 'Samskara',
-    'firstImage': AssetsPath.namakaran,
-    'secondImage': AssetsPath.namakaran,
-    'firstButtonLabel': 'namakaranam',
-    'secondButtonLabel': 'jatakaranam',
-  },
-  {
-    'title': 'Shradh',
-    'firstImage': AssetsPath.shradh1,
-    'secondImage': AssetsPath.shradh2,
-    'firstButtonLabel': 'Shradh',
-    'secondButtonLabel': 'Shradh',
+    'firstImage': AssetsPath.saraswati,
+    'secondImage': AssetsPath.saraswati,
+    'firstButtonLabel': 'Samskara Details',
+    'secondButtonLabel': 'Samskara Booking',
   },
 ];
 
-class _PujariLandingScreenState extends State<PujariLandingScreen> {
+class PujariLandingScreenState extends State<PujariLandingScreen> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Pujari Landing'),
+      appBar: CustomAppBar(title: 'Pujari'),
       body: Container(
         width: double.infinity,
         height: MediaQuery.of(context).size.height,

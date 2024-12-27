@@ -1,0 +1,21 @@
+import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/store/landing_page/data/model/banners_model.dart';
+import 'package:daiv/module/store/landing_page/domain/repository/store_landing_page_api.dart';
+import 'package:daiv/utils/constants/api_end_points.dart';
+
+class StoreLandingApiImpl implements StoreLandingApi {
+  final NetworkService networkService = NetworkService();
+
+  @override
+  Future<BannersModel> getBanners() async {
+    NetworkResponseModel response = await networkService.get(
+      endpoint: ApiEndPoints.eCommerceBanner,
+    );
+    if (response.error) {
+      throw response;
+    }
+
+    return BannersModel.fromJson(response.body);
+  }
+}

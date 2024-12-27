@@ -12,10 +12,7 @@ class GradientBorderContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: GradientBorderPainter(),
-      child: Container(
-        padding: EdgeInsets.all(12), // Adjust padding based on the size you want inside
-        child: child,
-      ),
+      child: child,
     );
   }
 }
@@ -24,8 +21,8 @@ class GradientBorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
-      ..shader = LinearGradient(
-        colors: [Colors.white, Color(0x1E1E1E)],
+      ..shader = const LinearGradient(
+        colors: [Colors.white, Color(0x001E1E1E)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
@@ -33,9 +30,9 @@ class GradientBorderPainter extends CustomPainter {
       ..strokeWidth = 2;
 
     final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
-    final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(12));
+    final RRect rrect =
+        RRect.fromRectAndRadius(rect, const Radius.circular(12));
 
-    // Draw the rounded rectangle with gradient border
     canvas.drawRRect(rrect, paint);
   }
 

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../widget/review_widget.dart';
+import '../../../store/review/presentation/widget/review_widget.dart';
 
 class ReviewScreen extends StatefulWidget {
   @override
@@ -65,7 +65,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     reviewerName: reviews[index]['user']!,
                     reviewDate: reviews[index]['date']!,
                     rating: reviews[index]['rating']!,
-                    revieweimage: reviews[index]['review']!,
+                    profilePic: reviews[index]['review']!,
                   ),
                 );
               },

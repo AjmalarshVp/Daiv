@@ -62,6 +62,28 @@ class ApiEndPoints {
   static const joinCommunity = "temple/join/";
   static const getMeditationLevels = "/meditation";
   static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const addNewAddress = "e-commerce/user/address/add";
+  static const deleteAddress = "e-commerce/user/address/delete";
+  static const getAllAddress = "e-commerce/user/address/all";
+  static const updateAddress = "e-commerce/user/address/update";
+  static const addToCart = "e-commerce/cart/add-product";
+  static const getCart = "e-commerce/cart";
+  static const eCommFavourites = "e-commerce/favourites";
+  static const eCommAddFavourite = "e-commerce/favourites/add";
+  static const eCommDeleteFavourite = "e-commerce/favourites/delete";
+  static const eCommProductDetails = "e-commerce/products/details";
+  static const eCommCategories = "e-commerce/product/categories";
+  static String eCommSubCategories(int categoryId) =>
+      'e-commerce/product/category/$categoryId/sub-categories';
+
+  static String eCommProductsByCategory(int categoryId) =>
+      'e-commerce/products/category/$categoryId';
+
+  static String eCommProductsBySubCategory(int subCategoryId) =>
+      'e-commerce/products/sub-category/$subCategoryId';
+
+  static String eCommProductReviews(int productId) =>
+      'e-commerce/products/$productId/feedbacks';
   static const getTryLuck = "try/lock/all";
   static const postLuck = "try/lock/award";
   static String getCommunityPosts(String templeId) =>
@@ -75,6 +97,7 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
+  static const eCommerceBanner = '/e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
 }
