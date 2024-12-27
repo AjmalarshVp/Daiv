@@ -1,6 +1,9 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -17,23 +20,16 @@ import '../widgets/donation_items_widget.dart';
 import '../widgets/temple_details_widget.dart';
 import '../widgets/temple_widgets.dart';
 
-class ExploreTempleScreen extends StatefulWidget {
-  final SevaArgs sevaArgs;
+class SevaTempleScreen extends StatefulWidget {
+  final SevaTempleScreenArgs sevaArgs;
 
-  const ExploreTempleScreen({super.key, required this.sevaArgs});
+  const SevaTempleScreen({super.key, required this.sevaArgs});
 
   @override
-  State<ExploreTempleScreen> createState() => _ExploreTempleScreenState();
+  State<SevaTempleScreen> createState() => _SevaTempleScreenState();
 }
 
-class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
-  final List<ExploreTemple> templeImages = [
-    ExploreTemple(image: 'assets/png/meenakshi_temple.png'),
-    ExploreTemple(image: 'assets/png/arati.png'),
-    ExploreTemple(image: 'assets/png/archanaseva.png'),
-    ExploreTemple(image: 'assets/png/annadaan.png'),
-  ];
-
+class _SevaTempleScreenState extends State<SevaTempleScreen> {
   final List<TempleDetails> templeDetails = [
     TempleDetails(
       templeName: 'Meenakshi Amman Temple',
@@ -56,38 +52,49 @@ class _ExploreTempleScreenState extends State<ExploreTempleScreen> {
 
   @override
   void initState() {
-    if (widget.sevaArgs.filterValue.isNotEmpty) {}
+    // if (widget.sevaArgs.filterValue.isNotEmpty) {}
     super.initState();
   }
+
+  TempleWithSevasModel? templeWithSevas;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: SevaBloc(),
+      value: SevaBloc(SevaRepositoryImpl()),
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: 'Explore Temples',
+          title: widget.sevaArgs.temple.templeName ?? '',
         ),
         body: Stack(
           children: [
             SingleChildScrollView(
               child: Column(
                 children: [
-                  TempleImage(temples: templeImages),
-                  const SizedBox(height: 5),
-                  TempleDetailsWidget(
-                    templeDetails: templeDetails[0],
-                    onJoinPressed: () {},
+                  TempleImage(
+                    templeImages: [
+                      widget.sevaArgs.temple.templeThumbnailUrl ?? ''
+                    ],
                   ),
                   const SizedBox(height: 5),
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: BookSevaWidget(
-                      args: SevaArgs(filterValue: widget.sevaArgs.filterValue),
-                      // isFilter: true,
+                  if (templeWithSevas != null)
+                    Column(
+                      children: [
+                        TempleDetailsWidget(
+                          temple: templeWithSevas!,
+                          onJoinPressed: () {},
+                        ),
+                        const SizedBox(height: 5),
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: BookSevaWidget(
+                            args: SevaArgs(sevaItemId: ''),
+                            // isFilter: true,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
                 ],
               ),
             ),

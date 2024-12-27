@@ -5,12 +5,12 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import '../../data/explore_temple.dart';
 
 class TempleImage extends StatefulWidget {
-  final List<ExploreTemple> temples;
+  final List<String> templeImages;
 
   const TempleImage({
-    Key? key,
-    required this.temples,
-  }) : super(key: key);
+    super.key,
+    required this.templeImages,
+  });
 
   @override
   State<TempleImage> createState() => _TempleImageState();
@@ -25,7 +25,7 @@ class _TempleImageState extends State<TempleImage> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(Duration(seconds: 5), (timer) {
-      if (_currentIndex < widget.temples.length - -1) {
+      if (_currentIndex < widget.templeImages.length - -1) {
         setState(() {
           _currentIndex++;
         });
@@ -54,12 +54,12 @@ class _TempleImageState extends State<TempleImage> {
       children: [
         Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Container(
+          child: SizedBox(
             width: double.infinity,
             height: 258,
             child: PageView.builder(
               controller: _pageController,
-              itemCount: widget.temples.length,
+              itemCount: widget.templeImages.length,
               onPageChanged: (index) {
                 setState(() {
                   _currentIndex = index;
@@ -71,7 +71,7 @@ class _TempleImageState extends State<TempleImage> {
                   height: 258,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(widget.temples[index].image),
+                      image: NetworkImage(widget.templeImages[index]),
                       fit: BoxFit.cover,
                     ),
                     borderRadius: BorderRadius.circular(16),
@@ -85,7 +85,7 @@ class _TempleImageState extends State<TempleImage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
-            widget.temples.length,
+            widget.templeImages.length,
                 (index) => Container(
               margin: const EdgeInsets.symmetric(horizontal: 8.0),
               child: CustomSvgIcons(

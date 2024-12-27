@@ -98,4 +98,6 @@ class ApiEndPoints {
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
   static const eCommerceBanner = '/e-commerce/banner';
+  static const getTemplesByItem = 'temple/user/order/by-selected-item';
+  static const getSevaByTemple = 'temple/user/order/items-list';
 }
