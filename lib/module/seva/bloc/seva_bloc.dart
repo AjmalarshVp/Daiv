@@ -1,22 +1,31 @@
-import 'package:bloc/bloc.dart';
+import 'dart:async';
+
+import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
+import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/domain/i_seva_repository.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'seva_event.dart';
 part 'seva_state.dart';
 
 class SevaBloc extends Bloc<SevaEvent, SevaState> {
-  static final SevaBloc _instance = SevaBloc._internal();
+  // static final SevaBloc _instance = SevaBloc._internal();
+  final ISevaRepository repository;
 
-  SevaBloc._internal() : super(SevaInitial()) {
+  SevaBloc(this.repository) : super(SevaInitial()) {
     on<ChangeButtonValue>(_onChangeButton);
     on<ProceedButton>(_onProceedButton);
+    on<GetDataBasedOnType>(_getDataBasedOnType);
+    on<GetTempleByItem>(_getTempleByItem);
   }
 
   List<Map<String, int>> donationList = [];
 
-  factory SevaBloc() {
-    return _instance;
-  }
+  // factory SevaBloc(this.repository) {
+  //   // return _instance;
+  // }
 
   _onChangeButton(ChangeButtonValue event, emit) {
     emit(ChangeButtonState(isChange: event.isChange));
@@ -49,5 +58,35 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
         isChange: event.isChange,
         amount: totalAmount.toString(),
         donationList: donationList));
+  }
+
+  void _getDataBasedOnType(
+    GetDataBasedOnType event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaLoadingState());
+    try {
+      print('on bloc');
+      final res = await repository.getItemsByType(itemType: event.itemType);
+      return emit(SevaDataFetchedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingSevaState(e.toString()));
+    }
+  }
+
+  void _getTempleByItem(
+    GetTempleByItem event,
+    Emitter<SevaState> emit,
+  ) async {
+    print('on get temples');
+    try {
+      final res = await repository.getTemplesByItemId(
+        itemId: event.itemId,
+        itemType: event.item,
+      );
+      return emit(TempleDataByItemFetchedState(templeData: res));
+    } catch (e) {
+      return emit(TempleDataErrorFetchingState(e.toString()));
+    }
   }
 }

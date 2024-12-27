@@ -75,4 +75,6 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
+  static const getTemplesByItem = 'temple/user/order/by-selected-item';
+  static const getSevaByTemple = 'temple/user/order/items-list';
 }
