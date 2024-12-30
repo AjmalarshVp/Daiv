@@ -100,7 +100,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
-      backgroundColor: Colors.black,
       body: SafeArea(
         child: Column(
           children: [
