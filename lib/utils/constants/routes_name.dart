@@ -101,6 +101,13 @@ class Routes {
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
   static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
+  static const ecommAddressLandingScreen = '/ecommAddressLandingScreen';
+  static const cartScreen = '/cartScreen';
+  static const productDetailsScreen = '/productDetailsScreen';
+  static const eCommFavouriteScreen = '/eCommFavouriteScreen';
+  static const productFilterScreen = '/productFilterScreen';
+  static const productsAndCategoryScreen = '/productsAndCategoryScreen';
+  static const productsScreen = '/productsScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
   static const bookShowmore = '/bookShowmore';
   static const musicShowmore = '/musicShowmore';
@@ -112,4 +119,5 @@ class Routes {
 
   static const exploreListScreen = '/exploreListScreen';
 
+  static const pujariLandingScreen = '/pujariLandingScreen';
 }

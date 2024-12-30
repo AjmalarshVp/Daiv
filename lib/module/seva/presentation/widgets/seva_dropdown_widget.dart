@@ -1,5 +1,6 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common_import.dart';
@@ -41,7 +42,7 @@ class _SevaDropdownWidgetState extends State<SevaDropdownWidget> {
 
   @override
   void initState() {
-    _bloc = SevaBloc();
+    _bloc = SevaBloc(SevaRepositoryImpl());
     super.initState();
   }
 

@@ -1,17 +1,19 @@
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/temple_details.dart';
+import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 
 class TempleDetailsWidget extends StatelessWidget {
-  final TempleDetails templeDetails;
+  final TempleWithSevasModel temple;
   final VoidCallback onJoinPressed;
 
   const TempleDetailsWidget({
     super.key,
-    required this.templeDetails,
+    required this.temple,
     required this.onJoinPressed,
   });
 
@@ -56,7 +58,7 @@ class TempleDetailsWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  templeDetails.templeName,
+                  temple.templeName ?? '',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -87,8 +89,8 @@ class TempleDetailsWidget extends StatelessWidget {
           ),
           SizedBox(height: 8),
           Text(
-            templeDetails.title,
-            maxLines: 3,
+            temple.mainDeityName ?? '',
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 16,
@@ -98,7 +100,7 @@ class TempleDetailsWidget extends StatelessWidget {
           ),
           SizedBox(height: 3),
           Text(
-            templeDetails.description,
+            temple.templeHistory ?? '',
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -126,10 +128,10 @@ class TempleDetailsWidget extends StatelessWidget {
           SizedBox(height: 8),
           Row(
             children: [
-              ..._buildRatingStars(templeDetails.rating),
+              ..._buildRatingStars(temple.rating!.toDouble()),
               SizedBox(width: 8),
               Text(
-                '${templeDetails.rating}',
+                '${temple.rating}',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -143,7 +145,7 @@ class TempleDetailsWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                formatReviewCount(templeDetails.reviewCount),
+                formatReviewCount(0),
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.black54,

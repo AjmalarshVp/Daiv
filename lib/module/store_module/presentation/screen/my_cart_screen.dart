@@ -1,13 +1,12 @@
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/constants/assets_path.dart';
+import '../../../store/cart/presentation/widgets/my_cart_widget.dart';
+import '../../../store/cart/presentation/widgets/shipping_address_widget.dart';
 import '../widget/bill_summary_widget.dart';
-import '../widget/my_cart_widget.dart';
-import '../widget/shipping_address_widget.dart';
 
 class MyCartScreen extends StatefulWidget {
   @override
@@ -43,7 +42,6 @@ class _MyCartScreenState extends State<MyCartScreen> {
     {'itemName': 'Total Amount', 'itemAmount': '₹1350'},
   ];
 
-
   final TextEditingController _addressController = TextEditingController();
 
   @override
@@ -62,17 +60,17 @@ class _MyCartScreenState extends State<MyCartScreen> {
                 itemCount: cartItems.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 8.0, horizontal: 12.0),
                     child: Column(
                       children: [
                         MyCartWidget(
-                          cartImage: cartItems[index]['productImage']!,
-                          cartPrize: cartItems[index]['productPrize']!,
-                          cartRating: cartItems[index]['productRating']!,
-                          cartName: cartItems[index]['productName']!,
-                          cartDelivery: cartItems[index]['productDelivery']!,
-                          cartoffer: cartItems[index]['productoffer']!
-                        ),
+                            cartImage: cartItems[index]['productImage']!,
+                            cartPrize: cartItems[index]['productPrize']!,
+                            cartRating: cartItems[index]['productRating']!,
+                            cartName: cartItems[index]['productName']!,
+                            cartDelivery: cartItems[index]['productDelivery']!,
+                            cartOffer: cartItems[index]['productoffer']!),
                         SizedBox(height: 12), // Space between items
                       ],
                     ),
@@ -82,7 +80,9 @@ class _MyCartScreenState extends State<MyCartScreen> {
               // SizedBox(height: 12),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12.0),
-                child: ShippingAddress(redeemText: 'Redeem 50 Mudras',),
+                child: ShippingAddress(
+                  redeemText: 'Redeem 50 Mudras',
+                ),
               ),
               const Padding(
                 padding: EdgeInsets.only(left: 12.0),
@@ -111,11 +111,15 @@ class _MyCartScreenState extends State<MyCartScreen> {
                   return BillSummaryWidget(
                     itemName: items[index]['itemName'] ?? '',
                     itemAmount: itemAmount,
-                    itemAmountColor: isNegative ? Colors.red : Colors.black, // Apply red color for negative amounts
+                    itemAmountColor: isNegative
+                        ? Colors.red
+                        : Colors.black, // Apply red color for negative amounts
                   );
                 },
               ),
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: CommonElevatedButton(

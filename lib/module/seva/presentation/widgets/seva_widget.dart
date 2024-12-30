@@ -1,25 +1,24 @@
+import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
-import 'package:daiv/module/seva/data/seva_module.dart';
+class SevaModuleWidget extends StatelessWidget {
+  final Content seva;
+  final bool isSelected;
+  final ValueChanged<bool> onSelectionChange;
 
-class SevaModuleWidget extends StatefulWidget {
-  final Seva seva;
-
-  SevaModuleWidget({required this.seva});
-
-  @override
-  _SevaModuleWidgetState createState() => _SevaModuleWidgetState();
-}
-
-class _SevaModuleWidgetState extends State<SevaModuleWidget> {
-  bool _isChecked = false;
+  const SevaModuleWidget({
+    super.key,
+    required this.seva,
+    required this.isSelected,
+    required this.onSelectionChange,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-      padding: EdgeInsets.all(10),
+      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
@@ -28,17 +27,20 @@ class _SevaModuleWidgetState extends State<SevaModuleWidget> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(
-              widget.seva.image,
+            child: Image.network(
+              seva.thumbnailUrl ?? '',
               width: 40,
               height: 40,
               fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) {
+                return const Center(child: CircularProgressIndicator());
+              },
             ),
           ),
           const SizedBox(width: 15),
           Expanded(
             child: Text(
-              widget.seva.name,
+              seva.itemName ?? '',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -48,14 +50,12 @@ class _SevaModuleWidgetState extends State<SevaModuleWidget> {
           ),
           GestureDetector(
             onTap: () {
-              setState(() {
-                _isChecked = !_isChecked;
-              });
+              onSelectionChange(!isSelected);
             },
             child: CustomSvgIcons(
               width: 24,
               height: 24,
-              icon: _isChecked ? SvgIcons.uncheckedIcon : SvgIcons.checkedIcon,
+              icon: isSelected ? SvgIcons.uncheckedIcon : SvgIcons.checkedIcon,
             ),
           ),
         ],
