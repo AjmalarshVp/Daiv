@@ -111,13 +111,13 @@ class Routes {
   static const sevaRaisedIssue = '/sevaRaisedIssue';
   static const bookShowmore = '/bookShowmore';
   static const musicShowmore = '/musicShowmore';
-  static const videoShowmore = '/videoShowmore';
+  static const videoShowMore = '/videoShowMore';
   static const templeShowmore = '/templeShowmore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
 
-
   static const exploreListScreen = '/exploreListScreen';
 
   static const pujariLandingScreen = '/pujariLandingScreen';
+  static const savedItemsScreen = '/savedItemsScreen';
 }

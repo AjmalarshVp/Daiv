@@ -1,7 +1,7 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/routes_name.dart';
@@ -10,8 +10,7 @@ import '../../data/music_model.dart';
 class MusicItemWidget extends StatefulWidget {
   final List<MusicItem> musicItems;
 
-  const MusicItemWidget({Key? key,
-    required this.musicItems}) : super(key: key);
+  const MusicItemWidget({super.key, required this.musicItems});
 
   @override
   State<MusicItemWidget> createState() => _MusicItemWidgetState();
@@ -20,53 +19,44 @@ class MusicItemWidget extends StatefulWidget {
 class _MusicItemWidgetState extends State<MusicItemWidget> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                "Music",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontFamily: 'font/Family/Headings',
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              GestureDetector(
-                onTap: () {
-                  context.push(Routes.musicShowmore);
-                  },
-                child: Container(
-                  padding: const EdgeInsets.all(4.0),
-                  child: const Text(
-                    "Show More",
-                    style: TextStyle(
-                      color: Color(0xFF8C5E26),
-                      fontFamily: 'var(--fontFamilyHeadings)',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      decoration: TextDecoration.underline,
-                      decorationStyle: TextDecorationStyle.solid,
-                      decorationColor: Color(0xFF8C5E26),
-                    ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Music",
+              style: style.bold16!,
+            ),
+            GestureDetector(
+              onTap: () {
+                context.push(Routes.musicShowmore);
+              },
+              child: Container(
+                padding: const EdgeInsets.all(4.0),
+                child: Text(
+                  style: style.medium14!.copyWith(
+                    color: const Color(0xFF8C5E26),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xFF8C5E26),
                   ),
+                  "Show More",
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
+        16.hGap,
         ListView.builder(
           shrinkWrap: true,
           itemCount: widget.musicItems.length,
           itemBuilder: (context, index) {
             final musicItem = widget.musicItems[index];
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding: EdgeInsets.only(bottom: 8.h),
               child: Row(
                 children: [
                   Container(
@@ -110,6 +100,7 @@ class _MusicItemWidgetState extends State<MusicItemWidget> {
                     width: 16,
                     height: 15,
                   ),
+                  15.wGap,
                 ],
               ),
             );
