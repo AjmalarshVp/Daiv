@@ -104,6 +104,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         onTap: () => context.push(Routes.orderRelatedIssues),
                         child: const HelpCenterCard(
                           cardName: 'Order Related Issues',
+                          // Order Related Issues,
                         ),
                       ),
                       24.hGap,
