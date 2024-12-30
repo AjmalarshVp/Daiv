@@ -4,9 +4,11 @@ class MemoryGameArgument {
   List<AllGameImage> image;
   int id;
   int? nextId;
+  int currentLevel;
   MemoryGameArgument({
     required this.image,
     required this.id,
+    required this.currentLevel,
     this.nextId,
   });
 }

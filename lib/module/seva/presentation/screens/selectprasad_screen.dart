@@ -1,4 +1,5 @@
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -28,23 +29,17 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
     Seva(name: 'Lemon Rice', image: 'assets/png/lemon_rice.png'),
   ];
 
-  List<Seva> filteredPrasadaList = [];
+  List<Content> filteredPrasadaList = [];
   TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    filteredPrasadaList = prasadaList;
     searchController.addListener(_filterPrasadas);
   }
 
   void _filterPrasadas() {
     String query = searchController.text.toLowerCase();
-    setState(() {
-      filteredPrasadaList = prasadaList
-          .where((prasada) => prasada.name.toLowerCase().contains(query))
-          .toList();
-    });
   }
 
   @override
@@ -73,7 +68,11 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
             child: ListView.builder(
               itemCount: filteredPrasadaList.length,
               itemBuilder: (context, index) {
-                return SevaModuleWidget(seva: filteredPrasadaList[index]);
+                return SevaModuleWidget(
+                  seva: filteredPrasadaList[index],
+                  isSelected: false,
+                  onSelectionChange: (v) {},
+                );
               },
             ),
           ),
@@ -84,11 +83,11 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
               onPressed: () {
                 context.push(
                   Routes.exploreTemple,
-                  extra: SevaArgs(
-                    filterValue: [
-                      'Prasadam'
-                    ],
-                  ),
+                  // extra: SevaArgs(
+                  //   filterValue: [
+                  //     'Prasadam'
+                  //   ],
+                  // ),
                 );
               },
             ),

@@ -1,4 +1,5 @@
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -16,32 +17,17 @@ class DonationListScreen extends StatefulWidget {
 }
 
 class DonationListScreenState extends State<DonationListScreen> {
-  final List<Seva> donationList = [
-    Seva(name: 'Annadaan Donation', image: 'assets/png/annadaan.png'),
-    Seva(name: 'Godaan Donation', image: 'assets/png/godaan.png'),
-    Seva(name: 'Clothes Donation', image: 'assets/png/clothes.png'),
-    Seva(name: 'Education Donation', image: 'assets/png/education.png'),
-    Seva(name: 'Deep Daan', image: 'assets/png/deep.png'),
-    Seva(name: 'Samagri Donation', image: 'assets/png/samagri.png'),
-  ];
-
-  List<Seva> filteredDonationList = [];
+  List<Content> filteredDonationList = [];
   TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    filteredDonationList = donationList;
     searchController.addListener(_filterDonations);
   }
 
   void _filterDonations() {
     String query = searchController.text.toLowerCase();
-    setState(() {
-      filteredDonationList = donationList
-          .where((donation) => donation.name.toLowerCase().contains(query))
-          .toList();
-    });
   }
 
   @override
@@ -70,7 +56,11 @@ class DonationListScreenState extends State<DonationListScreen> {
             child: ListView.builder(
               itemCount: filteredDonationList.length,
               itemBuilder: (context, index) {
-                return SevaModuleWidget(seva: filteredDonationList[index]);
+                return SevaModuleWidget(
+                  seva: filteredDonationList[index],
+                  isSelected: false,
+                  onSelectionChange: (v) {},
+                );
               },
             ),
           ),
@@ -81,9 +71,9 @@ class DonationListScreenState extends State<DonationListScreen> {
               onPressed: () {
                 context.push(
                   Routes.exploreTemple,
-                  extra: SevaArgs(
-                    filterValue: ['Donation'],
-                  ),
+                  // extra: SevaArgs(
+                  //   filterValue: ['Donation'],
+                  // ),
                 );
               },
             ),

@@ -5,6 +5,8 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
+import '../../../pujari_filter/widgets/pujari_sort_filter_widget.dart';
+
 class PujariListLandingScreen extends StatefulWidget {
   PujariListLandingScreen({super.key, required this.args});
   final PujaListArgs args;
@@ -66,7 +68,7 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
     ],
     "Samskara": [
       {
-        "image": AssetsPath.namakaran,
+        "image": AssetsPath.shradh1,
         "buttonName": "Lakshmi Puja",
         'secondImage': AssetsPath.shradh1,
         "secondButtonLabel": "Samskara"
@@ -162,6 +164,7 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: const PujariSortFilterWidget(),
     );
   }
 }

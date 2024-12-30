@@ -13,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class MemoryGameScreen extends StatefulWidget {
   const MemoryGameScreen({super.key, required this.images});
@@ -64,7 +65,11 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         _timer.cancel();
         // _showLoseDialog();
         GameDialogBox.showFailureDialog(context,
-            buttonName: 'Try again!', desc: 'Try again, make it count!');
+            buttonName: 'Try again!',
+            desc: 'Try again, make it count!', onTap: () {
+          context.pop();
+          context.pop();
+        });
       }
     });
   }
@@ -125,7 +130,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
     final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Level 1',
+        title: 'Level ${widget.images.currentLevel}',
         action: [
           const Icon(Icons.access_time_outlined),
           5.wGap,
@@ -260,11 +265,12 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
       // _showWinDialog();
       _bloc.add(PostCompleteGameEvent(
           id: widget.images.id, duration: _remainingTime));
-      GameDialogBox.showWohDialog(
-        context,
-        desc: 'Congratulations Level Up',
-        buttonName: 'Level ${widget.images.nextId}',
-      );
+      GameDialogBox.showWohDialog(context,
+          desc: 'Congratulations Levelled Up',
+          buttonName: 'Level ${widget.images.nextId}', onTap: () {
+        context.pop();
+        context.pop();
+      });
     }
     return completed;
   }

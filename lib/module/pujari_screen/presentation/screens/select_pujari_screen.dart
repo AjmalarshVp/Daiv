@@ -4,6 +4,8 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
+import '../../../pujari_filter/widgets/pujari_sort_filter_widget.dart';
+
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({Key? key}) : super(key: key);
 
@@ -90,6 +92,7 @@ class _SelectPujariScreenState extends State<SelectPujariScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: const PujariSortFilterWidget(),
     );
   }
 }
