@@ -31,12 +31,12 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late SpinnerBloc _spinnerBloc;
 
 final  List<String> petalTexts = [
-      "hope is a good thing",
-      'its a bright day',
-      "10 Coins",
-      "Check your horscope",
-      '30 Coins',
-      '15 Coins',
+      "",
+      '',
+      "",
+      "",
+      '',
+      '',
   ];
 
   @override
