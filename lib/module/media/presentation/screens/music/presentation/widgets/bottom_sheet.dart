@@ -13,7 +13,6 @@ void showOptions({
   VoidCallback? onShareTap,
   bool showAddToQueue = false,
   bool isSharing = false,
-
 }) {
   showModalBottomSheet(
     context: context,
@@ -38,11 +37,49 @@ void showOptions({
                 height: 24.0,
                 icon: SvgIcons.musicQueueIcon,
               ),
-              title: const Text('Add to Queue'),
+              title:
+                  const Text(
+                    'Add to Queue',
+                    style: TextStyle(
+                      fontSize: 20.0, // Sets the font size to 20px
+                    ),
+                  ),
               onTap: () {
+                Navigator.pop(context);
+                // Show "Added to Queue" text with an SVG icon
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    backgroundColor: Colors.white,
+                    content: Container(
+                      height: 70,
+                      padding: const EdgeInsets.all(10),
+                      color: Colors.white,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomSvgIcons(
+                            width: 24.0,
+                            height: 24.0,
+                            icon: SvgIcons.checkicon,
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            'Added to Queue',
+                            style: TextStyle(
+                              fontSize: 20.0,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    duration: const Duration(seconds: 2),
+                  ),
+                );
                 if (onAddToQueueTap != null) onAddToQueueTap();
               },
             ),
+
           ListTile(
             leading: CustomSvgIcons(
               width: 24.0,
@@ -77,10 +114,10 @@ void showOptions({
             onTap: () async {
               if (!isSharing) {
                 isSharing = true;
-              await Share.share('share');
+                await Share.share('share');
                 isSharing = false;
               }
-            }
+            },
           ),
         ],
       ),
