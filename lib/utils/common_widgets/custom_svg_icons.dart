@@ -243,5 +243,6 @@ class SvgIcons {
 
   static String forward_arow = "assets/svg/forward_icon.svg";
   static String circleIcon = "assets/svg/circle_icon.svg";
+  static String checkicon = "assets/svg/checkicon.svg";
 
 }
