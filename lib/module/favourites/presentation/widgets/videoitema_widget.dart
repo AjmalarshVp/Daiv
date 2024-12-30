@@ -1,4 +1,5 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -8,114 +9,131 @@ import '../../../../utils/constants/routes_name.dart';
 import '../../data/video_model.dart';
 
 class VideosItemWidget extends StatefulWidget {
-  final List<VideoItem> videoItems;
+  final List<FavVideo> videoItems;
 
   const VideosItemWidget({
-    Key? key,
+    super.key,
     required this.videoItems,
-  }) : super(key: key);
+  });
 
   @override
   State<VideosItemWidget> createState() => _VideosItemWidgetState();
 }
 
 class _VideosItemWidgetState extends State<VideosItemWidget> {
+  String formatSecondsToTime(int seconds) {
+    int minutes = seconds ~/ 60;
+    int remainingSeconds = seconds % 60;
+
+    String formattedMinutes = minutes.toString().padLeft(2, '0');
+    String formattedSeconds = remainingSeconds.toString().padLeft(2, '0');
+
+    return "$formattedMinutes:$formattedSeconds";
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Videos',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontFamily: 'font/Family/Headings',
-                  fontWeight: FontWeight.w700,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Videos',
+              style: style.bold16!,
+            ),
+            GestureDetector(
+              onTap: () {
+                context.push(
+                  Routes.videoShowMore,
+                  extra: widget.videoItems,
+                );
+              },
+              child: Text(
+                "Show More",
+                style: style.medium14!.copyWith(
+                  color: const Color(0xFF8C5E26),
+                  decoration: TextDecoration.underline,
+                  decorationColor: const Color(0xFF8C5E26),
                 ),
               ),
-              GestureDetector(
-                onTap: () {
-                  context.push(Routes.videoShowmore);
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(4.0),
-                  child: const Text(
-                    "Show More",
-                    style: TextStyle(
-                      color: Color(0xFF8C5E26),
-                      fontFamily: 'var(--fontFamilyHeadings)',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      decoration: TextDecoration.underline,
-                      decorationStyle: TextDecorationStyle.solid,
-                      decorationColor: Color(0xFF8C5E26),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
+        16.hGap,
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: widget.videoItems.map((video) {
-              return Padding(
-                padding: const EdgeInsets.only(right: 16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 193,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        image: DecorationImage(
-                          image: AssetImage(video.imageUrl),
-                          fit: BoxFit.cover,
+              return GestureDetector(
+                onTap: () {
+                  context.push(
+                    Routes.videoPlayerScreen,
+                    extra: VideoArguments(
+                      url: video.videoUrl,
+                      title: video.title,
+                      desc: video.description,
+                      isFav: video.favourite,
+                      id: video.id,
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: EdgeInsets.only(right: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 193.w,
+                        height: 120.h,
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(8),
+                          image: DecorationImage(
+                            image: NetworkImage(video.thumbNailUrl),
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            height: 26,
-                            width: 54,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4),
-                              color: Colors.black,
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            child: Text(
-                              video.title,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                        child: Align(
+                          alignment: Alignment.bottomRight,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Container(
+                              height: 26,
+                              width: 54,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                color: Colors.black,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
+                              child: Text(
+                                formatSecondsToTime(video.durationInSecs),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    8.hGap,
-                    Row(
-                      children: [
-                        Column(
+                      8.hGap,
+                      SizedBox(
+                        width: 190.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             SizedBox(
-                              height: 36.h,
-                              width: 126.w,
+                              height: 40.h,
+                              width: 130.w,
                               child: Text(
-                                video.videoName,
-                                textAlign:  TextAlign.left,
+                                video.title,
+                                textAlign: TextAlign.left,
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 2,
                                 style: const TextStyle(
@@ -125,21 +143,21 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
                                 ),
                               ),
                             ),
+                            const Spacer(),
+                            CustomSvgIcons(
+                              icon: SvgIcons.menuThreeDot,
+                            ),
+                            10.wGap,
                           ],
                         ),
-                        25.wGap,
-                        CustomSvgIcons(
-                          icon: SvgIcons.menuThreeDot,
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
               );
             }).toList(),
           ),
         ),
-
       ],
     );
   }

@@ -58,6 +58,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
           ),
           25.wGap,
           CustomSvgIcons(
+            onTap: () => context.push(Routes.savedItemsScreen),
             icon: SvgIcons.heartIcon,
             color: const Color(0xff67687C),
           ),
