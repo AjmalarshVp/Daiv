@@ -100,4 +100,6 @@ class ApiEndPoints {
   static const eCommerceBanner = '/e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+
+  static const getFavVideos = '/video/allFavourite';
 }
