@@ -21,31 +21,31 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       "image": AssetsPath.onBoardingImage,
       "title": const TextSpan(
         text: "Receive spiritual  ",
-        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Color(0xffE6E6E6), fontSize: 24, fontWeight: FontWeight.w700),
         children: [
           TextSpan(
             text: "bliss, ",
-            style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),
           TextSpan(
             text: "simple",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
           TextSpan(
             text: " rituals, ",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ), TextSpan(
             text: "and ",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
 
           TextSpan(
             text: "prasadam",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),
           TextSpan(
             text: ".",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
         ],
       ),
@@ -54,28 +54,28 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       "image": AssetsPath.onBoardingImage2,
       "title": const TextSpan(
         text: "",
-        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Color(0xffE6E6E6), fontSize: 24, fontWeight: FontWeight.w700),
         children: [
 
           TextSpan(
             text: "Puja items ",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ), TextSpan(
-            text: "and , ",
-            style: TextStyle(color: Colors.white),
+            text: "and",
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),TextSpan(
-            text: "priests, ",
-            style: TextStyle(color: Colors.amber),
+            text: " priests,",
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),
           TextSpan(
             text: "ready to serve your",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ), TextSpan(
             text: " divine needs",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),TextSpan(
             text: ".",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
         ],
       ),
@@ -84,28 +84,28 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       "image": AssetsPath.onBoardingImage3,
       "title": const TextSpan(
         text: "Create your ",
-        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Color(0xffE6E6E6), fontSize: 24, fontWeight: FontWeight.bold),
         children: [
           TextSpan(
             text: "temple ",
-            style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ), TextSpan(
             text: "and seek  ",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),TextSpan(
             text: "blessings ",
-            style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+            style: TextStyle(color:Color(0xffF2CF66),),
           ),
           TextSpan(
             text: "from your",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ), TextSpan(
             text: " deity.",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),
           TextSpan(
             text: ".",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
         ],
       ),
@@ -115,22 +115,22 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       "title": const
       TextSpan(
         text: "Learn through ",
-        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Color(0xffE6E6E6), fontSize: 24, fontWeight: FontWeight.bold),
         children: [
           TextSpan(
             text: "games ",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),  TextSpan(
             text: "and get a chance to",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
           TextSpan(
             text: " win rewards",
-            style: TextStyle(color: Colors.amber),
+            style: TextStyle(color: Color(0xffF2CF66)),
           ),
           TextSpan(
             text: ".",
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color:  Color(0xffE6E6E6)),
           ),
         ],
       ),
@@ -328,7 +328,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                               backgroundColor: Colors.transparent,
                               shadowColor: Colors.transparent,
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 120, vertical: 17),
+                                  horizontal: 20, vertical: 17),
                             ),
                             child: const Text(
                               'Get Started',

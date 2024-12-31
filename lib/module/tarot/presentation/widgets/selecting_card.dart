@@ -34,7 +34,7 @@ class SelectingCard extends StatelessWidget {
           children: [
             65.hGap,
             SizedBox(
-              width: 104.w,
+              width: 108.w,
               child: TextWidget(
                 textContent: cardDsc,
                 tStyle: style.medium14!.copyWith(

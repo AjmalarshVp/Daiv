@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../widget/spinner_dialog.dart';
 import '../widget/spinning_widget.dart';
 
@@ -95,6 +96,12 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           appBar: CustomAppBar(
             title: "Bhagya Chakra",
             backGroundColor: Colors.white,
+            action: [
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: CustomSvgIcons(icon: SvgIcons.notificationdot),
+              ),
+            ],
           ),
           body: Container(
             width: MediaQuery.of(context).size.width,

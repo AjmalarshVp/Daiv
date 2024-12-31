@@ -23,6 +23,7 @@ class ReelsPlayer extends StatefulWidget {
 class _ReelsPlayerState extends State<ReelsPlayer> {
   late VideoPlayerController controller;
   bool _isSharing = false;
+  bool isLiked = false;
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
@@ -153,15 +154,23 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       GestureDetector(
-                        onTap: () =>
-                            widget.onLike.call(widget.reelContent.reels.id),
+                        // onTap: () =>
+                        //     widget.onLike.call(widget.reelContent.reels.id),
+
+                        onTap: () {
+                          setState(() {
+                            isLiked = !isLiked;
+                          });
+                          widget.onLike.call(widget.reelContent.reels.id);
+                        },
                         child: Column(
                           children: [
                             CustomSvgIcons(
                                 icon:
-                                    widget.reelContent.userReelInteraction.liked
-                                        ? SvgIcons.filledFav
-                                        : SvgIcons.filledFav),
+                                    // widget.reelContent.userReelInteraction.liked
+                                isLiked
+                                        ? SvgIcons.redHeart
+                                        : SvgIcons.whiteHeart),
                             const SizedBox(height: 4),
                             Text(
                               widget.reelContent.reels.likeCount.toString(),

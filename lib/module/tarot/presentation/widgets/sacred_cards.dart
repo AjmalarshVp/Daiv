@@ -23,14 +23,16 @@ class SacredCards extends StatelessWidget {
       ),
       child: Column(
         children: [
-          25.hGap,
+          45.hGap,
           SizedBox(
             width: 85.w,
+            height: 100.h,
             child: TextWidget(
               textContent: desc ?? '"Reveal your divine message."',
               tStyle: style.regular10!.copyWith(
                 color: Colors.black,
               ),
+              overFlow: desc == null ? null : TextOverflow.ellipsis,
             ),
           ),
         ],
