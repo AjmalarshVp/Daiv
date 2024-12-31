@@ -104,7 +104,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const AstroLandingScreen(),
+      builder: (context, state) =>  EditProfilePage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

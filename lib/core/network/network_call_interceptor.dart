@@ -16,9 +16,9 @@ class NetworkCallInterceptors extends Interceptor {
         (options.path != ApiEndPoints.otpLogin) ||
         (options.path != ApiEndPoints.registerUser)) {
       options.headers.addAll({
-        // "Authorization": "Bearer $token",
-        "Authorization":
-            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijg1OTA2NTIwMzciLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoiS2FydGhpayBEaWxlZXAiLCJSb2xlcyI6WyJST0xFX1VTRVIiXSwic2lnblVwU3RhZ2UiOiJFTUFJTF9OT1RfVkVSSUZJRUQiLCJ1c2VySWQiOjIwLCJlbWFpbCI6ImthcnRoaWtkaWxlZXBAZ21haWwuY29tIiwic3ViIjoiMDdhMTE4MTQtNjhkNi00OGQwLTk4MWEtZWU3ZjcyM2M0NGFjIiwiaWF0IjoxNzM1MjExNzM4LCJleHAiOjE3MzUyOTgxMzh9.FnggpY0Jm7_Ue_Fi3fWqPK2XsZg5Swdg3ZtfoJ7WKQQ",
+        "Authorization": "Bearer $token",
+        // "Authorization":
+        //     "Bearer eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijk5NjY0MzY2MzMiLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoiTU9JTiIsIlJvbGVzIjpbIlJPTEVfVVNFUiJdLCJzaWduVXBTdGFnZSI6IkVNQUlMX05PVF9WRVJJRklFRCIsInVzZXJJZCI6NDQsImVtYWlsIjoiU0hFSUsuTU9JTlVERElON0BHTUFJTC5DT00iLCJzdWIiOiI4MjE3NTEyNy0wYTk4LTQ5NzQtYTZlMy0xMGJhMTk0NWY5MWIiLCJpYXQiOjE3MzUyOTg2NTIsImV4cCI6MTczNTM4NTA1Mn0.CLhLx5-vIemfU8KcsR_dql0dxwz78hFKbyb7zz1ZBCA",
 
         });
     }

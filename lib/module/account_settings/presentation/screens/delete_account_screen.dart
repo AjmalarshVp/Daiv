@@ -11,10 +11,10 @@ import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../data/delete_acc_model.dart';
 import '../../domain/delete_account_repository_impl.dart';
-import '../../domain/delete_reason_repository_impl.dart';
-import '../bloc/delete_acc_reason_bloc.dart';
-import '../bloc/delete_acc_reason_event.dart';
-import '../bloc/delete_acc_reason_state.dart';
+
+import '../bloc/delete_account_bloc.dart';
+import '../bloc/delete_account_event.dart';
+import '../bloc/delete_account_state.dart';
 import '../widgets/delete_reason_list_widgets.dart';
 class DeleteAccountScreen extends StatefulWidget {
   const DeleteAccountScreen({super.key});

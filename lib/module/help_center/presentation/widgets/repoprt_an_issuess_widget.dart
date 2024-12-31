@@ -6,8 +6,8 @@ import '../../../../common_import.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 
-import '../bloc/report_an_issue__bloc.dart';
-import '../bloc/report_an_issue__state.dart';
+import '../bloc/help_center_bloc.dart';
+import '../bloc/help_center_state.dart';
 
 class ReporAnIssuesListWidget extends StatelessWidget {
   final ValueChanged<int?> onReasonSelected;

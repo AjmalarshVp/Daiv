@@ -79,10 +79,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      ProfileImageWidget(
-                        profilepic: userImage,
-                        gender: userGender,
-                      ),
+                      // ProfileImageWidget(
+                      //   profilepic: userImage,
+                      //   gender: userGender,
+                      // ),
                       20.wGap,
                       Expanded(
                         child: Column(

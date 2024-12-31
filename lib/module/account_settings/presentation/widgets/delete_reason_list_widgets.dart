@@ -5,8 +5,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../common_import.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-import '../bloc/delete_acc_reason_bloc.dart';
-import '../bloc/delete_acc_reason_state.dart';
+
+import '../bloc/delete_account_bloc.dart';
+import '../bloc/delete_account_state.dart';
 import '../screens/delete_account_screen_backup.dart';
 
 class DeleteReasonListWidget extends StatelessWidget {

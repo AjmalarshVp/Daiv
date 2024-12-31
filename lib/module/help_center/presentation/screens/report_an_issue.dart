@@ -9,14 +9,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../utils/common_widgets/custom_bottom_sheet.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-import '../../../account_settings/domain/delete_reason_repository_impl.dart';
 import '../../data/model/save_report_issue_model.dart';
-import '../../domain/report_an_issue_repository_impl.dart';
+import '../../domain/help_center_repository_impl.dart';
 
-import '../../domain/save_report_issue_repository_impl.dart';
-import '../bloc/report_an_issue__bloc.dart';
-import '../bloc/report_an_issue__event.dart';
-import '../bloc/report_an_issue__state.dart';
+import '../bloc/help_center_bloc.dart';
+import '../bloc/help_center_event.dart';
+import '../bloc/help_center_state.dart';
+
 import '../widgets/repoprt_an_issuess_widget.dart';
 
 class ReportAnIssueScreen extends StatefulWidget {

@@ -9,11 +9,11 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/report_an_issue_repository_impl.dart';
+import '../../domain/help_center_repository_impl.dart';
 
-import '../bloc/report_an_issue__bloc.dart';
-import '../bloc/report_an_issue__event.dart';
-import '../bloc/report_an_issue__state.dart';
+import '../bloc/help_center_bloc.dart';
+import '../bloc/help_center_event.dart';
+import '../bloc/help_center_state.dart';
 import '../widgets/raised_issues_card.dart';
 
 class RaisedIssueScreen extends StatefulWidget {

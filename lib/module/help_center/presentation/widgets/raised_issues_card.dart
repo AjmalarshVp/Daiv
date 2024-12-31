@@ -6,8 +6,8 @@ import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 
-import '../bloc/report_an_issue__bloc.dart';
-import '../bloc/report_an_issue__state.dart'; // Import raised issue state
+import '../bloc/help_center_bloc.dart';
+import '../bloc/help_center_state.dart';
 
 class RaisedIssueListWidget extends StatelessWidget {
   const RaisedIssueListWidget({super.key});
