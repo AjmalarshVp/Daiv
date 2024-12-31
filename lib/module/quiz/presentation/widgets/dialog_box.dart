@@ -6,6 +6,8 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/constants/assets_path.dart';
+
 class QuizDialogBox {
   static showFailureDialog(BuildContext context) {
     final theme = Theme.of(context);
@@ -50,10 +52,17 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
+                SizedBox(height: 10),
+                Image.asset(
+                  GifPath.sad, // Path to your GIF file
+                  height: 100,  // Adjust the height if needed
+                  width: 100,   // Adjust the width if needed
+                ),
                 const Spacer(),
                 CommonElevatedButton(
                   width: 135.w,
                   label: 'Read Astro',
+                  color: Colors.black,
                   bgColor: Colors.white,
                 ),
               ],

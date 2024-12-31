@@ -245,5 +245,6 @@ class SvgIcons {
   static String circleIcon = "assets/svg/circle_icon.svg";
   static String whiteHeart = "assets/svg/white_heart.svg";
   static String redHeart = "assets/svg/red_heart.svg";
+  static String checkicon = "assets/svg/checkicon.svg";
 
 }
