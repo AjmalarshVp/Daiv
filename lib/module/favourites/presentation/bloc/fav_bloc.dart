@@ -1,3 +1,4 @@
+import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/domain/fav_repo.dart';
 import 'package:equatable/equatable.dart';
@@ -10,9 +11,21 @@ class FavBloc extends Bloc<FavEvent, FavState> {
   late FavRepo repository;
   FavBloc(this.repository) : super(FavInitial()) {
     on<GetFavVideos>(_getFavVideos);
+    on<GetFavMusics>(_getFavMusics);
+    on<LikeUnLikeMusics>(_likeUnLikeMusics);
   }
-  _getFavVideos(FavEvent event, Emitter<FavState> emit) async {
+  _getFavVideos(GetFavVideos event, Emitter<FavState> emit) async {
     List<FavVideo> data = await repository.getAllFavVideo();
     emit(FavVideosState(data: data));
+  }
+
+  _getFavMusics(GetFavMusics event, Emitter<FavState> emit) async {
+    List<MusicContent> data = await repository.getAllFavMusic();
+    emit(FavMusicsState(data: data));
+  }
+
+  _likeUnLikeMusics(LikeUnLikeMusics event, Emitter<FavState> emit) async {
+    bool res = await repository.likeMusic(event.id);
+    emit(MusicsLikeState(data: res));
   }
 }

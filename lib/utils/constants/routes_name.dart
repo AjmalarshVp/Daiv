@@ -110,7 +110,7 @@ class Routes {
   static const productsScreen = '/productsScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
   static const bookShowmore = '/bookShowmore';
-  static const musicShowmore = '/musicShowmore';
+  static const musicShowMore = '/musicShowMore';
   static const videoShowMore = '/videoShowMore';
   static const templeShowmore = '/templeShowmore';
   static const productShowmore = '/productShowmore';

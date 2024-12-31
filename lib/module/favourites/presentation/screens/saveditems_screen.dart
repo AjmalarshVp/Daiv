@@ -31,6 +31,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
   @override
   void initState() {
     _bloc = FavBloc(FavRepoImpl())..add(GetFavVideos());
+    _bloc.add(GetFavMusics());
 
     super.initState();
   }
@@ -190,8 +191,31 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
                         child: Column(
                           children: [
                             24.hGap,
-                            MusicItemWidget(musicItems: musicItem),
-                            32.hGap,
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavMusicsState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavMusicsState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return MusicItemWidget(
+                                    musicItems: state.data,
+                                    onBack: () {
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                    onUnLike: (int id) {
+                                      _bloc.add(LikeUnLikeMusics(id: id));
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
+                            24.hGap,
                             BlocBuilder<FavBloc, FavState>(
                               buildWhen: (pre, cur) {
                                 return (cur is FavVideosState);

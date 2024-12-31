@@ -25,6 +25,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_detai
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
+import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
@@ -622,8 +623,10 @@ final router = GoRouter(
       builder: (context, state) => const SavedItemsScreen(),
     ),
     GoRoute(
-      path: Routes.musicShowmore,
-      builder: (context, state) => const MusicSeemoreScreen(),
+      path: Routes.musicShowMore,
+      builder: (context, state) => MusicSeeMoreScreen(
+        musicItems: state.extra as List<MusicContent>,
+      ),
     ),
     GoRoute(
       path: Routes.videoShowMore,
