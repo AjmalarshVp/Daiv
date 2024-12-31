@@ -1,0 +1,248 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_field.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:daiv/module/seva/data/seva_model.dart';
+
+import '../../../../utils/common_widgets/custom_border_widget.dart';
+
+class PrasadhamTempleScreen extends StatefulWidget {
+  const PrasadhamTempleScreen({super.key, required this.args});
+
+  final PrasadhamTempleScreenArgs args;
+
+  @override
+  State<PrasadhamTempleScreen> createState() => _PrasadhamTempleScreenState();
+}
+
+class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
+  List<Content> prasadhams = [];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
+    return BlocProvider(
+      create: (context) => SevaBloc(SevaRepositoryImpl())
+        ..add(
+          GetPrasadhamByTempleEvent(
+            item: widget.args.itemType,
+            templeId: widget.args.temple.templeId.toString(),
+          ),
+        ),
+      child: BlocConsumer<SevaBloc, SevaState>(
+        listener: (context, state) {
+          if (state is TemplePrasadhamDataLoadedState) {}
+        },
+        builder: (context, state) {
+          return CustomScaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(title: widget.args.temple.templeName ?? ''),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    TempleImage(
+                      templeImages: [
+                        widget.args.temple.templeThumbnailUrl ?? ''
+                      ],
+                    ),
+                    10.hGap,
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  widget.args.temple.templeName ?? '',
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              SizedBox(width: 10),
+                              CustomButton(
+                                label: 'Join',
+                                textColor: Colors.black,
+                                bgColor: Colors.white,
+                                onPressed: () {},
+                              )
+                            ],
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            widget.args.temple.mainDeityName ?? '',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          SizedBox(height: 3),
+                          Text(
+                            widget.args.temple.address ?? '',
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          GestureDetector(
+                            onTap: () {
+                              // context.push(Routes.sevaSeeMoreScreen);
+                            },
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: Text(
+                                'Show More',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF8C5E26),
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 8),
+                          Row(
+                            children: [
+                              ..._buildRatingStars(
+                                widget.args.temple.rating?.toDouble() ?? 0,
+                              ),
+                              SizedBox(width: 8),
+                              Text(
+                                '${widget.args.temple.rating}',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                formatReviewCount(
+                                    widget.args.temple.rating?.toInt() ?? 0),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {},
+                                child: CustomSvgIcons(
+                                  icon: SvgIcons.shareIcon,
+                                  height: 15,
+                                  width: 15,
+                                ),
+                              ),
+                            ],
+                          ),
+                          15.hGap,
+                          Text('Check Delivery', style: style.regular18),
+                          8.hGap,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: CustomTextFormField(
+                                  hintText: 'Enter Pincode',
+                                  height: 50,
+                                  textEditingController:
+                                      TextEditingController(),
+                                ),
+                              ),
+                              10.wGap,
+                              CustomButton(
+                                label: 'Check',
+                                textColor: Colors.black,
+                                bgColor: Colors.white,
+                                onPressed: () {},
+                              ),
+                            ],
+                          ),
+                          10.hGap,
+                          Row(
+                            children: [
+                              CustomSvgIcons(icon: SvgIcons.box),
+                              10.wGap,
+                              Text(
+                                'Expected delivery in 7-8 days',
+                                style: style.regular14lightGrey?.copyWith(
+                                  color: const Color(0xFF67687C),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  String formatReviewCount(int count) {
+    if (count >= 1000) {
+      return '${(count / 1000).toStringAsFixed(1)}k Reviews';
+    } else {
+      return '$count Reviews';
+    }
+  }
+
+  List<Widget> _buildRatingStars(double rating) {
+    List<Widget> stars = [];
+    int fullStars = rating.toInt();
+    double partialStar = rating - fullStars;
+
+    for (int i = 0; i < fullStars; i++) {
+      stars.add(Icon(Icons.star, color: Colors.amber, size: 20));
+    }
+
+    if (partialStar > 0) {
+      stars.add(Icon(Icons.star_half, color: Colors.amber, size: 20));
+    }
+
+    for (int i = fullStars + (partialStar > 0 ? 1 : 0); i < 5; i++) {
+      stars.add(Icon(Icons.star_border, color: Colors.amber, size: 20));
+    }
+
+    return stars;
+  }
+}

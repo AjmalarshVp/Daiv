@@ -96,10 +96,13 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
@@ -203,16 +206,14 @@ final router = GoRouter(
       builder: (context, state) {
         final extras = state.extra as Map<String, dynamic>? ?? {};
         final zodiac = extras['zodiac'] as String? ?? '';
-        final icon = extras['icon'] as String? ?? ''; // Retrieve the icon parameter
+        final icon =
+            extras['icon'] as String? ?? ''; // Retrieve the icon parameter
         return AstroDetailsScreen(
           zodiac: zodiac,
           icon: icon, // Pass icon to your screen
         );
       },
     ),
-
-
-
     GoRoute(
       path: Routes.sacredSolutionsScreen,
       builder: (context, state) => const SacredSolutionsScreen(),
@@ -441,6 +442,12 @@ final router = GoRouter(
               sevaArgs: state.extra as SevaTempleScreenArgs,
             )),
     GoRoute(
+      path: Routes.prasadhamTempleScreen,
+      builder: (context, state) => PrasadhamTempleScreen(
+        args: state.extra as PrasadhamTempleScreenArgs,
+      ),
+    ),
+    GoRoute(
       path: Routes.accountSettingsScreen,
       builder: (context, state) => AccountSettingsScreen(),
     ),
@@ -490,11 +497,15 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
-      builder: (context, state) => const NewDetailsScreen(),
+      builder: (context, state) => NewDetailsScreen(
+        args: state.extra as NewDetailsScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
+      builder: (context, state) => CheckoutScreen(
+        checkoutScreenArgs: state.extra as CheckoutScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.playListSongs,
@@ -599,10 +610,6 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookShowmore,
       builder: (context, state) => const BookSeemoreScreen(),
-    ),
-    GoRoute(
-      path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
     ),
     GoRoute(
       path: Routes.musicShowmore,

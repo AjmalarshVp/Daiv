@@ -3,13 +3,13 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 
 class SevaModuleWidget extends StatelessWidget {
-  final Content seva;
+  final Content item;
   final bool isSelected;
   final ValueChanged<bool> onSelectionChange;
 
   const SevaModuleWidget({
     super.key,
-    required this.seva,
+    required this.item,
     required this.isSelected,
     required this.onSelectionChange,
   });
@@ -28,7 +28,7 @@ class SevaModuleWidget extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.network(
-              seva.thumbnailUrl ?? '',
+              item.thumbnailUrl ?? '',
               width: 40,
               height: 40,
               fit: BoxFit.cover,
@@ -40,7 +40,7 @@ class SevaModuleWidget extends StatelessWidget {
           const SizedBox(width: 15),
           Expanded(
             child: Text(
-              seva.itemName ?? '',
+              item.itemName ?? '',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,

@@ -59,7 +59,7 @@ class SevaListScreenState extends State<SevaListScreen> {
       child: BlocConsumer<SevaBloc, SevaState>(
         listener: (context, state) {
           if (state is SevaDataFetchedState) {
-            filteredSevaList.addAll(state.seva.content);
+            filteredSevaList.addAll(state.sevaRes.content);
           }
         },
         builder: (context, state) {
@@ -76,7 +76,8 @@ class SevaListScreenState extends State<SevaListScreen> {
                     onSearch: (query) {
                       if (state is SevaDataFetchedState) {
                         setState(() {
-                          filteredSevaList = state.seva.content.where((seva) {
+                          filteredSevaList =
+                              state.sevaRes.content.where((seva) {
                             return seva.itemName!
                                 .toLowerCase()
                                 .contains(query.toLowerCase());
@@ -91,7 +92,7 @@ class SevaListScreenState extends State<SevaListScreen> {
                       itemBuilder: (context, index) {
                         final seva = filteredSevaList[index];
                         return SevaModuleWidget(
-                          seva: seva,
+                          item: seva,
                           isSelected: selectedSevas.contains(seva),
                           onSelectionChange: (isSelected) {
                             handleSelection(seva, isSelected);

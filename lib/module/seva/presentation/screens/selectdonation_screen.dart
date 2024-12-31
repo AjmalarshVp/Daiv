@@ -57,7 +57,7 @@ class DonationListScreenState extends State<DonationListScreen> {
               itemCount: filteredDonationList.length,
               itemBuilder: (context, index) {
                 return SevaModuleWidget(
-                  seva: filteredDonationList[index],
+                  item: filteredDonationList[index],
                   isSelected: false,
                   onSelectionChange: (v) {},
                 );

@@ -40,3 +40,16 @@ final class GetSevaByTempleEvent extends SevaEvent {
 
   GetSevaByTempleEvent({required this.templeId, required this.item});
 }
+
+final class GetAllPrasadhamEvent extends SevaEvent{
+  final String itemType;
+
+  GetAllPrasadhamEvent(this.itemType);
+}
+
+final class GetPrasadhamByTempleEvent extends SevaEvent {
+  final String templeId;
+  final String item;
+
+  GetPrasadhamByTempleEvent({required this.templeId, required this.item});
+}
