@@ -1,5 +1,4 @@
 import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/product_model.dart';
 import 'package:daiv/module/favourites/data/pujari_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
@@ -31,27 +30,11 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
   @override
   void initState() {
     _bloc = FavBloc(FavRepoImpl())..add(GetFavVideos());
+    _bloc.add(GetFavMusics());
+    _bloc.add(GetFavBooks());
 
     super.initState();
   }
-
-  final List<MusicItem> musicItem = [
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-  ];
 
   final List<TempleItem> temples = [
     TempleItem(
@@ -74,24 +57,6 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
       templeName: 'Meenakshi Amman Temple',
       deityName: 'Goddess Meenakshi',
       rating: 4.7,
-    ),
-  ];
-
-  List<BookItem> sampleBooks = [
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Bhagavad Gita",
-      artistName: "Vyasa",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Ramayana",
-      artistName: "Valmiki",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Vedas",
-      artistName: "Vyasa",
     ),
   ];
 
@@ -190,8 +155,31 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
                         child: Column(
                           children: [
                             24.hGap,
-                            MusicItemWidget(musicItems: musicItem),
-                            32.hGap,
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavMusicsState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavMusicsState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return MusicItemWidget(
+                                    musicItems: state.data,
+                                    onBack: () {
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                    onUnLike: (int id) {
+                                      _bloc.add(LikeUnLikeMusics(id: id));
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
+                            24.hGap,
                             BlocBuilder<FavBloc, FavState>(
                               buildWhen: (pre, cur) {
                                 return (cur is FavVideosState);
@@ -212,7 +200,27 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
                             32.hGap,
                             TempleItemWidget(templeItem: temples),
                             32.hGap,
-                            BookItemWidget(bookItem: sampleBooks),
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavBooksState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavBooksState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return BookItemWidget(
+                                    bookItem: state.data,
+                                    onLike: (int id) {
+                                      _bloc.add(LikeUnLikeBook(id: id));
+                                      _bloc.add(GetFavBooks());
+                                    },
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
                           ],
                         ),
                       );
