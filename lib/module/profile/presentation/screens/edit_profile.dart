@@ -34,6 +34,7 @@ class EditProfilePage extends StatefulWidget {
 
 class _EditProfilePageState extends State<EditProfilePage> {
   late TextEditingController _nameController;
+  late TextEditingController _genderController;
   late TextEditingController _phoneController;
   late TextEditingController _bioController;
   late TextEditingController _dateController;
@@ -48,14 +49,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
 
   String? userImage;
-  String userGender = 'male';
 
-  bool _isAllFieldsFilled() {
-    return _nameController.text.isNotEmpty &&
-        _phoneController.text.isNotEmpty &&
-        _bioController.text.isNotEmpty &&
-        _emailController.text.isNotEmpty;
-  }
 
   final ValueNotifier<int> effect = ValueNotifier<int>(0);
   final ValueNotifier<int> effect1 = ValueNotifier<int>(0);
@@ -137,16 +131,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   void _showDialog(BuildContext context, String phoneNumber) {
-    // Creating a ValueNotifier for remaining time
     ValueNotifier<int> remainingTimeNotifier = ValueNotifier<int>(30);
 
-    // Using setState to ensure the dialog is displayed after the widget tree rebuild
     WidgetsBinding.instance.addPostFrameCallback((_) {
       showModalBottomSheet(
         context: context,
-        isScrollControlled: true, // Allows the dialog to resize dynamically
+        isScrollControlled: true,
         backgroundColor:
-            Colors.transparent, // Transparent background for customization
+            Colors.transparent,
         builder: (BuildContext context) {
           return Container(
             padding: const EdgeInsets.all(16.0),
@@ -184,6 +176,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void initState() {
     super.initState();
     _nameController = TextEditingController();
+    _genderController = TextEditingController();
     _phoneController = TextEditingController();
     _bioController = TextEditingController();
     _dateController = TextEditingController();
@@ -194,6 +187,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
+    _genderController.dispose();
     _bioController.dispose();
     _dateController.dispose();
     _emailController.dispose();
@@ -254,8 +248,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       child: CircularProgressIndicator());
                                 } else if (state is UserProfileLoadedState) {
                                   final profile = state.userProfile;
+                                  print(_genderController.text);
 
                                   _nameController.text = profile.fullName ?? '';
+                                  _genderController.text = profile.gender ?? '';
                                   _bioController.text = profile.bio ?? '';
                                   _phoneController.text =
                                       profile.phoneNumber ?? '';
@@ -284,7 +280,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                             .profilePicturePath,
 
                                                     // profilepic: profile.profilePicturePath,
-                                                    gender: userGender,
+                                                    gender: _genderController.text,
                                                   ),
                                                 ),
                                                 Positioned(

@@ -1,4 +1,3 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';

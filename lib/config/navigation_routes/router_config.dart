@@ -104,7 +104,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  EditProfilePage(),
+      builder: (context, state) =>  SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

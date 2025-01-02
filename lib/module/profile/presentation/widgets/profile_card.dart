@@ -20,7 +20,6 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
     print("<================ Building Profile Image Widget ================>");
     print("ProfilePic: ${widget.profilepic}, Gender: ${widget.gender}");
 
-    // Function to check if the string is a URL
     bool isNetworkImage(String path) {
       return path.startsWith('http://') || path.startsWith('https://');
     }
