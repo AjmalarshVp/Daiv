@@ -79,7 +79,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                 widget.imagePath,
                 width: 343,
                 height: 245,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
               );
             },
           ),
@@ -141,6 +141,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                     'No description available',
                 style: const TextStyle(
                   fontSize: 14,
+                  fontFamily: 'Manrope',
                   color: Color(0xFF67687C),
                 ),
               ),

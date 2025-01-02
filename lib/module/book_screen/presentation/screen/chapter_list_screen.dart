@@ -58,13 +58,22 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                           shrinkWrap: true,
                           separatorBuilder: (ctx, idx) => 15.hGap,
                           itemBuilder: (ctx, idx) => GestureDetector(
-                            onTap: () => context.push(
-                              Routes.bookReadScreen,
-                              extra: BookReadScreenArgs(
-                                bookName: widget.args.bookName ?? '',
-                                chapter: data[idx],
-                              ),
-                            ),
+                            onTap: () {
+                              context.read<BooksBloc>().add(
+                                    AddToContinueReadingEvent(
+                                      bookId: widget.args.bookId,
+                                      chapterId: data[idx].chapterId.toString(),
+                                      resumeContent: 'a',
+                                    ),
+                                  );
+                              context.push(
+                                Routes.bookReadScreen,
+                                extra: BookReadScreenArgs(
+                                  bookName: widget.args.bookName ?? '',
+                                  chapter: data[idx],
+                                ),
+                              );
+                            },
                             child: Container(
                               width: double.maxFinite,
                               height: 65,

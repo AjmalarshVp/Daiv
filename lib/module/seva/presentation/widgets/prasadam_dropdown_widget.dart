@@ -198,6 +198,7 @@
 
 import 'dart:ui';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../common_import.dart';
@@ -306,7 +307,7 @@ class _PrasadamDropdownWidgetState extends State<PrasadamDropdownWidget> {
 
   @override
   void initState() {
-    _bloc = SevaBloc();
+    _bloc = SevaBloc(SevaRepositoryImpl());
     super.initState();
     _selectedWeight = '500 grams';
     _isAddButton = true;

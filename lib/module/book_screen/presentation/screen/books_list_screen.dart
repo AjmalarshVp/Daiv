@@ -16,6 +16,14 @@ class BooksListScreen extends StatefulWidget {
 }
 
 class _BooksListScreenState extends State<BooksListScreen> {
+  List<bool> favList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    favList = List<bool>.filled(widget.args.bookPreview.length, false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(

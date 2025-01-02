@@ -1,10 +1,11 @@
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/constants/assets_path.dart';
-import '../widget/add_address_widget.dart';
+import '../../../store/address/presentation/widgets/add_address_widget.dart';
 import '../widget/phone_number_widget.dart';
 
 class AddAddressScreen extends StatefulWidget {
@@ -36,7 +37,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start, // Aligns all children to the left
+              crossAxisAlignment:
+                  CrossAxisAlignment.start, // Aligns all children to the left
               children: [
                 GestureDetector(
                   onTap: handleUseCurrentLocation,
@@ -49,8 +51,10 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                       ),
                       padding: const EdgeInsets.all(12),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start, // Aligns the children to the left
-                        crossAxisAlignment: CrossAxisAlignment.center, // Aligns items vertically at the center
+                        mainAxisAlignment: MainAxisAlignment
+                            .start, // Aligns the children to the left
+                        crossAxisAlignment: CrossAxisAlignment
+                            .center, // Aligns items vertically at the center
                         children: [
                           Image.asset(
                             AssetsPath.location,
@@ -61,9 +65,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           const Text(
                             'Use current location',
                             style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Manrope'),
                           ),
                         ],
                       ),
@@ -104,10 +108,10 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     const Text(
                       'Use as Default Address',
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                          fontFamily: 'Manrope'),
                     ),
                     Switch(
                       value: isDefaultAddress,
@@ -144,7 +148,5 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     );
   }
 
-  void handleUseCurrentLocation() {
-
-  }
+  void handleUseCurrentLocation() {}
 }

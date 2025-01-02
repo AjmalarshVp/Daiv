@@ -1,0 +1,223 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/reels/data/model/reels_model.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/size_util.dart';
+import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:video_player/video_player.dart';
+
+class ReelsPlayer extends StatefulWidget {
+  const ReelsPlayer(
+      {super.key,
+      required this.reelContent,
+      required this.player,
+      required this.onLike});
+  final Function(VideoPlayerController contro) player;
+  final Function(int id) onLike;
+  final ReelContent reelContent;
+  @override
+  State<ReelsPlayer> createState() => _ReelsPlayerState();
+}
+
+class _ReelsPlayerState extends State<ReelsPlayer> {
+  late VideoPlayerController controller;
+  bool _isSharing = false;
+  final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
+
+  final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+
+  // void _shareContent() {
+  //   if (!_hasShared) {
+  //     setState(() {
+  //       _hasShared = true; // Mark as shared
+  //     });
+  //     Share.share('Check out this cool content!');
+  //   }
+  // }
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = VideoPlayerController.networkUrl(
+        Uri.parse(widget.reelContent.reels.reelsVideo.filePath))
+      ..initialize();
+
+    controller.play();
+    widget.player.call(controller);
+    controller.addListener(() {
+      if (controller.value.isInitialized) {
+        isInitialised.value = true;
+
+        if (controller.value.position.inSeconds > 0) {
+          updateDateDuration.value = controller.value.position.inSeconds /
+              controller.value.duration.inSeconds;
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.pause();
+    controller.dispose();
+    updateDateDuration.dispose();
+    isInitialised.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return Stack(
+      children: [
+        ValueListenableBuilder<bool>(
+            valueListenable: isInitialised,
+            builder: (context, value, _) {
+              if (value) {
+                return VideoPlayer(controller);
+              } else {
+                return const SizedBox();
+              }
+            }),
+        Positioned(
+          bottom: 20,
+          left: 5,
+          right: 5,
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              backgroundImage: NetworkImage(
+                                widget.reelContent.reels.profilePicturePath,
+                              ),
+                              radius: 18,
+                            ),
+                            const SizedBox(width: 10),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.reelContent.reels.fullName,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    CustomSvgIcons(
+                                      icon: SvgIcons.musicIcon,
+                                      color: Colors.white,
+                                      height: 15,
+                                    ),
+                                    8.wGap,
+                                    SizedBox(
+                                      width: SizeUtil.mediaQuery.size.width / 2,
+                                      child: Text(
+                                        widget.reelContent.reels.description,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: style.regularWhite14?.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          widget.reelContent.reels.description,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Right Section (Action Buttons)
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GestureDetector(
+                        onTap: () =>
+                            widget.onLike.call(widget.reelContent.reels.id),
+                        child: Column(
+                          children: [
+                            CustomSvgIcons(
+                                icon:
+                                    widget.reelContent.userReelInteraction.liked
+                                        ? SvgIcons.filledFav
+                                        : SvgIcons.filledFav),
+                            const SizedBox(height: 4),
+                            Text(
+                              widget.reelContent.reels.likeCount.toString(),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ),
+                      20.hGap,
+                      GestureDetector(
+                        onTap: () async {
+                          if (!_isSharing) {
+                            _isSharing = true;
+                            await Share.share(': ${widget.reelContent.reels.reelsVideo}');
+                            Future.delayed(const Duration(seconds: 1), () {
+                              _isSharing = false;
+                            });
+                          }
+                        },
+                        child: const Icon(
+                          Icons.share_outlined,
+                          color: Colors.white,
+                          size: 32,
+                        ),
+                      ),
+                      20.hGap,
+                      const Icon(
+                        Icons.more_vert,
+                        color: Colors.white,
+                        size: 32,
+                      ),
+                      20.hGap,
+                    ],
+                  ),
+                ],
+              ),
+              10.hGap,
+              Row(
+                children: [
+                  Expanded(
+                    child: ValueListenableBuilder(
+                        valueListenable: updateDateDuration,
+                        builder: (context, value, _) {
+                          return LinearProgressIndicator(
+                            color: const Color(0xFFCD9738),
+                            value: value,
+                            backgroundColor: Colors.white,
+                          );
+                        }),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

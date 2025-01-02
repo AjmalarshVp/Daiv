@@ -1,8 +1,8 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
@@ -61,6 +61,8 @@ class HamburgerMenu {
 
 
 
+          SecureStorage().deleteAll();
+          context.go(Routes.authenticationScreen);
           break;
         default:
           print("No action defined for $label");

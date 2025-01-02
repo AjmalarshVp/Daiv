@@ -1,13 +1,16 @@
+import 'package:daiv/core/fcm/fcm_token.dart';
+import 'package:daiv/core/fcm/notification_service.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
-import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
-import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
+import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 
 class MainTab extends StatefulWidget {
@@ -20,7 +23,17 @@ class MainTab extends StatefulWidget {
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
-  MotionTabBarController? _motionTabBarController;
+  late MotionTabBarController _motionTabBarController;
+
+  final SecureStorage prefs = SecureStorage();
+  final FireBasePushNotification notification = FireBasePushNotification();
+
+  Future<void> checkFcmToken() async {
+    String? fcmToKen = await prefs.read(key: SecureStorageEnum.fcmToken.name);
+    if (fcmToKen == null || fcmToKen.isEmpty) {
+      await FcmToken().sendFcm();
+    }
+  }
 
   @override
   void initState() {
@@ -31,12 +44,17 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       length: 6,
       vsync: this,
     );
+
+    checkFcmToken();
+
+    notification.permissionRequest();
+    notification.initialize();
   }
 
   @override
   void dispose() {
     super.dispose();
-    _motionTabBarController!.dispose();
+    _motionTabBarController.dispose();
   }
 
   @override
@@ -71,7 +89,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
           setState(() {
-            _motionTabBarController!.index = value;
+            _motionTabBarController.index = value;
           });
         },
       ),
@@ -85,7 +103,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           ReelsLandingPage(),
           MediaLandingPage(),
           SevaLandingScreen(),
-          HomeScreen(),
+          StoreLandingScreen(),
         ],
       ),
     );

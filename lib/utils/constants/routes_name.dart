@@ -11,6 +11,8 @@ class Routes {
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
+  static const quizLp = '/quizLp';
+
   static const quizScreen = '/quizScreen';
   static const gameLandingPage = '/gameLandingPage';
   static const jumbleLandingScreen = '/jumbleLandingScreen';
@@ -27,7 +29,7 @@ class Routes {
   static const talkToAstroleger = '/talkToAstrolegerScreen';
   static const memoryGameLandingPage = '/memoryGameLandingPage';
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
-  static const memoryGameLevelScreen = '/memoryGameLevelScreen';
+  static const memoryGameScreen = '/memoryGameScreen';
   static const categoryVideo = '/categoryVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
@@ -81,8 +83,41 @@ class Routes {
   static const addAddressScreen = '/addAddressScreen';
   static const sevaSeeMoreScreen = '/sevaSeeMoreScreen';
   static const newDetailsScreen = '/newDetailsScreen';
+  static const meditationLevelScreen = '/meditationLevelScreen';
+  static const showCaseMeditationScreen = '/showCaseMeditationScreen';
+
   static const sevaCheckout = '/sevaCheckout';
+  static const pujaDetailScreen = '/pujaDetailScreen';
+  static const selectPujariScreen = '/selectPujariScreen';
+  static const pujariProfileScreen = '/sujariProfileScreen';
+  static const myCartPujariScreen = '/myCartPujariScreen';
+  static const pujariAddAddressScreen = '/pujariAddAddressScreen';
+  static const cartWithoutAddressScreen = '/cartWithoutAddressScreen';
+  static const pujariListLandingScreen = '/pujariListLandingScreen';
+  static const categoryListScreen = '/categoryListScreen';
   static const playListSongs = '/playListSongs';
   static const deleteAccLandingScreen = '/deleteAccLandingScreen';
   static const donationCertificateScreen = '/donationCertificateScreen';
+  static const albumsArtistsListScreen = '/albumsArtistsListScreen';
+  static const viewTempleImageScreen = '/viewTempleImageScreen';
+  static const meditationLandingScreen = '/meditationScreen';
+  static const ecommAddressLandingScreen = '/ecommAddressLandingScreen';
+  static const cartScreen = '/cartScreen';
+  static const productDetailsScreen = '/productDetailsScreen';
+  static const eCommFavouriteScreen = '/eCommFavouriteScreen';
+  static const productFilterScreen = '/productFilterScreen';
+  static const productsAndCategoryScreen = '/productsAndCategoryScreen';
+  static const productsScreen = '/productsScreen';
+  static const sevaRaisedIssue = '/sevaRaisedIssue';
+  static const bookShowmore = '/bookShowmore';
+  static const musicShowmore = '/musicShowmore';
+  static const videoShowMore = '/videoShowMore';
+  static const templeShowmore = '/templeShowmore';
+  static const productShowmore = '/productShowmore';
+  static const pujariShowmore = '/pujariShowmore';
+
+  static const exploreListScreen = '/exploreListScreen';
+
+  static const pujariLandingScreen = '/pujariLandingScreen';
+  static const savedItemsScreen = '/savedItemsScreen';
 }

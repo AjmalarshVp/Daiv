@@ -1,6 +1,7 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
 import 'package:daiv/module/seva/data/seva_module.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -28,7 +29,7 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
 
   @override
   void initState() {
-    _sevaBloc = SevaBloc();
+    _sevaBloc = SevaBloc(SevaRepositoryImpl());
     super.initState();
   }
 

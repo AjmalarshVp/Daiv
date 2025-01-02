@@ -18,7 +18,7 @@ class JumbleLandingScreen extends StatelessWidget {
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Quiz'),
+      appBar: CustomAppBar(title: 'Jumble Verse'),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(

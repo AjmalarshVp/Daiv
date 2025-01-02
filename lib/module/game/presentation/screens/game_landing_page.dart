@@ -1,5 +1,11 @@
+import 'dart:async';
+import 'dart:math';
+import 'dart:ui';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/game/domain/game_repo_impl.dart';
+import 'package:daiv/module/game/presentation/bloc/game_bloc.dart';
 import 'package:daiv/module/game/presentation/widgets/card_button.dart';
 import 'package:daiv/module/game/presentation/widgets/card_gradient_border.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -10,6 +16,8 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:go_router/go_router.dart';
 
 class GameLandingPage extends StatefulWidget {
@@ -20,6 +28,71 @@ class GameLandingPage extends StatefulWidget {
 }
 
 class _GameLandingPageState extends State<GameLandingPage> {
+  late GameBloc _bloc;
+
+  bool colorPatter = false;
+
+  // final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
+  final ValueNotifier<String> earnedMudras = ValueNotifier<String>('');
+  StreamController<int> controller = StreamController<int>();
+
+  final Map<int, double> data = {
+    0: 0.0,
+    10: 30.0,
+    15: 60.0,
+    20: 90.0,
+    25: 120.0,
+    30: 150.0,
+    35: 180.0,
+    40: 210.0,
+    45: 240.0,
+    50: 270.0,
+    55: 300.0,
+    60: 330.0,
+  };
+
+  List newData = [0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+
+  void animateRotation(ValueNotifier<double> rotationNotifier,
+      Duration duration, int stopValue, int totalRotation) {
+    double currentRotation = 0.0;
+    int rotationTime = totalRotation;
+    const int steps = 360; // Divide the animation into 360 steps
+    final interval = duration.inMilliseconds ~/ steps;
+
+    Timer.periodic(Duration(milliseconds: interval), (timer) {
+      currentRotation += 1.0;
+      if (currentRotation > 360.0) {
+        currentRotation = 0.0;
+        if (rotationTime > 0) {
+          rotationTime--;
+        }
+      }
+
+      rotationNotifier.value = currentRotation % 360;
+
+      if (currentRotation == data[stopValue] && rotationTime == 0) {
+        timer.cancel(); // Stop after completing 360 degrees
+      }
+    });
+  }
+
+  Color getColor() {
+    colorPatter = !colorPatter;
+
+    if (colorPatter) {
+      return const Color(0xffF5D1A0);
+    } else {
+      return const Color(0xff8C5E26);
+    }
+  }
+
+  @override
+  void initState() {
+    _bloc = GameBloc(GameRepoImpl())..add(GetAllLuckPoints());
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -30,10 +103,37 @@ class _GameLandingPageState extends State<GameLandingPage> {
       appBar: CustomAppBar(
         title: 'Anand Kshetra',
         action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          const SizedBox(width: 25), // Gap between icons
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          const SizedBox(width: 15), // Gap between icons
+         Padding(
+           padding: const EdgeInsets.all(8.0),
+           child: Container(
+             height: 36,
+             width: 140,
+             decoration: BoxDecoration(
+               color: Color(0xFFFFFFFF)
+             ),
+             child: Row(
+               children: [
+                 const Padding(
+                   padding: EdgeInsets.only(left: 8.0),
+                   child: Text(
+                     "Mudras: 224",
+                     style: TextStyle(
+                       color: Color(0xff020101),
+                       fontSize: 14,
+                       fontWeight: FontWeight.w700,
+                     ),
+                   ),
+                 ),
+                 Padding(
+                   padding: const EdgeInsets.only(left: 8.0),
+                   child: Image.asset(
+                     AssetsPath.mudrasIcon
+                   )
+                 ),
+               ],
+             ),
+           ),
+         )
         ],
       ),
       body: Container(
@@ -69,9 +169,10 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
                     CardButton(
-                      onPressed: () {},
-                      buttonName: 'Path to devotion',
-                      buttonIcon: AssetsPath.devotionGameIcon,
+                      onPressed: () =>
+                          context.push(Routes.meditationLandingScreen),
+                      buttonName: 'Mindful Arcade',
+                      buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),
                     CardButton(
                       onPressed: () {},
@@ -83,7 +184,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizLandingPage);
+                    context.push(Routes.quizLp);
                   },
                   height: 70.h,
                   widgets: Row(
@@ -142,53 +243,245 @@ class _GameLandingPageState extends State<GameLandingPage> {
                           )
                         ],
                       ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Image.asset(
-                            AssetsPath.spinnerImage,
-                          ),
-                          CommonElevatedButton(
-                            width: 163.w,
-                            label: "Spin Now",
-                          )
-                        ],
+                      BlocProvider(
+                        create: (context) => _bloc,
+                        child: BlocBuilder<GameBloc, GameState>(
+                          builder: (context, state) {
+                            if (state is ShowLuckState) {
+                              Random random = Random();
+
+                              int randomIndex =
+                                  random.nextInt(state.data.length);
+                              return Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 250.h,
+                                    child: FortuneWheel(
+                                      animateFirst: false,
+                                      indicators: [
+                                        FortuneIndicator(
+                                          alignment: Alignment.topCenter,
+                                          child: Container(
+                                            height: 25.h,
+                                            width: 25.w,
+                                            decoration: const BoxDecoration(
+                                              image: DecorationImage(
+                                                image: AssetImage(
+                                                  'assets/images/game_pointer.png',
+                                                ),
+                                                fit: BoxFit.fill,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                      // selected: controller.stream,
+                                      items: List.generate(state.data.length,
+                                          (index) {
+                                        return FortuneItem(
+                                          onHorizontalDragStart:
+                                              (dragStartDetails) {},
+                                          onVerticalDragStart:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragDown:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragUpdate:
+                                              (dragStartDetails) {},
+                                          style: FortuneItemStyle(
+                                              color: getColor()),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(state.data[index].coins
+                                                  .toString()),
+                                              10.wGap,
+                                              Image.asset(
+                                                AssetsPath.coinIcon,
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                  ),
+                                  10.hGap,
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: CommonElevatedButton(
+                                      onPressed: () async {
+                                        controller.add(randomIndex);
+
+                                        _bloc.add(PostLuckPoints(
+                                            id: state.data[randomIndex].id));
+                                        await Future.delayed(
+                                            const Duration(seconds: 2));
+                                        earnedMudras.value = state
+                                            .data[randomIndex].coins
+                                            .toString();
+
+                                        // animateRotation(
+                                        //     rotations, const Duration(seconds: 1), 55, 3);
+                                      },
+                                      width: 163.w,
+                                      label: "Spin Now",
+                                    ),
+                                  ),
+                                ],
+                              );
+                            } else {
+                              return Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 250.h,
+                                    child: FortuneWheel(
+                                      onAnimationEnd: () {},
+                                      animateFirst: false,
+                                      indicators: [
+                                        FortuneIndicator(
+                                          alignment: Alignment.topCenter,
+                                          child: Container(
+                                            height: 25.h,
+                                            width: 25.w,
+                                            decoration: const BoxDecoration(
+                                              image: DecorationImage(
+                                                image: AssetImage(
+                                                  'assets/images/game_pointer.png',
+                                                ),
+                                                fit: BoxFit.fill,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                      selected: controller.stream,
+                                      items: List.generate(newData.length,
+                                          (index) {
+                                        return FortuneItem(
+                                          onHorizontalDragStart:
+                                              (dragStartDetails) {},
+                                          onVerticalDragStart:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragDown:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragUpdate:
+                                              (dragStartDetails) {},
+                                          style: FortuneItemStyle(
+                                              color: getColor()),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(newData[index].toString()),
+                                              10.wGap,
+                                              Image.asset(
+                                                AssetsPath.coinIcon,
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                  ),
+                                  10.hGap,
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: CommonElevatedButton(
+                                      onPressed: () {
+                                        // animateRotation(
+                                        //     rotations, const Duration(seconds: 1), 55, 3);
+                                      },
+                                      width: 163.w,
+                                      label: "Spin Now",
+                                      isDisable: true,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }
+                          },
+                        ),
                       ),
-                      // Positioned(
-                      //   bottom: 100.h,
-                      //   left: 30.w,
-                      //   child: Container(
-                      //     height: 60.h,
-                      //     width: 250.w,
-                      //     decoration: BoxDecoration(
-                      //       gradient: LinearGradient(
-                      //         begin: Alignment.topLeft,
-                      //         end: Alignment.bottomRight,
-                      //         colors: [
-                      //           const Color(0xFFFFFFFF).withOpacity(0.60),
-                      //           const Color(0xFFFFFFFF).withOpacity(0.10),
-                      //         ],
+                      ValueListenableBuilder(
+                          valueListenable: earnedMudras,
+                          builder: (context, val, _) {
+                            if (val.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            return ClipRRect(
+                              borderRadius:
+                                  BorderRadius.circular(15), // Rounded corners
+                              child: BackdropFilter(
+                                filter: ImageFilter.blur(
+                                    sigmaX: 10, sigmaY: 10), // Blur effect
+                                child: Container(
+                                  height: 70.h,
+                                  width: 250.w,
+                                  decoration: BoxDecoration(
+                                    color: Colors.black
+                                        .withOpacity(0.2), // Blurred color
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      TextWidget(
+                                        textContent: 'Wohooo!',
+                                        tStyle: style.bold26!.copyWith(
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                      TextWidget(
+                                        textContent: 'Earned $val Mudras !!',
+                                        tStyle: style.regular14!.copyWith(
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                      // Stack(
+                      //   alignment: Alignment.center,
+                      //   children: [
+                      //     Image.asset(
+                      //       'assets/images/game_spinner1.png',
+                      //     ),
+                      //     ValueListenableBuilder(
+                      //         valueListenable: rotations,
+                      //         builder: (context, val, _) {
+                      //           return Transform.rotate(
+                      //             angle: (val) * (3.14159265359 / 180),
+                      //             alignment: Alignment.center,
+                      //             child: Container(
+                      //               width: 15.w,
+                      //               height: 215.h,
+                      //               decoration: const BoxDecoration(
+                      //                 image: DecorationImage(
+                      //                     alignment: Alignment.topCenter,
+                      //                     image: AssetImage(
+                      //                         'assets/images/game_pointer.png')),
+                      //                 // color: Colors.green,
+                      //               ),
+                      //             ),
+                      //           );
+                      //         }),
+                      //     Align(
+                      //       alignment: Alignment.bottomCenter,
+                      //       child: CommonElevatedButton(
+                      //         onPressed: () {
+                      //           animateRotation(rotations,
+                      //               const Duration(seconds: 1), 55, 3);
+                      //         },
+                      //         width: 163.w,
+                      //         label: "Spin Now",
                       //       ),
-                      //       borderRadius: BorderRadius.circular(12),
-                      //     ),
-                      //     child: Column(
-                      //       children: [
-                      //         TextWidget(
-                      //           textContent: 'Wohooo!',
-                      //           tStyle: style.bold28PrimaryColor!.copyWith(
-                      //             color: Colors.black,
-                      //           ),
-                      //         ),
-                      //         TextWidget(
-                      //           textContent: 'Earned 50 Mudras !!!',
-                      //           tStyle: style.regular14!.copyWith(
-                      //             color: Colors.black,
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // )
+                      //     )
+                      //   ],
+                      // ),
                     ],
                   ),
                 )

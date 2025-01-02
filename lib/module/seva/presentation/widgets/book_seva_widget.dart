@@ -22,24 +22,27 @@ class BookSevaWidget extends StatefulWidget {
 class _BookSevaWidgetState extends State<BookSevaWidget> {
   final List<DropdownOption?> _dropdownValues = [null, null, null];
   final List<String> _dropdownLabels = ['Donation', 'Prasadam', 'Seva'];
-  late final List<String> _filterValues;
+  final List<String> _filterValues = [];
 
   final Map<String, List<DropdownOption>> _dropdownOptions = {
     'Donation': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
-        minAmount: '800', description: '',
+        minAmount: '800',
+        description: '',
       ),
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Books',
-        minAmount: '800', description: '',
+        minAmount: '800',
+        description: '',
       ),
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Clothes',
-        minAmount: '800', description: '',
+        minAmount: '800',
+        description: '',
       ),
     ],
     'Prasadam': [
@@ -47,14 +50,16 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
         minAmount: '800',
-        description: ' Description: The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too. ',
+        description:
+            ' Description: The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too. ',
       ),
     ],
     'Seva': [
       DropdownOption(
         image: 'assets/png/annadaan.png',
         title: 'Anna Daanam',
-        minAmount: '800', description: '',
+        minAmount: '800',
+        description: '',
       ),
     ],
   };
@@ -62,9 +67,9 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
   @override
   void initState() {
     super.initState();
-    _filterValues = widget.args.filterValue.isNotEmpty
-        ? widget.args.filterValue
-        : _dropdownLabels;
+    // _filterValues = widget.args.filterValue.isNotEmpty
+    //     ? widget.args.filterValue
+    //     : _dropdownLabels;
   }
 
   @override
@@ -112,7 +117,7 @@ class _BookSevaWidgetState extends State<BookSevaWidget> {
         },
         items: _dropdownOptions[label] ?? [],
         dropdownType: dropdownType,
-        isFilter: widget.args.filterValue.length >= 3 ? false : true,
+        isFilter: true,
       ),
     );
   }

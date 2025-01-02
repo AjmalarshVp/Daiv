@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -27,7 +28,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return BlocProvider(
-      create: (context) => SevaBloc(),
+      create: (context) => SevaBloc(SevaRepositoryImpl()),
       child: CustomScaffold(
         appBar: AppBar(
           leadingWidth: 180,
@@ -159,8 +160,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                       ),
                     ),
                     SizedBox(
-                        height: size.height * 0.15,
-                        child: SevaCategoryWidget()),
+                      height: size.height * 0.15,
+                      child: SevaCategoryWidget(),
+                    ),
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),
                       child: CommonSeeMoreListTile(

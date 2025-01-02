@@ -1,9 +1,10 @@
 part of 'seva_bloc.dart';
 
-@immutable
 sealed class SevaState {}
 
 final class SevaInitial extends SevaState {}
+
+final class SevaLoadingState extends SevaState {}
 
 final class ChangeButtonState extends SevaState {
   final bool isChange;
@@ -20,4 +21,34 @@ final class ProceedButtonState extends SevaState {
       {required this.isChange,
       required this.amount,
       required this.donationList});
+}
+
+final class SevaDataFetchedState extends SevaState {
+  final SevaModel seva;
+
+  SevaDataFetchedState(this.seva);
+}
+
+final class ErrorLoadingSevaState extends SevaState {
+  final String error;
+
+  ErrorLoadingSevaState(this.error);
+}
+
+final class TempleDataByItemFetchedState extends SevaState {
+  final AvailableTypeTempleModel templeData;
+
+  TempleDataByItemFetchedState({required this.templeData});
+}
+
+final class TempleDataErrorFetchingState extends SevaState {
+  final String error;
+
+  TempleDataErrorFetchingState(this.error);
+}
+
+final class TempleSevaDataLoadedState extends SevaState {
+  final TempleWithSevasModel templeData;
+
+  TempleSevaDataLoadedState(this.templeData);
 }

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:flutter/material.dart';
 
-import '../widget/added_address_widget.dart';
-import '../widget/change_address_widget.dart';
+import '../../../store/address/presentation/widgets/added_address_widget.dart';
+import '../../../store/address/presentation/widgets/change_address_widget.dart';
 
 class ChangeAddressScreen extends StatelessWidget {
   const ChangeAddressScreen({Key? key}) : super(key: key);
@@ -15,19 +15,19 @@ class ChangeAddressScreen extends StatelessWidget {
         'name': 'Ashwika',
         'addressLine1': 'H.no 22/8 KGB Layout, BTM',
         'addressLine2': 'Bengaluru-560089',
-        'mobno':'9898989898'
+        'mobno': '9898989898'
       },
       {
         'name': 'John Doe',
         'addressLine1': 'H.no 12/5 XYZ Road, Koramangala',
         'addressLine2': 'Bengaluru-560089',
-        'mobno':'9898989898'
+        'mobno': '9898989898'
       },
       {
         'name': 'John Doe',
         'addressLine1': 'H.no 12/5 XYZ Road, Koramangala',
         'addressLine2': 'Bengaluru-560089',
-        'mobno':'9898989898'
+        'mobno': '9898989898'
       },
     ];
 
@@ -42,14 +42,14 @@ class ChangeAddressScreen extends StatelessWidget {
               children: [
                 const ChangeAddressWidget(),
                 const SizedBox(height: 20),
-              ...addresses.map(
-              (address) => AddedAddressWidget(
-        name: address['name']!,
-          addressLine1: address['addressLine1']!,
-          addressLine2: address['addressLine2']!,
-                mobno: address['mobno']!,
-
-              ),),
+                ...addresses.map(
+                  (address) => AddedAddressWidget(
+                    name: address['name']!,
+                    addressLine1: address['addressLine1']!,
+                    addressLine2: address['addressLine2']!,
+                    mobno: address['mobno']!,
+                  ),
+                ),
               ],
             ),
           ),

@@ -10,7 +10,7 @@ ThemeData themeData = ThemeData(
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Color(0xffFFFFFF),
   ),
-  fontFamily: GoogleFonts.roboto().fontFamily,
+  fontFamily: GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
     onPrimary: Colors.black,

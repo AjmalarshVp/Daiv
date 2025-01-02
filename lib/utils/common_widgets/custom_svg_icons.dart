@@ -55,7 +55,8 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 
   Widget buildTouchableIcons(BuildContext context) {
     if (widget.expandTouchable) {
-      return SizedBox(
+      return Container(
+        color: Colors.greenAccent,
         height: widget.touchableHeight ?? 40,
         width: widget.touchableWidth ?? 40,
         child: buildStack(context),
@@ -96,6 +97,7 @@ class SvgIcons {
   static String favIcon = "assets/svg/favIcon.svg";
 
   static String starIcon = "assets/svg/star_iocnsvg.svg";
+  static String starIcon = "assets/svg/star_filled.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
   static String rightArrowIcon = "assets/svg/right_arrow_icon.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";
@@ -156,7 +158,7 @@ class SvgIcons {
   static String categoryIcon = "assets/svg/category_icon.svg";
   static String backIcon = "assets/svg/back_icon.svg";
   static String heartIcon = "assets/svg/heart_icon.svg";
-  static String favFilledIcon = "assets/svg/filled_heart.svg";  
+  static String favFilledIcon = "assets/svg/filled_heart.svg";
   static String backward10Second = "assets/svg/backward_10_seconds.svg";
   static String foreward10Second = "assets/svg/foreward_10_econds.svg";
   static String camera = 'assets/svg/camera_Icon.svg';
@@ -174,6 +176,11 @@ class SvgIcons {
   static String view_more = 'assets/svg/view_more.svg';
   static String location = 'assets/svg/location.svg';
   static String downloadicon = 'assets/svg/downloadicon.svg';
+  static String calendar2 = 'assets/svg/calendar2.svg';
+  static String cross = 'assets/svg/cross.svg';
+  static String plus2 = 'assets/svg/plus.svg';
+  static String mudra2 = 'assets/svg/mudrasvg.svg';
+  static String checkbox2 = 'assets/svg/checkbox.svg';
 
   static String checkedIcon = "assets/svg/checked_icon.svg";
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
@@ -197,11 +204,12 @@ class SvgIcons {
   static String filter_icon = "assets/svg/filter_icon.svg";
   static String sort_icon = "assets/svg/sort_icon.svg";
   static String back_arrow = "assets/svg/back_arrow.svg";
+  static String auth_backarrow = "assets/svg/auth_backIcon.svg";
   static String flagIndia = "assets/svg/india.svg";
   static String downwardArrow = "assets/svg/downwardArrow.svg";
   static String deleteIcon = "assets/svg/delete_icon.svg";
   static String fire = "assets/svg/fire.svg";
-  static String vector = "assets/svg/Vector.svg";
+  static String vector = "assets/svg/star.svg";
   static String box = "assets/svg/box.svg";
   static String plus = "assets/svg/plus.svg";
   static String mudra = "assets/svg/mudra.svg";
@@ -211,6 +219,7 @@ class SvgIcons {
   static String location1 = "assets/svg/location.svg";
   static String edit = "assets/svg/location.svg";
   static String delet = "assets/svg/location.svg";
+  static String favoriteheart = "assets/svg/gold_heart.svg";
 
   static String bookIcon = "assets/svg/book_icon.svg";
   static String communityIcon = "assets/svg/community_icon.svg";
@@ -227,4 +236,15 @@ class SvgIcons {
   static String box1 = "assets/svg/box.svg";
   static String coin = "assets/svg/coin_icon.svg";
   static String filledFav = "assets/svg/filled_heart.svg";
+  static String likeIcon = "assets/svg/Icon_set.svg";
+  static String mudrasIcon = "assets/svg/mudras_icon.svg";
+
+
+  static String whitethreedots = "assets/svg/whitethreedots.svg";
+  static String notificationdot = 'assets/svg/notificationdot.svg';
+
+  static String forward_arow = "assets/svg/forward_icon.svg";
+  static String circleIcon = "assets/svg/circle_icon.svg";
+  static String checkicon = "assets/svg/checkicon.svg";
+
 }

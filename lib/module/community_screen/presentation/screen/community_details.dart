@@ -1,340 +1,370 @@
 import 'dart:ui';
 
 import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/community_screen/data/community_posts_model.dart'
+    as comm;
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
+import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/constants/routes_name.dart';
 
-class CommunityDetailsScreen extends StatelessWidget {
-  const CommunityDetailsScreen({super.key});
+class CommunityDetailsScreen extends StatefulWidget {
+  const CommunityDetailsScreen({super.key, required this.community});
+  final Content community;
+
+  @override
+  State<CommunityDetailsScreen> createState() => _CommunityDetailsScreenState();
+}
+
+class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
+  late CommunityBloc _communityBloc;
+  comm.CommunityPostsModel? communityPosts;
+  bool isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _communityBloc = CommunityBloc(CommunityRepositoryImpl());
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-       automaticallyImplyLeading: false,
-        title: Row(
-          children: [
-            IconButton(
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(
-                  Icons.arrow_back_ios_new,
-                )),
-            const CircleAvatar(
-              backgroundImage: NetworkImage(
-                'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
+    return BlocProvider(
+      create: (context) => _communityBloc
+        ..add(
+          GetCommunityPostsEvent(
+            widget.community.id.toString(),
+          ),
+        ),
+      child: BlocConsumer<CommunityBloc, CommunityState>(
+        listener: (context, state) {
+          if (state is CommunityPostsFetchedState) {
+            communityPosts = state.communityPosts;
+            isLoading = false;
+          }
+          if (state is CommunitiesLoadingState) {
+            isLoading = true;
+          }
+          if (state is ErrorLoadingCommunityPostsState) {
+            isLoading = false;
+          }
+        },
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: Colors.white,
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(50), // Adjust height here
+              child: AppBar(
+                automaticallyImplyLeading: true,
+                leading: Row(
+                  // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
+                  children: [
+                    IconButton(
+                      onPressed: () => context.pop(),
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new,
+                        size: 15,
+                      ),
+                    ),
+                  ],
+                ),
+                title: GestureDetector(
+                  onTap: () {
+                    context.push(Routes.communityInfo, extra: widget.community);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 15,
+                        backgroundImage: NetworkImage(
+                          widget.community.templeThumbnail?.filePath ?? '',
+                        ),
+                      ),
+                      const SizedBox(width: 10), // Space between the image and text
+                      Text(
+                        '${widget.community.templeName}',
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                centerTitle: false,
+                backgroundColor: Colors.white,
+                elevation: 0,
+                actions: [
+                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
+                  20.wGap,
+                  CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
+                  20.wGap,
+                ],
+
               ),
             ),
-            const SizedBox(
-              width: 10,
-            ),
-            const Text(
-              'Ganesha Community',
-              style: TextStyle(color: Colors.black),
-            ),
-          ],
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        // actions: [
-        //   IconButton(
-        //     icon: const Icon(Icons.notifications_outlined, color: Colors.grey),
-        //     onPressed: () {},
-        //   ),
-        //   IconButton(
-        //     icon: const Icon(Icons.share_outlined, color: Colors.grey),
-        //     onPressed: () {},
-        //   ),
-        // ],
-      ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16.0),
-        itemCount: 5, // Number of cards to display
-        itemBuilder: (context, index) {
-          return const CommunityCard();
+
+
+
+
+
+            // CustomAppBar(
+            //   automaticallyImplyLeading: true,
+            //   leading: Row(
+            //     // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
+            //     children: [
+            //       IconButton(
+            //         onPressed: () => context.pop(),
+            //         icon: const Icon(
+            //           Icons.arrow_back_ios_new,
+            //           size: 15,
+            //         ),
+            //       ),
+            //     ],
+            //   ),
+            //   title: GestureDetector(
+            //     onTap: () {
+            //       context.push(Routes.communityInfo, extra: widget.community);
+            //     },
+            //     child: Row(
+            //       mainAxisAlignment: MainAxisAlignment.start,
+            //       children: [
+            //         CircleAvatar(
+            //           radius: 15,
+            //           backgroundImage: NetworkImage(
+            //             widget.community.templeThumbnail?.filePath ?? '',
+            //           ),
+            //         ),
+            //         const SizedBox(width: 10), // Space between the image and text
+            //         Text(
+            //           '${widget.community.templeName}',
+            //           style: const TextStyle(
+            //             color: Colors.black,
+            //             fontSize: 16,
+            //             fontWeight: FontWeight.bold,
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // centerTitle: false,
+            //   backgroundColor: Colors.white,
+            //   elevation: 0,
+            //   actions: [
+            //     CustomSvgIcons(icon: SvgIcons.notificationIcon),
+            //     20.wGap,
+            //     CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
+            //     20.wGap,
+            //   ],
+            // ),
+            body: communityPosts != null && communityPosts!.content.isNotEmpty
+                ? ListView.builder(
+                    padding: const EdgeInsets.all(16.0),
+                    itemCount: communityPosts?.content.length ?? 0,
+                    itemBuilder: (context, index) {
+                      return CommunityCard(
+                        post: communityPosts!.content[index],
+                      );
+                    },
+                  )
+                : isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : const Center(
+                        child: Text('No posts found'),
+                      ),
+          );
         },
       ),
     );
   }
 }
 
-// class CommunityCard extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     var defaultInitialReaction2 = Reaction<String>(
-//         value: null,
-//         icon: CustomSvgIcons(
-//           icon: SvgIcons.happyEmojiIcon,
-//           color: Colors.white,
-//         ));
-//     return Card(
-//       margin: const EdgeInsets.only(bottom: 16.0),
-//       shape: RoundedRectangleBorder(
-//         borderRadius: BorderRadius.circular(12.0),
-//       ),
-//       elevation: 4,
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           // Image with reactions
-//           Stack(
-//             children: [
-//               ClipRRect(
-//                 borderRadius: const BorderRadius.vertical(
-//                   top: Radius.circular(12.0),
-//                 ),
-//                 child: Image.network(
-//                   'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
-//                   // Replace with the actual image URL
-//                   height: 300,
-//                   width: double.infinity,
-//                   fit: BoxFit.cover,
-//                 ),
-//               ),
-//               Positioned(
-//                 bottom: 0,
-//                 right: 0,
-//                 left: 0,
-//                 child: ClipRRect(
-//                   borderRadius: const BorderRadius.only(
-//                       topRight: Radius.circular(15.0),
-//                       topLeft: Radius.circular(15.0)),
-//                   child: BackdropFilter(
-//                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10), // (
-//
-//                     child: Container(
-//                       height: 150,
-//                       decoration: const BoxDecoration(
-//                           borderRadius: BorderRadius.vertical(
-//                             top: Radius.circular(42.0),
-//                           ),
-//                           ),
-//                       child: Padding(
-//                         padding: const EdgeInsets.only(top: 30),
-//                         child: Container(
-//                           color: Colors.white,
-//                           height: 130,
-//                           width: MediaQuery.of(context).size.width - 15,
-//                           child: Padding(
-//                             padding: const EdgeInsets.all(20.0),
-//                             child: Column(
-//                               crossAxisAlignment: CrossAxisAlignment.start,
-//                               children: [
-//                                 // Timestamp and actions
-//                                 Row(
-//                                   mainAxisAlignment:
-//                                       MainAxisAlignment.spaceBetween,
-//                                   children: [
-//                                     const Text(
-//                                       'Uploaded on 24/10/2024',
-//                                       style: TextStyle(
-//                                           fontSize: 12, color: Colors.grey),
-//                                     ),
-//                                     Row(
-//                                       children: [
-//                                         ReactionButton<String>(
-//                                           itemSize: const Size.square(30),
-//                                           onReactionChanged:
-//                                               (Reaction<String>? reaction) {
-//                                             if (reaction?.value == 'plus') {
-//                                             } else {}
-//                                           },
-//                                           reactions: [
-//                                             Reaction<String>(
-//                                                 value: null,
-//                                                 icon: CustomSvgIcons(
-//                                                   icon: SvgIcons.happyEmojiIcon,
-//                                                   color: Colors.red,
-//                                                   // height: 60,
-//                                                 )),
-//                                             const Reaction<String>(
-//                                                 value: null,
-//                                                 icon: Icon(Icons
-//                                                     .emoji_emotions_outlined)),
-//                                             Reaction<String>(
-//                                                 value: null,
-//                                                 icon: CustomSvgIcons(
-//                                                   icon: SvgIcons.happyEmojiIcon,
-//                                                   color: Colors.black,
-//                                                 ))
-//                                           ],
-//                                           placeholder: Reaction<String>(
-//                                               value: null,
-//                                               icon: CustomSvgIcons(
-//                                                 icon: SvgIcons.happyEmojiIcon,
-//                                                 color: Colors.black,
-//                                                 // height: 60,
-//                                               )),
-//                                           selectedReaction: Reaction<String>(
-//                                               value: null,
-//                                               icon: CustomSvgIcons(
-//                                                 icon: SvgIcons.happyEmojiIcon,
-//                                                 color: Colors.black,
-//                                                 // height: 60,
-//                                               )),
-//                                         ),
-//                                         const SizedBox(width: 4),
-//                                         const Text('12k',
-//                                             style:
-//                                                 TextStyle(color: Colors.black)),
-//                                         const SizedBox(width: 16),
-//                                         CustomSvgIcons(
-//                                           icon: SvgIcons.shareIcon,
-//                                           color: Colors.black,
-//                                           // height: 60,
-//                                         )
-//                                       ],
-//                                     ),
-//                                   ],
-//                                 ),
-//                                 const SizedBox(height: 8),
-//                                 Container(
-//                                   width: MediaQuery.of(context).size.width - 50,
-//                                   child: const Text(
-//                                     'We are thrilled to invite you to join us for our Annual Diwali ',
-//                                     style: TextStyle(fontSize: 14, height: 1.5),
-//                                   ),
-//                                 ),
-//                               ],
-//                             ),
-//                           ),
-//                         ),
-//                       ),
-//                     ),
-//                   ),
-//                 ),
-//               )
-//             ],
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
+class CommunityCard extends StatefulWidget {
+  const CommunityCard({super.key, required this.post});
+  final comm.Content post;
 
-class CommunityCard extends StatelessWidget {
-  const CommunityCard({super.key});
+  @override
+  State<CommunityCard> createState() => _CommunityCardState();
+}
+
+class _CommunityCardState extends State<CommunityCard> {
+  bool isLiked = false;
+  int currPostLike = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    isLiked = widget.post.like ?? false;
+    currPostLike = widget.post.likeCount?.toInt() ?? 0;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: (){
-        context.push(Routes.communityInfo);
-      },
+    final theme = Theme.of(context);
+    final size = MediaQuery.sizeOf(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.42,
       child: Card(
-        margin: const EdgeInsets.only(bottom: 16.0),
+        elevation: 3,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.0),
+          borderRadius: BorderRadius.circular(12),
         ),
-        elevation: 4,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            // Stack for the image and the frosted curved effect
-            Stack(
-              children: [
-                // Background Image
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12.0),
-                  ),
-                  child: Image.network(
-                    'https://media.istockphoto.com/id/516984446/photo/varanasi-burning-grounds-at-night.jpg?s=1024x1024&w=is&k=20&c=ZM0r_bfED-_NSK8aWXFpD5S4na2CPrzFghdTwN1hW58=',
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                // Custom curved glass effect
-                Positioned(
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: ClipPath(
-                    clipper: CurvedGlassClipper(),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-                      child: Container(
-                        height: 60,
-                        color:
-                            Colors.white.withOpacity(0.3), // Glass effect color
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+                bottomRight: Radius.circular(60),
+              ),
+              child: Image.network(
+                widget.post.thumbnailPhoto?.filePath ?? '',
+                height: MediaQuery.sizeOf(context).height * 0.2,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
-
-            // Content below the curved section
-            const Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Timestamp and actions
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Uploaded on 24/10/2024',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
-                      ),
-                      Row(
+            Positioned(
+              bottom: 10,
+              child: Container(
+                height: MediaQuery.sizeOf(context).height * 0.23,
+                width: double.maxFinite,
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    bottomLeft: Radius.circular(12),
+                    bottomRight: Radius.circular(12),
+                  ),
+                  color: Colors.white,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    22.hGap,
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        GlassContainer(
+                          border: 0,
+                          blur: 7,
+                          width: MediaQuery.sizeOf(context).width * 0.8,
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(12),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Text(
+                              "Uploaded on ${widget.post.eventDate?.day}-${widget.post.eventDate?.month}-${widget.post.eventDate?.year}",
+                              style: style.regular14lightGrey,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          right: -20,
+                          top: 5,
+                          child: Row(
+                            children: [
+                              BlocProvider(
+                                create: (context) =>
+                                    CommunityBloc(CommunityRepositoryImpl()),
+                                child:
+                                    BlocBuilder<CommunityBloc, CommunityState>(
+                                  builder: (context, state) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        context.read<CommunityBloc>().add(
+                                              LikeCommunityPostEvent(
+                                                widget.post.id.toString(),
+                                              ),
+                                            );
+                                        setState(() {
+                                          isLiked = !isLiked;
+                                        });
+                                        if (isLiked) {
+                                          currPostLike++;
+                                        } else {
+                                          currPostLike--;
+                                        }
+                                      },
+                                      child: CustomSvgIcons(
+                                        icon: SvgIcons.likeIcon,
+                                        color:
+                                            isLiked ? theme.primaryColor : null,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              5.wGap,
+                              Text('$currPostLike', style: style.bold12),
+                              15.wGap,
+                              CustomSvgIcons(
+                                icon: SvgIcons.shareIcon,
+                                height: 17,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.emoji_emotions_outlined,
-                              color: Colors.black),
-                          SizedBox(width: 4),
-                          Text('12k', style: TextStyle(color: Colors.black)),
-                          SizedBox(width: 16),
-                          Icon(Icons.share, color: Colors.black),
+                          const SizedBox(height: 5),
+                          Text(
+                            '${widget.post.eventName}',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          // Description
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width * 0.8,
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    '${widget.post.eventDescription}',
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 4,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black87,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'We are thrilled to invite you to join us for our Annual Diwali Festival at Sri Radha Krishna Temple on Saturday.',
-                    style: TextStyle(fontSize: 14, height: 1.5),
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
       ),
     );
-  }
-}
-
-class CurvedGlassClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    Path path = Path();
-
-    // Start from the top-left corner
-    path.lineTo(0, size.height - 40);
-
-    // Asymmetric curve: adjust control points for smoother curve
-    path.quadraticBezierTo(
-      size.width * 0.5, // Control point X
-      size.height + 40, // Control point Y (push this higher for smoothness)
-      size.width, // End point X
-      size.height - 40, // End point Y
-    );
-
-    // Line to the top-right corner
-    path.lineTo(size.width, 0);
-
-    // Close the path to complete the shape
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) {
-    return true; // Ensures re-clipping on updates
   }
 }

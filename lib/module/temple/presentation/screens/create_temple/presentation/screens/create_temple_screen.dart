@@ -97,7 +97,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 children: [
                   32.hGap,
                   Container(
-                    height: 40.h,
+                    height: 45.h,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
@@ -332,16 +332,20 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
         child: Container(
           height: 90.h,
           padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
-          child: CommonElevatedButton(
-            onPressed: () {
-              if (selectedIndex.isNotEmpty) {
-                _bloc.add(ConfigTemple(ids: selectedIndex));
-              }
-              // context.push(Routes.templeScreen);
-            },
-            label: 'Done',
-            isDisable: false,
-          ),
+          child: ValueListenableBuilder(
+              valueListenable: selectedDev,
+              builder: (context, val, _) {
+                return CommonElevatedButton(
+                  onPressed: () {
+                    if (selectedIndex.isNotEmpty) {
+                      _bloc.add(ConfigTemple(ids: selectedIndex));
+                    }
+                    // context.push(Routes.templeScreen);
+                  },
+                  label: 'Done',
+                  isDisable: selectedIndex.isEmpty,
+                );
+              }),
         ),
       ),
     );

@@ -1,4 +1,8 @@
 import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart'
+    as album;
+import 'package:daiv/module/media/presentation/screens/music/data/artist_model.dart'
+    as artist;
 import 'package:daiv/module/media/presentation/screens/music/data/create_playlist_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
@@ -6,11 +10,9 @@ import 'package:daiv/module/media/presentation/screens/music/data/music_model.da
 import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
 import 'package:equatable/equatable.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'music_event.dart';
-
 part 'music_state.dart';
 
 class MusicBloc extends Bloc<MusicEvent, MusicState> {
@@ -55,7 +57,8 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
 
       if (response.isNotEmpty) {
         emit(HideLoadingIndicator());
-        emit(FetchMusicCategoryByIdState(songResponseList: response));
+        emit(FetchMusicCategoryByIdState(
+            songResponseList: response, id: event.id));
       } else {
         emit(HideLoadingIndicator());
       }
@@ -100,6 +103,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
 
     try {
       List<SongResponseList> response = await repository.getDailyMix();
+      print('daily mix $response');
 
       if (response.isNotEmpty) {
         emit(DailyMixHideLoadingIndicator());
@@ -113,14 +117,14 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   }
 
   Future<void> _getAllAlbumSongs(GetAlbumSongs event, emit) async {
-    emit(DailyMixLoadingIndicator());
+    // emit(Album());
 
     try {
-      List<SongResponseList> response = await repository.getDailyMix();
+      final response = await repository.getAllAlbumSongs();
 
-      if (response.isNotEmpty) {
+      if (response.content.isNotEmpty) {
         emit(DailyMixHideLoadingIndicator());
-        emit(DailyMixSongListState(songs: response));
+        emit(FetchPopularAlbumsState(response));
       } else {
         emit(DailyMixHideLoadingIndicator());
       }
@@ -133,11 +137,11 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     emit(DailyMixLoadingIndicator());
 
     try {
-      List<SongResponseList> response = await repository.getDailyMix();
+      final response = await repository.getArtist();
 
-      if (response.isNotEmpty) {
+      if (response.content.isNotEmpty) {
         emit(DailyMixHideLoadingIndicator());
-        emit(DailyMixSongListState(songs: response));
+        emit(FetchArtistsState(response));
       } else {
         emit(DailyMixHideLoadingIndicator());
       }

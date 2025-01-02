@@ -1,3 +1,4 @@
+import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
@@ -16,6 +17,9 @@ class NotificationItem {
   final String imagePath;
   final VoidCallback onPressed;
   final String category;
+  final String state;
+  final bool showTopRightIcon;
+  final String? iconText;
 
   NotificationItem({
     required this.title,
@@ -25,7 +29,9 @@ class NotificationItem {
     required this.imagePath,
     required this.onPressed,
     required this.category,
-  });
+    required this.state,
+    this.showTopRightIcon = false,
+    this.iconText,  });
 }
 
 class NotificationAll extends StatefulWidget {
@@ -38,188 +44,163 @@ class _NotificationAllState extends State<NotificationAll> {
 
   final List<NotificationItem> notifications = [
     NotificationItem(
-      title: "Horoscope",
+      title: "Welcome to Daiv!",
+      category: " ",
+      timestamp: "9:45 AM  |  16 Oct 2024",
+      buttonText: " ",
+      description:
+      "Glad to have you! 🪔 Dive into devotion with Seva booking, Prasad delivery, Donations, and more!",
+      imagePath: '',
+      onPressed: () {},
+      state: '',
+    ),
+
+    NotificationItem(
+      title: "Donation Payment Confirmation",
       category: "All",
-      timestamp: "9:45 AM  |  22 Nov 2024",
-      buttonText: "Read More",
+      timestamp: "9:45 AM  |  16 Oct 2024",
+      buttonText: "View Details",
       description:
-          "You and your partner will have a great day as the moons position is right below the numon stars",
-      imagePath: AssetsPath.mudraTopCoin,
+          "Your donation of ₹2000 for Anna Danam at Meenashi Amman Temple, Coimbatore is successful.",
+      imagePath: '',
       onPressed: () {},
+      state: 'New',
+
     ),
     NotificationItem(
-      title: "Annadhanam",
-      category: "Seva",
-      timestamp: "9:45 AM  |  22 Nov 2024",
+      title: "New Like!",
+      category: "General",
+      timestamp: "9:45 AM  |  22 Oct 2024",
       description:
-          "23/11/2024-Maha Anadhanam at Marudhamalai Temple, Coimbatore",
-      buttonText: "Book Seva",
-      imagePath: "",
-      onPressed: () {
-        print("Check Offer clicked!");
-      },
-    ),
-    NotificationItem(
-      title: "Abhishekam",
-      category: "Seva",
-      timestamp: "9:45 AM  |  22 Nov 2024",
-      buttonText: "Book Seva",
-      description: "16/11/2024- Abhishekam at Meenakshi Temple, Madhurai",
+          "Your clip is touching hearts! It has received xyz likes!",
+      buttonText: "See the clip",
       imagePath: "",
       onPressed: () {},
+      state: 'New',
     ),
     NotificationItem(
-      title: "Special Seva",
-      category: "Seva",
-      timestamp: "10:45 AM  |  22 Nov 2024",
-      description:
-          "22/11/2024- Special Seva at Kukke Subhramaya Temple, Subhramaya",
-      buttonText: "Book Seva",
+      title: "Pujari Booked",
+      category: "Orders",
+      timestamp: "9:45 AM  |  1 Oct 2024",
+      buttonText: "View Details",
+      description: "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is successfully placed and scheduled on 7th October, 05:00 AM",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'New',
+      showTopRightIcon: true,
+      iconText: "Online",
     ),
     NotificationItem(
-      title: "Sri Krishna Temple",
-      category: "Prasad",
+      title: "Time is ticking!",
+      category: "General",
+      timestamp: "10:45 AM  |  22 Oct 2024",
+      description:
+          "Less than 60 minutes left to play ‘Bhagya Chakra’ 🎡 and unlock divine blessings today.",
+      buttonText: "Spin Now",
+      imagePath: "",
+      onPressed: () {}, state: 'New',
+    ),
+    NotificationItem(
+      title: "Pujari Out for Puja",
+      category: "Orders",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
-          "Sri Krishna Puja Prasad (Laddu) will be Delivered on 22/11/2024",
+          "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is Out for Puja.",
+      buttonText: "View Details",
+      imagePath: "",
+      onPressed: () {}, state: 'Past',
+      showTopRightIcon: true,
+      iconText: "Offline",
+    ),
+    NotificationItem(
+      title: "Reported!",
+      category: "General",
+      timestamp: "12:30 PM, 13-Dec-2024",
+      description:
+          "Your clip received xyz reports. Review its content to ensure it aligns with Terms and Conditions.",
+      buttonText: "See the Clip",
+      imagePath: "",
+      onPressed: () {}, state: 'Past',
+    ),
+    NotificationItem(
+      title: "Order Placed",
+      category: "Orders",
+      timestamp: "12:30 PM, 13-Dec-2024",
+      description:
+          "Your order for Ganesh Puja Kit is successfully placed and arriving on or before 7th October ",
       buttonText: "Trcak Order",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'Past',
     ),
     NotificationItem(
-      title: "Anjaneya Temple",
-      category: "Prasad",
+      title: "Order Delivered",
+      category: "Orders",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
-          "Anjaneya Abhisheka Prasad (panchakajjaya) will be Delivered on 20/11/2024",
-      buttonText: "Trcak Order",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Maha Ganapathi Temple (Delivered)",
-      category: "Prasad",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description:
-          "Maha Ganapathi Seva Prasada (Boondhi) Delivered on 10/11/2024",
-      buttonText: "Trcak Order",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Sri Krishna Temple",
-      category: "Donation",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description:
-          "Your Donation for Sri Krishna Temple was Successful. Thank you for donating with Daiv.",
+          "Your order for Ganesh Puja Kit is successfully delivered.",
       buttonText: "View Deatils",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'Past',
     ),
     NotificationItem(
-      title: "Anjaneya Temple",
-      category: "Donation",
+      title: "Time is ticking!",
+      category: "General",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
-          "Your Donation for Anjaneya Temple was Successful. Thank you for donating with Daiv.",
-      buttonText: "Download  your Donation Certificate here",
+          "Quiz time is almost over! 🎓 Answer now to earn rewards and blessings before the clock strikes midnight.",
+      buttonText: "Play Now",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'Past',
     ),
     NotificationItem(
-      title: "Mahalamxi Temple",
+      title: "Seva Started",
       category: "Donation",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
-          "Your Donation for Sri Krishna Temple was Successful. Thank you for donating with Daiv.",
+          "Your Abhisekam Seva for today is started at Meenashi Amman Temple, Coimbatore",
       buttonText: "View Deatils",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'Past',
     ),
     NotificationItem(
-      title: "30% OFF on Seva",
-      category: "Offers",
+      title: "Seva Completed",
+      category: "Orders",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
-          "30% Off on Maha Anadhanam at Marudhamalai Temple, Coimbatore",
-      buttonText: "Book Seva",
+          "Your Abhisekam Seva for today is completed at Meenashi Amman Temple, Coimbatore",
+      buttonText: "View Resources",
       imagePath: "",
-      onPressed: () {},
+      onPressed: () {}, state: 'Past',
     ),
-    NotificationItem(
-      title: "25% OFF on Lord Ganesh Bronze Idol",
-      category: "Offers",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      buttonText: "Book Seva",
-      description: "",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "30% OFF on Seva",
-      category: "Offers", // Type is added for each item
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description: "30% Off on Maha Anadhanam at Marudhamalai",
-      buttonText: "Book Seva",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Order",
-      category: "Orders",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description: "Your order for Lord Shiva Idol has been cancelled",
-      buttonText: "View Details",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Order",
-      category: "Orders",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description: "Your order for Sai Baba Silver Idol has been dispatched",
-      buttonText: "View Details",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Order",
-      category: "Orders",
-      timestamp: "12:30 PM, 09-Dec-2024",
-      description: "Your order for Lord Ganesh Idol has been Delivery",
-      buttonText: "View Details",
-      imagePath: "",
-      onPressed: () {},
-    ),
-    NotificationItem(
-      title: "Order",
-      category: "Orders",
-      timestamp: "12:30 PM, 13-Dec-2024",
-      description: "Your order for Ganesh Home Puja Kit is out for Delivery",
-      buttonText: "View Details",
-      imagePath: "",
-      onPressed: () {},
-    ),
+
   ];
 
   @override
   Widget build(BuildContext context) {
     final categories = [
       'All',
-      'Seva',
-      'Prasad',
-      'Donation',
-      'Offers',
-      'Orders'
+      'Orders',
+      'General',
     ];
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     final filteredNotifications = selectedType == 'All'
         ? notifications
         : notifications.where((item) => item.category == selectedType).toList();
+
+
+    final newNotifications = notifications
+        .where((item) =>
+    item.state == 'New' &&
+        (selectedType == 'All' || item.category == selectedType))
+        .toList();
+
+    final pastNotifications = notifications
+        .where((item) =>
+    item.state == 'Past' &&
+        (selectedType == 'All' || item.category == selectedType))
+        .toList();
 
     return CustomScaffold(
       backgroundColor: Colors.white,
@@ -250,6 +231,8 @@ class _NotificationAllState extends State<NotificationAll> {
                           padding: EdgeInsets.symmetric(horizontal: 8.0),
                           child: selectedType == category
                               ? Container(
+                                 height: 44,
+                                  width: 103,
                                   decoration: BoxDecoration(
                                     color: Colors
                                         .grey.shade300, // Background color
@@ -261,70 +244,118 @@ class _NotificationAllState extends State<NotificationAll> {
                                     child: Center(
                                       child: TextWidget(
                                         textContent: category,
-                                        tStyle: style.regular14!.copyWith(
+                                        tStyle: style.bold14!.copyWith(
                                           color: Colors.black,
                                         ),
                                       ),
                                     ),
                                   ),
                                 )
-                              : Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFFFFFFFF),
-                                        Color(0x1E1E1E00),
-                                        Color(0xFFFFFFFF),
-                                        Color(0x1E1E1E00),
-                                        Color(0x1E1E1E00),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(2),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8),
-                                        color: Colors.white,
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(10),
-                                        child: TextWidget(
-                                          textContent: category,
-                                          tStyle: style.regular14!.copyWith(
-                                            color: Colors.black,
+
+                           : CustomPaint(
+                            painter: GradientBorderPainter(),
+                             child: Padding(
+                                      padding: const EdgeInsets.all(2),
+                                      child: Container(
+                                        height: 44,
+                                        width: 103,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8),
+                                          color: Colors.white,
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(10),
+                                          child: TextWidget(
+                                            textContent: category,
+                                            tStyle: style.regular14!.copyWith(
+                                              color: Colors.black,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
+                           ),
                         ),
                       );
                     }).toList(),
                   ),
                 ),
                 const SizedBox(height: 10),
+                // Expanded(
+                //   child: ListView.builder(
+                //     itemCount: filteredNotifications.length,
+                //     itemBuilder: (context, index) {
+                //       final item = filteredNotifications[index];
+                //       return Padding(
+                //         padding: const EdgeInsets.symmetric(vertical: 8.0),
+                //         child: NotificationCardS(
+                //           title: item.title,
+                //           timestamp: item.timestamp,
+                //           description: item.description,
+                //           buttonText: item.buttonText,
+                //           imagePath: item.imagePath,
+                //           onPressed: item.onPressed,
+                //         ),
+                //       );
+                //     },
+                //   ),
+                // ),
+
                 Expanded(
-                  child: ListView.builder(
-                    itemCount: filteredNotifications.length,
-                    itemBuilder: (context, index) {
-                      final item = filteredNotifications[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
-                        child: NotificationCardS(
-                          title: item.title,
-                          timestamp: item.timestamp,
-                          description: item.description,
-                          buttonText: item.buttonText,
-                          imagePath: item.imagePath,
-                          onPressed: item.onPressed,
+                  child: ListView(
+                    children: [
+                      if (newNotifications.isNotEmpty) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8.0),
+                          child: Text(
+                            'New',
+                            style: theme.textTheme.titleLarge,
+                          ),
                         ),
-                      );
-                    },
+                       8.hGap,
+                        ...newNotifications.map((item) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            child: NotificationCardS(
+                              title: item.title,
+                              timestamp: item.timestamp,
+                              description: item.description,
+                              buttonText: item.buttonText,
+                              imagePath: item.imagePath,
+                              onPressed: item.onPressed,
+                              showTopRightIcon: item.showTopRightIcon,
+                              iconText: item.iconText,
+                            ),
+                          );
+                        }),
+                      ],
+                      if (pastNotifications.isNotEmpty) ...[
+                        16.hGap,
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8.0),
+                          child: Text(
+                            'Past',
+                            style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                        8.hGap,
+                        ...pastNotifications.map((item) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            child: NotificationCardS(
+                              title: item.title,
+                              timestamp: item.timestamp,
+                              description: item.description,
+                              buttonText: item.buttonText,
+                              imagePath: item.imagePath,
+                              onPressed: item.onPressed,
+                              showTopRightIcon: item.showTopRightIcon,
+                              iconText: item.iconText,
+                            ),
+                          );
+                        }),
+                      ],
+                    ],
                   ),
                 ),
               ],

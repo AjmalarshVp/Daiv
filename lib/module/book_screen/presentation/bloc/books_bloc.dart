@@ -4,6 +4,7 @@ import 'package:daiv/module/book_screen/data/about_book_model.dart';
 import 'package:daiv/module/book_screen/data/book_category_model.dart';
 import 'package:daiv/module/book_screen/data/book_chapter_model.dart';
 import 'package:daiv/module/book_screen/data/book_content_model.dart';
+import 'package:daiv/module/book_screen/data/book_continue_read_model.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/i_book_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,10 @@ class BooksBloc extends Bloc<BooksEvent, BooksState> {
     on<GetAboutBookEvent>(_getAboutBookEvent);
     on<GetChaptersOfBookEvent>(_getChaptersOfBookEvent);
     on<GetBookContentEvent>(_getBookContentEvent);
+    on<GetContinueReadBooksEvent>(_getContinueReadBooksEvent);
+    on<AddBookToFavoriteEvent>(_addBookToFavoriteEvent);
+    on<RemoveBookFromFavoritesEvent>(_removeBookFromFavoritesEvent);
+    on<AddToContinueReadingEvent>(_addToContinueReadingEvent);
   }
 
   void _getAllBooksCategories(
@@ -87,5 +92,52 @@ class BooksBloc extends Bloc<BooksEvent, BooksState> {
     } catch (e) {
       return emit(ErrorLoadingBookContentState(e.toString()));
     }
+  }
+
+  void _getContinueReadBooksEvent(
+    GetContinueReadBooksEvent event,
+    Emitter<BooksState> emit,
+  ) async {
+    try {
+      final res = await _bookRepository.getContinueReadBooks();
+      return emit(ContinueReadBooksFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _addBookToFavoriteEvent(
+    AddBookToFavoriteEvent event,
+    Emitter<BooksState> emit,
+  ) async {
+    try {
+      await _bookRepository.addBookToFavorite(event.bookId);
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _removeBookFromFavoritesEvent(
+    RemoveBookFromFavoritesEvent event,
+    Emitter<BooksState> emit,
+  ) async {
+    try {
+      await _bookRepository.removeBookFromFavorites(event.bookId);
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _addToContinueReadingEvent(
+    AddToContinueReadingEvent event,
+    Emitter<BooksState> emit,
+  ) async {
+    try {
+      final res = await _bookRepository.addToContinueReading(
+        bookId: event.bookId,
+        chapterId: event.chapterId,
+        resumeContent: event.resumeContent,
+      );
+    } catch (e) {}
   }
 }

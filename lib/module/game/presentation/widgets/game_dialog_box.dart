@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 class GameDialogBox {
   static showFailureDialog(BuildContext context,
-      {String? desc, String? buttonName}) {
+      {String? desc, String? buttonName, VoidCallback? onTap}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
@@ -59,6 +59,7 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Read Astro',
                   bgColor: Colors.white,
+                  onPressed: onTap,
                 ),
               ],
             ),
@@ -201,7 +202,7 @@ class GameDialogBox {
   }
 
   static showWohDialog(BuildContext context,
-      {String? buttonName, String? desc,Widget}) {
+      {String? buttonName, String? desc, VoidCallback? onTap}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
@@ -261,6 +262,7 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Play Games',
                   bgColor: Colors.white,
+                  onPressed: onTap,
                 ),
               ],
             ),

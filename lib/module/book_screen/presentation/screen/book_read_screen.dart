@@ -2,10 +2,13 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/service/page_separator_service.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 
@@ -19,13 +22,51 @@ class BookReadScreen extends StatefulWidget {
 class _BookReadScreenState extends State<BookReadScreen> {
   final _fontSize = ValueNotifier<int>(15);
   String _chapterContent = '';
-  final _pages = <String>[];
+  final List<String> _pages = <String>[];
   final _pageController = PageController();
+  int currentPage = 1;
+  bool isSpeaking = false;
+
+  final FlutterTts flutterTts = FlutterTts();
+
+  @override
+  void dispose() {
+    super.dispose();
+    flutterTts.stop();
+  }
+
+  Future<void> _speak(String text) async {
+    if (text.isNotEmpty) {
+      if (!isSpeaking) {
+        await flutterTts.setLanguage("en-US");
+        await flutterTts.setPitch(1.0);
+        await flutterTts.setSpeechRate(0.5);
+        flutterTts.speak(text).then((v) {
+          isSpeaking = true;
+        });
+      } else {
+        flutterTts.pause().then((v) {
+          isSpeaking = false;
+        });
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    currentPage = 1;
+    _pageController.addListener(() {
+      setState(() {
+        currentPage = _pageController.page!.toInt() + 1;
+      });
+    });
+  }
 
   void _splitTextIntoPages() {
     final renderBox = context.findRenderObject() as RenderBox;
     final screenWidth = renderBox.size.width;
-    final screenHeight = renderBox.size.height;
+    final screenHeight = renderBox.size.height - 410;
     final textStyle =
         Theme.of(context).extension<TextStyleThemeExtension>()!.regular14!;
 
@@ -43,21 +84,14 @@ class _BookReadScreenState extends State<BookReadScreen> {
       textPainter.layout(maxWidth: screenWidth);
       if (textPainter.height > screenHeight) {
         _pages.add(currentPage);
-        print('pages in loop $_pages');
         currentPage = word;
-        print('currpage in loop $currentPage');
       } else {
-        print('no overflow');
         currentPage = testPage;
-        print('curr page $currentPage');
       }
     }
 
-    // Add the last page
     if (currentPage.isNotEmpty) {
-      print('last page adding');
       _pages.add(currentPage);
-      print('pages $_pages');
     }
   }
 
@@ -90,7 +124,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
               child: GestureDetector(
-                onTap: () => _showOptions(context), // Show options on tap
+                onTap: () {
+                  _speak(_pages[currentPage - 1]);
+                },
                 child: SvgPicture.asset(
                   SvgIcons.calender,
                   height: 24,
@@ -115,7 +151,14 @@ class _BookReadScreenState extends State<BookReadScreen> {
           listener: (context, state) {
             if (state is BookContentLoadedState) {
               _chapterContent = state.bookContent.chapterContent ?? '';
-              _splitTextIntoPages();
+              _pages.clear();
+              final res = PageDistribution(
+                style: style.regular14!,
+                text: _chapterContent,
+                width: MediaQuery.sizeOf(context).width,
+                height: MediaQuery.sizeOf(context).height - 150,
+              );
+              _pages.addAll(res.paginate());
             }
           },
           builder: (context, state) {
@@ -127,41 +170,128 @@ class _BookReadScreenState extends State<BookReadScreen> {
                   builder: (context, fontSize, child) {
                     return _pages.isEmpty
                         ? const Center(child: CircularProgressIndicator())
-                        : PageView.builder(
-                            controller: _pageController,
-                            itemCount: _pages.length,
-                            itemBuilder: (ctx, idx) => Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Ch:${widget.args.chapter.chapterNumber.toString().padLeft(2, '0')} - ${widget.args.chapter.chapterName}',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF8C5E26),
-                                    fontSize: 20,
+                        : Column(
+                            children: [
+                              Expanded(
+                                child: PageView.builder(
+                                  controller: _pageController,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemCount: _pages.length,
+                                  itemBuilder: (ctx, idx) => Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Ch:${widget.args.chapter.chapterNumber.toString().padLeft(2, '0')} - ${widget.args.chapter.chapterName}',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xFF8C5E26),
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      Expanded(
+                                        child: Text(
+                                          _pages[idx],
+                                          textAlign: TextAlign.justify,
+                                          style: TextStyle(
+                                            fontSize: fontSize.toDouble(),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(height: 12),
-                                Expanded(
-                                  child: Text(
-                                    _pages[idx],
-                                    textAlign: TextAlign.justify,
-                                    style: TextStyle(
-                                        fontSize: fontSize.toDouble(),
-                                        height: 1.5),
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (currentPage > 1) {
+                                        _pageController.previousPage(
+                                            duration: const Duration(
+                                                milliseconds: 500),
+                                            curve: Curves.easeIn);
+                                      }
+                                    },
+                                    child: Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        CupertinoIcons.back,
+                                        color: currentPage == 1
+                                            ? theme.disabledColor
+                                            : Colors.black,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Text('data'),
-                                    Text('data'),
-                                    Text('data'),
-                                  ],
-                                ),
-                              ],
-                            ),
+                                  Column(
+                                    children: [
+                                      Text(
+                                        'Page',
+                                        style: style.regular12?.copyWith(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      // if (_pageController.positions.isNotEmpty)
+                                      Row(
+                                        children: [
+                                          Text('$currentPage'),
+                                          Text(
+                                            '/',
+                                            style: style.regular14?.copyWith(
+                                              color: theme.disabledColor,
+                                            ),
+                                          ),
+                                          Text(
+                                            '${_pages.length}',
+                                            style: style.regular14?.copyWith(
+                                              color: theme.disabledColor,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (currentPage < _pages.length) {
+                                        _pageController.nextPage(
+                                            duration: const Duration(
+                                                milliseconds: 400),
+                                            curve: Curves.easeIn);
+                                      }
+                                    },
+                                    child: Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        CupertinoIcons.forward,
+                                        color: currentPage == _pages.length
+                                            ? theme.disabledColor
+                                            : Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           );
                   },
                 ),
