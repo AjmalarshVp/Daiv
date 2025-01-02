@@ -1,5 +1,6 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/domain/fav_repo.dart';
@@ -51,6 +52,41 @@ class FavRepoImpl extends FavRepo {
       NetworkResponseModel response = await _service.post(
         endpoint: '${ApiEndPoints.likeMusic}$id',
       );
+      if (response.error) {
+        throw response;
+      }
+      return response.body;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  Future<List<FavouriteBook>> getAllFavBook() async {
+    try {
+      NetworkResponseModel response = await _service.get(
+        endpoint: ApiEndPoints.getFavBook,
+        queryParameters: {
+          'size': 100,
+        },
+      );
+      if (response.error) {
+        throw response;
+      }
+      FavBookModel model = FavBookModel.fromJson(response.body);
+      return model.favourites;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  Future<bool> likeBook(int id) async {
+    try {
+      NetworkResponseModel response = await _service
+          .post(endpoint: ApiEndPoints.likeBook, queryParameters: {
+        'bookId': id,
+      });
       if (response.error) {
         throw response;
       }

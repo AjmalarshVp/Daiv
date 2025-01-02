@@ -25,6 +25,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_detai
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
+import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
@@ -611,8 +612,10 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.bookShowmore,
-      builder: (context, state) => const BookSeemoreScreen(),
+      path: Routes.bookShowMore,
+      builder: (context, state) => BookSeeMoreScreen(
+        data: state.extra as List<FavouriteBook>,
+      ),
     ),
     GoRoute(
       path: Routes.sevaCheckout,
