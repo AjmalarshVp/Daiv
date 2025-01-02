@@ -1,12 +1,17 @@
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/temple_explore_args.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class PrasadaListScreen extends StatefulWidget {
@@ -17,82 +22,105 @@ class PrasadaListScreen extends StatefulWidget {
 }
 
 class PrasadaListScreenState extends State<PrasadaListScreen> {
-  final List<Seva> prasadaList = [
-    Seva(name: 'Ladoo', image: 'assets/png/ladoo.png'),
-    Seva(name: 'Chakli', image: 'assets/png/chakli.png'),
-    Seva(name: 'Tamarind Rice', image: 'assets/png/tamarind_rice.png'),
-    Seva(name: 'Pongal', image: 'assets/png/pongal.png'),
-    Seva(name: 'Boondi', image: 'assets/png/boondi.png'),
-    Seva(name: 'Halwa', image: 'assets/png/halwa.png'),
-    Seva(name: 'Curd Rice', image: 'assets/png/curd_rice.png'),
-    Seva(name: 'Aval Ladoo', image: 'assets/png/aval_ladoo.png'),
-    Seva(name: 'Lemon Rice', image: 'assets/png/lemon_rice.png'),
-  ];
-
   List<Content> filteredPrasadaList = [];
   TextEditingController searchController = TextEditingController();
+  late final SevaBloc _bloc;
 
   @override
   void initState() {
     super.initState();
-    searchController.addListener(_filterPrasadas);
-  }
-
-  void _filterPrasadas() {
-    String query = searchController.text.toLowerCase();
+    _bloc = SevaBloc(SevaRepositoryImpl())
+      ..add(GetAllPrasadhamEvent('PRASADHAM'));
   }
 
   @override
   void dispose() {
-    searchController.removeListener(_filterPrasadas);
     searchController.dispose();
     super.dispose();
   }
 
+  Set<Content> selectedPrasadhams = {};
+
+  void handleSelection(Content seva, bool isSelected) {
+    setState(() {
+      if (isSelected && selectedPrasadhams.isEmpty) {
+        selectedPrasadhams.add(seva);
+      } else {
+        selectedPrasadhams.remove(seva);
+      }
+      print('curr prasadh in $selectedPrasadhams');
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: 'Select Prasada',
-      ),
-      body: Column(
-        children: [
-          SearchWidget(
-            searchController: searchController,
-            onSearch: (query) {
-              _filterPrasadas();
-            },
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: filteredPrasadaList.length,
-              itemBuilder: (context, index) {
-                return SevaModuleWidget(
-                  seva: filteredPrasadaList[index],
-                  isSelected: false,
-                  onSelectionChange: (v) {},
-                );
-              },
+    return BlocProvider(
+      create: (context) => _bloc,
+      child: BlocConsumer<SevaBloc, SevaState>(
+        listener: (context, state) {
+          if (state is AllPrasadhamFetchedState) {
+            filteredPrasadaList.addAll(state.prasadhamModel.content);
+          }
+        },
+        builder: (context, state) {
+          return CustomScaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(
+              title: 'Select Prasadham',
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: CommonElevatedButton(
-              label: 'Apply',
-              onPressed: () {
-                context.push(
-                  Routes.exploreTemple,
-                  // extra: SevaArgs(
-                  //   filterValue: [
-                  //     'Prasadam'
-                  //   ],
-                  // ),
-                );
-              },
+            body: SafeArea(
+              child: Column(
+                children: [
+                  SearchWidget(
+                    searchController: searchController,
+                    onSearch: (query) {
+                      if (state is AllPrasadhamFetchedState) {
+                        setState(() {
+                          filteredPrasadaList =
+                              state.prasadhamModel.content.where((seva) {
+                            return seva.itemName!
+                                .toLowerCase()
+                                .contains(query.toLowerCase());
+                          }).toList();
+                        });
+                      }
+                    },
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: filteredPrasadaList.length,
+                      itemBuilder: (context, index) {
+                        final prasadham = filteredPrasadaList[index];
+                        return SevaModuleWidget(
+                          item: prasadham,
+                          isSelected: selectedPrasadhams.contains(prasadham),
+                          onSelectionChange: (isSelected) {
+                            handleSelection(prasadham, isSelected);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: CommonElevatedButton(
+                      label: 'Apply',
+                      onPressed: () {
+                        context.push(
+                          Routes.templeExploreLandingScreen,
+                          extra: TempleExploreArgs(
+                            itemId: selectedPrasadhams.first.itemId.toString(),
+                            item: 'PRASADHAM',
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

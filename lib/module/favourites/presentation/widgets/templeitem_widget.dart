@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/temple_model.dart';
-import 'gradientborder_widget.dart';
+// import 'gradientborder_widget.dart';
 
 class TempleItemWidget extends StatefulWidget {
   final List<TempleItem> templeItem;
@@ -69,7 +69,7 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
               return Padding(
                 padding: const EdgeInsets.only(right: 16.0),
                 child: CustomPaint(
-                painter: GradientBorderPainter(),
+                // painter: GradientBorderPainter(),
                   child: Container(
                     width: 282,
                     height: 298,

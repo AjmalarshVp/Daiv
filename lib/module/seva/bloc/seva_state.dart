@@ -24,9 +24,9 @@ final class ProceedButtonState extends SevaState {
 }
 
 final class SevaDataFetchedState extends SevaState {
-  final SevaModel seva;
+  final seva.SevaModel sevaRes;
 
-  SevaDataFetchedState(this.seva);
+  SevaDataFetchedState(this.sevaRes);
 }
 
 final class ErrorLoadingSevaState extends SevaState {
@@ -51,4 +51,40 @@ final class TempleSevaDataLoadedState extends SevaState {
   final TempleWithSevasModel templeData;
 
   TempleSevaDataLoadedState(this.templeData);
+}
+
+final class TemplePrasadhamDataLoadedState extends SevaState{
+  final TempleWithPrasadhamsModel prasadhams;
+
+  TemplePrasadhamDataLoadedState(this.prasadhams);
+}
+
+final class TempleSevaDataErrorFetchingState extends SevaState {
+  final String error;
+
+  TempleSevaDataErrorFetchingState(this.error);
+}
+
+final class AllPrasadhamFetchedState extends SevaState {
+  final seva.SevaModel prasadhamModel;
+
+  AllPrasadhamFetchedState(this.prasadhamModel);
+}
+
+final class ErrorLoadingPrasadhamState extends SevaState {
+  final String error;
+
+  ErrorLoadingPrasadhamState(this.error);
+}
+
+final class AllDonationsFetchedState extends SevaState{
+  final seva.SevaModel sevaRes;
+
+  AllDonationsFetchedState(this.sevaRes);
+}
+
+final class ErrorLoadingDonationState extends SevaState{
+  final String error;
+
+  ErrorLoadingDonationState(this.error);
 }

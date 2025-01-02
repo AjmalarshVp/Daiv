@@ -115,6 +115,8 @@ class Routes {
   static const templeShowmore = '/templeShowmore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
+  static const prasadhamTempleScreen = '/prasadhamTempleScreen';
+  static const donationTempleScreen = '/donationTempleScreen';
 
   static const exploreListScreen = '/exploreListScreen';
 

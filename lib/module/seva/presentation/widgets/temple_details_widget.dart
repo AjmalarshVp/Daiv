@@ -81,10 +81,11 @@ class TempleDetailsWidget extends StatelessWidget {
               //
               // )
               CustomButton(
-                  label: 'Join',
-                  textColor: Colors.black,
-                  bgColor: Colors.white,
-                  onPressed: () {})
+                label: 'Join',
+                textColor: Colors.black,
+                bgColor: Colors.white,
+                onPressed: () {},
+              )
             ],
           ),
           SizedBox(height: 8),
