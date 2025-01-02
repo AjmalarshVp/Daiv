@@ -109,8 +109,8 @@ class Routes {
   static const productsAndCategoryScreen = '/productsAndCategoryScreen';
   static const productsScreen = '/productsScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
-  static const bookShowmore = '/bookShowmore';
-  static const musicShowmore = '/musicShowmore';
+  static const bookShowMore = '/bookShowMore';
+  static const musicShowMore = '/musicShowMore';
   static const videoShowMore = '/videoShowMore';
   static const templeShowmore = '/templeShowmore';
   static const productShowmore = '/productShowmore';

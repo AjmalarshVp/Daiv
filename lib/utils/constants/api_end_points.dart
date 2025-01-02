@@ -101,5 +101,9 @@ class ApiEndPoints {
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
 
-  static const getFavVideos = '/video/allFavourite';
+  static const getFavVideos = 'video/allFavourite';
+  static const getFavMusic = 'song/favourite/all';
+  static const getFavBook = 'books/favourites/all';
+  static const likeMusic = 'song/favourite/';
+  static const likeBook = 'books/favorite/create';
 }
