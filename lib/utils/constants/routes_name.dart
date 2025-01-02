@@ -109,4 +109,5 @@ class Routes {
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
+  static const donationTempleScreen = '/donationTempleScreen';
 }

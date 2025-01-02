@@ -51,21 +51,17 @@ final class SevaRepositoryImpl implements ISevaRepository {
   }
 
   @override
-  Future<List<seva.Content>> getTemplePrasadhamsByTempleId({
+  Future<TempleWithPrasadhamsModel> getTemplePrasadhamsByTempleId({
     required String templeId,
     required String item,
   }) async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getSevaByItem,
+      endpoint: ApiEndPoints.getSevaByTemple,
       queryParameters: {
         'templeId': templeId,
         'itemType': item,
       },
     );
-    List<seva.Content> result = [];
-    for(var i in res.body['content']){
-      result.add(i);
-    }
-    return result;
+    return TempleWithPrasadhamsModel.fromJson(res.body);
   }
 }

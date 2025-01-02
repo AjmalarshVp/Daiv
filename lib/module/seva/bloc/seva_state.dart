@@ -54,7 +54,7 @@ final class TempleSevaDataLoadedState extends SevaState {
 }
 
 final class TemplePrasadhamDataLoadedState extends SevaState{
-  final List<seva.Content> prasadhams;
+  final TempleWithPrasadhamsModel prasadhams;
 
   TemplePrasadhamDataLoadedState(this.prasadhams);
 }
@@ -75,4 +75,16 @@ final class ErrorLoadingPrasadhamState extends SevaState {
   final String error;
 
   ErrorLoadingPrasadhamState(this.error);
+}
+
+final class AllDonationsFetchedState extends SevaState{
+  final seva.SevaModel sevaRes;
+
+  AllDonationsFetchedState(this.sevaRes);
+}
+
+final class ErrorLoadingDonationState extends SevaState{
+  final String error;
+
+  ErrorLoadingDonationState(this.error);
 }

@@ -96,11 +96,13 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/donation_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
@@ -445,6 +447,12 @@ final router = GoRouter(
       path: Routes.prasadhamTempleScreen,
       builder: (context, state) => PrasadhamTempleScreen(
         args: state.extra as PrasadhamTempleScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.donationTempleScreen,
+      builder: (context, state) => DonationTempleScreen(
+        args: state.extra as DonationTempleScreenArgs,
       ),
     ),
     GoRoute(

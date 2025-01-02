@@ -1,5 +1,5 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
+// import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+// import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';

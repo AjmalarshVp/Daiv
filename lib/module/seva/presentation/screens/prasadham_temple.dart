@@ -7,6 +7,7 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
@@ -30,7 +31,7 @@ class PrasadhamTempleScreen extends StatefulWidget {
 }
 
 class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
-  List<Content> prasadhams = [];
+  TempleWithPrasadhamsModel? templePrasadhamsModel;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +48,9 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
         ),
       child: BlocConsumer<SevaBloc, SevaState>(
         listener: (context, state) {
-          if (state is TemplePrasadhamDataLoadedState) {}
+          if (state is TemplePrasadhamDataLoadedState) {
+            templePrasadhamsModel = state.prasadhams;
+          }
         },
         builder: (context, state) {
           return CustomScaffold(
@@ -204,13 +207,201 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               ),
                             ],
                           ),
+                          15.hGap,
+                          if (templePrasadhamsModel != null)
+                            ...List.generate(
+                              templePrasadhamsModel?.prasadhams.length ?? 0,
+                              (idx) => Card(
+                                elevation: 4,
+                                color: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: SizedBox(
+                                  width: double.maxFinite,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Prasadham',
+                                          style: style.regular14lightGrey
+                                              ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        10.hGap,
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          child: Image.network(
+                                            templePrasadhamsModel
+                                                    ?.prasadhams[idx]
+                                                    .thumbnailUrl ??
+                                                '',
+                                            width: 65,
+                                            height: 65,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        10.hGap,
+                                        Text(
+                                          '${templePrasadhamsModel?.prasadhams[idx].itemName}',
+                                          style: style.bold14,
+                                        ),
+                                        10.hGap,
+                                        Text.rich(
+                                          TextSpan(
+                                            text: 'Description:',
+                                            style: style.bold12,
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    '${templePrasadhamsModel?.prasadhams[idx].description}',
+                                                style: style.regular12,
+                                              )
+                                            ],
+                                          ),
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        10.hGap,
+                                        Row(
+                                          children: [
+                                            GradientBorderContainer(
+                                              width: 100,
+                                              padding: EdgeInsets.all(5),
+                                              gradientColors: [
+                                                Color(0xFFF2CF66),
+                                                Color(0xFFCD9738),
+                                              ],
+                                              child: Text(
+                                                '500 grams',
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        20.hGap,
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Container(
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                      color: theme.disabledColor,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(8),
+                                                  ),
+                                                  padding: EdgeInsets.all(3),
+                                                  child: Icon(Icons.remove),
+                                                ),
+                                                10.wGap,
+                                                Text('01', style: style.bold14),
+                                                10.wGap,
+                                                GradientBorderContainer(
+                                                  borderRadius: 8,
+                                                  gradientColors: [
+                                                    Color(0xFFFFEAAE),
+                                                    Color(0xFFCD9738),
+                                                  ],
+                                                  padding: EdgeInsets.all(3),
+                                                  child: Icon(Icons.add),
+                                                ),
+                                              ],
+                                            ),
+                                            Text('₹800', style: style.bold16),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          else
+                            const Center(child: CircularProgressIndicator()),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 5),
                   ],
                 ),
               ),
+            ),
+            bottomNavigationBar: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Divider(
+                  color: theme.disabledColor,
+                ),
+                Row(
+                  children: [
+                    // Visibility(
+                    //   visible: selectedSevaList.isNotEmpty,
+                    //   child: GestureDetector(
+                    //     onTap: _showSelectedSevas,
+                    //     child: Padding(
+                    //       padding: const EdgeInsets.all(8),
+                    //       child: Row(
+                    //         children: [
+                    //           Column(
+                    //             children: [
+                    //               Text(
+                    //                 '₹$totalAmount',
+                    //                 style: style.bold14,
+                    //               ),
+                    //               5.hGap,
+                    //               Text(
+                    //                 '${selectedSevaList.length} Items',
+                    //                 style: style.regular12,
+                    //               ),
+                    //             ],
+                    //           ),
+                    //           10.wGap,
+                    //           Icon(
+                    //             CupertinoIcons.chevron_up,
+                    //             color: theme.disabledColor,
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
+                    Expanded(
+                      child: Container(
+                        height: 70,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 5),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: CommonElevatedButton(
+                          label: 'Proceed',
+                          isDisable: false,
+                          onPressed: () {
+                            // context.push(
+                            //   Routes.newDetailsScreen,
+                            //   extra: NewDetailsScreenArgs(
+                            //     temple: widget.sevaArgs.temple,
+                            //     itemType: widget.sevaArgs.itemType,
+                            //     itemId: widget.sevaArgs.itemId,
+                            //     totalAmount: totalAmount,
+                            //     selectedDate: _selectedDate,
+                            //     selectedSevas: selectedSevaList,
+                            //   ),
+                            // );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           );
         },

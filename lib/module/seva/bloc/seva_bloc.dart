@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,6 +23,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetSevaByTempleEvent>(_getSevaByTempleEvent);
     on<GetAllPrasadhamEvent>(_getAllPrasadhamEvent);
     on<GetPrasadhamByTempleEvent>(_getPrasadhamByTempleEvent);
+    on<GetAllDonationsEvent>(_getAllDonationsEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -122,6 +126,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     GetPrasadhamByTempleEvent event,
     Emitter<SevaState> emit,
   ) async {
+    print('on bloc');
     try {
       final res = await repository.getTemplePrasadhamsByTempleId(
         templeId: event.templeId,
@@ -130,6 +135,18 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(TemplePrasadhamDataLoadedState(res));
     } catch (e) {
       return emit(TempleSevaDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _getAllDonationsEvent(
+    GetAllDonationsEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try{
+      final res = await repository.getItemsByType(itemType: event.itemType);
+      return emit(AllDonationsFetchedState(res));
+    }catch(e){
+      return emit(ErrorLoadingDonationState(e.toString()));
     }
   }
 }

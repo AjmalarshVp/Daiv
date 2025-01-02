@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/temple_model.dart';
-import 'gradientborder_widget.dart';
 
 class TempleShowmoreWidget extends StatefulWidget {
   final List<TempleItem> templeItem;
@@ -29,7 +26,7 @@ class _TempleShowmoreWidgetState extends State<TempleShowmoreWidget> {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16.0,right: 12,left: 12),
                   child: CustomPaint(
-                    painter: GradientBorderPainter(),
+                    // painter: GradientBorderPainter(),
                     child: Container(
                       width: double.infinity,
                       height: 298,

@@ -13,7 +13,7 @@ abstract interface class ISevaRepository {
     required String templeId,
     required String item,
   });
-  Future<List<seva.Content>> getTemplePrasadhamsByTempleId({
+  Future<TempleWithPrasadhamsModel> getTemplePrasadhamsByTempleId({
     required String templeId,
     required String item,
   });
