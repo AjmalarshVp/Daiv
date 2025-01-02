@@ -28,6 +28,13 @@ class FavBooksState extends FavState {
   List<Object> get props => [data];
 }
 
+class FavTempleState extends FavState {
+  final List<FavTemple> data;
+  FavTempleState({required this.data});
+  @override
+  List<Object> get props => [data];
+}
+
 class MusicsLikeState extends FavState {
   final bool data;
   MusicsLikeState({required this.data});

@@ -27,6 +27,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_scree
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
+import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
@@ -638,8 +639,10 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.templeShowmore,
-      builder: (context, state) => const TempleSeemoreScreen(),
+      path: Routes.templeShowMore,
+      builder: (context, state) => TempleSeeMoreScreen(
+        templeItem: state.extra as List<FavTemple>,
+      ),
     ),
     GoRoute(
       path: Routes.productShowmore,

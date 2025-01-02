@@ -104,6 +104,7 @@ class ApiEndPoints {
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';
   static const getFavBook = 'books/favourites/all';
+  static const getFavTemple = 'temple/favourite';
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
 }
