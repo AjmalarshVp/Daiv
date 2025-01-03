@@ -1,6 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
-import 'package:daiv/module/astro/domain/i_astro_panchang_repository.dart';
 import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_bloc.dart';
 import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -22,7 +21,6 @@ import '../../data/models/astro_panchang_model.dart';
 import '../../data/models/astro_prediction_model.dart';
 import '../../domain/astro_panchang_repository_impl.dart';
 import '../../domain/astro_prediction_repository_impl.dart';
-
 import 'bloc/astro_panchang_bloc.dart';
 import 'bloc/astro_panchang_event.dart';
 import 'bloc/astro_panchang_state.dart';
@@ -477,7 +475,19 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             ?.icon ??
                                                         ''), // Pass the icon name here
                                                   },
-                                                ),
+                                                ).whenComplete(() =>
+                                                    setState(() {
+                                                      currSelectedRashi = null;
+                                                      isRashiSelected = false;
+                                                      context
+                                                          .read<
+                                                              AstroPredictionBloc>()
+                                                          .add(
+                                                              FetchAstroPrediction(
+                                                            zodiac: zodiac,
+                                                            date: selectedDate,
+                                                          ));
+                                                    })),
                                                 child: Container(
                                                   alignment: Alignment.center,
                                                   width: double.maxFinite,

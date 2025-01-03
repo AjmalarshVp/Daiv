@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -6,7 +7,6 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_re
 import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_word_game_model.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/domain/jumble_game_repository_impl.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/bloc/jumble_bloc.dart';
-import 'package:daiv/module/quiz/presentation/widgets/dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -140,6 +140,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     ),
                               ),
                               const Spacer(),
+                              Image.asset(GifPath.sad),
+                              const Spacer(),
                               CommonElevatedButton(
                                 width: 135.w,
                                 label: 'Try again',
@@ -223,7 +225,6 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     color: Colors.white,
                                   ),
                             ),
-
                             CommonElevatedButton(
                               width: 135.w,
                               label:
@@ -289,6 +290,15 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                               width: 135.w,
                               label: 'Try again',
                               bgColor: Colors.white,
+                              buttonWidget: Center(
+                                child: TextWidget(
+                                  tStyle: Theme.of(context)
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold16!
+                                      .copyWith(color: Colors.black),
+                                  textContent: 'Try again',
+                                ),
+                              ),
                               onPressed: () {
                                 ctx.pop();
                                 ctx.pushReplacement(Routes.jumbleGameScreen);
