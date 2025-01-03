@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_xlider/flutter_xlider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class Options extends StatefulWidget {
@@ -57,12 +58,12 @@ class _OptionsState extends State<Options> {
   void initState() {
     isFav = widget.videoArguments.isFav;
     _bloc = VideoBloc(VideoRepoImpl());
-    // widget.controller.addListener(() {
-    //   if (widget.controller.value.isInitialized) {
-    //     updateDateDuration.value =
-    //         formatDuration(widget.controller.value.position);
-    //   }
-    // });
+    widget.controller.addListener(() {
+      if (widget.controller.value.isInitialized) {
+        updateDateDuration.value =
+            formatDuration(widget.controller.value.position);
+      }
+    });
     super.initState();
   }
 
@@ -136,25 +137,38 @@ class _OptionsState extends State<Options> {
                             ),
                       ),
                       const Spacer(),
-                      isFavLoading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator())
-                          : CustomSvgIcons(
-                              icon: isFav
-                                  ? SvgIcons.favFilledIcon
-                                  : SvgIcons.heartIcon,
-                              onTap: () {
-                                // _bloc.add(
-                                //     AddToFav(id: widget.videoArguments.id));
-                              },
-                            ),
+                      BlocBuilder<VideoBloc, VideoState>(
+                        buildWhen: (pre, cur) {
+                          return (cur is FavState);
+                        },
+                        builder: (context, state) {
+                          if (state is FavState) {
+                            return CustomSvgIcons(
+                              color: !state.result ? Colors.white : null,
+                              onTap: () => _bloc.add(DoFavEvent(
+                                  id: widget.videoArguments.id.toString())),
+                              icon: state.result
+                                  ? SvgIcons.filledFav
+                                  : SvgIcons.heart,
+                            );
+                          } else {
+                            return CustomSvgIcons(
+                              onTap: () => _bloc.add(DoFavEvent(
+                                  id: widget.videoArguments.id.toString())),
+                              icon: widget.videoArguments.isFav
+                                  ? SvgIcons.filledFav
+                                  : SvgIcons.heart,
+                            );
+                          }
+                        },
+                      ),
                       5.wGap,
                       CustomSvgIcons(
                         icon: SvgIcons.shareIcon,
                         color: Colors.white,
-                        onTap: () {},
+                        onTap: () {
+                          Share.share('_');
+                        },
                       ),
                       20.wGap,
                     ],
@@ -163,13 +177,14 @@ class _OptionsState extends State<Options> {
               ),
             ),
             SizedBox(
-              height: 80.h,
+              height: 100.h,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
                     width: 20.w,
                     child: CustomSvgIcons(
+                      height: 90.h,
                       icon: SvgIcons.backward10Second,
                       onTap: () => widget.skip(10, true),
                     ),
@@ -179,9 +194,9 @@ class _OptionsState extends State<Options> {
                       valueListenable: widget.isPlaying,
                       builder: (context, value, child) {
                         return SizedBox(
-                          width: 20.w,
+                          width: 40.w,
                           child: CustomSvgIcons(
-                            height: 80.h,
+                            height: 100.h,
                             icon: value
                                 ? SvgIcons.pauseVideoIcon
                                 : SvgIcons.playVideoIcon,
@@ -193,7 +208,7 @@ class _OptionsState extends State<Options> {
                   SizedBox(
                     width: 20.w,
                     child: CustomSvgIcons(
-                      height: 100.h,
+                      height: 90.h,
                       icon: SvgIcons.foreward10Second,
                       onTap: () => widget.skip(10, false),
                     ),
@@ -205,6 +220,7 @@ class _OptionsState extends State<Options> {
               height: 150.h,
               margin: EdgeInsets.only(left: 5.w, right: 5.w),
               child: ValueListenableBuilder<String>(
+                valueListenable: updateDateDuration,
                 builder: (context, value, child) {
                   Duration current = widget.controller.value.position;
 
@@ -276,7 +292,6 @@ class _OptionsState extends State<Options> {
                     ],
                   );
                 },
-                valueListenable: updateDateDuration,
               ),
             ),
           ],
