@@ -1,16 +1,17 @@
 import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class SevaModuleWidget extends StatelessWidget {
-  final Content seva;
-  final bool isSelected;
-  final ValueChanged<bool> onSelectionChange;
+  final Content item;
+  final String selectedItemId;
+  final ValueChanged<String> onSelectionChange;
 
   const SevaModuleWidget({
     super.key,
-    required this.seva,
-    required this.isSelected,
+    required this.item,
+    required this.selectedItemId,
     required this.onSelectionChange,
   });
 
@@ -28,7 +29,7 @@ class SevaModuleWidget extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.network(
-              seva.thumbnailUrl ?? '',
+              item.thumbnailUrl ?? '',
               width: 40,
               height: 40,
               fit: BoxFit.cover,
@@ -40,7 +41,7 @@ class SevaModuleWidget extends StatelessWidget {
           const SizedBox(width: 15),
           Expanded(
             child: Text(
-              seva.itemName ?? '',
+              item.itemName ?? '',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -48,15 +49,14 @@ class SevaModuleWidget extends StatelessWidget {
               ),
             ),
           ),
-          GestureDetector(
-            onTap: () {
-              onSelectionChange(!isSelected);
+          Radio<String>(
+            value: item.itemId.toString(),
+            groupValue: selectedItemId,
+            onChanged: (value) {
+              if (value != null) {
+                onSelectionChange(value);
+              }
             },
-            child: CustomSvgIcons(
-              width: 24,
-              height: 24,
-              icon: isSelected ? SvgIcons.uncheckedIcon : SvgIcons.checkedIcon,
-            ),
           ),
         ],
       ),

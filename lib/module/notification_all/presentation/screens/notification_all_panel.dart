@@ -1,4 +1,4 @@
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
+// import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
@@ -253,7 +253,7 @@ class _NotificationAllState extends State<NotificationAll> {
                                 )
 
                            : CustomPaint(
-                            painter: GradientBorderPainter(),
+                            // painter: GradientBorderPainter(),
                              child: Padding(
                                       padding: const EdgeInsets.all(2),
                                       child: Container(

@@ -1,4 +1,3 @@
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -34,7 +33,7 @@ class _ProductShowmoreWidgetState extends State<ProductShowmoreWidget> {
                 child: Column(
                   children: [
                     CustomPaint(
-                      painter: GradientBorderPainter(),
+                      // painter: GradientBorderPainter(),
                       child: Container(
                         height: 241,
                         width: 180,

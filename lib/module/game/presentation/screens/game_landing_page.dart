@@ -103,37 +103,32 @@ class _GameLandingPageState extends State<GameLandingPage> {
       appBar: CustomAppBar(
         title: 'Anand Kshetra',
         action: [
-         Padding(
-           padding: const EdgeInsets.all(8.0),
-           child: Container(
-             height: 36,
-             width: 140,
-             decoration: BoxDecoration(
-               color: Color(0xFFFFFFFF)
-             ),
-             child: Row(
-               children: [
-                 const Padding(
-                   padding: EdgeInsets.only(left: 8.0),
-                   child: Text(
-                     "Mudras: 224",
-                     style: TextStyle(
-                       color: Color(0xff020101),
-                       fontSize: 14,
-                       fontWeight: FontWeight.w700,
-                     ),
-                   ),
-                 ),
-                 Padding(
-                   padding: const EdgeInsets.only(left: 8.0),
-                   child: Image.asset(
-                     AssetsPath.mudrasIcon
-                   )
-                 ),
-               ],
-             ),
-           ),
-         )
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              height: 36,
+              width: 140,
+              decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
+              child: Row(
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(left: 8.0),
+                    child: Text(
+                      "Mudras: 224",
+                      style: TextStyle(
+                        color: Color(0xff020101),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: Image.asset(AssetsPath.mudrasIcon)),
+                ],
+              ),
+            ),
+          )
         ],
       ),
       body: Container(
@@ -251,7 +246,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                               Random random = Random();
 
                               int randomIndex =
-                                  random.nextInt(state.data.length);
+                                  random.nextInt(state.data.tryLocks.length);
                               return Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -277,8 +272,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                         ),
                                       ],
                                       // selected: controller.stream,
-                                      items: List.generate(state.data.length,
-                                          (index) {
+                                      items: List.generate(
+                                          state.data.tryLocks.length, (index) {
                                         return FortuneItem(
                                           onHorizontalDragStart:
                                               (dragStartDetails) {},
@@ -294,7 +289,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
-                                              Text(state.data[index].coins
+                                              Text(state
+                                                  .data.tryLocks[index].coins
                                                   .toString()),
                                               10.wGap,
                                               Image.asset(
@@ -312,20 +308,21 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                     child: CommonElevatedButton(
                                       onPressed: () async {
                                         controller.add(randomIndex);
-
                                         _bloc.add(PostLuckPoints(
-                                            id: state.data[randomIndex].id));
-                                        await Future.delayed(
-                                            const Duration(seconds: 2));
-                                        earnedMudras.value = state
-                                            .data[randomIndex].coins
-                                            .toString();
-
+                                            id: state.data.tryLocks[randomIndex]
+                                                .id));
+                                        Future.delayed(
+                                            const Duration(seconds: 5), () {
+                                          earnedMudras.value = state
+                                              .data.tryLocks[randomIndex].coins
+                                              .toString();
+                                        });
                                         // animateRotation(
                                         //     rotations, const Duration(seconds: 1), 55, 3);
                                       },
                                       width: 163.w,
                                       label: "Spin Now",
+                                      isDisable: state.data.played,
                                     ),
                                   ),
                                 ],

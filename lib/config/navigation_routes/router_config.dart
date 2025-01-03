@@ -103,10 +103,17 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/donation_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -450,10 +457,22 @@ final router = GoRouter(
               community: state.extra as Content,
             )),
     GoRoute(
-        path: Routes.exploreTemple,
+        path: Routes.sevaTemple,
         builder: (context, state) => SevaTempleScreen(
               sevaArgs: state.extra as SevaTempleScreenArgs,
             )),
+    GoRoute(
+      path: Routes.prasadhamTempleScreen,
+      builder: (context, state) => PrasadhamTempleScreen(
+        args: state.extra as PrasadhamTempleScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.donationTempleScreen,
+      builder: (context, state) => DonationTempleScreen(
+        args: state.extra as DonationTempleScreenArgs,
+      ),
+    ),
     GoRoute(
       path: Routes.accountSettingsScreen,
       builder: (context, state) => AccountSettingsScreen(),
@@ -504,11 +523,15 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
-      builder: (context, state) => const NewDetailsScreen(),
+      builder: (context, state) => NewDetailsScreen(
+        args: state.extra as NewDetailsScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
+      builder: (context, state) => CheckoutScreen(
+        checkoutScreenArgs: state.extra as CheckoutScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.playListSongs,
@@ -617,10 +640,6 @@ final router = GoRouter(
       builder: (context, state) => BookSeeMoreScreen(
         data: state.extra as List<FavouriteBook>,
       ),
-    ),
-    GoRoute(
-      path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
     ),
     GoRoute(
       path: Routes.savedItemsScreen,

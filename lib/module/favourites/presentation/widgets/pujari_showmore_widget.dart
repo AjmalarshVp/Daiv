@@ -1,6 +1,5 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/favourites/data/pujari_model.dart';
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +36,7 @@ class _PujariShowmoreWidgetState extends State<PujariShowmoreWidget> {
                   children: [
                     CustomPaint(
 
-                      painter: GradientBorderPainter(),
+                      // painter: GradientBorderPainter(),
                       child:
                       Container(
                         height: 241,
