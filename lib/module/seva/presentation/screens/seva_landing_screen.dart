@@ -159,10 +159,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(
-                      height: size.height * 0.15,
-                      child: SevaCategoryWidget(),
-                    ),
+                    SevaCategoryWidget(),
+                    10.hGap,
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),
                       child: CommonSeeMoreListTile(
@@ -174,8 +172,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                       ),
                     ),
                     SizedBox(
-                        height: size.height * 0.39,
-                        child: TempleExploreWidget()),
+                      height: size.height * 0.42,
+                      child: TempleExploreWidget(),
+                    ),
                     10.hGap,
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),

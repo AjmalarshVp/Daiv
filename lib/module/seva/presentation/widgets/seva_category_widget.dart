@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
@@ -95,44 +96,62 @@ class SevaCategoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    return Column(
       children: [
-        _buildCategoryItem(
-          context,
-          size,
-          data[0]["image"]!,
-          data[0]["name"]!,
-          () {
-            context.push(Routes.sevaListScreen);
-          },
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Image.asset(AssetsPath.Group3),
+              Text(
+                'Fullfill Wishes',
+                style: Theme.of(context)
+                    .extension<TextStyleThemeExtension>()!
+                    .bold14,
+              ),
+            ],
+          ),
         ),
-        _buildCategoryItem(
-          context,
-          size,
-          data[1]["image"]!,
-          data[1]["name"]!,
-          () {
-            context.push(Routes.prasadListScreen);
-          },
-        ),
-        _buildCategoryItem(
-          context,
-          size,
-          data[2]["image"]!,
-          data[2]["name"]!,
-          () {
-            context.push(Routes.donationListScreen);
-          },
-        ),
-        _buildCategoryItem(
-          context,
-          size,
-          data[3]["image"]!,
-          data[3]["name"]!,
-          () {
-            context.push(Routes.stateListScreen);
-          },
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildCategoryItem(
+              context,
+              size,
+              data[0]["image"]!,
+              data[0]["name"]!,
+              () {
+                context.push(Routes.sevaListScreen);
+              },
+            ),
+            _buildCategoryItem(
+              context,
+              size,
+              data[1]["image"]!,
+              data[1]["name"]!,
+              () {
+                context.push(Routes.prasadListScreen);
+              },
+            ),
+            _buildCategoryItem(
+              context,
+              size,
+              data[2]["image"]!,
+              data[2]["name"]!,
+              () {
+                context.push(Routes.donationListScreen);
+              },
+            ),
+            _buildCategoryItem(
+              context,
+              size,
+              data[3]["image"]!,
+              data[3]["name"]!,
+              () {
+                context.push(Routes.stateListScreen);
+              },
+            ),
+          ],
         ),
       ],
     );
