@@ -21,7 +21,7 @@ class GameDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 379.h,
             width: 250.w,
             child: Column(
               children: [
@@ -59,6 +59,8 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Read Astro',
                   bgColor: Colors.white,
+                  labelTStyle: const TextStyle(
+                    color: Colors.black,),
                   onPressed: onTap,
                 ),
               ],
@@ -102,15 +104,21 @@ class GameDialogBox {
                         color: Colors.white,
                       ),
                 ),
-                TextWidget(
-                  textContent: 'Try Again!!',
-                  tStyle: theme
-                      .extension<TextStyleThemeExtension>()!
-                      .regular14!
-                      .copyWith(
-                        color: Colors.white,
-                      ),
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: TextWidget(
+                    textContent: 'Try Again!!',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .regular14!
+                        .copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
+
                 const Spacer(),
                 TextWidget(
                   textContent: 'Oops! Not quite right this time. Don'
@@ -262,6 +270,9 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Play Games',
                   bgColor: Colors.white,
+                  labelTStyle: const TextStyle(
+                    color: Colors.black,
+                  ),
                   onPressed: onTap,
                 ),
               ],
