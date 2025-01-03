@@ -30,23 +30,28 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
 
-  final List<String> petalTexts = [
-    "",
-    '',
-    '',
-    '',
-    '',
-    '',
+final  List<String> petalTexts = [
+      "",
+      '',
+      "",
+      "",
+      '',
+      '',
   ];
 
   @override
   void initState() {
     super.initState();
+
     _wheelController = LuckyWheelController(
       vsync: this,
       totalParts: petalTexts.length,
       onRotationEnd: (idx) {
         _result.value = idx;
+
+        // Guard condition: Ensure the list is not empty and the index is valid
+        if (petalTexts.isEmpty || idx >= petalTexts.length) return;
+
         if (petalTexts[_result.value] == "Better Luck next time") {
           SpinnerDialogBox.showFailureDialog(context);
         } else {
@@ -58,10 +63,16 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
         _spinnerBloc.add(PostBhagyaPoints(id: idx));
       },
     );
+
     _spinnerBloc = SpinnerBloc(BhagyaChakraRepoImpl())..add(GetBhagyaEvent());
   }
 
   void _startAndStopWheel() {
+    if (petalTexts.isEmpty) {
+      print("Warning: petalTexts is empty. Cannot start wheel.");
+      return;
+    }
+
     _wheelController.reset();
     _wheelController.start();
 
@@ -80,17 +91,20 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => _spinnerBloc,
-      child: BlocListener<SpinnerBloc, SpinnerState>(
+        create: (context) => _spinnerBloc,
+        child: BlocListener<SpinnerBloc, SpinnerState>(
         listener: (context, state) {
-          if (state is ShowBhagyaState) {
-            petalTexts.clear();
+      if (state is ShowBhagyaState) {
+        if (state.data.isNotEmpty) {
+          // Add data to petalTexts only if it isn't already populated
+          if (petalTexts.isEmpty) {
             for (var action in state.data) {
               petalTexts.add(action.name);
             }
             setState(() {});
           }
-        },
+        }
+      }},
         child: Scaffold(
           appBar: CustomAppBar(
             title: "Bhagya Chakra",
@@ -167,12 +181,12 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 140.h,
-                            right: 25.w,
+                            top: 130.h,
+                            right: 20.w,
                             child: Transform.rotate(
                               angle: 45,
                               child: SizedBox(
-                                width: 90.w,
+                                width: 85.w,
                                 child: TextWidget(
                                   textContent: petalTexts[1],
                                   maxLines: 3,
@@ -185,8 +199,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 270.h,
-                            right: 10.w,
+                            top: 250.h,
+                            left: 189.w,
                             child: Transform.rotate(
                               angle: 200,
                               child: SizedBox(
@@ -210,6 +224,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                               child: TextWidget(
                                 textContent: petalTexts[3],
                                 maxLines: 3,
+                                tAlign: TextAlign.center,
                                 tStyle: style.regular14!.copyWith(
                                   color: Colors.black,
                                 ),
@@ -217,7 +232,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 280.h,
+                            top: 247.h,
                             left: 20.w,
                             child: Transform.rotate(
                               angle: -200,
@@ -226,6 +241,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 child: TextWidget(
                                   textContent: petalTexts[4],
                                   maxLines: 3,
+                                  tAlign: TextAlign.center,
                                   tStyle: style.regular14!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -234,7 +250,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 140.h,
+                            top: 130.h,
                             left: 25.w,
                             child: Transform.rotate(
                               angle: -45,
@@ -243,6 +259,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 child: TextWidget(
                                   textContent: petalTexts[5],
                                   maxLines: 3,
+                                  tAlign: TextAlign.center,
                                   tStyle: style.regular14!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -267,14 +284,18 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                         ),
                       ],
                     ),
-                    Text(
-                      "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium20!
-                          .copyWith(color: Colors.black54, fontSize: 14),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0), // Adjust the padding as per your needs
+                      child: Text(
+                        "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium20!
+                            .copyWith(color: Colors.black54, fontSize: 14),
+                      ),
                     ),
+
                     // const SizedBox(height: 50),
                     const Spacer(),
                     // Start button

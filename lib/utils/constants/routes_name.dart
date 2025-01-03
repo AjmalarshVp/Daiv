@@ -101,13 +101,25 @@ class Routes {
   static const albumsArtistsListScreen = '/albumsArtistsListScreen';
   static const viewTempleImageScreen = '/viewTempleImageScreen';
   static const meditationLandingScreen = '/meditationScreen';
+  static const ecommAddressLandingScreen = '/ecommAddressLandingScreen';
+  static const cartScreen = '/cartScreen';
+  static const productDetailsScreen = '/productDetailsScreen';
+  static const eCommFavouriteScreen = '/eCommFavouriteScreen';
+  static const productFilterScreen = '/productFilterScreen';
+  static const productsAndCategoryScreen = '/productsAndCategoryScreen';
+  static const productsScreen = '/productsScreen';
   static const sevaRaisedIssue = '/sevaRaisedIssue';
-  static const bookShowmore = '/bookShowmore';
-  static const musicShowmore = '/musicShowmore';
-  static const videoShowmore = '/videoShowmore';
-  static const templeShowmore = '/templeShowmore';
+  static const bookShowMore = '/bookShowMore';
+  static const musicShowMore = '/musicShowMore';
+  static const videoShowMore = '/videoShowMore';
+  static const templeShowMore = '/templeShowMore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
+
+  static const exploreListScreen = '/exploreListScreen';
+
+  static const pujariLandingScreen = '/pujariLandingScreen';
+  static const savedItemsScreen = '/savedItemsScreen';
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
   static const donationTempleScreen = '/donationTempleScreen';
 }

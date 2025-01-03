@@ -5,8 +5,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 
 import '../../../pujari_filter/widgets/pujari_sort_filter_widget.dart';
-import '../../../seva_filter/presentation/screen/widgets/filter_widget.dart';
-import '../../../store_filter/presentation/widgets/store_filter_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({Key? key}) : super(key: key);

@@ -41,6 +41,8 @@ class MeditationScreen extends StatefulWidget {
   State<MeditationScreen> createState() => _MeditationScreenState();
 }
 
+GlobalKey imageKey = GlobalKey();
+
 class _MeditationScreenState extends State<MeditationScreen> {
   final AudioPlayerService _player = AudioPlayerService();
   late MeditationBloc _meditationBloc;
@@ -58,6 +60,10 @@ class _MeditationScreenState extends State<MeditationScreen> {
     startMusic();
 
     super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) =>
+        ShowCaseWidget.of(context).startShowCase([imageKey])
+    );
   }
 
   startMusic() async {
@@ -104,12 +110,16 @@ class _MeditationScreenState extends State<MeditationScreen> {
             child: Column(
               children: [
                 150.hGap,
-                Container(
-                  height: 230.h,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        widget.meditation.image,
+                Showcase(
+                  key:imageKey ,
+                  description: 'Meditate for the entire time and gain rewards',
+                  child: Container(
+                    height: 230.h,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: NetworkImage(
+                          widget.meditation.image,
+                        ),
                       ),
                     ),
                   ),

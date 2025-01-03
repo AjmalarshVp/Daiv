@@ -64,6 +64,7 @@ class CustomTextField extends StatelessWidget {
               vertical: 8.0,
               horizontal: 12.0,
             ),
+            counterText: "",
           ),
           validator: validator,
         ),
@@ -72,9 +73,6 @@ class CustomTextField extends StatelessWidget {
     );
   }
 }
-
-
-
 
 class PhoneNumberField extends StatefulWidget {
   final String label;
@@ -136,7 +134,8 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
               borderSide: BorderSide(color: Colors.blue),
               borderRadius: BorderRadius.circular(8),
             ),
-            contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+            contentPadding:
+                EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
             prefixIcon: Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 4.0),
               child: Row(
@@ -148,9 +147,9 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                     value: selectedCountryCode,
                     items: ['+1', '+91', '+44', '+61', '+81']
                         .map((code) => DropdownMenuItem<String>(
-                      value: code,
-                      child: Text(code),
-                    ))
+                              value: code,
+                              child: Text(code),
+                            ))
                         .toList(),
                     onChanged: (value) {
                       if (value != null) {
@@ -174,5 +173,3 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     );
   }
 }
-
-

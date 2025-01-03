@@ -223,11 +223,15 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     color: Colors.white,
                                   ),
                             ),
+
                             CommonElevatedButton(
                               width: 135.w,
                               label:
                                   'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
                               bgColor: Colors.white,
+                              labelTStyle: const TextStyle(
+                                color: Colors.black,
+                              ),
                               onPressed: () {
                                 context.pop();
                                 context.pop();

@@ -1,9 +1,7 @@
-import 'package:daiv/module/favourites/presentation/widgets/book_showmore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../common_import.dart';
-import '../../data/book_model.dart';
 import '../../data/product_model.dart';
 import '../widgets/product_showmore_widget.dart';
 
@@ -55,16 +53,18 @@ class _ProductSeemoreScreenState extends State<ProductSeemoreScreen> {
           Expanded(
             child: GridView.builder(
               // padding: const EdgeInsets.symmetric(horizontal: 40,vertical: 10),
-              padding: const EdgeInsets.only(right: 2,left: 30,top: 30),
+              padding: const EdgeInsets.only(right: 2, left: 30, top: 30),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2 ,
+                crossAxisCount: 2,
                 crossAxisSpacing: 0.15,
                 mainAxisSpacing: 8.0,
                 childAspectRatio: 0.65,
               ),
               itemCount: products.length,
               itemBuilder: (context, index) {
-                return ProductShowmoreWidget(productItem: products[index],);
+                return ProductShowmoreWidget(
+                  productItem: products[index],
+                );
               },
             ),
           ),
