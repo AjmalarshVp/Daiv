@@ -439,7 +439,7 @@ final router = GoRouter(
               community: state.extra as Content,
             )),
     GoRoute(
-        path: Routes.exploreTemple,
+        path: Routes.sevaTemple,
         builder: (context, state) => SevaTempleScreen(
               sevaArgs: state.extra as SevaTempleScreenArgs,
             )),

@@ -23,15 +23,15 @@ class TempleDetailsWidget extends StatelessWidget {
     double partialStar = rating - fullStars;
 
     for (int i = 0; i < fullStars; i++) {
-      stars.add(Icon(Icons.star, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star, color: Colors.amber, size: 20));
     }
 
     if (partialStar > 0) {
-      stars.add(Icon(Icons.star_half, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star_half, color: Colors.amber, size: 20));
     }
 
     for (int i = fullStars + (partialStar > 0 ? 1 : 0); i < 5; i++) {
-      stars.add(Icon(Icons.star_border, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star_border, color: Colors.amber, size: 20));
     }
 
     return stars;
@@ -59,7 +59,7 @@ class TempleDetailsWidget extends StatelessWidget {
               Expanded(
                 child: Text(
                   temple.templeName ?? '',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                   ),
@@ -67,19 +67,7 @@ class TempleDetailsWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              SizedBox(width: 10),
-              // ElevatedButton(
-              //   onPressed: onJoinPressed,
-              //   child: Text('Join'),
-              // ),
-              // CommonElevatedButton(label: 'Join',
-              // color: Colors.black,
-              //   bgColor: Color(0xFFFFFFFF),
-              //   width: 81,
-              //   height: 32,
-              //  shadow:true
-              //
-              // )
+              const SizedBox(width: 10),
               CustomButton(
                 label: 'Join',
                 textColor: Colors.black,
@@ -88,33 +76,33 @@ class TempleDetailsWidget extends StatelessWidget {
               )
             ],
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             temple.mainDeityName ?? '',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: Colors.black87,
             ),
           ),
-          SizedBox(height: 3),
+          const SizedBox(height: 3),
           Text(
             temple.templeHistory ?? '',
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 12,
               color: Colors.black87,
             ),
           ),
-          SizedBox(height: 2),
+          const SizedBox(height: 2),
           GestureDetector(
             onTap: () {
               context.push(Routes.sevaSeeMoreScreen);
             },
-            child: Align(
+            child: const Align(
               alignment: Alignment.centerRight,
               child: Text(
                 'Show More',
@@ -126,14 +114,14 @@ class TempleDetailsWidget extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Row(
             children: [
               ..._buildRatingStars(temple.rating!.toDouble()),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
                 '${temple.rating}',
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -141,13 +129,13 @@ class TempleDetailsWidget extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 formatReviewCount(0),
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   color: Colors.black54,
                 ),
@@ -204,7 +192,7 @@ class CustomButton extends StatelessWidget {
                   BoxShadow(
                       color: Colors.grey.withOpacity(0.4),
                       blurRadius: 16,
-                      offset: Offset(0, 6),
+                      offset: const Offset(0, 6),
                       spreadRadius: -2),
                 ]
               : [],

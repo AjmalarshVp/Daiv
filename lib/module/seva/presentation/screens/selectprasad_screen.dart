@@ -25,6 +25,7 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
   List<Content> filteredPrasadaList = [];
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
+  String selectedItemId = '';
 
   @override
   void initState() {
@@ -93,9 +94,11 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                         final prasadham = filteredPrasadaList[index];
                         return SevaModuleWidget(
                           item: prasadham,
-                          isSelected: selectedPrasadhams.contains(prasadham),
-                          onSelectionChange: (isSelected) {
-                            handleSelection(prasadham, isSelected);
+                          selectedItemId: selectedItemId,
+                          onSelectionChange: (selectedId) {
+                            setState(() {
+                              selectedItemId = selectedId;
+                            });
                           },
                         );
                       },

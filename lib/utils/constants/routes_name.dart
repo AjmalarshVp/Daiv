@@ -62,7 +62,7 @@ class Routes {
   static const myCartScreen = '/MyCartScreen';
   static const addNewAddressScreen = '/AddAddressScreen';
 
-  static const exploreTemple = '/exploreTemple';
+  static const sevaTemple = '/sevaTemple';
   static const helpCenterScreen = '/helpCenterScreen';
   static const raisedIssueScreen = '/raisedIssueScreen';
   static const orderRelatedIssues = '/orderRelatedIssues';

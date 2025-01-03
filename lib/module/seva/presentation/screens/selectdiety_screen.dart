@@ -55,7 +55,7 @@ class DeityListScreenState extends State<DeityListScreen> {
               itemBuilder: (context, index) {
                 return SevaModuleWidget(
                   item: filteredDeityList[index],
-                  isSelected: false,
+                  selectedItemId: '',
                   onSelectionChange: (v) {},
                 );
               },

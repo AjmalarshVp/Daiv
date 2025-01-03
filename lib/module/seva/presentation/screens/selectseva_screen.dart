@@ -28,22 +28,12 @@ class SevaListScreenState extends State<SevaListScreen> {
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
   bool isLoading = false;
+  String selectedItemId = '';
 
   @override
   void initState() {
     super.initState();
     _bloc = SevaBloc(SevaRepositoryImpl())..add(GetDataBasedOnType('SEVA'));
-  }
-
-  void handleSelection(Content seva, bool isSelected) {
-    setState(() {
-      if (isSelected && selectedSevas.isEmpty) {
-        selectedSevas.add(seva);
-      } else {
-        selectedSevas.remove(seva);
-      }
-      print('curr sevas in $selectedSevas');
-    });
   }
 
   @override
@@ -93,9 +83,11 @@ class SevaListScreenState extends State<SevaListScreen> {
                         final seva = filteredSevaList[index];
                         return SevaModuleWidget(
                           item: seva,
-                          isSelected: selectedSevas.contains(seva),
-                          onSelectionChange: (isSelected) {
-                            handleSelection(seva, isSelected);
+                          selectedItemId: selectedItemId,
+                          onSelectionChange: (selectedId) {
+                            setState(() {
+                              selectedItemId = selectedId;
+                            });
                           },
                         );
                       },
@@ -105,11 +97,12 @@ class SevaListScreenState extends State<SevaListScreen> {
                     padding: EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
                           Routes.templeExploreLandingScreen,
                           extra: TempleExploreArgs(
-                            itemId: selectedSevas.first.itemId.toString(),
+                            itemId: selectedItemId,
                             item: 'SEVA',
                           ),
                         );

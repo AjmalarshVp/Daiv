@@ -77,4 +77,5 @@ class ApiEndPoints {
   static const getSevaByItem = 'temple/user/order/booking-items';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+  static const orderSeva = 'temple/user/order/seva';
 }

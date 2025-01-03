@@ -120,7 +120,7 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                                           'seva',
                                         )) {
                                   context.push(
-                                    Routes.exploreTemple,
+                                    Routes.sevaTemple,
                                     extra: SevaTempleScreenArgs(
                                       itemId: widget.args.itemId,
                                       itemType: widget.args.item,

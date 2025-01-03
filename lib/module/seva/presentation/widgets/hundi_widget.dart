@@ -1,19 +1,15 @@
-// import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-// import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-
 class HundiWidget extends StatefulWidget {
-  final Function(String) onRedeemMudrasSelected;
-  final Function(String) onPettyAmountEntered;
+  final TextEditingController amountController;
+  final VoidCallback onAddClick;
 
   const HundiWidget({
     Key? key,
-    required this.onRedeemMudrasSelected,
-    required this.onPettyAmountEntered,
+    required this.amountController,
+    required this.onAddClick,
   }) : super(key: key);
 
   @override
@@ -21,25 +17,6 @@ class HundiWidget extends StatefulWidget {
 }
 
 class _HundiWidgetState extends State<HundiWidget> {
-  final TextEditingController _amountController = TextEditingController();
-  bool _isChecked = false;
-
-  void _toggleCheck() {
-    setState(() {
-      _isChecked = !_isChecked;
-    });
-
-    if (_isChecked) {
-      widget.onRedeemMudrasSelected('Redeem Mudras (398)');
-    } else {
-      widget.onRedeemMudrasSelected('');
-    }
-  }
-
-  void _onAmountChanged(String amount) {
-    widget.onPettyAmountEntered(amount);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -79,8 +56,7 @@ class _HundiWidgetState extends State<HundiWidget> {
               children: [
                 Expanded(
                   child: TextField(
-                    controller: _amountController,
-                    onChanged: _onAmountChanged,
+                    controller: widget.amountController,
                     decoration: InputDecoration(
                       hintText: 'Amount',
                       hintStyle: const TextStyle(color: Color(0xFF8D8E9F)),
@@ -101,7 +77,7 @@ class _HundiWidgetState extends State<HundiWidget> {
                 10.wGap,
                 BorderGradientButton(
                   txt: 'Add',
-                  onTap: () {},
+                  onTap: widget.onAddClick,
                 ),
               ],
             ),

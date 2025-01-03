@@ -26,6 +26,7 @@ class DonationListScreenState extends State<DonationListScreen> {
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
   Set<Content> selectedPrasadhams = {};
+  String selectedItemId = '';
 
   @override
   void initState() {
@@ -92,9 +93,11 @@ class DonationListScreenState extends State<DonationListScreen> {
                         final prasadham = filteredDonationList[index];
                         return SevaModuleWidget(
                           item: prasadham,
-                          isSelected: selectedPrasadhams.contains(prasadham),
-                          onSelectionChange: (isSelected) {
-                            handleSelection(prasadham, isSelected);
+                          selectedItemId: selectedItemId,
+                          onSelectionChange: (selectedId) {
+                            setState(() {
+                              selectedItemId = selectedId;
+                            });
                           },
                         );
                       },

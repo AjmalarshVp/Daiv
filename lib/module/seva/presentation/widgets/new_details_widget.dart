@@ -381,4 +381,13 @@ class CheckOutAddressModel {
     required this.rashi,
     required this.nakshatra,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'gotra': gotra,
+      'rashi': rashi,
+      'nakshatra': nakshatra,
+    };
+  }
 }

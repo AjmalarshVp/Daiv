@@ -1,14 +1,17 @@
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:flutter/material.dart';
-import '../../data/donationcard_model.dart';
+import 'package:intl/intl.dart';
 import 'dottedline_widget.dart';
 
 class CustomDonationWidget extends StatelessWidget {
-  final DonationCardModel donation;
+  final Seva seva;
+  final DateTime selectedDate;
 
   const CustomDonationWidget({
-    required this.donation,
-    Key? key,
-  }) : super(key: key);
+    required this.seva,
+    required this.selectedDate,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,15 +36,15 @@ class CustomDonationWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                donation.name,
-                style: const TextStyle(
+              const Text(
+                'Seva',
+                style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF8D8E9F)),
               ),
               Text(
-                '24 October 2024, Saturday',
+                DateFormat('dd MMMM yyyy, EEEE').format(selectedDate),
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -54,7 +57,7 @@ class CustomDonationWidget extends StatelessWidget {
           const DottedLine(),
           const SizedBox(height: 12.0),
           Text(
-            donation.title,
+            seva.itemName ?? '',
             style: const TextStyle(
               fontSize: 14.0,
               fontWeight: FontWeight.bold,
@@ -62,7 +65,7 @@ class CustomDonationWidget extends StatelessWidget {
           ),
           const SizedBox(height: 12.0),
           Text(
-            '₹ ${donation.amount}',
+            '₹ ${seva.price}',
             style: const TextStyle(
               fontSize: 16.0,
               fontWeight: FontWeight.bold,
