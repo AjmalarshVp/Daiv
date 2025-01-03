@@ -9,6 +9,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/network/network_service.dart';
@@ -764,15 +765,18 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                                   style: style.bold16,
                                                 ),
                                                 const Spacer(),
-                                                Text(
-                                                  'Want to change rashi?',
-                                                  style:
-                                                      style.medium14?.copyWith(
-                                                    color: theme.primaryColor,
-                                                    decoration: TextDecoration
-                                                        .underline,
-                                                    decorationColor:
-                                                        theme.primaryColor,
+                                                GestureDetector(
+                                                  onTap: () => context.pop(),
+                                                  child: Text(
+                                                    'Want to change rashi?',
+                                                    style: style.medium14
+                                                        ?.copyWith(
+                                                      color: theme.primaryColor,
+                                                      decoration: TextDecoration
+                                                          .underline,
+                                                      decorationColor:
+                                                          theme.primaryColor,
+                                                    ),
                                                   ),
                                                 ),
                                               ],

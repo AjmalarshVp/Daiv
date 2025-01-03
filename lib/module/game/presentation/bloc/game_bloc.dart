@@ -13,7 +13,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     on<PostLuckPoints>(_postLuckPoints);
   }
   _getAllLuckPoints(GetAllLuckPoints event, Emitter<GameState> emit) async {
-    final List<TryLock> result = await repository.getYourLucks();
+    final result = await repository.getYourLucks();
     emit(ShowLuckState(data: result));
   }
 

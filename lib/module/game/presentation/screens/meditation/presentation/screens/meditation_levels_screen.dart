@@ -96,10 +96,9 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
                                       if (!onValue) {
                                         storage.write(
                                             key: SecureStorageEnum
-                                                .templeShowCase.name,
+                                                .meditationShowCase.name,
                                             value: 'true');
                                       }
-
                                       if (mounted) {
                                         context
                                             .push(

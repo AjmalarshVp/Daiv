@@ -317,9 +317,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                                               widget.community.id.toString(),
                                             ),
                                           );
-                                      Navigator.pop(
-                                          context); // Close the bottom sheet
-                                      // Add your logic here for leaving the channel
+                                      Navigator.pop(context);
                                     },
                                   );
                                 },

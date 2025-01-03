@@ -1,4 +1,3 @@
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -71,7 +70,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                 Column(
                   children: [
                     CustomPaint(
-                      painter: GradientBorderPainter(),
+                      // painter: GradientBorderPainter(),
                       child:
                       Container(
                         height: 241,

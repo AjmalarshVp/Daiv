@@ -1,8 +1,5 @@
-import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/product_model.dart';
 import 'package:daiv/module/favourites/data/pujari_model.dart';
-import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/domain/fav_repo_impl.dart';
 import 'package:daiv/module/favourites/presentation/bloc/fav_bloc.dart';
 import 'package:daiv/module/favourites/presentation/widgets/bookitem_widget.dart';
@@ -24,76 +21,22 @@ class SavedItemsScreen extends StatefulWidget {
   State<SavedItemsScreen> createState() => _SavedItemsScreenState();
 }
 
-class _SavedItemsScreenState extends State<SavedItemsScreen> {
+class _SavedItemsScreenState extends State<SavedItemsScreen>
+    with SingleTickerProviderStateMixin {
   final ValueNotifier<bool> isFavoriteSelected = ValueNotifier<bool>(true);
+  late TabController _tabController;
   late FavBloc _bloc;
 
   @override
   void initState() {
+    _tabController = TabController(length: 2, vsync: this);
     _bloc = FavBloc(FavRepoImpl())..add(GetFavVideos());
+    _bloc.add(GetFavMusics());
+    _bloc.add(GetFavBooks());
+    _bloc.add(GetFavTemples());
 
     super.initState();
   }
-
-  final List<MusicItem> musicItem = [
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-    MusicItem(
-      title: "Shiva Parvathi Chalisa",
-      artistName: "Ashwika Singh",
-      imageUrl: "assets/png/shiva.png",
-    ),
-  ];
-
-  final List<TempleItem> temples = [
-    TempleItem(
-      location: 'Varanasi',
-      imageUrl: 'assets/png/shri_ram_mandir.png',
-      templeName: 'Shri Ram Mandir',
-      deityName: 'Lord Ram',
-      rating: 4.8,
-    ),
-    TempleItem(
-      location: 'Thanjavur',
-      imageUrl: 'assets/png/brahadeshwara_temple.png',
-      templeName: 'Brahadeshwara Temple',
-      deityName: 'Lord Shiva',
-      rating: 4.7,
-    ),
-    TempleItem(
-      location: 'Madurai',
-      imageUrl: 'assets/png/meenakshi_amman_temple.png',
-      templeName: 'Meenakshi Amman Temple',
-      deityName: 'Goddess Meenakshi',
-      rating: 4.7,
-    ),
-  ];
-
-  List<BookItem> sampleBooks = [
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Bhagavad Gita",
-      artistName: "Vyasa",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Ramayana",
-      artistName: "Valmiki",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Vedas",
-      artistName: "Vyasa",
-    ),
-  ];
 
   final List<ProductItem> products = [
     ProductItem(
@@ -154,44 +97,71 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: SingleChildScrollView(
-            child: Column(
-              children: [
-                ValueListenableBuilder(
-                  valueListenable: isFavoriteSelected,
-                  builder: (context, val, _) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _buildButton(
-                          label: "Favorites",
-                          isSelected: val,
-                          onTap: () {
-                            isFavoriteSelected.value = true;
-                          },
-                        ),
-                        const SizedBox(width: 16),
-                        _buildButton(
-                          label: "Wishlist",
-                          isSelected: !val,
-                          onTap: () {
-                            isFavoriteSelected.value = false;
-                          },
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                ValueListenableBuilder(
-                  valueListenable: isFavoriteSelected,
-                  builder: (context, val, _) {
-                    if (val) {
-                      return BlocProvider(
-                        create: (context) => _bloc,
-                        child: Column(
+            child: BlocProvider(
+              create: (context) => _bloc,
+              child: Column(
+                children: [
+                  ValueListenableBuilder(
+                    valueListenable: isFavoriteSelected,
+                    builder: (context, val, _) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildButton(
+                            label: "Favorites",
+                            isSelected: val,
+                            onTap: () {
+                              isFavoriteSelected.value = true;
+                              _bloc.add(GetFavVideos());
+                              _bloc.add(GetFavMusics());
+                              _bloc.add(GetFavBooks());
+                              _bloc.add(GetFavTemples());
+                            },
+                          ),
+                          const SizedBox(width: 16),
+                          _buildButton(
+                            label: "Wishlist",
+                            isSelected: !val,
+                            onTap: () {
+                              isFavoriteSelected.value = false;
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  ValueListenableBuilder(
+                    valueListenable: isFavoriteSelected,
+                    builder: (context, val, _) {
+                      if (val) {
+                        return Column(
                           children: [
                             24.hGap,
-                            MusicItemWidget(musicItems: musicItem),
-                            32.hGap,
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavMusicsState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavMusicsState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return MusicItemWidget(
+                                    musicItems: state.data,
+                                    onBack: () {
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                    onUnLike: (int id) {
+                                      _bloc.add(LikeUnLikeMusics(id: id));
+                                      _bloc.add(GetFavMusics());
+                                    },
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
+                            24.hGap,
                             BlocBuilder<FavBloc, FavState>(
                               buildWhen: (pre, cur) {
                                 return (cur is FavVideosState);
@@ -209,29 +179,65 @@ class _SavedItemsScreenState extends State<SavedItemsScreen> {
                                 }
                               },
                             ),
-                            32.hGap,
-                            TempleItemWidget(templeItem: temples),
-                            32.hGap,
-                            BookItemWidget(bookItem: sampleBooks),
+                            24.hGap,
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavTempleState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavTempleState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return TempleItemWidget(
+                                    templeItem: state.data,
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
+                            24.hGap,
+                            BlocBuilder<FavBloc, FavState>(
+                              buildWhen: (pre, cur) {
+                                return (cur is FavBooksState);
+                              },
+                              builder: (context, state) {
+                                if (state is FavBooksState) {
+                                  if (state.data.isEmpty) {
+                                    return 0.hGap;
+                                  }
+                                  return BookItemWidget(
+                                    bookItem: state.data,
+                                    onLike: (int id) {
+                                      _bloc.add(LikeUnLikeBook(id: id));
+                                      _bloc.add(GetFavBooks());
+                                    },
+                                  );
+                                } else {
+                                  return 0.hGap;
+                                }
+                              },
+                            ),
                           ],
-                        ),
-                      );
-                    } else {
-                      return Column(
-                        children: [
-                          ProductItemWidget(
-                            productItems: products,
-                          ),
-                          32.hGap,
-                          PujarilistWidget(
-                            pujariList: pujari,
-                          ),
-                        ],
-                      );
-                    }
-                  },
-                ),
-              ],
+                        );
+                      } else {
+                        return Column(
+                          children: [
+                            ProductItemWidget(
+                              productItems: products,
+                            ),
+                            32.hGap,
+                            PujarilistWidget(
+                              pujariList: pujari,
+                            ),
+                          ],
+                        );
+                      }
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

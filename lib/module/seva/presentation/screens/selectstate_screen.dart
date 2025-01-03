@@ -54,8 +54,8 @@ class StateListScreenState extends State<StateListScreen> {
               itemCount: filteredStateList.length,
               itemBuilder: (context, index) {
                 return SevaModuleWidget(
-                  seva: filteredStateList[index],
-                  isSelected: false,
+                  item: filteredStateList[index],
+                 selectedItemId: '',
                   onSelectionChange: (v) {},
                 );
               },
