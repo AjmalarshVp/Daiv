@@ -1,11 +1,10 @@
 import 'package:daiv/module/favourites/data/temple_model.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import 'gradientborder_widget.dart';
 
 class TempleItemWidget extends StatefulWidget {
   final List<FavTemple> templeItem;

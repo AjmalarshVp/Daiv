@@ -1,6 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
+import 'package:daiv/utils/common_widgets/common_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 
