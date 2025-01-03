@@ -148,7 +148,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                   ),
                 ),
                 action: [
-                  CustomSvgIcons(icon: SvgIcons.searchIcon),
+                  GestureDetector(
+                      onTap: () {
+                        context.push(Routes.globalSearchScreen);
+                      },
+                      child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
                   15.wGap,
                   CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   15.wGap,
@@ -423,9 +427,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
                                                   Expanded(
                                                     child: PredictionText(
-                                                      textExtractor: (prediction) =>
-                                                          prediction
-                                                              .totalScoreText, // Example
+                                                      textExtractor:
+                                                          (prediction) =>
+                                                              prediction
+                                                                  .totalScoreText,
+                                                      // Example
                                                       style: style.medium14,
                                                     ),
                                                   )
@@ -473,7 +479,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         .toUpperCase(),
                                                     'icon': (currSelectedRashi
                                                             ?.icon ??
-                                                        ''), // Pass the icon name here
+                                                        ''),
+                                                    // Pass the icon name here
                                                   },
                                                 ).whenComplete(() =>
                                                     setState(() {
@@ -550,7 +557,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                         zodiac: (currSelectedRashi
                                                                     ?.rashiName ??
                                                                 '')
-                                                            .toUpperCase(), // Convert zodiac to uppercase
+                                                            .toUpperCase(),
+                                                        // Convert zodiac to uppercase
                                                         date:
                                                             selectedDate, // Pass the desired date
                                                       ),
