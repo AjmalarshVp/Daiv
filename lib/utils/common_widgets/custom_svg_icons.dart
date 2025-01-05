@@ -97,7 +97,7 @@ class SvgIcons {
   static String favIcon = "assets/svg/favIcon.svg";
 
   static String starIcon = "assets/svg/star_iocnsvg.svg";
-  static String starIcon = "assets/svg/star_filled.svg";
+//  static String starIcon = "assets/svg/star_filled.svg";
   static String backArrowIcon = "assets/svg/back_arrow.svg";
   static String rightArrowIcon = "assets/svg/right_arrow_icon.svg";
   static String appleIcon = "assets/svg/apple_icon.svg";

@@ -81,15 +81,16 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     );
 
     try {
-      final saveReportIssueRepository = SaveReportIssueRepository();
-      final success = await saveReportIssueRepository.saveReportIssue(saveReportIssue);
+
+      final helpCenterRepository = HelpCenterRepositoryImpl(); // Use the existing repository
+      final success = await helpCenterRepository.saveReportIssue(saveReportIssue);
 
       if (success) {
         _showDialog(context, 'Report Saved', 'Your issue report has been successfully saved.');
         _otherReasonController.clear(); // Clear the input fields
         _otherReasonController.clear();
       } else {
-        _showDialog(context, 'Error', 'Failed to save your issue report. Please try again.');
+        // _showDialog(context, 'Error', 'Failed to save your issue report. Please try again.');
       }
     } catch (e) {
       _showDialog(context, 'Error', 'An error occurred: $e');
@@ -144,9 +145,9 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return BlocProvider(
-      create: (context) => ReporAnIssueBloc(ReportAnIssueRepositoryImpl())
-        ..add(FetchReporAnIssue()),
-      child: BlocConsumer<ReporAnIssueBloc, ReportAnIssueState>(
+      create: (context) => HelpCenterBloc(HelpCenterRepositoryImpl())
+        ..add(FetchReportAnIssue()),
+      child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
         listener: (context, state) {},
         builder: (context, state) {
           return CustomScaffold(

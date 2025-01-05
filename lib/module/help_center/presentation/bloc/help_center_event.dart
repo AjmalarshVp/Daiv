@@ -1,3 +1,41 @@
+// import '../../data/model/save_report_issue_model.dart';
+//
+// abstract class HelpCenterEvent {}
+//
+// class FetchFaq extends HelpCenterEvent {}
+//
+// class SearchFaq extends HelpCenterEvent {
+//   final String query;
+//   SearchFaq(this.query);
+// }
+//
+//
+// abstract class ReporAnIssueEvent {}
+//
+// class FetchReporAnIssue extends ReporAnIssueEvent {}
+//
+// class SelectReporAnIssue extends ReporAnIssueEvent {
+//   final int issueId;
+//
+//   SelectReporAnIssue(this.issueId);
+// }
+//
+// class DeSelectReporAnIssue extends ReporAnIssueEvent {
+//   final int issueId;
+//
+//   DeSelectReporAnIssue(this.issueId);
+// }
+//
+//
+//
+// abstract class SaveReportIssueEvent {}
+//
+// class SaveReportIssueRequest extends SaveReportIssueEvent {
+//   final SaveReportIssue saveReportIssue;
+//
+//   SaveReportIssueRequest(this.saveReportIssue);
+// }
+
 import '../../data/model/save_report_issue_model.dart';
 
 abstract class HelpCenterEvent {}
@@ -6,32 +44,22 @@ class FetchFaq extends HelpCenterEvent {}
 
 class SearchFaq extends HelpCenterEvent {
   final String query;
-  SearchFaq(this.query);
+  SearchFaq({required this.query});
 }
 
+class FetchReportAnIssue extends HelpCenterEvent {}
 
-abstract class ReporAnIssueEvent {}
-
-class FetchReporAnIssue extends ReporAnIssueEvent {}
-
-class SelectReporAnIssue extends ReporAnIssueEvent {
+class SelectReportAnIssue extends HelpCenterEvent {
   final int issueId;
-
-  SelectReporAnIssue(this.issueId);
+  SelectReportAnIssue({required this.issueId});
 }
 
-class DeSelectReporAnIssue extends ReporAnIssueEvent {
+class DeSelectReportAnIssue extends HelpCenterEvent {
   final int issueId;
-
-  DeSelectReporAnIssue(this.issueId);
+  DeSelectReportAnIssue({required this.issueId});
 }
 
-
-
-abstract class SaveReportIssueEvent {}
-
-class SaveReportIssueRequest extends SaveReportIssueEvent {
+class SaveReportIssueRequest extends HelpCenterEvent {
   final SaveReportIssue saveReportIssue;
-
-  SaveReportIssueRequest(this.saveReportIssue);
+  SaveReportIssueRequest({required this.saveReportIssue});
 }

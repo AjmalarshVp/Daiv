@@ -24,7 +24,7 @@ class ReporAnIssuesListWidget extends StatelessWidget {
     final TextStyleThemeExtension textStyleExtension =
     Theme.of(context).extension<TextStyleThemeExtension>()!;
 
-    return BlocBuilder<ReporAnIssueBloc, ReportAnIssueState>(
+    return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       builder: (context, state) {
         if (state is ReportAnIssueLoadingState) {
           return const Center(child: Text("Loading..."));
@@ -55,7 +55,7 @@ class ReporAnIssuesListWidget extends StatelessWidget {
             },
           );
         } else if (state is ReportAnIssueErrorState) {
-          return Center(child: Text(state.message));
+          return Center(child: Text(state.error));
         } else {
           return const Center(child: Text('No issues available.'));
         }

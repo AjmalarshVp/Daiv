@@ -131,115 +131,245 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
 
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   final theme = Theme.of(context);
+  //   final style = theme.extension<TextStyleThemeExtension>()!;
+  //
+  //   return BlocProvider(
+  //     create: (context) => DeleteReasonBloc(DeleteReasonRepositoryImpl())
+  //       ..add(FetchDeleteReasons()),
+  //     child: BlocConsumer<DeleteReasonBloc, DeleteReasonState>(
+  //       listener: (context, state) {},
+  //       builder: (context, state) {
+  //         return CustomScaffold(
+  //           resizeToAvoidBottomInset: false,
+  //           appBar: CustomAppBar(title: 'Delete Account'),
+  //           body: Container(
+  //             decoration: const BoxDecoration(
+  //               image: DecorationImage(image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+  //             ),
+  //             child: SafeArea(
+  //               child: Padding(
+  //                 padding: const EdgeInsets.all(15),
+  //                 child: Column(
+  //                   crossAxisAlignment: CrossAxisAlignment.start,
+  //                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //                   children: [
+  //                     10.hGap,
+  //                     TextWidget(
+  //                       textContent: 'Please select a reason',
+  //                       tStyle: style.bold16!.copyWith(color: const Color(0xff363B4B)),
+  //                     ),
+  //                     24.hGap,
+  //                     SizedBox(
+  //                       height: 400,
+  //                       child: DeleteReasonListWidget(
+  //                         selectedReasonId: _selectedReasonId,
+  //                         onReasonSelected: (int? value) {
+  //                           setState(() {
+  //                             _selectedReasonId = value;
+  //                             _otherReasonController.clear();
+  //                           });
+  //                         },
+  //                       ),
+  //                     ),
+  //                     if (_selectedReasonId != null && _selectedReasonId == 10)
+  //                       TextWidget(
+  //                         textContent: 'Reason*',
+  //                         tStyle: style.medium16!.copyWith(
+  //                             color: const Color(0xff363B4B)                          ),
+  //                       ),
+  //                     if (_selectedReasonId != null && _selectedReasonId == 10)
+  //                       Padding(
+  //                       padding: const EdgeInsets.all(1.0),
+  //                       child: Container(
+  //                         height: 105.h,
+  //                         width: MediaQuery.sizeOf(context).width,
+  //
+  //                         child: TextField(
+  //                           controller: _otherReasonController,
+  //                           style:
+  //                           style.medium14!.copyWith(color: Colors.black),
+  //                           maxLines: 8,
+  //                           decoration: InputDecoration(
+  //                             enabledBorder: OutlineInputBorder(
+  //                               borderRadius: BorderRadius.circular(8),
+  //                               borderSide: const BorderSide(
+  //                                 color: Colors.grey,
+  //                               ),
+  //                             ),
+  //                             border: OutlineInputBorder(
+  //                               borderRadius: BorderRadius.circular(8),
+  //                               borderSide: const BorderSide(
+  //                                 color: Colors.transparent,
+  //                               ),
+  //                             ),
+  //                             focusedBorder: OutlineInputBorder(
+  //                               borderRadius: BorderRadius.circular(8),
+  //                               borderSide: const BorderSide(
+  //                                 color: Color(0xffEC9F4F),
+  //                               ),
+  //                             ),
+  //                             disabledBorder: InputBorder.none,
+  //                             hintText: 'Storage Full',
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ),
+  //
+  //
+  //
+  //                     const Spacer(),
+  //
+  //                     CommonElevatedButton(
+  //                       onPressed: (_selectedReasonId != null &&
+  //                           (_selectedReasonId != 10 || _otherReasonController.text.trim().isNotEmpty))
+  //                           ? () => _handleDeleteAccount(context)
+  //                           : null,
+  //                       label: 'Submit',
+  //                       isDisable: _selectedReasonId == null ||
+  //                           (_selectedReasonId == 10 && _otherReasonController.text.trim().isEmpty),
+  //                     ),
+  //
+  //                   ],
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return BlocProvider(
-      create: (context) => DeleteReasonBloc(DeleteReasonRepositoryImpl())
-        ..add(FetchDeleteReasons()),
-      child: BlocConsumer<DeleteReasonBloc, DeleteReasonState>(
-        listener: (context, state) {},
+      create: (context) => DeleteBloc(DeleteAccountRepository())
+        ..add(FetchDeleteReasons()),  // Fetch reasons when the widget is built
+      child: BlocConsumer<DeleteBloc, DeleteState>(
+        listener: (context, state) {
+          // Optionally handle side effects like errors
+          if (state is DeleteErrorState) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message)),
+            );
+          }
+        },
         builder: (context, state) {
-          return CustomScaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(title: 'Delete Account'),
-            body: Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
-              ),
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      10.hGap,
-                      TextWidget(
-                        textContent: 'Please select a reason',
-                        tStyle: style.bold16!.copyWith(color: const Color(0xff363B4B)),
-                      ),
-                      24.hGap,
-                      SizedBox(
-                        height: 400,
-                        child: DeleteReasonListWidget(
-                          selectedReasonId: _selectedReasonId,
-                          onReasonSelected: (int? value) {
-                            setState(() {
-                              _selectedReasonId = value;
-                              _otherReasonController.clear();
-                            });
-                          },
-                        ),
-                      ),
-                      if (_selectedReasonId != null && _selectedReasonId == 10)
-                        TextWidget(
-                          textContent: 'Reason*',
-                          tStyle: style.medium16!.copyWith(
-                              color: const Color(0xff363B4B)                          ),
-                        ),
-                      if (_selectedReasonId != null && _selectedReasonId == 10)
-                        Padding(
-                        padding: const EdgeInsets.all(1.0),
-                        child: Container(
-                          height: 105.h,
-                          width: MediaQuery.sizeOf(context).width,
+          // Show a loading indicator while data is being fetched
+          if (state is DeleteLoadingState) {
+            return Center(child: CircularProgressIndicator());
+          }
 
-                          child: TextField(
-                            controller: _otherReasonController,
-                            style:
-                            style.medium14!.copyWith(color: Colors.black),
-                            maxLines: 8,
-                            decoration: InputDecoration(
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                  color: Colors.transparent,
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                  color: Color(0xffEC9F4F),
-                                ),
-                              ),
-                              disabledBorder: InputBorder.none,
-                              hintText: 'Storage Full',
-                            ),
+          // Once the reasons are loaded, update the UI
+          if (state is DeleteReasonLoadedState) {
+            final reasons = state.reasons;
+
+            return CustomScaffold(
+              resizeToAvoidBottomInset: false,
+              appBar: CustomAppBar(title: 'Delete Account'),
+              body: Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+                ),
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        10.hGap,
+                        TextWidget(
+                          textContent: 'Please select a reason',
+                          tStyle: style.bold16!.copyWith(color: const Color(0xff363B4B)),
+                        ),
+                        24.hGap,
+                        SizedBox(
+                          height: 400,
+                          child: DeleteReasonListWidget(
+                            selectedReasonId: _selectedReasonId,
+                            onReasonSelected: (int? value) {
+                              setState(() {
+                                _selectedReasonId = value;
+                                _otherReasonController.clear();
+                              });
+                            },
                           ),
                         ),
-                      ),
-
-
-
-                      const Spacer(),
-
-                      CommonElevatedButton(
-                        onPressed: (_selectedReasonId != null &&
-                            (_selectedReasonId != 10 || _otherReasonController.text.trim().isNotEmpty))
-                            ? () => _handleDeleteAccount(context)
-                            : null,
-                        label: 'Submit',
-                        isDisable: _selectedReasonId == null ||
-                            (_selectedReasonId == 10 && _otherReasonController.text.trim().isEmpty),
-                      ),
-
-                    ],
+                        if (_selectedReasonId != null && _selectedReasonId == 10)
+                          TextWidget(
+                            textContent: 'Reason*',
+                            tStyle: style.medium16!.copyWith(color: const Color(0xff363B4B)),
+                          ),
+                        if (_selectedReasonId != null && _selectedReasonId == 10)
+                          Padding(
+                            padding: const EdgeInsets.all(1.0),
+                            child: Container(
+                              height: 105.h,
+                              width: MediaQuery.sizeOf(context).width,
+                              child: TextField(
+                                controller: _otherReasonController,
+                                style: style.medium14!.copyWith(color: Colors.black),
+                                maxLines: 8,
+                                decoration: InputDecoration(
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(color: Colors.grey),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(color: Colors.transparent),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(color: Color(0xffEC9F4F)),
+                                  ),
+                                  disabledBorder: InputBorder.none,
+                                  hintText: 'Storage Full',
+                                ),
+                              ),
+                            ),
+                          ),
+                        const Spacer(),
+                        CommonElevatedButton(
+                          onPressed: (_selectedReasonId != null &&
+                              (_selectedReasonId != 10 || _otherReasonController.text.trim().isNotEmpty))
+                              ? () => _handleDeleteAccount(context)
+                              : null,
+                          label: 'Submit',
+                          isDisable: _selectedReasonId == null ||
+                              (_selectedReasonId == 10 && _otherReasonController.text.trim().isEmpty),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
+            );
+          }
+
+          // Handle the initial state or any other states if necessary
+          return CustomScaffold(
+            resizeToAvoidBottomInset: false,
+            appBar: CustomAppBar(title: 'Delete Account'),
+            body: Center(
+              child: Text('Select a reason to delete your account'),
             ),
           );
         },
       ),
     );
   }
+
+
+
+
+
+
 }

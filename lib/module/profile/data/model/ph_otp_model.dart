@@ -1,16 +1,15 @@
 class PhOtpSent {
-  final String countryCode;
-  final String phoneNumber;
+  final String message;
+  final int expiredInSec;
+  final String status;
 
-  PhOtpSent({
-    required this.countryCode,
-    required this.phoneNumber,
-  });
+  PhOtpSent({required this.message, required this.expiredInSec, required this.status});
 
   factory PhOtpSent.fromJson(Map<String, dynamic> json) {
     return PhOtpSent(
-      countryCode: json['countryCode'],
-      phoneNumber: json['phoneNumber'],
+      message: json['message'] ?? '',
+      expiredInSec: json['expiredInSec'] ?? 0,
+      status: json['status'] ?? '',
     );
   }
 }

@@ -1,100 +1,57 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../data/domain/aa_i_profile_repository.dart';
-import '../../../data/domain/aa_profile_repository_impl.dart';
-
+import '../../../data/domain/profile_repository_impl.dart'; // Import unified repository
 import 'edit_profile_event.dart';
 import 'edit_profile_state.dart';
 
+class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
+  final ProfileRepository profileRepository; // Unified repository
 
-class PhOtpSentBloc extends Bloc<PhOtpSentEvent, PhOtpSentState> {
-  final IPhOtpSentRepository repository;
-
-  PhOtpSentBloc(this.repository) : super(PhOtpSentInitialState()) {
-    on<SendOtp>(_onSendOtp);
+  ProfileBloc({
+    required this.profileRepository,
+  }) : super(PhOtpSentInitialState()) {
+    on<ProfileEvent>(_onProfileEvent);
   }
 
-  Future<void> _onSendOtp(SendOtp event, Emitter<PhOtpSentState> emit) async {
-    emit(PhOtpSentLoadingState());
-    try {
-      final otpSent = await repository.sendOtp(
-        countryCode: event.countryCode,
-        phoneNumber: event.phoneNumber,
-      );
-      emit(PhOtpSentSuccessState(otpSent: otpSent));
-    } catch (e) {
-      emit(PhOtpSentErrorState(message: e.toString()));
-    }
-  }
-}
-
-
-
-
-
-
-class PhoneVerificationBloc extends Bloc<PhoneVerificationEvent, PhoneVerificationState> {
-  final IPhoneVerificationRepository repository;
-
-  PhoneVerificationBloc(this.repository) : super(PhoneVerificationInitialState()) {
-    on<VerifyPhone>(_onVerifyPhone);
-  }
-
-  Future<void> _onVerifyPhone(VerifyPhone event, Emitter<PhoneVerificationState> emit) async {
-    emit(PhoneVerificationLoadingState());
-    try {
-      await repository.verifyPhone(event.request);
-      emit(PhoneVerificationSuccessState());
-    } catch (e) {
-      emit(PhoneVerificationErrorState(e.toString()));
-    }
-  }
-}
-
-
-
-
-
-
-
-class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
-  final IUserProfileRepository repository;
-
-  UserProfileBloc(this.repository) : super(UserProfileLoadingState()) {
-    on<FetchUserProfileEvent>(_onFetchUserProfile);
-  }
-
-  Future<void> _onFetchUserProfile(
-      FetchUserProfileEvent event, Emitter<UserProfileState> emit) async {
-    emit(UserProfileLoadingState());
-    try {
-      final userProfile = await repository.fetchUserProfile();
-      emit(UserProfileLoadedState(userProfile: userProfile));
-    } catch (e) {
-      emit(UserProfileErrorState(message: e.toString()));
-    }
-  }
-}
-
-
-
-
-class UserProfilePostBloc extends Bloc<UserProfilePostEvent, UserProfilePostState> {
-  final UserProfilePostRepository repository;
-
-  UserProfilePostBloc(this.repository) : super(UserProfilePostInitial());
-
-  @override
-  Stream<UserProfilePostState> mapEventToState(UserProfilePostEvent event) async* {
-    if (event is UpdateUserProfileEvent) {
-      yield UserProfilePostLoading();
-
+  Future<void> _onProfileEvent(ProfileEvent event, Emitter<ProfileState> emit) async {
+    if (event is SendOtpEvent) {
+      emit(PhOtpSentLoadingState());
       try {
-        await repository.updateUserProfile(event.profile);
-        yield UserProfilePostSuccess("Profile updated successfully!");
+        // Sending OTP
+        final otpSent = await profileRepository.sendOtp(
+          countryCode: event.countryCode,
+          phoneNumber: event.phoneNumber,
+        );
+        emit(PhOtpSentSuccessState(otpSent: otpSent));
       } catch (e) {
-        yield UserProfilePostError("Failed to update profile: $e");
+        print('Error while sending OTP: $e');
+
+        emit(PhOtpSentErrorState(message: e.toString()));
+      }
+
+    } else if (event is VerifyPhoneEvent) {
+      emit(PhoneVerificationLoadingState());
+      try {
+        await profileRepository.verifyPhone(event.request);
+        emit(PhoneVerificationSuccessState());
+      } catch (e) {
+        emit(PhoneVerificationErrorState(e.toString()));
+      }
+    } else if (event is FetchUserProfileEvent) {
+      emit(UserProfileLoadingState());
+      try {
+        final userProfile = await profileRepository.fetchUserProfile();
+        emit(UserProfileLoadedState(userProfile: userProfile));
+      } catch (e) {
+        emit(UserProfileErrorState(message: e.toString()));
+      }
+    } else if (event is UpdateUserProfileEvent) {
+      emit(UserProfilePostLoading());
+      try {
+        await profileRepository.updateUserProfile(event.profile);
+        emit(UserProfilePostSuccess("Profile updated successfully!"));
+      } catch (e) {
+        emit(UserProfilePostError("Failed to update profile: $e"));
       }
     }
   }
 }
-

@@ -146,7 +146,12 @@ import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../module/profile/data/domain/profile_repository_impl.dart';
+import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/seva/data/new_details_screen_args.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -469,9 +474,25 @@ final router = GoRouter(
       path: Routes.mudrasReportScreen,
       builder: (context, state) => Mudras_Report(),
     ),
+
+
+
+
+
+
+
+
+
     GoRoute(
       path: Routes.editProfileScreen,
-      builder: (context, state) => EditProfilePage(),
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => ProfileBloc(
+            profileRepository: ProfileRepository(),
+          ),
+          child: EditProfilePage(),
+        );
+      },
     ),
     GoRoute(
       path: Routes.myOrdersScreen,
@@ -503,11 +524,15 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
-      builder: (context, state) => const NewDetailsScreen(),
+      builder: (context, state) => NewDetailsScreen(
+        args: state.extra as NewDetailsScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
+      builder: (context, state) => CheckoutScreen(
+        checkoutScreenArgs: state.extra as CheckoutScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.playListSongs,
@@ -616,10 +641,6 @@ final router = GoRouter(
       builder: (context, state) => BookSeeMoreScreen(
         data: state.extra as List<FavouriteBook>,
       ),
-    ),
-    GoRoute(
-      path: Routes.sevaCheckout,
-      builder: (context, state) => const CheckoutScreen(),
     ),
     GoRoute(
       path: Routes.savedItemsScreen,

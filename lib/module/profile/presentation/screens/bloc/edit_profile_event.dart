@@ -1,35 +1,26 @@
+
 import '../../../data/model/ph_otp_verify_model.dart';
 import '../../../data/model/user_profile_post_model.dart';
 
-abstract class PhOtpSentEvent {}
 
-class SendOtp extends PhOtpSentEvent {
+abstract class ProfileEvent {}
+
+class SendOtpEvent extends ProfileEvent {
   final String countryCode;
   final String phoneNumber;
 
-  SendOtp({required this.countryCode, required this.phoneNumber});
+  SendOtpEvent({required this.countryCode, required this.phoneNumber});
 }
 
-
-
-abstract class PhoneVerificationEvent {}
-
-class VerifyPhone extends PhoneVerificationEvent {
+class VerifyPhoneEvent extends ProfileEvent {
   final PhoneVerificationRequest request;
 
-  VerifyPhone(this.request);
+  VerifyPhoneEvent(this.request);
 }
 
+class FetchUserProfileEvent extends ProfileEvent {}
 
-abstract class UserProfileEvent {}
-
-class FetchUserProfileEvent extends UserProfileEvent {}
-
-
-
-abstract class UserProfilePostEvent {}
-
-class UpdateUserProfileEvent extends UserProfilePostEvent {
+class UpdateUserProfileEvent extends ProfileEvent {
   final UserProfilePost profile;
 
   UpdateUserProfileEvent(this.profile);

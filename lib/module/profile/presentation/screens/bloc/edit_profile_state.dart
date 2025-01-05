@@ -1,77 +1,63 @@
+
+
 import '../../../data/model/ph_otp_model.dart';
 import '../../../data/model/user_profile_get_model.dart';
 
-abstract class PhOtpSentState {}
+abstract class ProfileState {}
 
-class PhOtpSentInitialState extends PhOtpSentState {}
+class PhOtpSentInitialState extends ProfileState {}
 
-class PhOtpSentLoadingState extends PhOtpSentState {}
+class PhOtpSentLoadingState extends ProfileState {}
 
-class PhOtpSentSuccessState extends PhOtpSentState {
+class PhOtpSentSuccessState extends ProfileState {
   final PhOtpSent otpSent;
 
   PhOtpSentSuccessState({required this.otpSent});
 }
 
-class PhOtpSentErrorState extends PhOtpSentState {
+class PhOtpSentErrorState extends ProfileState {
   final String message;
 
   PhOtpSentErrorState({required this.message});
 }
 
+class PhoneVerificationInitialState extends ProfileState {}
 
+class PhoneVerificationLoadingState extends ProfileState {}
 
+class PhoneVerificationSuccessState extends ProfileState {}
 
-
-
-abstract class PhoneVerificationState {}
-
-class PhoneVerificationInitialState extends PhoneVerificationState {}
-
-class PhoneVerificationLoadingState extends PhoneVerificationState {}
-
-class PhoneVerificationSuccessState extends PhoneVerificationState {}
-
-class PhoneVerificationErrorState extends PhoneVerificationState {
+class PhoneVerificationErrorState extends ProfileState {
   final String message;
 
   PhoneVerificationErrorState(this.message);
 }
 
+class UserProfileLoadingState extends ProfileState {}
 
-
-
-
-abstract class UserProfileState {}
-
-class UserProfileLoadingState extends UserProfileState {}
-
-class UserProfileLoadedState extends UserProfileState {
+class UserProfileLoadedState extends ProfileState {
   final UserProfileGetModel userProfile;
 
   UserProfileLoadedState({required this.userProfile});
 }
 
-class UserProfileErrorState extends UserProfileState {
+class UserProfileErrorState extends ProfileState {
   final String message;
 
   UserProfileErrorState({required this.message});
 }
 
+class UserProfilePostInitial extends ProfileState {}
 
-abstract class UserProfilePostState {}
+class UserProfilePostLoading extends ProfileState {}
 
-class UserProfilePostInitial extends UserProfilePostState {}
-
-class UserProfilePostLoading extends UserProfilePostState {}
-
-class UserProfilePostSuccess extends UserProfilePostState {
+class UserProfilePostSuccess extends ProfileState {
   final String message;
 
   UserProfilePostSuccess(this.message);
 }
 
-class UserProfilePostError extends UserProfilePostState {
+class UserProfilePostError extends ProfileState {
   final String error;
 
   UserProfilePostError(this.error);

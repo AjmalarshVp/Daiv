@@ -1,35 +1,62 @@
+// import '../../data/delete_acc_reason_model.dart';
+//
+// abstract class DeleteAccountState {}
+//
+// class DeleteAccountInitialState extends DeleteAccountState {}
+//
+// class DeleteAccountLoadingState extends DeleteAccountState {}
+//
+// class DeleteAccountSuccessState extends DeleteAccountState {}
+//
+// class DeleteAccountErrorState extends DeleteAccountState {
+//   final String message;
+//
+//   DeleteAccountErrorState(this.message);
+// }
+//
+//
+//
+//
+// abstract class DeleteReasonState {}
+//
+// class DeleteReasonLoadingState extends DeleteReasonState {}
+//
+// class DeleteReasonLoadedState extends DeleteReasonState {
+//   final List<DeleteReason> reasons;
+//   final Set<int> selectedReasonIds;
+//
+//   DeleteReasonLoadedState({required this.reasons, required this.selectedReasonIds});
+// }
+//
+// class DeleteReasonErrorState extends DeleteReasonState {
+//   final String message;
+//
+//   DeleteReasonErrorState(this.message);
+// }
+
+
 import '../../data/delete_acc_reason_model.dart';
 
-abstract class DeleteAccountState {}
+abstract class DeleteState {}
 
-class DeleteAccountInitialState extends DeleteAccountState {}
+class DeleteInitialState extends DeleteState {}
 
-class DeleteAccountLoadingState extends DeleteAccountState {}
+class DeleteLoadingState extends DeleteState {}
 
-class DeleteAccountSuccessState extends DeleteAccountState {}
+class DeleteAccountSuccessState extends DeleteState {}
 
-class DeleteAccountErrorState extends DeleteAccountState {
+class DeleteErrorState extends DeleteState {
   final String message;
 
-  DeleteAccountErrorState(this.message);
+  DeleteErrorState(this.message);
 }
 
-
-
-
-abstract class DeleteReasonState {}
-
-class DeleteReasonLoadingState extends DeleteReasonState {}
-
-class DeleteReasonLoadedState extends DeleteReasonState {
+class DeleteReasonLoadedState extends DeleteState {
   final List<DeleteReason> reasons;
   final Set<int> selectedReasonIds;
 
-  DeleteReasonLoadedState({required this.reasons, required this.selectedReasonIds});
-}
-
-class DeleteReasonErrorState extends DeleteReasonState {
-  final String message;
-
-  DeleteReasonErrorState(this.message);
+  DeleteReasonLoadedState({
+    required this.reasons,
+    required this.selectedReasonIds,
+  });
 }

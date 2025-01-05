@@ -1,13 +1,12 @@
+import 'package:camera/camera.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../config/ui_themes/theme.dart';
-import '../../../../core/network/network_service.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_bottom_sheet.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -16,16 +15,16 @@ import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_field.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/text_field_validators.dart';
-
-import '../../data/domain/aa_profile_repository_impl.dart';
-
-import '../../data/model/user_profile_post_model.dart';
+import '../../data/domain/profile_repository_impl.dart';
+import '../../data/model/ph_otp_verify_model.dart';
 import '../widgets/ph_otp_widget.dart';
 import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
 import 'bloc/edit_profile_event.dart';
 import 'bloc/edit_profile_state.dart';
+import '../../data/model/user_profile_post_model.dart';
 
+import 'package:image_picker/image_picker.dart';
 
 class EditProfilePage extends StatefulWidget {
   @override
@@ -33,12 +32,14 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
+  final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
-  late TextEditingController _genderController;
+  late TextEditingController _emailController;
   late TextEditingController _phoneController;
   late TextEditingController _bioController;
-  late TextEditingController _dateController;
-  late TextEditingController _emailController;
+  late TextEditingController _addressController;
+  late TextEditingController _genderController;
+  bool _isOtpSent = false;
   String? _profilePicture;
   final FocusNode nameFocus = FocusNode();
   final FocusNode bioFocus = FocusNode();
@@ -47,80 +48,31 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
   final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
+  final profileRepository = ProfileRepository();
 
   String? userImage;
-
-
   final ValueNotifier<int> effect = ValueNotifier<int>(0);
   final ValueNotifier<int> effect1 = ValueNotifier<int>(0);
+  final ValueNotifier<int> remainingTimeNotifier = ValueNotifier<int>(30);
   final ImagePicker _picker = ImagePicker();
 
-  Future<void> _sendOtp(BuildContext context) async {
-    final countryCode = "+91"; // Example, use dynamic values as needed
-    final phoneNumber = _phoneController.text;
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController();
+    _genderController = TextEditingController();
 
-    // Trigger OTP sending event
-    context.read<PhOtpSentBloc>().add(SendOtp(
-          countryCode: countryCode,
-          phoneNumber: phoneNumber,
-        ));
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+    _bioController = TextEditingController();
+    _addressController = TextEditingController();
+
+    BlocProvider.of<ProfileBloc>(context).add(FetchUserProfileEvent());
   }
 
-  Future<void> _handleUpdateProfile(BuildContext context) async {
-    print("Show modal: Profile update in progress.");
-
-    showModalBottomSheet(
-      context: context,
-      builder: (ctx) => CustomBottomSheetContent(
-        height: 140,
-        outerPadding: EdgeInsets.zero,
-        widget: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.check_circle_outline, color: Colors.green),
-                Text('Updating'),
-              ],
-            ),
-            SizedBox(height: 15),
-            const Text(
-              'Your profile updated.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-
-    final profile = UserProfilePost(
-      fullName: _nameController.text,
-      phoneNumber: _phoneController.text,
-      bio: _bioController.text,
-      email: _emailController.text,
-      countryCode: '+91',
-      address: _bioController.text, // Assuming there's an address controller
-      profilePicture:
-          userImage ?? '', // Check if you need to handle empty userImage case
-    );
-
-    print("Profile data prepared: fullName: ${_nameController.text}, "
-        "phoneNumber: ${_phoneController.text}, "
-        "email: ${_emailController.text}, "
-        "bio: ${_bioController.text}, "
-        "address: ${_bioController.text}");
-
-    try {
-      final userProfileRepository = UserProfilePostRepository(NetworkService());
-      await userProfileRepository.updateUserProfile(profile);
-    } catch (e) {}
-  }
-
-  // Function to pick an image
   Future<void> _pickImage() async {
     final XFile? pickedFile =
-        await _picker.pickImage(source: ImageSource.gallery);
+    await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
@@ -130,15 +82,613 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
-  void _showDialog(BuildContext context, String phoneNumber) {
+  @override
+  Widget build(BuildContext context) {
+    final TextFieldValidators textFieldValidators =
+        TextFieldValidators(context: context);
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
+
+    return BlocConsumer<ProfileBloc, ProfileState>(
+      listener: (context, state) {
+        if (state is PhOtpSentSuccessState) {
+          setState(() {
+            _isOtpSent = true;
+          });
+        }
+        if (state is UserProfileLoadedState) {
+          _nameController.text = state.userProfile.fullName;
+          _emailController.text = state.userProfile.email;
+          _phoneController.text = state.userProfile.phoneNumber;
+          _bioController.text = state.userProfile.bio ?? '';
+          _addressController.text = state.userProfile.address ?? '';
+          _profilePicture = state.userProfile.profilePicturePath ?? '';
+        }
+      },
+      builder: (context, state) {
+        if (state is UserProfileLoadingState) {
+          return Center(child: CircularProgressIndicator());
+        }
+
+        return CustomScaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: 'Profile',
+          ),
+          body: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+            ),
+            child: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment:
+                          MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment:
+                          CrossAxisAlignment.end,
+                          children: [
+                            Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    _pickImage();
+                                  },
+                                  child: ProfileImageWidget(
+                                    profilepic: userImage ?? _profilePicture,
+
+                                    gender: _genderController.text,
+                                  ),
+                                ),
+                                Positioned(
+                                  bottom: -20,
+                                  right: -20,
+                                  child: IconButton(
+                                    onPressed: _pickImage,
+                                    icon: CustomSvgIcons(
+                                      icon: SvgIcons.camera,
+                                      height: 30,
+                                      width: 30,
+                                    ),
+                                    iconSize: 100,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        24.hGap,
+                        CustomTextFormField(
+                          textEditingController: _nameController,
+                          labelText: 'Name',
+                          labelStyle: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          focusNode: nameFocus,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z\s]')),
+                          ],
+                          validator: (value) =>
+                              textFieldValidators.validateName(value),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        20.hGap,
+                        CustomTextFormField(
+                          textEditingController: _bioController,
+                          labelText: 'Bio',
+                          labelStyle: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          focusNode: bioFocus,
+                          validator: (value) =>
+                              textFieldValidators.validateName(value),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        20.hGap,
+                        const Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextWidget(
+                            textContent: 'Phone Number*',
+                            tStyle: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        10.hGap,
+                        ValueListenableBuilder(
+                          valueListenable: effect,
+                          builder:
+                              (BuildContext context, value, Widget? child) {
+                            return Container(
+                              margin: EdgeInsets.zero,
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              alignment: Alignment.topLeft,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: theme.disabledColor,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: size.width * 0.30,
+                                    child: CountryCodePicker(
+                                      padding: EdgeInsets.only(right: 0.w),
+                                      textStyle: theme
+                                          .extension<TextStyleThemeExtension>()!
+                                          .bold16,
+                                      onChanged: (code) {},
+                                      flagWidth: 30,
+                                      initialSelection: 'IN',
+                                      hideSearch: true,
+                                      showCountryOnly: false,
+                                      alignLeft: false,
+                                      showDropDownButton: true,
+                                      dialogBackgroundColor: Colors.black,
+                                      dialogTextStyle: const TextStyle(
+                                        color: Colors.white,
+                                      ),
+                                      closeIcon: const Icon(
+                                        Icons.close,
+                                        color: Colors.white,
+                                      ),
+                                      barrierColor:
+                                          Colors.black.withOpacity(0.20),
+                                      boxDecoration: BoxDecoration(
+                                        boxShadow: const [
+                                          BoxShadow(color: Colors.black)
+                                        ],
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      dialogSize: Size(
+                                        MediaQuery.of(context).size.width * 0.4,
+                                        MediaQuery.of(context).size.height *
+                                            0.4,
+                                      ),
+                                    ),
+                                  ),
+                                  // Vertical Divider
+                                  Container(
+                                    height: 20.h,
+                                    width: 1.w,
+                                    color: theme.dividerTheme.color,
+                                  ),
+                                  // Mobile Number TextField
+                                  Expanded(
+                                    child: TextField(
+                                      onChanged: (number) {
+                                        // Validate phone number
+                                        if (number.length == 10) {
+                                          effect.value = 1; // Valid number
+                                        } else {
+                                          effect.value =
+                                              0; // Invalid or incomplete number
+                                        }
+                                      },
+                                      decoration: const InputDecoration(
+                                        filled: true,
+                                        fillColor: Colors.transparent,
+                                        border:
+                                            InputBorder.none, // No border here
+                                        focusedBorder: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        errorBorder: InputBorder.none,
+                                        hintText: "Phone Number",
+                                      ),
+                                      cursorColor: Colors.black,
+                                      style: const TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w400,
+                                        letterSpacing: 4,
+                                      ),
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(10),
+                                        FilteringTextInputFormatter.digitsOnly,
+                                      ],
+                                      keyboardType: TextInputType.phone,
+                                      controller: _phoneController,
+                                    ),
+                                  ),
+                                  if (effect.value == 1)
+                                    BlocListener<ProfileBloc, ProfileState>(
+                                      listener: (context, state) {
+                                        if (state is PhOtpSentLoadingState) {
+                                          // Show loading indicator while OTP is being sent
+                                          print("Sending OTP...");
+                                          showDialog(
+                                            context: context,
+                                            barrierDismissible: false,
+                                            builder: (context) => Center(
+                                              child: CircularProgressIndicator(),
+                                            ),
+                                          );
+                                        } else if (state is PhOtpSentSuccessState) {
+                                          // OTP sent successfully, close the loading dialog
+                                          Navigator.of(context, rootNavigator: true).pop(); // Close the loading dialog
+                                          _showOtpDialog(context, _phoneController.text); // Show OTP verification dialog
+                                          print("OTP sent successfully.");
+                                        } else if (state is PhOtpSentErrorState) {
+                                          // Error occurred, close the loading dialog
+                                          Navigator.of(context, rootNavigator: true).pop(); // Close the loading dialog
+                                          _showOtpDialog(context, _phoneController.text); // Show OTP dialog for user input
+                                          // Display error message
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(content: Text(state.message)),
+                                          );
+                                          print("Error while sending OTP: ${state.message}");
+                                        }
+                                      },
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          // Directly dispatch the SendOtpEvent to the Bloc
+                                          String phoneNumber = _phoneController.text;
+                                          print("Phone number on tap: $phoneNumber");
+
+                                          // Dispatching the event to send OTP
+                                          BlocProvider.of<ProfileBloc>(context).add(
+                                            SendOtpEvent(
+                                              countryCode: '+91',
+                                              phoneNumber: phoneNumber,
+                                            ),
+                                          );
+                                        },
+                                        child: TextWidget(
+                                          textContent: "Send OTP",
+                                          tStyle: themeData.extension<TextStyleThemeExtension>()!.semiBold12!.copyWith(
+                                            color: const Color(0xff8C5E26),
+                                            decoration: TextDecoration.underline,
+                                            decorationColor: const Color(0xff8C5E26),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+
+                                  // BlocListener<ProfileBloc, ProfileState>(
+                                  //   listener: (context, state) {
+                                  //     String phoneNumber = _phoneController.text;
+                                  //     print("Phone number entered: $phoneNumber");
+                                  //
+                                  //     if (state is PhOtpSentSuccessState) {
+                                  //       // OTP sent successfully, show the OTP dialog
+                                  //       if (phoneNumber.isNotEmpty) {
+                                  //         print("OTP sent successfully to: $phoneNumber");
+                                  //
+                                  //         // Navigate or show the VerifyOtpWidget here
+                                  //
+                                  //
+                                  //         _showOtpDialog(
+                                  //             context,
+                                  //             _phoneController
+                                  //                 .text);
+                                  //       } else {
+                                  //         print('Error: Phone number is empty!');
+                                  //       }
+                                  //     } else if (state is PhOtpSentErrorState) {
+                                  //       showDialog(
+                                  //         context: context,
+                                  //         barrierDismissible: false,
+                                  //         builder: (context) => Center(child: CircularProgressIndicator()),
+                                  //       );// Close the loading dialog
+                                  //       ScaffoldMessenger.of(context).showSnackBar(
+                                  //         SnackBar(content: Text(state.message)), // Display error message
+                                  //       );
+                                  //       print("Error while sending OTP: ${state.message}");
+                                  //     } else if (state is PhOtpSentLoadingState) {
+                                  //       // Show loading indicator while OTP is being sent
+                                  //       print("Sending OTP...");
+                                  //       showDialog(
+                                  //         context: context,
+                                  //         barrierDismissible: false,
+                                  //         builder: (context) => Center(child: CircularProgressIndicator()),
+                                  //       );
+                                  //     }
+                                  //   },
+                                  //   child: GestureDetector(
+                                  //     onTap: () {
+                                  //       String phoneNumber = _phoneController.text;
+                                  //       print("Phone number on tap: $phoneNumber");
+                                  //
+                                  //       if (phoneNumber.isNotEmpty) {
+                                  //         // Dispatch the SendOtpEvent to the Bloc
+                                  //         print("Dispatching SendOtpEvent for $phoneNumber");
+                                  //         BlocProvider.of<ProfileBloc>(context).add(
+                                  //           SendOtpEvent(
+                                  //             countryCode: '+91',
+                                  //             phoneNumber: phoneNumber,
+                                  //           ),
+                                  //         );
+                                  //       } else {
+                                  //         print('Phone number is empty');
+                                  //         showDialog(
+                                  //           context: context,
+                                  //           barrierDismissible: false,
+                                  //           builder: (context) => Center(child: CircularProgressIndicator()),
+                                  //         );                                            ScaffoldMessenger.of(context).showSnackBar(
+                                  //           SnackBar(content: Text("Please enter a valid phone number")),
+                                  //         );
+                                  //       }
+                                  //     },
+                                  //     child: TextWidget(
+                                  //       textContent: "Send OTP",
+                                  //       tStyle: themeData
+                                  //           .extension<TextStyleThemeExtension>()!
+                                  //           .semiBold12!
+                                  //           .copyWith(
+                                  //         color: const Color(0xff8C5E26),
+                                  //         decoration: TextDecoration.underline,
+                                  //         decorationColor: const Color(0xff8C5E26),
+                                  //       ),
+                                  //     ),
+                                  //   ),
+                                  // ),
+
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                        5.hGap,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                _phoneController.clear();
+                              },
+                              child: TextWidget(
+                                textContent: 'Change Number',
+                                tStyle: themeData
+                                    .extension<TextStyleThemeExtension>()!
+                                    .semiBold12!
+                                    .copyWith(
+                                        color: const Color(0xff8C5E26),
+                                        decoration: TextDecoration.underline,
+                                        decorationColor:
+                                            const Color(0xff8C5E26)),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextWidget(
+                            textContent: 'Email id',
+                            tStyle: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        10.hGap,
+                        ValueListenableBuilder<int>(
+                          valueListenable: effect1,
+                          builder: (BuildContext context, value,
+                              Widget? child) {
+                            return Container(
+                              margin: EdgeInsets.zero,
+                              padding:
+                              const EdgeInsets.symmetric(
+                                  vertical: 5),
+                              alignment: Alignment.topLeft,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: theme.disabledColor,
+                                ),
+                                borderRadius:
+                                BorderRadius.circular(10),
+                              ),
+                              child: Row(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.center,
+                                children: [
+                                  Expanded(
+                                    child: TextField(
+                                      onChanged: (email) {
+                                        // Validate email
+                                        if (textFieldValidators
+                                            .validateEmail(
+                                            email) ==
+                                            null) {
+                                          effect1.value =
+                                          1; // Valid email
+                                        } else {
+                                          effect1.value =
+                                          0; // Invalid email
+                                        }
+                                      },
+                                      decoration:
+                                      const InputDecoration(
+                                        filled: true,
+                                        fillColor:
+                                        Colors.transparent,
+                                        border: InputBorder
+                                            .none, // No border here
+                                        focusedBorder:
+                                        InputBorder.none,
+                                        enabledBorder:
+                                        InputBorder.none,
+                                        errorBorder:
+                                        InputBorder.none,
+                                        hintText: "Email ID",
+                                      ),
+                                      cursorColor: Colors.black,
+                                      style: const TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 16,
+                                        fontWeight:
+                                        FontWeight.w700,
+                                        letterSpacing: 1,
+                                      ),
+                                      focusNode: emailFocus,
+                                      controller:
+                                      _emailController,
+                                    ),
+                                  ),
+                                  if (effect1.value == 1)
+                                    GestureDetector(
+                                      onTap: () {},
+                                      child: TextWidget(
+                                        textContent: 'Verify',
+                                        tStyle: themeData
+                                            .extension<
+                                            TextStyleThemeExtension>()!
+                                            .semiBold12!
+                                            .copyWith(
+                                            color: const Color(
+                                                0xff8C5E26),
+                                            decoration:
+                                            TextDecoration
+                                                .underline,
+                                            decorationColor:
+                                            const Color(
+                                                0xff8C5E26)),
+                                      ),
+                                    ),
+
+
+                                  const SizedBox(width: 5),
+                                ],
+                              ),
+                            );
+                          },
+                        ), 150.hGap,
+                        CommonElevatedButton(
+                          onPressed: () async {
+                            if (_formKey.currentState?.validate() ?? false) {
+                              final profile = UserProfilePost(
+                                fullName: _nameController.text,
+                                email: _emailController.text,
+                                phoneNumber: _phoneController.text,
+                                bio: _bioController.text,
+                                address: _addressController.text,
+                                countryCode: '+91',
+                                profilePicture:
+                                userImage ?? '',
+                              );
+
+                              final profileRepository = ProfileRepository();
+
+                              String message = await profileRepository
+                                  .updateUserProfile(profile);
+
+                              if (message.contains("successfully")) {
+                                showCustomBottomSheet(
+                                  context: context,
+                                  message: 'Updated',
+                                  description:
+                                      'Your profile updated successfully.',
+                                  icon: Icons.check_circle_outline,
+                                  iconColor: Colors.green,
+                                );
+                              } else {
+                                showCustomBottomSheet(
+                                  context: context,
+                                  message: 'Error',
+                                  description: 'Failed to update profile.',
+                                  icon: Icons.error_outline,
+                                  iconColor: Colors.red,
+                                );
+                              }
+                            }
+                          },
+                          label: 'Submit',
+                        ),
+                        SizedBox(height: 20),
+
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _genderController.dispose();
+
+    _phoneController.dispose();
+    _bioController.dispose();
+    _addressController.dispose();
+    super.dispose();
+  }
+
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required String description,
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 140,
+        outerPadding: EdgeInsets.zero,
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: iconColor),
+                SizedBox(width: 8),
+                Text(message),
+              ],
+            ),
+            SizedBox(height: 15),
+            Text(
+              description,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showOtpDialog(BuildContext context, String phoneNumber) {
     ValueNotifier<int> remainingTimeNotifier = ValueNotifier<int>(30);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        backgroundColor:
-            Colors.transparent,
+        backgroundColor: Colors.transparent,
         builder: (BuildContext context) {
           return Container(
             padding: const EdgeInsets.all(16.0),
@@ -153,14 +703,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Focus on the OTP field to automatically show the keyboard
                   FocusScope(
                     child: VerifyOtpWidget(
                       phoneNumber:
-                          phoneNumber, // Use the passed phone number here
+                          phoneNumber,
                       countryCode: "+91",
                       remainingTime:
-                          remainingTimeNotifier, // Pass ValueNotifier here
+                          remainingTimeNotifier,
                     ),
                   ),
                 ],
@@ -170,558 +719,5 @@ class _EditProfilePageState extends State<EditProfilePage> {
         },
       );
     });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController();
-    _genderController = TextEditingController();
-    _phoneController = TextEditingController();
-    _bioController = TextEditingController();
-    _dateController = TextEditingController();
-    _emailController = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    _genderController.dispose();
-    _bioController.dispose();
-    _dateController.dispose();
-    _emailController.dispose();
-    nameFocus.dispose();
-    bioFocus.dispose();
-    emailFocus.dispose();
-    phoneNumberFocusNode.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final TextFieldValidators textFieldValidators =
-        TextFieldValidators(context: context);
-    final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
-    final size = MediaQuery.sizeOf(context);
-
-    return BlocProvider(
-        create: (context) => UserProfileBloc(
-              UserProfileGetRepositoryImpl(NetworkService()),
-            )..add(FetchUserProfileEvent()),
-        child: BlocProvider(
-            create: (context) => UserProfilePostBloc(
-                  UserProfilePostRepository(NetworkService()),
-                ),
-            child: BlocProvider(
-              create: (context) => PhOtpSentBloc(PhOtpSentRepository()),
-              child: CustomScaffold(
-                backgroundColor: Colors.white,
-                appBar: CustomAppBar(
-                  title: 'Profile',
-                ),
-                body: Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                  ),
-                  child: SafeArea(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [],
-                                ),
-                              ],
-                            ),
-                            BlocBuilder<UserProfileBloc, UserProfileState>(
-                              builder: (context, state) {
-                                if (state is UserProfileLoadingState) {
-                                  return Center(
-                                      child: CircularProgressIndicator());
-                                } else if (state is UserProfileLoadedState) {
-                                  final profile = state.userProfile;
-                                  print(_genderController.text);
-
-                                  _nameController.text = profile.fullName ?? '';
-                                  _genderController.text = profile.gender ?? '';
-                                  _bioController.text = profile.bio ?? '';
-                                  _phoneController.text =
-                                      profile.phoneNumber ?? '';
-                                  _emailController.text = profile.email ?? '';
-
-                                  return Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: Column(
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
-                                          children: [
-                                            Stack(
-                                              clipBehavior: Clip.none,
-                                              children: [
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    _pickImage();
-                                                  },
-                                                  child: ProfileImageWidget(
-                                                    profilepic: userImage ??
-                                                        profile
-                                                            .profilePicturePath,
-
-                                                    // profilepic: profile.profilePicturePath,
-                                                    gender: _genderController.text,
-                                                  ),
-                                                ),
-                                                Positioned(
-                                                  bottom: -20,
-                                                  right: -20,
-                                                  child: IconButton(
-                                                    onPressed: _pickImage,
-                                                    icon: CustomSvgIcons(
-                                                      icon: SvgIcons.camera,
-                                                      height: 30,
-                                                      width: 30,
-                                                    ),
-                                                    iconSize: 100,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                        24.hGap,
-                                        CustomTextFormField(
-                                          textEditingController:
-                                              _nameController,
-                                          labelText: 'Name',
-                                          labelStyle: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 19,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                          focusNode: nameFocus,
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter.allow(
-                                                RegExp(r'[a-zA-Z\s]')),
-                                          ],
-                                          validator: (value) =>
-                                              textFieldValidators
-                                                  .validateName(value),
-                                          style: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 19,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        20.hGap,
-                                        CustomTextFormField(
-                                          textEditingController: _bioController,
-                                          labelText: 'Bio',
-                                          labelStyle: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 19,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                          focusNode: bioFocus,
-                                          validator: (value) =>
-                                              textFieldValidators
-                                                  .validateName(value),
-                                          style: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 19,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        20.hGap,
-                                        const Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: TextWidget(
-                                            textContent: 'Phone Number*',
-                                            tStyle: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                        ),
-                                        10.hGap,
-                                        ValueListenableBuilder(
-                                          valueListenable: effect,
-                                          builder: (BuildContext context, value,
-                                              Widget? child) {
-                                            return Container(
-                                              margin: EdgeInsets.zero,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 5),
-                                              alignment: Alignment.topLeft,
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                  color: theme.disabledColor,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                children: [
-                                                  SizedBox(
-                                                    width: size.width * 0.30,
-                                                    child: CountryCodePicker(
-                                                      padding: EdgeInsets.only(
-                                                          right: 0.w),
-                                                      textStyle: theme
-                                                          .extension<
-                                                              TextStyleThemeExtension>()!
-                                                          .bold16,
-                                                      onChanged: (code) {},
-                                                      flagWidth: 30,
-                                                      initialSelection: 'IN',
-                                                      hideSearch: true,
-                                                      showCountryOnly: false,
-                                                      alignLeft: false,
-                                                      showDropDownButton: true,
-                                                      dialogBackgroundColor:
-                                                          Colors.black,
-                                                      dialogTextStyle:
-                                                          const TextStyle(
-                                                        color: Colors.white,
-                                                      ),
-                                                      closeIcon: const Icon(
-                                                        Icons.close,
-                                                        color: Colors.white,
-                                                      ),
-                                                      barrierColor: Colors.black
-                                                          .withOpacity(0.20),
-                                                      boxDecoration:
-                                                          BoxDecoration(
-                                                        boxShadow: const [
-                                                          BoxShadow(
-                                                              color:
-                                                                  Colors.black)
-                                                        ],
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(12),
-                                                      ),
-                                                      dialogSize: Size(
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .width *
-                                                            0.4,
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .height *
-                                                            0.4,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  // Vertical Divider
-                                                  Container(
-                                                    height: 20.h,
-                                                    width: 1.w,
-                                                    color: theme
-                                                        .dividerTheme.color,
-                                                  ),
-                                                  // Mobile Number TextField
-                                                  Expanded(
-                                                    child: TextField(
-                                                      onChanged: (number) {
-                                                        // Validate phone number
-                                                        if (number.length ==
-                                                            10) {
-                                                          effect.value =
-                                                              1; // Valid number
-                                                        } else {
-                                                          effect.value =
-                                                              0; // Invalid or incomplete number
-                                                        }
-                                                      },
-                                                      decoration:
-                                                          const InputDecoration(
-                                                        filled: true,
-                                                        fillColor:
-                                                            Colors.transparent,
-                                                        border: InputBorder
-                                                            .none, // No border here
-                                                        focusedBorder:
-                                                            InputBorder.none,
-                                                        enabledBorder:
-                                                            InputBorder.none,
-                                                        errorBorder:
-                                                            InputBorder.none,
-                                                        hintText:
-                                                            "Phone Number",
-                                                      ),
-                                                      cursorColor: Colors.black,
-                                                      style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 17,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        letterSpacing: 4,
-                                                      ),
-                                                      inputFormatters: [
-                                                        LengthLimitingTextInputFormatter(
-                                                            10),
-                                                        FilteringTextInputFormatter
-                                                            .digitsOnly,
-                                                      ],
-                                                      keyboardType:
-                                                          TextInputType.phone,
-                                                      controller:
-                                                          _phoneController,
-                                                    ),
-                                                  ),
-                                                  if (effect.value == 1)
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        _sendOtp(context);
-                                                      },
-                                                      child: TextWidget(
-                                                        textContent: "Send OTP",
-                                                        tStyle: themeData
-                                                            .extension<
-                                                                TextStyleThemeExtension>()!
-                                                            .semiBold12!
-                                                            .copyWith(
-                                                                color: const Color(
-                                                                    0xff8C5E26),
-                                                                decoration:
-                                                                    TextDecoration
-                                                                        .underline,
-                                                                decorationColor:
-                                                                    const Color(
-                                                                        0xff8C5E26)),
-                                                      ),
-                                                    ),
-
-                                                  // Bloc Listener to listen for state changes (Success/Error)
-                                                  BlocListener<PhOtpSentBloc,
-                                                      PhOtpSentState>(
-                                                    listener: (context, state) {
-                                                      if (state
-                                                          is PhOtpSentSuccessState) {
-                                                        _showDialog(
-                                                            context,
-                                                            _phoneController
-                                                                .text);
-                                                      } else if (state
-                                                          is PhOtpSentErrorState) {
-                                                        _showDialog(
-                                                            context,
-                                                            _phoneController
-                                                                .text);
-                                                      }
-                                                    },
-                                                    child: Container(),
-                                                  ),
-
-                                                  5.wGap
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                        5.hGap,
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            GestureDetector(
-                                              onTap: () {
-                                                _phoneController.clear();
-                                              },
-                                              child: TextWidget(
-                                                textContent: 'Change Number',
-                                                tStyle: themeData
-                                                    .extension<
-                                                        TextStyleThemeExtension>()!
-                                                    .semiBold12!
-                                                    .copyWith(
-                                                        color: const Color(
-                                                            0xff8C5E26),
-                                                        decoration:
-                                                            TextDecoration
-                                                                .underline,
-                                                        decorationColor:
-                                                            const Color(
-                                                                0xff8C5E26)),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        const Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: TextWidget(
-                                            textContent: 'Email id',
-                                            tStyle: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                        ),
-                                        10.hGap,
-                                        ValueListenableBuilder<int>(
-                                          valueListenable: effect1,
-                                          builder: (BuildContext context, value,
-                                              Widget? child) {
-                                            return Container(
-                                              margin: EdgeInsets.zero,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 5),
-                                              alignment: Alignment.topLeft,
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                  color: theme.disabledColor,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                children: [
-                                                  Expanded(
-                                                    child: TextField(
-                                                      onChanged: (email) {
-                                                        // Validate email
-                                                        if (textFieldValidators
-                                                                .validateEmail(
-                                                                    email) ==
-                                                            null) {
-                                                          effect1.value =
-                                                              1; // Valid email
-                                                        } else {
-                                                          effect1.value =
-                                                              0; // Invalid email
-                                                        }
-                                                      },
-                                                      decoration:
-                                                          const InputDecoration(
-                                                        filled: true,
-                                                        fillColor:
-                                                            Colors.transparent,
-                                                        border: InputBorder
-                                                            .none, // No border here
-                                                        focusedBorder:
-                                                            InputBorder.none,
-                                                        enabledBorder:
-                                                            InputBorder.none,
-                                                        errorBorder:
-                                                            InputBorder.none,
-                                                        hintText: "Email ID",
-                                                      ),
-                                                      cursorColor: Colors.black,
-                                                      style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                        letterSpacing: 1,
-                                                      ),
-                                                      focusNode: emailFocus,
-                                                      controller:
-                                                          _emailController,
-                                                    ),
-                                                  ),
-                                                  if (effect1.value == 1)
-                                                    GestureDetector(
-                                                      onTap: () {},
-                                                      child: TextWidget(
-                                                        textContent: 'Verify',
-                                                        tStyle: themeData
-                                                            .extension<
-                                                                TextStyleThemeExtension>()!
-                                                            .semiBold12!
-                                                            .copyWith(
-                                                                color: const Color(
-                                                                    0xff8C5E26),
-                                                                decoration:
-                                                                    TextDecoration
-                                                                        .underline,
-                                                                decorationColor:
-                                                                    const Color(
-                                                                        0xff8C5E26)),
-                                                      ),
-                                                    ),
-
-                                                  // Container(
-                                                  //   decoration:
-                                                  //       const BoxDecoration(
-                                                  //     border: Border(
-                                                  //       bottom: BorderSide(
-                                                  //         color:
-                                                  //             Color(0xff8C5E26),
-                                                  //         width: 2.0,
-                                                  //       ),
-                                                  //     ),
-                                                  //   ),
-                                                  //   child: TextButton(
-                                                  //     onPressed: () {
-                                                  //       // Handle verify button click
-                                                  //       print(
-                                                  //           "Verifying email: ${_emailController.text}");
-                                                  //     },
-                                                  //     child: const Text(
-                                                  //       "Verify",
-                                                  //       style: TextStyle(
-                                                  //         color:
-                                                  //             Color(0xff8C5E26),
-                                                  //         fontSize: 16,
-                                                  //         fontWeight:
-                                                  //             FontWeight.w600,
-                                                  //       ),
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
-                                                  const SizedBox(width: 5),
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                        130.hGap,
-                                        CommonElevatedButton(
-                                          onPressed: () {
-                                            _handleUpdateProfile(context);
-                                          },
-                                          label: 'Submit',
-                                        ),
-                                        20.hGap,
-                                      ],
-                                    ),
-                                  );
-                                } else if (state is UserProfileErrorState) {
-                                  return Center(
-                                      child: Text('Error: ${state.message}'));
-                                } else {
-                                  return Center(
-                                      child: Text('No data available.'));
-                                }
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            )));
   }
 }

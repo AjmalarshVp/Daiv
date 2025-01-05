@@ -15,12 +15,12 @@ class RaisedIssueListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextStyleThemeExtension textStyleExtension =
-    Theme.of(context).extension<TextStyleThemeExtension>()!;
+        Theme.of(context).extension<TextStyleThemeExtension>()!;
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
-    return BlocBuilder<ReporAnIssueBloc, ReportAnIssueState>(
+    return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       builder: (context, state) {
         if (state is ReportAnIssueLoadingState) {
           return const Center(child: Text("Loading..."));
@@ -35,7 +35,8 @@ class RaisedIssueListWidget extends StatelessWidget {
 
               return DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: theme.extension<CustomCardTheme>()!
+                  gradient: theme
+                      .extension<CustomCardTheme>()!
                       .outLineDisableBorderGradient,
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -43,7 +44,8 @@ class RaisedIssueListWidget extends StatelessWidget {
                   height: 121.h,
                   width: MediaQuery.sizeOf(context).width,
                   margin: const EdgeInsets.all(1),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.white,
@@ -55,7 +57,6 @@ class RaisedIssueListWidget extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-
                             TextWidget(
                               maxLines: 1,
                               overFlow: TextOverflow.ellipsis,
@@ -64,11 +65,12 @@ class RaisedIssueListWidget extends StatelessWidget {
                                 color: Colors.black,
                               ),
                             ),
-
                             TextWidget(
                               maxLines: 1,
                               overFlow: TextOverflow.ellipsis,
-                              textContent: (issue.createdAt ?? 'Unknown Location').toString(),
+                              textContent:
+                                  (issue.createdAt ?? 'Unknown Location')
+                                      .toString(),
                               tStyle: style.medium13!.copyWith(
                                 color: const Color(0xff67687C),
                               ),
@@ -76,14 +78,12 @@ class RaisedIssueListWidget extends StatelessWidget {
                             TextWidget(
                               maxLines: 1,
                               overFlow: TextOverflow.ellipsis,
-                              textContent: (issue.updatedAt ?? 'Open').toString(),
+                              textContent:
+                                  (issue.updatedAt ?? 'Open').toString(),
                               tStyle: style.medium11!.copyWith(
                                 color: const Color(0xff8D8E9F),
                               ),
                             ),
-
-
-
                             Row(
                               children: [
                                 CustomSvgIcons(
@@ -105,7 +105,6 @@ class RaisedIssueListWidget extends StatelessWidget {
                           ],
                         ),
                       ),
-
                     ],
                   ),
                 ),
@@ -113,7 +112,7 @@ class RaisedIssueListWidget extends StatelessWidget {
             },
           );
         } else if (state is ReportAnIssueErrorState) {
-          return Center(child: Text(state.message));
+          return Center(child: Text(state.error));
         } else {
           return const Center(child: Text('No Raised Issues available.'));
         }

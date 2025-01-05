@@ -27,9 +27,9 @@ class DeleteReasonListWidget extends StatelessWidget {
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return BlocBuilder<DeleteReasonBloc, DeleteReasonState>(
+    return BlocBuilder<DeleteBloc, DeleteState>(
       builder: (context, state) {
-        if (state is DeleteReasonLoadingState) {
+        if (state is DeleteLoadingState) {
           return const Center(child: Text("Loading..."));
         } else if (state is DeleteReasonLoadedState) {
           final reasons = state.reasons;
@@ -58,7 +58,7 @@ class DeleteReasonListWidget extends StatelessWidget {
               );
             },
           );
-        } else if (state is DeleteReasonErrorState) {
+        } else if (state is DeleteErrorState) {
           return Center(child: Text(state.message));
         } else {
           return const Center(child: Text('No reasons available.'));
