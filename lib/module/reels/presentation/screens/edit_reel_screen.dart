@@ -92,15 +92,54 @@ class _EditReelScreenState extends State<EditReelScreen> {
               CustomProgressDialog.show(context, "Uploading...");
             }
             if (state is ReelAdded) {
-              CustomSnackBar(context: context, message: "Uploaded Successfully!.")
-                  .showSuccess();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  backgroundColor: Colors.white,
+                  content: Container(
+                    height: 70,
+                    padding: const EdgeInsets.all(10),
+                    color: Colors.white,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomSvgIcons(
+                          width: 24.0,
+                          height: 24.0,
+                          icon: SvgIcons.checkicon,
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Uploaded Successfully!',
+                          style: TextStyle(
+                            fontSize: 20.0,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+
+              // Trigger additional actions
               BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
                   .add(GetMyReels(isMyProfile: true));
+
+              // Navigate back by popping multiple routes
               context.pop();
               context.pop();
               context.pop();
               context.pop();
             }
+
             if (state is Error) {
               CustomProgressDialog.dismiss(context);
               context.pop();
@@ -206,7 +245,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 dragPosition += details.delta; // Move DragTarget
               });
             },
-            child: Row(
+            child: const Row(
               children: [
                 // ClipRRect(
                 //   borderRadius: BorderRadius.circular(8),

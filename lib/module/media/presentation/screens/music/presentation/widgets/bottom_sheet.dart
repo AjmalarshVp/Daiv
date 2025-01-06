@@ -40,9 +40,6 @@ void showOptions({
               title:
                   const Text(
                     'Add to Queue',
-                    style: TextStyle(
-                      fontSize: 20.0, // Sets the font size to 20px
-                    ),
                   ),
               onTap: () {
                 Navigator.pop(context);
@@ -66,7 +63,7 @@ void showOptions({
                           const Text(
                             'Added to Queue',
                             style: TextStyle(
-                              fontSize: 20.0,
+                              fontSize: 16.0,
                               color: Colors.black,
                             ),
                           ),

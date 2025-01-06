@@ -16,6 +16,10 @@ class GetFavBooks extends FavEvent {
   GetFavBooks();
 }
 
+class GetFavTemples extends FavEvent {
+  GetFavTemples();
+}
+
 class LikeUnLikeMusics extends FavEvent {
   final int id;
   LikeUnLikeMusics({required this.id});

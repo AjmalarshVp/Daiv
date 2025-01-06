@@ -4,8 +4,13 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
+
+import '../../../../../utils/common_widgets/custom_bottom_sheet.dart';
+import '../../../../../utils/common_widgets/custom_button.dart';
+
 
 class ReelsPlayer extends StatefulWidget {
   const ReelsPlayer(
@@ -188,10 +193,64 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                         ),
                       ),
                       20.hGap,
-                      const Icon(
-                        Icons.more_vert,
-                        color: Colors.white,
-                        size: 32,
+                      GestureDetector(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (ctx) => CustomBottomSheetContent(
+                              outerPadding: EdgeInsets.zero,
+                              widget: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 50,
+                                    height: 5,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                  30.hGap,
+                                  GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              5.wGap,
+                                              const Text('Unfollowed', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest')),
+                                            ],
+                                          ),
+                                          16.hGap,
+                                          Row(
+                                            children: [
+                                              5.wGap,
+                                              const Text('Not interested', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest'),),
+                                            ],
+                                          ),
+                                          16.hGap,
+                                          Row(
+                                            children: [
+                                              5.wGap,
+                                              const Text('Report',style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest'),),
+                                            ],
+                                          ),
+                                        ],
+                                      )
+
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                        child: const Icon(
+                          Icons.more_horiz,
+                          size: 28,
+                          color: Colors.white,
+                        ),
                       ),
                       20.hGap,
                     ],

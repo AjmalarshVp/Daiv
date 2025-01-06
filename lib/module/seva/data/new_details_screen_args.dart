@@ -7,7 +7,7 @@ class NewDetailsScreenArgs {
   final String itemId;
   final double totalAmount;
   final DateTime selectedDate;
-  final List<Seva> selectedSevas;
+  final List<Seva>? selectedSevas;
 
   NewDetailsScreenArgs({
     required this.temple,
@@ -15,6 +15,6 @@ class NewDetailsScreenArgs {
     required this.itemId,
     required this.totalAmount,
     required this.selectedDate,
-    required this.selectedSevas,
+    this.selectedSevas,
   });
 }

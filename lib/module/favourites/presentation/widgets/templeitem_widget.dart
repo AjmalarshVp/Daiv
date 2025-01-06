@@ -1,19 +1,18 @@
+import 'package:daiv/module/favourites/data/temple_model.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/routes_name.dart';
-import '../../data/temple_model.dart';
-// import 'gradientborder_widget.dart';
-
 class TempleItemWidget extends StatefulWidget {
-  final List<TempleItem> templeItem;
+  final List<FavTemple> templeItem;
 
   const TempleItemWidget({
-    Key? key,
+    super.key,
     required this.templeItem,
-  }) : super(key: key);
+  });
 
   @override
   State<TempleItemWidget> createState() => _TempleItemWidgetState();
@@ -40,8 +39,11 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
               ),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.templeShowmore);
-                  },
+                  context.push(
+                    Routes.templeShowMore,
+                    extra: widget.templeItem,
+                  );
+                },
                 child: Container(
                   padding: const EdgeInsets.all(4.0),
                   child: const Text(
@@ -61,7 +63,7 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        16.hGap,
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -69,7 +71,7 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
               return Padding(
                 padding: const EdgeInsets.only(right: 16.0),
                 child: CustomPaint(
-                // painter: GradientBorderPainter(),
+                  painter: GradientBorderPainter(),
                   child: Container(
                     width: 282,
                     height: 298,
@@ -87,8 +89,8 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
                             children: [
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
-                                child: Image.asset(
-                                  templeItem.imageUrl,
+                                child: Image.network(
+                                  templeItem.templeThumbnail,
                                   width: double.infinity,
                                   height: 190,
                                   fit: BoxFit.cover,
@@ -118,30 +120,28 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                          Text(
-                            templeItem.deityName,
-                            style: const TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12,
-                              color: Color(0xff020101),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-
+                              Text(
+                                templeItem.mainDeityName,
+                                style: const TextStyle(
+                                  fontFamily: 'Manrope',
+                                  fontSize: 12,
+                                  color: Color(0xff020101),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
                               const Icon(
                                 Icons.star,
                                 color: Color(0xffFFAD0D),
                                 size: 16,
                               ),
                               const SizedBox(width: 4),
-                              Text(
-                                "${templeItem.rating} Ratings",
-                                style: const TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xff8D8E9F)
-                                ),
+                              const Text(
+                                "${4.7} Ratings",
+                                style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Color(0xff8D8E9F)),
                               ),
                             ],
                           ),
@@ -158,7 +158,8 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    templeItem.location,                                style: const TextStyle(
+                                    templeItem.city,
+                                    style: const TextStyle(
                                       fontFamily: 'Manrope',
                                       fontSize: 12,
                                       color: Color(0xff020101),

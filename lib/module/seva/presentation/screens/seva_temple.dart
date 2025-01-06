@@ -54,7 +54,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (BuildContext context) {
-        return StatefulBuilder(builder: (context, setState) {
+        return StatefulBuilder(builder: (context, st) {
           return Padding(
             padding: EdgeInsets.only(
               left: 16.0,
@@ -91,7 +91,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                   focusedDay: _selectedDate,
                   selectedDayPredicate: (day) => isSameDay(day, _selectedDate),
                   onDaySelected: (selectedDay, focusedDay) {
-                    setState(() {
+                    st(() {
                       _selectedDate = selectedDay;
                     });
                   },
@@ -118,6 +118,12 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                     Expanded(
                       child: CommonElevatedButton(
                         label: 'Done',
+                        onPressed: () {
+                          context.pop();
+                          setState(() {
+
+                          });
+                        },
                       ),
                     ),
                   ],
@@ -323,12 +329,10 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    templeWithSevas!.sevas.first.itemName ??
-                                        '',
+                                    templeWithSevas!.sevas.first.itemName ?? '',
                                     style: style.bold14,
                                   ),
                                   5.hGap,
@@ -380,8 +384,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                         onTap: () => _addSevas(
                                           templeWithSevas!.sevas.first,
                                         ),
-                                        child:
-                                            const GradientBorderContainer(
+                                        child: const GradientBorderContainer(
                                           width: 117,
                                           height: 32,
                                           padding: EdgeInsets.all(8),
@@ -450,8 +453,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       '${templeWithSevas!.sevas[idx + 1].itemName}',
@@ -459,8 +461,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                     ),
                                     5.hGap,
                                     ClipRRect(
-                                      borderRadius:
-                                          BorderRadius.circular(12),
+                                      borderRadius: BorderRadius.circular(12),
                                       child: Image.network(
                                         '${templeWithSevas!.sevas[idx + 1].thumbnailUrl}',
                                         width: 60,
@@ -479,8 +480,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                           TextSpan(
                                             text:
                                                 '${templeWithSevas!.sevas[idx + 1].description}',
-                                            style:
-                                                style.regular12?.copyWith(
+                                            style: style.regular12?.copyWith(
                                               fontSize: 12,
                                             ),
                                           ),
@@ -506,8 +506,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                           onTap: () => _addSevas(
                                             templeWithSevas!.sevas[idx + 1],
                                           ),
-                                          child:
-                                              const GradientBorderContainer(
+                                          child: const GradientBorderContainer(
                                             width: 117,
                                             height: 32,
                                             padding: EdgeInsets.all(8),

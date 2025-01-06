@@ -101,7 +101,7 @@ final  List<String> petalTexts = [
             for (var action in state.data) {
               petalTexts.add(action.name);
             }
-            setState(() {}); // Update UI after list is populated
+            setState(() {});
           }
         }
       }},

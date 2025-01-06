@@ -69,11 +69,15 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
             child: Image.asset(AssetsPath.user),
           ),
           action: [
-            CustomSvgIcons(icon: SvgIcons.searchIcon),
+            CustomSvgIcons(
+              icon: SvgIcons.searchIcon,
+              onTap: () => context.push(Routes.globalSearchScreen),
+            ),
             15.wGap,
             CustomSvgIcons(
               icon: SvgIcons.favIcon,
               color: const Color(0xff67687c),
+              onTap: () => context.push(Routes.savedItemsScreen),
             ),
             15.wGap,
             const CartIcon(),
@@ -143,6 +147,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                     final BannerModel banner =
                                         state.data.banners[index];
                                     updateDot(index);
+
                                     return GestureDetector(
                                       onTap: () {
                                         if (state.data.banners[index]

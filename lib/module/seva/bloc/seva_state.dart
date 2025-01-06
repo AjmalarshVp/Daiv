@@ -88,3 +88,11 @@ final class ErrorLoadingDonationState extends SevaState{
 
   ErrorLoadingDonationState(this.error);
 }
+
+final class SevaOrderSuccessState extends SevaState{}
+
+final class SevaOrderErrorState extends SevaState{
+  final String error;
+
+  SevaOrderErrorState(this.error);
+}

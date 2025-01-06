@@ -52,10 +52,14 @@ class ApiEndPoints {
   static const postSaveReportAnIssue = "user/profiles/user-help";
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
+
   static String getCategoryVideos(String id) => "video/$id/category";
+
   static String getGameByID(String id) => "memory/match/level/$id";
+
   static String postGameCompleted(String id) => "memory/match/$id/complete";
   static String getMemoryGameLevel = "memory/match/all/level";
+
   static String deleteReels(int id) => "reels/delete/$id";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
@@ -78,6 +82,7 @@ class ApiEndPoints {
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
   static const eCommProductDetails = "e-commerce/products/details";
   static const eCommCategories = "e-commerce/product/categories";
+
   static String eCommSubCategories(int categoryId) =>
       'e-commerce/product/category/$categoryId/sub-categories';
 
@@ -91,6 +96,7 @@ class ApiEndPoints {
       'e-commerce/products/$productId/feedbacks';
   static const getTryLuck = "try/lock/all";
   static const postLuck = "try/lock/award";
+
   static String getCommunityPosts(String templeId) =>
       "community/post/$templeId/all";
   static const addBookFavorite = "books/favorite/create";
@@ -105,10 +111,14 @@ class ApiEndPoints {
   static const eCommerceBanner = '/e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+  static const searchVideo = 'video/search';
+  static const searchMusic = 'song/search';
 
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';
   static const getFavBook = 'books/favourites/all';
+  static const getFavTemple = 'temple/favourite';
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
+  static const orderSeva = 'temple/user/order/seva';
 }

@@ -10,6 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import 'arguments/add_reel_screen_args.dart';
+
 class ReelsLandingPage extends StatefulWidget {
   const ReelsLandingPage({super.key});
 
@@ -46,8 +48,10 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 if (playerController.value.isPlaying) {
                   playerController.pause();
                 }
-                context.push(Routes.profileLandingPage);
-              },
+                context.push(
+                  Routes.addReelScreen,
+                  extra: AddReelScreenArgs(reelBlocCtx: context),
+                );              },
               child: const Icon(
                 Icons.camera_alt_outlined,
                 color: Colors.white,

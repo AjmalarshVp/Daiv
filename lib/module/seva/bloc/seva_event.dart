@@ -41,7 +41,7 @@ final class GetSevaByTempleEvent extends SevaEvent {
   GetSevaByTempleEvent({required this.templeId, required this.item});
 }
 
-final class GetAllPrasadhamEvent extends SevaEvent{
+final class GetAllPrasadhamEvent extends SevaEvent {
   final String itemType;
 
   GetAllPrasadhamEvent(this.itemType);
@@ -54,8 +54,30 @@ final class GetPrasadhamByTempleEvent extends SevaEvent {
   GetPrasadhamByTempleEvent({required this.templeId, required this.item});
 }
 
-final class GetAllDonationsEvent extends SevaEvent{
+final class GetAllDonationsEvent extends SevaEvent {
   final String itemType;
 
   GetAllDonationsEvent(this.itemType);
+}
+
+final class OrderSevaEvent extends SevaEvent {
+  final String sevaId;
+  final List<CheckOutAddressModel> participants;
+  final String name;
+  final String addressLine1;
+  final String country;
+  final String sevaDate;
+  final String countryCode;
+  final String phoneNumber;
+
+  OrderSevaEvent({
+    required this.sevaId,
+    required this.participants,
+    required this.name,
+    required this.addressLine1,
+    required this.country,
+    required this.sevaDate,
+    required this.countryCode,
+    required this.phoneNumber,
+  });
 }

@@ -1,15 +1,30 @@
+import 'package:daiv/module/favourites/data/video_model.dart';
+import 'package:daiv/module/global_search/data/searc_video_model.dart';
+import 'package:daiv/module/global_search/data/search_book_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/search_music_model.dart';
+import '../../domain/isearch_repository.dart';
+
 part 'search_event.dart';
+
 part 'search_state.dart';
 
 class SearchBloc extends Bloc<SearchEvent, SearchState> {
+  final ISearchRepository searchRepository;
+
+  List<SearchVideoModel>? videoList = [];
+  List<BookSearch>? bookList = [];
+  List<SearchMusicModel>? musicList = [];
   String filterIndex = '';
-  SearchBloc() : super(SearchInitial()) {
+
+  SearchBloc(this.searchRepository) : super(SearchInitial()) {
     on<SetFilterEvent>(_setFilterEvent);
     on<RemoveFilterEvent>(_removeFilterEvent);
+    on<SearchDataEvent>(getSearch);
   }
+
   _setFilterEvent(SetFilterEvent event, Emitter<SearchState> emit) {
     filterIndex = event.id;
     emit(SetFilterState(id: filterIndex));
@@ -18,5 +33,60 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   _removeFilterEvent(RemoveFilterEvent event, Emitter<SearchState> emit) {
     filterIndex = '';
     emit(RemoveFilterState());
+  }
+
+  Future<void> getSearch(SearchDataEvent event, emit) async {
+    videoList?.clear();
+
+    try {
+      final results = await Future.wait([
+        _fetchVideo(event.searchText),
+        _fetchBook(event.searchText),
+        _fetchMusic(event.searchText)
+      ]);
+
+      videoList = results[0] as List<SearchVideoModel>?;
+      bookList = results[1] as List<BookSearch>?;
+      musicList = results[2] as List<SearchMusicModel>?;
+
+      if (videoList != null && videoList!.isNotEmpty) {
+        emit(BookListState(book: bookList! ?? []));
+      }
+      if (bookList != null && bookList!.isNotEmpty) {
+        emit((video: videoList! ?? []));
+      }
+      if (musicList != null && musicList!.isNotEmpty) {
+        emit(MusicListState(music: musicList! ?? []));
+      }
+    } catch (e) {
+      print('An unexpected error occurred: $e');
+    }
+  }
+
+  Future<List<SearchVideoModel>?> _fetchVideo(String searchText) async {
+    try {
+      return await searchRepository.getVideo(searchText);
+    } catch (e) {
+      print('Error fetching videos: $e');
+      return null;
+    }
+  }
+
+  Future<List<BookSearch>?> _fetchBook(String searchText) async {
+    try {
+      return await searchRepository.getBook(searchText);
+    } catch (e) {
+      print('Error fetching videos: $e');
+      return null;
+    }
+  }
+
+  Future<List<SearchMusicModel>?> _fetchMusic(String searchText) async {
+    try {
+      return await searchRepository.getMusic(searchText);
+    } catch (e) {
+      print('Error fetching videos: $e');
+      return null;
+    }
   }
 }

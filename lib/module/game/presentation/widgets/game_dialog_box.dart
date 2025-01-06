@@ -21,7 +21,7 @@ class GameDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 379.h,
             width: 250.w,
             child: Column(
               children: [
@@ -59,6 +59,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Read Astro',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: buttonName ?? 'Read Astro',
+                    ),
+                  ),
                   onPressed: onTap,
                 ),
               ],
@@ -102,14 +111,19 @@ class GameDialogBox {
                         color: Colors.white,
                       ),
                 ),
-                TextWidget(
-                  textContent: 'Try Again!!',
-                  tStyle: theme
-                      .extension<TextStyleThemeExtension>()!
-                      .regular14!
-                      .copyWith(
-                        color: Colors.white,
-                      ),
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: TextWidget(
+                    textContent: 'Try Again!!',
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .regular14!
+                        .copyWith(
+                          color: Colors.white,
+                        ),
+                  ),
                 ),
                 const Spacer(),
                 TextWidget(
@@ -126,6 +140,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: 'Read Astro',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: 'Read Astro',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -192,6 +215,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: 'Play Games',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -262,6 +294,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Play Games',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: buttonName ?? 'Play Games',
+                    ),
+                  ),
                   onPressed: onTap,
                 ),
               ],

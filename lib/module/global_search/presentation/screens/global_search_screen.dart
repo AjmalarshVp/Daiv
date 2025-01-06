@@ -1,5 +1,8 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/global_search/data/searc_video_model.dart';
+import 'package:daiv/module/global_search/domain/isearch_repository.dart';
+import 'package:daiv/module/global_search/domain/search_repository.dart';
 import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
 import 'package:daiv/module/global_search/presentation/widgets/community_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
@@ -25,7 +28,7 @@ class GlobalSearchScreen extends StatefulWidget {
 
 class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   final TextEditingController _editingController = TextEditingController();
-  final SearchBloc _bloc = SearchBloc();
+  final SearchBloc _bloc = SearchBloc(SearchRepository());
 
   final List<Map<String, String>> categories = [
     {'icon': SvgIcons.songIcon, 'name': 'Music'},
@@ -39,6 +42,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     {'icon': SvgIcons.prasadamIcon, 'name': 'Prasadam'},
     {'icon': SvgIcons.donationIcon, 'name': 'Donation'},
   ];
+  List<SearchVideoModel> videosDAta = [];
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +72,10 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             child: TextField(
               onChanged: (text) {
                 //
+              },
+              onSubmitted: (val) {
+                print(".......$val");
+                _bloc.add(SearchDataEvent(searchText: val));
               },
               controller: _editingController,
               style: theme
@@ -112,83 +120,113 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         child: SafeArea(
           child: BlocProvider(
             create: (context) => _bloc,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    32.hGap,
-                    BlocBuilder<SearchBloc, SearchState>(
-                      buildWhen: (pre, cur) {
-                        return (cur is SetFilterState ||
-                            cur is RemoveFilterState);
-                      },
-                      builder: (context, state) {
-                        if (state is SetFilterState) {
-                          return Row(
-                            children: [
-                              ElevatedButton(
-                                onPressed: () {},
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                  foregroundColor: Colors.black,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
-                                    side:
-                                        BorderSide(color: Colors.grey.shade300),
+            child: BlocListener<SearchBloc, SearchState>(
+              listener: (context, state) {
+                // if (state is VideoListState) {
+                //   videosDAta = state.video;
+                // }
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      32.hGap,
+                      BlocBuilder<SearchBloc, SearchState>(
+                        buildWhen: (pre, cur) {
+                          return (cur is SetFilterState ||
+                              cur is RemoveFilterState);
+                        },
+                        builder: (context, state) {
+                          if (state is SetFilterState) {
+                            return Row(
+                              children: [
+                                ElevatedButton(
+                                  onPressed: () {},
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                    foregroundColor: Colors.black,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8.0),
+                                      side: BorderSide(
+                                          color: Colors.grey.shade300),
+                                    ),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 17.w),
                                   ),
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 17.w),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CustomSvgIcons(
+                                        icon: categories[int.parse(state.id)]
+                                            ['icon']!,
+                                      ),
+                                      8.wGap,
+                                      Text(
+                                        categories[int.parse(state.id)]
+                                            ['name']!,
+                                        style: style.medium14!,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    CustomSvgIcons(
-                                      icon: categories[int.parse(state.id)]
-                                          ['icon']!,
-                                    ),
-                                    8.wGap,
-                                    Text(
-                                      categories[int.parse(state.id)]['name']!,
-                                      style: style.medium14!,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
+                                10.wGap,
+                                CustomSvgIcons(
+                                  onTap: () => _bloc.add(RemoveFilterEvent()),
+                                  icon: SvgIcons.cutIcon,
                                 ),
-                              ),
-                              10.wGap,
-                              CustomSvgIcons(
-                                onTap: () => _bloc.add(RemoveFilterEvent()),
-                                icon: SvgIcons.cutIcon,
-                              ),
-                            ],
+                              ],
+                            );
+                          }
+                          return FilterByCategory(
+                            categories: categories,
+                            onPressed: (int index) {
+                              _bloc.add(SetFilterEvent(id: index.toString()));
+                            },
                           );
-                        }
-                        return FilterByCategory(
-                          categories: categories,
-                          onPressed: (int index) {
-                            _bloc.add(SetFilterEvent(id: index.toString()));
-                          },
-                        );
-                      },
-                    ),
-                    24.hGap,
-                    SevaCard(),
-                    24.hGap,
-                    PurohitCard(),
-                    24.hGap,
-                    StoreCard(),
-                    24.hGap,
-                    PrasadmCard(),
-                    24.hGap,
-                    MusicCard(),
-                    24.hGap,
-                    VideoCard(),
-                    24.hGap,
-                    CommunitySearchCard(),
-                    15.hGap,
-                  ],
+                        },
+                      ),
+                      24.hGap,
+                      SevaCard(),
+                      24.hGap,
+                      PurohitCard(),
+                      24.hGap,
+                      StoreCard(),
+                      24.hGap,
+                      PrasadmCard(),
+                      24.hGap,
+                      BlocBuilder<SearchBloc, SearchState>(
+                        builder: (context, state) {
+                          if (state is MusicListState) {
+                            return state.music.isNotEmpty
+                                ? MusicCard(
+                                    musicModel: state.music,
+                                  )
+                                : const SizedBox();
+                          }
+                          return const SizedBox();
+                        },
+                      ),
+                      24.hGap,
+                      BlocBuilder<SearchBloc, SearchState>(
+                        builder: (context, state) {
+                          if (state is VideoListState) {
+                            return state.video.isNotEmpty
+                                ? VideoCard(
+                                    videoData: state.video,
+                                  )
+                                : const SizedBox();
+                          }
+                          return const SizedBox();
+                        },
+                      ),
+                      24.hGap,
+                      CommunitySearchCard(),
+                      15.hGap,
+                    ],
+                  ),
                 ),
               ),
             ),
