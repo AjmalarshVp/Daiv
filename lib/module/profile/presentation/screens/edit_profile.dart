@@ -1,10 +1,12 @@
-import 'package:camera/camera.dart';
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../config/ui_themes/theme.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
@@ -16,15 +18,12 @@ import '../../../../utils/common_widgets/custom_text_field.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/text_field_validators.dart';
 import '../../data/domain/profile_repository_impl.dart';
-import '../../data/model/ph_otp_verify_model.dart';
+import '../../data/model/user_profile_post_model.dart';
 import '../widgets/ph_otp_widget.dart';
 import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
 import 'bloc/edit_profile_event.dart';
 import 'bloc/edit_profile_state.dart';
-import '../../data/model/user_profile_post_model.dart';
-
-import 'package:image_picker/image_picker.dart';
 
 class EditProfilePage extends StatefulWidget {
   @override
@@ -72,7 +71,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> _pickImage() async {
     final XFile? pickedFile =
-    await _picker.pickImage(source: ImageSource.gallery);
+        await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
@@ -129,10 +128,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     child: Column(
                       children: [
                         Row(
-                          mainAxisAlignment:
-                          MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment:
-                          CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Stack(
                               clipBehavior: Clip.none,
@@ -143,7 +140,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   },
                                   child: ProfileImageWidget(
                                     profilepic: userImage ?? _profilePicture,
-
                                     gender: _genderController.text,
                                   ),
                                 ),
@@ -317,6 +313,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   if (effect.value == 1)
                                     BlocListener<ProfileBloc, ProfileState>(
                                       listener: (context, state) {
+                                        if (state is VerificationMailSent) {
+                                          if (state.error) {
+                                            CustomSnackBar(
+                                                    context: context,
+                                                    message: 'Email sent.')
+                                                .showSuccess();
+                                          }
+                                        }
                                         if (state is PhOtpSentLoadingState) {
                                           // Show loading indicator while OTP is being sent
                                           print("Sending OTP...");
@@ -324,32 +328,51 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             context: context,
                                             barrierDismissible: false,
                                             builder: (context) => Center(
-                                              child: CircularProgressIndicator(),
+                                              child:
+                                                  CircularProgressIndicator(),
                                             ),
                                           );
-                                        } else if (state is PhOtpSentSuccessState) {
+                                        } else if (state
+                                            is PhOtpSentSuccessState) {
                                           // OTP sent successfully, close the loading dialog
-                                          Navigator.of(context, rootNavigator: true).pop(); // Close the loading dialog
-                                          _showOtpDialog(context, _phoneController.text); // Show OTP verification dialog
+                                          Navigator.of(context,
+                                                  rootNavigator: true)
+                                              .pop(); // Close the loading dialog
+                                          _showOtpDialog(
+                                              context,
+                                              _phoneController
+                                                  .text); // Show OTP verification dialog
                                           print("OTP sent successfully.");
-                                        } else if (state is PhOtpSentErrorState) {
-                                          Navigator.of(context, rootNavigator: true).pop(); // Close the loading dialog
-                                          _showOtpDialog(context, _phoneController.text); // Show OTP dialog for user input
+                                        } else if (state
+                                            is PhOtpSentErrorState) {
+                                          Navigator.of(context,
+                                                  rootNavigator: true)
+                                              .pop(); // Close the loading dialog
+                                          _showOtpDialog(
+                                              context,
+                                              _phoneController
+                                                  .text); // Show OTP dialog for user input
                                           // Display error message
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(content: Text(state.message)),
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                                content: Text(state.message)),
                                           );
-                                          print("Error while sending OTP: ${state.message}");
+                                          print(
+                                              "Error while sending OTP: ${state.message}");
                                         }
                                       },
                                       child: GestureDetector(
                                         onTap: () {
                                           // Directly dispatch the SendOtpEvent to the Bloc
-                                          String phoneNumber = _phoneController.text;
-                                          print("Phone number on tap: $phoneNumber");
+                                          String phoneNumber =
+                                              _phoneController.text;
+                                          print(
+                                              "Phone number on tap: $phoneNumber");
 
                                           // Dispatching the event to send OTP
-                                          BlocProvider.of<ProfileBloc>(context).add(
+                                          BlocProvider.of<ProfileBloc>(context)
+                                              .add(
                                             SendOtpEvent(
                                               countryCode: '+91',
                                               phoneNumber: phoneNumber,
@@ -358,15 +381,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         },
                                         child: TextWidget(
                                           textContent: "Send OTP",
-                                          tStyle: themeData.extension<TextStyleThemeExtension>()!.semiBold12!.copyWith(
-                                            color: const Color(0xff8C5E26),
-                                            decoration: TextDecoration.underline,
-                                            decorationColor: const Color(0xff8C5E26),
-                                          ),
+                                          tStyle: themeData
+                                              .extension<
+                                                  TextStyleThemeExtension>()!
+                                              .semiBold12!
+                                              .copyWith(
+                                                color: const Color(0xff8C5E26),
+                                                decoration:
+                                                    TextDecoration.underline,
+                                                decorationColor:
+                                                    const Color(0xff8C5E26),
+                                              ),
                                         ),
                                       ),
                                     ),
-
 
                                   // BlocListener<ProfileBloc, ProfileState>(
                                   //   listener: (context, state) {
@@ -446,7 +474,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   //     ),
                                   //   ),
                                   // ),
-
                                 ],
                               ),
                             );
@@ -474,7 +501,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             ),
                           ],
                         ),
-
                         const Align(
                           alignment: Alignment.centerLeft,
                           child: TextWidget(
@@ -489,96 +515,83 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         10.hGap,
                         ValueListenableBuilder<int>(
                           valueListenable: effect1,
-                          builder: (BuildContext context, value,
-                              Widget? child) {
+                          builder:
+                              (BuildContext context, value, Widget? child) {
                             return Container(
                               margin: EdgeInsets.zero,
-                              padding:
-                              const EdgeInsets.symmetric(
-                                  vertical: 5),
+                              padding: const EdgeInsets.symmetric(vertical: 5),
                               alignment: Alignment.topLeft,
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: theme.disabledColor,
                                 ),
-                                borderRadius:
-                                BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Expanded(
                                     child: TextField(
                                       onChanged: (email) {
                                         // Validate email
                                         if (textFieldValidators
-                                            .validateEmail(
-                                            email) ==
+                                                .validateEmail(email) ==
                                             null) {
-                                          effect1.value =
-                                          1; // Valid email
+                                          effect1.value = 1; // Valid email
                                         } else {
-                                          effect1.value =
-                                          0; // Invalid email
+                                          effect1.value = 0; // Invalid email
                                         }
                                       },
-                                      decoration:
-                                      const InputDecoration(
+                                      decoration: const InputDecoration(
                                         filled: true,
-                                        fillColor:
-                                        Colors.transparent,
-                                        border: InputBorder
-                                            .none, // No border here
-                                        focusedBorder:
-                                        InputBorder.none,
-                                        enabledBorder:
-                                        InputBorder.none,
-                                        errorBorder:
-                                        InputBorder.none,
+                                        fillColor: Colors.transparent,
+                                        border:
+                                            InputBorder.none, // No border here
+                                        focusedBorder: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        errorBorder: InputBorder.none,
                                         hintText: "Email ID",
                                       ),
                                       cursorColor: Colors.black,
                                       style: const TextStyle(
                                         color: Colors.black,
                                         fontSize: 16,
-                                        fontWeight:
-                                        FontWeight.w700,
+                                        fontWeight: FontWeight.w700,
                                         letterSpacing: 1,
                                       ),
                                       focusNode: emailFocus,
-                                      controller:
-                                      _emailController,
+                                      controller: _emailController,
                                     ),
                                   ),
                                   if (effect1.value == 1)
                                     GestureDetector(
-                                      onTap: () {},
+                                      onTap: () {
+                                        BlocProvider.of<ProfileBloc>(context)
+                                            .add(
+                                          VerifyEmailEvent(),
+                                        );
+                                      },
                                       child: TextWidget(
                                         textContent: 'Verify',
                                         tStyle: themeData
                                             .extension<
-                                            TextStyleThemeExtension>()!
+                                                TextStyleThemeExtension>()!
                                             .semiBold12!
                                             .copyWith(
-                                            color: const Color(
-                                                0xff8C5E26),
-                                            decoration:
-                                            TextDecoration
-                                                .underline,
-                                            decorationColor:
-                                            const Color(
-                                                0xff8C5E26)),
+                                                color: const Color(0xff8C5E26),
+                                                decoration:
+                                                    TextDecoration.underline,
+                                                decorationColor:
+                                                    const Color(0xff8C5E26)),
                                       ),
                                     ),
-
-
                                   const SizedBox(width: 5),
                                 ],
                               ),
                             );
                           },
-                        ), 150.hGap,
+                        ),
+                        150.hGap,
                         CommonElevatedButton(
                           onPressed: () async {
                             if (_formKey.currentState?.validate() ?? false) {
@@ -589,8 +602,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 bio: _bioController.text,
                                 address: _addressController.text,
                                 countryCode: '+91',
-                                profilePicture:
-                                userImage ?? '',
+                                profilePicture: userImage ?? '',
                               );
 
                               final profileRepository = ProfileRepository();
@@ -621,7 +633,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           label: 'Submit',
                         ),
                         SizedBox(height: 20),
-
                       ],
                     ),
                   ),
@@ -704,11 +715,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 children: [
                   FocusScope(
                     child: VerifyOtpWidget(
-                      phoneNumber:
-                          phoneNumber,
+                      phoneNumber: phoneNumber,
                       countryCode: "+91",
-                      remainingTime:
-                          remainingTimeNotifier,
+                      remainingTime: remainingTimeNotifier,
                     ),
                   ),
                 ],

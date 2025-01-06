@@ -4,9 +4,11 @@ import '../model/user_profile_get_model.dart';
 import '../model/user_profile_post_model.dart';
 
 abstract class IProfileRepository {
-  Future<PhOtpSent> sendOtp({required String countryCode, required String phoneNumber});
+  Future<PhOtpSent> sendOtp(
+      {required String countryCode, required String phoneNumber});
 
   Future<void> verifyPhone(PhoneVerificationRequest request);
+  Future<bool> verifyEmail();
 
   Future<UserProfileGetModel> fetchUserProfile();
 
