@@ -58,7 +58,7 @@ class TempleExploreWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 0),
                     child: Text(
-                      "Shri Ram Mandir",
+                      "Shri Ram Mandir ",
                       style: Theme.of(context)
                           .extension<TextStyleThemeExtension>()
                           ?.bold14!,

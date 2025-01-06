@@ -112,6 +112,7 @@ class Routes {
   static const bookShowMore = '/bookShowMore';
   static const musicShowMore = '/musicShowMore';
   static const videoShowMore = '/videoShowMore';
+  static const templeShowmore = '/templeShowmore';
   static const templeShowMore = '/templeShowMore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
@@ -122,4 +123,6 @@ class Routes {
   static const savedItemsScreen = '/savedItemsScreen';
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
   static const donationTempleScreen = '/donationTempleScreen';
+
+
 }
