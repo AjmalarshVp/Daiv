@@ -1,8 +1,4 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
-import 'package:daiv/module/pujari_screen/presentation/widgets/calender_field_widget.dart';
-import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
@@ -16,17 +12,12 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../../data/explore_temple.dart';
-import '../../data/temple_details.dart';
-import '../widgets/book_seva_widget.dart';
-import '../widgets/donation_items_widget.dart';
 import '../widgets/temple_details_widget.dart';
 import '../widgets/temple_widgets.dart';
 
@@ -41,6 +32,7 @@ class SevaTempleScreen extends StatefulWidget {
 
 class _SevaTempleScreenState extends State<SevaTempleScreen> {
   TempleWithSevasModel? templeWithSevas;
+  Seva? seva;
   DateTime _selectedDate = DateTime.now();
 
   List<Seva> selectedSevaList = [];
@@ -120,9 +112,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                         label: 'Done',
                         onPressed: () {
                           context.pop();
-                          setState(() {
-
-                          });
+                          setState(() {});
                         },
                       ),
                     ),
@@ -294,6 +284,12 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
         listener: (context, state) {
           if (state is TempleSevaDataLoadedState) {
             templeWithSevas = state.templeData;
+            for (var i in templeWithSevas?.sevas ?? <Seva>[]) {
+              if (i.itemId.toString() == widget.sevaArgs.itemId) {
+                seva = i;
+                break;
+              }
+            }
           }
         },
         builder: (context, state) {
@@ -320,131 +316,8 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                         ),
                         const SizedBox(height: 5),
                         if (templeWithSevas!.sevas.isNotEmpty)
-                          Card(
-                            elevation: 3,
-                            margin: const EdgeInsets.all(8),
-                            color: Colors.white,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    templeWithSevas!.sevas.first.itemName ?? '',
-                                    style: style.bold14,
-                                  ),
-                                  5.hGap,
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: Image.network(
-                                      templeWithSevas!
-                                              .sevas.first.thumbnailUrl ??
-                                          '',
-                                      width: 60,
-                                      height: 60,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  5.hGap,
-                                  Text.rich(
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                    TextSpan(
-                                      text: 'Description: ',
-                                      style: style.bold12,
-                                      children: [
-                                        TextSpan(
-                                          text: templeWithSevas!
-                                              .sevas.first.description,
-                                          style: style.regular12?.copyWith(
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  10.hGap,
-                                  Text('Resource Provided:',
-                                      style: style.bold14),
-                                  Text(
-                                    '${templeWithSevas?.sevas.first.itemName} will be provided',
-                                  ),
-                                  10.hGap,
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        '₹${templeWithSevas?.sevas.first.price}',
-                                        style: style.bold16,
-                                      ),
-                                      GestureDetector(
-                                        onTap: () => _addSevas(
-                                          templeWithSevas!.sevas.first,
-                                        ),
-                                        child: const GradientBorderContainer(
-                                          width: 117,
-                                          height: 32,
-                                          padding: EdgeInsets.all(8),
-                                          gradientColors: [
-                                            Color(0xFFFFEAAE),
-                                            Color(0xFFCD9738)
-                                          ],
-                                          child: Text('Add'),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  10.hGap,
-                                  Text(
-                                    'Select Seva Date',
-                                    style: style.medium16,
-                                  ),
-                                  10.hGap,
-                                  GestureDetector(
-                                    onTap: () {
-                                      _showDatePicker(context);
-                                    },
-                                    child: GradientBorderContainer(
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            DateFormat('dd/MM/yyyy')
-                                                .format(_selectedDate),
-                                          ),
-                                          5.wGap,
-                                          CustomSvgIcons(
-                                            icon: SvgIcons.calendar2,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  10.hGap,
-                                ],
-                              ),
-                            ),
-                          ),
-                        10.hGap,
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              Image.asset(AssetsPath.Group3),
-                              5.wGap,
-                              Text(
-                                'More Sevas at this temple',
-                                style: style.bold16,
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (templeWithSevas!.sevas.length > 1)
-                          ...List.generate(
-                            templeWithSevas!.sevas.length - 1,
-                            (idx) => Card(
+                          if (seva != null)
+                            Card(
                               elevation: 3,
                               margin: const EdgeInsets.all(8),
                               color: Colors.white,
@@ -456,14 +329,14 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '${templeWithSevas!.sevas[idx + 1].itemName}',
+                                      seva!.itemName ?? '',
                                       style: style.bold14,
                                     ),
                                     5.hGap,
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(12),
                                       child: Image.network(
-                                        '${templeWithSevas!.sevas[idx + 1].thumbnailUrl}',
+                                        seva!.thumbnailUrl ?? '',
                                         width: 60,
                                         height: 60,
                                         fit: BoxFit.cover,
@@ -478,8 +351,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                         style: style.bold12,
                                         children: [
                                           TextSpan(
-                                            text:
-                                                '${templeWithSevas!.sevas[idx + 1].description}',
+                                            text: seva!.description,
                                             style: style.regular12?.copyWith(
                                               fontSize: 12,
                                             ),
@@ -491,7 +363,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                     Text('Resource Provided:',
                                         style: style.bold14),
                                     Text(
-                                      '${templeWithSevas!.sevas[idx + 1].itemName} will be provided',
+                                      '${seva!.itemName} will be provided',
                                     ),
                                     10.hGap,
                                     Row(
@@ -499,12 +371,12 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          '₹${templeWithSevas!.sevas[idx + 1].price}',
+                                          '₹${seva!.price}',
                                           style: style.bold16,
                                         ),
                                         GestureDetector(
                                           onTap: () => _addSevas(
-                                            templeWithSevas!.sevas[idx + 1],
+                                            seva!,
                                           ),
                                           child: const GradientBorderContainer(
                                             width: 117,
@@ -520,11 +392,133 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                                       ],
                                     ),
                                     10.hGap,
+                                    Text(
+                                      'Select Seva Date',
+                                      style: style.medium16,
+                                    ),
+                                    10.hGap,
+                                    GestureDetector(
+                                      onTap: () {
+                                        _showDatePicker(context);
+                                      },
+                                      child: GradientBorderContainer(
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              DateFormat('dd/MM/yyyy')
+                                                  .format(_selectedDate),
+                                            ),
+                                            5.wGap,
+                                            CustomSvgIcons(
+                                              icon: SvgIcons.calendar2,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    10.hGap,
                                   ],
                                 ),
                               ),
                             ),
-                          ),
+                        10.hGap,
+                        // Padding(
+                        //   padding: const EdgeInsets.all(8.0),
+                        //   child: Row(
+                        //     children: [
+                        //       Image.asset(AssetsPath.Group3),
+                        //       5.wGap,
+                        //       Text(
+                        //         'More Sevas at this temple',
+                        //         style: style.bold16,
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
+                        // if (templeWithSevas!.sevas.length > 1)
+                        //   ...List.generate(
+                        //     templeWithSevas!.sevas.length - 1,
+                        //     (idx) => Card(
+                        //       elevation: 3,
+                        //       margin: const EdgeInsets.all(8),
+                        //       color: Colors.white,
+                        //       shape: RoundedRectangleBorder(
+                        //           borderRadius: BorderRadius.circular(12)),
+                        //       child: Padding(
+                        //         padding: const EdgeInsets.all(8.0),
+                        //         child: Column(
+                        //           crossAxisAlignment: CrossAxisAlignment.start,
+                        //           children: [
+                        //             Text(
+                        //               '${templeWithSevas!.sevas[idx + 1].itemName}',
+                        //               style: style.bold14,
+                        //             ),
+                        //             5.hGap,
+                        //             ClipRRect(
+                        //               borderRadius: BorderRadius.circular(12),
+                        //               child: Image.network(
+                        //                 '${templeWithSevas!.sevas[idx + 1].thumbnailUrl}',
+                        //                 width: 60,
+                        //                 height: 60,
+                        //                 fit: BoxFit.cover,
+                        //               ),
+                        //             ),
+                        //             5.hGap,
+                        //             Text.rich(
+                        //               maxLines: 3,
+                        //               overflow: TextOverflow.ellipsis,
+                        //               TextSpan(
+                        //                 text: 'Description: ',
+                        //                 style: style.bold12,
+                        //                 children: [
+                        //                   TextSpan(
+                        //                     text:
+                        //                         '${templeWithSevas!.sevas[idx + 1].description}',
+                        //                     style: style.regular12?.copyWith(
+                        //                       fontSize: 12,
+                        //                     ),
+                        //                   ),
+                        //                 ],
+                        //               ),
+                        //             ),
+                        //             10.hGap,
+                        //             Text('Resource Provided:',
+                        //                 style: style.bold14),
+                        //             Text(
+                        //               '${templeWithSevas!.sevas[idx + 1].itemName} will be provided',
+                        //             ),
+                        //             10.hGap,
+                        //             Row(
+                        //               mainAxisAlignment:
+                        //                   MainAxisAlignment.spaceBetween,
+                        //               children: [
+                        //                 Text(
+                        //                   '₹${templeWithSevas!.sevas[idx + 1].price}',
+                        //                   style: style.bold16,
+                        //                 ),
+                        //                 GestureDetector(
+                        //                   onTap: () => _addSevas(
+                        //                     templeWithSevas!.sevas[idx + 1],
+                        //                   ),
+                        //                   child: const GradientBorderContainer(
+                        //                     width: 117,
+                        //                     height: 32,
+                        //                     padding: EdgeInsets.all(8),
+                        //                     gradientColors: [
+                        //                       Color(0xFFFFEAAE),
+                        //                       Color(0xFFCD9738)
+                        //                     ],
+                        //                     child: Text('Add'),
+                        //                   ),
+                        //                 ),
+                        //               ],
+                        //             ),
+                        //             10.hGap,
+                        //           ],
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ),
                       ],
                     )
                   else

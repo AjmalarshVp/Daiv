@@ -108,4 +108,6 @@ class ApiEndPoints {
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
   static const orderSeva = 'temple/user/order/seva';
+  static const orderPrasadham = 'temple/user/order/prasad';
+  static const orderDonation = 'temple/user/order/donate/';
 }

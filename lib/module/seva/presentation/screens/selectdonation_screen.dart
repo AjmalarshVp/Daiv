@@ -25,7 +25,7 @@ class DonationListScreenState extends State<DonationListScreen> {
   List<Content> filteredDonationList = [];
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
-  Set<Content> selectedPrasadhams = {};
+  Set<Content> selectedDonations = {};
   String selectedItemId = '';
 
   @override
@@ -43,12 +43,12 @@ class DonationListScreenState extends State<DonationListScreen> {
 
   void handleSelection(Content seva, bool isSelected) {
     setState(() {
-      if (isSelected && selectedPrasadhams.isEmpty) {
-        selectedPrasadhams.add(seva);
+      if (isSelected && selectedDonations.isEmpty) {
+        selectedDonations.add(seva);
       } else {
-        selectedPrasadhams.remove(seva);
+        selectedDonations.remove(seva);
       }
-      print('curr prasadh in $selectedPrasadhams');
+      print('curr donation in $selectedDonations');
     });
   }
 
@@ -66,7 +66,7 @@ class DonationListScreenState extends State<DonationListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: 'Select Prasadham',
+              title: 'Select Donation',
             ),
             body: SafeArea(
               child: Column(
@@ -90,9 +90,9 @@ class DonationListScreenState extends State<DonationListScreen> {
                     child: ListView.builder(
                       itemCount: filteredDonationList.length,
                       itemBuilder: (context, index) {
-                        final prasadham = filteredDonationList[index];
+                        final donation = filteredDonationList[index];
                         return SevaModuleWidget(
-                          item: prasadham,
+                          item: donation,
                           selectedItemId: selectedItemId,
                           onSelectionChange: (selectedId) {
                             setState(() {
@@ -107,11 +107,12 @@ class DonationListScreenState extends State<DonationListScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
                           Routes.templeExploreLandingScreen,
                           extra: TempleExploreArgs(
-                            itemId: selectedPrasadhams.first.itemId.toString(),
+                            itemId: selectedItemId,
                             item: 'DONATION_CAMPAIGN',
                           ),
                         );
