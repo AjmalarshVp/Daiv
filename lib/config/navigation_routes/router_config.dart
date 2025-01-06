@@ -153,6 +153,9 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/network/network_service.dart';
+import '../../module/astro/domain/astro_repository_impl.dart';
+import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/seva/data/new_details_screen_args.dart';
@@ -218,10 +221,26 @@ final router = GoRouter(
       path: Routes.templeScreen,
       builder: (context, state) => const TempleScreen(),
     ),
+
     GoRoute(
       path: Routes.astroLandingScreen,
-      builder: (context, state) => const AstroLandingScreen(),
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => AstroBloc(
+            astroRepository: AstroRepositoryImpl(NetworkService()), // Pass the required argument
+          ),
+          child: AstroLandingScreen(),
+        );
+      },
     ),
+
+
+
+
+    // GoRoute(
+    //   path: Routes.astroLandingScreen,
+    //   builder: (context, state) => const AstroLandingScreen(),
+    // ),
     GoRoute(
       path: Routes.astroDetailsScreen,
       builder: (context, state) {

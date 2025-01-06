@@ -14,11 +14,14 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../data/models/astro_prediction_model.dart';
-import '../../domain/astro_prediction_repository_impl.dart';
+
+
+import '../../domain/astro_repository_impl.dart';
+import '../bloc/astro_bloc.dart';
+import '../bloc/astro_event.dart';
+import '../bloc/astro_state.dart';
 import 'astro_landing_screen.dart';
-import 'bloc/astro_prediction_bloc.dart';
-import 'bloc/astro_prediction_event.dart';
-import 'bloc/astro_prediction_state.dart';
+
 
 class AstroDetailsScreen extends StatefulWidget {
   final String zodiac;
@@ -39,7 +42,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   late String selectedDate;
 
   late final TabController _tabController;
-  late AstroPredictionBloc _astroBloc;
+  late AstroBloc _astroBloc;
 
   int currentTabIndex = 1; // Default to "Today"
 
@@ -64,9 +67,9 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
 
     currAstroDetail = astroDetails.first;
-    _astroBloc = AstroPredictionBloc(
-      AstroPredictionRepositoryImpl(NetworkService()),
-    );
+    _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
+
+
 
     // Add listener to TabController
     _tabController.addListener(_onTabChanged);
@@ -100,7 +103,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
       default:
         selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
     }
-    _astroBloc.add(FetchAstroPrediction(
+    _astroBloc.add(FetchAstroPredictionEvent(
       zodiac: widget.zodiac,
       date: selectedDate,
     ));
@@ -119,16 +122,16 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
 
     return BlocProvider(
       create: (context) => _astroBloc,
-      child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
+      child: BlocConsumer<AstroBloc, AstroState>(
         listener: (context, state) {
-          if (state is AstroPredictionErrorState) {
+          if (state is AstroErrorState) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.message)),
             );
           }
         },
         builder: (context, state) {
-          if (state is AstroPredictionLoadingState) {
+          if (state is AstroLoadingState) {
             return Center(child: CircularProgressIndicator());
           } else if (state is AstroPredictionLoadedState) {
             // Update astroDetails with new state data
@@ -462,8 +465,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                           ),
                                           child: Column(
                                             children: [
-                                              BlocBuilder<AstroPredictionBloc,
-                                                  AstroPredictionState>(
+                                              BlocBuilder<AstroBloc,
+                                                  AstroState>(
                                                 builder: (context, state) {
                                                   if (state
                                                       is AstroPredictionLoadedState) {
@@ -601,12 +604,12 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                                       ),
                                                     );
                                                   } else if (state
-                                                      is AstroPredictionLoadingState) {
+                                                      is AstroLoadingState) {
                                                     return Center(
                                                         child:
                                                             CircularProgressIndicator());
                                                   } else if (state
-                                                      is AstroPredictionErrorState) {
+                                                      is AstroErrorState) {
                                                     return Center(
                                                         child: Text(
                                                             'Error: ${state.message}',
@@ -966,8 +969,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                           ),
                                           child: Column(
                                             children: [
-                                              BlocBuilder<AstroPredictionBloc,
-                                                  AstroPredictionState>(
+                                              BlocBuilder<AstroBloc,
+                                                  AstroState>(
                                                 builder: (context, state) {
                                                   if (state
                                                       is AstroPredictionLoadedState) {
@@ -1105,12 +1108,12 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                                       ),
                                                     );
                                                   } else if (state
-                                                      is AstroPredictionLoadingState) {
+                                                      is AstroLoadingState) {
                                                     return Center(
                                                         child:
                                                             CircularProgressIndicator());
                                                   } else if (state
-                                                      is AstroPredictionErrorState) {
+                                                      is AstroErrorState) {
                                                     return Center(
                                                         child: Text(
                                                             'Error: ${state.message}',
@@ -1467,8 +1470,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                           ),
                                           child: Column(
                                             children: [
-                                              BlocBuilder<AstroPredictionBloc,
-                                                  AstroPredictionState>(
+                                              BlocBuilder<AstroBloc,
+                                                  AstroState>(
                                                 builder: (context, state) {
                                                   if (state
                                                       is AstroPredictionLoadedState) {
@@ -1606,12 +1609,12 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                                                       ),
                                                     );
                                                   } else if (state
-                                                      is AstroPredictionLoadingState) {
+                                                      is AstroLoadingState) {
                                                     return Center(
                                                         child:
                                                             CircularProgressIndicator());
                                                   } else if (state
-                                                      is AstroPredictionErrorState) {
+                                                      is AstroErrorState) {
                                                     return Center(
                                                         child: Text(
                                                             'Error: ${state.message}',
@@ -1732,7 +1735,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                     ),
                   ],
                 ));
-          } else if (state is AstroPredictionErrorState) {
+          } else if (state is AstroErrorState) {
             return Center(
               child: Text(
                 'Error: ${state.message}',

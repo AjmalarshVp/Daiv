@@ -113,9 +113,6 @@ class Routes {
   static const musicShowMore = '/musicShowMore';
   static const videoShowMore = '/videoShowMore';
   static const templeShowmore = '/templeShowmore';
-  static const bookShowMore = '/bookShowMore';
-  static const musicShowMore = '/musicShowMore';
-  static const videoShowMore = '/videoShowMore';
   static const templeShowMore = '/templeShowMore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
@@ -127,8 +124,5 @@ class Routes {
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
   static const donationTempleScreen = '/donationTempleScreen';
 
-  static const exploreListScreen = '/exploreListScreen';
 
-  static const pujariLandingScreen = '/pujariLandingScreen';
-  static const savedItemsScreen = '/savedItemsScreen';
 }

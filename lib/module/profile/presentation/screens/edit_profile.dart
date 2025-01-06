@@ -333,7 +333,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           _showOtpDialog(context, _phoneController.text); // Show OTP verification dialog
                                           print("OTP sent successfully.");
                                         } else if (state is PhOtpSentErrorState) {
-                                          // Error occurred, close the loading dialog
                                           Navigator.of(context, rootNavigator: true).pop(); // Close the loading dialog
                                           _showOtpDialog(context, _phoneController.text); // Show OTP dialog for user input
                                           // Display error message
