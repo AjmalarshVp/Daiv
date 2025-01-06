@@ -96,6 +96,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
             _isOtpSent = true;
           });
         }
+        if (state is VerificationMailSent) {
+          if (state.error) {
+            CustomSnackBar(context: context, message: 'Email sent.')
+                .showSuccess();
+          }
+        }
         if (state is UserProfileLoadedState) {
           _nameController.text = state.userProfile.fullName;
           _emailController.text = state.userProfile.email;
@@ -313,14 +319,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   if (effect.value == 1)
                                     BlocListener<ProfileBloc, ProfileState>(
                                       listener: (context, state) {
-                                        if (state is VerificationMailSent) {
-                                          if (state.error) {
-                                            CustomSnackBar(
-                                                    context: context,
-                                                    message: 'Email sent.')
-                                                .showSuccess();
-                                          }
-                                        }
                                         if (state is PhOtpSentLoadingState) {
                                           // Show loading indicator while OTP is being sent
                                           print("Sending OTP...");

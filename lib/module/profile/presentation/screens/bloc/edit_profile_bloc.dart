@@ -59,6 +59,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   _verifyEmailEvent(VerifyEmailEvent event, Emitter<ProfileState> emit) async {
     bool res = await profileRepository.verifyEmail();
+
     emit(VerificationMailSent(res));
   }
 }
