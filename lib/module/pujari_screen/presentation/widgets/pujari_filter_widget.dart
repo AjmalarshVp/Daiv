@@ -1,10 +1,9 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-
-import '../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../utils/constants/assets_path.dart';
 
 class PujariFilterWidget extends StatefulWidget {
   const PujariFilterWidget({super.key});
@@ -32,11 +31,21 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
 
   Map<String, List<Map<String, String>>> categoryOptions = {
     "Experience": [
-      {"name": "Above 10 years",},
-      {"name": "7-10 years",},
-      {"name": "5-7 years",},
-      {"name": "3-5 years",},
-      {"name": "1 years",},
+      {
+        "name": "Above 10 years",
+      },
+      {
+        "name": "7-10 years",
+      },
+      {
+        "name": "5-7 years",
+      },
+      {
+        "name": "3-5 years",
+      },
+      {
+        "name": "1 years",
+      },
     ],
     "Category": [
       {"name": "Sandhya Vandanam"},
@@ -64,17 +73,33 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
       {"name": "Tarpan"},
       {"name": "Navagraha  Shanti"},
       {"name": "Dhanvantri Puja"},
-
     ],
     "State": [
-      {"name": "Jammu and Kashmir", "imageUrl": AssetsPath.jammu,},
-      {"name": "Rajasthan", "imageUrl": AssetsPath.rajastan,},
-      {"name": "Himachal Pradesh", "imageUrl":AssetsPath.himachal,},
-      {"name": "Punjab", "imageUrl": AssetsPath.jammu,},
-      {"name": "Haryana", "imageUrl": AssetsPath.jammu,},
-      {"name": "Uttarakhand", "imageUrl": AssetsPath.jammu,},
+      {
+        "name": "Jammu and Kashmir",
+        "imageUrl": AssetsPath.jammu,
+      },
+      {
+        "name": "Rajasthan",
+        "imageUrl": AssetsPath.rajastan,
+      },
+      {
+        "name": "Himachal Pradesh",
+        "imageUrl": AssetsPath.himachal,
+      },
+      {
+        "name": "Punjab",
+        "imageUrl": AssetsPath.jammu,
+      },
+      {
+        "name": "Haryana",
+        "imageUrl": AssetsPath.jammu,
+      },
+      {
+        "name": "Uttarakhand",
+        "imageUrl": AssetsPath.jammu,
+      },
     ],
-
     "Languages": [
       {"name": "Marriage", "imageUrl": "assets/marriage.png"},
       {"name": "Health", "imageUrl": "assets/health.png"},
@@ -88,23 +113,34 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
       {"name": "Atharvaveda"},
     ],
     "Puja Mode": [
-      {"name": "Offline",},
+      {
+        "name": "Offline",
+      },
       {"name": "Online"},
     ],
     "Ratings": [
-      {"name": " ",},
-      {"name": " ",},
-      {"name": " ",},
-      {"name": " ",},
-      {"name": " ",},
+      {
+        "name": " ",
+      },
+      {
+        "name": " ",
+      },
+      {
+        "name": " ",
+      },
+      {
+        "name": " ",
+      },
+      {
+        "name": " ",
+      },
     ],
-    "Discounts":[
-      {"name":"50% & above"},
-      {"name":"40% & above"},
-      {"name":"30% & above"},
-      {"name":"20% & above"},
-      {"name":"10% & above"},
-
+    "Discounts": [
+      {"name": "50% & above"},
+      {"name": "40% & above"},
+      {"name": "30% & above"},
+      {"name": "20% & above"},
+      {"name": "10% & above"},
     ]
   };
 
@@ -147,7 +183,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title:'Filter',
+          title: 'Filter',
         ),
         body: Row(
           children: [
@@ -155,9 +191,9 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
               width: 140,
               decoration: BoxDecoration(
                   border: Border(
-                    right: BorderSide(color: Colors.grey.shade200, width: 1),
-                    bottom: BorderSide(color: Colors.grey.shade200, width: 1),
-                  )),
+                right: BorderSide(color: Colors.grey.shade200, width: 1),
+                bottom: BorderSide(color: Colors.grey.shade200, width: 1),
+              )),
               child: ListView.builder(
                 itemCount: categories.length,
                 itemBuilder: (context, index) {
@@ -207,9 +243,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                               activeTickMarkColor: Colors.transparent,
                               inactiveTickMarkColor: Colors.transparent,
                               trackHeight: 6.0,
-
-                              thumbShape:
-                              const _CustomThumbShape(),
+                              thumbShape: const _CustomThumbShape(),
                             ),
                             child: RangeSlider(
                               values: _priceRange,
@@ -238,74 +272,99 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                           categories[selectedCategoryIndex] == "Category"
                               ? SizedBox()
                               : const Padding(
-                            padding: EdgeInsets.all(8.0),
-                          ),
+                                  padding: EdgeInsets.all(8.0),
+                                ),
                           Expanded(
                             child: ListView.builder(
                               itemCount: categoryOptions[
-                              categories[selectedCategoryIndex]]!
+                                      categories[selectedCategoryIndex]]!
                                   .where((option) => option['name']!
-                                  .toLowerCase()
-                                  .contains(
-                                  searchController.text.toLowerCase()))
+                                      .toLowerCase()
+                                      .contains(
+                                          searchController.text.toLowerCase()))
                                   .length,
                               itemBuilder: (context, index) {
                                 var filteredOptions = categoryOptions[
-                                categories[selectedCategoryIndex]]!
+                                        categories[selectedCategoryIndex]]!
                                     .where((option) => option['name']!
-                                    .toLowerCase()
-                                    .contains(searchController.text
-                                    .toLowerCase()))
+                                        .toLowerCase()
+                                        .contains(searchController.text
+                                            .toLowerCase()))
                                     .toList();
                                 var option = filteredOptions[index];
                                 int optionIndex = categoryOptions[
-                                categories[selectedCategoryIndex]]!
+                                        categories[selectedCategoryIndex]]!
                                     .indexOf(option);
 
                                 bool isMultiSelectionCategory =
-                                    categories[selectedCategoryIndex] == "Experience" ||
-                                        categories[selectedCategoryIndex] == "Category" ||
-                                        categories[selectedCategoryIndex] == "Rituals" ||
-                                        categories[selectedCategoryIndex] == "Puja Mode" ||
-                                        categories[selectedCategoryIndex] == "Religious Spec" ||
-                                        categories[selectedCategoryIndex] == "Discounts";
+                                    categories[selectedCategoryIndex] ==
+                                            "Experience" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Category" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Rituals" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Puja Mode" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Religious Spec" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Discounts";
 
-                                bool isLanguagesCategory = categories[selectedCategoryIndex] == "Languages";
-                                bool isRating = categories[selectedCategoryIndex] == "Ratings";return InkWell(
+                                bool isLanguagesCategory =
+                                    categories[selectedCategoryIndex] ==
+                                        "Languages";
+                                bool isRating =
+                                    categories[selectedCategoryIndex] ==
+                                        "Ratings";
+                                return InkWell(
                                   child: Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                                    margin: const EdgeInsets.symmetric(
+                                        vertical: 4.0, horizontal: 8.0),
                                     padding: const EdgeInsets.all(8.0),
                                     child: Row(
                                       children: [
                                         // If multi-selection is enabled, display a checkbox
                                         if (isMultiSelectionCategory)
                                           Checkbox(
-                                            activeColor: const Color(0xffcd9738),
+                                            activeColor:
+                                                const Color(0xffcd9738),
                                             checkColor: Colors.white,
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(5),
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
                                             ),
-                                            value: categorySelection[categories[selectedCategoryIndex]]![optionIndex],
+                                            value: categorySelection[categories[
+                                                    selectedCategoryIndex]]![
+                                                optionIndex],
                                             onChanged: (bool? value) {
                                               setState(() {
-                                                categorySelection[categories[selectedCategoryIndex]]![optionIndex] = value!;
+                                                categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex] = value!;
                                               });
                                             },
                                           ),
 
-                                        if (categories[selectedCategoryIndex] == 'State')
+                                        if (categories[selectedCategoryIndex] ==
+                                            'State')
                                           Row(
                                             children: [
                                               Checkbox(
-                                                activeColor: const Color(0xffcd9738),
+                                                activeColor:
+                                                    const Color(0xffcd9738),
                                                 checkColor: Colors.white,
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(5),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
                                                 ),
-                                                value: categorySelection[categories[selectedCategoryIndex]]![optionIndex],
+                                                value: categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex],
                                                 onChanged: (bool? value) {
                                                   setState(() {
-                                                    categorySelection[categories[selectedCategoryIndex]]![optionIndex] = value!;
+                                                    categorySelection[categories[
+                                                            selectedCategoryIndex]]![
+                                                        optionIndex] = value!;
                                                   });
                                                 },
                                               ),
@@ -315,7 +374,6 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                                 height: 30,
                                                 width: 30,
                                               ),
-
                                             ],
                                           ),
 
@@ -324,15 +382,21 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                           Row(
                                             children: [
                                               Checkbox(
-                                                activeColor: const Color(0xffcd9738),
+                                                activeColor:
+                                                    const Color(0xffcd9738),
                                                 checkColor: Colors.white,
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(5),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
                                                 ),
-                                                value: categorySelection[categories[selectedCategoryIndex]]![optionIndex],
+                                                value: categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex],
                                                 onChanged: (bool? value) {
                                                   setState(() {
-                                                    categorySelection[categories[selectedCategoryIndex]]![optionIndex] = value!;
+                                                    categorySelection[categories[
+                                                            selectedCategoryIndex]]![
+                                                        optionIndex] = value!;
                                                   });
                                                 },
                                               ),
@@ -362,8 +426,12 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                           InkWell(
                                             onTap: () {
                                               setState(() {
-                                                categorySelection[categories[selectedCategoryIndex]]![optionIndex] =
-                                                !(categorySelection[categories[selectedCategoryIndex]]![optionIndex]);
+                                                categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex] = !(categorySelection[
+                                                        categories[
+                                                            selectedCategoryIndex]]![
+                                                    optionIndex]);
                                               });
                                             },
                                             child: Container(
@@ -371,16 +439,19 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                               width: 20,
                                               decoration: BoxDecoration(
                                                 border: Border.all(
-                                                  color: const Color(0xffcd9738),
+                                                  color:
+                                                      const Color(0xffcd9738),
                                                 ),
                                                 shape: BoxShape.circle,
                                               ),
-                                              child: (categorySelection[categories[selectedCategoryIndex]]![optionIndex])
+                                              child: (categorySelection[categories[
+                                                          selectedCategoryIndex]]![
+                                                      optionIndex])
                                                   ? const Icon(
-                                                Icons.circle,
-                                                color: Color(0xffcd9738),
-                                                size: 15,
-                                              )
+                                                      Icons.circle,
+                                                      color: Color(0xffcd9738),
+                                                      size: 15,
+                                                    )
                                                   : const SizedBox(),
                                             ),
                                           ),
@@ -401,9 +472,6 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                     ),
                                   ),
                                 );
-
-
-
                               },
                             ),
                           ),
@@ -423,6 +491,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
               Expanded(
                 child: CommonElevatedButton(
                   label: "Clear All",
+                  textColor: Colors.black,
                   onPressed: () {
                     setState(() {
                       _priceRange = const RangeValues(0, 10000);
@@ -441,10 +510,10 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
               const SizedBox(width: 16),
               Expanded(
                   child: CommonElevatedButton(
-                    label: "Apply",
-                    onPressed: applyFilters,
-                    shadow: true,
-                  )),
+                label: "Apply",
+                onPressed: applyFilters,
+                shadow: true,
+              )),
             ],
           ),
         ),
@@ -463,19 +532,19 @@ class _CustomThumbShape extends SliderComponentShape {
 
   @override
   void paint(
-      PaintingContext context,
-      Offset center, {
-        required Animation<double> activationAnimation,
-        required Animation<double> enableAnimation,
-        required bool isDiscrete,
-        required TextPainter? labelPainter,
-        required RenderBox parentBox,
-        required SliderThemeData sliderTheme,
-        required TextDirection textDirection,
-        required double value,
-        required double textScaleFactor,
-        required Size sizeWithOverflow,
-      }) {
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter? labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
     final Paint fillPaint = Paint()
       ..color = sliderTheme.thumbColor!
       ..style = PaintingStyle.fill;

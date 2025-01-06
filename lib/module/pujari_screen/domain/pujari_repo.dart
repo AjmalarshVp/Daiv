@@ -1,0 +1,3 @@
+abstract class PujariRepo {
+  getAllPujariCategory();
+}

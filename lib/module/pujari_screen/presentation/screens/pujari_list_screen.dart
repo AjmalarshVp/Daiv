@@ -1,22 +1,24 @@
+import 'package:daiv/module/pujari_screen/presentation/arguments/puja_details_args.dart';
 import 'package:daiv/module/pujari_screen/presentation/arguments/puja_list_args.dart';
-import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_list_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_card_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-
-import '../../../pujari_filter/widgets/pujari_sort_filter_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class PujariListLandingScreen extends StatefulWidget {
-  PujariListLandingScreen({super.key, required this.args});
+  const PujariListLandingScreen({super.key, required this.args});
   final PujaListArgs args;
 
   @override
-  _PujariListLandingScreenState createState() =>
-      _PujariListLandingScreenState();
+  PujariListLandingScreenState createState() => PujariListLandingScreenState();
 }
 
-class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
+class PujariListLandingScreenState extends State<PujariListLandingScreen> {
   late final List<Map<String, String>> pujariItems;
 
   @override
@@ -127,44 +129,37 @@ class _PujariListLandingScreenState extends State<PujariListLandingScreen> {
               fit: BoxFit.cover,
             ),
           ),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                runSpacing: 25.0,
-                spacing: 0,
-                children: pujariItems.map((item) {
-                  return Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          color: Colors.white,
-                          child: PujariListWidget(
-                            firstImage: item['image'] ?? '',
-                            firstButtonLabel: item['buttonName'] ?? '',
-                          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: GridView.builder(
+                padding: EdgeInsets.only(top: 5.h),
+                itemCount: pujariItems.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.8,
+                  crossAxisSpacing: 5,
+                  mainAxisSpacing: 5,
+                ),
+                itemBuilder: (context, index) {
+                  return PujariCardWidget(
+                    assets: pujariItems[index]['image'] ?? '',
+                    buttonName: pujariItems[index]['buttonName'] ?? '',
+                    onTap: () {
+                      context.push(
+                        Routes.pujaDetailScreen,
+                        extra: PoojadetailArgs(
+                          pujaType: pujariItems[index]['buttonName'] ?? '',
+                          imagePath: pujariItems[index]['secondImage'] ?? '',
                         ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: Container(
-                          color: Colors.white,
-                          child: PujariListWidget(
-                            firstImage: item['secondImage'] ?? '',
-                            firstButtonLabel: item['buttonName'] ?? '',
-                          ),
-                        ),
-                      ),
-                    ],
+                      );
+                    },
+                    onButtonTap: () {},
                   );
-                }).toList(),
-              ),
-            ),
+                }),
           ),
         ),
       ),
-      bottomNavigationBar: const PujariSortFilterWidget(),
+      bottomNavigationBar: const FilterWidget(),
     );
   }
 }

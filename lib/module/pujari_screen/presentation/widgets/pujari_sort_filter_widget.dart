@@ -1,49 +1,43 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/pujari_filter/widgets/pujari_filter_widget.dart';
-import 'package:daiv/module/pujari_filter/widgets/pujari_sort_widget.dart';
-import 'package:daiv/module/seva_filter/presentation/bloc/seva_filter_bloc.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_filter_widget.dart';
+import 'package:daiv/module/pujari_screen/presentation/widgets/pujari_sort_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-
-class PujariSortFilterWidget extends StatefulWidget {
-  const PujariSortFilterWidget({super.key});
+class FilterWidget extends StatefulWidget {
+  const FilterWidget({super.key});
 
   @override
-  State<PujariSortFilterWidget> createState() => _StoreSortFilterWidgetState();
+  State<FilterWidget> createState() => _StoreSortFilterWidgetState();
 }
 
-class _StoreSortFilterWidgetState extends State<PujariSortFilterWidget> {
+class _StoreSortFilterWidgetState extends State<FilterWidget> {
   int selectedIndex = -1;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => SevaFilterBloc(),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _buildActionButton("Sort", SvgIcons.sortingIcon, () {
-            _showCustomBottomSheet(
-                context,
-                MediaQuery.of(context).size.height / 2 - 60,
-                PujariSortWidget(
-                  selectedIndex: selectedIndex,
-                ),
-                true);
-          }),
-          Container(
-            height: 30,
-            width: 2,
-            color: Colors.grey.shade300,
-          ),
-          _buildActionButton("Filter", SvgIcons.filterIcon, () {
-            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-                PujariFilterWidget(), false);
-          }),
-        ],
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _buildActionButton("Sort", SvgIcons.sortingIcon, () {
+          _showCustomBottomSheet(
+              context,
+              MediaQuery.of(context).size.height / 2 - 60,
+              PujariSortWidget(
+                selectedIndex: selectedIndex,
+              ),
+              true);
+        }),
+        Container(
+          height: 30,
+          width: 2,
+          color: Colors.grey.shade300,
+        ),
+        _buildActionButton("Filter", SvgIcons.filterIcon, () {
+          _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+              const PujariFilterWidget(), false);
+        }),
+      ],
     );
   }
 
