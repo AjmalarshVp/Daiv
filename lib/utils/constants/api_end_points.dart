@@ -17,6 +17,12 @@ class ApiEndPoints {
   static const getAllRaisedIssue = "user/profiles/help-center/all";
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
+  static const getUserProfile = "user/profiles";
+  static const getCalendarEvents = "calendar/get/all";
+  static const postUpdateUserProfile = "/user/profiles/update";
+  static const postSendOtp = "/user/profiles/send/otp";
+  static const postVerifyOtp = "/user/profiles/update/phone";
+  static const postVerifyEmail = "/user/profiles/verify/send-email";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";

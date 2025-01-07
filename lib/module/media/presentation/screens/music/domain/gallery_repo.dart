@@ -17,6 +17,7 @@ abstract class MusicRepository {
 
   Future<List<SongResponseList>> getDailyMix();
 
+
   Future<album.AlbumModel> getAllAlbumSongs();
 
   Future<artist.ArtistModel> getArtist();
@@ -24,4 +25,8 @@ abstract class MusicRepository {
   Future<bool> addSongToPlaylist(int songId, int playListId);
 
   Future<List<SongResponseList>> getPlayListById(int playListId);
+  Future<bool> likeMusic(int songId);
+
+
+
 }
