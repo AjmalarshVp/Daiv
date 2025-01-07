@@ -162,7 +162,7 @@ final class SevaRepositoryImpl implements ISevaRepository {
     final res = await _networkService.post(
       endpoint: '${ApiEndPoints.orderDonation}$campaignId',
       queryParameters: {
-        'amount': amount,
+        'amount': amount.toInt(),
       },
       data: {
         'phoneNumber': phoneNumber,

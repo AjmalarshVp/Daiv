@@ -124,4 +124,7 @@ class ApiEndPoints {
   static const orderSeva = 'temple/user/order/seva';
   static const orderPrasadham = 'temple/user/order/prasad';
   static const orderDonation = 'temple/user/order/donate/';
+  static const getTotalCoins = 'game/user/totalPoints';
+  static const getFollowersAndFollowing = 'follower/followerCount';
+  static const getGeneralUsers = 'follower/profile/data';
 }

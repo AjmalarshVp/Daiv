@@ -1,3 +1,6 @@
+import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../data/model/ph_otp_model.dart';
@@ -39,7 +42,7 @@ class PhoneVerificationErrorState extends ProfileState {
 class UserProfileLoadingState extends ProfileState {}
 
 class UserProfileLoadedState extends ProfileState {
-  final UserProfileGetModel userProfile;
+  final UserProfileModel userProfile;
 
   UserProfileLoadedState({required this.userProfile});
 }
@@ -72,4 +75,34 @@ class VerificationMailSent extends ProfileState {
   VerificationMailSent(this.error);
   @override
   List<Object> get props => [error];
+}
+
+final class AllCoinsFetchedState extends ProfileState {
+  final TotalCoinsModel coins;
+
+  AllCoinsFetchedState(this.coins);
+}
+
+final class UserProfileFetchedState extends ProfileState {
+  final UserProfileModel userProfile;
+
+  UserProfileFetchedState(this.userProfile);
+}
+
+final class ErrorLoadingUserProfileState extends ProfileState {
+  final String error;
+
+  ErrorLoadingUserProfileState(this.error);
+}
+
+final class FollowersAndFollowingCountFetchedState extends ProfileState {
+  final FollowersFollowingModel followersFollowingModel;
+
+  FollowersAndFollowingCountFetchedState(this.followersFollowingModel);
+}
+
+final class AllGeneralUsersFetchedState extends ProfileState {
+  final GeneralUserModel generalUsers;
+
+  AllGeneralUsersFetchedState(this.generalUsers);
 }

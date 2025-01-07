@@ -32,16 +32,16 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           print("Using network profile image: ${widget.profilepic}");
           return Image.network(
             widget.profilepic!,
-            height: 140,
-            width: 140,
+            height: 67,
+            width: 67,
             fit: BoxFit.cover,
           );
         } else {
           print("Using local profile image: ${widget.profilepic}");
           return Image.file(
             File(widget.profilepic!),
-            height: 140,
-            width: 140,
+            height: 67,
+            width: 67,
             fit: BoxFit.cover,
           );
         }
@@ -52,26 +52,26 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           case 'male':
             return CustomSvgIcons(
               icon: SvgIcons.maleIcon,
-              height: 140,
-              width: 140,
+              height: 67,
+              width: 67,
             );
           case 'female':
             return CustomSvgIcons(
               icon: SvgIcons.femaleIcon,
-              height: 140,
-              width: 140,
+              height: 67,
+              width: 67,
             );
           case 'others':
             return CustomSvgIcons(
               icon: SvgIcons.othersIcon,
-              height: 140,
-              width: 140,
+              height: 67,
+              width: 67,
             );
           default:
             return CustomSvgIcons(
               icon: SvgIcons.maleIcon,
-              height: 140,
-              width: 140,
+              height: 67,
+              width: 67,
             );
         }
       }

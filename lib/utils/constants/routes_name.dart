@@ -116,13 +116,11 @@ class Routes {
   static const templeShowMore = '/templeShowMore';
   static const productShowmore = '/productShowmore';
   static const pujariShowmore = '/pujariShowmore';
-
   static const exploreListScreen = '/exploreListScreen';
-
   static const pujariLandingScreen = '/pujariLandingScreen';
   static const savedItemsScreen = '/savedItemsScreen';
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
   static const donationTempleScreen = '/donationTempleScreen';
-
+  static const generalUsersScreen = '/generalUsersScreen';
 
 }

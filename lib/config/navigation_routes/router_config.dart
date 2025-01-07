@@ -79,6 +79,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 import 'package:daiv/module/notification_all/presentation/screens/notification_all_panel.dart';
 import 'package:daiv/module/profile/presentation/screens/edit_profile.dart';
 import 'package:daiv/module/profile/presentation/screens/follow.dart';
+import 'package:daiv/module/profile/presentation/screens/general_users_screen.dart';
 import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
@@ -740,6 +741,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariLandingScreen,
       builder: (context, state) => const PujariLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.generalUsersScreen,
+      builder: (context, state) => const GeneralUsersScreen(),
     ),
   ],
 );

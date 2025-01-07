@@ -1,3 +1,6 @@
+import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/network_service.dart';
@@ -59,7 +62,7 @@ class ProfileRepository implements IProfileRepository {
   }
 
   @override
-  Future<UserProfileGetModel> fetchUserProfile() async {
+  Future<UserProfileModel> fetchUserProfile() async {
     try {
       print('Fetching User Profile...');
       final response = await _networkService.get(
@@ -67,7 +70,7 @@ class ProfileRepository implements IProfileRepository {
       );
 
       if (response.body is Map<String, dynamic>) {
-        return UserProfileGetModel.fromJson(response.body);
+        return UserProfileModel.fromJson(response.body);
       } else {
         throw Exception('Unexpected response format: ${response.body}');
       }
@@ -127,5 +130,29 @@ class ProfileRepository implements IProfileRepository {
     } catch (e) {
       return false;
     }
+  }
+
+  @override
+  Future<TotalCoinsModel> getTotalCoins() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getTotalCoins,
+    );
+    return TotalCoinsModel.fromJson(res.body);
+  }
+
+  @override
+  Future<FollowersFollowingModel> getAllFollowersAndFollowing() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowersAndFollowing,
+    );
+    return FollowersFollowingModel.fromJson(res.body);
+  }
+
+  @override
+  Future<GeneralUserModel> getAllGeneralUsers() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getGeneralUsers,
+    );
+    return GeneralUserModel.fromJson(res.body);
   }
 }
