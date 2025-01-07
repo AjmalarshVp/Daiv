@@ -122,5 +122,7 @@ class Routes {
   static const prasadhamTempleScreen = '/prasadhamTempleScreen';
   static const donationTempleScreen = '/donationTempleScreen';
   static const generalUsersScreen = '/generalUsersScreen';
-
+  static const allExploreTempleScreen = '/allExploreTempleScreen';
+  static const singleExploreTempleScreen = '/singleExploreTempleScreen';
+  static const selectDeityScreen = '/selectDeityScreen';
 }

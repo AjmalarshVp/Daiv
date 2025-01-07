@@ -1,8 +1,11 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 class TempleExploreWidget extends StatelessWidget {
   const TempleExploreWidget({
@@ -20,115 +23,133 @@ class TempleExploreWidget extends StatelessWidget {
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
         final temple = temples[index];
-        return Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Container(
-            width: size.width / 1.91,
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Stack(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            right: 10, left: 1, top: 10, bottom: 10),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.network(
-                            temple.templeThumbnailUrl ?? '',
-                            errorBuilder: (_, __, ___) {
-                              return const Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            },
-                            fit: BoxFit.fill,
-                            height: 190,
+        return GestureDetector(
+          onTap: () => context.push(
+            Routes.singleExploreTempleScreen,
+            extra: temple,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Container(
+              width: size.width / 1.75,
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF000000).withOpacity(0.14),
+                    blurRadius: 3,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              right: 10, left: 1, top: 10, bottom: 10),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Image.network(
+                              temple.templeThumbnailUrl ?? '',
+                              errorBuilder: (_, __, ___) {
+                                return const Center(
+                                  child: CircularProgressIndicator(),
+                                );
+                              },
+                              fit: BoxFit.fill,
+                              height: 190,
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        top: 15,
-                        right: 15,
-                        child: CustomSvgIcons(
-                          icon: SvgIcons.favIcon,
+                        Positioned(
+                          top: 15,
+                          right: 15,
+                          child: CustomSvgIcons(
+                            icon: SvgIcons.favIcon,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 0),
-                    child: Text(
-                      temple.templeName ?? '',
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.bold14!,
+                      ],
                     ),
-                  ),
-                  5.hGap,
-                  Row(
-                    children: [
-                      Text(
-                        temple.mainDeityName ?? '',
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 0),
+                      child: Text(
+                        temple.templeName ?? '',
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.bold14!,
                       ),
-                      5.wGap,
-                      CustomSvgIcons(
-                        icon: SvgIcons.starIcon,
-                        height: 15,
-                      ),
-                      5.wGap,
-                      Text(
-                        temple.rating.toString(),
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.greyRegular10!
-                            .copyWith(fontSize: 14),
-                      ),
-                      Text(
-                        " Ratings",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.greyRegular10!
-                            .copyWith(fontSize: 14),
-                      ),
-                    ],
-                  ),
-                  5.hGap,
-                  Row(
-                    children: [
-                      CustomSvgIcons(icon: SvgIcons.locationIcon),
-                      5.wGap,
-                      Text(
-                        temple.address ?? '',
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium13!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      ),
-                    ],
-                  )
-                ],
+                    ),
+                    5.hGap,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            temple.mainDeityName ?? '',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.bold14!,
+                          ),
+                        ),
+                        5.wGap,
+                        CustomSvgIcons(
+                          icon: SvgIcons.starIcon,
+                          height: 15,
+                        ),
+                        5.wGap,
+                        Text(
+                          temple.rating.toString(),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.greyRegular10!
+                              .copyWith(fontSize: 14),
+                        ),
+                        Text(
+                          " Ratings",
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.greyRegular10!
+                              .copyWith(fontSize: 14),
+                        ),
+                      ],
+                    ),
+                    5.hGap,
+                    Row(
+                      children: [
+                        CustomSvgIcons(icon: SvgIcons.locationIcon),
+                        5.wGap,
+                        Expanded(
+                          child: Text(
+                            temple.address ?? '',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium13!
+                                .copyWith(
+                                  color: Colors.black,
+                                ),
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
           ),

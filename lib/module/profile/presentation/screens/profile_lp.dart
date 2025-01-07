@@ -152,7 +152,14 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                               25.wGap,
                               GestureDetector(
                                 onTap: () {
-                                  context.push(Routes.editProfileScreen);
+                                  context
+                                      .push(Routes.editProfileScreen)
+                                      .then((v) {
+                                    editProfileBloc
+                                      ..add(FetchUserProfileEvent())
+                                      ..add(GetAllCoinsEvent())
+                                      ..add(GetFollowersAndFollowingEvent());
+                                  });
                                 },
                                 child: CustomSvgIcons(
                                   icon: SvgIcons.editIcon,

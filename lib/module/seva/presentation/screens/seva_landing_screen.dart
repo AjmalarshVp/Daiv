@@ -10,6 +10,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,24 +47,36 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
           return CustomScaffold(
             appBar: AppBar(
               leadingWidth: 180,
-              leading: Row(
-                children: [
-                  10.wGap,
-                  const CircleAvatar(
-                    radius: 23,
-                    backgroundImage: AssetImage(AssetsPath.homeCate),
-                  ),
-                  10.wGap,
-                  Text(
-                    "Hi, Ashwika,",
-                    style: Theme.of(context)
-                        .extension<TextStyleThemeExtension>()
-                        ?.medium16!
-                        .copyWith(
-                          color: Colors.black,
-                        ),
-                  )
-                ],
+              leading: GestureDetector(
+                onTap: () {
+                  context.push(Routes.profileLandingPage);
+                },
+                child: Row(
+                  children: [
+                    10.wGap,
+                    if (UserDetails.instance?.image?.isNotEmpty ?? false)
+                      CircleAvatar(
+                        radius: 23,
+                        backgroundImage:
+                            NetworkImage(UserDetails.instance?.image ?? ''),
+                      )
+                    else
+                      const CircleAvatar(
+                        radius: 23,
+                        backgroundImage: AssetImage(AssetsPath.daivLogo),
+                      ),
+                    10.wGap,
+                    Text(
+                      "Hi, ${UserDetails.instance?.name ?? ''}",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    ),
+                  ],
+                ),
               ),
             ),
             body: SafeArea(
@@ -191,12 +204,15 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   txt: 'Explore Temples',
                                   isSeeMore: true,
                                   onTap: () {
-                                    context.push(Routes.sevaListScreen);
+                                    context.push(
+                                      Routes.allExploreTempleScreen,
+                                      extra: exploreTemples,
+                                    );
                                   },
                                 ),
                               ),
                               SizedBox(
-                                height: size.height * 0.44,
+                                height: size.height * 0.487,
                                 child: TempleExploreWidget(
                                   temples: exploreTemples!.content,
                                 ),
@@ -211,7 +227,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           child: CommonSeeMoreListTile(
                             txt: 'God of Your Choice',
                             isSeeMore: true,
-                            onTap: () {},
+                            onTap: () {
+                              context.push(Routes.selectDeityScreen);
+                            },
                           ),
                         ),
                         Padding(

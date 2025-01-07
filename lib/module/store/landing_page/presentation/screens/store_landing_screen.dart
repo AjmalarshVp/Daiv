@@ -13,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -63,10 +64,27 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
           CartBloc(cartApi: CartApiImpl())..add(GetCart()),
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: 'Hi, Ashwika!!',
-          leadingWidget: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 7),
-            child: Image.asset(AssetsPath.user),
+          title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+          leadingWidget: GestureDetector(
+            onTap: () {
+              context.push(Routes.profileLandingPage);
+            },
+            child: Container(
+              width: 44,
+              height: 44,
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: UserDetails.instance?.image != null
+                      ? NetworkImage(
+                          '${UserDetails.instance?.image}',
+                        )
+                      : const AssetImage(AssetsPath.daivLogo),
+                ),
+              ),
+            ),
           ),
           action: [
             CustomSvgIcons(
