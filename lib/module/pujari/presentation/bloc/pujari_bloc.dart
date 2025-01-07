@@ -1,6 +1,6 @@
 import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
 import 'package:daiv/module/pujari/data/model/category_model.dart';
-import 'package:daiv/module/pujari/data/model/dyanmic_json_model.dart';
+import 'package:daiv/module/pujari/data/model/filter_json_model.dart';
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/module/pujari/data/model/option_model.dart';
 import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
@@ -45,7 +45,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
   }
 
   _getFilteredPujari(GetFilteredPujari event, Emitter<PujariState> emit) async {
-    DynamicJsonModel model = DynamicJsonModel();
+    FilterJsonModel model = FilterJsonModel();
     model.addField('caste', event.caste);
     model.addField('state', event.state);
     model.addField('pujaMode', event.mode);

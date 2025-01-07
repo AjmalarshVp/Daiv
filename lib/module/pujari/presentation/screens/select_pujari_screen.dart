@@ -1,3 +1,4 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo_impl.dart';
 import 'package:daiv/module/pujari/presentation/arguments/pujari_screen_args.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
@@ -5,6 +6,7 @@ import 'package:daiv/module/pujari/presentation/widgets/pujari_sort_filter_widge
 import 'package:daiv/module/pujari/presentation/widgets/select_pujari_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -98,6 +100,19 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                 child: BlocBuilder<PujariBloc, PujariState>(
                   builder: (context, state) {
                     if (state is FilteredPujariState) {
+                      if (state.data.isEmpty) {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            TextWidget(
+                              textContent: 'No results found',
+                              tStyle: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()!
+                                  .medium20!,
+                            )
+                          ],
+                        );
+                      }
                       return GridView.builder(
                           itemCount: state.data.length,
                           shrinkWrap: true,
@@ -119,7 +134,12 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                             );
                           });
                     } else {
-                      return const CircularProgressIndicator();
+                      return const Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircularProgressIndicator(),
+                        ],
+                      );
                     }
                   },
                 ),

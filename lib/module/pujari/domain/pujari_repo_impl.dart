@@ -2,7 +2,7 @@ import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
 import 'package:daiv/module/pujari/data/model/category_model.dart';
-import 'package:daiv/module/pujari/data/model/dyanmic_json_model.dart';
+import 'package:daiv/module/pujari/data/model/filter_json_model.dart';
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/module/pujari/data/model/option_model.dart';
 import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
@@ -83,7 +83,7 @@ class PujariRepoImpl extends PujariRepo {
   }
 
   @override
-  Future<List<PujariContent>> getFilteredPujari(DynamicJsonModel data) async {
+  Future<List<PujariContent>> getFilteredPujari(FilterJsonModel data) async {
     try {
       NetworkResponseModel responseModel = await service.get(
           endpoint: ApiEndPoints.getFilteredPujari,
