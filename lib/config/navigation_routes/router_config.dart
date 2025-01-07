@@ -82,18 +82,19 @@ import 'package:daiv/module/profile/presentation/screens/follow.dart';
 import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
-import 'package:daiv/module/pujari_screen/presentation/arguments/my_cart_pujari_args.dart';
-import 'package:daiv/module/pujari_screen/presentation/arguments/puja_details_args.dart';
-import 'package:daiv/module/pujari_screen/presentation/arguments/puja_list_args.dart';
-import 'package:daiv/module/pujari_screen/presentation/arguments/select_pujari_args.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/cart_without_address_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/my_cartwith_address_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_add_address_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_details_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_landing_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_list_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/pujari_profile_screen.dart';
-import 'package:daiv/module/pujari_screen/presentation/screens/select_pujari_screen.dart';
+import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
+import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart';
+import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart';
+import 'package:daiv/module/pujari/presentation/arguments/pujari_screen_args.dart';
+import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
+import 'package:daiv/module/pujari/presentation/screens/cart_without_address_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/my_cartwith_address_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_add_address_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_details_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_landing_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_list_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/select_pujari_screen.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_lp.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
@@ -106,11 +107,15 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
@@ -584,11 +589,6 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.pujariListLandingScreen,
-      builder: (context, state) =>
-          PujariListLandingScreen(args: state.extra as PujaListArgs),
-    ),
-    GoRoute(
       path: Routes.productDetailScreen,
       builder: (context, state) =>
           ProductDetailScreen(args: state.extra as ProductScreenArgs),
@@ -620,7 +620,7 @@ final router = GoRouter(
     GoRoute(
         path: Routes.pujaDetailScreen,
         builder: (context, state) => PujaDetailScreen(
-              args: state.extra as PoojadetailArgs,
+              args: state.extra as PoojaDetailArgs,
             )),
     GoRoute(
         path: Routes.pujariListLandingScreen,
@@ -629,7 +629,9 @@ final router = GoRouter(
             )),
     GoRoute(
       path: Routes.selectPujariScreen,
-      builder: (context, state) => const SelectPujariScreen(),
+      builder: (context, state) => SelectPujariScreen(
+        args: state.extra as PujariScreenArgs,
+      ),
     ),
     GoRoute(
       path: Routes.myCartPujariScreen,
