@@ -1,0 +1,102 @@
+import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
+import 'package:daiv/module/pujari/data/model/category_model.dart';
+import 'package:daiv/module/pujari/data/model/dyanmic_json_model.dart';
+import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
+import 'package:daiv/module/pujari/data/model/option_model.dart';
+import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
+import 'package:daiv/module/pujari/domain/pujari_repo.dart';
+import 'package:daiv/utils/constants/api_end_points.dart';
+
+class PujariRepoImpl extends PujariRepo {
+  final NetworkService service = NetworkService();
+  @override
+  Future<List<Response>> getAllPujariCategory() async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+        endpoint: ApiEndPoints.getPujariCategory,
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      PujariCategoryModel model =
+          PujariCategoryModel.fromJson(responseModel.body);
+      return model.response;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  Future<List<SubCategoryResponse>> getPujariSubCategory(int id) async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+        endpoint: ApiEndPoints.getPujariSubCategory(id),
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      PujariSubCategoryModel model =
+          PujariSubCategoryModel.fromJson(responseModel.body);
+      return model.responses;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  @override
+  Future<CategoryDetailModel> getCategoryDetail(int id) async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+        endpoint: ApiEndPoints.getCategoryDetail(id),
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      CategoryDetailModel model =
+          CategoryDetailModel.fromJson(responseModel.body);
+      return model;
+    } catch (e) {
+      throw 'Error';
+    }
+  }
+
+  @override
+  Future<OptionsModel> getAllOption() async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+        endpoint: ApiEndPoints.getAllOptions,
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      OptionsModel model = OptionsModel.fromJson(responseModel.body);
+      return model;
+    } catch (e) {
+      throw 'Error';
+    }
+  }
+
+  @override
+  Future<List<PujariContent>> getFilteredPujari(DynamicJsonModel data) async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+          endpoint: ApiEndPoints.getFilteredPujari,
+          queryParameters: data.toJson());
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      FilteredPujariModel model =
+          FilteredPujariModel.fromJson(responseModel.body);
+      return model.content;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+}

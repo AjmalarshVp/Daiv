@@ -116,4 +116,11 @@ class ApiEndPoints {
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
   static const orderSeva = 'temple/user/order/seva';
+  static const getPujariCategory = 'purohit/puja/categories/all';
+  static const getAllOptions = 'purohit/states/caste';
+  static const getFilteredPujari = 'purohit/getAll';
+  static String getPujariSubCategory(int categoryId) =>
+      'purohit/category/$categoryId/subcategories';
+  static String getCategoryDetail(int categoryId) =>
+      'purohit/subcategory/$categoryId';
 }
