@@ -1,36 +1,41 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class TempleExploreWidget extends StatelessWidget {
-  const TempleExploreWidget({super.key});
+  const TempleExploreWidget({
+    super.key,
+    required this.temples,
+  });
+  final List<Content> temples;
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return ListView.builder(
       scrollDirection: Axis.horizontal,
+      itemCount: temples.length > 3 ? 3 : temples.length,
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
+        final temple = temples[index];
         return Padding(
           padding: const EdgeInsets.all(10.0),
           child: Container(
             width: size.width / 1.91,
             decoration: BoxDecoration(
-              // image: const DecorationImage(
-              //   image: AssetImage("assets/png/seva_png.png"),
-              // ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF000000).withOpacity(0.14),
-                    blurRadius: 3,
-                    spreadRadius: 1,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12)),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF000000).withOpacity(0.14),
+                  blurRadius: 3,
+                  spreadRadius: 1,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(12.0),
               child: Column(
@@ -41,15 +46,27 @@ class TempleExploreWidget extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(
                             right: 10, left: 1, top: 10, bottom: 10),
-                        child: Image.asset(
-                          "assets/png/exlore_temple.png",
-                          fit: BoxFit.fill,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.network(
+                            temple.templeThumbnailUrl ?? '',
+                            errorBuilder: (_, __, ___) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            },
+                            fit: BoxFit.fill,
+                            height: 190,
+                          ),
                         ),
                       ),
                       Positioned(
-                          top: 15,
-                          right: 15,
-                          child: CustomSvgIcons(icon: SvgIcons.favIcon)),
+                        top: 15,
+                        right: 15,
+                        child: CustomSvgIcons(
+                          icon: SvgIcons.favIcon,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(
@@ -58,7 +75,7 @@ class TempleExploreWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 0),
                     child: Text(
-                      "Shri Ram Mandir ",
+                      temple.templeName ?? '',
                       style: Theme.of(context)
                           .extension<TextStyleThemeExtension>()
                           ?.bold14!,
@@ -66,10 +83,9 @@ class TempleExploreWidget extends StatelessWidget {
                   ),
                   5.hGap,
                   Row(
-                    // mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text(
-                        "Lord Ram",
+                        temple.mainDeityName ?? '',
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.bold14!,
@@ -81,7 +97,7 @@ class TempleExploreWidget extends StatelessWidget {
                       ),
                       5.wGap,
                       Text(
-                        "4.9",
+                        temple.rating.toString(),
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.greyRegular10!
@@ -101,25 +117,20 @@ class TempleExploreWidget extends StatelessWidget {
                     children: [
                       CustomSvgIcons(icon: SvgIcons.locationIcon),
                       5.wGap,
-                      Text("Varanasi",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium13!
-                              .copyWith(color: Colors.black)),
+                      Text(
+                        temple.address ?? '',
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium13!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+                      ),
                     ],
                   )
                 ],
               ),
             ),
-
-            // Column(
-            //   children: [
-            //     Container(
-            //       child: Image.asset("assets/png/exlore_temple.png"),
-            //     ),
-            //     Text("")
-            //   ],
-            // ),
           ),
         );
       },

@@ -124,3 +124,9 @@ final class DonationOrderErrorState extends SevaState {
 
   DonationOrderErrorState(this.error);
 }
+
+final class ExploreTempleDataFetchedState extends SevaState{
+  final TempleExploreModel templeExplores;
+
+  ExploreTempleDataFetchedState(this.templeExplores);
+}

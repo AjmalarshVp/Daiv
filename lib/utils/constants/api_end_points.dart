@@ -127,4 +127,5 @@ class ApiEndPoints {
   static const getTotalCoins = 'game/user/totalPoints';
   static const getFollowersAndFollowing = 'follower/followerCount';
   static const getGeneralUsers = 'follower/profile/data';
+  static const getExploreTemple = 'temple/explore';
 }

@@ -124,3 +124,5 @@ final class GetDonationByTempleEvent extends SevaEvent {
 
   GetDonationByTempleEvent({required this.templeId, required this.item});
 }
+
+final class GetAllExploreTempleEvent extends SevaEvent {}
