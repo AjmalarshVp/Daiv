@@ -22,6 +22,7 @@ class ApiEndPoints {
   static const postUpdateUserProfile = "/user/profiles/update";
   static const postSendOtp = "/user/profiles/send/otp";
   static const postVerifyOtp = "/user/profiles/update/phone";
+  static const postVerifyEmail = "/user/profiles/verify/send-email";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";

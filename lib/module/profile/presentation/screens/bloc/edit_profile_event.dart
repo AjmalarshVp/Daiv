@@ -1,7 +1,5 @@
-
 import '../../../data/model/ph_otp_verify_model.dart';
 import '../../../data/model/user_profile_post_model.dart';
-
 
 abstract class ProfileEvent {}
 
@@ -16,6 +14,10 @@ class VerifyPhoneEvent extends ProfileEvent {
   final PhoneVerificationRequest request;
 
   VerifyPhoneEvent(this.request);
+}
+
+class VerifyEmailEvent extends ProfileEvent {
+  VerifyEmailEvent();
 }
 
 class FetchUserProfileEvent extends ProfileEvent {}

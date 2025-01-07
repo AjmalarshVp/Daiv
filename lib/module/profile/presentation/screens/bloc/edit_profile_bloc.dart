@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../data/domain/profile_repository_impl.dart'; // Import unified repository
 import 'edit_profile_event.dart';
 import 'edit_profile_state.dart';
@@ -10,9 +11,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     required this.profileRepository,
   }) : super(PhOtpSentInitialState()) {
     on<ProfileEvent>(_onProfileEvent);
+    on<VerifyEmailEvent>(_verifyEmailEvent);
   }
 
-  Future<void> _onProfileEvent(ProfileEvent event, Emitter<ProfileState> emit) async {
+  Future<void> _onProfileEvent(
+      ProfileEvent event, Emitter<ProfileState> emit) async {
     if (event is SendOtpEvent) {
       emit(PhOtpSentLoadingState());
       try {
@@ -27,7 +30,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
         emit(PhOtpSentErrorState(message: e.toString()));
       }
-
     } else if (event is VerifyPhoneEvent) {
       emit(PhoneVerificationLoadingState());
       try {
@@ -53,5 +55,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         emit(UserProfilePostError("Failed to update profile: $e"));
       }
     }
+  }
+
+  _verifyEmailEvent(VerifyEmailEvent event, Emitter<ProfileState> emit) async {
+    bool res = await profileRepository.verifyEmail();
+
+    emit(VerificationMailSent(res));
   }
 }

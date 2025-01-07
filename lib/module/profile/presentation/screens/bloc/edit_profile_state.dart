@@ -1,9 +1,12 @@
-
+import 'package:equatable/equatable.dart';
 
 import '../../../data/model/ph_otp_model.dart';
 import '../../../data/model/user_profile_get_model.dart';
 
-abstract class ProfileState {}
+abstract class ProfileState extends Equatable {
+  @override
+  List<Object> get props => [];
+}
 
 class PhOtpSentInitialState extends ProfileState {}
 
@@ -61,4 +64,12 @@ class UserProfilePostError extends ProfileState {
   final String error;
 
   UserProfilePostError(this.error);
+}
+
+class VerificationMailSent extends ProfileState {
+  final bool error;
+
+  VerificationMailSent(this.error);
+  @override
+  List<Object> get props => [error];
 }

@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/api_end_points.dart';
-
 import '../model/ph_otp_model.dart';
 import '../model/ph_otp_verify_model.dart';
 import '../model/user_profile_get_model.dart';
@@ -110,6 +109,23 @@ class ProfileRepository implements IProfileRepository {
       }
     } catch (e) {
       return "Error occurred while updating profile: $e";
+    }
+  }
+
+  @override
+  Future<bool> verifyEmail() async {
+    try {
+      final response = await _networkService.get(
+        endpoint: ApiEndPoints.postVerifyEmail,
+      );
+
+      if (response.error) {
+        throw response;
+      } else {
+        return true;
+      }
+    } catch (e) {
+      return false;
     }
   }
 }
