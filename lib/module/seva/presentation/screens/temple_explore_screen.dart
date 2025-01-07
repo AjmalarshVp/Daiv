@@ -131,6 +131,7 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                                     widget.args.item
                                         .toLowerCase()
                                         .contains('prasadham')) {
+                                  print('prasadham');
                                   context.push(
                                     Routes.prasadhamTempleScreen,
                                     extra: PrasadhamTempleScreenArgs(
