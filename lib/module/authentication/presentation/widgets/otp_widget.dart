@@ -94,6 +94,8 @@ class _OtpWidgetState extends State<OtpWidget> {
 
   @override
   Widget build(BuildContext context) {
+    print("shreya");
+    print(widget.isInvalid);
     if (widget.isInvalid != '') {
       otpFieldStyle = errorStyle;
     }

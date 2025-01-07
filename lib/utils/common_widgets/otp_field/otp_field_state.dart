@@ -14,6 +14,8 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
   bool ending = false;
   bool hasFocus = false;
   String text = '';
+  bool isError = false;
+  String errorMessage = "";
 
   @override
   void initState() {
@@ -53,7 +55,20 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return _viewWithOutCustomKeyBoard();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _viewWithOutCustomKeyBoard(),
+        if (isError)
+          Padding(
+            padding: const EdgeInsets.only(top: 16,left: 8,bottom: 19,),
+            child: Text(
+              errorMessage,
+              style: const TextStyle(color: Colors.red, fontSize: 14),
+            ),
+          ),
+      ],
+    );
   }
 
   Widget _viewWithOutCustomKeyBoard() {
@@ -64,9 +79,10 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
         height: widget.fieldHeight,
         child: Stack(children: [
           Row(
-              mainAxisAlignment:
-                  widget.mainAxisAlignment ?? MainAxisAlignment.center,
-              children: _buildBody(context)),
+            mainAxisAlignment:
+            widget.mainAxisAlignment ?? MainAxisAlignment.center,
+            children: _buildBody(context),
+          ),
           AbsorbPointer(
             absorbing: true,
             child: Opacity(
@@ -89,15 +105,22 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
                 },
                 onChanged: (text) {
                   this.text = text;
-                  // FocusScope.of(context).nextFocus();
+
                   if (ending && text.length == widget.maxLength) {
                     return;
                   }
+
+                  setState(() {
+                    errorMessage = ""; // Clear error message when typing
+                  });
+
                   _bindTextIntoWidget(text);
-                  setState(() {});
                   widget.onChange(text);
+                  debugPrint("OTP Input: $otpInput");
                   ending = text.length == widget.maxLength;
+
                   if (ending) {
+                    _validateOtp(text); // Validate OTP after entering complete OTP
                     widget.onSubmit(text);
                     FocusScope.of(context).unfocus();
                   }
@@ -109,6 +132,26 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
       ),
     );
   }
+
+  void _validateOtp(String enteredOtp) {
+    String otpInputString = otpInput.join('');
+
+    print('Entered OTP: $enteredOtp');
+    print('OTP Input as String: $otpInputString');
+
+    if (enteredOtp.trim() != otpInputString.trim()) {
+      setState(() {
+        isError = true;
+        errorMessage = "OTP is invalid, please try again";
+      });
+    } else {
+      setState(() {
+        isError = false;
+        errorMessage = ""; // Clear error message
+      });
+    }
+  }
+
 
   List<Widget> _buildBody(BuildContext context) {
     var tmp = <Widget>[];
@@ -150,39 +193,43 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
 
     Widget showCursorWidget() => widget.showCursor!
         ? _shouldHighlight(i)
-            ? cursorWidget(
-                cursorColor: widget.cursorColor,
-                cursorWidth: widget.cursorWidth,
-                index: i)
-            : const SizedBox.shrink()
+        ? cursorWidget(
+        cursorColor: widget.cursorColor,
+        cursorWidth: widget.cursorWidth,
+        index: i)
+        : const SizedBox.shrink()
         : const SizedBox.shrink();
 
-    fieldBorderColor = widget.highlightBorder && _shouldHighlight(i)
-        ? widget.otpFieldStyle!.activeFieldBorderColor
-        : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBorderColor !=
-                    Colors.transparent)
-            ? widget.otpFieldStyle!.filledFieldBorderColor
-            : widget.otpFieldStyle!.defaultFieldBorderColor;
+    // Check if OTP is invalid
+    if (isError) {
+      fieldBorderColor = Colors.redAccent;  // Set border color to red if OTP is invalid
+    } else {
+      fieldBorderColor = widget.highlightBorder && _shouldHighlight(i)
+          ? widget.otpFieldStyle!.activeFieldBorderColor
+          : (otpInput[i].isNotEmpty &&
+          widget.otpFieldStyle?.filledFieldBorderColor != Colors.transparent)
+          ? widget.otpFieldStyle!.filledFieldBorderColor
+          : widget.otpFieldStyle!.defaultFieldBorderColor;
+    }
+
     fieldBackgroundColor = widget.highlightBorder && _shouldHighlight(i)
         ? widget.otpFieldStyle!.activeFieldBackgroundColor
         : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBackgroundColor !=
-                    Colors.transparent)
-            ? widget.otpFieldStyle!.filledFieldBackgroundColor
-            : widget.otpFieldStyle!.defaultFieldBackgroundColor;
+        widget.otpFieldStyle?.filledFieldBackgroundColor != Colors.transparent)
+        ? widget.otpFieldStyle!.filledFieldBackgroundColor
+        : widget.otpFieldStyle!.defaultFieldBackgroundColor;
 
     fieldBorderGradient = widget.highlightBorder &&
-            _shouldHighlight(i) &&
-            widget.otpFieldStyle?.activeFieldBorderGradient != null
+        _shouldHighlight(i) &&
+        widget.otpFieldStyle?.activeFieldBorderGradient != null
         ? widget.otpFieldStyle!.activeFieldBorderGradient
         : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBorderGradient != null)
-            ? widget.otpFieldStyle!.filledFieldBorderGradient
-            : widget.otpFieldStyle?.defaultFieldBorderGradient;
+        widget.otpFieldStyle?.filledFieldBorderGradient != null)
+        ? widget.otpFieldStyle!.filledFieldBorderGradient
+        : widget.otpFieldStyle?.defaultFieldBorderGradient;
 
-    if (widget.otpFieldDecoration ==
-        OtpFieldDecoration.underlinedPinBoxDecoration) {
+    // Define the decoration for the field based on the field style
+    if (widget.otpFieldDecoration == OtpFieldDecoration.underlinedPinBoxDecoration) {
       boxDecoration = BoxDecoration(
         border: Border(
           bottom: BorderSide(
@@ -191,8 +238,7 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
           ),
         ),
       );
-    } else if (widget.otpFieldDecoration ==
-        OtpFieldDecoration.defaultPinBoxDecoration) {
+    } else if (widget.otpFieldDecoration == OtpFieldDecoration.defaultPinBoxDecoration) {
       boxDecoration = BoxDecoration(
           border: Border.all(color: fieldBorderColor, width: 2.0),
           color: fieldBackgroundColor,
@@ -206,8 +252,7 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
             ),
             borderRadius: BorderRadius.circular(8.0));
       }
-    } else if (widget.otpFieldDecoration ==
-        OtpFieldDecoration.roundedPinBoxDecoration) {
+    } else if (widget.otpFieldDecoration == OtpFieldDecoration.roundedPinBoxDecoration) {
       boxDecoration = BoxDecoration(
         border: Border.all(
           color: fieldBorderColor,
@@ -229,16 +274,14 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
       boxDecoration = BoxDecoration(
           border: Border.all(color: fieldBorderColor, width: 2.0),
           color: fieldBackgroundColor,
-          borderRadius:
-              BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
+          borderRadius: BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
       if (fieldBorderGradient != null) {
         foregroundBoxDecoration = BoxDecoration(
             border: GradientBoxBorder(
               gradient: fieldBorderGradient,
               width: 2.0,
             ),
-            borderRadius:
-                BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
+            borderRadius: BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
       }
     }
 
@@ -255,13 +298,16 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
             Center(
               child: Text(
                 _getPinDisplay(i),
-                style: widget.otpFieldStyle?.textStyle,
+                style: TextStyle(
+                  color: isError ? Colors.redAccent : widget.otpFieldStyle?.textStyle?.color,  // Change text color to red if OTP is invalid
+                ),
                 textAlign: TextAlign.center,
               ),
             ),
           ],
         ));
   }
+
 
   String _getPinDisplay(int position) {
     var display = '';
