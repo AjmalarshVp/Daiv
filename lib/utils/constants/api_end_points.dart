@@ -81,20 +81,20 @@ class ApiEndPoints {
   static const eCommFavourites = "e-commerce/favourites";
   static const eCommAddFavourite = "e-commerce/favourites/add";
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
-  static const eCommProductDetails = "e-commerce/products/details";
-  static const eCommCategories = "e-commerce/product/categories";
+  static const eCommProductDetails = "e-commerce/product/details";
+  static const eCommCategories = "e-commerce/product/category";
 
   static String eCommSubCategories(int categoryId) =>
       'e-commerce/product/category/$categoryId/sub-categories';
 
   static String eCommProductsByCategory(int categoryId) =>
-      'e-commerce/products/category/$categoryId';
+      'e-commerce/product/category/$categoryId';
 
   static String eCommProductsBySubCategory(int subCategoryId) =>
-      'e-commerce/products/sub-category/$subCategoryId';
+      'e-commerce/product/sub-category/$subCategoryId';
 
   static String eCommProductReviews(int productId) =>
-      'e-commerce/products/$productId/feedbacks';
+      'e-commerce/product/feedback/$productId';
   static const getTryLuck = "try/lock/all";
   static const postLuck = "try/lock/award";
 
