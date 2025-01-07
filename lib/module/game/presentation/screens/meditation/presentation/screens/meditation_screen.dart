@@ -61,9 +61,8 @@ class _MeditationScreenState extends State<MeditationScreen> {
 
     super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) =>
-        ShowCaseWidget.of(context).startShowCase([imageKey])
-    );
+    WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ShowCaseWidget.of(context).startShowCase([imageKey]));
   }
 
   startMusic() async {
@@ -96,6 +95,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+
     return CustomScaffold(
       appBar: CustomAppBar(
         title: 'Level ${widget.meditation.level}',
@@ -111,7 +111,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
               children: [
                 150.hGap,
                 Showcase(
-                  key:imageKey ,
+                  key: imageKey,
                   description: 'Meditate for the entire time and gain rewards',
                   child: Container(
                     height: 230.h,

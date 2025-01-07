@@ -1,8 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
-import 'package:daiv/module/astro/domain/i_astro_panchang_repository.dart';
-import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_bloc.dart';
-import 'package:daiv/module/astro/presentation/screens/bloc/astro_prediction_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -20,13 +17,13 @@ import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/models/astro_panchang_model.dart';
 import '../../data/models/astro_prediction_model.dart';
-import '../../domain/astro_panchang_repository_impl.dart';
-import '../../domain/astro_prediction_repository_impl.dart';
+import '../../domain/astro_repository_impl.dart';
+import '../bloc/astro_bloc.dart';
+import '../bloc/astro_event.dart';
+import '../bloc/astro_state.dart';
 
-import 'bloc/astro_panchang_bloc.dart';
-import 'bloc/astro_panchang_event.dart';
-import 'bloc/astro_panchang_state.dart';
-import 'bloc/astro_prediction_event.dart';
+
+
 
 class AstroLandingScreen extends StatefulWidget {
   const AstroLandingScreen({super.key});
@@ -38,6 +35,7 @@ class AstroLandingScreen extends StatefulWidget {
 class _AstroLandingScreenState extends State<AstroLandingScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+
   final tabs = ['Horoscope', 'Panchang', 'Calendar'];
   List<RashiModel> rashiList = [
     RashiModel(rashiName: 'Aries', icon: AssetsPath.ariesIcon),
@@ -71,70 +69,52 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   @override
   void initState() {
     super.initState();
+
     _tabController = TabController(length: tabs.length, vsync: this);
+
+
   }
 
-  // @override
-  // build(BuildContext context) {
-  //   zodiac = currSelectedRashi?.rashiName ?? '';
-  //
-  //   final theme = Theme.of(context);
-  //   final style = theme.extension<TextStyleThemeExtension>()!;
-  //   final size = MediaQuery.sizeOf(context);
-  //
-  //   return BlocProvider(
-  //     create: (context) => AstroPredictionBloc(
-  //       AstroPredictionRepositoryImpl(
-  //         NetworkService(),
-  //       ),
-  //     ),
-  //     child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
-  //       listener: (context, state) {
-  //         if (state is AstroPredictionErrorState) {
-  //           ScaffoldMessenger.of(context).showSnackBar(
-  //             SnackBar(content: Text(state.message)),
-  //           );
-  //         }
-  //       },
-  //       builder: (context, state) {
-  //         return CustomScaffold(
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    zodiac = currSelectedRashi?.rashiName ?? '';
+    final zodiac = currSelectedRashi?.rashiName ??
+        '';
 
     final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
+    final style = theme.extension<
+        TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
 
     return MultiBlocProvider(
-      providers: [
-        BlocProvider<AstroPredictionBloc>(
-          create: (context) => AstroPredictionBloc(
-            AstroPredictionRepositoryImpl(
-              NetworkService(),
-            ),
+        providers: [
+          BlocProvider<AstroBloc>(
+            create: (_) => AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService())),
           ),
-        ),
-        BlocProvider<AstroPanchangBloc>(
-          create: (context) => AstroPanchangBloc(
-            AstroPanchangRepositoryImpl(
-              NetworkService(),
-            ),
-          ),
-        ),
-      ],
-      child: BlocBuilder<AstroPredictionBloc, AstroPredictionState>(
-          builder: (context, predictionState) {
-        // Access AstroPredictionBloc state here
+        ],
+        child: BlocBuilder<AstroBloc, AstroState>(
+          builder: (context, state) {
+            print("Current state: $state");
 
-        return BlocBuilder<AstroPanchangBloc, AstroPanchangState>(
-          builder: (context, panchangState) {
-            // Access AstroPanchangBloc state here
+            if (state is AstroPanchangLoadingState) {
+              print("AstroPanchangLoadingState triggered");
+              return Center(child: CircularProgressIndicator());
+            }
 
-            return CustomScaffold(
-              appBar: CustomAppBar(
-                title: 'Hi, Ashwika!!',
+            if (state is AstroPanchangErrorState) {
+              print("AstroPanchangErrorState: ${state.message}");
+              return Center(child: Text('Error: ${state.message}'));
+            }
+            if (state is AstroPanchangLoadedState) {
+
+              print("AstroPanchangLoadedState: ${state.panchang}");}
+        return CustomScaffold(
+                appBar: CustomAppBar(title: 'Hi, Ashwika!!',
                 leadingWidget: Container(
                   width: 44,
                   height: 44,
@@ -150,7 +130,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                   ),
                 ),
                 action: [
-                  CustomSvgIcons(icon: SvgIcons.searchIcon),
+                  GestureDetector(
+                      onTap: () {
+                        context.push(Routes.globalSearchScreen);
+                      },
+                      child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
                   15.wGap,
                   CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   15.wGap,
@@ -170,63 +154,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
                         children: [
-                          // Container(
-                          //   alignment: Alignment.center,
-                          //   decoration: BoxDecoration(
-                          //     color: Colors.white54,
-                          //     borderRadius: BorderRadius.circular(10),
-                          //   ),
-                          //   padding: const EdgeInsets.all(3),
-                          //   child: TabBar(
-                          //     tabAlignment: TabAlignment.fill,
-                          //     controller: _tabController,
-                          //     dividerColor:
-                          //         const Color(0xffF7F7F7).withOpacity(0.02),
-                          //     labelColor: theme.primaryColor,
-                          //     // isScrollable: true,
-                          //     labelStyle: theme
-                          //         .extension<TextStyleThemeExtension>()!
-                          //         .bold14,
-                          //     unselectedLabelStyle: theme
-                          //         .extension<TextStyleThemeExtension>()!
-                          //         .bold14
-                          //         ?.copyWith(
-                          //           color: const Color(0xFF8D8E9F),
-                          //         ),
-                          //     unselectedLabelColor: theme
-                          //         .extension<BottomNavigationBarThemeData>()
-                          //         ?.unselectedItemColor,
-                          //     indicatorWeight: 0,
-                          //     indicator: BoxDecoration(
-                          //       border: Border.all(
-                          //         color: const Color(0xffF7F7F7),
-                          //       ),
-                          //       borderRadius: BorderRadius.circular(10),
-                          //       color: Colors.white,
-                          //       boxShadow: [
-                          //         BoxShadow(
-                          //           color:
-                          //               const Color(0xFF000000).withOpacity(0.14),
-                          //           blurRadius: 3,
-                          //           spreadRadius: 1,
-                          //           offset: const Offset(0, 5),
-                          //         ),
-                          //       ],
-                          //     ),
-                          //     indicatorSize: TabBarIndicatorSize.tab,
-                          //     indicatorColor: Colors.grey,
-                          //     indicatorPadding: EdgeInsets.zero,
-                          //     padding: EdgeInsets.zero,
-                          //     labelPadding: EdgeInsets.zero,
-                          //     onTap: (index) {},
-                          //     tabs: List.generate(
-                          //       tabs.length,
-                          //       (index) => Tab(
-                          //         text: tabs[index],
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
+
 
                           Container(
                             alignment: Alignment.center,
@@ -272,6 +200,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               indicatorPadding: EdgeInsets.zero,
                               padding: EdgeInsets.zero,
                               labelPadding: EdgeInsets.zero,
+
+
                               onTap: (index) {
                                 if (index == 1) {
                                   // Check if the second tab is selected
@@ -280,12 +210,13 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                   print(
                                       "Fetching Panchang data for date: $date");
 
-                                  // Dispatch event to AstroPanchangBloc
+                                  // Dispatch event to AstroBloc for fetching Panchang data
                                   context
-                                      .read<AstroPanchangBloc>()
+                                      .read<AstroBloc>()
                                       .add(FetchAstroPanchangEvent(date));
                                 }
                               },
+
                               tabs: List.generate(
                                 tabs.length,
                                 (index) => Tab(
@@ -387,13 +318,14 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                       currSelectedRashi = null;
                                                       isRashiSelected = false;
                                                       context
-                                                          .read<
-                                                              AstroPredictionBloc>()
+                                                          .read<AstroBloc>()
                                                           .add(
-                                                              FetchAstroPrediction(
-                                                            zodiac: zodiac,
-                                                            date: selectedDate,
-                                                          ));
+                                                            FetchAstroPredictionEvent(
+                                                              zodiac: zodiac,
+                                                              date:
+                                                                  selectedDate,
+                                                            ),
+                                                          );
                                                     }),
                                                     child: Text(
                                                       'Want to change rashi?',
@@ -408,7 +340,35 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             theme.primaryColor,
                                                       ),
                                                     ),
-                                                  ),
+                                                  )
+
+                                                  // GestureDetector(
+                                                  //   onTap: () => setState(() {
+                                                  //     currSelectedRashi = null;
+                                                  //     isRashiSelected = false;
+                                                  //     context
+                                                  //         .read<
+                                                  //             AstroPredictionBloc>()
+                                                  //         .add(
+                                                  //             FetchAstroPrediction(
+                                                  //           zodiac: zodiac,
+                                                  //           date: selectedDate,
+                                                  //         ));
+                                                  //   }),
+                                                  //   child: Text(
+                                                  //     'Want to change rashi?',
+                                                  //     style: style.medium14
+                                                  //         ?.copyWith(
+                                                  //       color:
+                                                  //           theme.primaryColor,
+                                                  //       decoration:
+                                                  //           TextDecoration
+                                                  //               .underline,
+                                                  //       decorationColor:
+                                                  //           theme.primaryColor,
+                                                  //     ),
+                                                  //   ),
+                                                  // ),
                                                 ],
                                               ),
                                               Row(
@@ -425,9 +385,11 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
                                                   Expanded(
                                                     child: PredictionText(
-                                                      textExtractor: (prediction) =>
-                                                          prediction
-                                                              .totalScoreText, // Example
+                                                      textExtractor:
+                                                          (prediction) =>
+                                                              prediction
+                                                                  .totalScoreText,
+                                                      // Example
                                                       style: style.medium14,
                                                     ),
                                                   )
@@ -465,6 +427,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                 ],
                                               ),
                                               10.hGap,
+
                                               GestureDetector(
                                                 onTap: () => context.push(
                                                   Routes.astroDetailsScreen,
@@ -477,26 +440,42 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                             ?.icon ??
                                                         ''), // Pass the icon name here
                                                   },
-                                                ),
+                                                ).whenComplete(() =>
+                                                    setState(() {
+                                                      currSelectedRashi = null;
+                                                      isRashiSelected = false;
+                                                      context
+                                                          .read<AstroBloc>()
+                                                          .add(
+                                                            FetchAstroPredictionEvent(
+                                                              zodiac: (currSelectedRashi
+                                                                          ?.rashiName ??
+                                                                      '')
+                                                                  .toUpperCase(), // Convert zodiac to uppercase
+                                                              date:
+                                                                  selectedDate, // Pass the desired date
+                                                            ),
+                                                          );
+                                                    })),
                                                 child: Container(
                                                   alignment: Alignment.center,
                                                   width: double.maxFinite,
                                                   decoration: BoxDecoration(
-                                                      color: Colors.white,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              12),
-                                                      boxShadow: [
-                                                        BoxShadow(
-                                                          color: Colors.black
-                                                              .withOpacity(
-                                                                  0.14),
-                                                          blurRadius: 2,
-                                                          spreadRadius: 2,
-                                                          offset: const Offset(
-                                                              1, 3),
-                                                        ),
-                                                      ]),
+                                                    color: Colors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            12),
+                                                    boxShadow: [
+                                                      BoxShadow(
+                                                        color: Colors.black
+                                                            .withOpacity(0.14),
+                                                        blurRadius: 2,
+                                                        spreadRadius: 2,
+                                                        offset:
+                                                            const Offset(1, 3),
+                                                      ),
+                                                    ],
+                                                  ),
                                                   padding:
                                                       const EdgeInsets.all(15),
                                                   child: Text(
@@ -505,6 +484,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                   ),
                                                 ),
                                               ),
+
+
                                               10.hGap,
                                             ],
                                           ),
@@ -513,114 +494,214 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                         SizedBox(
                                           height: size.height * 0.47,
                                           child: GridView.builder(
-                                            shrinkWrap: true,
-                                            physics:
-                                                const NeverScrollableScrollPhysics(),
-                                            itemCount: rashiList.length,
-                                            gridDelegate:
-                                                const SliverGridDelegateWithFixedCrossAxisCount(
-                                              crossAxisCount: 4,
-                                              crossAxisSpacing: 10,
-                                              mainAxisSpacing: 10,
-                                              childAspectRatio: 0.7,
-                                            ),
-                                            itemBuilder: (ctx, idx) =>
-                                                GestureDetector(
-                                              onTap: () {
-                                                setState(() {
-                                                  currSelectedRashi =
-                                                      rashiList[idx];
-                                                  isRashiSelected = true;
-                                                });
+                                              shrinkWrap: true,
+                                              physics:
+                                                  const NeverScrollableScrollPhysics(),
+                                              itemCount: rashiList.length,
+                                              gridDelegate:
+                                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                                crossAxisCount: 4,
+                                                crossAxisSpacing: 10,
+                                                mainAxisSpacing: 10,
+                                                childAspectRatio: 0.7,
+                                              ),
+                                              itemBuilder: (ctx, idx) =>
+                                                  //     GestureDetector(
+                                                  //   onTap: () {
+                                                  //     setState(() {
+                                                  //       currSelectedRashi =
+                                                  //           rashiList[idx];
+                                                  //       isRashiSelected = true;
+                                                  //     });
+                                                  //
+                                                  //     context
+                                                  //         .read<AstroPredictionBloc>()
+                                                  //         .add(
+                                                  //           FetchAstroPrediction(
+                                                  //             zodiac: (currSelectedRashi
+                                                  //                         ?.rashiName ??
+                                                  //                     '')
+                                                  //                 .toUpperCase(),
+                                                  //             // Convert zodiac to uppercase
+                                                  //             date:
+                                                  //                 selectedDate, // Pass the desired date
+                                                  //           ),
+                                                  //         );
+                                                  //
+                                                  //     print(currSelectedRashi
+                                                  //             ?.rashiName ??
+                                                  //         '');
+                                                  //
+                                                  //     print((currSelectedRashi
+                                                  //             ?.rashiName ??
+                                                  //         ''));
+                                                  //     print(selectedDate);
+                                                  //     print("rashi selected");
+                                                  //   },
+                                                  //   child: BlocListener<
+                                                  //       AstroPredictionBloc,
+                                                  //       AstroPredictionState>(
+                                                  //     listener: (context, state) {
+                                                  //       if (state
+                                                  //           is AstroPredictionLoadedState) {
+                                                  //         // Access and print the fetched response
+                                                  //         final prediction =
+                                                  //             state.prediction;
+                                                  //         print(
+                                                  //             "Fetched Prediction:");
+                                                  //         print(
+                                                  //             "Total Score Text: ${prediction.totalScoreText}");
+                                                  //         print(
+                                                  //             "Lucky Color: ${prediction.luckyColor}");
+                                                  //         print(
+                                                  //             "Lucky Numbers: ${prediction.luckyNumbers}");
+                                                  //         print(
+                                                  //             "Health Aspect: ${prediction.health.splitResponse}");
+                                                  //         // Add other details to print as required
+                                                  //       } else if (state
+                                                  //           is AstroPredictionErrorState) {
+                                                  //         print(
+                                                  //             "Error fetching prediction: ${state.message}");
+                                                  //       }
+                                                  //     },
+                                                  //     child: Column(
+                                                  //       mainAxisSize:
+                                                  //           MainAxisSize.min,
+                                                  //       children: [
+                                                  //         Container(
+                                                  //           width: 85,
+                                                  //           height: 85,
+                                                  //           decoration: BoxDecoration(
+                                                  //             borderRadius:
+                                                  //                 BorderRadius
+                                                  //                     .circular(15),
+                                                  //             color: Colors.white,
+                                                  //             boxShadow: [
+                                                  //               BoxShadow(
+                                                  //                 color: Colors.black
+                                                  //                     .withOpacity(
+                                                  //                         0.14),
+                                                  //                 blurRadius: 2,
+                                                  //                 spreadRadius: 2,
+                                                  //                 offset:
+                                                  //                     const Offset(
+                                                  //                         1, 3),
+                                                  //               ),
+                                                  //             ],
+                                                  //           ),
+                                                  //           child: Image.asset(
+                                                  //             rashiList[idx].icon,
+                                                  //             height: 20,
+                                                  //             fit: BoxFit.contain,
+                                                  //           ),
+                                                  //         ),
+                                                  //         5.hGap,
+                                                  //         Text(rashiList[idx]
+                                                  //             .rashiName),
+                                                  //       ],
+                                                  //     ),
+                                                  //   ),
+                                                  // ),
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      setState(() {
+                                                        currSelectedRashi =
+                                                            rashiList[idx];
+                                                        isRashiSelected = true;
+                                                      });
 
-                                                context
-                                                    .read<AstroPredictionBloc>()
-                                                    .add(
-                                                      FetchAstroPrediction(
-                                                        zodiac: (currSelectedRashi
-                                                                    ?.rashiName ??
-                                                                '')
-                                                            .toUpperCase(), // Convert zodiac to uppercase
-                                                        date:
-                                                            selectedDate, // Pass the desired date
-                                                      ),
-                                                    );
+                                                      // Dispatch FetchAstroPredictionEvent using the common AstroBloc
+                                                      context
+                                                          .read<AstroBloc>()
+                                                          .add(
+                                                            FetchAstroPredictionEvent(
+                                                              zodiac: (currSelectedRashi
+                                                                          ?.rashiName ??
+                                                                      '')
+                                                                  .toUpperCase(), // Convert zodiac to uppercase
+                                                              date:
+                                                                  selectedDate, // Pass the desired date
+                                                            ),
+                                                          );
 
-                                                print(currSelectedRashi
-                                                        ?.rashiName ??
-                                                    '');
-
-                                                print((currSelectedRashi
-                                                        ?.rashiName ??
-                                                    ''));
-                                                print(selectedDate);
-                                                print("rashi selected");
-                                              },
-                                              child: BlocListener<
-                                                  AstroPredictionBloc,
-                                                  AstroPredictionState>(
-                                                listener: (context, state) {
-                                                  if (state
-                                                      is AstroPredictionLoadedState) {
-                                                    // Access and print the fetched response
-                                                    final prediction =
-                                                        state.prediction;
-                                                    print(
-                                                        "Fetched Prediction:");
-                                                    print(
-                                                        "Total Score Text: ${prediction.totalScoreText}");
-                                                    print(
-                                                        "Lucky Color: ${prediction.luckyColor}");
-                                                    print(
-                                                        "Lucky Numbers: ${prediction.luckyNumbers}");
-                                                    print(
-                                                        "Health Aspect: ${prediction.health.splitResponse}");
-                                                    // Add other details to print as required
-                                                  } else if (state
-                                                      is AstroPredictionErrorState) {
-                                                    print(
-                                                        "Error fetching prediction: ${state.message}");
-                                                  }
-                                                },
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Container(
-                                                      width: 85,
-                                                      height: 85,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(15),
-                                                        color: Colors.white,
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                            color: Colors.black
-                                                                .withOpacity(
-                                                                    0.14),
-                                                            blurRadius: 2,
-                                                            spreadRadius: 2,
-                                                            offset:
-                                                                const Offset(
-                                                                    1, 3),
+                                                      print(currSelectedRashi
+                                                              ?.rashiName ??
+                                                          '');
+                                                      print((currSelectedRashi
+                                                              ?.rashiName ??
+                                                          ''));
+                                                      print(selectedDate);
+                                                      print("rashi selected");
+                                                    },
+                                                    child: BlocListener<
+                                                        AstroBloc, AstroState>(
+                                                      listener:
+                                                          (context, state) {
+                                                        if (state
+                                                            is AstroPredictionLoadedState) {
+                                                          final prediction =
+                                                              state.prediction;
+                                                          print(
+                                                              "Fetched Prediction:");
+                                                          print(
+                                                              "Total Score Text: ${prediction.totalScoreText}");
+                                                          print(
+                                                              "Lucky Color: ${prediction.luckyColor}");
+                                                          print(
+                                                              "Lucky Numbers: ${prediction.luckyNumbers}");
+                                                          print(
+                                                              "Health Aspect: ${prediction.health.splitResponse}");
+                                                        } else if (state
+                                                            is AstroErrorState) {
+                                                          print(
+                                                              "Error fetching prediction: ${state.message}");
+                                                        }
+                                                      },
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Container(
+                                                            width: 85,
+                                                            height: 85,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          15),
+                                                              color:
+                                                                  Colors.white,
+                                                              boxShadow: [
+                                                                BoxShadow(
+                                                                  color: Colors
+                                                                      .black
+                                                                      .withOpacity(
+                                                                          0.14),
+                                                                  blurRadius: 2,
+                                                                  spreadRadius:
+                                                                      2,
+                                                                  offset:
+                                                                      const Offset(
+                                                                          1, 3),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                            child: Image.asset(
+                                                              rashiList[idx]
+                                                                  .icon,
+                                                              height: 20,
+                                                              fit: BoxFit
+                                                                  .contain,
+                                                            ),
                                                           ),
+                                                          5.hGap,
+                                                          Text(rashiList[idx]
+                                                              .rashiName),
                                                         ],
                                                       ),
-                                                      child: Image.asset(
-                                                        rashiList[idx].icon,
-                                                        height: 20,
-                                                        fit: BoxFit.contain,
-                                                      ),
                                                     ),
-                                                    5.hGap,
-                                                    Text(rashiList[idx]
-                                                        .rashiName),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                                  )),
                                         ),
                                       10.hGap,
                                       Row(
@@ -691,7 +772,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                   12.hGap,
                                                   CommonElevatedButton(
                                                     label: 'Try your luck!',
-                                                    width: 90,
+                                                    // width: 90,
                                                     height: 30,
                                                     labelTStyle: style.medium12
                                                         ?.copyWith(
@@ -745,7 +826,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                   12.hGap,
                                                   CommonElevatedButton(
                                                     label: 'Try your luck!',
-                                                    width: 90,
+                                                    // width: 90,
                                                     height: 30,
                                                     labelTStyle: style.medium12
                                                         ?.copyWith(
@@ -1574,29 +1655,43 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                           style: style.bold14,
                                                         ),
                                                         7.hGap,
-                                                        PanchangText(
-                                                          textExtractor:
-                                                              (panchang) =>
-                                                                  "${panchang.brahmaMuhurta}",
-                                                          style: style
-                                                              .regular14lightGrey,
-                                                          defaultMessage: "",
-                                                        ),
-                                                        4.hGap,
-                                                        Text(
-                                                          'To',
-                                                          style: style
-                                                              .regular14lightGrey,
-                                                        ),
-                                                        4.hGap,
-                                                        PanchangText(
-                                                          textExtractor:
-                                                              (panchang) =>
-                                                                  "${panchang.brahmaMuhurta}",
-                                                          style: style
-                                                              .regular14lightGrey,
-                                                          defaultMessage: "",
-                                                        ),
+
+
+                                                            // First PanchangText for 'start' time
+                                                            PanchangText(
+                                                              textExtractor: (panchang) => "${panchang.brahmaMuhurta?['start']}",
+                                                              style: style.regular14lightGrey,
+                                                              defaultMessage: "",
+                                                            ),
+                                                            4.hGap,  // Space between elements
+                                                            // "To" text in between
+                                                            Text(
+                                                              'To',
+                                                              style: style.regular14lightGrey,
+                                                            ),
+                                                            4.hGap,  // Space between elements
+                                                            // Second PanchangText for 'end' time
+                                                            PanchangText(
+                                                              textExtractor: (panchang) => "${panchang.brahmaMuhurta?['end']}",
+                                                              style: style.regular14lightGrey,
+                                                              defaultMessage: "",
+                                                            ),
+
+                                                        //
+                                                        // PanchangText(
+                                                        //   textExtractor: (panchang) {
+                                                        //     // Assuming brahmaMuhurta is a Map or an object with start and end properties
+                                                        //     final start = panchang.brahmaMuhurta?['start']; // or panchang.brahmaMuhurta.start
+                                                        //     final end = panchang.brahmaMuhurta?['end']; // or panchang.brahmaMuhurta.end
+                                                        //
+                                                        //     // Format the start and end times as you want
+                                                        //     return "${start} To\n${end}";
+                                                        //   },
+                                                        //   style: style.regular14lightGrey,
+                                                        //   defaultMessage: "",
+                                                        // )
+
+
                                                       ],
                                                     ),
                                                   ),
@@ -2242,62 +2337,18 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                   ),
                 ],
               ),
-            );
-          },
-        );
-      }),
-    );
+
+
+            );}
+
+            // return Center(child: Text("unkonw", style: TextStyle(color: Colors.white, fontSize: 20),)) ;
+
+
+        ));
   }
 }
 
-//
-// class PredictionText extends StatelessWidget {
-//   final String Function(AstroPrediction prediction) textExtractor;
-//   final TextStyle? style;
-//   final String defaultMessage;
-//   final Widget? loadingWidget;
-//
-//   const PredictionText({
-//     Key? key,
-//     required this.textExtractor,
-//     this.style,
-//     this.defaultMessage = 'Select a Rashi to view predictions.',
-//     this.loadingWidget, required Color Function(dynamic prediction) colorExtractor,
-//   }) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
-//       listener: (context, state) {
-//         if (state is AstroPredictionErrorState) {
-//           ScaffoldMessenger.of(context).showSnackBar(
-//             SnackBar(content: Text(state.message)),
-//           );
-//         }
-//       },
-//       builder: (context, state) {
-//         if (state is AstroPredictionLoadedState) {
-//           return Text(
-//             textExtractor(state.prediction),
-//             style: style,
-//           );
-//         } else if (state is AstroPredictionLoadingState) {
-//           return loadingWidget ?? CircularProgressIndicator();
-//         } else if (state is AstroPredictionErrorState) {
-//           return Text(
-//             'Error: ${state.message}',
-//             style: style?.copyWith(color: Colors.red),
-//           );
-//         } else {
-//           return Text(
-//             defaultMessage,
-//             style: style,
-//           );
-//         }
-//       },
-//     );
-//   }
-// }
+
 class PredictionText extends StatelessWidget {
   final String Function(AstroPrediction prediction) textExtractor;
   final Color Function(AstroPrediction prediction)? colorExtractor;
@@ -2316,9 +2367,9 @@ class PredictionText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
+    return BlocConsumer<AstroBloc, AstroState>(
       listener: (context, state) {
-        if (state is AstroPredictionErrorState) {
+        if (state is AstroErrorState) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(state.message)),
           );
@@ -2334,9 +2385,10 @@ class PredictionText extends StatelessWidget {
                   colorExtractor != null ? colorExtractor!(prediction) : null,
             ),
           );
-        } else if (state is AstroPredictionLoadingState) {
-          return loadingWidget ?? CircularProgressIndicator();
-        } else if (state is AstroPredictionErrorState) {
+        } else if (state is AstroLoadingState) {
+          return loadingWidget ?? Center(child: Text("data"),);
+          // return loadingWidget ?? CircularProgressIndicator();
+        } else if (state is AstroErrorState) {
           return Text(
             'Error: ${state.message}',
             style: style?.copyWith(color: Colors.red),
@@ -2366,15 +2418,17 @@ class PanchangText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AstroPanchangBloc, AstroPanchangState>(
+    return BlocBuilder<AstroBloc, AstroState>(
       builder: (context, state) {
         if (state is AstroPanchangLoadedState) {
+
           final panchang = state.panchang;
           return Text(
             textExtractor(panchang),
             style: style,
           );
-        } else if (state is AstroPanchangErrorState) {
+        } else if (state is AstroErrorState) {
+
           return Text(
             'Error: ${state.message}',
             style: style?.copyWith(color: Colors.red),

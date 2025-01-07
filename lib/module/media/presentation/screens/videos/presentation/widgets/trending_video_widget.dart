@@ -7,6 +7,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:go_router/go_router.dart';
 
 class TrendingVideoWidget extends StatelessWidget {
@@ -117,7 +118,8 @@ class TrendingVideoWidget extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: TextWidget(
-                            textContent: '05:30',
+                            textContent: SecToTime.formatSecondsToTime(
+                                data[index].durationInSecs),
                             tStyle: style.medium14!.copyWith(
                               color: Colors.white,
                             ),

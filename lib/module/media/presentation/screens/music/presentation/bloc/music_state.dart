@@ -86,3 +86,21 @@ final class FetchArtistsState extends MusicState {
 
   FetchArtistsState(this.artists);
 }
+
+class SongLikedState extends MusicState {
+  final int songId;
+
+  SongLikedState({required this.songId});
+
+  @override
+  List<Object> get props => [songId];
+}
+
+class SongLikeErrorState extends MusicState {
+  final String errorMessage;
+
+  SongLikeErrorState({required this.errorMessage});
+
+  @override
+  List<Object> get props => [errorMessage];
+}

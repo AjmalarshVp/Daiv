@@ -29,6 +29,9 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<GetArtist>(_getAllArtist);
     on<AddSongToPlayList>(_addSongToPlayList);
     on<FetchPlayListSongById>(_getPlayList);
+    on<LikeUnlikeMusic>(_likeUnLikeMusics);
+
+
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -183,4 +186,20 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       emit(HideLoadingIndicator());
     }
   }
-}
+
+
+
+  _likeUnLikeMusics(LikeUnlikeMusic event, Emitter<MusicState> emit) async {
+    bool res = await repository.likeMusic(event.songId);
+    // emit(LikeUnlikeMusic(data: res));
+  }
+
+
+ }
+
+
+
+
+
+
+

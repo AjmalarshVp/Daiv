@@ -124,8 +124,11 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => _musicBloc,
+    return  MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => _musicBloc),
+     BlocProvider(create: (context) => _musicBloc)
+      ],
       child: BlocListener<MusicBloc, MusicState>(
         listener: (context, state) {
           if (state is FetchMusicCategoryState) {
@@ -168,11 +171,11 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
             title: "Music",
             action: [
               CustomSvgIcons(icon: SvgIcons.searchIcon),
-              const SizedBox(width: 25), // Gap between icons
+              const SizedBox(width: 25),
               CustomSvgIcons(icon: SvgIcons.notificationdot),
-              const SizedBox(width: 15), // Gap between icons
+              const SizedBox(width: 15),
               CustomSvgIcons(icon: SvgIcons.heart),
-              const SizedBox(width: 15), // Gap between icons
+              const SizedBox(width: 15),
 
             ],
           ),
