@@ -1,11 +1,13 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -21,6 +23,21 @@ class SingleExploreTempleScreen extends StatefulWidget {
 }
 
 class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
+  int allTotalAmount = 0;
+
+  void calculateTotalAmount() {
+    for (var i in AllData.sevas) {
+      allTotalAmount += i.price?.toInt() ?? 0;
+    }
+    for (var i in AllData.donations) {
+      allTotalAmount += i.price?.toInt() ?? 0;
+    }
+    for (var i in AllData.prasadhams) {
+      allTotalAmount += i.price.toInt();
+    }
+    print('total amount $allTotalAmount');
+  }
+
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
@@ -139,9 +156,139 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                   ],
                 ),
               ),
-              const DonationList(),
-              const PrasadhamScreen(),
-              const SevaScreen(),
+              DonationWidget(
+                onDonationAdd1: (v, title) {
+                  print('val is $v');
+                  for (var i in AllData.donations) {
+                    if (i.itemName != title) {
+                      AllData.donations.add(
+                        Donation(
+                          itemId: 0,
+                          itemName: title,
+                          description: '',
+                          price: v,
+                          thumbnailUrl: '',
+                          itemType: '',
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+                onDonationAdd2: (v, title) {
+                  for (var i in AllData.donations) {
+                    if (i.itemName != title) {
+                      AllData.donations.add(
+                        Donation(
+                          itemId: 0,
+                          itemName: title,
+                          description: '',
+                          price: v,
+                          thumbnailUrl: '',
+                          itemType: '',
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+                onDonationAdd3: (v, title) {
+                  for (var i in AllData.donations) {
+                    if (i.itemName != title) {
+                      AllData.donations.add(
+                        Donation(
+                          itemId: 0,
+                          itemName: title,
+                          description: '',
+                          price: v,
+                          thumbnailUrl: '',
+                          itemType: '',
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+              ),
+              PrasadhamWidget(
+                onTotalAmountChange1: (v, name, q) {
+                  for (var i in AllData.prasadhams) {
+                    if (i.name != name) {
+                      AllData.prasadhams.add(
+                        PrasadhamTempModel(
+                          price: v,
+                          name: name,
+                          quantitiy: q,
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+                onTotalAmountChange2: (v, name, q) {
+                  for (var i in AllData.prasadhams) {
+                    if (i.name != name) {
+                      AllData.prasadhams.add(
+                        PrasadhamTempModel(
+                          price: v,
+                          name: name,
+                          quantitiy: q,
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+              ),
+              SevaWidget(
+                onSevaAdd1: (v, name) {
+                  for (var i in AllData.sevas) {
+                    if (i.itemName != name) {
+                      AllData.sevas.add(
+                        Seva(
+                          itemType: '',
+                          itemId: 0,
+                          thumbnailUrl: '',
+                          price: v,
+                          description: '',
+                          itemName: name,
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+                onSevaAdd2: (v, name) {
+                  for (var i in AllData.sevas) {
+                    if (i.itemName != name) {
+                      AllData.sevas.add(
+                        Seva(
+                          itemType: '',
+                          itemId: 0,
+                          thumbnailUrl: '',
+                          price: v,
+                          description: '',
+                          itemName: name,
+                        ),
+                      );
+                      calculateTotalAmount();
+                    }
+                  }
+                },
+                onSevaAdd3: (v, name) {
+                  AllData.sevas.add(
+                    Seva(
+                      itemType: '',
+                      itemId: 0,
+                      thumbnailUrl: '',
+                      price: v,
+                      description: '',
+                      itemName: name,
+                    ),
+                  );
+                  calculateTotalAmount();
+                },
+              ),
             ],
           ),
         ),
@@ -165,9 +312,13 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                   ),
                   child: CommonElevatedButton(
                     label: 'Proceed',
-                    // isDisable: selectedSevaList.isEmpty,
+                    isDisable: false,
                     bgColor: null,
                     onPressed: () {
+                      CustomSnackBar(
+                        context: context,
+                        message: 'Not available',
+                      ).showWarning();
                       // context.push(
                       //   Routes.newDetailsScreen,
                       //   extra: NewDetailsScreenArgs(
@@ -219,8 +370,31 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   }
 }
 
-class DonationList extends StatelessWidget {
-  const DonationList({super.key});
+class AllData {
+  static final List<Donation> donations = [];
+  static final List<PrasadhamTempModel> prasadhams = [];
+  static final List<Seva> sevas = [];
+}
+
+class PrasadhamTempModel {
+  final String name;
+  final int quantitiy;
+  final int price;
+
+  PrasadhamTempModel(
+      {required this.name, required this.quantitiy, required this.price});
+}
+
+class DonationWidget extends StatelessWidget {
+  const DonationWidget({
+    super.key,
+    required this.onDonationAdd1,
+    required this.onDonationAdd2,
+    required this.onDonationAdd3,
+  });
+  final void Function(int, String) onDonationAdd1;
+  final void Function(int, String) onDonationAdd2;
+  final void Function(int, String) onDonationAdd3;
 
   @override
   Widget build(BuildContext context) {
@@ -241,25 +415,34 @@ class DonationList extends StatelessWidget {
             ),
           ),
           children: [
-            const DonationItem(
+            DonationItem(
               imageUrl:
                   'https://static.sadhguru.org/d/46272/1653300374-annadhanam-1000x600.jpg',
               title: 'Anna Danam',
               description: 'Minimum Amount - ₹800',
+              onDonateButtonClick: (v) {
+                onDonationAdd1(v, 'Anna Danam');
+              },
             ),
             10.hGap,
-            const DonationItem(
+            DonationItem(
               imageUrl:
                   'https://www.pillaicenter.com/specials/wp-content/uploads/2023/05/Individual-Vastra-Dhanam400.jpg',
               title: 'Vastra Danam',
               description: 'Minimum Amount - ₹800',
+              onDonateButtonClick: (v) {
+                onDonationAdd2(v, 'Vastra Danam');
+              },
             ),
             10.hGap,
-            const DonationItem(
+            DonationItem(
               imageUrl:
                   'https://repository.education.gov.in/wp-content/uploads/bfi_thumb/ie-1-o7efl4akagds809as1la7z2u7o2x3py6j3j8dak1nc.jpg',
               title: 'Education Danam',
               description: 'Minimum Amount - ₹800',
+              onDonateButtonClick: (v) {
+                onDonationAdd3(v, 'Education Danam');
+              },
             ),
           ],
         ),
@@ -272,12 +455,14 @@ class DonationItem extends StatefulWidget {
   final String imageUrl;
   final String title;
   final String description;
+  final void Function(int) onDonateButtonClick;
 
   const DonationItem({
     super.key,
     required this.imageUrl,
     required this.title,
     required this.description,
+    required this.onDonateButtonClick,
   });
 
   @override
@@ -286,6 +471,8 @@ class DonationItem extends StatefulWidget {
 
 class _DonationItemState extends State<DonationItem> {
   bool isTextFieldVisible = false;
+  int minimumAmount = 800;
+  final _donateController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -322,6 +509,9 @@ class _DonationItemState extends State<DonationItem> {
                 onTap: () {
                   setState(() {
                     isTextFieldVisible = !isTextFieldVisible;
+                    if (!isTextFieldVisible) {
+                      widget.onDonateButtonClick(0);
+                    }
                   });
                 },
                 child: GradientBorderContainer(
@@ -338,9 +528,9 @@ class _DonationItemState extends State<DonationItem> {
               ),
             ],
           ),
-          const Text(
-            'Minimum amount - ₹800',
-            style: TextStyle(
+          Text(
+            'Minimum amount - ₹$minimumAmount',
+            style: const TextStyle(
               color: Color(0xFF67687C),
             ),
           ),
@@ -352,6 +542,8 @@ class _DonationItemState extends State<DonationItem> {
                   child: SizedBox(
                     height: 60.h,
                     child: TextFormField(
+                      controller: _donateController,
+                      keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
@@ -363,13 +555,28 @@ class _DonationItemState extends State<DonationItem> {
                             color: Theme.of(context).disabledColor,
                           ),
                         ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Theme.of(context).disabledColor,
+                          ),
+                        ),
                         hintText: 'Amount',
                         suffix: GestureDetector(
-                          onTap: () {},
-                          child: GradientBorderContainer(
+                          onTap: () {
+                            if (isTextFieldVisible) {
+                              final amount =
+                                  int.parse(_donateController.text.trim());
+                              if (amount >= minimumAmount) {
+                                widget.onDonateButtonClick(amount);
+                              }
+                            } else {
+                              widget.onDonateButtonClick(0);
+                            }
+                          },
+                          child: const GradientBorderContainer(
                             height: 32,
                             width: 120,
-                            gradientColors: const [
+                            gradientColors: [
                               Color(0xFFFFEAAE),
                               Color(0xFFCD9738),
                             ],
@@ -391,8 +598,14 @@ class _DonationItemState extends State<DonationItem> {
   }
 }
 
-class PrasadhamScreen extends StatelessWidget {
-  const PrasadhamScreen({super.key});
+class PrasadhamWidget extends StatelessWidget {
+  const PrasadhamWidget({
+    super.key,
+    required this.onTotalAmountChange1,
+    required this.onTotalAmountChange2,
+  });
+  final void Function(int, String, int) onTotalAmountChange1;
+  final void Function(int, String, int) onTotalAmountChange2;
 
   @override
   Widget build(BuildContext context) {
@@ -419,7 +632,7 @@ class PrasadhamScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Delivery Section
-                  Text(
+                  const Text(
                     'Check delivery',
                     style: TextStyle(
                       fontSize: 18,
@@ -438,6 +651,10 @@ class PrasadhamScreen extends StatelessWidget {
                       ElevatedButton(
                         onPressed: () {
                           // Handle check pincode logic
+                          CustomSnackBar(
+                            context: context,
+                            message: 'Not able to check right now',
+                          ).showWarning();
                         },
                         style: ElevatedButton.styleFrom(
                           shape: RoundedRectangleBorder(
@@ -459,8 +676,8 @@ class PrasadhamScreen extends StatelessWidget {
                       CustomSvgIcons(
                         icon: SvgIcons.box,
                       ),
-                      SizedBox(width: 5),
-                      Text(
+                      const SizedBox(width: 5),
+                      const Text(
                         'Expected delivery in 7–8 days',
                         style: TextStyle(color: Colors.grey),
                       ),
@@ -474,8 +691,11 @@ class PrasadhamScreen extends StatelessWidget {
                     title: 'Ladoo',
                     description:
                         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: '₹1,600',
+                    price: 1600,
                     weight: '500 grams',
+                    onTotalAmountChange: (v) {
+                      onTotalAmountChange1(v, 'Ladoo', 500);
+                    },
                   ),
                   ProductItem(
                     imageUrl:
@@ -483,8 +703,11 @@ class PrasadhamScreen extends StatelessWidget {
                     title: 'Curd Rice',
                     description:
                         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: '₹800',
+                    price: 800,
                     weight: '500 grams',
+                    onTotalAmountChange: (v) {
+                      onTotalAmountChange1(v, 'Curd Rice', 500);
+                    },
                   ),
                 ],
               ),
@@ -500,8 +723,9 @@ class ProductItem extends StatefulWidget {
   final String imageUrl;
   final String title;
   final String description;
-  final String price;
+  final int price;
   final String weight;
+  final void Function(int) onTotalAmountChange;
 
   const ProductItem({
     super.key,
@@ -510,6 +734,7 @@ class ProductItem extends StatefulWidget {
     required this.description,
     required this.price,
     required this.weight,
+    required this.onTotalAmountChange,
   });
 
   @override
@@ -519,6 +744,13 @@ class ProductItem extends StatefulWidget {
 class _ProductItemState extends State<ProductItem> {
   int quantity = 1;
   bool isAdded = false;
+  late int totalAmount = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    totalAmount = widget.price;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -556,10 +788,10 @@ class _ProductItemState extends State<ProductItem> {
                   style: const TextStyle(fontSize: 14, color: Colors.grey),
                 ),
                 const SizedBox(height: 10),
-                GradientBorderContainer(
+                const GradientBorderContainer(
                   height: 32,
                   width: 120,
-                  gradientColors: const [
+                  gradientColors: [
                     Color(0xFFFFEAAE),
                     Color(0xFFCD9738),
                   ],
@@ -574,7 +806,7 @@ class _ProductItemState extends State<ProductItem> {
           Column(
             children: [
               Text(
-                widget.price,
+                '₹${widget.price.toString()}',
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -589,6 +821,8 @@ class _ProductItemState extends State<ProductItem> {
                         if (quantity > 1) {
                           setState(() {
                             quantity--;
+                            totalAmount -= widget.price;
+                            widget.onTotalAmountChange(totalAmount);
                           });
                         } else {
                           setState(() {
@@ -618,6 +852,8 @@ class _ProductItemState extends State<ProductItem> {
                           if (quantity > 1) {
                             isAdded = true;
                           }
+                          totalAmount += widget.price;
+                          widget.onTotalAmountChange(totalAmount);
                         });
                       },
                       icon: const GradientBorderContainer(
@@ -639,7 +875,7 @@ class _ProductItemState extends State<ProductItem> {
                       isAdded = true;
                     });
                   },
-                  child: GradientBorderContainer(
+                  child: const GradientBorderContainer(
                     borderRadius: 8,
                     width: 117,
                     height: 32,
@@ -659,8 +895,17 @@ class _ProductItemState extends State<ProductItem> {
   }
 }
 
-class SevaScreen extends StatelessWidget {
-  const SevaScreen({super.key});
+class SevaWidget extends StatelessWidget {
+  const SevaWidget({
+    super.key,
+    required this.onSevaAdd1,
+    required this.onSevaAdd2,
+    required this.onSevaAdd3,
+  });
+
+  final void Function(int, String) onSevaAdd1;
+  final void Function(int, String) onSevaAdd2;
+  final void Function(int, String) onSevaAdd3;
 
   @override
   Widget build(BuildContext context) {
@@ -672,7 +917,7 @@ class SevaScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
+          title: Text(
             'Seva',
             style: TextStyle(
                 fontSize: 16,
@@ -681,7 +926,7 @@ class SevaScreen extends StatelessWidget {
           ),
           children: [
             Padding(
-              padding: const EdgeInsets.all(7),
+              padding: EdgeInsets.all(7),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -692,10 +937,13 @@ class SevaScreen extends StatelessWidget {
                     title: 'Bhajan Seva',
                     description:
                         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: '₹800',
+                    price: 800,
                     resources: [
                       'Prasadam will be Provided',
                     ],
+                    onAddItem: (v) {
+                      onSevaAdd1(v, 'Bhajan Seva');
+                    },
                   ),
                   SevaItem(
                     imageUrl:
@@ -703,11 +951,14 @@ class SevaScreen extends StatelessWidget {
                     title: 'Archana Seva',
                     description:
                         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: '₹800',
+                    price: 500,
                     resources: [
                       'Prasadam will be Provided',
                       'Video recording is available',
                     ],
+                    onAddItem: (v) {
+                      onSevaAdd1(v, 'Archana Seva');
+                    },
                   ),
                   SevaItem(
                     imageUrl:
@@ -715,10 +966,13 @@ class SevaScreen extends StatelessWidget {
                     title: 'Abhishekam Seva',
                     description:
                         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: '₹800',
+                    price: 400,
                     resources: [
                       'Prasadam will be Provided',
                     ],
+                    onAddItem: (v) {
+                      onSevaAdd1(v, 'Abhishekam Seva');
+                    },
                   ),
                 ],
               ),
@@ -734,8 +988,9 @@ class SevaItem extends StatefulWidget {
   final String imageUrl;
   final String title;
   final String description;
-  final String price;
+  final int price;
   final List<String> resources;
+  final void Function(int) onAddItem;
 
   const SevaItem({
     super.key,
@@ -744,6 +999,7 @@ class SevaItem extends StatefulWidget {
     required this.description,
     required this.price,
     required this.resources,
+    required this.onAddItem,
   });
 
   @override
@@ -751,6 +1007,8 @@ class SevaItem extends StatefulWidget {
 }
 
 class _SevaItemState extends State<SevaItem> {
+  bool isAdded = false;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -801,22 +1059,37 @@ class _SevaItemState extends State<SevaItem> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          widget.price,
+                          '₹${widget.price.toString()}',
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        GradientBorderContainer(
-                          height: 32,
-                          width: 120,
-                          gradientColors: const [
-                            Color(0xFFFFEAAE),
-                            Color(0xFFCD9738),
-                          ],
-                          borderRadius: 8,
-                          padding: EdgeInsets.zero,
-                          child: Text('Add'),
+                        GestureDetector(
+                          onTap: () {
+                            if (!isAdded) {
+                              widget.onAddItem(widget.price);
+                              setState(() {
+                                isAdded = true;
+                              });
+                            } else {
+                              widget.onAddItem(0);
+                              setState(() {
+                                isAdded = false;
+                              });
+                            }
+                          },
+                          child: GradientBorderContainer(
+                            height: 32,
+                            width: 120,
+                            gradientColors: [
+                              Color(0xFFFFEAAE),
+                              Color(0xFFCD9738),
+                            ],
+                            borderRadius: 8,
+                            padding: EdgeInsets.zero,
+                            child: Text(isAdded ? 'Remove' : 'Add'),
+                          ),
                         ),
                       ],
                     ),

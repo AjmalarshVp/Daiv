@@ -1,35 +1,41 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
+
+class SevaTempModel {
+  final String name;
+  final String image;
+
+  SevaTempModel({required this.name, required this.image});
+}
 
 class SevaCircleAvatarWidget extends StatelessWidget {
   SevaCircleAvatarWidget({super.key});
 
-  final List<Seva> deityList = [
-    Seva(
+  final List<SevaTempModel> deityList = [
+    SevaTempModel(
       name: 'Saraswati',
       image:
           'https://i.pinimg.com/originals/db/f6/00/dbf600c23c1b9e8d1e30f37e3e3df5cc.jpg',
     ),
-    Seva(
+    SevaTempModel(
       name: 'Shiva',
       image: 'https://wallpaperaccess.com/full/4838676.jpg',
     ),
-    Seva(
+    SevaTempModel(
       name: 'Vishnu',
       image: 'https://avatarfiles.alphacoders.com/802/80236.png',
     ),
-    Seva(
+    SevaTempModel(
       name: 'Durga',
       image:
           'https://1.bp.blogspot.com/-dL5GRNzssKo/YUcAU3rV6kI/AAAAAAAAEMY/XIxTPG0fTz4jpySVrSnC_HBuP0OuAxDXwCLcBGAsYHQ/s1294/Durga-Maa-Image.jpg',
     ),
-    Seva(
+    SevaTempModel(
       name: 'Parvathi',
       image:
           'https://i0.wp.com/glorioushinduism.com/wp-content/uploads/2017/04/parvati.jpg?resize=594%2C400&ssl=1',
     ),
-    Seva(
+    SevaTempModel(
       name: 'Ganesh',
       image:
           'https://i.pinimg.com/originals/e9/2c/bb/e92cbb042e7453cecfc30495e5d4ce45.jpg',
