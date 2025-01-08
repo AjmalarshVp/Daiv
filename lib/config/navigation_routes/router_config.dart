@@ -506,7 +506,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mudrasReportScreen,
-      builder: (context, state) => Mudras_Report(),
+      builder: (context, state) => MudrasReport(
+        totalCoins: state.extra as int,
+      ),
     ),
 
     GoRoute(

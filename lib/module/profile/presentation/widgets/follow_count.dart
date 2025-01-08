@@ -38,17 +38,23 @@ class FollowersContainer extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              SizedBox(
-                width: size.width * 0.36,
-                child: Row(
-                  children: [
-                    Image.asset(
-                      AssetsPath.coinsIcon,
-                      width: 21,
-                      height: 21,
-                    ),
-                    Text('My Mudras : $coinsCount', style: style.bold14),
-                  ],
+              GestureDetector(
+                onTap: () => context.push(
+                  Routes.mudrasReportScreen,
+                  extra: coinsCount,
+                ),
+                child: SizedBox(
+                  width: size.width * 0.36,
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        AssetsPath.coinsIcon,
+                        width: 21,
+                        height: 21,
+                      ),
+                      Text('My Mudras : $coinsCount', style: style.bold14),
+                    ],
+                  ),
                 ),
               ),
               Container(

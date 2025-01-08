@@ -70,9 +70,19 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
       appBar: CustomAppBar(
         title: 'Profile',
         action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
+          CustomSvgIcons(
+            icon: SvgIcons.searchIcon,
+            onTap: () {
+              context.push(Routes.globalSearchScreen);
+            },
+          ),
           25.wGap,
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
+          CustomSvgIcons(
+            icon: SvgIcons.notificationIcon,
+            onTap: () {
+              context.push(Routes.notificationAllPage);
+            },
+          ),
           15.wGap,
           CustomSvgIcons(
             onTap: () {

@@ -1,5 +1,9 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -64,6 +68,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     DateTime(2024, 12, 28),
   };
 
+  String userName = '';
+  String profileImage = '';
+
   @override
   void initState() {
     super.initState();
@@ -86,51 +93,98 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     final size = MediaQuery.sizeOf(context);
 
     return MultiBlocProvider(
-        providers: [
-          BlocProvider<AstroBloc>(
-            create: (_) => AstroBloc(
-                astroRepository: AstroRepositoryImpl(NetworkService())),
+      providers: [
+        BlocProvider<AstroBloc>(
+          create: (_) =>
+              AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService())),
+        ),
+        BlocProvider<ProfileBloc>(
+          create: (_) => ProfileBloc(
+            profileRepository: ProfileRepository(),
+          )..add(FetchUserProfileEvent()),
+        ),
+      ],
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<ProfileBloc, ProfileState>(
+            listener: (context, state) {
+              if (state is UserProfileFetchedState) {
+                userName = state.userProfile.fullName ?? '';
+                profileImage = state.userProfile.profilePicturePath ?? '';
+                print('profile picture path $profileImage');
+              }
+            },
           ),
         ],
         child: BlocBuilder<AstroBloc, AstroState>(builder: (context, state) {
           print("Current state: $state");
-
           if (state is AstroPanchangLoadingState) {
             print("AstroPanchangLoadingState triggered");
             return CustomScaffold(
-              appBar: CustomAppBar(
-                title: 'Hi, ${UserDetails.instance?.name ?? ''}',
-                leadingWidget: GestureDetector(
+              appBar: AppBar(
+                leading: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage);
                   },
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: UserDetails.instance?.image != null
-                            ? NetworkImage(
-                                '${UserDetails.instance?.image}',
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            10.wGap,
+                            if (state.userProfile.profilePicturePath != null)
+                              CircleAvatar(
+                                radius: 23,
+                                backgroundImage: NetworkImage(
+                                    state.userProfile.profilePicturePath),
                               )
-                            : const AssetImage(AssetsPath.daivLogo),
-                      ),
-                    ),
+                            else
+                              const CircleAvatar(
+                                radius: 23,
+                                backgroundImage:
+                                    AssetImage(AssetsPath.daivLogo),
+                              ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
+                          const CircleAvatar(
+                            radius: 23,
+                            backgroundImage: AssetImage(AssetsPath.daivLogo),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
-                action: [
-                  GestureDetector(
-                      onTap: () {
-                        context.push(Routes.globalSearchScreen);
-                      },
-                      child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
-                  15.wGap,
-                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
-                  15.wGap,
-                ],
+                title: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    if (state is UserProfileFetchedState) {
+                      return Text(
+                        "Hi, ${state.userProfile.fullName ?? ''}",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+                      );
+                    }
+                    return Text(
+                      "Hi, ",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    );
+                  },
+                ),
               ),
               backgroundColor: Colors.white,
               body: Stack(
@@ -170,9 +224,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                     shape: BoxShape.circle,
                     image: DecorationImage(
                       fit: BoxFit.cover,
-                      image: UserDetails.instance?.image != null
+                      image: profileImage.isNotEmpty
                           ? NetworkImage(
-                              '${UserDetails.instance?.image}',
+                              profileImage,
                             )
                           : const AssetImage(AssetsPath.daivLogo),
                     ),
@@ -2316,7 +2370,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
             // return Center(child: Text("unkonw", style: TextStyle(color: Colors.white, fontSize: 20),)) ;
 
-            ));
+            ),
+      ),
+    );
   }
 }
 

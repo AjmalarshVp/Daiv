@@ -1,8 +1,13 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
@@ -28,224 +33,302 @@ class SevaLandingScreen extends StatefulWidget {
 
 class _SevaLandingScreenState extends State<SevaLandingScreen> {
   TempleExploreModel? exploreTemples;
+  String userName = '';
+  String profileImage = '';
+
+  late final SevaBloc _sevaBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+  }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    return BlocProvider(
-      create: (context) => SevaBloc(SevaRepositoryImpl())
-        ..add(
-          GetAllExploreTempleEvent(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<SevaBloc>(
+          create: (context) => _sevaBloc,
         ),
-      child: BlocConsumer<SevaBloc, SevaState>(
-        listener: (context, state) {
-          if (state is ExploreTempleDataFetchedState) {
-            exploreTemples = state.templeExplores;
-          }
-        },
-        builder: (context, state) {
-          return CustomScaffold(
-            appBar: AppBar(
-              leadingWidth: 180,
-              leading: GestureDetector(
-                onTap: () {
-                  context.push(Routes.profileLandingPage);
-                },
-                child: Row(
-                  children: [
-                    10.wGap,
-                    if (UserDetails.instance?.image?.isNotEmpty ?? false)
-                      CircleAvatar(
-                        radius: 23,
-                        backgroundImage:
-                            NetworkImage(UserDetails.instance?.image ?? ''),
-                      )
-                    else
-                      const CircleAvatar(
-                        radius: 23,
-                        backgroundImage: AssetImage(AssetsPath.daivLogo),
-                      ),
-                    10.wGap,
-                    Text(
-                      "Hi, ${UserDetails.instance?.name ?? ''}",
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium16!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
-                    ),
-                  ],
+        BlocProvider<ProfileBloc>(
+          create: (context) =>
+              ProfileBloc(profileRepository: ProfileRepository())
+                ..add(
+                  FetchUserProfileEvent(),
                 ),
-              ),
+        ),
+      ],
+      child: MultiBlocListener(
+          listeners: [
+            BlocListener<SevaBloc, SevaState>(
+              listener: (context, state) {
+                if (state is ExploreTempleDataFetchedState) {
+                  exploreTemples = state.templeExplores;
+                }
+              },
             ),
-            body: SafeArea(
-              child: Stack(
-                children: [
-                  Container(
-                    height: size.height,
-                    width: size.width,
-                    decoration: const BoxDecoration(
-                        image: DecorationImage(
-                            image: AssetImage(AssetsPath.bg),
-                            fit: BoxFit.fill)),
+            BlocListener<ProfileBloc, ProfileState>(
+              listener: (context, state) {
+                if (state is UserProfileFetchedState) {
+                  userName = state.userProfile.fullName ?? '';
+                  profileImage = state.userProfile.profilePicturePath ?? '';
+                  print('profile picture path $profileImage');
+                }
+              },
+            ),
+          ],
+          child: //
+              BlocBuilder<SevaBloc, SevaState>(
+            builder: (context, state) {
+              return CustomScaffold(
+                appBar: AppBar(
+                  leading: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.profileLandingPage);
+                    },
+                    child: BlocBuilder<ProfileBloc, ProfileState>(
+                      builder: (context, state) {
+                        if (state is UserProfileFetchedState) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              10.wGap,
+                              if (state.userProfile.profilePicturePath != null)
+                                CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage: NetworkImage(
+                                      state.userProfile.profilePicturePath),
+                                )
+                              else
+                                const CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage:
+                                      AssetImage(AssetsPath.daivLogo),
+                                ),
+                            ],
+                          );
+                        }
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            10.wGap,
+                            const CircleAvatar(
+                              radius: 23,
+                              backgroundImage: AssetImage(AssetsPath.daivLogo),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                  SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () => context.push(Routes.sevaListScreen),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Container(
-                              height: size.height * 0.2,
-                              width: size.width,
-                              decoration: BoxDecoration(
-                                  image: const DecorationImage(
-                                      image: AssetImage(
-                                        AssetsPath.sevaBanner,
-                                      ),
-                                      fit: BoxFit.fill),
-                                  color: Colors.black,
-                                  borderRadius: BorderRadius.circular(12)),
+                  title: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Text(
+                          "Hi, ${state.userProfile.fullName ?? ''}",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(
+                                color: Colors.black,
+                              ),
+                        );
+                      }
+                      return Text(
+                        "Hi, ",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+                      );
+                    },
+                  ),
+                ),
+                body: SafeArea(
+                  child: Stack(
+                    children: [
+                      Container(
+                        height: size.height,
+                        width: size.width,
+                        decoration: const BoxDecoration(
+                            image: DecorationImage(
+                                image: AssetImage(AssetsPath.bg),
+                                fit: BoxFit.fill)),
+                      ),
+                      SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            GestureDetector(
+                              onTap: () => context.push(Routes.sevaListScreen),
                               child: Padding(
-                                padding: const EdgeInsets.all(12.0),
-                                child: Stack(
-                                  children: [
-                                    SizedBox(
-                                      width: size.width / 2 - 20,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Book a Seva and ",
-                                            style: Theme.of(context)
-                                                .extension<
-                                                    TextStyleThemeExtension>()
-                                                ?.bold14!
-                                                .copyWith(
-                                                    color: Colors.white,
-                                                    fontSize: 22),
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  height: size.height * 0.2,
+                                  width: size.width,
+                                  decoration: BoxDecoration(
+                                      image: const DecorationImage(
+                                          image: AssetImage(
+                                            AssetsPath.sevaBanner,
                                           ),
-                                          RichText(
-                                            textAlign: TextAlign.start,
-                                            text: TextSpan(
-                                              children: [
-                                                TextSpan(
-                                                  text: 'Get ',
+                                          fit: BoxFit.fill),
+                                      color: Colors.black,
+                                      borderRadius: BorderRadius.circular(12)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: Stack(
+                                      children: [
+                                        SizedBox(
+                                          width: size.width / 2 - 20,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                "Book a Seva and ",
+                                                style: Theme.of(context)
+                                                    .extension<
+                                                        TextStyleThemeExtension>()
+                                                    ?.bold14!
+                                                    .copyWith(
+                                                        color: Colors.white,
+                                                        fontSize: 22),
+                                              ),
+                                              RichText(
+                                                textAlign: TextAlign.start,
+                                                text: TextSpan(
+                                                  children: [
+                                                    TextSpan(
+                                                      text: 'Get ',
+                                                      style: Theme.of(context)
+                                                          .extension<
+                                                              TextStyleThemeExtension>()
+                                                          ?.medium20!
+                                                          .copyWith(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontSize: 20),
+                                                    ),
+                                                    TextSpan(
+                                                      text: '20%',
+                                                      style: Theme.of(context)
+                                                          .extension<
+                                                              TextStyleThemeExtension>()
+                                                          ?.medium20!
+                                                          .copyWith(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontSize: 24),
+                                                    ),
+                                                    TextSpan(
+                                                      text: ' off ',
+                                                      style: Theme.of(context)
+                                                          .extension<
+                                                              TextStyleThemeExtension>()
+                                                          ?.medium20!
+                                                          .copyWith(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontSize: 18),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              10.hGap,
+                                              Text("Use Code : Daiv20 ",
                                                   style: Theme.of(context)
                                                       .extension<
                                                           TextStyleThemeExtension>()
-                                                      ?.medium20!
+                                                      ?.greyRegular10!
                                                       .copyWith(
-                                                          color: Colors.white,
-                                                          fontSize: 20),
-                                                ),
-                                                TextSpan(
-                                                  text: '20%',
-                                                  style: Theme.of(context)
-                                                      .extension<
-                                                          TextStyleThemeExtension>()
-                                                      ?.medium20!
-                                                      .copyWith(
-                                                          color: Colors.white,
-                                                          fontSize: 24),
-                                                ),
-                                                TextSpan(
-                                                  text: ' off ',
-                                                  style: Theme.of(context)
-                                                      .extension<
-                                                          TextStyleThemeExtension>()
-                                                      ?.medium20!
-                                                      .copyWith(
-                                                          color: Colors.white,
-                                                          fontSize: 18),
-                                                ),
-                                              ],
-                                            ),
+                                                          color: Colors.grey,
+                                                          fontSize: 12))
+                                            ],
                                           ),
-                                          10.hGap,
-                                          Text("Use Code : Daiv20 ",
-                                              style: Theme.of(context)
-                                                  .extension<
-                                                      TextStyleThemeExtension>()
-                                                  ?.greyRegular10!
-                                                  .copyWith(
-                                                      color: Colors.grey,
-                                                      fontSize: 12))
-                                        ],
-                                      ),
+                                        ),
+                                        Positioned(
+                                          bottom: 10,
+                                          right: 20,
+                                          child: CommonElevatedButton(
+                                            label: "Book",
+                                            width: 100,
+                                            height: 40,
+                                          ),
+                                        )
+                                      ],
                                     ),
-                                    Positioned(
-                                      bottom: 10,
-                                      right: 20,
-                                      child: CommonElevatedButton(
-                                        label: "Book",
-                                        width: 100,
-                                        height: 40,
-                                      ),
-                                    )
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        SevaCategoryWidget(),
-                        10.hGap,
-                        if (exploreTemples != null)
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.only(left: 15, right: 10),
-                                child: CommonSeeMoreListTile(
-                                  txt: 'Explore Temples',
-                                  isSeeMore: true,
-                                  onTap: () {
-                                    context.push(
-                                      Routes.allExploreTempleScreen,
-                                      extra: exploreTemples,
-                                    );
-                                  },
-                                ),
-                              ),
-                              SizedBox(
-                                height: size.height * 0.487,
-                                child: TempleExploreWidget(
-                                  temples: exploreTemples!.content,
-                                ),
+                            SevaCategoryWidget(),
+                            10.hGap,
+                            if (exploreTemples != null)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding:
+                                        EdgeInsets.only(left: 15, right: 10),
+                                    child: CommonSeeMoreListTile(
+                                      txt: 'Explore Temples',
+                                      isSeeMore: true,
+                                      onTap: () {
+                                        context.push(
+                                          Routes.allExploreTempleScreen,
+                                          extra: exploreTemples,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: size.height * 0.487,
+                                    child: TempleExploreWidget(
+                                      temples: exploreTemples!.content,
+                                    ),
+                                  )
+                                ],
                               )
-                            ],
-                          )
-                        else
-                          const Center(child: CircularProgressIndicator()),
-                        10.hGap,
-                        Padding(
-                          padding: EdgeInsets.only(left: 15, right: 10),
-                          child: CommonSeeMoreListTile(
-                            txt: 'God of Your Choice',
-                            isSeeMore: true,
-                            onTap: () {
-                              context.push(Routes.selectDeityScreen);
-                            },
-                          ),
+                            else
+                              const Center(child: CircularProgressIndicator()),
+                            10.hGap,
+                            Padding(
+                              padding: EdgeInsets.only(left: 15, right: 10),
+                              child: CommonSeeMoreListTile(
+                                txt: 'God of Your Choice',
+                                isSeeMore: true,
+                                onTap: () {
+                                  context.push(Routes.selectDeityScreen);
+                                },
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 5),
+                              child: SizedBox(
+                                  height: 130, child: SevaCircleAvatarWidget()),
+                            )
+                          ],
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: SizedBox(
-                              height: 130, child: SevaCircleAvatarWidget()),
-                        )
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+                ),
+              );
+            },
+          )),
+      // child: BlocConsumer<SevaBloc, SevaState>(
+      //   listener: (context, state) {
+      //     if (state is ExploreTempleDataFetchedState) {
+      //       exploreTemples = state.templeExplores;
+      //     }
+      //     print('iamg ${UserDetails.instance?.image}');
+      //   },
+      //   builder: (context, state) {
+      //   },
+      // ),
     );
   }
 }
