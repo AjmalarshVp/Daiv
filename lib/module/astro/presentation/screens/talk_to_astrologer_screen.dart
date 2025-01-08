@@ -1,7 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -18,12 +17,8 @@ class TalkToAstrologerScreen extends StatelessWidget {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: 'Talk to Astrologer',
-        action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          15.wGap,
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          15.wGap,
-        ],
+        searchIcon: true,
+        notificationIcon: true,
       ),
       body: Stack(
         children: [

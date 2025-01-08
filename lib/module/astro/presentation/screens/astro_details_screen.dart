@@ -14,14 +14,11 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../data/models/astro_prediction_model.dart';
-
-
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_bloc.dart';
 import '../bloc/astro_event.dart';
 import '../bloc/astro_state.dart';
 import 'astro_landing_screen.dart';
-
 
 class AstroDetailsScreen extends StatefulWidget {
   final String zodiac;
@@ -67,9 +64,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
 
     currAstroDetail = astroDetails.first;
-    _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
-
-
+    _astroBloc =
+        AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
 
     // Add listener to TabController
     _tabController.addListener(_onTabChanged);
@@ -139,12 +135,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
             return CustomScaffold(
                 appBar: CustomAppBar(
                   title: 'Astro Details',
-                  action: [
-                    CustomSvgIcons(icon: SvgIcons.searchIcon),
-                    15.wGap,
-                    CustomSvgIcons(icon: SvgIcons.notificationIcon),
-                    15.wGap,
-                  ],
+                  searchIcon: true,
+                  notificationIcon: true,
                 ),
                 body: Stack(
                   children: [

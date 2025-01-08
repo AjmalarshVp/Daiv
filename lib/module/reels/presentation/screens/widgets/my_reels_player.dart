@@ -23,6 +23,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   late VideoPlayerController controller;
   bool _isSharing = false;
   bool isLiked = false;
+  bool isFollow = false;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -100,13 +101,39 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  widget.reelContent.fullName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                Row(
+                                  children: [
+                                    Text(
+                                      widget.reelContent.fullName,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          isFollow = !isFollow;
+                                        });
+                                      },
+                                      child: Container(
+                                        height: 30.h,
+                                        width: 90.w,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(5),
+                                          border: Border.all(color: Colors.white),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: Text(
+                                          isFollow ? 'Follow' : 'Unfollow',
+                                          style: const TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
+                                const SizedBox(height: 2),
                                 Row(
                                   children: [
                                     CustomSvgIcons(
@@ -116,7 +143,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                     ),
                                     8.wGap,
                                     Text(
-                                      widget.reelContent.description,
+                                      'No Audio',
                                       style: style.regularWhite14?.copyWith(
                                         color: Colors.white,
                                       ),

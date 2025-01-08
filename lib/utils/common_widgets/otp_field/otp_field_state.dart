@@ -65,7 +65,7 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
         child: Stack(children: [
           Row(
               mainAxisAlignment:
-                  widget.mainAxisAlignment ?? MainAxisAlignment.center,
+              widget.mainAxisAlignment ?? MainAxisAlignment.center,
               children: _buildBody(context)),
           AbsorbPointer(
             absorbing: true,
@@ -150,36 +150,36 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
 
     Widget showCursorWidget() => widget.showCursor!
         ? _shouldHighlight(i)
-            ? cursorWidget(
-                cursorColor: widget.cursorColor,
-                cursorWidth: widget.cursorWidth,
-                index: i)
-            : const SizedBox.shrink()
+        ? cursorWidget(
+        cursorColor: widget.cursorColor,
+        cursorWidth: widget.cursorWidth,
+        index: i)
+        : const SizedBox.shrink()
         : const SizedBox.shrink();
 
     fieldBorderColor = widget.highlightBorder && _shouldHighlight(i)
         ? widget.otpFieldStyle!.activeFieldBorderColor
         : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBorderColor !=
-                    Colors.transparent)
-            ? widget.otpFieldStyle!.filledFieldBorderColor
-            : widget.otpFieldStyle!.defaultFieldBorderColor;
+        widget.otpFieldStyle?.filledFieldBorderColor !=
+            Colors.transparent)
+        ? widget.otpFieldStyle!.filledFieldBorderColor
+        : widget.otpFieldStyle!.defaultFieldBorderColor;
     fieldBackgroundColor = widget.highlightBorder && _shouldHighlight(i)
         ? widget.otpFieldStyle!.activeFieldBackgroundColor
         : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBackgroundColor !=
-                    Colors.transparent)
-            ? widget.otpFieldStyle!.filledFieldBackgroundColor
-            : widget.otpFieldStyle!.defaultFieldBackgroundColor;
+        widget.otpFieldStyle?.filledFieldBackgroundColor !=
+            Colors.transparent)
+        ? widget.otpFieldStyle!.filledFieldBackgroundColor
+        : widget.otpFieldStyle!.defaultFieldBackgroundColor;
 
     fieldBorderGradient = widget.highlightBorder &&
-            _shouldHighlight(i) &&
-            widget.otpFieldStyle?.activeFieldBorderGradient != null
+        _shouldHighlight(i) &&
+        widget.otpFieldStyle?.activeFieldBorderGradient != null
         ? widget.otpFieldStyle!.activeFieldBorderGradient
         : (otpInput[i].isNotEmpty &&
-                widget.otpFieldStyle?.filledFieldBorderGradient != null)
-            ? widget.otpFieldStyle!.filledFieldBorderGradient
-            : widget.otpFieldStyle?.defaultFieldBorderGradient;
+        widget.otpFieldStyle?.filledFieldBorderGradient != null)
+        ? widget.otpFieldStyle!.filledFieldBorderGradient
+        : widget.otpFieldStyle?.defaultFieldBorderGradient;
 
     if (widget.otpFieldDecoration ==
         OtpFieldDecoration.underlinedPinBoxDecoration) {
@@ -230,7 +230,7 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
           border: Border.all(color: fieldBorderColor, width: 2.0),
           color: fieldBackgroundColor,
           borderRadius:
-              BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
+          BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
       if (fieldBorderGradient != null) {
         foregroundBoxDecoration = BoxDecoration(
             border: GradientBoxBorder(
@@ -238,7 +238,7 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
               width: 2.0,
             ),
             borderRadius:
-                BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
+            BorderRadius.circular(widget.otpFieldStyle!.fieldBorderRadius));
       }
     }
 
