@@ -4,11 +4,12 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/profile/presentation/widgets/follower_card.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
@@ -123,6 +124,10 @@ class _FollowReportState extends State<FollowReport> {
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
               title: selectedType,
+              favIcon: false,
+              notificationIcon: false,
+              cartIcon: false,
+              searchIcon: false,
             ),
             body: Container(
               decoration: const BoxDecoration(

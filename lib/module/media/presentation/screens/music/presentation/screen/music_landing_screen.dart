@@ -18,7 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
 import '../../data/category_model.dart';
@@ -124,10 +123,10 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return  MultiBlocProvider(
+    return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => _musicBloc),
-     BlocProvider(create: (context) => _musicBloc)
+        BlocProvider(create: (context) => _musicBloc)
       ],
       child: BlocListener<MusicBloc, MusicState>(
         listener: (context, state) {
@@ -169,15 +168,9 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: "Music",
-            action: [
-              CustomSvgIcons(icon: SvgIcons.searchIcon),
-              const SizedBox(width: 25),
-              CustomSvgIcons(icon: SvgIcons.notificationdot),
-              const SizedBox(width: 15),
-              CustomSvgIcons(icon: SvgIcons.heart),
-              const SizedBox(width: 15),
-
-            ],
+            notificationIcon: true,
+            searchIcon: true,
+            favIcon: true,
           ),
           body: SingleChildScrollView(
             child: BlocBuilder<MusicBloc, MusicState>(
