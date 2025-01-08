@@ -29,8 +29,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
       appBar: CustomAppBar(
         leading: false,
         title: 'Media',
-        favIcon: false,
-        cartIcon: false,
+        searchIcon: true,
+        notificationIcon: true,
       ),
       body: SafeArea(
         child: Stack(

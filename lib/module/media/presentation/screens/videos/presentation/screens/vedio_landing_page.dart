@@ -11,7 +11,6 @@ import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -47,23 +46,9 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
           context.pop();
         },
         title: 'Videos',
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-            onTap: () => context.push(Routes.globalSearchScreen),
-          ),
-          25.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.notificationIcon,
-          ),
-          25.wGap,
-          CustomSvgIcons(
-            onTap: () => context.push(Routes.savedItemsScreen),
-            icon: SvgIcons.heartIcon,
-            color: const Color(0xff67687C),
-          ),
-          15.wGap,
-        ],
+        searchIcon: true,
+        notificationIcon: true,
+        favIcon: true,
       ),
       body: SafeArea(
         child: BlocProvider(

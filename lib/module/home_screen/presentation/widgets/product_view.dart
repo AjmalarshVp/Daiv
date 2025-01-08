@@ -7,7 +7,6 @@ import 'package:daiv/module/store/products/domain/repositories/product_api_impl.
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -141,11 +140,12 @@ class _ProductCardState extends State<ProductCard> {
                   child: Container(
                     height: 170,
                     width: MediaQuery.of(context).size.width / 2.2,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(10)),
                         image: DecorationImage(
-                            image: AssetImage(AssetsPath.homeProductImage),
+                            image: NetworkImage(widget.data.imageUrl),
                             fit: BoxFit.contain)),
                   ),
                 ),

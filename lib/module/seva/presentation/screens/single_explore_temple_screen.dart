@@ -41,7 +41,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      appBar: CustomAppBar(title: widget.temple.templeName ?? ''),
+      appBar: CustomAppBar(
+        title: widget.temple.templeName ?? '',
+        searchIcon: true,
+        notificationIcon: true,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(

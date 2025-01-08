@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
@@ -261,6 +262,9 @@ class SpinnerDialogBox {
                   height: 40,
                   width: 135.w,
                   label: 'Mudra History',
+                  onPressed: () {
+                    context.push(Routes.mudraHistoryScreen);
+                  },
                   labelTStyle:
                       const TextStyle(color: Colors.white, fontSize: 14),
                 ),
