@@ -129,7 +129,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 title: '',
-                favIcon: false,
+                notificationIcon: true,
+                searchIcon: true,
+                cartIcon: true,
               ),
               body: Stack(
                 children: [
