@@ -1,6 +1,8 @@
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -41,29 +43,6 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Temple> temples = [
-      Temple(
-          name: 'Shri Ram Mandir',
-          image: 'assets/png/shri_ram_mandir.png',
-          deity: 'Lord Ram',
-          rating: 4.8,
-          location: 'Varanasi',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Brahadeshwara Temple',
-          image: 'assets/png/brahadeshwara_temple.png',
-          deity: 'Lord Shiva',
-          rating: 4.7,
-          location: 'Thanjavur, Tamil Nadu',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Meenakshi Amman Temple',
-          image: 'assets/png/meenakshi_amman_temple.png',
-          deity: 'Goddess Meenakshi',
-          rating: 4.9,
-          location: 'Madurai, Tamil Nadu',
-          icon: 'heart.svg'),
-    ];
     return BlocProvider(
       create: (context) => _bloc,
       child: CustomScaffold(
@@ -113,13 +92,41 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                             final temple = templeData?.content[index];
                             return GestureDetector(
                               onTap: () {
-                                if (temple != null) {
+                                if (temple != null &&
+                                    widget.args.item.toLowerCase().contains(
+                                          'seva',
+                                        )) {
                                   context.push(
-                                    Routes.exploreTemple,
+                                    Routes.sevaTemple,
                                     extra: SevaTempleScreenArgs(
                                       itemId: widget.args.itemId,
                                       itemType: widget.args.item,
                                       temple: temple,
+                                    ),
+                                  );
+                                } else if (temple != null &&
+                                    widget.args.item
+                                        .toLowerCase()
+                                        .contains('prasadham')) {
+                                  print('prasadham');
+                                  context.push(
+                                    Routes.prasadhamTempleScreen,
+                                    extra: PrasadhamTempleScreenArgs(
+                                      temple: temple,
+                                      itemType: widget.args.item,
+                                      itemId: widget.args.itemId,
+                                    ),
+                                  );
+                                } else if (temple != null &&
+                                    widget.args.item
+                                        .toLowerCase()
+                                        .contains('donation')) {
+                                  context.push(
+                                    Routes.donationTempleScreen,
+                                    extra: DonationTempleScreenArgs(
+                                      temple: temple,
+                                      itemType: widget.args.item,
+                                      itemId: widget.args.itemId,
                                     ),
                                   );
                                 }

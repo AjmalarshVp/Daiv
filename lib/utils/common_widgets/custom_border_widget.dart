@@ -2,27 +2,52 @@ import 'package:flutter/material.dart';
 
 class GradientBorderContainer extends StatelessWidget {
   final Widget child;
+  final double? height;
+  final double? width;
+  final List<Color>? gradientColors;
+  final EdgeInsetsGeometry? padding;
+  final double? borderRadius;
 
   const GradientBorderContainer({
     super.key,
     required this.child,
+    this.width,
+    this.height,
+    this.gradientColors,
+    this.padding,
+    this.borderRadius,
   });
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: GradientBorderPainter(),
-      child: child,
+      painter: GradientBorderPainter(
+        colors: gradientColors,
+        borderRadius: borderRadius,
+      ),
+      child: Container(
+        alignment: Alignment.center,
+        height: height,
+        width: width,
+        padding: padding ?? EdgeInsets.all(
+          12,
+        ),
+        child: child,
+      ),
     );
   }
 }
 
 class GradientBorderPainter extends CustomPainter {
+  final List<Color>? colors;
+  final double? borderRadius;
+
+  GradientBorderPainter({this.colors, this.borderRadius});
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Colors.white, Color(0x001E1E1E)],
+      ..shader = LinearGradient(
+        colors: colors ?? [Colors.white, const Color(0x1E1E1E)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
@@ -30,9 +55,9 @@ class GradientBorderPainter extends CustomPainter {
       ..strokeWidth = 2;
 
     final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
-    final RRect rrect =
-        RRect.fromRectAndRadius(rect, const Radius.circular(12));
+    final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(borderRadius ??  12));
 
+    // Draw the rounded rectangle with gradient border
     canvas.drawRRect(rrect, paint);
   }
 

@@ -1,36 +1,90 @@
-import 'package:flutter_svg/svg.dart';
-
-import '../../../../common_import.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 
-class ProfileImageWidget extends StatelessWidget {
-  final String? profilepic;
+class ProfileImageWidget extends StatefulWidget {
   final String gender;
+  final String? profilepic;
 
-  const ProfileImageWidget({super.key, required this.gender, this.profilepic});
+  const ProfileImageWidget({Key? key, required this.gender, this.profilepic})
+      : super(key: key);
 
   @override
+  _ProfileImageWidgetState createState() => _ProfileImageWidgetState();
+}
+
+class _ProfileImageWidgetState extends State<ProfileImageWidget> {
+  @override
   Widget build(BuildContext context) {
-    String getImage() {
-      if (profilepic != null && profilepic!.isNotEmpty) {
-        return profilepic!;
+    print("<================ Building Profile Image Widget ================>");
+    print("ProfilePic: ${widget.profilepic}, Gender: ${widget.gender}");
+
+    bool isNetworkImage(String path) {
+      return path.startsWith('http://') || path.startsWith('https://');
+    }
+
+    Widget getImage() {
+      // If profile picture is available and it's not empty
+      if (widget.profilepic != null && widget.profilepic!.isNotEmpty) {
+        // If it's a network image, return Image.network
+        if (isNetworkImage(widget.profilepic!)) {
+          print("Using network profile image: ${widget.profilepic}");
+          return Image.network(
+            widget.profilepic!,
+            height: 67,
+            width: 67,
+            fit: BoxFit.cover,
+          );
+        } else {
+          print("Using local profile image: ${widget.profilepic}");
+          return Image.file(
+            File(widget.profilepic!),
+            height: 67,
+            width: 67,
+            fit: BoxFit.cover,
+          );
+        }
       } else {
-        switch (gender.toLowerCase()) {
+        // If no profile picture is provided, use gender-based default images
+        print("Using default image based on gender");
+        switch (widget.gender.toLowerCase()) {
           case 'male':
-            return SvgIcons.maleIcon;
+            return CustomSvgIcons(
+              icon: SvgIcons.maleIcon,
+              height: 67,
+              width: 67,
+            );
           case 'female':
-            return SvgIcons.femaleIcon;
+            return CustomSvgIcons(
+              icon: SvgIcons.femaleIcon,
+              height: 67,
+              width: 67,
+            );
+          case 'others':
+            return CustomSvgIcons(
+              icon: SvgIcons.othersIcon,
+              height: 67,
+              width: 67,
+            );
           default:
-            return SvgIcons.othersIcon;
+            return CustomSvgIcons(
+              icon: SvgIcons.maleIcon,
+              height: 67,
+              width: 67,
+            );
         }
       }
     }
 
-    return SvgPicture.asset(
-      getImage(),
-      height: 140,
-      width: 140,
-      fit: BoxFit.contain,
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.shade300, width: 6),
+      ),
+      child: ClipOval(
+        child: getImage(),
+      ),
     );
   }
 }

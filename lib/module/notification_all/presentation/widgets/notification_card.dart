@@ -1,4 +1,4 @@
-import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
+// import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -52,7 +52,7 @@ class NotificationCardS extends StatelessWidget {
       //     borderRadius: BorderRadius.circular(20),
       //   ),
         child: CustomPaint(
-          painter: GradientBorderPainter(),
+          // painter: GradientBorderPainter(),
           child: Stack(
             children: [
              Container(

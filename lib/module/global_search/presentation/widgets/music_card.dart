@@ -1,11 +1,14 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/global_search/data/search_music_model.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class MusicCard extends StatelessWidget {
-  const MusicCard({super.key});
+  final List<SearchMusicModel> musicModel;
+
+  const MusicCard({super.key, required this.musicModel});
 
   @override
   Widget build(BuildContext context) {
@@ -49,22 +52,22 @@ class MusicCard extends StatelessWidget {
                         width: 118.w,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          image: const DecorationImage(
-                            image: AssetImage(
-                              AssetsPath.domeImg2,
+                          image: DecorationImage(
+                            image: NetworkImage(
+                              musicModel[index].songImage?.filePath ?? "",
                             ),
                             fit: BoxFit.fill,
                           ),
                         ),
                       ),
                       TextWidget(
-                        textContent: 'Lorem Ipsum',
+                        textContent: musicModel[index].songName ?? "",
                         maxLines: 1,
                         overFlow: TextOverflow.ellipsis,
                         tStyle: style.bold14!,
                       ),
                       TextWidget(
-                        textContent: 'Singer name',
+                        textContent: musicModel[index].singerName ?? "",
                         maxLines: 1,
                         overFlow: TextOverflow.ellipsis,
                         tStyle: style.regular12!.copyWith(

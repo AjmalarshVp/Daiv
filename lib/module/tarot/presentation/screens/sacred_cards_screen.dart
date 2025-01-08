@@ -32,7 +32,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   bool isTarotPlayed = false;
 
   late Timer _timer;
-  String _timeLeft = "";
+  String _timeLeft = ".";
 
   void _countDownTillTomorrow() {
     DateTime now = DateTime.now();
@@ -53,6 +53,8 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
       }
     });
   }
+
+
 
   @override
   void initState() {
@@ -285,11 +287,12 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                     color: Colors.black,
                   ),
                 ),
-                50.hGap,
+                40.hGap,
                 CommonElevatedButton(
                   height: 56.h,
                   width: 156.w,
                   label: 'Book Seva',
+                  textColor: Colors.black,
                   bgColor: Colors.white,
                 ),
               ],

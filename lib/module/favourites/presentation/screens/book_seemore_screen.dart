@@ -1,66 +1,112 @@
-import 'package:daiv/module/favourites/presentation/widgets/book_showmore_widget.dart';
+import 'package:daiv/common_import.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
+import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../common_import.dart';
-import '../../data/book_model.dart';
-
-class BookSeemoreScreen extends StatefulWidget {
-  const BookSeemoreScreen({Key? key}) : super(key: key);
+class BookSeeMoreScreen extends StatefulWidget {
+  const BookSeeMoreScreen({super.key, required this.data});
+  final List<FavouriteBook> data;
 
   @override
-  _BookSeemoreScreenState createState() => _BookSeemoreScreenState();
+  State<BookSeeMoreScreen> createState() => _BookSeeMoreScreenState();
 }
 
-class _BookSeemoreScreenState extends State<BookSeemoreScreen> {
-  List<BookItem> sampleBooks = [
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Bhagavad Gita",
-      artistName: "Vyasa",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Ramayana",
-      artistName: "Valmiki",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Vedas",
-      artistName: "Vyasa",
-    ),
-    BookItem(
-      imageUrl: "assets/png/sacred.png",
-      bookName: "Bhagavad Gita",
-      artistName: "Vyasa",
-    ),
-  ];
-
+class _BookSeeMoreScreenState extends State<BookSeeMoreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(title: 'Books'),
-      body: Column(
-        children: [
-          Expanded(
-            child: GridView.builder(
-              // padding: const EdgeInsets.symmetric(horizontal: 40,vertical: 10),
-              padding: const EdgeInsets.only(right: 2,left: 30,top: 40),
-
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2 ,
-                crossAxisSpacing: 25.0,
-                mainAxisSpacing: 6.0,
-                childAspectRatio: 0.65,
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        child: Column(
+          children: [
+            Expanded(
+              child: GridView.builder(
+                shrinkWrap: true,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 20.0,
+                  mainAxisSpacing: 2.0,
+                  childAspectRatio: 0.6,
+                ),
+                itemCount: widget.data.length,
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {
+                      context.push(
+                        Routes.chapterListScreen,
+                        extra: ChapterScreenArgs(
+                          bookId: widget.data[index].bookId.toString(),
+                          bookName: widget.data[index].bookName,
+                        ),
+                      );
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: SizedBox(
+                            width: 160.w,
+                            height: 200.h,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: NetworkImage(
+                                      widget.data[index].thumbnailUrl),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        8.hGap,
+                        Row(
+                          children: [
+                            SizedBox(
+                              height: 17,
+                              width: 112,
+                              child: Text(
+                                widget.data[index].bookName,
+                                textAlign: TextAlign.left,
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                                style: const TextStyle(
+                                  fontFamily: 'font/Family/Headings',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            20.wGap,
+                            CustomSvgIcons(icon: SvgIcons.favoriteheart),
+                          ],
+                        ),
+                        4.hGap,
+                        Text(
+                          widget.data[index].authorName,
+                          style: const TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 11,
+                            color: Color(0xff67687C),
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        8.hGap,
+                      ],
+                    ),
+                  );
+                },
               ),
-              itemCount: sampleBooks.length,
-              itemBuilder: (context, index) {
-                return BookShowmoreWidget(bookItem: sampleBooks[index]);
-              },
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

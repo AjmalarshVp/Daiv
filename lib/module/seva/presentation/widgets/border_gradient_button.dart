@@ -7,39 +7,43 @@ class BorderGradientButton extends StatelessWidget {
   final double width;
   final Widget? widget;
 
-  const BorderGradientButton(
-      {super.key,
-      required this.txt,
-      required this.onTap,
-      this.width = 120,
-      this.widget});
+  const BorderGradientButton({
+    super.key,
+    required this.txt,
+    required this.onTap,
+    this.width = 120,
+    this.widget,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: width,
       decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.transparent.withOpacity(0.3),
-              spreadRadius: 4,
-              blurRadius: 10,
-              offset: const Offset(0, 3),
-            )
-          ]),
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.transparent.withOpacity(0.3),
+            spreadRadius: 4,
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          )
+        ],
+      ),
       child: SizedBox(
         height: 40,
         child: UnicornOutlineButton(
           strokeWidth: 2,
           radius: 10,
-          gradient: const LinearGradient(colors: [
-            //
-            Color(0xffF2CF66),
-            Color(0xffFFEAAE),
-            Color(0xffCD9738)
-          ]),
+          gradient: const LinearGradient(
+            colors: [
+              //
+              Color(0xffF2CF66),
+              Color(0xffFFEAAE),
+              Color(0xffCD9738)
+            ],
+          ),
           onPressed: onTap,
           child: widget ?? Text(txt, style: const TextStyle(fontSize: 16)),
         ),

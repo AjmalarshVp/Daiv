@@ -1,0 +1,23 @@
+import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/total_coins_model.dart';
+
+import '../model/ph_otp_model.dart';
+import '../model/ph_otp_verify_model.dart';
+import '../model/user_profile_get_model.dart';
+import '../model/user_profile_post_model.dart';
+
+abstract class IProfileRepository {
+  Future<PhOtpSent> sendOtp(
+      {required String countryCode, required String phoneNumber});
+
+  Future<void> verifyPhone(PhoneVerificationRequest request);
+  Future<bool> verifyEmail();
+
+  Future<UserProfileModel> fetchUserProfile();
+
+  Future<void> updateUserProfile(UserProfilePost profile);
+  Future<TotalCoinsModel> getTotalCoins();
+  Future<FollowersFollowingModel> getAllFollowersAndFollowing();
+  Future<GeneralUserModel> getAllGeneralUsers();
+}

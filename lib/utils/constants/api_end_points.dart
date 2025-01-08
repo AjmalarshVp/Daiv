@@ -17,6 +17,12 @@ class ApiEndPoints {
   static const getAllRaisedIssue = "user/profiles/help-center/all";
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
+  static const getUserProfile = "user/profiles";
+  static const getCalendarEvents = "calendar/get/all";
+  static const postUpdateUserProfile = "/user/profiles/update";
+  static const postSendOtp = "/user/profiles/send/otp";
+  static const postVerifyOtp = "/user/profiles/update/phone";
+  static const postVerifyEmail = "/user/profiles/verify/send-email";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
@@ -47,10 +53,14 @@ class ApiEndPoints {
   static const postSaveReportAnIssue = "user/profiles/user-help";
   static const putFavVideo = "video/favourite";
   static const getRecentlyPlayed = "video/recentlyPlayed";
+
   static String getCategoryVideos(String id) => "video/$id/category";
+
   static String getGameByID(String id) => "memory/match/level/$id";
+
   static String postGameCompleted(String id) => "memory/match/$id/complete";
   static String getMemoryGameLevel = "memory/match/all/level";
+
   static String deleteReels(int id) => "reels/delete/$id";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
@@ -71,21 +81,23 @@ class ApiEndPoints {
   static const eCommFavourites = "e-commerce/favourites";
   static const eCommAddFavourite = "e-commerce/favourites/add";
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
-  static const eCommProductDetails = "e-commerce/products/details";
-  static const eCommCategories = "e-commerce/product/categories";
+  static const eCommProductDetails = "e-commerce/product/details";
+  static const eCommCategories = "e-commerce/product/category";
+
   static String eCommSubCategories(int categoryId) =>
       'e-commerce/product/category/$categoryId/sub-categories';
 
   static String eCommProductsByCategory(int categoryId) =>
-      'e-commerce/products/category/$categoryId';
+      'e-commerce/product/category/$categoryId';
 
   static String eCommProductsBySubCategory(int subCategoryId) =>
-      'e-commerce/products/sub-category/$subCategoryId';
+      'e-commerce/product/sub-category/$subCategoryId';
 
   static String eCommProductReviews(int productId) =>
-      'e-commerce/products/$productId/feedbacks';
+      'e-commerce/product/feedback/$productId';
   static const getTryLuck = "try/lock/all";
   static const postLuck = "try/lock/award";
+
   static String getCommunityPosts(String templeId) =>
       "community/post/$templeId/all";
   static const addBookFavorite = "books/favorite/create";
@@ -100,6 +112,27 @@ class ApiEndPoints {
   static const eCommerceBanner = '/e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+  static const searchVideo = 'video/search';
+  static const searchMusic = 'song/search';
 
-  static const getFavVideos = '/video/allFavourite';
+  static const getFavVideos = 'video/allFavourite';
+  static const getFavMusic = 'song/favourite/all';
+  static const getFavBook = 'books/favourites/all';
+  static const getFavTemple = 'temple/favourite';
+  static const likeMusic = 'song/favourite/';
+  static const likeBook = 'books/favorite/create';
+  static const orderSeva = 'temple/user/order/seva';
+  static const getPujariCategory = 'purohit/puja/categories/all';
+  static const getAllOptions = 'purohit/states/caste';
+  static const getFilteredPujari = 'purohit/getAll';
+  static String getPujariSubCategory(int categoryId) =>
+      'purohit/category/$categoryId/subcategories';
+  static String getCategoryDetail(int categoryId) =>
+      'purohit/subcategory/$categoryId';
+  static const orderPrasadham = 'temple/user/order/prasad';
+  static const orderDonation = 'temple/user/order/donate/';
+  static const getTotalCoins = 'game/user/totalPoints';
+  static const getFollowersAndFollowing = 'follower/followerCount';
+  static const getGeneralUsers = 'follower/profile/data';
+  static const getExploreTemple = 'temple/explore';
 }

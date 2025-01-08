@@ -59,8 +59,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Read Astro',
                   bgColor: Colors.white,
-                  labelTStyle: const TextStyle(
-                    color: Colors.black,),
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: buttonName ?? 'Read Astro',
+                    ),
+                  ),
                   onPressed: onTap,
                 ),
               ],
@@ -114,11 +121,10 @@ class GameDialogBox {
                         .extension<TextStyleThemeExtension>()!
                         .regular14!
                         .copyWith(
-                      color: Colors.white,
-                    ),
+                          color: Colors.white,
+                        ),
                   ),
                 ),
-
                 const Spacer(),
                 TextWidget(
                   textContent: 'Oops! Not quite right this time. Don'
@@ -134,6 +140,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: 'Read Astro',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: 'Read Astro',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -200,6 +215,15 @@ class GameDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: 'Play Games',
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -270,8 +294,14 @@ class GameDialogBox {
                   width: 135.w,
                   label: buttonName ?? 'Play Games',
                   bgColor: Colors.white,
-                  labelTStyle: const TextStyle(
-                    color: Colors.black,
+                  buttonWidget: Center(
+                    child: TextWidget(
+                      tStyle: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()!
+                          .bold16!
+                          .copyWith(color: Colors.black),
+                      textContent: buttonName ?? 'Play Games',
+                    ),
                   ),
                   onPressed: onTap,
                 ),

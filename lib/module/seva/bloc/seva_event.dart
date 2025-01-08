@@ -40,3 +40,89 @@ final class GetSevaByTempleEvent extends SevaEvent {
 
   GetSevaByTempleEvent({required this.templeId, required this.item});
 }
+
+final class GetAllPrasadhamEvent extends SevaEvent {
+  final String itemType;
+
+  GetAllPrasadhamEvent(this.itemType);
+}
+
+final class GetPrasadhamByTempleEvent extends SevaEvent {
+  final String templeId;
+  final String item;
+
+  GetPrasadhamByTempleEvent({required this.templeId, required this.item});
+}
+
+final class GetAllDonationsEvent extends SevaEvent {
+  final String itemType;
+
+  GetAllDonationsEvent(this.itemType);
+}
+
+final class OrderSevaEvent extends SevaEvent {
+  final String sevaId;
+  final List<CheckOutAddressModel> participants;
+  final String name;
+  final String addressLine1;
+  final String country;
+  final String sevaDate;
+  final String countryCode;
+  final String phoneNumber;
+
+  OrderSevaEvent({
+    required this.sevaId,
+    required this.participants,
+    required this.name,
+    required this.addressLine1,
+    required this.country,
+    required this.sevaDate,
+    required this.countryCode,
+    required this.phoneNumber,
+  });
+}
+
+final class OrderPrasadhamEvent extends SevaEvent {
+  final String templeId;
+  final String itemName;
+  final String quantity;
+  final String price;
+  final String name;
+  final String phoneNumber;
+  final String addressLine1;
+
+  OrderPrasadhamEvent({
+    required this.templeId,
+    required this.itemName,
+    required this.quantity,
+    required this.price,
+    required this.name,
+    required this.phoneNumber,
+    required this.addressLine1,
+  });
+}
+
+final class OrderDonationEvent extends SevaEvent {
+  final String fullName;
+  final String phoneNumber;
+  final String email;
+  final double amount;
+  final String campaignId;
+
+  OrderDonationEvent({
+    required this.fullName,
+    required this.phoneNumber,
+    required this.email,
+    required this.amount,
+    required this.campaignId,
+  });
+}
+
+final class GetDonationByTempleEvent extends SevaEvent {
+  final String templeId;
+  final String item;
+
+  GetDonationByTempleEvent({required this.templeId, required this.item});
+}
+
+final class GetAllExploreTempleEvent extends SevaEvent {}

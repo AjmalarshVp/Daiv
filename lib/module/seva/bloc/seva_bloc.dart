@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
-import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
+import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
+import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'seva_event.dart';
@@ -19,6 +23,15 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<ProceedButton>(_onProceedButton);
     on<GetDataBasedOnType>(_getDataBasedOnType);
     on<GetTempleByItem>(_getTempleByItem);
+    on<GetSevaByTempleEvent>(_getSevaByTempleEvent);
+    on<GetAllPrasadhamEvent>(_getAllPrasadhamEvent);
+    on<GetPrasadhamByTempleEvent>(_getPrasadhamByTempleEvent);
+    on<GetAllDonationsEvent>(_getAllDonationsEvent);
+    on<OrderSevaEvent>(_orderSevaEvent);
+    on<OrderPrasadhamEvent>(_orderPrasadhamEvent);
+    on<GetDonationByTempleEvent>(_getDonationByTempleEvent);
+    on<OrderDonationEvent>(_orderDonationEvent);
+    on<GetAllExploreTempleEvent>(_getAllExploreTempleEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -66,7 +79,6 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   ) async {
     emit(SevaLoadingState());
     try {
-      print('on bloc');
       final res = await repository.getItemsByType(itemType: event.itemType);
       return emit(SevaDataFetchedState(res));
     } catch (e) {
@@ -87,6 +99,160 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(TempleDataByItemFetchedState(templeData: res));
     } catch (e) {
       return emit(TempleDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _getSevaByTempleEvent(
+    GetSevaByTempleEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getTempleSevasByTempleId(
+        templeId: event.templeId,
+        item: event.item,
+      );
+      return emit(TempleSevaDataLoadedState(res));
+    } catch (e) {
+      return emit(TempleSevaDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _getAllPrasadhamEvent(
+    GetAllPrasadhamEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getItemsByType(itemType: event.itemType);
+      return emit(AllPrasadhamFetchedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingPrasadhamState(e.toString()));
+    }
+  }
+
+  void _getPrasadhamByTempleEvent(
+    GetPrasadhamByTempleEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    print('on bloc');
+    try {
+      final res = await repository.getTemplePrasadhamsByTempleId(
+        templeId: event.templeId,
+        item: event.item,
+      );
+      return emit(TemplePrasadhamDataLoadedState(res));
+    } catch (e) {
+      return emit(TempleSevaDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _getAllDonationsEvent(
+    GetAllDonationsEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getItemsByType(itemType: event.itemType);
+      return emit(AllDonationsFetchedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingDonationState(e.toString()));
+    }
+  }
+
+  void _orderSevaEvent(
+    OrderSevaEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaLoadingState());
+    try {
+      final res = await repository.orderSeva(
+        sevaId: event.sevaId,
+        participants: event.participants,
+        name: event.name,
+        addressLine1: event.addressLine1,
+        country: event.country,
+        sevaDate: event.sevaDate,
+        countryCode: event.countryCode,
+        phoneNumber: event.phoneNumber,
+      );
+      if (res.code >= 200 && res.code <= 210) {
+        return emit(SevaOrderSuccessState());
+      }
+      return emit(SevaOrderErrorState(res.message));
+    } catch (e) {
+      print('error ordering bloc');
+      return emit(SevaOrderErrorState(e.toString()));
+    }
+  }
+
+  void _orderPrasadhamEvent(
+    OrderPrasadhamEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaLoadingState());
+    try {
+      final res = await repository.orderPrasadham(
+        templeId: event.templeId,
+        itemName: event.itemName,
+        quantity: event.quantity,
+        price: event.price,
+        name: event.name,
+        phoneNumber: event.phoneNumber,
+        addressLine1: event.addressLine1,
+      );
+      if (res.code >= 200 && res.code <= 210) {
+        return emit(PrasadhamOrderSuccessState());
+      }
+      return emit(PrasadhamOrderErrorState(res.message));
+    } catch (e) {
+      return emit(PrasadhamOrderErrorState(e.toString()));
+    }
+  }
+
+  void _getDonationByTempleEvent(
+    GetDonationByTempleEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getTempleDonationsByTempleId(
+        templeId: event.templeId,
+        item: event.item,
+      );
+      return emit(TempleDonationDataLoadedState(res));
+    } catch (e) {
+      return emit(TempleSevaDataErrorFetchingState(e.toString()));
+    }
+  }
+
+  void _orderDonationEvent(
+    OrderDonationEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaLoadingState());
+    try {
+      final res = await repository.orderDonation(
+        fullName: event.fullName,
+        phoneNumber: event.phoneNumber,
+        email: event.email,
+        amount: event.amount,
+        campaignId: event.campaignId,
+      );
+      if (res.code >= 200 && res.code <= 210) {
+        return emit(DonationOrderSuccessState());
+      }
+      return emit(DonationOrderErrorState(res.message));
+    } catch (e) {
+      return emit(DonationOrderErrorState(e.toString()));
+    }
+  }
+
+  void _getAllExploreTempleEvent(
+    GetAllExploreTempleEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getExploreTemples();
+      return emit(ExploreTempleDataFetchedState(res));
+    } catch (e) {
+      return;
     }
   }
 }

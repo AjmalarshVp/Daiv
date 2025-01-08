@@ -110,6 +110,9 @@ class _QuizScreenState extends State<QuizScreen> {
                   timeVal.value = 30.0;
                 });
 
+                List<String> sortedOptions = List.from(state.question.options)
+                  ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+
                 return Column(
                   children: [
                     24.hGap,

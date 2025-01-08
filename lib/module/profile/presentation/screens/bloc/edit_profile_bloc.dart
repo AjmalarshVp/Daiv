@@ -1,0 +1,127 @@
+import 'dart:async';
+
+import 'package:daiv/utils/constants/curr_user_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../data/domain/profile_repository_impl.dart'; // Import unified repository
+import 'edit_profile_event.dart';
+import 'edit_profile_state.dart';
+
+class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
+  final ProfileRepository profileRepository; // Unified repository
+
+  ProfileBloc({
+    required this.profileRepository,
+  }) : super(PhOtpSentInitialState()) {
+    on<ProfileEvent>(_onProfileEvent);
+    on<VerifyEmailEvent>(_verifyEmailEvent);
+    on<GetAllCoinsEvent>(_getAllCoinsEvent);
+    on<FetchUserProfileEvent>(_fetchUserProfileEvent);
+    on<GetFollowersAndFollowingEvent>(_getFollowersAndFollowingEvent);
+    on<GetAllGeneralUsersEvent>(_getAllGeneralUsersEvent);
+  }
+
+  Future<void> _onProfileEvent(
+      ProfileEvent event, Emitter<ProfileState> emit) async {
+    if (event is SendOtpEvent) {
+      emit(PhOtpSentLoadingState());
+      try {
+        // Sending OTP
+        final otpSent = await profileRepository.sendOtp(
+          countryCode: event.countryCode,
+          phoneNumber: event.phoneNumber,
+        );
+        emit(PhOtpSentSuccessState(otpSent: otpSent));
+      } catch (e) {
+        print('Error while sending OTP: $e');
+
+        emit(PhOtpSentErrorState(message: e.toString()));
+      }
+    } else if (event is VerifyPhoneEvent) {
+      emit(PhoneVerificationLoadingState());
+      try {
+        await profileRepository.verifyPhone(event.request);
+        emit(PhoneVerificationSuccessState());
+      } catch (e) {
+        emit(PhoneVerificationErrorState(e.toString()));
+      }
+    } else if (event is FetchUserProfileEvent) {
+      emit(UserProfileLoadingState());
+      try {
+        final userProfile = await profileRepository.fetchUserProfile();
+        emit(UserProfileLoadedState(userProfile: userProfile));
+      } catch (e) {
+        emit(UserProfileErrorState(message: e.toString()));
+      }
+    } else if (event is UpdateUserProfileEvent) {
+      emit(UserProfilePostLoading());
+      try {
+        await profileRepository.updateUserProfile(event.profile);
+        emit(UserProfilePostSuccess("Profile updated successfully!"));
+      } catch (e) {
+        emit(UserProfilePostError("Failed to update profile: $e"));
+      }
+    }
+  }
+
+  _verifyEmailEvent(VerifyEmailEvent event, Emitter<ProfileState> emit) async {
+    bool res = await profileRepository.verifyEmail();
+
+    emit(VerificationMailSent(res));
+  }
+
+  void _getAllCoinsEvent(
+    GetAllCoinsEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    emit(UserProfileLoadingState());
+    try {
+      final res = await profileRepository.getTotalCoins();
+      return emit(AllCoinsFetchedState(res));
+    } catch (e) {
+      // return emit();
+    }
+  }
+
+  void _fetchUserProfileEvent(
+    FetchUserProfileEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.fetchUserProfile();
+      UserDetails.setUserDetails(
+        name: res.fullName ?? '',
+        email: res.email ?? '',
+        phoneNumber: res.phoneNumber ?? '',
+        currLanguage: '',
+      );
+      return emit(UserProfileFetchedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingUserProfileState(e.toString()));
+    }
+  }
+
+  void _getFollowersAndFollowingEvent(
+    GetFollowersAndFollowingEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllFollowersAndFollowing();
+      return emit(FollowersAndFollowingCountFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getAllGeneralUsersEvent(
+    GetAllGeneralUsersEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllGeneralUsers();
+      return emit(AllGeneralUsersFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+}

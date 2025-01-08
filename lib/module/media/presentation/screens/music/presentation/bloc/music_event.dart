@@ -33,10 +33,19 @@ class AddSongToPlayList extends MusicEvent {
   AddSongToPlayList({required this.playListId, required this.songId});
 }
 
+
 class FetchPlayListSongById extends MusicEvent {
   final int playListId;
 
   FetchPlayListSongById({
     required this.playListId,
   });
+
 }
+
+class LikeUnlikeMusic extends MusicEvent {
+  final int songId;
+
+  LikeUnlikeMusic({required this.songId});
+}
+

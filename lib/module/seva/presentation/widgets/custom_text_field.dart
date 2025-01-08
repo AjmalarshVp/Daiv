@@ -7,6 +7,7 @@ class CustomTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final int? maxLength;
   final String? Function(String?)? validator;
+  final TextEditingController? controller;
 
   CustomTextField({
     required this.label,
@@ -14,6 +15,7 @@ class CustomTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.maxLength,
     this.validator,
+    this.controller,
   });
 
   @override
@@ -43,6 +45,7 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: 8),
         TextFormField(
+          controller: controller,
           keyboardType: keyboardType,
           maxLength: maxLength,
           decoration: InputDecoration(
