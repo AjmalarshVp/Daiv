@@ -120,6 +120,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: 'Profile',
+            favIcon: false,
+            notificationIcon: false,
+            cartIcon: false,
+            searchIcon: false,
           ),
           body: Container(
             decoration: const BoxDecoration(

@@ -121,16 +121,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                     ),
                   ),
                 ),
-                action: [
-                  GestureDetector(
-                      onTap: () {
-                        context.push(Routes.globalSearchScreen);
-                      },
-                      child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
-                  15.wGap,
-                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
-                  15.wGap,
-                ],
+                searchIcon: true,
+                notificationIcon: true,
               ),
               backgroundColor: Colors.white,
               body: Stack(
