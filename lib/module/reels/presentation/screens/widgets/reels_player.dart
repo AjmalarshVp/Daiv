@@ -2,15 +2,12 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:daiv/utils/size_util.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../../utils/common_widgets/custom_bottom_sheet.dart';
-import '../../../../../utils/common_widgets/custom_button.dart';
-
 
 class ReelsPlayer extends StatefulWidget {
   const ReelsPlayer(
@@ -29,9 +26,18 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   late VideoPlayerController controller;
   bool _isSharing = false;
   bool isLiked = false;
+  bool isFollow = false;
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+  final ValueNotifier<String> selectedVal = ValueNotifier<String>('');
+  final List<String> report = [
+    'Irrelevant ',
+    'I just don' 't like',
+    'Unwanted content,',
+    'Scam, fraud or spam',
+    'Violence, hate or explorition',
+  ];
 
   // void _shareContent() {
   //   if (!_hasShared) {
@@ -103,6 +109,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             CircleAvatar(
                               backgroundImage: NetworkImage(
@@ -130,7 +137,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                     ),
                                     8.wGap,
                                     SizedBox(
-                                      width: SizeUtil.mediaQuery.size.width / 2,
+                                      width: 90.w,
                                       child: Text(
                                         widget.reelContent.reels.description,
                                         maxLines: 1,
@@ -144,6 +151,26 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 ),
                               ],
                             ),
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  isFollow = !isFollow;
+                                });
+                              },
+                              child: Container(
+                                height: 30.h,
+                                width: 90.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(color: Colors.white),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  isFollow ? 'Follow' : 'Unfollow',
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                              ),
+                            )
                           ],
                         ),
                         const SizedBox(height: 10),
@@ -173,12 +200,16 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             CustomSvgIcons(
                                 icon:
                                     // widget.reelContent.userReelInteraction.liked
-                                isLiked
+                                    isLiked
                                         ? SvgIcons.redHeart
                                         : SvgIcons.whiteHeart),
                             const SizedBox(height: 4),
+                            // Text(
+                            //   widget.reelContent.reels.likeCount.toString(),
+                            //   style: const TextStyle(color: Colors.white),
+                            // ),
                             Text(
-                              widget.reelContent.reels.likeCount.toString(),
+                              isLiked ? '1' : '0',
                               style: const TextStyle(color: Colors.white),
                             ),
                           ],
@@ -189,7 +220,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                         onTap: () async {
                           if (!_isSharing) {
                             _isSharing = true;
-                            await Share.share(': ${widget.reelContent.reels.reelsVideo}');
+                            await Share.share(
+                                ': ${widget.reelContent.reels.reelsVideo}');
                             Future.delayed(const Duration(seconds: 1), () {
                               _isSharing = false;
                             });
@@ -222,34 +254,162 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                   ),
                                   30.hGap,
                                   GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
+                                      behavior: HitTestBehavior.opaque,
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Row(
                                             children: [
                                               5.wGap,
-                                              const Text('Unfollowed', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest')),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  context.pop();
+                                                  setState(() {
+                                                    isFollow = !isFollow;
+                                                  });
+                                                },
+                                                child: Text(
+                                                    isFollow
+                                                        ? 'Follow'
+                                                        : 'Unfollowed',
+                                                    style: const TextStyle(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                        fontFamily:
+                                                            'Cabinet Grotest')),
+                                              ),
                                             ],
                                           ),
                                           16.hGap,
                                           Row(
                                             children: [
                                               5.wGap,
-                                              const Text('Not interested', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest'),),
+                                              const Text(
+                                                'Not interested',
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w700,
+                                                    fontFamily:
+                                                        'Cabinet Grotest'),
+                                              ),
                                             ],
                                           ),
                                           16.hGap,
                                           Row(
                                             children: [
                                               5.wGap,
-                                              const Text('Report',style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,fontFamily: 'Cabinet Grotest'),),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  context.pop();
+                                                  showModalBottomSheet(
+                                                    context: context,
+                                                    builder: (ctx) =>
+                                                        CustomBottomSheetContent(
+                                                      height: 200,
+                                                      outerPadding:
+                                                          EdgeInsets.zero,
+                                                      widget: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .center,
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Container(
+                                                            width: 50,
+                                                            height: 5,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          10),
+                                                              color:
+                                                                  Colors.grey,
+                                                            ),
+                                                          ),
+                                                          30.hGap,
+                                                          Text(
+                                                            'Report',
+                                                            style: theme
+                                                                .extension<
+                                                                    TextStyleThemeExtension>()!
+                                                                .bold16!,
+                                                          ),
+                                                          10.hGap,
+                                                          const Text(
+                                                              'Why are you reporting this post?'),
+                                                          ValueListenableBuilder(
+                                                              valueListenable:
+                                                                  selectedVal,
+                                                              builder: (context,
+                                                                  val, _) {
+                                                                return SizedBox(
+                                                                  height: 60.h,
+                                                                  child: ListView
+                                                                      .builder(
+                                                                          itemCount: report
+                                                                              .length,
+                                                                          itemBuilder:
+                                                                              (context, index) {
+                                                                            return Container(
+                                                                              height: 20.h,
+                                                                              margin: EdgeInsets.symmetric(vertical: 5.h),
+                                                                              child: Row(
+                                                                                children: [
+                                                                                  Container(
+                                                                                    height: 20.h,
+                                                                                    width: 20.w,
+                                                                                    padding: const EdgeInsets.all(10),
+                                                                                    decoration: BoxDecoration(
+                                                                                      border: Border.all(
+                                                                                        color: const Color(0xffAE6F29),
+                                                                                      ),
+                                                                                      shape: BoxShape.circle,
+                                                                                    ),
+                                                                                    child: Container(
+                                                                                      height: 10.h,
+                                                                                      width: 10.w,
+                                                                                      decoration: const BoxDecoration(
+                                                                                        shape: BoxShape.circle,
+                                                                                        color: Color(0xffAE6F29),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ),
+                                                                                  10.wGap,
+                                                                                  Text(
+                                                                                    report[index],
+                                                                                  ),
+                                                                                ],
+                                                                              ),
+                                                                            );
+                                                                          }),
+                                                                );
+                                                              }),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                                child: const Text(
+                                                  'Report',
+                                                  style: TextStyle(
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      fontFamily:
+                                                          'Cabinet Grotest'),
+                                                ),
+                                              ),
                                             ],
                                           ),
                                         ],
-                                      )
-
-                                  ),
+                                      )),
                                 ],
                               ),
                             ),
