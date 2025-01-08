@@ -139,7 +139,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                     SizedBox(
                                       width: 90.w,
                                       child: Text(
-                                        widget.reelContent.reels.description,
+                                        "Ganesha Mantra",
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: style.regularWhite14?.copyWith(
@@ -151,6 +151,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 ),
                               ],
                             ),
+                            const SizedBox(height: 2),
                             GestureDetector(
                               onTap: () {
                                 setState(() {
@@ -272,7 +273,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                 child: Text(
                                                     isFollow
                                                         ? 'Follow'
-                                                        : 'Unfollowed',
+                                                        : 'Unfollow',
                                                     style: const TextStyle(
                                                         fontSize: 16,
                                                         fontWeight:
