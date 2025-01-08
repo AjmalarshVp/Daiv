@@ -1,5 +1,6 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
@@ -58,4 +59,5 @@ abstract interface class ISevaRepository {
     required String campaignId,
   });
   Future<TempleExploreModel> getExploreTemples();
+  Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
 }

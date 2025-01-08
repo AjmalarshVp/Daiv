@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
+import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
@@ -32,6 +33,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetDonationByTempleEvent>(_getDonationByTempleEvent);
     on<OrderDonationEvent>(_orderDonationEvent);
     on<GetAllExploreTempleEvent>(_getAllExploreTempleEvent);
+    on<GetAllTempleItemsByTempleIdEvent>(_getAllTempleItemsByTempleIdEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -90,7 +92,6 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     GetTempleByItem event,
     Emitter<SevaState> emit,
   ) async {
-    print('on get temples');
     try {
       final res = await repository.getTemplesByItemId(
         itemId: event.itemId,
@@ -251,6 +252,18 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     try {
       final res = await repository.getExploreTemples();
       return emit(ExploreTempleDataFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getAllTempleItemsByTempleIdEvent(
+    GetAllTempleItemsByTempleIdEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.getAllItemsByTempleId(event.templeId);
+      return emit(TempleWithAllItemsFetchedState(res));
     } catch (e) {
       return;
     }

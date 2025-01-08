@@ -126,3 +126,9 @@ final class GetDonationByTempleEvent extends SevaEvent {
 }
 
 final class GetAllExploreTempleEvent extends SevaEvent {}
+
+final class GetAllTempleItemsByTempleIdEvent extends SevaEvent {
+  final String templeId;
+
+  GetAllTempleItemsByTempleIdEvent(this.templeId);
+}

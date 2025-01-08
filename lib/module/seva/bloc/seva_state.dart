@@ -130,3 +130,9 @@ final class ExploreTempleDataFetchedState extends SevaState{
 
   ExploreTempleDataFetchedState(this.templeExplores);
 }
+
+final class TempleWithAllItemsFetchedState extends SevaState{
+  final ExploreTempleDataWithAllItems data;
+
+  TempleWithAllItemsFetchedState(this.data);
+}
