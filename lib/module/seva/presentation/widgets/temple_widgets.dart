@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import '../../data/explore_temple.dart';
+import '../../data/explore_temple_model.dart';
 
 class TempleImage extends StatefulWidget {
   final List<String> templeImages;

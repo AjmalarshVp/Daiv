@@ -81,3 +81,48 @@ final class OrderSevaEvent extends SevaEvent {
     required this.phoneNumber,
   });
 }
+
+final class OrderPrasadhamEvent extends SevaEvent {
+  final String templeId;
+  final String itemName;
+  final String quantity;
+  final String price;
+  final String name;
+  final String phoneNumber;
+  final String addressLine1;
+
+  OrderPrasadhamEvent({
+    required this.templeId,
+    required this.itemName,
+    required this.quantity,
+    required this.price,
+    required this.name,
+    required this.phoneNumber,
+    required this.addressLine1,
+  });
+}
+
+final class OrderDonationEvent extends SevaEvent {
+  final String fullName;
+  final String phoneNumber;
+  final String email;
+  final double amount;
+  final String campaignId;
+
+  OrderDonationEvent({
+    required this.fullName,
+    required this.phoneNumber,
+    required this.email,
+    required this.amount,
+    required this.campaignId,
+  });
+}
+
+final class GetDonationByTempleEvent extends SevaEvent {
+  final String templeId;
+  final String item;
+
+  GetDonationByTempleEvent({required this.templeId, required this.item});
+}
+
+final class GetAllExploreTempleEvent extends SevaEvent {}

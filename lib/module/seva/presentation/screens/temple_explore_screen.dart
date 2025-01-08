@@ -43,29 +43,6 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Temple> temples = [
-      Temple(
-          name: 'Shri Ram Mandir',
-          image: 'assets/png/shri_ram_mandir.png',
-          deity: 'Lord Ram',
-          rating: 4.8,
-          location: 'Varanasi',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Brahadeshwara Temple',
-          image: 'assets/png/brahadeshwara_temple.png',
-          deity: 'Lord Shiva',
-          rating: 4.7,
-          location: 'Thanjavur, Tamil Nadu',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Meenakshi Amman Temple',
-          image: 'assets/png/meenakshi_amman_temple.png',
-          deity: 'Goddess Meenakshi',
-          rating: 4.9,
-          location: 'Madurai, Tamil Nadu',
-          icon: 'heart.svg'),
-    ];
     return BlocProvider(
       create: (context) => _bloc,
       child: CustomScaffold(
@@ -131,6 +108,7 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                                     widget.args.item
                                         .toLowerCase()
                                         .contains('prasadham')) {
+                                  print('prasadham');
                                   context.push(
                                     Routes.prasadhamTempleScreen,
                                     extra: PrasadhamTempleScreenArgs(

@@ -1,6 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -32,6 +33,9 @@ class PrasadhamTempleScreen extends StatefulWidget {
 
 class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
   TempleWithPrasadhamsModel? templePrasadhamsModel;
+  Prasadham? prasadham;
+  int quantity = 1;
+  num prasadhamPrice = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +54,13 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
         listener: (context, state) {
           if (state is TemplePrasadhamDataLoadedState) {
             templePrasadhamsModel = state.prasadhams;
+            for (var i in templePrasadhamsModel!.prasadhams) {
+              if (i.itemId.toString() == widget.args.itemId) {
+                prasadham = i;
+                prasadhamPrice = prasadham?.price ?? 0;
+                break;
+              }
+            }
           }
         },
         builder: (context, state) {
@@ -78,7 +89,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               Expanded(
                                 child: Text(
                                   widget.args.temple.templeName ?? '',
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -86,7 +97,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                               CustomButton(
                                 label: 'Join',
                                 textColor: Colors.black,
@@ -95,33 +106,33 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               )
                             ],
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
                             widget.args.temple.mainDeityName ?? '',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Colors.black87,
                             ),
                           ),
-                          SizedBox(height: 3),
+                          const SizedBox(height: 3),
                           Text(
                             widget.args.temple.address ?? '',
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Colors.black87,
                             ),
                           ),
-                          SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           GestureDetector(
                             onTap: () {
                               // context.push(Routes.sevaSeeMoreScreen);
                             },
-                            child: Align(
+                            child: const Align(
                               alignment: Alignment.centerRight,
                               child: Text(
                                 'Show More',
@@ -133,16 +144,16 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               ),
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Row(
                             children: [
                               ..._buildRatingStars(
                                 widget.args.temple.rating?.toDouble() ?? 0,
                               ),
-                              SizedBox(width: 8),
+                              const SizedBox(width: 8),
                               Text(
                                 '${widget.args.temple.rating}',
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black87,
@@ -150,14 +161,14 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 formatReviewCount(
                                     widget.args.temple.rating?.toInt() ?? 0),
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 12,
                                   color: Colors.black54,
                                 ),
@@ -209,9 +220,8 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                           ),
                           15.hGap,
                           if (templePrasadhamsModel != null)
-                            ...List.generate(
-                              templePrasadhamsModel?.prasadhams.length ?? 0,
-                              (idx) => Card(
+                            if (prasadham != null)
+                              Card(
                                 elevation: 4,
                                 color: Colors.white,
                                 shape: RoundedRectangleBorder(
@@ -237,10 +247,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                           borderRadius:
                                               BorderRadius.circular(8),
                                           child: Image.network(
-                                            templePrasadhamsModel
-                                                    ?.prasadhams[idx]
-                                                    .thumbnailUrl ??
-                                                '',
+                                            prasadham!.thumbnailUrl ?? '',
                                             width: 65,
                                             height: 65,
                                             fit: BoxFit.cover,
@@ -248,7 +255,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                         ),
                                         10.hGap,
                                         Text(
-                                          '${templePrasadhamsModel?.prasadhams[idx].itemName}',
+                                          '${prasadham!.itemName}',
                                           style: style.bold14,
                                         ),
                                         10.hGap,
@@ -259,7 +266,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                             children: [
                                               TextSpan(
                                                 text:
-                                                    '${templePrasadhamsModel?.prasadhams[idx].description}',
+                                                    '${prasadham!.description}',
                                                 style: style.regular12,
                                               )
                                             ],
@@ -268,7 +275,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                         10.hGap,
-                                        Row(
+                                        const Row(
                                           children: [
                                             GradientBorderContainer(
                                               width: 100,
@@ -285,46 +292,63 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                         ),
                                         20.hGap,
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             Row(
                                               children: [
-                                                Container(
-                                                  decoration: BoxDecoration(
-                                                    border: Border.all(
-                                                      color: theme.disabledColor,
+                                                GestureDetector(
+                                                  onTap: _removeQuantity,
+                                                  child: Container(
+                                                    decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                        color:
+                                                            theme.disabledColor,
+                                                      ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
                                                     ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(8),
+                                                    padding:
+                                                        const EdgeInsets.all(3),
+                                                    child: const Icon(
+                                                        Icons.remove),
                                                   ),
-                                                  padding: EdgeInsets.all(3),
-                                                  child: Icon(Icons.remove),
                                                 ),
                                                 10.wGap,
-                                                Text('01', style: style.bold14),
+                                                Text(
+                                                  '$quantity',
+                                                  style: style.bold14,
+                                                ),
                                                 10.wGap,
-                                                GradientBorderContainer(
-                                                  borderRadius: 8,
-                                                  gradientColors: [
-                                                    Color(0xFFFFEAAE),
-                                                    Color(0xFFCD9738),
-                                                  ],
-                                                  padding: EdgeInsets.all(3),
-                                                  child: Icon(Icons.add),
+                                                GestureDetector(
+                                                  onTap: _addQuantity,
+                                                  child:
+                                                      const GradientBorderContainer(
+                                                    borderRadius: 8,
+                                                    gradientColors: [
+                                                      Color(0xFFFFEAAE),
+                                                      Color(0xFFCD9738),
+                                                    ],
+                                                    padding: EdgeInsets.all(3),
+                                                    child: Icon(Icons.add),
+                                                  ),
                                                 ),
                                               ],
                                             ),
-                                            Text('₹800', style: style.bold16),
+                                            Text(
+                                              '₹$prasadhamPrice',
+                                              style: style.bold16,
+                                            ),
                                           ],
                                         ),
                                       ],
                                     ),
                                   ),
                                 ),
-                              ),
-                            )
-                          else
-                            const Center(child: CircularProgressIndicator()),
+                              )
+                            else
+                              const Center(child: CircularProgressIndicator()),
                         ],
                       ),
                     ),
@@ -382,19 +406,19 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                         ),
                         child: CommonElevatedButton(
                           label: 'Proceed',
-                          isDisable: false,
                           onPressed: () {
-                            // context.push(
-                            //   Routes.newDetailsScreen,
-                            //   extra: NewDetailsScreenArgs(
-                            //     temple: widget.sevaArgs.temple,
-                            //     itemType: widget.sevaArgs.itemType,
-                            //     itemId: widget.sevaArgs.itemId,
-                            //     totalAmount: totalAmount,
-                            //     selectedDate: _selectedDate,
-                            //     selectedSevas: selectedSevaList,
-                            //   ),
-                            // );
+                            context.push(
+                              Routes.newDetailsScreen,
+                              extra: NewDetailsScreenArgs(
+                                temple: widget.args.temple,
+                                itemType: widget.args.itemType,
+                                itemId: widget.args.itemId,
+                                totalAmount: prasadhamPrice.toDouble(),
+                                orderType: OrderType.prasadham,
+                                quantity: quantity,
+                                prasadhamName: prasadham?.itemName ?? '',
+                              ),
+                            );
                           },
                         ),
                       ),
@@ -423,17 +447,38 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
     double partialStar = rating - fullStars;
 
     for (int i = 0; i < fullStars; i++) {
-      stars.add(Icon(Icons.star, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star, color: Colors.amber, size: 20));
     }
 
     if (partialStar > 0) {
-      stars.add(Icon(Icons.star_half, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star_half, color: Colors.amber, size: 20));
     }
 
     for (int i = fullStars + (partialStar > 0 ? 1 : 0); i < 5; i++) {
-      stars.add(Icon(Icons.star_border, color: Colors.amber, size: 20));
+      stars.add(const Icon(Icons.star_border, color: Colors.amber, size: 20));
     }
 
     return stars;
+  }
+
+  void _removeQuantity() {
+    if (quantity > 1) {
+      setState(() {
+        quantity--;
+        prasadhamPrice -= prasadham!.price!;
+      });
+    } else {
+      setState(() {
+        quantity = 1;
+        prasadhamPrice = prasadham!.price!;
+      });
+    }
+  }
+
+  void _addQuantity() {
+    setState(() {
+      quantity++;
+      prasadhamPrice += prasadham!.price!;
+    });
   }
 }

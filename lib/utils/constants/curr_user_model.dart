@@ -5,6 +5,7 @@ class UserDetails {
   String _currLanguage;
   String? _dob;
   String? _gender;
+  String? _image;
   num? _level;
   num? _coins;
 
@@ -14,6 +15,7 @@ class UserDetails {
   String get currLanguage => _currLanguage;
   String? get dob => _dob;
   String? get gender => _gender;
+  String? get image => _image;
   num? get level => _level;
   num? get coins => _coins;
 
@@ -37,11 +39,16 @@ class UserDetails {
     _currLanguage = lang;
   }
 
+  set setImage(String image) {
+    _image = image;
+  }
+
   UserDetails._internal({
     required String name,
     required String email,
     required String phoneNumber,
     required String currLanguage,
+    String? image,
     String? dob,
     String? gender,
     num? level,
@@ -53,7 +60,8 @@ class UserDetails {
         _dob = dob,
         _gender = gender,
         _level = level,
-        _coins = coins;
+        _coins = coins,
+        _image = image;
 
   // Singleton instance
   static UserDetails? _instance;
@@ -63,6 +71,7 @@ class UserDetails {
     required String email,
     required String phoneNumber,
     required String currLanguage,
+    String? image,
     String? dob,
     String? gender,
     num? level,

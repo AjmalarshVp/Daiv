@@ -1,19 +1,39 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/seva/data/seva_module.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 
 class SevaCircleAvatarWidget extends StatelessWidget {
   SevaCircleAvatarWidget({super.key});
 
   final List<Seva> deityList = [
-    Seva(name: 'Saraswati', image: 'assets/png/saraswati.png'),
-    Seva(name: 'Shiva', image: 'assets/png/shivaa.png'),
-    Seva(name: 'Vishnu', image: 'assets/png/vishnu.png'),
-    Seva(name: 'Durga', image: 'assets/png/durga.png'),
-    Seva(name: 'Parvathi', image: 'assets/png/parvati.png'),
-    Seva(name: 'Ganesh', image: 'assets/png/ganesh.png'),
-    Seva(name: 'Krishna', image: 'assets/png/krishna.png'),
-    Seva(name: 'Hanuman', image: 'assets/png/hanuman.png'),
-    Seva(name: 'Ram', image: 'assets/png/ram.png'),
+    Seva(
+      name: 'Saraswati',
+      image:
+          'https://i.pinimg.com/originals/db/f6/00/dbf600c23c1b9e8d1e30f37e3e3df5cc.jpg',
+    ),
+    Seva(
+      name: 'Shiva',
+      image: 'https://wallpaperaccess.com/full/4838676.jpg',
+    ),
+    Seva(
+      name: 'Vishnu',
+      image: 'https://avatarfiles.alphacoders.com/802/80236.png',
+    ),
+    Seva(
+      name: 'Durga',
+      image:
+          'https://1.bp.blogspot.com/-dL5GRNzssKo/YUcAU3rV6kI/AAAAAAAAEMY/XIxTPG0fTz4jpySVrSnC_HBuP0OuAxDXwCLcBGAsYHQ/s1294/Durga-Maa-Image.jpg',
+    ),
+    Seva(
+      name: 'Parvathi',
+      image:
+          'https://i0.wp.com/glorioushinduism.com/wp-content/uploads/2017/04/parvati.jpg?resize=594%2C400&ssl=1',
+    ),
+    Seva(
+      name: 'Ganesh',
+      image:
+          'https://i.pinimg.com/originals/e9/2c/bb/e92cbb042e7453cecfc30495e5d4ce45.jpg',
+    ),
   ];
 
   @override
@@ -21,16 +41,25 @@ class SevaCircleAvatarWidget extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       shrinkWrap: true,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            CircleAvatar(
-              radius: 35,
-              backgroundImage: AssetImage(deityList[index].image),
-            ),
-            Text(deityList[index].name)
-          ],
+      itemCount: deityList.length > 4 ? 4 : deityList.length,
+      itemBuilder: (context, index) => GestureDetector(
+        onTap: () {
+          CustomSnackBar(
+            context: context,
+            message: 'Not available',
+          ).showWarning();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 35,
+                backgroundImage: NetworkImage(deityList[index].image),
+              ),
+              Text(deityList[index].name)
+            ],
+          ),
         ),
       ),
     );
