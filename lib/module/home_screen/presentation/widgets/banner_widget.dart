@@ -2,6 +2,8 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreenBannerWidget extends StatelessWidget {
   const HomeScreenBannerWidget({super.key});
@@ -39,6 +41,9 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       ),
                     ),
                     CommonElevatedButton(
+                      onPressed: () {
+                        context.push(Routes.sevaListScreen);
+                      },
                       shadow: true,
                       label: "Explore Now",
                       width: 100,
