@@ -97,9 +97,57 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
           if (state is AstroPanchangLoadingState) {
             print("AstroPanchangLoadingState triggered");
-            return Center(child: CircularProgressIndicator());
+            return CustomScaffold(
+              appBar: CustomAppBar(
+                title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+                leadingWidget: GestureDetector(
+                  onTap: () {
+                    context.push(Routes.profileLandingPage);
+                  },
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: UserDetails.instance?.image != null
+                            ? NetworkImage(
+                                '${UserDetails.instance?.image}',
+                              )
+                            : const AssetImage(AssetsPath.daivLogo),
+                      ),
+                    ),
+                  ),
+                ),
+                action: [
+                  GestureDetector(
+                      onTap: () {
+                        context.push(Routes.globalSearchScreen);
+                      },
+                      child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
+                  15.wGap,
+                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
+                  15.wGap,
+                ],
+              ),
+              backgroundColor: Colors.white,
+              body: Stack(
+                children: [
+                  Image.asset(
+                    AssetsPath.signUpCover,
+                    fit: BoxFit.cover,
+                    width: double.maxFinite,
+                    height: size.height,
+                  ),
+                  const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ],
+              ),
+            );
           }
-
           if (state is AstroPanchangErrorState) {
             print("AstroPanchangErrorState: ${state.message}");
             return Center(child: Text('Error: ${state.message}'));
@@ -111,7 +159,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             appBar: CustomAppBar(
               title: 'Hi, ${UserDetails.instance?.name ?? ''}',
               leadingWidget: GestureDetector(
-                onTap: (){
+                onTap: () {
                   context.push(Routes.profileLandingPage);
                 },
                 child: Container(
