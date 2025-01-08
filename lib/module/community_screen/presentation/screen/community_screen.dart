@@ -1,5 +1,4 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
@@ -9,13 +8,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import 'explore_channels_list_screen.dart';
 
 class CommunityChannel {
   final String title;
@@ -110,14 +105,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Community',
-        action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          const SizedBox(width: 25),
-          CustomSvgIcons(icon: SvgIcons.notificationdot),
-          const SizedBox(width: 15),
-          CustomSvgIcons(icon: SvgIcons.heart),
-          const SizedBox(width: 15),
-        ],
+        searchIcon: true,
+        notificationIcon: true,
       ),
       body: SafeArea(
         child: BlocProvider(
@@ -223,8 +212,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
                               const Spacer(),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(Routes.exploreListScreen,
-                                    extra:exploreCommList,
+                                  context.push(
+                                    Routes.exploreListScreen,
+                                    extra: exploreCommList,
                                   );
                                 },
                                 child: Text(
@@ -233,10 +223,11 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                       .textTheme
                                       .bodyLarge!
                                       .copyWith(
-                                    color: const Color(0xff8C5E26),
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: const Color(0xff8C5E26),
-                                  ),
+                                        color: const Color(0xff8C5E26),
+                                        decoration: TextDecoration.underline,
+                                        decorationColor:
+                                            const Color(0xff8C5E26),
+                                      ),
                                 ),
                               ),
                             ],

@@ -21,7 +21,6 @@ import '../../data/domain/profile_repository_impl.dart';
 import '../widgets/follow_count.dart';
 import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
-import '../widgets/mudra_card.dart';
 import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
 
@@ -69,11 +68,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Profile',
-        action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          25.wGap,
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          15.wGap,
+        searchIcon: true,
+        notificationIcon: true,
+        addNewAction: [
+          10.wGap,
           CustomSvgIcons(
             onTap: () {
               HamburgerMenu.show(context);
@@ -82,7 +80,6 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
             height: 35,
             width: 35,
           ),
-          15.wGap,
         ],
       ),
       body: BlocProvider(

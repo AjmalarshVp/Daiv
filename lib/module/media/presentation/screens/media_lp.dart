@@ -6,7 +6,6 @@ import 'package:daiv/module/media/presentation/widgets/bookscard.dart';
 import 'package:daiv/module/media/presentation/widgets/dailymixcard.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -30,12 +29,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
       appBar: CustomAppBar(
         leading: false,
         title: 'Media',
-        action: [
-          CustomSvgIcons(icon: SvgIcons.searchIcon),
-          const SizedBox(width: 25), // Gap between icons
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          const SizedBox(width: 15), // Gap between icons
-        ],
+        favIcon: false,
+        cartIcon: false,
       ),
       body: SafeArea(
         child: Stack(
