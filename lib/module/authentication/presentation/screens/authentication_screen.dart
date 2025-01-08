@@ -124,15 +124,14 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             remainingTime: otpTimeRemaining,
                           );
                         } else if (state is InvalidOtp) {
-                          return loadingChild = CircularProgressIndicator();
-                          // return loadingChild = OtpWidget(
-                          //   triggerEvent: _triggerNewEvent,
-                          //   model: state.data,
-                          //   phoneNumber: state.phoneNumber,
-                          //   isInvalid: state.otp,
-                          //   countryCode: state.countryCode,
-                          //   remainingTime: otpTimeRemaining,
-                          // );
+                          return loadingChild = OtpWidget(
+                            triggerEvent: _triggerNewEvent,
+                            model: state.data,
+                            phoneNumber: state.phoneNumber,
+                            isInvalid: state.otp,
+                            countryCode: state.countryCode,
+                            remainingTime: otpTimeRemaining,
+                          );
                         } else {
                           return loadingChild;
                         }
