@@ -44,10 +44,9 @@ class ProductGridsWidget extends StatelessWidget {
                 Stack(
                   children: [
                     GradientBorderContainer(
-                      child: Container(
+                      child: SizedBox(
                         height: 250.h,
                         width: 162.w,
-                        padding: const EdgeInsets.all(12.0),
                         child: GestureDetector(
                           onTap: () => context.push(Routes.productDetailsScreen,
                               extra: ProductDetailsScreenArgs(
@@ -98,7 +97,7 @@ class ProductGridsWidget extends StatelessWidget {
                                   Text(
                                     "  ${product.rating} ",
                                     style: const TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xffACAEC3),
                                     ),
@@ -106,7 +105,7 @@ class ProductGridsWidget extends StatelessWidget {
                                   Text(
                                     "(${product.ratingCount}) Ratings",
                                     style: const TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 10,
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xffACAEC3),
                                     ),
@@ -139,7 +138,7 @@ class ProductGridsWidget extends StatelessWidget {
                                     Text(
                                       "$off% OFF",
                                       style: const TextStyle(
-                                        fontSize: 12,
+                                        fontSize: 10,
                                         fontWeight: FontWeight.w600,
                                         color: Color(0xFFCD9738),
                                       ),
