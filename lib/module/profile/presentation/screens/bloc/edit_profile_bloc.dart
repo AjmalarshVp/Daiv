@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../data/domain/profile_repository_impl.dart'; // Import unified repository
@@ -12,6 +15,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }) : super(PhOtpSentInitialState()) {
     on<ProfileEvent>(_onProfileEvent);
     on<VerifyEmailEvent>(_verifyEmailEvent);
+    on<GetAllCoinsEvent>(_getAllCoinsEvent);
+    on<FetchUserProfileEvent>(_fetchUserProfileEvent);
+    on<GetFollowersAndFollowingEvent>(_getFollowersAndFollowingEvent);
+    on<GetAllGeneralUsersEvent>(_getAllGeneralUsersEvent);
   }
 
   Future<void> _onProfileEvent(
@@ -61,5 +68,60 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     bool res = await profileRepository.verifyEmail();
 
     emit(VerificationMailSent(res));
+  }
+
+  void _getAllCoinsEvent(
+    GetAllCoinsEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    emit(UserProfileLoadingState());
+    try {
+      final res = await profileRepository.getTotalCoins();
+      return emit(AllCoinsFetchedState(res));
+    } catch (e) {
+      // return emit();
+    }
+  }
+
+  void _fetchUserProfileEvent(
+    FetchUserProfileEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.fetchUserProfile();
+      UserDetails.setUserDetails(
+        name: res.fullName ?? '',
+        email: res.email ?? '',
+        phoneNumber: res.phoneNumber ?? '',
+        currLanguage: '',
+      );
+      return emit(UserProfileFetchedState(res));
+    } catch (e) {
+      return emit(ErrorLoadingUserProfileState(e.toString()));
+    }
+  }
+
+  void _getFollowersAndFollowingEvent(
+    GetFollowersAndFollowingEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllFollowersAndFollowing();
+      return emit(FollowersAndFollowingCountFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getAllGeneralUsersEvent(
+    GetAllGeneralUsersEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllGeneralUsers();
+      return emit(AllGeneralUsersFetchedState(res));
+    } catch (e) {
+      return;
+    }
   }
 }

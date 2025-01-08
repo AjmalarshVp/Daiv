@@ -1,5 +1,8 @@
+import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
@@ -21,7 +24,12 @@ abstract interface class ISevaRepository {
     required String item,
   });
 
-  Future<bool> orderSeva({
+  Future<TempleWithDonationsModel> getTempleDonationsByTempleId({
+    required String templeId,
+    required String item,
+  });
+
+  Future<NetworkResponseModel> orderSeva({
     required String sevaId,
     required List<CheckOutAddressModel> participants,
     required String name,
@@ -31,4 +39,23 @@ abstract interface class ISevaRepository {
     required String countryCode,
     required String phoneNumber,
   });
+
+  Future<NetworkResponseModel> orderPrasadham({
+    required String templeId,
+    required String itemName,
+    required String quantity,
+    required String price,
+    required String name,
+    required String phoneNumber,
+    required String addressLine1,
+  });
+
+  Future<NetworkResponseModel> orderDonation({
+    required String fullName,
+    required String phoneNumber,
+    required String email,
+    required double amount,
+    required String campaignId,
+  });
+  Future<TempleExploreModel> getExploreTemples();
 }

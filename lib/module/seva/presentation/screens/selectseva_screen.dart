@@ -76,25 +76,28 @@ class SevaListScreenState extends State<SevaListScreen> {
                       }
                     },
                   ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: filteredSevaList.length,
-                      itemBuilder: (context, index) {
-                        final seva = filteredSevaList[index];
-                        return SevaModuleWidget(
-                          item: seva,
-                          selectedItemId: selectedItemId,
-                          onSelectionChange: (selectedId) {
-                            setState(() {
-                              selectedItemId = selectedId;
-                            });
-                          },
-                        );
-                      },
-                    ),
-                  ),
+                  if (filteredSevaList.isNotEmpty)
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: filteredSevaList.length,
+                        itemBuilder: (context, index) {
+                          final seva = filteredSevaList[index];
+                          return SevaModuleWidget(
+                            item: seva,
+                            selectedItemId: selectedItemId,
+                            onSelectionChange: (selectedId) {
+                              setState(() {
+                                selectedItemId = selectedId;
+                              });
+                            },
+                          );
+                        },
+                      ),
+                    )
+                  else
+                    const Center(child: CircularProgressIndicator()),
                   Padding(
-                    padding: EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
                       isDisable: selectedItemId.isEmpty,

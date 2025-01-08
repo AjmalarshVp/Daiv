@@ -108,11 +108,12 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
                           Routes.templeExploreLandingScreen,
                           extra: TempleExploreArgs(
-                            itemId: selectedPrasadhams.first.itemId.toString(),
+                            itemId: selectedItemId,
                             item: 'PRASADHAM',
                           ),
                         );

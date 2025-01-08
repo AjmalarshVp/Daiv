@@ -103,9 +103,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
           }
         }
         if (state is UserProfileLoadedState) {
-          _nameController.text = state.userProfile.fullName;
-          _emailController.text = state.userProfile.email;
-          _phoneController.text = state.userProfile.phoneNumber;
+          _nameController.text = state.userProfile.fullName ?? '';
+          _emailController.text = state.userProfile.email ?? '';
+          _phoneController.text = state.userProfile.phoneNumber ?? '';
           _bioController.text = state.userProfile.bio ?? '';
           _addressController.text = state.userProfile.address ?? '';
           _profilePicture = state.userProfile.profilePicturePath ?? '';
