@@ -28,22 +28,12 @@ class SevaListScreenState extends State<SevaListScreen> {
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
   bool isLoading = false;
+  String selectedItemId = '';
 
   @override
   void initState() {
     super.initState();
     _bloc = SevaBloc(SevaRepositoryImpl())..add(GetDataBasedOnType('SEVA'));
-  }
-
-  void handleSelection(Content seva, bool isSelected) {
-    setState(() {
-      if (isSelected && selectedSevas.isEmpty) {
-        selectedSevas.add(seva);
-      } else {
-        selectedSevas.remove(seva);
-      }
-      print('curr sevas in $selectedSevas');
-    });
   }
 
   @override
@@ -59,7 +49,7 @@ class SevaListScreenState extends State<SevaListScreen> {
       child: BlocConsumer<SevaBloc, SevaState>(
         listener: (context, state) {
           if (state is SevaDataFetchedState) {
-            filteredSevaList.addAll(state.seva.content);
+            filteredSevaList.addAll(state.sevaRes.content);
           }
         },
         builder: (context, state) {
@@ -76,7 +66,8 @@ class SevaListScreenState extends State<SevaListScreen> {
                     onSearch: (query) {
                       if (state is SevaDataFetchedState) {
                         setState(() {
-                          filteredSevaList = state.seva.content.where((seva) {
+                          filteredSevaList =
+                              state.sevaRes.content.where((seva) {
                             return seva.itemName!
                                 .toLowerCase()
                                 .contains(query.toLowerCase());
@@ -91,10 +82,12 @@ class SevaListScreenState extends State<SevaListScreen> {
                       itemBuilder: (context, index) {
                         final seva = filteredSevaList[index];
                         return SevaModuleWidget(
-                          seva: seva,
-                          isSelected: selectedSevas.contains(seva),
-                          onSelectionChange: (isSelected) {
-                            handleSelection(seva, isSelected);
+                          item: seva,
+                          selectedItemId: selectedItemId,
+                          onSelectionChange: (selectedId) {
+                            setState(() {
+                              selectedItemId = selectedId;
+                            });
                           },
                         );
                       },
@@ -104,11 +97,12 @@ class SevaListScreenState extends State<SevaListScreen> {
                     padding: EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
                           Routes.templeExploreLandingScreen,
                           extra: TempleExploreArgs(
-                            itemId: selectedSevas.first.itemId.toString(),
+                            itemId: selectedItemId,
                             item: 'SEVA',
                           ),
                         );
@@ -124,3 +118,4 @@ class SevaListScreenState extends State<SevaListScreen> {
     );
   }
 }
+

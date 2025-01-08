@@ -14,6 +14,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/temple_explore_args.dart';
 import '../widgets/circle_avatar_widget.dart';
 
 class SevaLandingScreen extends StatefulWidget {
@@ -159,30 +160,32 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(
-                      height: size.height * 0.15,
-                      child: SevaCategoryWidget(),
-                    ),
+                    SevaCategoryWidget(),
+                    10.hGap,
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),
                       child: CommonSeeMoreListTile(
                         txt: 'Explore Temples',
                         isSeeMore: true,
                         onTap: () {
-                          context.push(Routes.templeExploreLandingScreen);
+                          context.push(Routes.sevaListScreen);
                         },
                       ),
                     ),
                     SizedBox(
-                        height: size.height * 0.39,
-                        child: TempleExploreWidget()),
+                      height: size.height * 0.42,
+                      child: TempleExploreWidget(),
+                    ),
                     10.hGap,
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 10),
                       child: CommonSeeMoreListTile(
                         txt: 'God of Your Choice',
                         isSeeMore: true,
-                        onTap: () {},
+                        onTap: () {
+
+
+                        },
                       ),
                     ),
                     Padding(

@@ -14,6 +14,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
@@ -99,119 +100,69 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return CustomScaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            ValueListenableBuilder(
-                valueListenable: heightFoHor,
-                builder: (context, height, _) {
-                  return AnimatedContainer(
-                    height: height,
-                    width: MediaQuery.sizeOf(context).width,
-                    duration: const Duration(milliseconds: 300),
-                    child: FutureBuilder(
-                      future: futureController,
-                      builder: (BuildContext context, AsyncSnapshot snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return const Center(
-                              child: CircularProgressIndicator());
-                        } else {
-                          return GestureDetector(
-                            onTap: () {
-                              options.value = !options.value;
-                            },
-                            child: Stack(
-                              children: [
-                                Center(
-                                  // height: MediaQuery.of(context).size.height,
-                                  // width: MediaQuery.of(context).size.width,
-                                  child: AspectRatio(
-                                    aspectRatio:
-                                        _playerController.value.aspectRatio,
-                                    child: VideoPlayer(
-                                      _playerController,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (res, dynamic) {
+        if (isHorizontal.value) {
+          SystemChrome.setPreferredOrientations([
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ]);
+          SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
+              overlays: SystemUiOverlay.values);
+          isHorizontal.value = false;
+          heightFoHor.value = 90.w;
+        } else {
+          context.pop();
+        }
+      },
+      child: CustomScaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              ValueListenableBuilder(
+                  valueListenable: heightFoHor,
+                  builder: (context, height, _) {
+                    return AnimatedContainer(
+                      height: height,
+                      width: MediaQuery.sizeOf(context).width,
+                      duration: const Duration(milliseconds: 300),
+                      color: Colors.black,
+                      child: FutureBuilder(
+                        future: futureController,
+                        builder:
+                            (BuildContext context, AsyncSnapshot snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Center(
+                                child: CircularProgressIndicator());
+                          } else {
+                            return GestureDetector(
+                              onTap: () {
+                                options.value = !options.value;
+                              },
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    // height: MediaQuery.of(context).size.height,
+                                    // width: MediaQuery.of(context).size.width,
+                                    child: AspectRatio(
+                                      aspectRatio:
+                                          _playerController.value.aspectRatio,
+                                      child: VideoPlayer(
+                                        _playerController,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                ValueListenableBuilder(
-                                  valueListenable: isHorizontal,
-                                  builder: (context, val, _) {
-                                    if (val) {
-                                      return ValueListenableBuilder(
-                                          valueListenable: options,
-                                          builder: (context, value, child) {
-                                            if (value) {
-                                              return Options(
-                                                videoArguments:
-                                                    widget.videoArguments,
-                                                isPlaying: isPlaying,
-                                                onSlide: (int handlerIndex,
-                                                    lowerValue, upperValue) {
-                                                  _playerController.pause();
-                                                  isPlaying.value = false;
-                                                  _playerController.seekTo(
-                                                    Duration(
-                                                      seconds:
-                                                          lowerValue.toInt(),
-                                                    ),
-                                                  );
-                                                  _playerController.play();
-                                                  isPlaying.value = true;
-                                                },
-                                                controller: _playerController,
-                                                resume: () {
-                                                  if (isPlaying.value) {
-                                                    _playerController.pause();
-                                                    isPlaying.value = false;
-                                                  } else {
-                                                    _playerController.play();
-                                                    isPlaying.value = true;
-                                                  }
-                                                },
-                                                skip: (int duration,
-                                                    bool isBack) {
-                                                  _playerController.pause();
-                                                  isPlaying.value = false;
-                                                  if (isBack) {
-                                                    _playerController.seekTo(
-                                                      (_playerController
-                                                              .value.position -
-                                                          Duration(
-                                                            seconds: duration
-                                                                .toInt(),
-                                                          )),
-                                                    );
-                                                  } else {
-                                                    _playerController.seekTo(
-                                                      (_playerController
-                                                              .value.position +
-                                                          Duration(
-                                                            seconds: duration
-                                                                .toInt(),
-                                                          )),
-                                                    );
-                                                  }
-                                                  _playerController.play();
-                                                  isPlaying.value = true;
-                                                },
-                                                isHorizontal: isHorizontal,
-                                                heightFoHor: heightFoHor,
-                                              );
-                                            } else {
-                                              return const SizedBox.shrink();
-                                            }
-                                          });
-                                    } else {
-                                      return SizedBox(
-                                        height: 239.h,
-                                        width: MediaQuery.sizeOf(context).width,
-                                        child: ValueListenableBuilder(
+                                  ValueListenableBuilder(
+                                    valueListenable: isHorizontal,
+                                    builder: (context, val, _) {
+                                      if (val) {
+                                        return ValueListenableBuilder(
                                             valueListenable: options,
                                             builder: (context, value, child) {
                                               if (value) {
-                                                return VerticalOption(
+                                                return Options(
                                                   videoArguments:
                                                       widget.videoArguments,
                                                   isPlaying: isPlaying,
@@ -264,289 +215,369 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                                     _playerController.play();
                                                     isPlaying.value = true;
                                                   },
-                                                  onWideTap: () {
-                                                    SystemChrome
-                                                        .setPreferredOrientations([
-                                                      DeviceOrientation
-                                                          .landscapeRight,
-                                                      DeviceOrientation
-                                                          .landscapeLeft,
-                                                    ]);
-                                                    SystemChrome
-                                                        .setEnabledSystemUIMode(
-                                                            SystemUiMode
-                                                                .immersive);
-                                                    isHorizontal.value = true;
-                                                    heightFoHor.value =
-                                                        MediaQuery.sizeOf(
-                                                                context)
-                                                            .width;
-                                                  },
+                                                  isHorizontal: isHorizontal,
+                                                  heightFoHor: heightFoHor,
                                                 );
                                               } else {
                                                 return const SizedBox.shrink();
                                               }
-                                            }),
-                                      );
-                                    }
-                                  },
-                                )
-                              ],
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  );
-                }),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: ValueListenableBuilder(
-                valueListenable: isHorizontal,
-                builder: (context, horizon, _) {
-                  if (!horizon) {
-                    return BlocProvider(
-                      create: (context) => _bloc,
-                      child: Container(
-                        height: 600.h,
-                        padding: EdgeInsets.symmetric(vertical: 15.h),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                TextWidget(
-                                  maxLines: 1,
-                                  overFlow: TextOverflow.ellipsis,
-                                  textContent: widget.videoArguments.title,
-                                  tStyle: style.medium16!.copyWith(
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                const Spacer(),
-                                BlocBuilder<VideoBloc, VideoState>(
-                                  buildWhen: (pre, cur) {
-                                    return (cur is FavState);
-                                  },
-                                  builder: (context, state) {
-                                    if (state is FavState) {
-                                      return CustomSvgIcons(
-                                        onTap: () => _bloc.add(DoFavEvent(
-                                            id: widget.videoArguments.id
-                                                .toString())),
-                                        icon: state.result
-                                            ? SvgIcons.filledFav
-                                            : SvgIcons.heart,
-                                      );
-                                    } else {
-                                      return CustomSvgIcons(
-                                        onTap: () => _bloc.add(DoFavEvent(
-                                            id: widget.videoArguments.id
-                                                .toString())),
-                                        icon: widget.videoArguments.isFav
-                                            ? SvgIcons.filledFav
-                                            : SvgIcons.heart,
-                                      );
-                                    }
-                                  },
-                                ),
-                                10.wGap,
-                                CustomSvgIcons(
-                                  onTap: () {
-                                    Share.share('_');
-                                  },
-                                  color: const Color(0xff67687C),
-                                  icon: SvgIcons.shareIcon,
-                                ),
-                              ],
-                            ),
-                            12.hGap,
-                            ValueListenableBuilder(
-                              valueListenable: expansion,
-                              builder: (context, value, _) {
-                                return Column(
-                                  children: [
-                                    AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 300),
-                                      // width: value ? 317.w : 279.w,
-                                      curve: Curves.easeInOut,
-                                      child: TextWidget(
-                                        maxLines: value ? null : 1,
-                                        tAlign: TextAlign.left,
-                                        overFlow: TextOverflow.fade,
-                                        textContent: widget.videoArguments.desc,
-                                        tStyle: style.regular12!.copyWith(
-                                          color: const Color(0xff2C2C39),
-                                        ),
-                                      ),
+                                            });
+                                      } else {
+                                        return SizedBox(
+                                          height: 239.h,
+                                          width:
+                                              MediaQuery.sizeOf(context).width,
+                                          child: ValueListenableBuilder(
+                                              valueListenable: options,
+                                              builder: (context, value, child) {
+                                                if (value) {
+                                                  return VerticalOption(
+                                                    videoArguments:
+                                                        widget.videoArguments,
+                                                    isPlaying: isPlaying,
+                                                    onSlide: (int handlerIndex,
+                                                        lowerValue,
+                                                        upperValue) {
+                                                      _playerController.pause();
+                                                      isPlaying.value = false;
+                                                      _playerController.seekTo(
+                                                        Duration(
+                                                          seconds: lowerValue
+                                                              .toInt(),
+                                                        ),
+                                                      );
+                                                      _playerController.play();
+                                                      isPlaying.value = true;
+                                                    },
+                                                    controller:
+                                                        _playerController,
+                                                    resume: () {
+                                                      if (isPlaying.value) {
+                                                        _playerController
+                                                            .pause();
+                                                        isPlaying.value = false;
+                                                      } else {
+                                                        _playerController
+                                                            .play();
+                                                        isPlaying.value = true;
+                                                      }
+                                                    },
+                                                    skip: (int duration,
+                                                        bool isBack) {
+                                                      _playerController.pause();
+                                                      isPlaying.value = false;
+                                                      if (isBack) {
+                                                        _playerController
+                                                            .seekTo(
+                                                          (_playerController
+                                                                  .value
+                                                                  .position -
+                                                              Duration(
+                                                                seconds: duration
+                                                                    .toInt(),
+                                                              )),
+                                                        );
+                                                      } else {
+                                                        _playerController
+                                                            .seekTo(
+                                                          (_playerController
+                                                                  .value
+                                                                  .position +
+                                                              Duration(
+                                                                seconds: duration
+                                                                    .toInt(),
+                                                              )),
+                                                        );
+                                                      }
+                                                      _playerController.play();
+                                                      isPlaying.value = true;
+                                                    },
+                                                    onWideTap: () {
+                                                      SystemChrome
+                                                          .setPreferredOrientations([
+                                                        DeviceOrientation
+                                                            .landscapeRight,
+                                                        DeviceOrientation
+                                                            .landscapeLeft,
+                                                      ]);
+                                                      SystemChrome
+                                                          .setEnabledSystemUIMode(
+                                                              SystemUiMode
+                                                                  .immersive);
+                                                      isHorizontal.value = true;
+                                                      heightFoHor.value =
+                                                          MediaQuery.sizeOf(
+                                                                  context)
+                                                              .width;
+                                                    },
+                                                  );
+                                                } else {
+                                                  return const SizedBox
+                                                      .shrink();
+                                                }
+                                              }),
+                                        );
+                                      }
+                                    },
+                                  )
+                                ],
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    );
+                  }),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: ValueListenableBuilder(
+                  valueListenable: isHorizontal,
+                  builder: (context, horizon, _) {
+                    if (!horizon) {
+                      return BlocProvider(
+                        create: (context) => _bloc,
+                        child: Container(
+                          height: 600.h,
+                          padding: EdgeInsets.symmetric(vertical: 15.h),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  TextWidget(
+                                    maxLines: 1,
+                                    overFlow: TextOverflow.ellipsis,
+                                    textContent: widget.videoArguments.title,
+                                    tStyle: style.medium16!.copyWith(
+                                      color: Colors.black,
                                     ),
-                                    if (!value)
-                                      Align(
-                                        alignment: Alignment.centerRight,
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            expansion.value = true;
-                                          },
-                                          child: TextWidget(
-                                            textContent: 'See More',
-                                            tStyle: style.medium14!.copyWith(
-                                              color: const Color(0xff8C5E26),
-                                              decoration:
-                                                  TextDecoration.underline,
-                                              decorationColor:
-                                                  const Color(0xff8C5E26),
-                                            ),
+                                  ),
+                                  const Spacer(),
+                                  BlocBuilder<VideoBloc, VideoState>(
+                                    buildWhen: (pre, cur) {
+                                      return (cur is FavState);
+                                    },
+                                    builder: (context, state) {
+                                      if (state is FavState) {
+                                        return CustomSvgIcons(
+                                          onTap: () => _bloc.add(DoFavEvent(
+                                              id: widget.videoArguments.id
+                                                  .toString())),
+                                          icon: state.result
+                                              ? SvgIcons.filledFav
+                                              : SvgIcons.heart,
+                                        );
+                                      } else {
+                                        return CustomSvgIcons(
+                                          onTap: () => _bloc.add(DoFavEvent(
+                                              id: widget.videoArguments.id
+                                                  .toString())),
+                                          icon: widget.videoArguments.isFav
+                                              ? SvgIcons.filledFav
+                                              : SvgIcons.heart,
+                                        );
+                                      }
+                                    },
+                                  ),
+                                  10.wGap,
+                                  CustomSvgIcons(
+                                    onTap: () {
+                                      Share.share('_');
+                                    },
+                                    color: const Color(0xff67687C),
+                                    icon: SvgIcons.shareIcon,
+                                  ),
+                                ],
+                              ),
+                              12.hGap,
+                              ValueListenableBuilder(
+                                valueListenable: expansion,
+                                builder: (context, value, _) {
+                                  return Column(
+                                    children: [
+                                      AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 300),
+                                        // width: value ? 317.w : 279.w,
+                                        curve: Curves.easeInOut,
+                                        child: TextWidget(
+                                          maxLines: value ? null : 1,
+                                          tAlign: TextAlign.left,
+                                          overFlow: TextOverflow.fade,
+                                          textContent:
+                                              widget.videoArguments.desc,
+                                          tStyle: style.regular12!.copyWith(
+                                            color: const Color(0xff2C2C39),
                                           ),
                                         ),
                                       ),
-                                  ],
-                                );
-                              },
-                            ),
-                            10.hGap,
-                            BlocBuilder<VideoBloc, VideoState>(
-                              buildWhen: (pre, cur) {
-                                return (cur is TrendingVideosState);
-                              },
-                              builder: (context, state) {
-                                if (state is TrendingVideosState) {
-                                  if (state.model.isEmpty) {
+                                      if (!value)
+                                        Align(
+                                          alignment: Alignment.centerRight,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              expansion.value = true;
+                                            },
+                                            child: TextWidget(
+                                              textContent: 'See More',
+                                              tStyle: style.medium14!.copyWith(
+                                                color: const Color(0xff8C5E26),
+                                                decoration:
+                                                    TextDecoration.underline,
+                                                decorationColor:
+                                                    const Color(0xff8C5E26),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  );
+                                },
+                              ),
+                              10.hGap,
+                              BlocBuilder<VideoBloc, VideoState>(
+                                buildWhen: (pre, cur) {
+                                  return (cur is TrendingVideosState);
+                                },
+                                builder: (context, state) {
+                                  if (state is TrendingVideosState) {
+                                    if (state.model.isEmpty) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return TrendingVideoWidget(
+                                      padding: EdgeInsets.zero,
+                                      showMore: false,
+                                      categoryName: 'Trending Videos',
+                                      data: state.model,
+                                      onPressedThreeDot: (index) {
+                                        _showCustomBottomSheet(
+                                          context,
+                                          context,
+                                          index.favourite,
+                                          index.id,
+                                        );
+                                      },
+                                      onPop: () {},
+                                    );
+                                  } else {
                                     return const SizedBox.shrink();
                                   }
-                                  return TrendingVideoWidget(
-                                    padding: EdgeInsets.zero,
-                                    showMore: false,
-                                    categoryName: 'Trending Videos',
-                                    data: state.model,
-                                    onPressedThreeDot: (index) {
-                                      _showCustomBottomSheet(
-                                        context,
-                                        context,
-                                        index.favourite,
-                                        index.id,
-                                      );
-                                    },
-                                    onPop: () {},
-                                  );
-                                } else {
-                                  return const SizedBox.shrink();
-                                }
-                              },
-                            ),
-                            // Expanded(
-                            //   child: ListView.separated(
-                            //     separatorBuilder: (context, i) {
-                            //       return 12.hGap;
-                            //     },
-                            //     itemCount: 10,
-                            //     itemBuilder: (_, index) {
-                            //       return Container(
-                            //         padding: EdgeInsets.only(right: 10.w),
-                            //         height: 233.h,
-                            //         child: Column(
-                            //           crossAxisAlignment:
-                            //               CrossAxisAlignment.start,
-                            //           mainAxisAlignment:
-                            //               MainAxisAlignment.spaceBetween,
-                            //           children: [
-                            //             Container(
-                            //               height: 185.h,
-                            //               decoration: BoxDecoration(
-                            //                 color: Colors.grey,
-                            //                 borderRadius:
-                            //                     BorderRadius.circular(12),
-                            //                 image: const DecorationImage(
-                            //                   image: AssetImage(
-                            //                     AssetsPath.yMari,
-                            //                   ),
-                            //                   fit: BoxFit.fill,
-                            //                 ),
-                            //               ),
-                            //               padding: EdgeInsets.only(
-                            //                 top: 147.h,
-                            //                 left: 277.w,
-                            //                 right: 12.w,
-                            //                 bottom: 12.h,
-                            //               ),
-                            //               child: Container(
-                            //                 alignment: Alignment.center,
-                            //                 decoration: BoxDecoration(
-                            //                   color: Colors.black,
-                            //                   borderRadius:
-                            //                       BorderRadius.circular(4),
-                            //                 ),
-                            //                 child: TextWidget(
-                            //                   textContent: '05:30',
-                            //                   tStyle: style.medium14!.copyWith(
-                            //                     color: Colors.white,
-                            //                   ),
-                            //                 ),
-                            //               ),
-                            //             ),
-                            //             Row(
-                            //               children: [
-                            //                 Column(
-                            //                   crossAxisAlignment:
-                            //                       CrossAxisAlignment.start,
-                            //                   children: [
-                            //                     SizedBox(
-                            //                       height: 18.h,
-                            //                       width: 307.w,
-                            //                       child: TextWidget(
-                            //                         textContent:
-                            //                             'Astrology & Your Life: Conversations with Gurus',
-                            //                         tAlign: TextAlign.left,
-                            //                         overFlow:
-                            //                             TextOverflow.ellipsis,
-                            //                         maxLines: 1,
-                            //                         tStyle: style.semiBold12!
-                            //                             .copyWith(
-                            //                           color: Colors.black,
-                            //                         ),
-                            //                       ),
-                            //                     ),
-                            //                     SizedBox(
-                            //                       height: 14.h,
-                            //                       child: TextWidget(
-                            //                         textContent: '6.5k views',
-                            //                         tAlign: TextAlign.left,
-                            //                         overFlow:
-                            //                             TextOverflow.ellipsis,
-                            //                         maxLines: 1,
-                            //                         tStyle:
-                            //                             style.regular11!.copyWith(
-                            //                           color:
-                            //                               const Color(0xff67687C),
-                            //                         ),
-                            //                       ),
-                            //                     ),
-                            //                   ],
-                            //                 ),
-                            //                 const Spacer(),
-                            //                 CustomSvgIcons(
-                            //                   icon: SvgIcons.menuThreeDot,
-                            //                 ),
-                            //                 5.wGap,
-                            //               ],
-                            //             ),
-                            //           ],
-                            //         ),
-                            //       );
-                            //     },
-                            //   ),
-                            // ),
-                          ],
+                                },
+                              ),
+                              // Expanded(
+                              //   child: ListView.separated(
+                              //     separatorBuilder: (context, i) {
+                              //       return 12.hGap;
+                              //     },
+                              //     itemCount: 10,
+                              //     itemBuilder: (_, index) {
+                              //       return Container(
+                              //         padding: EdgeInsets.only(right: 10.w),
+                              //         height: 233.h,
+                              //         child: Column(
+                              //           crossAxisAlignment:
+                              //               CrossAxisAlignment.start,
+                              //           mainAxisAlignment:
+                              //               MainAxisAlignment.spaceBetween,
+                              //           children: [
+                              //             Container(
+                              //               height: 185.h,
+                              //               decoration: BoxDecoration(
+                              //                 color: Colors.grey,
+                              //                 borderRadius:
+                              //                     BorderRadius.circular(12),
+                              //                 image: const DecorationImage(
+                              //                   image: AssetImage(
+                              //                     AssetsPath.yMari,
+                              //                   ),
+                              //                   fit: BoxFit.fill,
+                              //                 ),
+                              //               ),
+                              //               padding: EdgeInsets.only(
+                              //                 top: 147.h,
+                              //                 left: 277.w,
+                              //                 right: 12.w,
+                              //                 bottom: 12.h,
+                              //               ),
+                              //               child: Container(
+                              //                 alignment: Alignment.center,
+                              //                 decoration: BoxDecoration(
+                              //                   color: Colors.black,
+                              //                   borderRadius:
+                              //                       BorderRadius.circular(4),
+                              //                 ),
+                              //                 child: TextWidget(
+                              //                   textContent: '05:30',
+                              //                   tStyle: style.medium14!.copyWith(
+                              //                     color: Colors.white,
+                              //                   ),
+                              //                 ),
+                              //               ),
+                              //             ),
+                              //             Row(
+                              //               children: [
+                              //                 Column(
+                              //                   crossAxisAlignment:
+                              //                       CrossAxisAlignment.start,
+                              //                   children: [
+                              //                     SizedBox(
+                              //                       height: 18.h,
+                              //                       width: 307.w,
+                              //                       child: TextWidget(
+                              //                         textContent:
+                              //                             'Astrology & Your Life: Conversations with Gurus',
+                              //                         tAlign: TextAlign.left,
+                              //                         overFlow:
+                              //                             TextOverflow.ellipsis,
+                              //                         maxLines: 1,
+                              //                         tStyle: style.semiBold12!
+                              //                             .copyWith(
+                              //                           color: Colors.black,
+                              //                         ),
+                              //                       ),
+                              //                     ),
+                              //                     SizedBox(
+                              //                       height: 14.h,
+                              //                       child: TextWidget(
+                              //                         textContent: '6.5k views',
+                              //                         tAlign: TextAlign.left,
+                              //                         overFlow:
+                              //                             TextOverflow.ellipsis,
+                              //                         maxLines: 1,
+                              //                         tStyle:
+                              //                             style.regular11!.copyWith(
+                              //                           color:
+                              //                               const Color(0xff67687C),
+                              //                         ),
+                              //                       ),
+                              //                     ),
+                              //                   ],
+                              //                 ),
+                              //                 const Spacer(),
+                              //                 CustomSvgIcons(
+                              //                   icon: SvgIcons.menuThreeDot,
+                              //                 ),
+                              //                 5.wGap,
+                              //               ],
+                              //             ),
+                              //           ],
+                              //         ),
+                              //       );
+                              //     },
+                              //   ),
+                              // ),
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  } else {
-                    return const SizedBox.shrink();
-                  }
-                },
+                      );
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

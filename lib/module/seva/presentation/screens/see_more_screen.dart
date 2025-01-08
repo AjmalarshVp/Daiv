@@ -117,33 +117,27 @@ class SevaSeeMoreScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 16),
-
-            const SizedBox(height: 16),
-
-            // Leave Button
             Center(
-                child: Container(
-              height: 70,
-              width: MediaQuery.of(context).size.width - 40,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF000000).withOpacity(0.14),
-                      blurRadius: 3,
-                      spreadRadius: 1,
-                      offset: const Offset(0, 5),
-                    ),
-                  ]),
-              child: const Padding(
-                padding: EdgeInsets.all(18.0),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                width: MediaQuery.of(context).size.width - 40,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withOpacity(0.14),
+                        blurRadius: 3,
+                        spreadRadius: 1,
+                        offset: const Offset(0, 5),
+                      ),
+                    ]),
                 child: Text(
                   "Subscribe Channel",
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
-            )),
+            ),
             20.hGap,
           ],
         ),

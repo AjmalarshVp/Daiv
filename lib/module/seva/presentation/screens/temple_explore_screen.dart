@@ -1,6 +1,8 @@
 import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -113,13 +115,40 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                             final temple = templeData?.content[index];
                             return GestureDetector(
                               onTap: () {
-                                if (temple != null) {
+                                if (temple != null &&
+                                    widget.args.item.toLowerCase().contains(
+                                          'seva',
+                                        )) {
                                   context.push(
-                                    Routes.exploreTemple,
+                                    Routes.sevaTemple,
                                     extra: SevaTempleScreenArgs(
                                       itemId: widget.args.itemId,
                                       itemType: widget.args.item,
                                       temple: temple,
+                                    ),
+                                  );
+                                } else if (temple != null &&
+                                    widget.args.item
+                                        .toLowerCase()
+                                        .contains('prasadham')) {
+                                  context.push(
+                                    Routes.prasadhamTempleScreen,
+                                    extra: PrasadhamTempleScreenArgs(
+                                      temple: temple,
+                                      itemType: widget.args.item,
+                                      itemId: widget.args.itemId,
+                                    ),
+                                  );
+                                } else if (temple != null &&
+                                    widget.args.item
+                                        .toLowerCase()
+                                        .contains('donation')) {
+                                  context.push(
+                                    Routes.donationTempleScreen,
+                                    extra: DonationTempleScreenArgs(
+                                      temple: temple,
+                                      itemType: widget.args.item,
+                                      itemId: widget.args.itemId,
                                     ),
                                   );
                                 }

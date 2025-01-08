@@ -11,6 +11,8 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../profile/presentation/screens/profile_lp.dart';
+
 class MyReelsPlayer extends StatefulWidget {
   const MyReelsPlayer({super.key, required this.reelContent});
 
@@ -223,15 +225,12 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       shadow: true,
                                                       label: 'Delete',
                                                       onPressed: () {
-                                                        final bloc = ReelBloc(
-                                                            reelApi:
-                                                                ReelApiImpl());
-                                                        bloc
-                                                          ..add(DeleteReel(
-                                                              id: widget
-                                                                  .reelContent
-                                                                  .id));
+                                                        final bloc = ReelBloc(reelApi: ReelApiImpl());
+                                                        bloc.add(DeleteReel(id: widget.reelContent.id));
                                                         context.pop();
+                                                        context.pop();
+
+
                                                       },
                                                     ),
                                                   ),

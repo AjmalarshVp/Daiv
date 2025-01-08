@@ -75,7 +75,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                           onChanged: (text) {
                             print(
                                 "Search text changed: $text"); // Debugging print
-                            context.read<HelpCenterBloc>().add(SearchFaq(text));
+                            context.read<HelpCenterBloc>().add(SearchFaq(query: text));
                           },
                           controller: _search,
                           style: style.regular12!.copyWith(

@@ -7,3 +7,25 @@ sealed class FavEvent {
 class GetFavVideos extends FavEvent {
   GetFavVideos();
 }
+
+class GetFavMusics extends FavEvent {
+  GetFavMusics();
+}
+
+class GetFavBooks extends FavEvent {
+  GetFavBooks();
+}
+
+class GetFavTemples extends FavEvent {
+  GetFavTemples();
+}
+
+class LikeUnLikeMusics extends FavEvent {
+  final int id;
+  LikeUnLikeMusics({required this.id});
+}
+
+class LikeUnLikeBook extends FavEvent {
+  final int id;
+  LikeUnLikeBook({required this.id});
+}

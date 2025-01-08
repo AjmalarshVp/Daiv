@@ -1,5 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/community_screen/presentation/widget/explore_list_widget.dart';
+import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 import 'package:daiv/utils/audio_common_service.dart';
@@ -9,6 +11,13 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../../../utils/constants/routes_name.dart';
+import '../../domain/gallery_repo_impl.dart';
+import '../bloc/music_bloc.dart';
+import '../widgets/fav_hamburger_widget.dart';
 
 class SongPlayer extends StatefulWidget {
   const SongPlayer({super.key, required this.songs});
@@ -36,18 +45,28 @@ class _SongPlayerState extends State<SongPlayer>
 
     _controller.repeat();
 
-    // if (!_service.isPlaying) {
-    index = ValueNotifier<int>(widget.songs.index);
+    // Initialize index with default value
+    index = ValueNotifier<int>(
+        widget.songs.index ?? 0); // Ensure default value if index is null
+
+    // Wait for asynchronous tasks like playing the song
     List<String> songUrls = [];
-    for (var i in widget.songs.songs) {
-      songUrls.add(i.songAudio?.filePath ?? "");
+    for (var song in widget.songs.songs) {
+      songUrls.add(song.songAudio?.filePath ?? "");
     }
+
     _service
         .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
         .then((val) {
+      // Update the state that the song is playing
       isPlaying.value = true;
+
+      // Print the favourite status after the async operation
+      print("Favourite status: ${widget.songs.songs[index.value].favourite}");
+    }).catchError((error) {
+      // Handle error if any while playing audio
+      print("Error playing audio: $error");
     });
-    // }
   }
 
   @override
@@ -68,17 +87,43 @@ class _SongPlayerState extends State<SongPlayer>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery
+        .of(context)
+        .size;
     return CustomScaffold(
       appBar: CustomAppBar(
         title: "Now Playing",
-        isFavVisible: true,
-        isSearchVisible: true,
-        isNotificationVisible: true,
+        action: [
+          CustomSvgIcons(
+            icon: SvgIcons.searchIcon,
+          ),
+          const SizedBox(width: 25), // Gap between icons
+          CustomSvgIcons(icon: SvgIcons.notificationIcon),
+          const SizedBox(width: 25), // Gap between icons
+
+          CustomSvgIcons(
+            icon: widget.songs.songs[index.value].favourite
+                ? SvgIcons.favFilledIcon
+                : SvgIcons.heart,
+            onTap: () {
+              context.push(Routes.savedItemsScreen);
+              // Print the status of 'favourite' when tapped
+              print(" status ${widget.songs.songs[index.value].favourite}");
+            },
+          ),
+
+          const SizedBox(width: 15), // Gap between icons\
+        ],
       ),
       body: Container(
-        height: MediaQuery.of(context).size.height,
-        width: MediaQuery.of(context).size.width,
+        height: MediaQuery
+            .of(context)
+            .size
+            .height,
+        width: MediaQuery
+            .of(context)
+            .size
+            .width,
         decoration: const BoxDecoration(
             image: DecorationImage(
                 image: AssetImage(AssetsPath.bg), fit: BoxFit.cover)),
@@ -108,7 +153,7 @@ class _SongPlayerState extends State<SongPlayer>
                         image: DecorationImage(
                           image: NetworkImage(
                             widget.songs.songs[index.value].songImage
-                                    ?.filePath ??
+                                ?.filePath ??
                                 "",
                           ),
                           fit: BoxFit.cover,
@@ -127,7 +172,7 @@ class _SongPlayerState extends State<SongPlayer>
                             boxShadow: [
                               BoxShadow(
                                 color:
-                                    const Color(0xFF000000).withOpacity(0.14),
+                                const Color(0xFF000000).withOpacity(0.14),
                                 blurRadius: 3,
                                 spreadRadius: 1,
                                 offset: const Offset(10, 0),
@@ -139,23 +184,23 @@ class _SongPlayerState extends State<SongPlayer>
                             children: [
                               Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       TextWidget(
                                         textContent: widget.songs
-                                                .songs[index.value].songName ??
+                                            .songs[index.value].songName ??
                                             "",
                                         tStyle: style.medium20!,
                                       ),
                                       TextWidget(
                                         textContent: widget
-                                                .songs
-                                                .songs[index.value]
-                                                .singerName ??
+                                            .songs
+                                            .songs[index.value]
+                                            .singerName ??
                                             "",
                                         tStyle: style.regular14lightGrey!
                                             .copyWith(fontSize: 16),
@@ -165,13 +210,15 @@ class _SongPlayerState extends State<SongPlayer>
                                   CustomSvgIcons(
                                     height: 15.h,
                                     icon: SvgIcons.horizontalThreeDots,
-                                    onTap: () {},
+                                    onTap: () {
+                                      FavouritesHamburger.show(context , widget.songs.songs[index.value].id,widget.songs.songs[index.value].favourite);
+                                    },
                                   ),
                                 ],
                               ),
                               Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
+                                MainAxisAlignment.spaceAround,
                                 children: [
                                   CustomSvgIcons(
                                     height: 20.h,
@@ -221,7 +268,7 @@ class _SongPlayerState extends State<SongPlayer>
                                                   : SvgIcons.playIcon,
                                               onTap: () {
                                                 isPlaying.value =
-                                                    !isPlaying.value;
+                                                !isPlaying.value;
                                                 if (!isPlaying.value) {
                                                   _service.pauseAudio();
                                                   _controller.stop();
@@ -267,12 +314,12 @@ class _SongPlayerState extends State<SongPlayer>
                                   final positionData = snapshot.data;
                                   return SeekBar(
                                     duration:
-                                        positionData?.duration ?? Duration.zero,
+                                    positionData?.duration ?? Duration.zero,
                                     position:
-                                        positionData?.position ?? Duration.zero,
+                                    positionData?.position ?? Duration.zero,
                                     bufferedPosition:
-                                        positionData?.bufferedPosition ??
-                                            Duration.zero,
+                                    positionData?.bufferedPosition ??
+                                        Duration.zero,
                                     onChangeEnd: _service.seekTo,
                                   );
                                 },
@@ -282,27 +329,27 @@ class _SongPlayerState extends State<SongPlayer>
                                   builder: (context, snap) {
                                     return Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
                                         TextWidget(
                                           textContent: formatDuration(Duration(
                                               seconds:
-                                                  snap.data?.inSeconds ?? 0)),
+                                              snap.data?.inSeconds ?? 0)),
                                           tStyle: theme
                                               .extension<
-                                                  TextStyleThemeExtension>()!
+                                              TextStyleThemeExtension>()!
                                               .medium11!,
                                         ),
                                         TextWidget(
                                           textContent: formatDuration(Duration(
                                               seconds: ((_service.totalDuration
-                                                          ?.inSeconds ??
-                                                      0) -
+                                                  ?.inSeconds ??
+                                                  0) -
                                                   (snap.data?.inSeconds ??
                                                       0)))),
                                           tStyle: theme
                                               .extension<
-                                                  TextStyleThemeExtension>()!
+                                              TextStyleThemeExtension>()!
                                               .medium11!,
                                         ),
                                       ],

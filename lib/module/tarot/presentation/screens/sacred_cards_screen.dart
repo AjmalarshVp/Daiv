@@ -32,7 +32,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   bool isTarotPlayed = false;
 
   late Timer _timer;
-  String _timeLeft = "";
+  String _timeLeft = ".";
 
   void _countDownTillTomorrow() {
     DateTime now = DateTime.now();

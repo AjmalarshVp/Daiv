@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -8,7 +9,9 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
 class VideoCard extends StatelessWidget {
-  const VideoCard({super.key});
+  List<SearchVideoModel> videoData;
+
+  VideoCard({super.key, required this.videoData});
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +60,10 @@ class VideoCard extends StatelessWidget {
                       bottom: 12.h,
                       right: 12.w,
                     ),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(
-                          AssetsPath.domeImg2,
+                        image: NetworkImage(
+                          videoData[index].thumbNailUrl ?? "",
                         ),
                         fit: BoxFit.fill,
                       ),
@@ -72,7 +75,7 @@ class VideoCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: TextWidget(
-                        textContent: '05:30',
+                        textContent: videoData[index].durationInSecs.toString(),
                         tStyle: style.medium14!.copyWith(
                           color: Colors.white,
                         ),
@@ -92,7 +95,7 @@ class VideoCard extends StatelessWidget {
                             tAlign: TextAlign.left,
                             overFlow: TextOverflow.ellipsis,
                             maxLines: 2,
-                            textContent: 'Understanding Rahu and Ketu',
+                            textContent: videoData[index].title ?? "",
                             tStyle: style.semiBold12!.copyWith(
                               color: Colors.black,
                             ),
