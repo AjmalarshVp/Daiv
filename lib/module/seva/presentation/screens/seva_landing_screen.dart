@@ -1,5 +1,4 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
@@ -16,7 +15,6 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/temple_explore_args.dart';
 import '../widgets/circle_avatar_widget.dart';
 
 class SevaLandingScreen extends StatefulWidget {
@@ -45,9 +43,12 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
         },
         builder: (context, state) {
           return CustomScaffold(
-            appBar: AppBar(
-              leadingWidth: 180,
-              leading: GestureDetector(
+            appBar: CustomAppBar(
+              leadingExpand: true,
+              searchIcon: true,
+              notificationIcon: true,
+              favIcon: true,
+              leadingWidget: GestureDetector(
                 onTap: () {
                   context.push(Routes.profileLandingPage);
                 },
@@ -78,6 +79,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                   ],
                 ),
               ),
+              title: '',
             ),
             body: SafeArea(
               child: Stack(

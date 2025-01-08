@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/book_screen/data/book_category_model.dart';
 import 'package:daiv/module/book_screen/data/book_continue_read_model.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
@@ -11,7 +12,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:daiv/module/book_screen/data/book_category_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,6 +41,9 @@ class _BooksState extends State<Books> {
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: 'Books',
+          searchIcon: true,
+          notificationIcon: true,
+          favIcon: true,
         ),
         body: BlocConsumer<BooksBloc, BooksState>(
           listener: (context, state) {
