@@ -1,8 +1,4 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
-import 'package:daiv/module/pujari_screen/presentation/widgets/calender_field_widget.dart';
-import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
@@ -16,17 +12,13 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
+
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../../data/explore_temple.dart';
-import '../../data/temple_details.dart';
-import '../widgets/book_seva_widget.dart';
-import '../widgets/donation_items_widget.dart';
 import '../widgets/temple_details_widget.dart';
 import '../widgets/temple_widgets.dart';
 
@@ -120,9 +112,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                         label: 'Done',
                         onPressed: () {
                           context.pop();
-                          setState(() {
-
-                          });
+                          setState(() {});
                         },
                       ),
                     ),

@@ -14,11 +14,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/routes_name.dart';
+import '../../data/domain/profile_repository_impl.dart';
 import '../widgets/follow_count.dart';
 import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/mudra_card.dart';
 import '../widgets/profile_card.dart';
+import 'bloc/edit_profile_bloc.dart';
 
 class ProfileLandingPage extends StatefulWidget {
   const ProfileLandingPage({super.key});
@@ -30,6 +32,10 @@ class ProfileLandingPage extends StatefulWidget {
 class _ProfileLandingPageState extends State<ProfileLandingPage> {
   final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())
     ..add(GetMyReels(isMyProfile: true));
+  final ProfileBloc editProfileBloc =  ProfileBloc(
+    profileRepository: ProfileRepository(),
+  );
+
 
   @override
   void initState() {
@@ -74,7 +80,9 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           15.wGap,
         ],
       ),
-      body: Container(
+      body: BlocProvider(
+        create: (_) => editProfileBloc,
+  child: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(AssetsPath.bg),
@@ -92,10 +100,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      ProfileImageWidget(
-                        profilepic: userImage,
-                        gender: userGender,
-                      ),
+                      // ProfileImageWidget(
+                      //   profilepic: userImage,
+                      //   gender: userGender,
+                      // ),
                       20.wGap,
                       Expanded(
                         child: Column(
@@ -289,59 +297,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                             }),
                           ),
                         ),
-                        /* Column(
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                ShaUpload(onPressed: () {}),
-                  
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath.sha1,
-                                )
-                              ],
-                            ),
-                            10.hGap,
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath.sha1,
-                                ),
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath
-                                      .sha2, // Adjust index for imageList
-                                ),
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath.sha3,
-                                )
-                              ],
-                            ),
-                            10.hGap,
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath.sha4,
-                                ),
-                                MyPost(
-                                  onPressed: () {},
-                                  imagePath: AssetsPath.sha5,
-                                ),
-                                MyPost(
-                                    onPressed: () {}, imagePath: AssetsPath.sha1)
-                              ],
-                            ),
-                          ],
-                        )*/
+
                       ],
                     ),
                   ),
@@ -352,6 +308,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           ),
         ),
       ),
+),
     );
   }
 }

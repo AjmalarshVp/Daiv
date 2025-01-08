@@ -5,8 +5,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../common_import.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-import '../bloc/delete_acc_reason_bloc.dart';
-import '../bloc/delete_acc_reason_state.dart';
+
+import '../bloc/delete_account_bloc.dart';
+import '../bloc/delete_account_state.dart';
 import '../screens/delete_account_screen_backup.dart';
 
 class DeleteReasonListWidget extends StatelessWidget {
@@ -26,9 +27,9 @@ class DeleteReasonListWidget extends StatelessWidget {
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return BlocBuilder<DeleteReasonBloc, DeleteReasonState>(
+    return BlocBuilder<DeleteBloc, DeleteState>(
       builder: (context, state) {
-        if (state is DeleteReasonLoadingState) {
+        if (state is DeleteLoadingState) {
           return const Center(child: Text("Loading..."));
         } else if (state is DeleteReasonLoadedState) {
           final reasons = state.reasons;
@@ -57,7 +58,7 @@ class DeleteReasonListWidget extends StatelessWidget {
               );
             },
           );
-        } else if (state is DeleteReasonErrorState) {
+        } else if (state is DeleteErrorState) {
           return Center(child: Text(state.message));
         } else {
           return const Center(child: Text('No reasons available.'));

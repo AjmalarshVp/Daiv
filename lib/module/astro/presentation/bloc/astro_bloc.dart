@@ -1,0 +1,61 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/astro_repository_impl.dart';
+import 'astro_event.dart';
+import 'astro_state.dart';
+
+
+class AstroBloc extends Bloc<AstroEvent, AstroState> {
+  final AstroRepositoryImpl astroRepository;
+
+  AstroBloc({required this.astroRepository}) : super(AstroLoadingState()) {
+    on<FetchAstroPanchangEvent>(_onFetchAstroPanchang);
+    on<FetchAstroPredictionEvent>(_onFetchAstroPrediction);
+    on<FetchAstroCalendarEvent>(_onFetchAstroCalendar);
+  }
+
+  Future<void> _onFetchAstroPanchang(
+      FetchAstroPanchangEvent event,
+      Emitter<AstroState> emit,
+      ) async {
+    emit(AstroPanchangLoadingState());
+    try {
+      final panchang = await astroRepository.fetchAstroPanchang(event.date);
+      emit(AstroPanchangLoadedState(panchang: panchang));
+    } catch (e) {
+      emit(AstroPanchangErrorState(message: e.toString()));
+    }
+  }
+  Future<void> _onFetchAstroPrediction(
+      FetchAstroPredictionEvent event,
+      Emitter<AstroState> emit,
+      ) async {
+    print('Event Received: $event');
+    emit(AstroLoadingState()); // This will emit loading state initially
+    try {
+      final prediction = await astroRepository.fetchAstroPrediction(
+        event.zodiac,
+        event.date,
+      );
+      print('Prediction Fetched: $prediction');
+      emit(AstroPredictionLoadedState(prediction)); // Emitting loaded state when data is fetched
+    } catch (e) {
+      print('Error: $e');
+      emit(AstroErrorState(message: e.toString())); // Emitting error state if something goes wrong
+    }
+  }
+
+
+  Future<void> _onFetchAstroCalendar(
+      FetchAstroCalendarEvent event,
+      Emitter<AstroState> emit,
+      ) async {
+    emit(AstroLoadingState());
+    try {
+      final calendar = await astroRepository.fetchAstroCalendar(event.date);
+      emit(AstroCalendarLoadedState(calendar: calendar));
+    } catch (e) {
+      emit(AstroErrorState(message: e.toString()));
+    }
+  }
+}

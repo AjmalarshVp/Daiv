@@ -127,6 +127,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       height: height,
                       width: MediaQuery.sizeOf(context).width,
                       duration: const Duration(milliseconds: 300),
+                      color: Colors.black,
                       child: FutureBuilder(
                         future: futureController,
                         builder:

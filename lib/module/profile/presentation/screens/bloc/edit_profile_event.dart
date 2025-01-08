@@ -1,0 +1,29 @@
+import '../../../data/model/ph_otp_verify_model.dart';
+import '../../../data/model/user_profile_post_model.dart';
+
+abstract class ProfileEvent {}
+
+class SendOtpEvent extends ProfileEvent {
+  final String countryCode;
+  final String phoneNumber;
+
+  SendOtpEvent({required this.countryCode, required this.phoneNumber});
+}
+
+class VerifyPhoneEvent extends ProfileEvent {
+  final PhoneVerificationRequest request;
+
+  VerifyPhoneEvent(this.request);
+}
+
+class VerifyEmailEvent extends ProfileEvent {
+  VerifyEmailEvent();
+}
+
+class FetchUserProfileEvent extends ProfileEvent {}
+
+class UpdateUserProfileEvent extends ProfileEvent {
+  final UserProfilePost profile;
+
+  UpdateUserProfileEvent(this.profile);
+}
