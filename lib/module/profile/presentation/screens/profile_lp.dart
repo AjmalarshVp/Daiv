@@ -72,30 +72,31 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
         notificationIcon: true,
         addNewAction: [
           10.wGap,
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-            onTap: () {
-              context.push(Routes.globalSearchScreen);
-            },
-          ),
-          25.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.notificationIcon,
-            onTap: () {
-              context.push(Routes.notificationAllPage);
-            },
-          ),
-          15.wGap,
-          CustomSvgIcons(
-            onTap: () {
-              HamburgerMenu.show(context);
-            },
-            icon: SvgIcons.drawerIcon,
-            height: 35,
-            width: 35,
-          ),
         ],
+        // action: [
+        //   CustomSvgIcons(
+        //     icon: SvgIcons.searchIcon,
+        //     onTap: () {
+        //       context.push(Routes.globalSearchScreen);
+        //     },
+        //   ),
+        //   25.wGap,
+        //   CustomSvgIcons(
+        //     icon: SvgIcons.notificationIcon,
+        //     onTap: () {
+        //       context.push(Routes.notificationAllPage);
+        //     },
+        //   ),
+        //   15.wGap,
+        //   CustomSvgIcons(
+        //     onTap: () {
+        //       HamburgerMenu.show(context);
+        //     },
+        //     icon: SvgIcons.drawerIcon,
+        //     height: 35,
+        //     width: 35,
+        //   ),
+        // ],
       ),
       body: BlocProvider(
         create: (_) => editProfileBloc,

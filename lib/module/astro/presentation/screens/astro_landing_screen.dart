@@ -122,7 +122,31 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             print("AstroPanchangLoadingState triggered");
             return CustomScaffold(
               appBar: CustomAppBar(
-                title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+                title: userName,
+                // title: BlocBuilder<ProfileBloc, ProfileState>(
+                //   builder: (context, state) {
+                //     if (state is UserProfileFetchedState) {
+                //       return Text(
+                //         "Hi, ${state.userProfile.fullName ?? ''}",
+                //         style: Theme.of(context)
+                //             .extension<TextStyleThemeExtension>()
+                //             ?.medium16!
+                //             .copyWith(
+                //           color: Colors.black,
+                //         ),
+                //       );
+                //     }
+                //     return Text(
+                //       "Hi, ",
+                //       style: Theme.of(context)
+                //           .extension<TextStyleThemeExtension>()
+                //           ?.medium16!
+                //           .copyWith(
+                //         color: Colors.black,
+                //       ),
+                //     );
+                //   },
+                // ),
                 leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage);
@@ -164,30 +188,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                 ),
                 searchIcon: true,
                 notificationIcon: true,
-                title: BlocBuilder<ProfileBloc, ProfileState>(
-                  builder: (context, state) {
-                    if (state is UserProfileFetchedState) {
-                      return Text(
-                        "Hi, ${state.userProfile.fullName ?? ''}",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      );
-                    }
-                    return Text(
-                      "Hi, ",
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium16!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
-                    );
-                  },
-                ),
               ),
               backgroundColor: Colors.white,
               body: Stack(
@@ -214,26 +214,67 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           }
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+              title: '',
+              titleWidget: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is UserProfileFetchedState) {
+                    return Text(
+                      "Hi, ${state.userProfile.fullName ?? ''}",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    );
+                  }
+                  return Text(
+                    "Hi, ",
+                    style: Theme.of(context)
+                        .extension<TextStyleThemeExtension>()
+                        ?.medium16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  );
+                },
+              ),
               leadingWidget: GestureDetector(
                 onTap: () {
                   context.push(Routes.profileLandingPage);
                 },
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: profileImage.isNotEmpty
-                          ? NetworkImage(
-                              profileImage,
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    if (state is UserProfileFetchedState) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
+                          if (state.userProfile.profilePicturePath != null)
+                            CircleAvatar(
+                              radius: 23,
+                              backgroundImage: NetworkImage(
+                                  state.userProfile.profilePicturePath),
                             )
-                          : const AssetImage(AssetsPath.daivLogo),
-                    ),
-                  ),
+                          else
+                            const CircleAvatar(
+                              radius: 23,
+                              backgroundImage: AssetImage(AssetsPath.daivLogo),
+                            ),
+                        ],
+                      );
+                    }
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        10.wGap,
+                        const CircleAvatar(
+                          radius: 23,
+                          backgroundImage: AssetImage(AssetsPath.daivLogo),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
               action: [
