@@ -46,7 +46,7 @@ class CardButton extends StatelessWidget {
           child: Container(
             height: 136.h,
             width: 80.w,
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               gradient: RadialGradient(

@@ -121,8 +121,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           if (state is AstroPanchangLoadingState) {
             print("AstroPanchangLoadingState triggered");
             return CustomScaffold(
-              appBar: AppBar(
-                leading: GestureDetector(
+              appBar: CustomAppBar(
+                title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+                leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage);
                   },
@@ -161,6 +162,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                     },
                   ),
                 ),
+                searchIcon: true,
+                notificationIcon: true,
                 title: BlocBuilder<ProfileBloc, ProfileState>(
                   builder: (context, state) {
                     if (state is UserProfileFetchedState) {

@@ -11,6 +11,7 @@ import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
@@ -92,9 +93,10 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         builder: (context, state) {
           return CustomScaffold(
-              appBar: AppBar(
-                leadingWidth: 180,
-                leading: GestureDetector(
+              appBar: CustomAppBar(
+                leadingExpand: true,
+                backGroundColor: Colors.white,
+                leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage).then((v) {
                       _bloc.add(FetchUserProfileEvent());
@@ -126,6 +128,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
+                title: '',
+                notificationIcon: true,
+                searchIcon: true,
+                cartIcon: true,
               ),
               body: Stack(
                 children: [

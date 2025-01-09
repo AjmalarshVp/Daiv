@@ -27,9 +27,6 @@ import 'package:daiv/module/community_screen/presentation/screen/community_scree
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
-import 'package:daiv/module/favourites/data/video_model.dart';
-import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
@@ -110,10 +107,8 @@ import 'package:daiv/module/registration/presentation/screens/arguments/registra
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart' as all_deity;
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
-import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
+import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
@@ -173,7 +168,6 @@ import '../../module/astro/domain/astro_repository_impl.dart';
 import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import '../../module/seva/data/new_details_screen_args.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,

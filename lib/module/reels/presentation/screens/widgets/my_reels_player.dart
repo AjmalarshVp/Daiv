@@ -11,8 +11,6 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../../../profile/presentation/screens/profile_lp.dart';
-
 class MyReelsPlayer extends StatefulWidget {
   const MyReelsPlayer({super.key, required this.reelContent});
 
@@ -24,6 +22,8 @@ class MyReelsPlayer extends StatefulWidget {
 class _MyReelsPlayerState extends State<MyReelsPlayer> {
   late VideoPlayerController controller;
   bool _isSharing = false;
+  bool isLiked = false;
+  bool isFollow = false;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -101,13 +101,39 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  widget.reelContent.fullName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                Row(
+                                  children: [
+                                    Text(
+                                      widget.reelContent.fullName,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          isFollow = !isFollow;
+                                        });
+                                      },
+                                      child: Container(
+                                        height: 30.h,
+                                        width: 90.w,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(5),
+                                          border: Border.all(color: Colors.white),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: Text(
+                                          isFollow ? 'Follow' : 'Unfollow',
+                                          style: const TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
+                                const SizedBox(height: 2),
                                 Row(
                                   children: [
                                     CustomSvgIcons(
@@ -117,7 +143,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                     ),
                                     8.wGap,
                                     Text(
-                                      widget.reelContent.description,
+                                      'No Audio',
                                       style: style.regularWhite14?.copyWith(
                                         color: Colors.white,
                                       ),
@@ -140,37 +166,44 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Column(
-                        children: [
-                          Icon(Icons.favorite, color: Colors.red, size: 32),
-                          SizedBox(height: 4),
-                          Text(
-                            '123',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ],
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            isLiked = !isLiked;
+                          });
+                        },
+                        child: Column(
+                          children: [
+                            if (isLiked) CustomSvgIcons(icon: SvgIcons.heart),
+                            if (!isLiked)
+                              CustomSvgIcons(icon: SvgIcons.filledFav),
+                            SizedBox(height: 4),
+                            Text(
+                              isLiked ? '0' : '1',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
                       ),
                       20.hGap,
                       GestureDetector(
-                        onTap: ()
-                          async {
-                            if (!_isSharing) {
-                              setState(() {
-                                _isSharing = true;
-                              });
-                              await Share.share('Check out this song:');
-                              setState(() {
-                                _isSharing = false;
-                              });
-                            }
-                            },
+                        onTap: () async {
+                          if (!_isSharing) {
+                            setState(() {
+                              _isSharing = true;
+                            });
+                            await Share.share('Check out this song:');
+                            setState(() {
+                              _isSharing = false;
+                            });
+                          }
+                        },
                         child: const Icon(
                           Icons.share_outlined,
                           color: Colors.white,
                           size: 32,
                         ),
                       ),
-
                       20.hGap,
                       GestureDetector(
                         onTap: () {
@@ -225,12 +258,15 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       shadow: true,
                                                       label: 'Delete',
                                                       onPressed: () {
-                                                        final bloc = ReelBloc(reelApi: ReelApiImpl());
-                                                        bloc.add(DeleteReel(id: widget.reelContent.id));
+                                                        final bloc = ReelBloc(
+                                                            reelApi:
+                                                                ReelApiImpl());
+                                                        bloc.add(DeleteReel(
+                                                            id: widget
+                                                                .reelContent
+                                                                .id));
                                                         context.pop();
                                                         context.pop();
-
-
                                                       },
                                                     ),
                                                   ),

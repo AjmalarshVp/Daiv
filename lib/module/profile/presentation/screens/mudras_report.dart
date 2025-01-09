@@ -7,7 +7,6 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -91,6 +90,10 @@ class MudrasReporteState extends State<MudrasReport> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Mudras',
+        favIcon: false,
+        notificationIcon: false,
+        cartIcon: false,
+        searchIcon: false,
       ),
       body: Container(
         decoration: const BoxDecoration(

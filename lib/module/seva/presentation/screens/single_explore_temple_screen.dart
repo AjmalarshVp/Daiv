@@ -62,7 +62,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     return BlocProvider(
       create: (context) => _sevaBloc,
       child: CustomScaffold(
-        appBar: CustomAppBar(title: widget.temple.templeName ?? ''),
+        appBar: CustomAppBar(title: widget.temple.templeName ?? '', searchIcon: true,
+          notificationIcon: true,),
         body: SafeArea(
           child: BlocConsumer<SevaBloc, SevaState>(
             listener: (context, state) {

@@ -3,7 +3,6 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/presentation/widgets/selecting_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -26,16 +25,8 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Divine Message',
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-          ),
-          20.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.notificationIcon,
-          ),
-          15.wGap,
-        ],
+        favIcon: false,
+        cartIcon: false,
       ),
       body: Container(
         decoration: const BoxDecoration(

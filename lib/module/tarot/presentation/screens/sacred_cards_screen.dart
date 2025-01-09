@@ -54,6 +54,8 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
     });
   }
 
+
+
   @override
   void initState() {
     super.initState();
@@ -285,11 +287,12 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                     color: Colors.black,
                   ),
                 ),
-                50.hGap,
+                40.hGap,
                 CommonElevatedButton(
                   height: 56.h,
                   width: 156.w,
                   label: 'Book Seva',
+                  textColor: Colors.black,
                   bgColor: Colors.white,
                 ),
               ],

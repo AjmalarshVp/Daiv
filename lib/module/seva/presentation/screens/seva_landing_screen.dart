@@ -1,5 +1,4 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
@@ -22,7 +21,6 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/temple_explore_args.dart';
 import '../widgets/circle_avatar_widget.dart';
 
 class SevaLandingScreen extends StatefulWidget {

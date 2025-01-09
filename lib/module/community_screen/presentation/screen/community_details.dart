@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/constants/routes_name.dart';
@@ -92,13 +93,15 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                           widget.community.templeThumbnail?.filePath ?? '',
                         ),
                       ),
-                      const SizedBox(width: 10), // Space between the image and text
-                      Text(
-                        '${widget.community.templeName}',
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                     10.wGap, // Space between the image and text
+                      Flexible(
+                        child: Text(
+                          '${widget.community.templeName}',
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -327,16 +330,34 @@ class _CommunityCardState extends State<CommunityCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 5),
-                          Text(
-                            '${widget.post.eventName}',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-                          ),
+
+                              SizedBox(
+                                width: 320.w,
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      '${widget.post.eventName}',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black87,
+                                      ),
+                                    ),
+                                // 100.wGap,
+                                    const Spacer(),
+                                    Text(
+                                  'Event date:${ DateFormat('yyyy-MM-dd').format(widget.post.eventDate??DateTime.now())}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                  ],
+                                ),
+                              ),
+
                           const SizedBox(height: 5),
-                          // Description
                           SizedBox(
                             width: MediaQuery.sizeOf(context).width * 0.8,
                             child: Row(

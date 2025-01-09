@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
@@ -22,6 +21,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
       appBar: CustomAppBar(
         title: "Madras",
         backGroundColor: Colors.white,
+        favIcon: false,
       ),
       body: Container(
         height: MediaQuery.of(context).size.height,

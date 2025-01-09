@@ -2,7 +2,6 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../utils/constants/assets_path.dart'; // Ensure this import exists for assets
 import '../widgets/book_list_widget.dart';
 import 'arguments/books_list_screen_args.dart';
 
@@ -29,6 +28,10 @@ class _BooksListScreenState extends State<BooksListScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.args.categoryName,
+        favIcon: false,
+        notificationIcon: false,
+        cartIcon: false,
+        searchIcon: false,
       ),
       body: SafeArea(
         child: widget.args.bookPreview.isNotEmpty

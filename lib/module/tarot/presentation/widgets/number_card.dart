@@ -26,7 +26,8 @@ class NumberCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(
-            width: 85.w,
+            width: 75.w,
+            height: 112.h,
             child: TextWidget(
               textContent: desc ?? index.toString(),
               tStyle: (desc == null)
@@ -38,6 +39,7 @@ class NumberCard extends StatelessWidget {
                   : style.regular10!.copyWith(
                       color: Colors.black,
                     ),
+              overFlow: TextOverflow.fade,
             ),
           ),
         ],
