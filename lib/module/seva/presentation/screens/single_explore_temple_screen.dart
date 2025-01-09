@@ -62,8 +62,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     return BlocProvider(
       create: (context) => _sevaBloc,
       child: CustomScaffold(
-        appBar: CustomAppBar(title: widget.temple.templeName ?? '', searchIcon: true,
-          notificationIcon: true,),
+        appBar: CustomAppBar(
+          title: widget.temple.templeName ?? '',
+          searchIcon: true,
+          notificationIcon: true,
+        ),
         body: SafeArea(
           child: BlocConsumer<SevaBloc, SevaState>(
             listener: (context, state) {
@@ -242,91 +245,89 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             }
                           },
                         ),
-                    if (templeData!.prasadhams.isNotEmpty)
-                      PrasadhamWidget(
-                        onTotalAmountChange1: (v, name, q) {
-                          for (var i in AllData.prasadhams) {
-                            if (i.name != name) {
-                              AllData.prasadhams.add(
-                                PrasadhamTempModel(
-                                  price: v,
-                                  name: name,
-                                  quantitiy: q,
-                                ),
-                              );
-                              calculateTotalAmount();
+                    if (templeData != null)
+                      if (templeData!.prasadhams.isNotEmpty)
+                        PrasadhamWidget(
+                          onTotalAmountChange1: (v, name, q) {
+                            for (var i in AllData.prasadhams) {
+                              if (i.name != name) {
+                                AllData.prasadhams.add(
+                                  PrasadhamTempModel(
+                                    price: v,
+                                    name: name,
+                                    quantitiy: q,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
                             }
-                          }
-                        },
-                        onTotalAmountChange2: (v, name, q) {
-                          for (var i in AllData.prasadhams) {
-                            if (i.name != name) {
-                              AllData.prasadhams.add(
-                                PrasadhamTempModel(
-                                  price: v,
-                                  name: name,
-                                  quantitiy: q,
-                                ),
-                              );
-                              calculateTotalAmount();
+                          },
+                          onTotalAmountChange2: (v, name, q) {
+                            for (var i in AllData.prasadhams) {
+                              if (i.name != name) {
+                                AllData.prasadhams.add(
+                                  PrasadhamTempModel(
+                                    price: v,
+                                    name: name,
+                                    quantitiy: q,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
                             }
-                          }
-                        },
-                      ),
-                    if (templeData!.sevas.isNotEmpty)
-                      SevaWidget(
-                        onSevaAdd1: (v, name) {
-                          for (var i in AllData.sevas) {
-                            if (i.itemName != name) {
-                              AllData.sevas.add(
-                                Seva(
-                                  itemType: '',
-                                  itemId: 0,
-                                  thumbnailUrl: '',
-                                  price: v,
-                                  description: '',
-                                  itemName: name,
-                                ),
-                              );
-                              calculateTotalAmount();
+                          },
+                        ),
+                    if (templeData != null)
+                      if (templeData!.sevas.isNotEmpty)
+                        SevaWidget(
+                          onSevaAdd1: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
                             }
-                          }
-                        },
-                        onSevaAdd2: (v, name) {
-                          for (var i in AllData.sevas) {
-                            if (i.itemName != name) {
-                              AllData.sevas.add(
-                                Seva(
-                                  itemType: '',
-                                  itemId: 0,
-                                  thumbnailUrl: '',
-                                  price: v,
-                                  description: '',
-                                  itemName: name,
-                                ),
-                              );
-                              calculateTotalAmount();
+                          },
+                          onSevaAdd2: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
                             }
-                          }
-                        },
-                        onSevaAdd3: (v, name) {
-                          AllData.sevas.add(
-                            Seva(
-                              itemType: '',
-                              itemId: 0,
-                              thumbnailUrl: '',
-                              price: v,
-                              description: '',
-                              itemName: name,
-                            ),
-                          );
-                          calculateTotalAmount();
-                        },
-                      )
-                    else
-                      const Text(
-                        'No available Items',
-                      ),
+                          },
+                          onSevaAdd3: (v, name) {
+                            AllData.sevas.add(
+                              Seva(
+                                itemType: '',
+                                itemId: 0,
+                                thumbnailUrl: '',
+                                price: v,
+                                description: '',
+                                itemName: name,
+                              ),
+                            );
+                            calculateTotalAmount();
+                          },
+                        ),
                   ],
                 ),
               );

@@ -11,6 +11,8 @@ import 'package:daiv/module/authentication/presentation/screens/authentication_s
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart'
+    as temple;
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
@@ -24,6 +26,7 @@ import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
@@ -777,6 +780,12 @@ final router = GoRouter(
       path: Routes.exploreTempleDietyStateScreen,
       builder: (context, state) => ExploreTempleDietyStateScreen(
         deityName: state.extra as String,
+      ),
+    ),
+    GoRoute(
+      path: Routes.exploreListScreen,
+      builder: (context, state) => ExploreListScreen(
+        data: state.extra as List<temple.Content>,
       ),
     ),
   ],

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-
 import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../book_screen/data/book_category_model.dart';
 import '../widget/explore_list_widget.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 
 class ExploreListScreen extends StatefulWidget {
-  final  List<Content> data;
+  final List<Content> data;
 
   const ExploreListScreen({super.key, required this.data});
   @override
@@ -13,7 +12,6 @@ class ExploreListScreen extends StatefulWidget {
 }
 
 class _ExploreListScreenState extends State<ExploreListScreen> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,7 +19,9 @@ class _ExploreListScreenState extends State<ExploreListScreen> {
       appBar: CustomAppBar(
         title: 'Community',
       ),
-      body:  const ExploreChannelsListwidget( data: [],),
+      body: ExploreChannelsListwidget(
+        data: widget.data,
+      ),
     );
   }
 }
