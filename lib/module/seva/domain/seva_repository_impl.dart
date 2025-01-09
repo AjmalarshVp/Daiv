@@ -1,9 +1,11 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
@@ -194,5 +196,24 @@ final class SevaRepositoryImpl implements ISevaRepository {
       },
     );
     return ExploreTempleDataWithAllItems.fromJson(res.body);
+  }
+
+  @override
+  Future<AllDeityModel> getAllDeities() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getAllMainDeities,
+    );
+    return AllDeityModel.fromJson(res.body);
+  }
+
+  @override
+  Future<TempleDataByDeityModel> getAllTemplesByDeity(String deityName) async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getExploreTemple,
+      queryParameters: {
+        'mainDeityName': deityName,
+      },
+    );
+    return TempleDataByDeityModel.fromJson(res.body);
   }
 }

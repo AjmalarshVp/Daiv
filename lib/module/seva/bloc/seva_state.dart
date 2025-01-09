@@ -125,14 +125,26 @@ final class DonationOrderErrorState extends SevaState {
   DonationOrderErrorState(this.error);
 }
 
-final class ExploreTempleDataFetchedState extends SevaState{
+final class ExploreTempleDataFetchedState extends SevaState {
   final TempleExploreModel templeExplores;
 
   ExploreTempleDataFetchedState(this.templeExplores);
 }
 
-final class TempleWithAllItemsFetchedState extends SevaState{
+final class TempleWithAllItemsFetchedState extends SevaState {
   final ExploreTempleDataWithAllItems data;
 
   TempleWithAllItemsFetchedState(this.data);
+}
+
+final class AllDeitiesFetchedState extends SevaState {
+  final AllDeityModel allDeities;
+
+  AllDeitiesFetchedState(this.allDeities);
+}
+
+final class AllTempleByDeitiesNameFetchedState extends SevaState{
+  final TempleDataByDeityModel templeData;
+
+  AllTempleByDeitiesNameFetchedState(this.templeData);
 }

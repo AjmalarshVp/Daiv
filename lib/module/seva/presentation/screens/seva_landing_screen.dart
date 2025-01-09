@@ -6,6 +6,7 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -33,6 +34,7 @@ class SevaLandingScreen extends StatefulWidget {
 
 class _SevaLandingScreenState extends State<SevaLandingScreen> {
   TempleExploreModel? exploreTemples;
+  AllDeityModel? allDeityResponse;
   String userName = '';
   String profileImage = '';
 
@@ -41,7 +43,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   @override
   void initState() {
     super.initState();
-    _sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())
+      ..add(GetAllExploreTempleEvent())
+      ..add(GetAllDeitiesEvent());
   }
 
   @override
@@ -67,6 +71,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                 if (state is ExploreTempleDataFetchedState) {
                   exploreTemples = state.templeExplores;
                 }
+                if (state is AllDeitiesFetchedState) {
+                  allDeityResponse = state.allDeities;
+                }
               },
             ),
             BlocListener<ProfileBloc, ProfileState>(
@@ -74,13 +81,11 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                 if (state is UserProfileFetchedState) {
                   userName = state.userProfile.fullName ?? '';
                   profileImage = state.userProfile.profilePicturePath ?? '';
-                  print('profile picture path $profileImage');
                 }
               },
             ),
           ],
-          child: //
-              BlocBuilder<SevaBloc, SevaState>(
+          child: BlocBuilder<SevaBloc, SevaState>(
             builder: (context, state) {
               return CustomScaffold(
                 appBar: AppBar(
@@ -295,21 +300,38 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                             else
                               const Center(child: CircularProgressIndicator()),
                             10.hGap,
-                            Padding(
-                              padding: EdgeInsets.only(left: 15, right: 10),
-                              child: CommonSeeMoreListTile(
-                                txt: 'God of Your Choice',
-                                isSeeMore: true,
-                                onTap: () {
-                                  context.push(Routes.selectDeityScreen);
-                                },
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 5),
-                              child: SizedBox(
-                                  height: 130, child: SevaCircleAvatarWidget()),
-                            )
+                            if (allDeityResponse != null)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding:
+                                        EdgeInsets.only(left: 15, right: 10),
+                                    child: CommonSeeMoreListTile(
+                                      txt: 'God of Your Choice',
+                                      isSeeMore: true,
+                                      onTap: () {
+                                        context.push(
+                                          Routes.selectDeityScreen,
+                                          extra: allDeityResponse,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 5),
+                                    child: SizedBox(
+                                      height: 130,
+                                      child: SevaCircleAvatarWidget(
+                                        allDeitiesList:
+                                            allDeityResponse!.content,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            else
+                              const Center(child: CircularProgressIndicator()),
                           ],
                         ),
                       ),

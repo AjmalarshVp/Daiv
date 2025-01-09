@@ -1,4 +1,6 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
+    as temple;
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
@@ -41,267 +43,293 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     print('total amount $allTotalAmount');
   }
 
+  late final SevaBloc _sevaBloc;
+  temple.ExploreTempleDataWithAllItems? templeData;
+
+  @override
+  void initState() {
+    super.initState();
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())
+      ..add(
+        GetAllTempleItemsByTempleIdEvent(
+          widget.temple.templeId.toString(),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SevaBloc(SevaRepositoryImpl())
-        ..add(
-          GetAllTempleItemsByTempleIdEvent(
-            widget.temple.templeId.toString(),
-          ),
-        ),
+      create: (context) => _sevaBloc,
       child: CustomScaffold(
         appBar: CustomAppBar(title: widget.temple.templeName ?? ''),
         body: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                TempleImage(
-                  templeImages: [widget.temple.templeThumbnailUrl ?? ''],
-                ),
-                const SizedBox(height: 5),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: BlocConsumer<SevaBloc, SevaState>(
+            listener: (context, state) {
+              if (state is TempleWithAllItemsFetchedState) {
+                templeData = state.data;
+              }
+            },
+            builder: (context, state) {
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    TempleImage(
+                      templeImages: [widget.temple.templeThumbnailUrl ?? ''],
+                    ),
+                    const SizedBox(height: 5),
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Text(
-                              widget.temple.templeName ?? '',
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  widget.temple.templeName ?? '',
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                              const SizedBox(width: 10),
+                              CustomButton(
+                                label: 'Join',
+                                textColor: Colors.black,
+                                bgColor: Colors.white,
+                                onPressed: () {},
+                              )
+                            ],
                           ),
-                          const SizedBox(width: 10),
-                          CustomButton(
-                            label: 'Join',
-                            textColor: Colors.black,
-                            bgColor: Colors.white,
-                            onPressed: () {},
-                          )
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.temple.mainDeityName ?? '',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        widget.temple.address ?? '',
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      // GestureDetector(
-                      //   onTap: () {
-                      //     // context.push(Routes.sevaSeeMoreScreen);
-                      //   },
-                      //   child: const Align(
-                      //     alignment: Alignment.centerRight,
-                      //     child: Text(
-                      //       'Show More',
-                      //       style: TextStyle(
-                      //         fontSize: 14,
-                      //         color: Color(0xFF8C5E26),
-                      //         decoration: TextDecoration.underline,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          ..._buildRatingStars(
-                              widget.temple.rating!.toDouble()),
-                          const SizedBox(width: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            '${widget.temple.rating}',
+                            widget.temple.mainDeityName ?? '',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 14,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Colors.black87,
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
+                          const SizedBox(height: 3),
                           Text(
-                            formatReviewCount(0),
+                            widget.temple.address ?? '',
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Colors.black54,
+                              color: Colors.black87,
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () {},
-                            child: CustomSvgIcons(
-                              icon: SvgIcons.shareIcon,
-                              height: 15,
-                              width: 15,
-                            ),
+                          const SizedBox(height: 2),
+                          // GestureDetector(
+                          //   onTap: () {
+                          //     // context.push(Routes.sevaSeeMoreScreen);
+                          //   },
+                          //   child: const Align(
+                          //     alignment: Alignment.centerRight,
+                          //     child: Text(
+                          //       'Show More',
+                          //       style: TextStyle(
+                          //         fontSize: 14,
+                          //         color: Color(0xFF8C5E26),
+                          //         decoration: TextDecoration.underline,
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              ..._buildRatingStars(
+                                  widget.temple.rating!.toDouble()),
+                              const SizedBox(width: 8),
+                              Text(
+                                '${widget.temple.rating}',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                formatReviewCount(0),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {},
+                                child: CustomSvgIcons(
+                                  icon: SvgIcons.shareIcon,
+                                  height: 15,
+                                  width: 15,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
-                DonationWidget(
-                  onDonationAdd1: (v, title) {
-                    print('val is $v');
-                    for (var i in AllData.donations) {
-                      if (i.itemName != title) {
-                        AllData.donations.add(
-                          Donation(
-                            itemId: 0,
-                            itemName: title,
-                            description: '',
-                            price: v,
-                            thumbnailUrl: '',
-                            itemType: '',
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                  onDonationAdd2: (v, title) {
-                    for (var i in AllData.donations) {
-                      if (i.itemName != title) {
-                        AllData.donations.add(
-                          Donation(
-                            itemId: 0,
-                            itemName: title,
-                            description: '',
-                            price: v,
-                            thumbnailUrl: '',
-                            itemType: '',
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                  onDonationAdd3: (v, title) {
-                    for (var i in AllData.donations) {
-                      if (i.itemName != title) {
-                        AllData.donations.add(
-                          Donation(
-                            itemId: 0,
-                            itemName: title,
-                            description: '',
-                            price: v,
-                            thumbnailUrl: '',
-                            itemType: '',
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                ),
-                PrasadhamWidget(
-                  onTotalAmountChange1: (v, name, q) {
-                    for (var i in AllData.prasadhams) {
-                      if (i.name != name) {
-                        AllData.prasadhams.add(
-                          PrasadhamTempModel(
-                            price: v,
-                            name: name,
-                            quantitiy: q,
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                  onTotalAmountChange2: (v, name, q) {
-                    for (var i in AllData.prasadhams) {
-                      if (i.name != name) {
-                        AllData.prasadhams.add(
-                          PrasadhamTempModel(
-                            price: v,
-                            name: name,
-                            quantitiy: q,
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                ),
-                SevaWidget(
-                  onSevaAdd1: (v, name) {
-                    for (var i in AllData.sevas) {
-                      if (i.itemName != name) {
-                        AllData.sevas.add(
-                          Seva(
-                            itemType: '',
-                            itemId: 0,
-                            thumbnailUrl: '',
-                            price: v,
-                            description: '',
-                            itemName: name,
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                  onSevaAdd2: (v, name) {
-                    for (var i in AllData.sevas) {
-                      if (i.itemName != name) {
-                        AllData.sevas.add(
-                          Seva(
-                            itemType: '',
-                            itemId: 0,
-                            thumbnailUrl: '',
-                            price: v,
-                            description: '',
-                            itemName: name,
-                          ),
-                        );
-                        calculateTotalAmount();
-                      }
-                    }
-                  },
-                  onSevaAdd3: (v, name) {
-                    AllData.sevas.add(
-                      Seva(
-                        itemType: '',
-                        itemId: 0,
-                        thumbnailUrl: '',
-                        price: v,
-                        description: '',
-                        itemName: name,
+                    ),
+                    if (templeData != null)
+                      if (templeData!.donations.isNotEmpty)
+                        DonationWidget(
+                          onDonationAdd1: (v, title) {
+                            print('val is $v');
+                            for (var i in AllData.donations) {
+                              if (i.itemName != title) {
+                                AllData.donations.add(
+                                  Donation(
+                                    itemId: 0,
+                                    itemName: title,
+                                    description: '',
+                                    price: v,
+                                    thumbnailUrl: '',
+                                    itemType: '',
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onDonationAdd2: (v, title) {
+                            for (var i in AllData.donations) {
+                              if (i.itemName != title) {
+                                AllData.donations.add(
+                                  Donation(
+                                    itemId: 0,
+                                    itemName: title,
+                                    description: '',
+                                    price: v,
+                                    thumbnailUrl: '',
+                                    itemType: '',
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onDonationAdd3: (v, title) {
+                            for (var i in AllData.donations) {
+                              if (i.itemName != title) {
+                                AllData.donations.add(
+                                  Donation(
+                                    itemId: 0,
+                                    itemName: title,
+                                    description: '',
+                                    price: v,
+                                    thumbnailUrl: '',
+                                    itemType: '',
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                        ),
+                    if (templeData!.prasadhams.isNotEmpty)
+                      PrasadhamWidget(
+                        onTotalAmountChange1: (v, name, q) {
+                          for (var i in AllData.prasadhams) {
+                            if (i.name != name) {
+                              AllData.prasadhams.add(
+                                PrasadhamTempModel(
+                                  price: v,
+                                  name: name,
+                                  quantitiy: q,
+                                ),
+                              );
+                              calculateTotalAmount();
+                            }
+                          }
+                        },
+                        onTotalAmountChange2: (v, name, q) {
+                          for (var i in AllData.prasadhams) {
+                            if (i.name != name) {
+                              AllData.prasadhams.add(
+                                PrasadhamTempModel(
+                                  price: v,
+                                  name: name,
+                                  quantitiy: q,
+                                ),
+                              );
+                              calculateTotalAmount();
+                            }
+                          }
+                        },
                       ),
-                    );
-                    calculateTotalAmount();
-                  },
+                    if (templeData!.sevas.isNotEmpty)
+                      SevaWidget(
+                        onSevaAdd1: (v, name) {
+                          for (var i in AllData.sevas) {
+                            if (i.itemName != name) {
+                              AllData.sevas.add(
+                                Seva(
+                                  itemType: '',
+                                  itemId: 0,
+                                  thumbnailUrl: '',
+                                  price: v,
+                                  description: '',
+                                  itemName: name,
+                                ),
+                              );
+                              calculateTotalAmount();
+                            }
+                          }
+                        },
+                        onSevaAdd2: (v, name) {
+                          for (var i in AllData.sevas) {
+                            if (i.itemName != name) {
+                              AllData.sevas.add(
+                                Seva(
+                                  itemType: '',
+                                  itemId: 0,
+                                  thumbnailUrl: '',
+                                  price: v,
+                                  description: '',
+                                  itemName: name,
+                                ),
+                              );
+                              calculateTotalAmount();
+                            }
+                          }
+                        },
+                        onSevaAdd3: (v, name) {
+                          AllData.sevas.add(
+                            Seva(
+                              itemType: '',
+                              itemId: 0,
+                              thumbnailUrl: '',
+                              price: v,
+                              description: '',
+                              itemName: name,
+                            ),
+                          );
+                          calculateTotalAmount();
+                        },
+                      )
+                    else
+                      const Text(
+                        'No available Items',
+                      ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         ),
         bottomNavigationBar: Column(
