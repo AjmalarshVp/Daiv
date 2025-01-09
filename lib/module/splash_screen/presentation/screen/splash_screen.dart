@@ -43,14 +43,51 @@ class _SplashScreenState extends State<SplashScreen>
               ),
               Align(
                 alignment: Alignment.center,
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.height * 0.25,
-                  height: MediaQuery.of(context).size.height * 0.25,
-                  child: CustomLottieAnimation(
-                    assets: LottieAnimation.splashLogo,
-                  ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.height * 0.25,
+                      height: MediaQuery.of(context).size.height * 0.25,
+                      child: CustomLottieAnimation(
+                        assets: LottieAnimation.splashLogo,
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Transform.rotate(
+                          angle: 26.5 * 3.14159 / 180,
+                          child: const Text(
+                            'दैव',
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF5E3516),),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Image.asset(AssetsPath.star, width: 30, height: 30),
+                        const SizedBox(width: 6),
+                        Transform.translate(
+                          offset: const Offset(0, -5),
+                          child: Transform.rotate(
+                            angle: -26.5 * 3.14159 / 180,
+                            child: const Text(
+                              'Daiv',
+                              style: TextStyle(
+                                fontSize: 25,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF5E3516),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ),
+              )
             ],
           ),
         ),
