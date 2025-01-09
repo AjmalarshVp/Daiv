@@ -27,9 +27,10 @@ class TempleImageViewScreen extends StatelessWidget {
             fit: BoxFit.cover,
           ),
           SizedBox(
-            height: 80,
+            height: 100,
             width: double.maxFinite,
             child: GlassAppBar(
+              blur: 50,
               border: 0,
               leading: GestureDetector(
                 onTap: () {
@@ -47,14 +48,18 @@ class TempleImageViewScreen extends StatelessWidget {
                     backgroundImage: NetworkImage(args.templeThumbImage),
                   ),
                   5.wGap,
-                  Text(
-                    args.templeName,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
+
+                     Flexible(
+                       child: Text(
+                        args.templeName,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                       ),
+                     ),
+
                 ],
               ),
               actions: [
