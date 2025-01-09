@@ -41,6 +41,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final ValueNotifier<String> selectedGender = ValueNotifier<String>('');
+  final ValueNotifier<bool> validate = ValueNotifier<bool>(false);
 
   final TextEditingController _dateController = TextEditingController();
 
@@ -134,6 +135,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 inputFormatters: [
                                   FilteringTextInputFormatter.allow(
                                       RegExp(r'[a-zA-Z\s]')),
+
                                 ],
                                 validator: (value) =>
                                     textFieldValidators.validateName(value),
@@ -199,11 +201,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                         controller: _dateController,
                                         onComplete: (date) {
                                           if (date != null) {
-                                            selectDate.value =
-                                                frontendFormat.format(date);
-                                            // print(date.toString);
+                                            // Validate the date format or range here if needed
+                                            selectDate.value = frontendFormat.format(date);
+                                          } else {
+                                            // Clear the value if the input is invalid
+                                            selectDate.value = '';
                                           }
                                         },
+
                                       ),
                                     ),
                                   );
@@ -315,7 +320,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                         const Spacer(),
                         ValueListenableBuilder(
-                            valueListenable: selectDate,
+                            valueListenable: selectedGender,
                             builder: (context, val, _) {
                               return CommonElevatedButton(
                                 onPressed: () {
@@ -339,7 +344,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 label: 'Continue',
                                 isDisable: (_nameController.text.isEmpty ||
                                     _emailController.text.isEmpty ||
-                                    val.isEmpty),
+                                    val.isEmpty || selectDate.value.isEmpty || selectDate.value == 'null'),
                               );
                             }),
                         20.hGap,
