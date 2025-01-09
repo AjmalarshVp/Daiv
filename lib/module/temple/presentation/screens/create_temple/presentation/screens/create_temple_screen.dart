@@ -179,6 +179,92 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ],
                           ),
                         ),
+                      ),
+                      10.wGap,
+                      BlocBuilder<CreateTempleBloc, CreateTempleState>(
+                        buildWhen: (pre, cur) {
+                          return cur is GetUserDeityState;
+                        },
+                        builder: (context, state) {
+                          if (state is GetUserDeityState) {
+                            return SizedBox(
+                              height: 80.h,
+                              width: 280.w,
+                              child: ValueListenableBuilder(
+                                  valueListenable: selectedDev,
+                                  builder: (context, val, _) {
+                                    return ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: state.allDeity.length,
+                                      itemBuilder: (context, index) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            if (selectedIndex.contains(state
+                                                .allDeity[index].id
+                                                .toString())) {
+                                              selectedIndex.remove(state
+                                                  .allDeity[index].id
+                                                  .toString());
+                                            } else {
+                                              if (selectedIndex.length < 5) {
+                                                selectedIndex.add(state
+                                                    .allDeity[index].id
+                                                    .toString());
+                                              } else {
+                                                _showCustomBottomSheet(context);
+                                              }
+                                            }
+                                            selectedDev.value =
+                                                selectedIndex.length;
+                                          },
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsets.only(right: 10.w),
+                                            child: DecoratedBox(
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                gradient: selectedIndex
+                                                        .contains(state
+                                                            .allDeity[index].id
+                                                            .toString())
+                                                    ? theme
+                                                        .extension<
+                                                            CustomCardTheme>()!
+                                                        .outLineBorderGradient
+                                                    : theme
+                                                        .extension<
+                                                            CustomCardTheme>()!
+                                                        .outLineDisableBorderGradient,
+                                              ),
+                                              child: Container(
+                                                margin: const EdgeInsets.all(2),
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  color: Colors.white,
+                                                ),
+                                                width: 80.w,
+                                                height: 80.h,
+                                                child: Container(
+                                                  width: 60.w,
+                                                  height: 60.h,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  }),
+                            );
+                          } else {
+                            return const SizedBox.shrink();
+                          }
+                        },
                       )
                     ],
                   ),
@@ -313,7 +399,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ),
                           );
                         } else {
-                          return const SizedBox.shrink();
+                          return const Padding(
+                            padding: EdgeInsets.all(10.0),
+                            child: SizedBox(
+                              child: Text('No results found'),
+                            ),
+                          );
                         }
                       } else {
                         return const SizedBox.shrink();
@@ -367,7 +458,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomSvgIcons(
-                icon: SvgIcons.galleryIcon,
+                icon: SvgIcons.closeCircleIcon,
+                color: Colors.red,
               ),
               10.wGap,
               TextWidget(

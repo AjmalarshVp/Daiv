@@ -68,6 +68,16 @@ class AudioPlayerService {
     await _audioPlayer.stop();
   }
 
+  // Mute the audio
+  Future<void> muteAudio() async {
+    await _audioPlayer.setVolume(0.0);
+  }
+
+  // Mute the audio
+  Future<void> unMuteAudio() async {
+    await _audioPlayer.setVolume(1.0);
+  }
+
   // Seek to a specific position in the audio
   Future<void> seekTo(Duration position) async {
     await _audioPlayer.seek(position);

@@ -2,7 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
-import 'package:daiv/module/store/categories/presentation/bloc/category/category_bloc.dart';
+import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/products/domain/repositories/product_api_impl.dart';
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
@@ -22,7 +22,6 @@ class HomeProductView extends StatefulWidget {
 }
 
 class _HomeProductViewState extends State<HomeProductView> {
-  late CategoryBloc _bloc;
   late ProductsBloc _blocProduct;
   @override
   void initState() {
@@ -71,7 +70,8 @@ class _HomeProductViewState extends State<HomeProductView> {
                                 onTap: () => context.push(
                                     Routes.productsAndCategoryScreen,
                                     extra: ProductsCategoryScreenArgs(
-                                        context: context)),
+                                      context: context,
+                                    )),
                                 child: Text(
                                   "See More",
                                   style: theme
@@ -96,11 +96,18 @@ class _HomeProductViewState extends State<HomeProductView> {
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: state.data.response.length,
-                    itemBuilder: (context, index) => Padding(
-                        padding: EdgeInsets.all(6.0),
-                        child: ProductCard(
-                          data: state.data.response[index],
-                        )),
+                    itemBuilder: (context, index) => GestureDetector(
+                      onTap: () => context.push(Routes.productDetailsScreen,
+                          extra: ProductDetailsScreenArgs(
+                            productId: state.data.response[index].productId,
+                            context: context,
+                          )),
+                      child: Padding(
+                          padding: EdgeInsets.all(6.0),
+                          child: ProductCard(
+                            data: state.data.response[index],
+                          )),
+                    ),
                   ),
                 ),
               ],

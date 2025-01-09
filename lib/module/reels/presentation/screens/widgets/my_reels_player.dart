@@ -70,7 +70,11 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
             valueListenable: isInitialised,
             builder: (context, value, _) {
               if (value) {
-                return VideoPlayer(controller);
+                return Center(
+                  child: AspectRatio(
+                      aspectRatio: controller.value.aspectRatio,
+                      child: VideoPlayer(controller)),
+                );
               } else {
                 return const SizedBox();
               }
@@ -121,13 +125,16 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                         height: 30.h,
                                         width: 90.w,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          border: Border.all(color: Colors.white),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border:
+                                              Border.all(color: Colors.white),
                                         ),
                                         alignment: Alignment.center,
                                         child: Text(
                                           isFollow ? 'Follow' : 'Unfollow',
-                                          style: const TextStyle(color: Colors.white),
+                                          style: const TextStyle(
+                                              color: Colors.white),
                                         ),
                                       ),
                                     )
@@ -176,7 +183,10 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                           children: [
                             if (isLiked) CustomSvgIcons(icon: SvgIcons.heart),
                             if (!isLiked)
-                              CustomSvgIcons(icon: SvgIcons.filledFav),
+                              const Icon(
+                                Icons.favorite,
+                                color: Colors.red,
+                              ),
                             SizedBox(height: 4),
                             Text(
                               isLiked ? '0' : '1',

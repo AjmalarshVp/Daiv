@@ -24,6 +24,13 @@ class GetDeityState extends CreateTempleState {
   List<Object> get props => [allDeity];
 }
 
+class GetUserDeityState extends CreateTempleState {
+  final List<Deity> allDeity;
+  GetUserDeityState({required this.allDeity});
+  @override
+  List<Object> get props => [allDeity];
+}
+
 class TempleConfigured extends CreateTempleState {
   final bool isConfigured;
   TempleConfigured({required this.isConfigured});
