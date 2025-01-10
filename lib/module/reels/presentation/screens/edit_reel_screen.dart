@@ -98,7 +98,6 @@ class _EditReelScreenState extends State<EditReelScreen> {
                   content: Container(
                     height: 70,
                     padding: const EdgeInsets.all(10),
-                    color: Colors.white,
                     decoration: const BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.only(
@@ -302,10 +301,9 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 GestureDetector(
                   onTap: () {
                     context.pop();
-                    },
+                  },
                   child: const Icon(
                     Icons.close,
-
                     size: 32,
                   ),
                 )

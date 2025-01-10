@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../home_screen/presentation/widgets/create_temple.dart';
 import '../bloc/community_bloc.dart';
-import '../../../book_screen/data/book_category_model.dart';
-import 'package:daiv/module/community_screen/presentation/widget/explore_list_widget.dart';
-
-import 'explore_list_widget.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 
 class Community {
   final String title;
@@ -15,8 +12,7 @@ class Community {
   final int notificationCount;
   final String id;
 
-
-  Community( {
+  Community({
     required this.title,
     required this.description,
     required this.imageUrl,
@@ -26,42 +22,20 @@ class Community {
   });
 }
 
-
 class ExploreChannelsListwidget extends StatefulWidget {
   final VoidCallback? onJoinTap;
-  final  List<Content> data;
-
+  final List<Content> data;
 
   const ExploreChannelsListwidget({
     super.key,
-    this.onJoinTap,  required this.data,
+    this.onJoinTap,
+    required this.data,
   });
-
-
 
   @override
   _ExploreChannelsListwidgetState createState() =>
       _ExploreChannelsListwidgetState();
 }
-
-late final int? id;
-// List<Community> exploreCommList = [
-//   Community(
-//     title: 'Sri Ayyapa Swamy',
-//     description: 'Good morning devotees',
-//     imageUrl:
-//     'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-//     date: '07/10/24',
-//     notificationCount: 2,
-//   ),
-//
-//
-//
-// ];
-
-final List<Community> communityChannels = [
-
-];
 
 class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
   @override
@@ -74,25 +48,25 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
           // Create the community list item
           final community = widget.data[index];
           return ListTile(
-            leading: const CircleAvatar(
+            leading: CircleAvatar(
               backgroundImage: NetworkImage(
-                'https://via.placeholder.com/150',
+                community.templeThumbnail?.filePath ?? '',
               ),
             ),
             title: Text(
-              'Temple of serenity',// Replace with dynamic data
+              community.templeName ?? '',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-                color: Colors.black,
-              ),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: Colors.black,
+                  ),
             ),
             subtitle: Text(
-              '1200 followers', // Replace with dynamic data
+              '${community.followerCount.toString()} Followers', // Replace with dynamic data
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 12,
-                color: Colors.black,
-              ),
+                    fontSize: 12,
+                    color: Colors.black,
+                  ),
             ),
             trailing: Container(
               width: 60,
@@ -113,26 +87,16 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
                 strokeWidth: 2,
                 radius: 10,
                 gradient: const LinearGradient(
-                  colors: [Color(0xffF2CF66), Color(0xffFFEAAE), Color(0xffCD9738)],
+                  colors: [
+                    Color(0xffF2CF66),
+                    Color(0xffFFEAAE),
+                    Color(0xffCD9738)
+                  ],
                 ),
                 onPressed: () {
                   if (widget.onJoinTap != null) {
-                    widget.onJoinTap!(); // Trigger the callback when the button is pressed
+                    widget.onJoinTap!();
                   }
-
-                  // context.read<CommunityBloc>().add(
-                  //   // JoinCommunityEvent(
-                  //   //   community.id.toString(), // Using dynamic ID
-                  //   // ),
-                  // );
-
-                  // Fetch updated community data after joining
-                  context.read<CommunityBloc>().add(GetCommunityEvent());
-
-                  // Optionally, show a snack bar or some confirmation
-                  // ScaffoldMessenger.of(context).showSnackBar(
-                  //   SnackBar(content: Text('Joined ${community.title}')),
-                  // );
                 },
                 child: const Text('Join', style: TextStyle(fontSize: 15)),
               ),

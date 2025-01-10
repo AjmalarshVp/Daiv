@@ -1,5 +1,6 @@
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:equatable/equatable.dart';
 
@@ -105,4 +106,10 @@ final class AllGeneralUsersFetchedState extends ProfileState {
   final GeneralUserModel generalUsers;
 
   AllGeneralUsersFetchedState(this.generalUsers);
+}
+
+final class MudrasHistoryFetchedState extends ProfileState{
+  final MudrasHistoryModel history;
+
+  MudrasHistoryFetchedState(this.history);
 }

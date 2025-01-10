@@ -9,20 +9,24 @@ class BookContinueReadModel {
     List<ContinueReadingResponse>? continueReadingResponses,
   }) {
     return BookContinueReadModel(
-      continueReadingResponses: continueReadingResponses ?? this.continueReadingResponses,
+      continueReadingResponses:
+          continueReadingResponses ?? this.continueReadingResponses,
     );
   }
 
-  factory BookContinueReadModel.fromJson(Map<String, dynamic> json){
+  factory BookContinueReadModel.fromJson(Map<String, dynamic> json) {
     return BookContinueReadModel(
-      continueReadingResponses: json["continueReadingResponses"] == null ? [] : List<ContinueReadingResponse>.from(json["continueReadingResponses"]!.map((x) => ContinueReadingResponse.fromJson(x))),
+      continueReadingResponses: json["continueReadingResponses"] == null
+          ? []
+          : List<ContinueReadingResponse>.from(json["continueReadingResponses"]!
+              .map((x) => ContinueReadingResponse.fromJson(x))),
     );
   }
 
   Map<String, dynamic> toJson() => {
-    "continueReadingResponses": continueReadingResponses.map((x) => x?.toJson()).toList(),
-  };
-
+        "continueReadingResponses":
+            continueReadingResponses.map((x) => x?.toJson()).toList(),
+      };
 }
 
 class ContinueReadingResponse {
@@ -32,6 +36,7 @@ class ContinueReadingResponse {
     required this.chapterId,
     required this.chapterNumber,
     required this.resumeContent,
+    required this.chapterName,
   });
 
   final int? id;
@@ -39,6 +44,7 @@ class ContinueReadingResponse {
   final num? chapterId;
   final num? chapterNumber;
   final String? resumeContent;
+  final String? chapterName;
 
   ContinueReadingResponse copyWith({
     int? id,
@@ -46,6 +52,7 @@ class ContinueReadingResponse {
     num? chapterId,
     num? chapterNumber,
     String? resumeContent,
+    String? chapterName,
   }) {
     return ContinueReadingResponse(
       id: id ?? this.id,
@@ -53,27 +60,29 @@ class ContinueReadingResponse {
       chapterId: chapterId ?? this.chapterId,
       chapterNumber: chapterNumber ?? this.chapterNumber,
       resumeContent: resumeContent ?? this.resumeContent,
+      chapterName: chapterName ?? this.chapterName,
     );
   }
 
-  factory ContinueReadingResponse.fromJson(Map<String, dynamic> json){
+  factory ContinueReadingResponse.fromJson(Map<String, dynamic> json) {
     return ContinueReadingResponse(
       id: json["id"],
       book: json["book"] == null ? null : Book.fromJson(json["book"]),
       chapterId: json["chapterId"],
       chapterNumber: json["chapterNumber"],
       resumeContent: json["resumeContent"],
+      chapterName: json['chapterName'],
     );
   }
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "book": book?.toJson(),
-    "chapterId": chapterId,
-    "chapterNumber": chapterNumber,
-    "resumeContent": resumeContent,
-  };
-
+        "id": id,
+        "book": book?.toJson(),
+        "chapterId": chapterId,
+        "chapterNumber": chapterNumber,
+        "resumeContent": resumeContent,
+        "chapterName": chapterName,
+      };
 }
 
 class Book {
@@ -107,7 +116,7 @@ class Book {
     );
   }
 
-  factory Book.fromJson(Map<String, dynamic> json){
+  factory Book.fromJson(Map<String, dynamic> json) {
     return Book(
       bookId: json["bookId"],
       bookName: json["bookName"],
@@ -118,11 +127,10 @@ class Book {
   }
 
   Map<String, dynamic> toJson() => {
-    "bookId": bookId,
-    "bookName": bookName,
-    "authorName": authorName,
-    "thumbnailUrl": thumbnailUrl,
-    "favourite": favourite,
-  };
-
+        "bookId": bookId,
+        "bookName": bookName,
+        "authorName": authorName,
+        "thumbnailUrl": thumbnailUrl,
+        "favourite": favourite,
+      };
 }

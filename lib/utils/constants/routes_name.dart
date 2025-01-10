@@ -125,4 +125,5 @@ class Routes {
   static const allExploreTempleScreen = '/allExploreTempleScreen';
   static const singleExploreTempleScreen = '/singleExploreTempleScreen';
   static const selectDeityScreen = '/selectDeityScreen';
+  static const exploreTempleDietyStateScreen = '/exploreTempleDietyStateScreen';
 }

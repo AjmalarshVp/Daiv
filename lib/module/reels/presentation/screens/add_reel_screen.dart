@@ -44,7 +44,7 @@ class AddReelScreenState extends State<AddReelScreen> {
     final firstCamera = cameras.first;
     _controller = CameraController(
       firstCamera,
-      ResolutionPreset.max,
+      ResolutionPreset.medium,
     );
     await _controller.initialize();
 
@@ -98,18 +98,17 @@ class AddReelScreenState extends State<AddReelScreen> {
 
   void _toggleRecording() async {
     if (_isRecording) {
-      // Stop recording
       final file = await _controller.stopVideoRecording();
       setState(() {
         recordedFile = file;
         _isRecording = false;
       });
-      _playVideo(); // Play the recorded video
+      _playVideo();
     } else {
       // Start recording
       await _controller.startVideoRecording();
       setState(() {
-        _isRecording = true; // Start recording
+        _isRecording = true;
       });
     }
   }
@@ -183,8 +182,8 @@ class AddReelScreenState extends State<AddReelScreen> {
                         onTap: _pickVideo,
                         child: recordedFile == null
                             ? CustomSvgIcons(
-                          icon: SvgIcons.galleryIcon,
-                        )
+                                icon: SvgIcons.galleryIcon,
+                              )
                             : Container(),
                       ),
                       GestureDetector(
@@ -197,12 +196,14 @@ class AddReelScreenState extends State<AddReelScreen> {
                               recordedFile = null;
                               _isRecording = false;
                             });
-                            if (reel != null && _videoPlayerController != null) {
+                            if (reel != null &&
+                                _videoPlayerController != null) {
                               context.push(
                                 Routes.editReelScreen,
                                 extra: EditReelScreenArgs(
                                   recordedFile: reel,
-                                  videoPlayerController: _videoPlayerController!,
+                                  videoPlayerController:
+                                      _videoPlayerController!,
                                   reelBlocCtx: widget.args.reelBlocCtx,
                                 ),
                               );
@@ -211,22 +212,24 @@ class AddReelScreenState extends State<AddReelScreen> {
                         },
                         child: recordedFile == null
                             ? Icon(
-                          _isRecording ? Icons.stop : Icons.fiber_manual_record,
-                          color: _isRecording ? Colors.red : const Color(0xffCD9738),
-                          size: 70,
-                        )
-                            : Container(
-                          width: 330,
-                          child: CommonElevatedButton(
-                            label: 'Done',
-                          ),
-                        ),
+                                _isRecording
+                                    ? Icons.stop
+                                    : Icons.fiber_manual_record,
+                                color: _isRecording
+                                    ? Colors.red
+                                    : const Color(0xffCD9738),
+                                size: 70,
+                              )
+                            : SizedBox(
+                                width: 330,
+                                child: CommonElevatedButton(
+                                  label: 'Done',
+                                ),
+                              ),
                       ),
-
                       recordedFile == null
                           ? CustomSvgIcons(icon: SvgIcons.camSwitch)
                           : Container(),
-
                     ],
                   ),
                 ),

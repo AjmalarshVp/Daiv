@@ -11,6 +11,8 @@ import 'package:daiv/module/authentication/presentation/screens/authentication_s
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart'
+    as temple;
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
@@ -24,6 +26,7 @@ import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_info.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
+import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
@@ -105,6 +108,7 @@ import 'package:daiv/module/reels/presentation/screens/my_reels_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
+import 'package:daiv/module/seva/data/all_deity_model.dart' as all_deity;
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
@@ -115,6 +119,7 @@ import 'package:daiv/module/seva/presentation/screens/all_explore_temple_screen.
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donation_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/explore_temple_diety_state_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
@@ -500,7 +505,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mudrasReportScreen,
-      builder: (context, state) => Mudras_Report(),
+      builder: (context, state) => MudrasReport(
+        totalCoins: state.extra as int,
+      ),
     ),
 
     GoRoute(
@@ -766,8 +773,20 @@ final router = GoRouter(
     GoRoute(
       path: Routes.selectDeityScreen,
       builder: (context, state) => DeityListScreen(
-          // temple: state.extra as temp.Content,
-          ),
+        allDeityData: state.extra as all_deity.AllDeityModel,
+      ),
+    ),
+    GoRoute(
+      path: Routes.exploreTempleDietyStateScreen,
+      builder: (context, state) => ExploreTempleDietyStateScreen(
+        deityName: state.extra as String,
+      ),
+    ),
+    GoRoute(
+      path: Routes.exploreListScreen,
+      builder: (context, state) => ExploreListScreen(
+        data: state.extra as List<temple.Content>,
+      ),
     ),
   ],
 );

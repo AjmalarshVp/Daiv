@@ -32,124 +32,122 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                 fit: BoxFit.fill,
               ),
             ),
-            Expanded(
-              child: ListView.builder(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                itemCount: widget.templeExploreData?.content.length,
-                itemBuilder: (context, index) {
-                  final temple = widget.templeExploreData?.content[index];
-                  return GestureDetector(
-                    onTap: () => context.push(
-                      Routes.singleExploreTempleScreen,
-                      extra: temple,
+            ListView.builder(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+              itemCount: widget.templeExploreData?.content.length,
+              itemBuilder: (context, index) {
+                final temple = widget.templeExploreData?.content[index];
+                return GestureDetector(
+                  onTap: () => context.push(
+                    Routes.singleExploreTempleScreen,
+                    extra: temple,
+                  ),
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.3),
+                          blurRadius: 5,
+                          spreadRadius: 2,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
                     ),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(vertical: 10),
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(8),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3),
-                            blurRadius: 5,
-                            spreadRadius: 2,
-                            offset: const Offset(0, 3),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  temple?.templeThumbnailUrl ?? '',
+                                  width: double.infinity,
+                                  height: 190,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                right: 10,
+                                top: 10,
+                                child: IconButton(
+                                  icon: CustomSvgIcons(
+                                      icon: SvgIcons.heartIcon),
+                                  onPressed: () {},
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Stack(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.network(
-                                    temple?.templeThumbnailUrl ?? '',
-                                    width: double.infinity,
-                                    height: 190,
-                                    fit: BoxFit.cover,
-                                  ),
+                          const SizedBox(height: 10),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                temple?.templeName ?? '',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF363B4B),
                                 ),
-                                Positioned(
-                                  right: 10,
-                                  top: 10,
-                                  child: IconButton(
-                                    icon: CustomSvgIcons(
-                                        icon: SvgIcons.heartIcon),
-                                    onPressed: () {},
+                              ),
+                              const SizedBox(height: 5),
+                              Row(
+                                children: [
+                                  Text(
+                                    " ${temple?.mainDeityName}",
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  temple?.templeName ?? '',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF363B4B),
+                                  const SizedBox(width: 10),
+                                  Row(
+                                    children: [
+                                      CustomSvgIcons(icon: SvgIcons.starIcon),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        "${temple?.rating} Ratings",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[500],
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                const SizedBox(height: 5),
-                                Row(
-                                  children: [
-                                    Text(
-                                      " ${temple?.mainDeityName}",
+                                ],
+                              ),
+                              const SizedBox(height: 5),
+                              Row(
+                                children: [
+                                  CustomSvgIcons(
+                                      icon: SvgIcons.location_icon),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: Text(
+                                      temple?.address ?? '',
                                       style: const TextStyle(
                                         fontSize: 14,
                                         color: Colors.black,
                                       ),
                                     ),
-                                    const SizedBox(width: 10),
-                                    Row(
-                                      children: [
-                                        CustomSvgIcons(icon: SvgIcons.starIcon),
-                                        const SizedBox(width: 5),
-                                        Text(
-                                          "${temple?.rating} Ratings",
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            color: Colors.grey[500],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 5),
-                                Row(
-                                  children: [
-                                    CustomSvgIcons(
-                                        icon: SvgIcons.location_icon),
-                                    const SizedBox(width: 5),
-                                    Expanded(
-                                      child: Text(
-                                        temple?.address ?? '',
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
           ],
         ),

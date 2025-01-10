@@ -7,14 +7,12 @@ import '../../../../utils/constants/assets_path.dart';
 
 class PrizeHistoryContainer extends StatelessWidget {
   final String prizeName;
-  final String priceDetails;
   final String creditDebit; // Can be 'Credit' or 'Debit'
   final double amount;
 
   const PrizeHistoryContainer({
     super.key,
     required this.prizeName,
-    required this.priceDetails,
     required this.creditDebit,
     required this.amount,
   });
@@ -58,7 +56,7 @@ class PrizeHistoryContainer extends StatelessWidget {
                   ),
                 ),
                 TextWidget(
-                  textContent: priceDetails,
+                  textContent: 'You earned $amount Mudras on $prizeName',
                   maxLines: 2,
                   tAlign: TextAlign.start,
                   tStyle: style.medium14!.copyWith(
@@ -83,12 +81,9 @@ class PrizeHistoryContainer extends StatelessWidget {
                 ),
               ),
               10.hGap,
-
               // const Spacer(),
-
               TextWidget(
-                textContent:
-                    '${creditDebit == 'Credit' ? '+' : '-'}${amount.toStringAsFixed(0)}',
+                textContent: '${amount.toInt()}',
                 tStyle: style.bold16!.copyWith(
                   color: creditDebit == 'Credit'
                       ? Color(0xff9BB34E)

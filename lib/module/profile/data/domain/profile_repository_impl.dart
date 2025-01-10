@@ -1,5 +1,6 @@
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:dio/dio.dart';
 
@@ -154,5 +155,13 @@ class ProfileRepository implements IProfileRepository {
       endpoint: ApiEndPoints.getGeneralUsers,
     );
     return GeneralUserModel.fromJson(res.body);
+  }
+
+  @override
+  Future<MudrasHistoryModel> getAllMudrasHistory() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getMudrasHistory,
+    );
+    return MudrasHistoryModel.fromJson(res.body);
   }
 }

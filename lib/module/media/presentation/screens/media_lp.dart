@@ -1,7 +1,15 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/module/book_screen/data/book_chapter_model.dart';
+import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
+import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/game/presentation/widgets/card_button.dart';
+import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/widgets/bookscard.dart';
 import 'package:daiv/module/media/presentation/widgets/dailymixcard.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -9,6 +17,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MediaLandingPage extends StatefulWidget {
@@ -91,74 +100,143 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       ],
                     ),
                     24.hGap,
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 25,
-                          child: Image.asset(
-                            "assets/png/Group 3.png",
-                            fit: BoxFit.contain,
-                          ),
+                    BlocProvider(
+                      create: (context) => BooksBloc(BookRepositoryImpl())
+                        ..add(
+                          GetContinueReadBooksEvent(),
                         ),
-                        10.wGap,
-                        Text(
-                          "Continue reading",
-                          style: themeData
-                              .extension<TextStyleThemeExtension>()
-                              ?.bold16,
-                        ),
-                      ],
-                    ),
-                    10.hGap,
-                    SizedBox(
-                      height: 120.h,
-                      child: ListView.separated(
-                        shrinkWrap: true,
-                        itemCount: 10,
-                        scrollDirection: Axis.horizontal,
-                        itemBuilder: (ctx, idx) => BookButtonCard(
-                          onPressed: () {},
-                          thumbnail:
-                              'https://www.bhagavad-gita.us/wp-content/uploads/2012/10/gita-02.jpg',
-                          bookname: "Bagavath Gita in English",
-                          author: "Anuradha paudwal",
-                          chapters: "Chapter 2",
-                        ),
-                        separatorBuilder: (ctx, idx) => 20.wGap,
+                      child: BlocBuilder<BooksBloc, BooksState>(
+                        builder: (context, state) {
+                          if (state is ContinueReadBooksFetchedState) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 25,
+                                      child: Image.asset(
+                                        "assets/png/Group 3.png",
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    10.wGap,
+                                    Text(
+                                      "Continue reading",
+                                      style: themeData
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.bold16,
+                                    ),
+                                  ],
+                                ),
+                                10.hGap,
+                                SizedBox(
+                                  height: 120.h,
+                                  child: ListView.separated(
+                                    shrinkWrap: true,
+                                    itemCount: state.continueReadBooks
+                                        .continueReadingResponses.length,
+                                    scrollDirection: Axis.horizontal,
+                                    itemBuilder: (ctx, idx) {
+                                      final item = state.continueReadBooks
+                                          .continueReadingResponses[idx];
+                                      return BookButtonCard(
+                                        onPressed: () {
+                                          context.push(
+                                            Routes.bookReadScreen,
+                                            extra: BookReadScreenArgs(
+                                              bookName:
+                                                  item.book?.bookName ?? '',
+                                              chapter: Chapter(
+                                                chapterId: item.chapterId,
+                                                chapterNumber:
+                                                    item.chapterNumber,
+                                                chapterName: item.chapterName,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        thumbnail:
+                                            item.book?.thumbnailUrl ?? '',
+                                        bookname: item.book?.bookName ?? '',
+                                        author: item.book?.authorName ?? '',
+                                        chapters:
+                                            'Chapter ${item.chapterNumber.toString()}',
+                                      );
+                                    },
+                                    separatorBuilder: (ctx, idx) => 20.wGap,
+                                  ),
+                                ),
+                              ],
+                            );
+                          }
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        },
                       ),
                     ),
                     24.hGap,
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 25,
-                          child: Image.asset(
-                            "assets/png/Group 3.png",
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                        10.wGap,
-                        Text(
-                          "Daily mix",
-                          style: themeData
-                              .extension<TextStyleThemeExtension>()
-                              ?.bold16,
-                        ),
-                      ],
-                    ),
-                    10.hGap,
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: 10,
-                      itemBuilder: (ctx, idx) => DailyMixButtonCard(
-                        onPressed: () {},
-                        thumbnail:
-                            'https://i.pinimg.com/736x/5f/53/ee/5f53ee1daab0fbb804068d13717f8adc.jpg',
-                        songname: "Ragas to start your Day",
-                        artist: "Artist: Aarav Nair",
+                    BlocProvider(
+                      create: (context) =>
+                          MusicBloc(repository: MusicRepositoryImpl())
+                            ..add(GetDailyMixSong()),
+                      child: BlocBuilder<MusicBloc, MusicState>(
+                        builder: (context, state) {
+                          if (state is DailyMixSongListState) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 25,
+                                      child: Image.asset(
+                                        "assets/png/Group 3.png",
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    10.wGap,
+                                    Text(
+                                      "Daily mix",
+                                      style: themeData
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.bold16,
+                                    ),
+                                  ],
+                                ),
+                                10.hGap,
+                                ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: state.songs.length,
+                                  itemBuilder: (ctx, idx) {
+                                    final song = state.songs[idx];
+                                    return DailyMixButtonCard(
+                                      onPressed: () {
+                                        context.push(
+                                          Routes.songPlayerScreen,
+                                          extra: SongPLayerArguments(
+                                            index: idx,
+                                            songs: state.songs,
+                                          ),
+                                        );
+                                      },
+                                      thumbnail: song.songImage?.filePath ?? '',
+                                      songname: song.songName ?? '',
+                                      artist: "Artist: ${song.singerName}",
+                                    );
+                                  },
+                                  separatorBuilder: (ctx, idx) => 10.hGap,
+                                ),
+                              ],
+                            );
+                          }
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        },
                       ),
-                      separatorBuilder: (ctx, idx) => 10.hGap,
                     ),
                   ],
                 ),
