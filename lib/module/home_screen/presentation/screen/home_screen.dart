@@ -124,8 +124,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             .extension<TextStyleThemeExtension>()
                             ?.medium16!
                             .copyWith(
-                              color: Colors.black,
-                            ),
+                                color: Colors.black,
+                                overflow: TextOverflow.ellipsis),
                       ),
                     ],
                   ),

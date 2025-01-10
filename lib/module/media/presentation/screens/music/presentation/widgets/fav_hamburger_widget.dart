@@ -1,5 +1,5 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../../common_import.dart';
 import '../../../../../../../config/ui_themes/style/text_style_theme_extension.dart';
@@ -8,7 +8,7 @@ import '../../domain/gallery_repo_impl.dart';
 import '../bloc/music_bloc.dart';
 
 class FavouritesHamburger {
-  static void show(BuildContext context, int id, bool fav) {
+  static void show(BuildContext context, int id, bool fav, String songName) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final _musicBloc = MusicBloc(repository: MusicRepositoryImpl());
@@ -32,18 +32,21 @@ class FavouritesHamburger {
                     // Toggle the favourite state for the given song ID
                     if (state.songId == id) {
                       setState(() {
-                        isFavourite = !isFavourite; // Toggle the favourite state
+                        isFavourite =
+                            !isFavourite; // Toggle the favourite state
                       });
                     }
                   } else if (state is SongLikeErrorState) {
                     // Show error message
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Failed to update favourite status: ${state.errorMessage}")),
+                      SnackBar(
+                          content: Text(
+                              "Failed to update favourite status: ${state.errorMessage}")),
                     );
                   }
                 },
                 child: Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,12 +55,24 @@ class FavouritesHamburger {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomSvgIcons(icon: SvgIcons.searchIcon),
+                          Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Container(
+                              height: 5,
+                              width: 60,
+                              decoration: BoxDecoration(
+                                  color: Colors.grey,
+                                  borderRadius: BorderRadius.circular(10)),
+                            ),
+                          ),
+
+                          // CustomSvgIcons(icon: SvgIcons.searchIcon),
                         ],
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           TextButton.icon(
                             icon: CustomSvgIcons(
                               icon: SvgIcons.heart,
@@ -68,23 +83,26 @@ class FavouritesHamburger {
                               isFavourite
                                   ? 'Remove from favourites'
                                   : 'Add to favourites',
-                              style: style.bold18!.copyWith(color: Colors.black),
+                              style:
+                                  style.bold18!.copyWith(color: Colors.black),
                             ),
                             onPressed: () {
                               // Trigger the API call
                               _musicBloc.add(LikeUnlikeMusic(songId: id));
                             },
-                            style: TextButton.styleFrom(alignment: Alignment.centerLeft),
+                            style: TextButton.styleFrom(
+                                alignment: Alignment.centerLeft),
                           ),
                           TextButton.icon(
                             icon: CustomSvgIcons(
-                              icon: SvgIcons.help,
+                              icon: SvgIcons.plusIcon,
                               height: 25,
                               width: 25,
                             ),
                             label: Text(
                               'Add to playlist',
-                              style: style.bold18!.copyWith(color: Colors.black),
+                              style:
+                                  style.bold18!.copyWith(color: Colors.black),
                             ),
                             onPressed: () => print("Add to playlist clicked"),
                           ),
@@ -96,9 +114,12 @@ class FavouritesHamburger {
                             ),
                             label: Text(
                               'Share',
-                              style: style.bold18!.copyWith(color: Colors.black),
+                              style:
+                                  style.bold18!.copyWith(color: Colors.black),
                             ),
-                            onPressed: () => print("Share clicked"),
+                            onPressed: () {
+                              Share.share(songName ?? "Song");
+                            },
                           ),
                         ],
                       ),

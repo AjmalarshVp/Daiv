@@ -43,6 +43,8 @@ class _QuizScreenState extends State<QuizScreen> {
     super.initState();
   }
 
+  List<String> alphabet = ["A", "B", "C", "D", "E", "F"];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -198,17 +200,36 @@ class _QuizScreenState extends State<QuizScreen> {
                                                 : const Color(0xffF64C4C)
                                             : Colors.white,
                                       ),
-                                      child: TextWidget(
-                                        tAlign: TextAlign.left,
-                                        textContent:
-                                            state.question.options[index],
-                                        tStyle: theme
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .regular16!
-                                            .copyWith(
-                                              color: Colors.black,
-                                            ),
+                                      child: Row(
+                                        children: [
+                                          TextWidget(
+                                            tAlign: TextAlign.left,
+                                            textContent: "${alphabet[index]}. ",
+                                            tStyle: theme
+                                                .extension<
+                                                    TextStyleThemeExtension>()!
+                                                .regular16!
+                                                .copyWith(
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                          ),
+                                          const SizedBox(
+                                            width: 20,
+                                          ),
+                                          TextWidget(
+                                            tAlign: TextAlign.left,
+                                            textContent:
+                                                state.question.options[index],
+                                            tStyle: theme
+                                                .extension<
+                                                    TextStyleThemeExtension>()!
+                                                .regular16!
+                                                .copyWith(
+                                                  color: Colors.black,
+                                                ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
