@@ -1,4 +1,3 @@
-import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
@@ -13,8 +12,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../data/temple_explore_model.dart';
 
 class TempleExploreScreen extends StatefulWidget {
   const TempleExploreScreen({super.key, required this.args});
@@ -43,50 +42,14 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Temple> temples = [
-      Temple(
-          name: 'Shri Ram Mandir',
-          image: 'assets/png/shri_ram_mandir.png',
-          deity: 'Lord Ram',
-          rating: 4.8,
-          location: 'Varanasi',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Brahadeshwara Temple',
-          image: 'assets/png/brahadeshwara_temple.png',
-          deity: 'Lord Shiva',
-          rating: 4.7,
-          location: 'Thanjavur, Tamil Nadu',
-          icon: 'heart.svg'),
-      Temple(
-          name: 'Meenakshi Amman Temple',
-          image: 'assets/png/meenakshi_amman_temple.png',
-          deity: 'Goddess Meenakshi',
-          rating: 4.9,
-          location: 'Madurai, Tamil Nadu',
-          icon: 'heart.svg'),
-    ];
     return BlocProvider(
       create: (context) => _bloc,
       child: CustomScaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
           title: 'Filtered Temples',
-          action: [
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.notificationIcon),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: CustomSvgIcons(icon: SvgIcons.cart_icon),
-              onPressed: () {},
-            ),
-            const SizedBox(width: 0.1),
-          ],
+          searchIcon: true,
+          notificationIcon: true,
         ),
         body: BlocConsumer<SevaBloc, SevaState>(
           listener: (context, state) {
@@ -131,6 +94,7 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
                                     widget.args.item
                                         .toLowerCase()
                                         .contains('prasadham')) {
+                                  print('prasadham');
                                   context.push(
                                     Routes.prasadhamTempleScreen,
                                     extra: PrasadhamTempleScreenArgs(

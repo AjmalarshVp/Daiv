@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -180,9 +181,11 @@ class AddReelScreenState extends State<AddReelScreen> {
                     children: [
                       GestureDetector(
                         onTap: _pickVideo,
-                        child: CustomSvgIcons(
+                        child: recordedFile == null
+                            ? CustomSvgIcons(
                           icon: SvgIcons.galleryIcon,
-                        ),
+                        )
+                            : Container(),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -194,35 +197,36 @@ class AddReelScreenState extends State<AddReelScreen> {
                               recordedFile = null;
                               _isRecording = false;
                             });
-                            if (reel != null &&
-                                _videoPlayerController != null) {
+                            if (reel != null && _videoPlayerController != null) {
                               context.push(
                                 Routes.editReelScreen,
                                 extra: EditReelScreenArgs(
-                                    recordedFile: reel,
-                                    videoPlayerController:
-                                        _videoPlayerController!,
-                                    reelBlocCtx: widget.args.reelBlocCtx),
+                                  recordedFile: reel,
+                                  videoPlayerController: _videoPlayerController!,
+                                  reelBlocCtx: widget.args.reelBlocCtx,
+                                ),
                               );
                             }
                           }
                         },
                         child: recordedFile == null
                             ? Icon(
-                                _isRecording
-                                    ? Icons.stop
-                                    : Icons.fiber_manual_record,
-                                color: _isRecording
-                                    ? Colors.red
-                                    : const Color(0xffCD9738),
-                                size: 70,
-                              )
-                            : const Icon(
-                                Icons.check_circle,
-                                size: 70,
-                              ),
+                          _isRecording ? Icons.stop : Icons.fiber_manual_record,
+                          color: _isRecording ? Colors.red : const Color(0xffCD9738),
+                          size: 70,
+                        )
+                            : Container(
+                          width: 330,
+                          child: CommonElevatedButton(
+                            label: 'Done',
+                          ),
+                        ),
                       ),
-                      CustomSvgIcons(icon: SvgIcons.camSwitch),
+
+                      recordedFile == null
+                          ? CustomSvgIcons(icon: SvgIcons.camSwitch)
+                          : Container(),
+
                     ],
                   ),
                 ),

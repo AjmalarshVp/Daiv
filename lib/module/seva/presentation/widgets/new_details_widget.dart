@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -142,6 +143,13 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
 
   void addNewContainer() {
     if (detailsContainers.length < maxContainers) {
+      if (_numberController.text.isEmpty) {
+        CustomSnackBar(
+          context: context,
+          message: 'Enter your phone number',
+        ).showError();
+        return;
+      }
       setState(() {
         addresses.add(
           CheckOutAddressModel(
@@ -149,6 +157,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             gotra: gotraControllers[currAddressIdx].text,
             rashi: rashiControllers[currAddressIdx].text,
             nakshatra: nakshathraControllers[currAddressIdx].text,
+            phoneNumber: _numberController.text.trim(),
           ),
         );
         detailsContainers.add(buildDetailsContainer());
@@ -204,6 +213,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
           const SizedBox(height: 16),
           CustomTextField(
             label: 'Please enter your address for the prasad',
+            controller: _addressController,
             isRequired: true,
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -303,19 +313,6 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
               ],
             ),
           ),
-          // PhoneNumberField(
-          //   label: 'Phone Number',
-          //   isRequired: true,
-          //   keyboardType: TextInputType.phone,
-          //   validator: (value) {
-          //     if (value == null || value.isEmpty) {
-          //       return 'Phone number is required';
-          //     } else if (value.length != 10) {
-          //       return 'Phone number must be exactly 10 digits';
-          //     }
-          //     return null;
-          //   },
-          // ),
           const SizedBox(height: 8),
           const Text(
             'Video of the seva will be sent to this whatsapp number',
@@ -334,10 +331,27 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
               width: MediaQuery.of(context).size.width,
               height: 50,
               onPressed: () {
-                print('name ${nameControllers[currAddressIdx].text}');
-                print('gotra ${gotraControllers[currAddressIdx].text}');
-                print('rashi ${rashiControllers[currAddressIdx].text}');
-                print('naksh ${nakshathraControllers[currAddressIdx].text}');
+                if (nameControllers[currAddressIdx].text.isEmpty) {
+                  CustomSnackBar(
+                    context: context,
+                    message: 'Enter your name',
+                  ).showError();
+                  return;
+                }
+                if (_addressController.text.isEmpty) {
+                  CustomSnackBar(
+                    context: context,
+                    message: 'Enter your address',
+                  ).showError();
+                  return;
+                }
+                if (_numberController.text.isEmpty) {
+                  CustomSnackBar(
+                    context: context,
+                    message: 'Enter your number',
+                  ).showError();
+                  return;
+                }
                 if (addresses.isEmpty &&
                     nameControllers[currAddressIdx].text.isNotEmpty) {
                   addresses.add(
@@ -346,6 +360,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                       gotra: gotraControllers[currAddressIdx].text,
                       rashi: rashiControllers[currAddressIdx].text,
                       nakshatra: nakshathraControllers[currAddressIdx].text,
+                      phoneNumber: _numberController.text.trim(),
                     ),
                   );
                 }
@@ -374,12 +389,14 @@ class CheckOutAddressModel {
   final String gotra;
   final String rashi;
   final String nakshatra;
+  final String phoneNumber;
 
   CheckOutAddressModel({
     required this.name,
     required this.gotra,
     required this.rashi,
     required this.nakshatra,
+    required this.phoneNumber,
   });
 
   Map<String, dynamic> toJson() {

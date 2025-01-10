@@ -293,13 +293,15 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     color: Colors.black,
                   ),
                 ),
-                60.hGap,
+                40.hGap,
                 CommonElevatedButton(
                   height: 56.h,
                   width: 156.w,
                   label: 'Book Seva',
+                  textColor: Colors.black,
                   bgColor: Colors.white,
                 ),
+
               ],
             ),
           ),

@@ -7,10 +7,17 @@ import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart'
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,11 +53,14 @@ class _HomeScreenState extends State<HomeScreen> {
   ]
   ''';
   List<Song> songs = [];
+  late final ProfileBloc _bloc;
 
   @override
   void initState() {
     songs = parseSongs(jsonString);
     super.initState();
+    _bloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(FetchUserProfileEvent());
   }
 
   List<Song> parseSongs(String jsonString) {
@@ -58,85 +68,103 @@ class _HomeScreenState extends State<HomeScreen> {
     return jsonList.map((jsonItem) => Song.fromJson(jsonItem)).toList();
   }
 
+  String userName = '';
+  String profileImage = '';
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final appLocalizations = AppLocalizations.of(context)!;
-
-    return CustomScaffold(
-        appBar: AppBar(
-          leadingWidth: 180,
-          leading: GestureDetector(
-            onTap: () {
-              context.push(Routes.profileLandingPage);
-            },
-            child: Row(
-              children: [
-                10.wGap,
-                const CircleAvatar(
-                  radius: 23,
-                  backgroundImage: AssetImage(AssetsPath.homeCate),
-                ),
-                10.wGap,
-                Text(
-                  "Hi, Arsh,",
-                  style: Theme.of(context)
-                      .extension<TextStyleThemeExtension>()
-                      ?.medium16!
-                      .copyWith(
-                        color: Colors.black,
+    return BlocProvider(
+      create: (context) => _bloc,
+      child: BlocConsumer<ProfileBloc, ProfileState>(
+        listener: (context, state) {
+          if (state is UserProfileFetchedState) {
+            userName = state.userProfile.fullName ?? '';
+            profileImage = state.userProfile.profilePicturePath ?? '';
+            UserDetails.setUserDetails(
+              name: userName,
+              email: '',
+              phoneNumber: state.userProfile.phoneNumber ?? '',
+              currLanguage: '',
+              image: profileImage ?? '',
+            );
+          }
+        },
+        builder: (context, state) {
+          return CustomScaffold(
+              appBar: CustomAppBar(
+                leadingExpand: true,
+                backGroundColor: Colors.white,
+                leadingWidget: GestureDetector(
+                  onTap: () {
+                    context.push(Routes.profileLandingPage).then((v) {
+                      _bloc.add(FetchUserProfileEvent());
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      10.wGap,
+                      if (profileImage.isNotEmpty)
+                        CircleAvatar(
+                          radius: 23,
+                          backgroundImage: NetworkImage(profileImage),
+                        )
+                      else
+                        const CircleAvatar(
+                          radius: 23,
+                          backgroundImage: AssetImage(AssetsPath.daivLogo),
+                        ),
+                      10.wGap,
+                      Text(
+                        "Hi, ${UserDetails.instance?.name ?? ''}",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
                       ),
-                )
-              ],
-            ),
-          ),
-        ),
-
-        // CustomAppBar(
-        //   title: "Hi, Ashwika",
-        //   leading: false,
-        //   centerTitle: false,
-        //   isFavVisible: true,
-        //
-        //   backGroundColor: Colors.white,
-        //    leadingExpand: true,
-        //   leadingWidget: const Row(
-        //     children: [
-        //       SizedBox(width: 2,),
-        // CircleAvatar(
-        //   radius: 25,
-        //   backgroundImage: AssetImage(AssetsPath.homeCate),
-        // ),
-        //     ],
-        //   ),
-        // ),
-        body: Stack(
-          children: [
-            Container(
-              height: size.height,
-              width: size.width,
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(AssetsPath.bg), fit: BoxFit.fitHeight),
-              ),
-            ),
-            SingleChildScrollView(
-              child: Column(
-                children: [
-                  const SizedBox(
-                    height: 85,
+                    ],
                   ),
-                  GestureDetector(
-                      onTap: () {}, child: const HomeScreenBannerWidget()),
-                  HomeCategoryWidgets(),
-                  const SpinnerWidget(),
-                  const HomeProductView(),
-                  const DivineWidget(),
-                  const CreateTempleWidget()
-                ],
+                ),
+                title: '',
+                notificationIcon: true,
+                searchIcon: true,
+                cartIcon: true,
               ),
-            ),
-          ],
-        ));
+              body: Stack(
+                children: [
+                  Container(
+                    height: size.height,
+                    width: size.width,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                          image: AssetImage(AssetsPath.bg),
+                          fit: BoxFit.fitHeight),
+                    ),
+                  ),
+                  SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        const SizedBox(
+                          height: 85,
+                        ),
+                        GestureDetector(
+                            onTap: () {},
+                            child: const HomeScreenBannerWidget()),
+                        HomeCategoryWidgets(),
+                        const SpinnerWidget(),
+                        const HomeProductView(),
+                        const DivineWidget(),
+                        const CreateTempleWidget()
+                      ],
+                    ),
+                  ),
+                ],
+              ));
+        },
+      ),
+    );
   }
 }

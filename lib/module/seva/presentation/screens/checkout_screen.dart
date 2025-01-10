@@ -5,7 +5,10 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../common_import.dart';
@@ -34,12 +37,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.checkoutScreenArgs.newDetailsScreenArgs.selectedSevas != null) {
+    if (widget.checkoutScreenArgs.newDetailsScreenArgs.orderType ==
+        OrderType.seva) {
       for (var i
           in widget.checkoutScreenArgs.newDetailsScreenArgs.selectedSevas!) {
         totalAmount += i.price ?? 0;
       }
       totalAmount += (shippingCharges + subTotalInclTax);
+    } else if (widget.checkoutScreenArgs.newDetailsScreenArgs.orderType ==
+        OrderType.prasadham) {
+      totalAmount = widget.checkoutScreenArgs.newDetailsScreenArgs.totalAmount;
+    } else if (widget.checkoutScreenArgs.newDetailsScreenArgs.orderType ==
+        OrderType.donation) {
+      totalAmount = widget.checkoutScreenArgs.newDetailsScreenArgs.totalAmount;
     }
   }
 
@@ -83,16 +93,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Text(
-                  'Meenakshi Amman Temple',
+                  widget.checkoutScreenArgs.newDetailsScreenArgs.temple
+                          .templeName ??
+                      '',
                   style: style.bold14?.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 20,
                   ),
                 ),
               ),
-              if (widget
-                      .checkoutScreenArgs.newDetailsScreenArgs.selectedSevas !=
-                  null)
+              if (widget.checkoutScreenArgs.newDetailsScreenArgs.orderType ==
+                  OrderType.seva)
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -102,8 +113,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     final item = widget.checkoutScreenArgs.newDetailsScreenArgs
                         .selectedSevas?[index];
                     return CustomDonationWidget(
-                      selectedDate: widget
-                          .checkoutScreenArgs.newDetailsScreenArgs.selectedDate,
+                      selectedDate: widget.checkoutScreenArgs
+                          .newDetailsScreenArgs.selectedDate!,
                       seva: item!,
                     );
                   },
@@ -277,25 +288,32 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 child: BlocConsumer<SevaBloc, SevaState>(
                   listener: (context, state) {
                     if (state is SevaOrderErrorState) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Error ordering seva'),
-                        ),
-                      );
+                      CustomSnackBar(context: context, message: state.error)
+                          .showError();
                     }
-                    if (state is SevaOrderSuccessState) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Order Successfull'),
-                        ),
-                      );
+                    if (state is PrasadhamOrderErrorState) {
+                      CustomSnackBar(context: context, message: state.error)
+                          .showError();
+                    }
+                    if (state is DonationOrderErrorState) {
+                      CustomSnackBar(context: context, message: state.error)
+                          .showError();
+                    }
+                    if (state is SevaOrderSuccessState ||
+                        state is PrasadhamOrderSuccessState ||
+                        state is DonationOrderSuccessState) {
+                      CustomSnackBar(
+                              context: context, message: 'Seva Order Success')
+                          .showSuccess();
                     }
                   },
                   builder: (context, state) {
                     if (state is SevaLoadingState) {
                       return const Center(child: CircularProgressIndicator());
                     }
-                    if (state is SevaOrderSuccessState) {
+                    if (state is SevaOrderSuccessState ||
+                        state is PrasadhamOrderSuccessState ||
+                        state is DonationOrderSuccessState) {
                       return Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: CommonElevatedButton(
@@ -303,7 +321,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           color: Colors.white,
                           width: 200,
                           height: 55,
-                          onPressed: () {},
+                          onPressed: () {
+                            while (context.canPop()) {
+                              context.pop();
+                            }
+                            context.push(Routes.mainTab);
+                          },
                         ),
                       );
                     }
@@ -315,24 +338,74 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         width: 200,
                         height: 55,
                         onPressed: () {
-                          context.read<SevaBloc>().add(
-                                OrderSevaEvent(
-                                  sevaId: widget.checkoutScreenArgs
-                                      .newDetailsScreenArgs.itemId,
-                                  participants:
-                                      widget.checkoutScreenArgs.addresses,
-                                  name: widget
-                                      .checkoutScreenArgs.addresses.first.name,
-                                  addressLine1:
-                                      widget.checkoutScreenArgs.address,
-                                  country: 'IN',
-                                  sevaDate: DateFormat('yyyy-MM-dd').format(
-                                      widget.checkoutScreenArgs
-                                          .newDetailsScreenArgs.selectedDate),
-                                  countryCode: '+91',
-                                  phoneNumber: widget.checkoutScreenArgs.number,
-                                ),
-                              );
+                          if (widget.checkoutScreenArgs.newDetailsScreenArgs
+                                  .orderType ==
+                              OrderType.seva) {
+                            context.read<SevaBloc>().add(
+                                  OrderSevaEvent(
+                                    sevaId: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.itemId,
+                                    participants:
+                                        widget.checkoutScreenArgs.addresses,
+                                    name: widget.checkoutScreenArgs.addresses
+                                        .first.name,
+                                    addressLine1:
+                                        widget.checkoutScreenArgs.address,
+                                    country: 'IN',
+                                    sevaDate: DateFormat('yyyy-MM-dd').format(
+                                        widget
+                                            .checkoutScreenArgs
+                                            .newDetailsScreenArgs
+                                            .selectedDate!),
+                                    countryCode: '+91',
+                                    phoneNumber:
+                                        widget.checkoutScreenArgs.number,
+                                  ),
+                                );
+                          } else if (widget.checkoutScreenArgs
+                                  .newDetailsScreenArgs.orderType ==
+                              OrderType.prasadham) {
+                            context.read<SevaBloc>().add(
+                                  OrderPrasadhamEvent(
+                                    templeId: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.temple.templeId
+                                        .toString(),
+                                    itemName: widget
+                                            .checkoutScreenArgs
+                                            .newDetailsScreenArgs
+                                            .prasadhamName ??
+                                        '',
+                                    quantity: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.quantity
+                                        .toString(),
+                                    price: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.totalAmount
+                                        .toString(),
+                                    name: widget.checkoutScreenArgs.addresses
+                                        .first.name,
+                                    phoneNumber:
+                                        widget.checkoutScreenArgs.number,
+                                    addressLine1:
+                                        widget.checkoutScreenArgs.address,
+                                  ),
+                                );
+                          } else if (widget.checkoutScreenArgs
+                                  .newDetailsScreenArgs.orderType ==
+                              OrderType.donation) {
+                            context.read<SevaBloc>().add(
+                                  OrderDonationEvent(
+                                    fullName: widget.checkoutScreenArgs
+                                        .addresses.first.name,
+                                    phoneNumber:
+                                        widget.checkoutScreenArgs.number,
+                                    email: '',
+                                    amount: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.totalAmount,
+                                    campaignId: widget.checkoutScreenArgs
+                                        .newDetailsScreenArgs.itemId,
+                                  ),
+                                );
+                          }
                         },
                       ),
                     );

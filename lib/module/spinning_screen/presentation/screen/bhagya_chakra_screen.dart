@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../widget/spinner_dialog.dart';
 import '../widget/spinning_widget.dart';
 
@@ -30,13 +31,13 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
 
-final  List<String> petalTexts = [
-      "",
-      '',
-      "",
-      "",
-      '',
-      '',
+  final List<String> petalTexts = [
+    "",
+    '',
+    "",
+    "",
+    '',
+    '',
   ];
 
   @override
@@ -91,24 +92,32 @@ final  List<String> petalTexts = [
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-        create: (context) => _spinnerBloc,
-        child: BlocListener<SpinnerBloc, SpinnerState>(
+      create: (context) => _spinnerBloc,
+      child: BlocListener<SpinnerBloc, SpinnerState>(
         listener: (context, state) {
-      if (state is ShowBhagyaState) {
-        if (state.data.isNotEmpty) {
-          // Add data to petalTexts only if it isn't already populated
-          if (petalTexts.isEmpty) {
-            for (var action in state.data) {
-              petalTexts.add(action.name);
+          if (state is ShowBhagyaState) {
+            if (state.data.isNotEmpty) {
+              // Add data to petalTexts only if it isn't already populated
+              petalTexts.clear();
+              if (petalTexts.isEmpty) {
+                for (var action in state.data) {
+                  petalTexts.add(action.name);
+                }
+                setState(() {});
+              }
             }
-            setState(() {});
           }
-        }
-      }},
+        },
         child: Scaffold(
           appBar: CustomAppBar(
             title: "Bhagya Chakra",
             backGroundColor: Colors.white,
+            action: [
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: CustomSvgIcons(icon: SvgIcons.notificationdot),
+              ),
+            ],
           ),
           body: Container(
             width: MediaQuery.of(context).size.width,
@@ -168,12 +177,15 @@ final  List<String> petalTexts = [
                         ...[
                           Positioned(
                             top: 65.h,
+                            left: 137.w,
                             child: SizedBox(
                               width: 90.w,
+                              height: 50.h,
                               child: TextWidget(
                                 textContent: petalTexts[0],
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
+                                overFlow: TextOverflow.ellipsis,
                                 tStyle: style.regular14!.copyWith(
                                   color: Colors.black,
                                 ),
@@ -181,16 +193,18 @@ final  List<String> petalTexts = [
                             ),
                           ),
                           Positioned(
-                            top: 130.h,
-                            right: 20.w,
+                            top: 135.h,
+                            right: 25.w,
                             child: Transform.rotate(
                               angle: 45,
                               child: SizedBox(
-                                width: 85.w,
+                                width: 90.w,
+                                height: 50.h,
                                 child: TextWidget(
                                   textContent: petalTexts[1],
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
                                   tStyle: style.regular14!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -199,12 +213,13 @@ final  List<String> petalTexts = [
                             ),
                           ),
                           Positioned(
-                            top: 250.h,
-                            left: 189.w,
+                            top: 270.h,
+                            right: 20.w,
                             child: Transform.rotate(
                               angle: 200,
                               child: SizedBox(
                                 width: 90.w,
+                                height: 50.h,
                                 child: TextWidget(
                                   textContent: petalTexts[2],
                                   maxLines: 3,
@@ -218,13 +233,15 @@ final  List<String> petalTexts = [
                             ),
                           ),
                           Positioned(
-                            bottom: 65.h,
+                            bottom: 63.h,
                             child: SizedBox(
                               width: 90.w,
+                              height: 50.h,
                               child: TextWidget(
                                 textContent: petalTexts[3],
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
+                                overFlow: TextOverflow.ellipsis,
                                 tStyle: style.regular14!.copyWith(
                                   color: Colors.black,
                                 ),
@@ -232,16 +249,18 @@ final  List<String> petalTexts = [
                             ),
                           ),
                           Positioned(
-                            top: 247.h,
-                            left: 20.w,
+                            top: 275.h,
+                            left: 25.w,
                             child: Transform.rotate(
                               angle: -200,
                               child: SizedBox(
                                 width: 90.w,
+                                height: 50.h,
                                 child: TextWidget(
                                   textContent: petalTexts[4],
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
                                   tStyle: style.regular14!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -250,16 +269,18 @@ final  List<String> petalTexts = [
                             ),
                           ),
                           Positioned(
-                            top: 130.h,
+                            top: 137.h,
                             left: 25.w,
                             child: Transform.rotate(
                               angle: -45,
                               child: SizedBox(
                                 width: 90.w,
+                                height: 50.h,
                                 child: TextWidget(
                                   textContent: petalTexts[5],
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
                                   tStyle: style.regular14!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -285,7 +306,10 @@ final  List<String> petalTexts = [
                       ],
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0), // Adjust the padding as per your needs
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                          vertical:
+                              8.0), // Adjust the padding as per your needs
                       child: Text(
                         "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
                         textAlign: TextAlign.center,

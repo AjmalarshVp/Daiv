@@ -9,10 +9,15 @@ class SacredCards extends StatelessWidget {
   final String? asset;
   final String? desc;
 
+
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+
+    bool isSpecialDesc = desc == "Reveal your divine message.";
+
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
@@ -23,14 +28,16 @@ class SacredCards extends StatelessWidget {
       ),
       child: Column(
         children: [
-          25.hGap,
+          45.hGap,
           SizedBox(
-            width: 85.w,
+            width: isSpecialDesc ? 75.w : 85.w,
+            height: 112.h,
             child: TextWidget(
               textContent: desc ?? '"Reveal your divine message."',
               tStyle: style.regular10!.copyWith(
                 color: Colors.black,
               ),
+              overFlow: desc == null ? null : TextOverflow.fade,
             ),
           ),
         ],

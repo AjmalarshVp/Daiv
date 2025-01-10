@@ -9,7 +9,6 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
-import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,25 +75,28 @@ class SevaListScreenState extends State<SevaListScreen> {
                       }
                     },
                   ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: filteredSevaList.length,
-                      itemBuilder: (context, index) {
-                        final seva = filteredSevaList[index];
-                        return SevaModuleWidget(
-                          item: seva,
-                          selectedItemId: selectedItemId,
-                          onSelectionChange: (selectedId) {
-                            setState(() {
-                              selectedItemId = selectedId;
-                            });
-                          },
-                        );
-                      },
-                    ),
-                  ),
+                  if (filteredSevaList.isNotEmpty)
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: filteredSevaList.length,
+                        itemBuilder: (context, index) {
+                          final seva = filteredSevaList[index];
+                          return SevaModuleWidget(
+                            item: seva,
+                            selectedItemId: selectedItemId,
+                            onSelectionChange: (selectedId) {
+                              setState(() {
+                                selectedItemId = selectedId;
+                              });
+                            },
+                          );
+                        },
+                      ),
+                    )
+                  else
+                    const Center(child: CircularProgressIndicator()),
                   Padding(
-                    padding: EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
                       isDisable: selectedItemId.isEmpty,

@@ -129,4 +129,10 @@ class ApiEndPoints {
       'purohit/category/$categoryId/subcategories';
   static String getCategoryDetail(int categoryId) =>
       'purohit/subcategory/$categoryId';
+  static const orderPrasadham = 'temple/user/order/prasad';
+  static const orderDonation = 'temple/user/order/donate/';
+  static const getTotalCoins = 'game/user/totalPoints';
+  static const getFollowersAndFollowing = 'follower/followerCount';
+  static const getGeneralUsers = 'follower/profile/data';
+  static const getExploreTemple = 'temple/explore';
 }

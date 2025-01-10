@@ -27,9 +27,6 @@ import 'package:daiv/module/community_screen/presentation/screen/community_scree
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/music_model.dart';
-import 'package:daiv/module/favourites/data/video_model.dart';
-import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
@@ -79,6 +76,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/scree
 import 'package:daiv/module/notification_all/presentation/screens/notification_all_panel.dart';
 import 'package:daiv/module/profile/presentation/screens/edit_profile.dart';
 import 'package:daiv/module/profile/presentation/screens/follow.dart';
+import 'package:daiv/module/profile/presentation/screens/general_users_screen.dart';
 import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
@@ -108,20 +106,25 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
+import 'package:daiv/module/seva/presentation/screens/all_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/donation_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/donations_certificate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
+import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
@@ -163,7 +166,6 @@ import '../../module/astro/domain/astro_repository_impl.dart';
 import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import '../../module/seva/data/new_details_screen_args.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -232,15 +234,13 @@ final router = GoRouter(
       builder: (context, state) {
         return BlocProvider(
           create: (_) => AstroBloc(
-            astroRepository: AstroRepositoryImpl(NetworkService()), // Pass the required argument
+            astroRepository: AstroRepositoryImpl(
+                NetworkService()), // Pass the required argument
           ),
           child: AstroLandingScreen(),
         );
       },
     ),
-
-
-
 
     // GoRoute(
     //   path: Routes.astroLandingScreen,
@@ -503,14 +503,6 @@ final router = GoRouter(
       builder: (context, state) => Mudras_Report(),
     ),
 
-
-
-
-
-
-
-
-
     GoRoute(
       path: Routes.editProfileScreen,
       builder: (context, state) {
@@ -742,6 +734,40 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariLandingScreen,
       builder: (context, state) => const PujariLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.generalUsersScreen,
+      builder: (context, state) => const GeneralUsersScreen(),
+    ),
+    GoRoute(
+      path: Routes.prasadhamTempleScreen,
+      builder: (context, state) => PrasadhamTempleScreen(
+        args: state.extra as PrasadhamTempleScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.donationTempleScreen,
+      builder: (context, state) => DonationTempleScreen(
+        args: state.extra as DonationTempleScreenArgs,
+      ),
+    ),
+    GoRoute(
+      path: Routes.allExploreTempleScreen,
+      builder: (context, state) => AllExploreTempleScreen(
+        templeExploreData: state.extra as temp.TempleExploreModel,
+      ),
+    ),
+    GoRoute(
+      path: Routes.singleExploreTempleScreen,
+      builder: (context, state) => SingleExploreTempleScreen(
+        temple: state.extra as temp.Content,
+      ),
+    ),
+    GoRoute(
+      path: Routes.selectDeityScreen,
+      builder: (context, state) => DeityListScreen(
+          // temple: state.extra as temp.Content,
+          ),
     ),
   ],
 );

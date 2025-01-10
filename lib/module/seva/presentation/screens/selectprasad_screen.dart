@@ -8,7 +8,6 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
-import 'package:daiv/module/seva/data/seva_module.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -108,11 +107,12 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
                       label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
                           Routes.templeExploreLandingScreen,
                           extra: TempleExploreArgs(
-                            itemId: selectedPrasadhams.first.itemId.toString(),
+                            itemId: selectedItemId,
                             item: 'PRASADHAM',
                           ),
                         );

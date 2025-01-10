@@ -163,6 +163,10 @@ class AssetsPath {
   static const scorpioIcon = "assets/png/Scorpio.png";
   static const taurusIcon = "assets/png/Taurus.png";
   static const virgoIcon = "assets/png/Virgo.png";
+  static const coinsIcon = "assets/images/coin.png";
+  static const usersIcon = "assets/images/users.png";
+  static const star = "assets/png/star.png";
+
 }
 
 class GifPath {

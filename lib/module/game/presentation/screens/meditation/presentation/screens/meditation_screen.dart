@@ -10,7 +10,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseMeditationScreen extends StatelessWidget {
@@ -75,6 +77,9 @@ class _MeditationScreenState extends State<MeditationScreen> {
               context,
               buttonName: 'Level ${widget.nextLevel}',
               desc: 'Congratulations Levelled Up',
+                onTap: () {
+                  context.go(Routes.meditationLevelScreen);
+              }
             );
           }),
     );
@@ -99,6 +104,15 @@ class _MeditationScreenState extends State<MeditationScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: 'Level ${widget.meditation.level}',
+          onBackPressed:() {
+            GameDialogBox.showFailureDialog(context,
+                buttonName: 'Try again!',
+                desc: 'Try again, make it count!', onTap: () {
+                  context.pop();
+                  context.pop();
+                }
+            );
+          }
       ),
       body: Container(
         decoration: const BoxDecoration(

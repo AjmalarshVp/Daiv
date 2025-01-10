@@ -27,3 +27,11 @@ class UpdateUserProfileEvent extends ProfileEvent {
 
   UpdateUserProfileEvent(this.profile);
 }
+
+final class GetAllCoinsEvent extends ProfileEvent{}
+
+final class GetUserProfileEvent extends ProfileEvent{}
+
+final class GetFollowersAndFollowingEvent extends ProfileEvent{}
+
+final class GetAllGeneralUsersEvent extends ProfileEvent{}
