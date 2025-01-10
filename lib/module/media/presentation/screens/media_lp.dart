@@ -148,10 +148,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                               bookName:
                                                   item.book?.bookName ?? '',
                                               chapter: Chapter(
-                                                  chapterId: item.chapterId,
-                                                  chapterNumber:
-                                                      item.chapterNumber,
-                                                  chapterName: ''),
+                                                chapterId: item.chapterId,
+                                                chapterNumber:
+                                                    item.chapterNumber,
+                                                chapterName: item.chapterName,
+                                              ),
                                             ),
                                           );
                                         },
