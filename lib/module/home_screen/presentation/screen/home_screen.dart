@@ -119,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       10.wGap,
                       Text(
-                        "Hi, ${UserDetails.instance?.name ?? ''}",
+                        "Hi, ${(UserDetails.instance?.name ?? '').split(" ").first}",
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.medium16!
