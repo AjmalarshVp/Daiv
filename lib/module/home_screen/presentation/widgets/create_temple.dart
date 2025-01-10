@@ -1,9 +1,12 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -114,10 +117,29 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         ? 'View Temple'
                                         : 'Create Temple',
                                     style: const TextStyle(fontSize: 16)),
-                                onPressed: () {
+                                onPressed: () async {
                                   if (state.gods.isEmpty) {
-                                    context.push(
-                                        Routes.showCaseCreateTempleScreen);
+                                    final SecureStorage storage =
+                                        SecureStorage();
+                                    bool val = await storage
+                                        .read(
+                                            key: SecureStorageEnum
+                                                .templeShowCase.name)
+                                        .toBool();
+                                    if (!val) {
+                                      storage.write(
+                                          key: SecureStorageEnum
+                                              .templeShowCase.name,
+                                          value: 'true');
+                                    }
+                                    if (mounted) {
+                                      context
+                                          .push(
+                                              Routes.showCaseCreateTempleScreen,
+                                              extra: !val)
+                                          .then((index) =>
+                                              _bloc.add(GetTempleGodEvent()));
+                                    }
                                   } else {
                                     context.push(Routes.templeScreen);
                                   }
