@@ -96,13 +96,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     final size = MediaQuery.sizeOf(context);
 
     return MultiBlocProvider(
-        providers: [
-          BlocProvider<AstroBloc>(
-            create: (_) => _bloc,
       providers: [
         BlocProvider<AstroBloc>(
-          create: (_) =>
-              AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService())),
+          create: (_) => _bloc,
         ),
         BlocProvider<ProfileBloc>(
           create: (_) => ProfileBloc(

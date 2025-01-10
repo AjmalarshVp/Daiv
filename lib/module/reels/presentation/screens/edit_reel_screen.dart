@@ -301,10 +301,9 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 GestureDetector(
                   onTap: () {
                     context.pop();
-                    },
+                  },
                   child: const Icon(
                     Icons.close,
-
                     size: 32,
                   ),
                 )
