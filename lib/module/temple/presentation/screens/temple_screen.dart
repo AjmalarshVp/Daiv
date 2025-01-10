@@ -64,6 +64,7 @@ class _TempleScreenState extends State<TempleScreen>
     _flowerController.dispose();
     selectedFlower.dispose();
     isMute.dispose();
+    _playerService.stopAudio();
 
     super.dispose();
   }
@@ -558,9 +559,9 @@ class _TempleScreenState extends State<TempleScreen>
                                 return GestureDetector(
                                   onTap: () {
                                     if (val) {
-                                      _playerService.resumeAudio();
+                                      _playerService.unMuteAudio();
                                     } else {
-                                      _playerService.pauseAudio();
+                                      _playerService.muteAudio();
                                     }
                                     isMute.value = !isMute.value;
                                   },

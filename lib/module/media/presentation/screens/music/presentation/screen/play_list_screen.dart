@@ -284,8 +284,10 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                         width: 160.w,
                         // isBorderEnable: true,
                         label: 'Cancel',
+                        labelTStyle: TextStyle(color: Colors.black),
                         color: Colors.white,
                         bgColor: Colors.white,
+                        textColor:Colors.black,
                         shadow: true,
                         onPressed: () {
                           context.pop();

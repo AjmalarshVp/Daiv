@@ -129,6 +129,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     child: CommonElevatedButton(
                       label: "Cancel",
                       bgColor: Colors.white,
+                      textColor: Colors.black,
                       // textColor: Colors.black,
                       onPressed: () {
                         Navigator.pop(context); // Close the bottom sheet
@@ -193,7 +194,10 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   Text(
                     widget.community.mythology ?? '',
                     style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w400,fontFamily: 'Manrope',),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Manrope',
+                    ),
                   ),
                   const SizedBox(height: 16),
                 ],
@@ -222,7 +226,11 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             // Media Section
             const Text(
               'Media',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400,fontFamily: 'Manrope',),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+                fontFamily: 'Manrope',
+              ),
             ),
             const SizedBox(height: 8),
             GridView.builder(
@@ -284,9 +292,10 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CustomPaint(
-                              painter:GradientBorderPainter(),
+                              painter: GradientBorderPainter(),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   const Text(
                                     'Mute Notification',

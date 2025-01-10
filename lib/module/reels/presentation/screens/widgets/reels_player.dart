@@ -154,6 +154,25 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             const SizedBox(height: 2),
                             GestureDetector(
                               onTap: () {
+                                if (isFollow) {
+                                  showCustomBottomSheet(
+                                    context: context,
+                                    message:
+                                        'Following @${widget.reelContent.reels.fullName}',
+                                    description: '',
+                                    icon: Icons.check_circle_outline,
+                                    iconColor: Colors.green,
+                                  );
+                                } else {
+                                  showCustomBottomSheet(
+                                    context: context,
+                                    message:
+                                        'Unfollowing @${widget.reelContent.reels.fullName}',
+                                    description: '',
+                                    icon: Icons.check_circle_outline,
+                                    iconColor: Colors.green,
+                                  );
+                                }
                                 setState(() {
                                   isFollow = !isFollow;
                                 });
@@ -269,6 +288,27 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                   setState(() {
                                                     isFollow = !isFollow;
                                                   });
+                                                  if (isFollow) {
+                                                    showCustomBottomSheet(
+                                                      context: context,
+                                                      message:
+                                                          'Following @${widget.reelContent.reels.fullName}',
+                                                      description: '',
+                                                      icon: Icons
+                                                          .check_circle_outline,
+                                                      iconColor: Colors.green,
+                                                    );
+                                                  } else {
+                                                    showCustomBottomSheet(
+                                                      context: context,
+                                                      message:
+                                                          'Unfollowing @${widget.reelContent.reels.fullName}',
+                                                      description: '',
+                                                      icon: Icons
+                                                          .check_circle_outline,
+                                                      iconColor: Colors.green,
+                                                    );
+                                                  }
                                                 },
                                                 child: Text(
                                                     isFollow
@@ -447,6 +487,41 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
           ),
         ),
       ],
+    );
+  }
+
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required String description,
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    Future.delayed(
+      const Duration(seconds: 1),
+    ).then(
+      (onValue) => context.pop(),
+    );
+
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 90,
+        outerPadding: EdgeInsets.zero,
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: iconColor),
+                SizedBox(width: 8),
+                Text(message),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

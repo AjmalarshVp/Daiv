@@ -109,13 +109,12 @@ class CommonElevatedButton extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      TextWidget(
-                        tStyle: labelTStyle ??
-                            Theme.of(context)
-                                .extension<TextStyleThemeExtension>()!
-                                .bold16!
-                                .copyWith(color: textColor ?? Colors.white),
-                        textContent: label,
+                      Text(
+                        label,
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()!
+                            .bold16!
+                            .copyWith(color: textColor ?? Colors.white),
                       ),
                       if (suffixWidget != null) ...[
                         const SizedBox(
