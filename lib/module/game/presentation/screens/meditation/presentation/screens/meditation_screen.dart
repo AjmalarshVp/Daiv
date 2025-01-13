@@ -72,15 +72,12 @@ class _MeditationScreenState extends State<MeditationScreen> {
       AudioArguments(
           songsUrl: [widget.meditation.music],
           index: 0,
-          onEnd: () {
-            GameDialogBox.showWohDialog(
-              context,
-              buttonName: 'Level ${widget.nextLevel}',
-              desc: 'Congratulations Levelled Up',
-                onTap: () {
-                  context.go(Routes.meditationLevelScreen);
-              }
-            );
+          onDone: () {
+            GameDialogBox.showWohDialog(context,
+                buttonName: 'Level ${widget.nextLevel}',
+                desc: 'Congratulations Levelled Up', onTap: () {
+              context.go(Routes.meditationLevelScreen);
+            });
           }),
     );
   }
@@ -103,17 +100,15 @@ class _MeditationScreenState extends State<MeditationScreen> {
 
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Level ${widget.meditation.level}',
-          onBackPressed:() {
+          title: 'Level ${widget.meditation.level}',
+          onBackPressed: () {
             GameDialogBox.showFailureDialog(context,
                 buttonName: 'Try again!',
                 desc: 'Try again, make it count!', onTap: () {
-                  context.pop();
-                  context.pop();
-                }
-            );
-          }
-      ),
+              context.pop();
+              context.pop();
+            });
+          }),
       body: Container(
         decoration: const BoxDecoration(
           color: Colors.white,

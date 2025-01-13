@@ -52,7 +52,12 @@ class _SongPlayerState extends State<SongPlayer>
     }
 
     _service
-        .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
+        .playAudio(AudioArguments(
+            songsUrl: songUrls,
+            index: widget.songs.index,
+            onEnd: (int num) {
+              index.value = num;
+            }))
         .then((val) {
       // Update the state that the song is playing
       isPlaying.value = true;

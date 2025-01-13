@@ -38,12 +38,22 @@ class AudioPlayerService {
       debugPrint('${queue.songsUrl[allSong.index]}Error playing audio: $e');
     }
     _audioPlayer.playerStateStream.listen((playerState) {
-      if (playerState.processingState == ProcessingState.completed) {
-        allSong.onEnd?.call();
+      if (playerState.processingState == ProcessingState.completed &&
+          playerState.processingState != ProcessingState.loading &&
+          playerState.processingState != ProcessingState.ready) {
+        allSong.onDone?.call();
         if (isRepeat) {
+          allSong.onEnd?.call(queue.index);
+
           playAudio(queue);
         } else {
-          nextSong();
+          if (songIndex < queue.songsUrl.length - 1) {
+            allSong.onEnd?.call(songIndex + 1);
+
+            playAudio(
+              AudioArguments(songsUrl: queue.songsUrl, index: songIndex + 1),
+            );
+          }
         }
       }
     });
@@ -98,7 +108,10 @@ class AudioPlayerService {
 
     if (songIndex < queue.songsUrl.length - 1) {
       songIndex++;
-
+      print('|-------------------------------------------------------|');
+      print(
+          '|-------------      min      $songIndex           ------------------|');
+      print('|-------------------------------------------------------|');
       playAudio(
         AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
       );
@@ -156,6 +169,12 @@ class AudioPlayerService {
 class AudioArguments {
   final List<String> songsUrl;
   final int index;
-  final VoidCallback? onEnd;
-  AudioArguments({required this.songsUrl, this.index = 0, this.onEnd});
+  final Function(int index)? onEnd;
+  final Function()? onDone;
+  AudioArguments({
+    required this.songsUrl,
+    this.index = 0,
+    this.onEnd,
+    this.onDone,
+  });
 }
