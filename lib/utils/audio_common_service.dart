@@ -17,6 +17,7 @@ class AudioPlayerService {
   AudioPlayerService._internal();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
+  bool isRepeat = false;
   late AudioArguments queue;
   late Song currentSong;
   int songIndex = 0;
@@ -39,7 +40,11 @@ class AudioPlayerService {
     _audioPlayer.playerStateStream.listen((playerState) {
       if (playerState.processingState == ProcessingState.completed) {
         allSong.onEnd?.call();
-        nextSong();
+        if (isRepeat) {
+          playAudio(queue);
+        } else {
+          nextSong();
+        }
       }
     });
   }
@@ -78,6 +83,11 @@ class AudioPlayerService {
     await _audioPlayer.setVolume(1.0);
   }
 
+  // repeat the audio
+  Future<void> repeatAudio(bool makeRepeat) async {
+    isRepeat = makeRepeat;
+  }
+
   // Seek to a specific position in the audio
   Future<void> seekTo(Duration position) async {
     await _audioPlayer.seek(position);
@@ -90,7 +100,7 @@ class AudioPlayerService {
       songIndex++;
 
       playAudio(
-        queue,
+        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
       );
       intStreamController.value = songIndex;
     }
@@ -103,7 +113,7 @@ class AudioPlayerService {
       songIndex--;
 
       playAudio(
-        queue,
+        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
       );
       intStreamController.value = songIndex;
     }
