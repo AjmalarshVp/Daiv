@@ -86,7 +86,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ));
         }
       } on NetworkResponseModel catch (e) {
-        if (e.code == 404) {
+        if (e.code == 417) {
           emit(
             InvalidOtp(
               data: SignInResModel(

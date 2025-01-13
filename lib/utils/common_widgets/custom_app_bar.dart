@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isSearchVisible;
   final bool isFavVisible;
   final bool isNotificationVisible;
-  final bool? leadingExpand;
+  final double? leadingWidth;
   final PreferredSizeWidget? bottom;
   final TextStyle? titleStyle;
   final Brightness? statusBarBrightness;
@@ -56,7 +56,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.isFavVisible = true,
     this.isNotificationVisible = true,
     this.isSearchVisible = true,
-    this.leadingExpand = false,
+    this.leadingWidth,
     this.bottom,
     this.titleStyle,
     this.statusBarBrightness,
@@ -88,7 +88,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: leadingExpand! ? 160.w : 50,
+      leadingWidth: leadingWidth,
       title: titleWidget ??
           TextWidget(
             textContent: title,

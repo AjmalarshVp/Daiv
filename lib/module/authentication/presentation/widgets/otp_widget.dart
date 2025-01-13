@@ -16,12 +16,12 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class OtpWidget extends StatefulWidget {
   const OtpWidget(
       {super.key,
-        required this.triggerEvent,
-        required this.model,
-        required this.phoneNumber,
-        required this.countryCode,
-        this.isInvalid = '',
-        required this.remainingTime});
+      required this.triggerEvent,
+      required this.model,
+      required this.phoneNumber,
+      required this.countryCode,
+      this.isInvalid = '',
+      required this.remainingTime});
   final Function(AuthEvent event, {bool isReverse}) triggerEvent;
   final SignInResModel model;
   final int phoneNumber;
@@ -63,6 +63,7 @@ class _OtpWidgetState extends State<OtpWidget> {
     activeFieldBorderColor: Colors.red,
     filledFieldBorderColor: Colors.red,
     defaultFieldBorderColor: Colors.red,
+    fieldBorderWidth: 0.5,
     textStyle: TextStyle(
       fontSize: 20.0,
       color: Colors.red,
@@ -106,25 +107,25 @@ class _OtpWidgetState extends State<OtpWidget> {
         TextWidget(
           textContent: 'OTP Verification',
           tStyle:
-          themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
-            color: Colors.black,
-          ),
+              themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
+                    color: Colors.black,
+                  ),
         ),
         (MediaQuery.of(context).size.height * 0.02).hGap,
         Align(
           alignment: Alignment.centerLeft,
           child: TextWidget(
             textContent:
-            ' Enter OTP received on  ${widget.countryCode} ${widget.phoneNumber}',
+                ' Enter OTP received on  ${widget.countryCode} ${widget.phoneNumber}',
             tStyle: themeData
                 .extension<TextStyleThemeExtension>()!
                 .regular16Gray!
                 .copyWith(
-              color: const Color(0xff2C2C39),
-            ),
+                    color: const Color(0xff2C2C39),
+                    fontWeight: FontWeight.w700),
           ),
         ),
-        4.hGap,
+        10.hGap,
         Align(
           alignment: Alignment.centerLeft,
           child: SizedBox(
@@ -156,18 +157,19 @@ class _OtpWidgetState extends State<OtpWidget> {
                   showCursor: true,
                   cursorColor: Colors.black,
                   otpFieldDecoration:
-                  OtpFieldDecoration.defaultPinBoxDecoration,
+                      OtpFieldDecoration.defaultPinBoxDecoration,
                   focusNode: focusNode,
                 ),
                 if (widget.isInvalid != '') ...[
-                  4.hGap,
+                  5.hGap,
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextWidget(
-                      textContent: 'appLocalizations.verificationFailed',
+                      textContent: 'Invalid OTP',
                       tStyle: themeData
                           .extension<TextStyleThemeExtension>()!
-                          .regular14Red!,
+                          .regular14Red!
+                          .copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                 ]
@@ -219,9 +221,9 @@ class _OtpWidgetState extends State<OtpWidget> {
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!
                       .copyWith(
-                      color: const Color(0xffCD9738),
-                      decoration: TextDecoration.underline,
-                      decorationColor: const Color(0xffCD9738)),
+                          color: const Color(0xffCD9738),
+                          decoration: TextDecoration.underline,
+                          decorationColor: const Color(0xffCD9738)),
                 ),
               );
             }
