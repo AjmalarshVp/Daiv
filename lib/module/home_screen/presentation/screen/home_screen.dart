@@ -96,8 +96,8 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context, state) {
           return CustomScaffold(
               appBar: CustomAppBar(
-                leadingExpand: true,
                 backGroundColor: Colors.white,
+                leadingWidth: 190.w,
                 leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage).then((v) {
@@ -118,14 +118,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           backgroundImage: AssetImage(AssetsPath.daivLogo),
                         ),
                       10.wGap,
-                      Text(
-                        "Hi, ${(UserDetails.instance?.name ?? '').split(" ").first}",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                                color: Colors.black,
-                                overflow: TextOverflow.ellipsis),
+                      SizedBox(
+                        width: 120.w,
+                        child: Text(
+                          "Hi, ${(UserDetails.instance?.name ?? '').split(' ').first}",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(
+                                  color: Colors.black,
+                                  overflow: TextOverflow.ellipsis),
+                        ),
                       ),
                     ],
                   ),
