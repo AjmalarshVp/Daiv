@@ -55,6 +55,62 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     super.initState();
   }
 
+  void showError(BuildContext context, String message) {
+    showCustomBottomSheet(
+      context: context,
+      message: message,
+      isError: true,
+    );
+  }
+
+  void showSuccess(BuildContext context, String message) {
+    showCustomBottomSheet(
+      context: context,
+      message: message,
+      isError: false,
+    );
+  }
+
+
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required bool isError,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 70,
+        outerPadding: EdgeInsets.zero,
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.check_circle_outline_sharp,
+                  color: Colors.green,
+                ),
+                SizedBox(width: 4,),
+                Text(
+                  message,
+                  style: TextStyle(
+                    color: isError ? Colors.red : Colors.black,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    Future.delayed(Duration(seconds: 3), () {
+      Navigator.of(context).pop();  // Close the bottom sheet
+    });
+
+}
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -84,14 +140,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 if (state is DeityUploadState) {
                   context.pop();
                   if (state.uploaded) {
-                    CustomSnackBar(context: context, message: 'Error')
-                        .showError();
+                    showError(context, 'Error');
                   } else {
-                    CustomSnackBar(context: context, message: 'Done')
-                        .showSuccess();
+                    showSuccess(context, 'Uploaded Successfully');  // Success message
                   }
                   _bloc.add(GetAllDeity());
                 }
+
               },
               child: Column(
                 children: [
@@ -273,11 +328,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     listener: (context, state) {
                       if (state is TempleConfigured) {
                         if (state.isConfigured) {
-                          CustomSnackBar(context: context, message: 'Done')
-                              .showSuccess();
+                          showSuccess(context, 'Uploaded Successfully');
                         } else {
-                          CustomSnackBar(context: context, message: 'Error')
-                              .showSuccess();
+                          showError(context, 'Error');
                         }
                       }
                     },
@@ -500,10 +553,11 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       textContent: 'Enter deity name',
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
-                          .semiBold16!
+                          .bold16!
                           .copyWith(
                             color: Colors.black,
                           ),
+                      tAlign: TextAlign.center,
                     ),
                     CustomSvgIcons(
                       height: 15.h,
@@ -516,19 +570,26 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 ),
                 20.hGap,
                 Container(
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.black),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   height: 45.h,
-                  child: TextField(
-                    controller: _nameController,
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      errorBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: TextField(
+                      controller: _nameController,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        isDense: true,
+                      ),
+                      textAlign: TextAlign.start,
+                      textAlignVertical: TextAlignVertical.center,
                     ),
                   ),
                 ),
