@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../widget/spinner_dialog.dart';
 import '../widget/spinning_widget.dart';
 
@@ -30,6 +29,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   final ValueNotifier<int> _result = ValueNotifier<int>(0);
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
+  bool isPlayed = false;
 
   final List<String> petalTexts = [
     "",
@@ -103,6 +103,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                 for (var action in state.data) {
                   petalTexts.add(action.name);
                 }
+                isPlayed = state.played;
                 setState(() {});
               }
             }
@@ -112,12 +113,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           appBar: CustomAppBar(
             title: "Bhagya Chakra",
             backGroundColor: Colors.white,
-            action: [
-              Padding(
-                padding: const EdgeInsets.only(right: 16.0),
-                child: CustomSvgIcons(icon: SvgIcons.notificationdot),
-              ),
-            ],
+            notificationIcon: true,
           ),
           body: Container(
             width: MediaQuery.of(context).size.width,
@@ -322,14 +318,19 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     // const SizedBox(height: 50),
                     const Spacer(),
+                    if(isPlayed)
+                    TextWidget(textContent: 'Come back for your next spin in:', tStyle: style.medium14Black!.copyWith(color: Colors.black,),),
+                    20.hGap,
                     // Start button
                     GestureDetector(
-                        onTap: _startAndStopWheel,
+                        onTap:isPlayed? (){}:_startAndStopWheel,
                         child: CommonElevatedButton(
-                          label: "Lucky Spin",
+                          label: isPlayed ?"23h:59m:59s":"Lucky Spin",
                           width: size.width - 50,
+
+
                         )),
-                    const SizedBox(height: 60),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ],

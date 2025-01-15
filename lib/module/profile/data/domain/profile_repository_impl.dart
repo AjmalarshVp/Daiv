@@ -94,10 +94,9 @@ class ProfileRepository implements IProfileRepository {
       };
 
       final formData = FormData.fromMap({
-        if (profile.profilePicture != null &&
-            profile.profilePicture!.isNotEmpty)
+        if (profile.profilePicture.isNotEmpty)
           "profilePicture":
-              await MultipartFile.fromFile(profile.profilePicture!),
+              await MultipartFile.fromFile(profile.profilePicture),
       });
 
       final response = await _networkService.post(

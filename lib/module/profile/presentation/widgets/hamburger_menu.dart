@@ -11,9 +11,11 @@ import 'logout_dailog.dart';
 class HamburgerMenu {
   static void show(BuildContext context) {
     final buttonData1 = [
+      {'label': 'Saved', 'icon': SvgIcons.heart},
+
       {'label': 'My Orders', 'icon': SvgIcons.myorders},
       {'label': 'Community Channel', 'icon': SvgIcons.languages},
-      {'label': 'Coupons', 'icon': SvgIcons.coupons},
+      // {'label': 'Coupons', 'icon': SvgIcons.coupons},
       {'label': 'Languages', 'icon': SvgIcons.languages},
       {'label': 'Account Setting', 'icon': SvgIcons.setting},
       {'label': 'Donations', 'icon': SvgIcons.donations},
@@ -31,18 +33,24 @@ class HamburgerMenu {
 
     void handleButtonPress(String label) {
       switch (label) {
+        case 'Saved':
+          context.push(Routes.savedItemsScreen);
+          break;
         case 'My Orders':
           context.push(Routes.myOrdersScreen);
           break;
         case 'Community Channel':
+          context.push(Routes.communityLandingPage);
           break;
-        case 'Coupons':
-          break;
+
         case 'Languages':
+          context.push(Routes.languageSelectionScreen);
           break;
         case 'Account Setting':
+          context.push(Routes.accountSettingsScreen);
           break;
         case 'Donations':
+          context.push(Routes.donationCertificateScreen);
           break;
         case 'Help Centre':
           context.push(Routes.helpCenterScreen);
@@ -53,6 +61,7 @@ class HamburgerMenu {
 
           break;
         case 'Privacy Policy':
+          context.push(Routes.privacyPolicy);
           break;
         case 'Logout':
           context.pop();

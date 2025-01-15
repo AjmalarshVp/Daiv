@@ -527,7 +527,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('New Shan', style: style.bold14),
+                  Text('New Reel', style: style.bold14),
                   GestureDetector(
                       onTap: () {
                         context.pop();

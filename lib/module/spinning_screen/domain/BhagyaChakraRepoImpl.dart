@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/spinning_screen/data/model/bhagyachakra_model.dart';
@@ -8,7 +10,7 @@ import 'BhagyaChakraRepo.dart';
 class BhagyaChakraRepoImpl extends BhagyaChakraRepo {
   final NetworkService _service = NetworkService();
   @override
-  Future<List<BhagyaChakraResponse>> getYourBhagya() async {
+  Future<BhagyaChakraModel> getYourBhagya() async {
     try {
       NetworkResponseModel model = await _service.get(
         endpoint: ApiEndPoints.getTryBhagya,
@@ -17,16 +19,12 @@ class BhagyaChakraRepoImpl extends BhagyaChakraRepo {
       if (model.error) {
         throw model;
       }
-      print('|-------------------------------------------------------|');
-      print('|-------------            1           ------------------|');
-      print('|-------------------------------------------------------|');
+
       BhagyaChakraModel data = BhagyaChakraModel.fromJson(model.body);
-      print('|-------------------------------------------------------|');
-      print('|-------------            2           ------------------|');
-      print('|-------------------------------------------------------|');
-      return data.bhagyaChakraResponses;
+
+      return data;
     } catch (e) {
-      return [];
+      throw e.toString();
     }
   }
 
