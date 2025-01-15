@@ -52,6 +52,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   String? userImage;
   final ValueNotifier<int> effect = ValueNotifier<int>(0);
   final ValueNotifier<int> effect1 = ValueNotifier<int>(0);
+  final ValueNotifier<bool> emailVerified = ValueNotifier<bool>(false);
   final ValueNotifier<int> remainingTimeNotifier = ValueNotifier<int>(30);
   final ImagePicker _picker = ImagePicker();
 
@@ -109,6 +110,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _bioController.text = state.userProfile.bio ?? '';
           _addressController.text = state.userProfile.address ?? '';
           _profilePicture = state.userProfile.profilePicturePath ?? '';
+          if (state.userProfile.signUpStage == 'EMAIL_NOT_VERIFIED') {
+            emailVerified.value = true;
+          } else if (state.userProfile.signUpStage == 'EMAIL_VERIFIED') {
+            emailVerified.value = false;
+          }
         }
       },
       builder: (context, state) {
@@ -298,8 +304,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       decoration: const InputDecoration(
                                         filled: true,
                                         fillColor: Colors.transparent,
-                                        border:
-                                            InputBorder.none, // No border here
+                                        border: InputBorder.none,
+                                        // No border here
                                         focusedBorder: InputBorder.none,
                                         enabledBorder: InputBorder.none,
                                         errorBorder: InputBorder.none,
@@ -547,8 +553,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       decoration: const InputDecoration(
                                         filled: true,
                                         fillColor: Colors.transparent,
-                                        border:
-                                            InputBorder.none, // No border here
+                                        border: InputBorder.none,
+                                        // No border here
                                         focusedBorder: InputBorder.none,
                                         enabledBorder: InputBorder.none,
                                         errorBorder: InputBorder.none,
@@ -565,29 +571,40 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       controller: _emailController,
                                     ),
                                   ),
-                                  if (effect1.value == 1)
-                                    GestureDetector(
-                                      onTap: () {
-                                        BlocProvider.of<ProfileBloc>(context)
-                                            .add(
-                                          VerifyEmailEvent(),
-                                        );
-                                      },
-                                      child: TextWidget(
-                                        textContent: 'Verify',
-                                        tStyle: themeData
-                                            .extension<
-                                                TextStyleThemeExtension>()!
-                                            .semiBold12!
-                                            .copyWith(
-                                                color: const Color(0xff8C5E26),
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationColor:
-                                                    const Color(0xff8C5E26)),
-                                      ),
-                                    ),
-                                  const SizedBox(width: 5),
+                                  ValueListenableBuilder(
+                                      valueListenable: emailVerified,
+                                      builder: (context, isVerified, _) {
+                                        if (effect1.value == 1 && isVerified) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              BlocProvider.of<ProfileBloc>(
+                                                      context)
+                                                  .add(
+                                                VerifyEmailEvent(),
+                                              );
+                                            },
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(right: 8.0),
+                                              child: TextWidget(
+                                                textContent: 'Verify',
+                                                tStyle: themeData
+                                                    .extension<
+                                                        TextStyleThemeExtension>()!
+                                                    .semiBold12!
+                                                    .copyWith(
+                                                        color: const Color(
+                                                            0xff8C5E26),
+                                                        decoration: TextDecoration
+                                                            .underline,
+                                                        decorationColor:
+                                                            const Color(
+                                                                0xff8C5E26)),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        return const SizedBox(width: 5);
+                                      })
                                 ],
                               ),
                             );

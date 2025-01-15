@@ -29,6 +29,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   final ValueNotifier<int> _result = ValueNotifier<int>(0);
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
+  bool isPlayed = false;
 
   final List<String> petalTexts = [
     "",
@@ -102,6 +103,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                 for (var action in state.data) {
                   petalTexts.add(action.name);
                 }
+                isPlayed = state.played;
                 setState(() {});
               }
             }
@@ -316,14 +318,19 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     // const SizedBox(height: 50),
                     const Spacer(),
+                    if(isPlayed)
+                    TextWidget(textContent: 'Come back for your next spin in:', tStyle: style.medium14Black!.copyWith(color: Colors.black,),),
+                    20.hGap,
                     // Start button
                     GestureDetector(
-                        onTap: _startAndStopWheel,
+                        onTap:isPlayed? (){}:_startAndStopWheel,
                         child: CommonElevatedButton(
-                          label: "Lucky Spin",
+                          label: isPlayed ?"23h:59m:59s":"Lucky Spin",
                           width: size.width - 50,
+
+
                         )),
-                    const SizedBox(height: 60),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ],

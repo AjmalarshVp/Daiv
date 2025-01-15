@@ -83,6 +83,11 @@ class AudioPlayerService {
     await _audioPlayer.stop();
   }
 
+  // Shuffle the audio
+  Future<void> shuffleAudio() async {
+    queue.songsUrl.shuffle();
+  }
+
   // Mute the audio
   Future<void> muteAudio() async {
     await _audioPlayer.setVolume(0.0);

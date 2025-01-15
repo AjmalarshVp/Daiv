@@ -524,6 +524,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           child: CommonElevatedButton(
                             label: 'Check',
                             bgColor: Colors.white,
+                            textColor: Colors.black,
                             isDisable: isResultsChecking,
                             labelTStyle:
                                 availableWords.length == selectedWords.length

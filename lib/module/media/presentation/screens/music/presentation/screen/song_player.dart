@@ -28,6 +28,7 @@ class _SongPlayerState extends State<SongPlayer>
   final AudioPlayerService _service = AudioPlayerService();
   final ValueNotifier<bool> isPlaying = ValueNotifier<bool>(false);
   final ValueNotifier<bool> isRepeatPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isShufflePlaying = ValueNotifier<bool>(false);
   late ValueNotifier<int> index;
   late AnimationController _controller;
 
@@ -219,11 +220,20 @@ class _SongPlayerState extends State<SongPlayer>
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  CustomSvgIcons(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    icon: SvgIcons.shuffleIcon,
-                                    onTap: () {},
+                                  ValueListenableBuilder(
+                                    valueListenable: isShufflePlaying,
+                                    builder: (context,val,_) {
+                                      return CustomSvgIcons(
+                                        height: 20.h,
+                                        width: 20.w,
+                                        icon: SvgIcons.shuffleIcon,
+                                        color: val? Colors.red:null,
+                                        onTap: () {
+                                          isShufflePlaying.value = !isShufflePlaying.value;
+                                          _service.shuffleAudio();
+                                        },
+                                      );
+                                    }
                                   ),
                                   CustomSvgIcons(
                                     height: 20.h,
