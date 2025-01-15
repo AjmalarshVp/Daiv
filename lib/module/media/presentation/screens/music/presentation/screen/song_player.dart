@@ -1,7 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/community_screen/presentation/widget/explore_list_widget.dart';
-import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 import 'package:daiv/utils/audio_common_service.dart';
@@ -11,12 +9,9 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../../utils/constants/routes_name.dart';
-import '../../domain/gallery_repo_impl.dart';
-import '../bloc/music_bloc.dart';
 import '../widgets/fav_hamburger_widget.dart';
 
 class SongPlayer extends StatefulWidget {
@@ -32,6 +27,8 @@ class _SongPlayerState extends State<SongPlayer>
     with SingleTickerProviderStateMixin {
   final AudioPlayerService _service = AudioPlayerService();
   final ValueNotifier<bool> isPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isRepeatPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isShufflePlaying = ValueNotifier<bool>(false);
   late ValueNotifier<int> index;
   late AnimationController _controller;
 
@@ -56,7 +53,12 @@ class _SongPlayerState extends State<SongPlayer>
     }
 
     _service
-        .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
+        .playAudio(AudioArguments(
+            songsUrl: songUrls,
+            index: widget.songs.index,
+            onEnd: (int num) {
+              index.value = num;
+            }))
         .then((val) {
       // Update the state that the song is playing
       isPlaying.value = true;
@@ -218,11 +220,20 @@ class _SongPlayerState extends State<SongPlayer>
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  CustomSvgIcons(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    icon: SvgIcons.shuffleIcon,
-                                    onTap: () {},
+                                  ValueListenableBuilder(
+                                    valueListenable: isShufflePlaying,
+                                    builder: (context,val,_) {
+                                      return CustomSvgIcons(
+                                        height: 20.h,
+                                        width: 20.w,
+                                        icon: SvgIcons.shuffleIcon,
+                                        color: val? Colors.red:null,
+                                        onTap: () {
+                                          isShufflePlaying.value = !isShufflePlaying.value;
+                                          _service.shuffleAudio();
+                                        },
+                                      );
+                                    }
                                   ),
                                   CustomSvgIcons(
                                     height: 20.h,
@@ -300,12 +311,22 @@ class _SongPlayerState extends State<SongPlayer>
                                             },
                                     ),
                                   ),
-                                  CustomSvgIcons(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    icon: SvgIcons.repeatIcon,
-                                    onTap: () {},
-                                  ),
+                                  ValueListenableBuilder(
+                                      valueListenable: isRepeatPlaying,
+                                      builder: (context, val, _) {
+                                        return CustomSvgIcons(
+                                          height: 20.h,
+                                          width: 20.w,
+                                          icon: SvgIcons.repeatIcon,
+                                          color: val ? Colors.red : null,
+                                          onTap: () {
+                                            isRepeatPlaying.value =
+                                                !isRepeatPlaying.value;
+                                            _service.repeatAudio(
+                                                isRepeatPlaying.value);
+                                          },
+                                        );
+                                      }),
                                 ],
                               ),
                               20.hGap,

@@ -88,7 +88,7 @@ class Reel {
         duration: json["duration"],
         createdAt: DateTime.parse(json["createdAt"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
-        fullName: json["fullName"],
+        fullName: json["fullName"]??'',
         profilePicturePath: json["profilePicturePath"] ??
             'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
       );

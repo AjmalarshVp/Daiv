@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
@@ -32,16 +33,16 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           print("Using network profile image: ${widget.profilepic}");
           return Image.network(
             widget.profilepic!,
-            height: 67,
-            width: 67,
+            height: 100,
+            width: 100,
             fit: BoxFit.cover,
           );
         } else {
           print("Using local profile image: ${widget.profilepic}");
           return Image.file(
             File(widget.profilepic!),
-            height: 67,
-            width: 67,
+            height: 100,
+            width: 100,
             fit: BoxFit.cover,
           );
         }
@@ -78,9 +79,14 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
     }
 
     return Container(
+      // height: 100.h,
+      // width: 100.w,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.shade300, width: 6),
+        border: Border.all(
+          color: Colors.grey.shade300,
+          width: 6,
+        ),
       ),
       child: ClipOval(
         child: getImage(),

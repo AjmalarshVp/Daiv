@@ -536,18 +536,27 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CommonElevatedButton(
-                      isDisable: true,
-                      isBorderEnable: true,
-                      bgColor: Colors.white,
-                      width: 163.w,
-                      label: 'Cancel',
-                      labelTStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .semiBold16!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
+                    GestureDetector(
+                      onTap: (){
+                        context.pop();
+                      },
+                      child: CommonElevatedButton(
+
+
+                        isDisable: true,
+                        isBorderEnable: true,
+                        bgColor: Colors.white,
+                        width: 163.w,
+                        label: 'Cancel',
+                        textColor: Colors.black,
+                        labelTStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .semiBold16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+
+                      ),
                     ),
                     CommonElevatedButton(
                       onPressed: () {

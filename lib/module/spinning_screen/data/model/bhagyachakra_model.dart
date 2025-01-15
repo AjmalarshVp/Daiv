@@ -1,8 +1,10 @@
 class BhagyaChakraModel {
   List<BhagyaChakraResponse> bhagyaChakraResponses;
+  bool played;
 
   BhagyaChakraModel({
     required this.bhagyaChakraResponses,
+    required this.played,
   });
 
   factory BhagyaChakraModel.fromJson(Map<String, dynamic> json) =>
@@ -10,11 +12,13 @@ class BhagyaChakraModel {
         bhagyaChakraResponses: List<BhagyaChakraResponse>.from(
             json["bhagyaChakraResponses"]
                 .map((x) => BhagyaChakraResponse.fromJson(x))),
+        played: json["played"],
       );
 
   Map<String, dynamic> toJson() => {
         "bhagyaChakraResponses":
             List<dynamic>.from(bhagyaChakraResponses.map((x) => x.toJson())),
+    "played":played,
       };
 }
 

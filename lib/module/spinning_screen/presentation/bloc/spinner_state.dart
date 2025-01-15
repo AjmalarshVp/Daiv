@@ -13,5 +13,6 @@ final class SpinnerValueState extends SpinnerState {
 
 class ShowBhagyaState extends SpinnerState {
   final List<BhagyaChakraResponse> data;
-  ShowBhagyaState({required this.data});
+  final bool played;
+  ShowBhagyaState({required this.data,required this.played});
 }

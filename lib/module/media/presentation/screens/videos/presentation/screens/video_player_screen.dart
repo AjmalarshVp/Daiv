@@ -303,7 +303,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                                       SystemChrome
                                                           .setEnabledSystemUIMode(
                                                               SystemUiMode
-                                                                  .edgeToEdge);
+                                                                  .immersive);
                                                       isHorizontal.value = true;
                                                       heightFoHor.value =
                                                           MediaQuery.sizeOf(
