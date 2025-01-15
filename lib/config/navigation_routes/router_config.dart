@@ -58,6 +58,7 @@ import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
@@ -214,6 +215,9 @@ final router = GoRouter(
     GoRoute(
       path: Routes.splashLanguageScreen,
       builder: (context, state) => SplashLanguageScreen(),
+    ),GoRoute(
+      path: Routes.languageSelectionScreen,
+      builder: (context, state) => const LanguageSelectionScreen(),
     ),
     GoRoute(
       path: Routes.homeScreen,
@@ -543,7 +547,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.donationCertificateScreen,
-      builder: (context, state) => DonationsCertificateScreen(),
+      builder: (context, state) => const DonationsCertificateScreen(),
     ),
     GoRoute(
       path: Routes.sevaSeeMoreScreen,

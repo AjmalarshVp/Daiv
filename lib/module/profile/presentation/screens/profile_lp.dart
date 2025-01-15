@@ -37,7 +37,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     ..add(GetMyReels(isMyProfile: true));
   late final ProfileBloc editProfileBloc;
   UserProfileModel? profileData;
-  bool canShare = false;
+  bool canShare = true;
 
   @override
   void initState() {
@@ -73,32 +73,17 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
         searchIcon: true,
         notificationIcon: true,
         addNewAction: [
-          10.wGap,
+            15.wGap,
+            CustomSvgIcons(
+              onTap: () {
+                HamburgerMenu.show(context);
+              },
+              icon: SvgIcons.drawerIcon,
+              height: 35,
+              width: 35,
+            ),
         ],
-        // action: [
-        //   CustomSvgIcons(
-        //     icon: SvgIcons.searchIcon,
-        //     onTap: () {
-        //       context.push(Routes.globalSearchScreen);
-        //     },
-        //   ),
-        //   25.wGap,
-        //   CustomSvgIcons(
-        //     icon: SvgIcons.notificationIcon,
-        //     onTap: () {
-        //       context.push(Routes.notificationAllPage);
-        //     },
-        //   ),
-        //   15.wGap,
-        //   CustomSvgIcons(
-        //     onTap: () {
-        //       HamburgerMenu.show(context);
-        //     },
-        //     icon: SvgIcons.drawerIcon,
-        //     height: 35,
-        //     width: 35,
-        //   ),
-        // ],
+
       ),
       body: BlocProvider(
         create: (_) => editProfileBloc,
