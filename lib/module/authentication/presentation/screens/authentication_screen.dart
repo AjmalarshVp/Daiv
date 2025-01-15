@@ -128,7 +128,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             triggerEvent: _triggerNewEvent,
                             model: state.data,
                             phoneNumber: state.phoneNumber,
-                            isInvalid: state.otp,
+                            isInvalid: 'InvalidOtp',
                             countryCode: state.countryCode,
                             remainingTime: otpTimeRemaining,
                           );
