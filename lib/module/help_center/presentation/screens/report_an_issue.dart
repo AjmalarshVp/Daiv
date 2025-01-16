@@ -6,16 +6,13 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../utils/common_widgets/custom_bottom_sheet.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../data/model/save_report_issue_model.dart';
 import '../../domain/help_center_repository_impl.dart';
-
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
 import '../bloc/help_center_state.dart';
-
 import '../widgets/repoprt_an_issuess_widget.dart';
 
 class ReportAnIssueScreen extends StatefulWidget {
@@ -26,14 +23,17 @@ class ReportAnIssueScreen extends StatefulWidget {
 }
 
 class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
+  late HelpCenterBloc _bloc;
+
   int? _selectReporAnIssueID;
   final TextEditingController _otherReasonController = TextEditingController();
   final FocusNode otherReason = FocusNode();
 
-
   @override
   void initState() {
     super.initState();
+    _bloc = HelpCenterBloc(HelpCenterRepositoryImpl())
+      ..add(FetchReportAnIssue());
     _otherReasonController.addListener(() {
       setState(() {});
     });
@@ -43,58 +43,52 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
   void dispose() {
     _otherReasonController.dispose();
     super.dispose();
-
   }
-
-
 
   Future<void> _handleSaveReportIssue(BuildContext context) async {
     final saveReportIssue = SaveReportIssue(
-      helpIds: [_selectReporAnIssueID!], // Replace with the actual selected help ID
+      helpIds: [_selectReporAnIssueID!],
+      // Replace with the actual selected help ID
       otherData: _otherReasonController.text.trim(),
       additionalInfo: _otherReasonController.text.trim(),
     );
 
-    showModalBottomSheet(
-      context: context,
-      builder: (ctx) => CustomBottomSheetContent(
-        height: 140,
-        outerPadding: EdgeInsets.zero,
-        widget: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.check_circle_outline, color: Colors.green),
-                Text('Saving Issue'),
-              ],
-            ),
-            15.hGap,
-            const Text(
-              'Your issue report is being saved.\nPlease wait for confirmation.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
+    // showModalBottomSheet(
+    //   context: context,
+    //   builder: (ctx) => CustomBottomSheetContent(
+    //     height: 140,
+    //     outerPadding: EdgeInsets.zero,
+    //     widget: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.center,
+    //       children: [
+    //         const Row(
+    //           mainAxisAlignment: MainAxisAlignment.center,
+    //           children: [
+    //             Icon(Icons.check_circle_outline, color: Colors.green),
+    //             Text('Saving Issue'),
+    //           ],
+    //         ),
+    //         15.hGap,
+    //         const Text(
+    //           'Your issue report is being saved.\nPlease wait for confirmation.',
+    //           textAlign: TextAlign.center,
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
 
-    try {
+    // try {
 
-      final helpCenterRepository = HelpCenterRepositoryImpl(); // Use the existing repository
-      final success = await helpCenterRepository.saveReportIssue(saveReportIssue);
+    _bloc.add(SaveReportIssueRequest(saveReportIssue: saveReportIssue));
+    // final helpCenterRepository =
+    //     HelpCenterRepositoryImpl(); // Use the existing repository
+    // final success =
+    //     await helpCenterRepository.saveReportIssue(saveReportIssue);
 
-      if (success) {
-        _showDialog(context, 'Report Saved', 'Your issue report has been successfully saved.');
-        _otherReasonController.clear(); // Clear the input fields
-        _otherReasonController.clear();
-      } else {
-        // _showDialog(context, 'Error', 'Failed to save your issue report. Please try again.');
-      }
-    } catch (e) {
-      _showDialog(context, 'Error', 'An error occurred: $e');
-    }
+    // } catch (e) {
+    //   _showDialog(context, 'Error', 'An error occurred: $e');
+    // }
   }
 
   void _showDialog(BuildContext context, String title, String message) {
@@ -133,29 +127,36 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     );
   }
 
-
-
-
-
-
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return BlocProvider(
-      create: (context) => HelpCenterBloc(HelpCenterRepositoryImpl())
-        ..add(FetchReportAnIssue()),
+      create: (context) =>
+          HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchReportAnIssue()),
       child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
-        listener: (context, state) {},
+        listener: (context, state) {
+          if (state is SaveReportIssueSuccessState) {
+            _showDialog(context, 'Report Saved',
+                'Your issue report has been successfully saved.');
+            _otherReasonController.clear(); // Clear the input fields
+            _otherReasonController.clear();
+          }
+
+          if (state is SaveReportIssueErrorState) {
+            _showDialog(context, 'Error',
+                'Failed to save your issue report. Please try again.');
+          }
+        },
         builder: (context, state) {
           return CustomScaffold(
             resizeToAvoidBottomInset: false,
             appBar: CustomAppBar(title: 'Report an issue'),
             body: Container(
               decoration: const BoxDecoration(
-                image: DecorationImage(image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+                image: DecorationImage(
+                    image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
               ),
               child: SafeArea(
                 child: Padding(
@@ -167,7 +168,8 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                       10.hGap,
                       TextWidget(
                         textContent: 'Please select a issue',
-                        tStyle: style.bold16!.copyWith(color: const Color(0xff363B4B)),
+                        tStyle: style.bold16!
+                            .copyWith(color: const Color(0xff363B4B)),
                       ),
                       24.hGap,
                       SizedBox(
@@ -182,23 +184,24 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                           },
                         ),
                       ),
-                      if (_selectReporAnIssueID != null && _selectReporAnIssueID == 10)
+                      if (_selectReporAnIssueID != null &&
+                          _selectReporAnIssueID == 10)
                         TextWidget(
                           textContent: 'write problem *',
-                          tStyle: style.medium16!.copyWith(
-                              color: const Color(0xff363B4B)                          ),
+                          tStyle: style.medium16!
+                              .copyWith(color: const Color(0xff363B4B)),
                         ),
-                      if (_selectReporAnIssueID != null && _selectReporAnIssueID == 10)
+                      if (_selectReporAnIssueID != null &&
+                          _selectReporAnIssueID == 10)
                         Padding(
                           padding: const EdgeInsets.all(1.0),
                           child: Container(
                             height: 105.h,
                             width: MediaQuery.sizeOf(context).width,
-
                             child: TextField(
                               controller: _otherReasonController,
                               style:
-                              style.medium14!.copyWith(color: Colors.black),
+                                  style.medium14!.copyWith(color: Colors.black),
                               maxLines: 8,
                               decoration: InputDecoration(
                                 enabledBorder: OutlineInputBorder(
@@ -225,28 +228,20 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                             ),
                           ),
                         ),
-
-
-
                       const Spacer(),
-
                       CommonElevatedButton(
-                        onPressed: (
-
-
-
-                            _selectReporAnIssueID != null &&
-                            (_selectReporAnIssueID != 10 || _otherReasonController.text.trim().isNotEmpty))
-                            ? () => _handleSaveReportIssue(context
-
-
-                        )
+                        onPressed: (_selectReporAnIssueID != null &&
+                                (_selectReporAnIssueID != 10 ||
+                                    _otherReasonController.text
+                                        .trim()
+                                        .isNotEmpty))
+                            ? () => _handleSaveReportIssue(context)
                             : null,
                         label: 'Submit',
                         isDisable: _selectReporAnIssueID == null ||
-                            (_selectReporAnIssueID == 10 && _otherReasonController.text.trim().isEmpty),
+                            (_selectReporAnIssueID == 10 &&
+                                _otherReasonController.text.trim().isEmpty),
                       ),
-
                     ],
                   ),
                 ),
