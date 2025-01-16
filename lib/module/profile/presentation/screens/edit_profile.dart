@@ -46,7 +46,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final FocusNode phoneNumberFocusNode = FocusNode();
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
-  final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
+  final ValueNotifier<String> countryCode = ValueNotifier<String>('');
   final profileRepository = ProfileRepository();
 
   String? userImage;
@@ -247,9 +247,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       textStyle: theme
                                           .extension<TextStyleThemeExtension>()!
                                           .bold16,
-                                      onChanged: (code) {},
+                                      onChanged: (code) {
+                                        if (code != null && code.dialCode!.isNotEmpty) {
+                                          countryCode.value = code.dialCode!;
+                                        } else {
+                                          countryCode.value = '+91';
+                                        }
+                                      },
                                       flagWidth: 30,
-                                      initialSelection: 'IN',
+                                      initialSelection: '',
                                       hideSearch: true,
                                       showCountryOnly: false,
                                       alignLeft: false,
@@ -369,6 +375,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           // Directly dispatch the SendOtpEvent to the Bloc
                                           String phoneNumber =
                                               _phoneController.text;
+                                          String selectedCountryCode =
+                                              countryCode.value;
                                           print(
                                               "Phone number on tap: $phoneNumber");
 
@@ -376,7 +384,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           BlocProvider.of<ProfileBloc>(context)
                                               .add(
                                             SendOtpEvent(
-                                              countryCode: '+91',
+                                              countryCode: selectedCountryCode,
                                               phoneNumber: phoneNumber,
                                             ),
                                           );
@@ -597,13 +605,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         CommonElevatedButton(
                           onPressed: () async {
                             if (_formKey.currentState?.validate() ?? false) {
+                              String selectedCountryCode = countryCode.value;
                               final profile = UserProfilePost(
                                 fullName: _nameController.text,
                                 email: _emailController.text,
                                 phoneNumber: _phoneController.text,
                                 bio: _bioController.text,
                                 address: _addressController.text,
-                                countryCode: '+91',
+                                countryCode:selectedCountryCode ,
                                 profilePicture: userImage ?? '',
                               );
 
@@ -718,7 +727,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   FocusScope(
                     child: VerifyOtpWidget(
                       phoneNumber: phoneNumber,
-                      countryCode: "+91",
+                      countryCode: countryCode.value,
                       remainingTime: remainingTimeNotifier,
                     ),
                   ),

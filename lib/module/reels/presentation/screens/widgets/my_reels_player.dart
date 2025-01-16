@@ -111,26 +111,26 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                       ),
                                     ),
                                     const SizedBox(width: 12),
-                                    GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          isFollow = !isFollow;
-                                        });
-                                      },
-                                      child: Container(
-                                        height: 30.h,
-                                        width: 90.w,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(5),
-                                          border: Border.all(color: Colors.white),
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: Text(
-                                          isFollow ? 'Follow' : 'Unfollow',
-                                          style: const TextStyle(color: Colors.white),
-                                        ),
-                                      ),
-                                    )
+                                    // GestureDetector(
+                                    //   onTap: () {
+                                    //     setState(() {
+                                    //       isFollow = !isFollow;
+                                    //     });
+                                    //   },
+                                    //   child: Container(
+                                    //     height: 30.h,
+                                    //     width: 90.w,
+                                    //     decoration: BoxDecoration(
+                                    //       borderRadius: BorderRadius.circular(5),
+                                    //       border: Border.all(color: Colors.white),
+                                    //     ),
+                                    //     alignment: Alignment.center,
+                                    //     child: Text(
+                                    //       isFollow ? 'Follow' : 'Unfollow',
+                                    //       style: const TextStyle(color: Colors.white),
+                                    //     ),
+                                    //   ),
+                                    // )
                                   ],
                                 ),
                                 const SizedBox(height: 2),

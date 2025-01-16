@@ -77,7 +77,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
           GestureDetector(
             onTap: _switchVolume,
             child: CustomSvgIcons(
-              icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.astroIcon,
+              icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.muteIcon,
             ),
           ),
           10.wGap,
