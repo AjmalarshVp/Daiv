@@ -91,7 +91,49 @@ class BookListWidgetState extends State<BookListWidget> {
                         CustomSvgIcons(
                           icon: isLiked ? SvgIcons.filledFav : SvgIcons.favIcon,
                           color: Theme.of(context).primaryColor,
+                          onTap: () {
+                            String bottomSheetText = isLiked ? "Removed from Favorites" : "Added to Favorites";
+
+
+                            showModalBottomSheet(
+                              context: context,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                              ),
+                              builder: (context) {
+                                Future.delayed(Duration(seconds: 3), () {
+                                  Navigator.of(context).pop();
+                                });
+                                return Container(
+                                  height: 127,
+                                  alignment: Alignment.center,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      // CustomSvgIcons(
+                                      //   icon: SvgIcons.searchIcon,
+                                      //   height: 15.h,
+                                      // ),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        bottomSheetText,
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+
+                              },
+                            );
+                            setState(() {
+                              isLiked = !isLiked;
+                            });
+                          },
                         ),
+
                       ],
                     ),
                   );

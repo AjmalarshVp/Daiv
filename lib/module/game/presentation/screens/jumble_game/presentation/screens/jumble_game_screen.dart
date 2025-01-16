@@ -136,7 +136,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     .extension<TextStyleThemeExtension>()!
                                     .regular14!
                                     .copyWith(
-                                      color: Colors.white,
+                                      color: Colors.black,
                                     ),
                               ),
                               const Spacer(),
@@ -172,6 +172,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             jumbleGameResult = state.results;
             isResultsChecking = false;
             if (jumbleGameResult != null) {
+               timer?.cancel();
               if (jumbleGameResult!.currentAttemptSuccessful! &&
                   jumbleGameResult!.gameCompleted!) {
                 showDialog(
@@ -286,6 +287,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                   ),
                             ),
                             const Spacer(),
+                            Image.asset(GifPath.sad),
+                            const Spacer(),
                             CommonElevatedButton(
                               width: 135.w,
                               label: 'Try again',
@@ -311,6 +314,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   },
                 );
               }
+              return timer?.cancel();
+
             }
           }
         },

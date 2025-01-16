@@ -49,7 +49,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final FocusNode phoneNumberFocusNode = FocusNode();
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
-  final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
+  final ValueNotifier<String> countryCode = ValueNotifier<String>('');
   final profileRepository = ProfileRepository();
 
   String? userImage;
@@ -129,7 +129,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
     if (croppedFile != null) {
       setState(() {
-        userImage = croppedFile.path; // Update the selected image path
+        userImage = croppedFile.path;
       });
     }
   }
@@ -249,8 +249,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         labelText: 'Bio',
                         labelStyle: style.bold14!,
                         focusNode: bioFocus,
-                        validator: (value) =>
-                            textFieldValidators.validateName(value),
+                        // validator: (value) =>
+                        //     textFieldValidators.validateBio(value),
                         style: style.bold14!,
                       ),
                       20.hGap,
