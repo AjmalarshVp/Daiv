@@ -1,5 +1,4 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +48,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final FocusNode phoneNumberFocusNode = FocusNode();
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
-  final ValueNotifier<String> countryCode = ValueNotifier<String>('');
+  final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
   final profileRepository = ProfileRepository();
 
   String? userImage;
@@ -78,7 +77,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
         await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
-
       // _cropImage(pickedFile.path);
       setState(() {
         userImage = pickedFile.path; // Update the selected image path
@@ -133,7 +131,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
       });
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -264,8 +261,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       10.hGap,
                       ValueListenableBuilder(
                         valueListenable: effect,
-                        builder:
-                            (BuildContext context, value, Widget? child) {
+                        builder: (BuildContext context, value, Widget? child) {
                           return Container(
                             margin: EdgeInsets.zero,
                             padding: const EdgeInsets.symmetric(vertical: 5),
@@ -286,7 +282,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     textStyle: theme
                                         .extension<TextStyleThemeExtension>()!
                                         .bold16,
-                                    onChanged: (code) {},
+                                    onChanged: (code) {
+                                      countryCode.value = code.dialCode ?? '';
+                                    },
                                     flagWidth: 30,
                                     initialSelection: 'IN',
                                     hideSearch: true,
@@ -297,124 +295,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     dialogTextStyle: const TextStyle(
                                       color: Colors.white,
                                     ),
-                                    iconSize: 100,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        24.hGap,
-                        CustomTextFormField(
-                          textEditingController: _nameController,
-                          labelText: 'Name',
-                          labelStyle: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          focusNode: nameFocus,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(
-                                RegExp(r'[a-zA-Z\s]')),
-                          ],
-                          validator: (value) =>
-                              textFieldValidators.validateName(value),
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        20.hGap,
-                        CustomTextFormField(
-                          textEditingController: _bioController,
-                          labelText: 'Bio',
-                          labelStyle: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          focusNode: bioFocus,
-                          validator: (value) =>
-                              textFieldValidators.validateName(value),
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        20.hGap,
-                        const Align(
-                          alignment: Alignment.centerLeft,
-                          child: TextWidget(
-                            textContent: 'Phone Number*',
-                            tStyle: TextStyle(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        10.hGap,
-                        ValueListenableBuilder(
-                          valueListenable: effect,
-                          builder:
-                              (BuildContext context, value, Widget? child) {
-                            return Container(
-                              margin: EdgeInsets.zero,
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              alignment: Alignment.topLeft,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: theme.disabledColor,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  SizedBox(
-                                    width: size.width * 0.30,
-                                    child: CountryCodePicker(
-                                      padding: EdgeInsets.only(right: 0.w),
-                                      textStyle: theme
-                                          .extension<TextStyleThemeExtension>()!
-                                          .bold16,
-                                      onChanged: (code) {
-                                        if (code != null && code.dialCode!.isNotEmpty) {
-                                          countryCode.value = code.dialCode!;
-                                        } else {
-                                          countryCode.value = '+91';
-                                        }
-                                      },
-                                      flagWidth: 30,
-                                      initialSelection: '',
-                                      hideSearch: true,
-                                      showCountryOnly: false,
-                                      alignLeft: false,
-                                      showDropDownButton: true,
-                                      dialogBackgroundColor: Colors.black,
-                                      dialogTextStyle: const TextStyle(
-                                        color: Colors.white,
-                                      ),
-                                      closeIcon: const Icon(
-                                        Icons.close,
-                                        color: Colors.white,
-                                      ),
-                                      barrierColor:
-                                          Colors.black.withOpacity(0.20),
-                                      boxDecoration: BoxDecoration(
-                                        boxShadow: const [
-                                          BoxShadow(color: Colors.black)
-                                        ],
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      dialogSize: Size(
-                                        MediaQuery.of(context).size.width * 0.4,
-                                        MediaQuery.of(context).size.height *
-                                            0.4,
-                                      ),
+                                    closeIcon: const Icon(
+                                      Icons.close,
+                                      color: Colors.white,
                                     ),
                                     barrierColor:
                                         Colors.black.withOpacity(0.20),
@@ -426,218 +309,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     ),
                                     dialogSize: Size(
                                       MediaQuery.of(context).size.width * 0.4,
-                                      MediaQuery.of(context).size.height *
-                                          0.4,
+                                      MediaQuery.of(context).size.height * 0.4,
                                     ),
                                   ),
-                                  if (effect.value == 1)
-                                    BlocListener<ProfileBloc, ProfileState>(
-                                      listener: (context, state) {
-                                        if (state is PhOtpSentLoadingState) {
-                                          // Show loading indicator while OTP is being sent
-                                          print("Sending OTP...");
-                                          showDialog(
-                                            context: context,
-                                            barrierDismissible: false,
-                                            builder: (context) => Center(
-                                              child:
-                                                  CircularProgressIndicator(),
-                                            ),
-                                          );
-                                        } else if (state
-                                            is PhOtpSentSuccessState) {
-                                          // OTP sent successfully, close the loading dialog
-                                          Navigator.of(context,
-                                                  rootNavigator: true)
-                                              .pop(); // Close the loading dialog
-                                          _showOtpDialog(
-                                              context,
-                                              _phoneController
-                                                  .text); // Show OTP verification dialog
-                                          print("OTP sent successfully.");
-                                        } else if (state
-                                            is PhOtpSentErrorState) {
-                                          Navigator.of(context,
-                                                  rootNavigator: true)
-                                              .pop(); // Close the loading dialog
-                                          _showOtpDialog(
-                                              context,
-                                              _phoneController
-                                                  .text); // Show OTP dialog for user input
-                                          // Display error message
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            SnackBar(
-                                                content: Text(state.message)),
-                                          );
-                                          print(
-                                              "Error while sending OTP: ${state.message}");
-                                        }
-                                      },
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          // Directly dispatch the SendOtpEvent to the Bloc
-                                          String phoneNumber =
-                                              _phoneController.text;
-                                          String selectedCountryCode =
-                                              countryCode.value;
-                                          print(
-                                              "Phone number on tap: $phoneNumber");
-
-                                          // Dispatching the event to send OTP
-                                          BlocProvider.of<ProfileBloc>(context)
-                                              .add(
-                                            SendOtpEvent(
-                                              countryCode: selectedCountryCode,
-                                              phoneNumber: phoneNumber,
-                                            ),
-                                          );
-                                        },
-                                        child: TextWidget(
-                                          textContent: "Send OTP",
-                                          tStyle: themeData
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .semiBold12!
-                                              .copyWith(
-                                                color: const Color(0xff8C5E26),
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationColor:
-                                                    const Color(0xff8C5E26),
-                                              ),
-                                        ),
-                                      ),
-                                    ),
-
-                                  // BlocListener<ProfileBloc, ProfileState>(
-                                  //   listener: (context, state) {
-                                  //     String phoneNumber = _phoneController.text;
-                                  //     print("Phone number entered: $phoneNumber");
-                                  //
-                                  //     if (state is PhOtpSentSuccessState) {
-                                  //       // OTP sent successfully, show the OTP dialog
-                                  //       if (phoneNumber.isNotEmpty) {
-                                  //         print("OTP sent successfully to: $phoneNumber");
-                                  //
-                                  //         // Navigate or show the VerifyOtpWidget here
-                                  //
-                                  //
-                                  //         _showOtpDialog(
-                                  //             context,
-                                  //             _phoneController
-                                  //                 .text);
-                                  //       } else {
-                                  //         print('Error: Phone number is empty!');
-                                  //       }
-                                  //     } else if (state is PhOtpSentErrorState) {
-                                  //       showDialog(
-                                  //         context: context,
-                                  //         barrierDismissible: false,
-                                  //         builder: (context) => Center(child: CircularProgressIndicator()),
-                                  //       );// Close the loading dialog
-                                  //       ScaffoldMessenger.of(context).showSnackBar(
-                                  //         SnackBar(content: Text(state.message)), // Display error message
-                                  //       );
-                                  //       print("Error while sending OTP: ${state.message}");
-                                  //     } else if (state is PhOtpSentLoadingState) {
-                                  //       // Show loading indicator while OTP is being sent
-                                  //       print("Sending OTP...");
-                                  //       showDialog(
-                                  //         context: context,
-                                  //         barrierDismissible: false,
-                                  //         builder: (context) => Center(child: CircularProgressIndicator()),
-                                  //       );
-                                  //     }
-                                  //   },
-                                  //   child: GestureDetector(
-                                  //     onTap: () {
-                                  //       String phoneNumber = _phoneController.text;
-                                  //       print("Phone number on tap: $phoneNumber");
-                                  //
-                                  //       if (phoneNumber.isNotEmpty) {
-                                  //         // Dispatch the SendOtpEvent to the Bloc
-                                  //         print("Dispatching SendOtpEvent for $phoneNumber");
-                                  //         BlocProvider.of<ProfileBloc>(context).add(
-                                  //           SendOtpEvent(
-                                  //             countryCode: '+91',
-                                  //             phoneNumber: phoneNumber,
-                                  //           ),
-                                  //         );
-                                  //       } else {
-                                  //         print('Phone number is empty');
-                                  //         showDialog(
-                                  //           context: context,
-                                  //           barrierDismissible: false,
-                                  //           builder: (context) => Center(child: CircularProgressIndicator()),
-                                  //         );                                            ScaffoldMessenger.of(context).showSnackBar(
-                                  //           SnackBar(content: Text("Please enter a valid phone number")),
-                                  //         );
-                                  //       }
-                                  //     },
-                                  //     child: TextWidget(
-                                  //       textContent: "Send OTP",
-                                  //       tStyle: themeData
-                                  //           .extension<TextStyleThemeExtension>()!
-                                  //           .semiBold12!
-                                  //           .copyWith(
-                                  //         color: const Color(0xff8C5E26),
-                                  //         decoration: TextDecoration.underline,
-                                  //         decorationColor: const Color(0xff8C5E26),
-                                  //       ),
-                                  //     ),
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        5.hGap,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                _phoneController.clear();
-                              },
-                              child: TextWidget(
-                                textContent: 'Change Number',
-                                tStyle: themeData
-                                    .extension<TextStyleThemeExtension>()!
-                                    .semiBold12!
-                                    .copyWith(
-                                        color: const Color(0xff8C5E26),
-                                        decoration: TextDecoration.underline,
-                                        decorationColor:
-                                            const Color(0xff8C5E26)),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const Align(
-                          alignment: Alignment.centerLeft,
-                          child: TextWidget(
-                            textContent: 'Email id',
-                            tStyle: TextStyle(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        10.hGap,
-                        ValueListenableBuilder<int>(
-                          valueListenable: effect1,
-                          builder:
-                              (BuildContext context, value, Widget? child) {
-                            return Container(
-                              margin: EdgeInsets.zero,
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              alignment: Alignment.topLeft,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: theme.disabledColor,
                                 ),
                                 // Vertical Divider
                                 Container(
@@ -647,7 +321,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 ),
                                 // Mobile Number TextField
                                 SizedBox(
-                                  width: 225.w,
+                                  width: 170.w,
                                   child: TextField(
                                     onChanged: (number) {
                                       // Validate phone number
@@ -688,30 +362,31 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           context: context,
                                           barrierDismissible: false,
                                           builder: (context) => Center(
-                                            child:
-                                                CircularProgressIndicator(),
+                                            child: CircularProgressIndicator(),
                                           ),
                                         );
                                       } else if (state
                                           is PhOtpSentSuccessState) {
                                         // OTP sent successfully, close the loading dialog
+
                                         Navigator.of(context,
                                                 rootNavigator: true)
                                             .pop(); // Close the loading dialog
                                         _showOtpDialog(
                                             context,
-                                            _phoneController
-                                                .text); // Show OTP verification dialog
+                                            _phoneController.text,
+                                            countryCode
+                                                .value); // Show OTP verification dialog
                                         print("OTP sent successfully.");
-                                      } else if (state
-                                          is PhOtpSentErrorState) {
+                                      } else if (state is PhOtpSentErrorState) {
                                         Navigator.of(context,
                                                 rootNavigator: true)
                                             .pop(); // Close the loading dialog
                                         _showOtpDialog(
                                             context,
-                                            _phoneController
-                                                .text); // Show OTP dialog for user input
+                                            _phoneController.text,
+                                            countryCode
+                                                .value); // Show OTP dialog for user input
                                         // Display error message
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
@@ -734,7 +409,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         BlocProvider.of<ProfileBloc>(context)
                                             .add(
                                           SendOtpEvent(
-                                            countryCode: '+91',
+                                            countryCode: countryCode.value,
                                             phoneNumber: phoneNumber,
                                           ),
                                         );
@@ -855,8 +530,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   .copyWith(
                                       color: const Color(0xff8C5E26),
                                       decoration: TextDecoration.underline,
-                                      decorationColor:
-                                          const Color(0xff8C5E26)),
+                                      decorationColor: const Color(0xff8C5E26)),
                             ),
                           ),
                         ],
@@ -871,8 +545,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       10.hGap,
                       ValueListenableBuilder<int>(
                         valueListenable: effect1,
-                        builder:
-                            (BuildContext context, value, Widget? child) {
+                        builder: (BuildContext context, value, Widget? child) {
                           return Container(
                             margin: EdgeInsets.zero,
                             padding: const EdgeInsets.symmetric(vertical: 5),
@@ -887,8 +560,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 SizedBox(
-                                  width:290.w
-                ,                                    child: TextField(
+                                  width: 290.w,
+                                  child: TextField(
                                     onChanged: (email) {
                                       // Validate email
                                       if (textFieldValidators
@@ -934,7 +607,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             );
                                           },
                                           child: Padding(
-                                            padding: const EdgeInsets.only(right: 8.0),
+                                            padding: const EdgeInsets.only(
+                                                right: 8.0),
                                             child: TextWidget(
                                               textContent: 'Verify',
                                               tStyle: themeData
@@ -971,7 +645,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               phoneNumber: _phoneController.text,
                               bio: _bioController.text,
                               address: _addressController.text,
-                              countryCode: '+91',
+                              countryCode: countryCode.value,
                               profilePicture: userImage ?? '',
                             );
 
@@ -999,11 +673,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               );
                             }
 
-                            Future.delayed(const Duration(milliseconds: 300),).then((onValue){
+                            Future.delayed(
+                              const Duration(milliseconds: 300),
+                            ).then((onValue) {
                               context.pop();
                               context.pop();
                             });
-
                           }
                         },
                         label: 'Update',
@@ -1066,45 +741,41 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
   }
 
-  void _showOtpDialog(BuildContext context, String phoneNumber) {
+  void _showOtpDialog(BuildContext context, String phoneNumber, String code) {
     ValueNotifier<int> remainingTimeNotifier = ValueNotifier<int>(30);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (BuildContext context) {
-          return Container(
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: Colors.white, // White background for the dialog
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16.0),
-                topRight: Radius.circular(16.0),
-              ),
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          decoration: const BoxDecoration(
+            color: Colors.white, // White background for the dialog
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16.0),
+              topRight: Radius.circular(16.0),
             ),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FocusScope(
-                    child: VerifyOtpWidget(
-                      phoneNumber: phoneNumber,
-                      countryCode: countryCode.value,
-                      remainingTime: remainingTimeNotifier,
-                    ),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FocusScope(
+                  child: VerifyOtpWidget(
+                    phoneNumber: phoneNumber,
+                    countryCode: code,
+                    remainingTime: remainingTimeNotifier,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        },
-      );
-    });
+          ),
+        );
+      },
+    );
   }
 }
-
 
 class CropAspectRatioPresetCustom implements CropAspectRatioPresetData {
   @override

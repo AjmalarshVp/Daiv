@@ -1,6 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -48,8 +47,8 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       },
                       shadow: true,
                       label: "Explore seva booking",
-                      width: 145.w,
-                      height: 35.h,
+                      width: 200.w,
+                      height: 40.h,
                       labelTStyle:
                           const TextStyle(color: Colors.white, fontSize: 12),
                     )
