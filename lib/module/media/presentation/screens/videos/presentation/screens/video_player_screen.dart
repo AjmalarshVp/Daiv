@@ -29,6 +29,7 @@ class VideoPlayerScreen extends StatefulWidget {
 class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late VideoBloc _bloc;
+  bool _isSharing = false;
   final ValueNotifier<bool> options = ValueNotifier<bool>(false);
   final ValueNotifier<bool> isHorizontal = ValueNotifier<bool>(false);
   final ValueNotifier<double> heightFoHor = ValueNotifier<double>(239.h);
@@ -381,9 +382,18 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                   ),
                                   10.wGap,
                                   CustomSvgIcons(
-                                    onTap: () {
-                                      Share.share('_');
+                                    onTap: () async {
+                                      if (!_isSharing) {
+                                        setState(() {
+                                          _isSharing = true;
+                                        });
+                                        await Share.share('_');
+                                        setState(() {
+                                          _isSharing = false;
+                                        });
+                                      }
                                     },
+
                                     color: const Color(0xff67687C),
                                     icon: SvgIcons.shareIcon,
                                   ),
