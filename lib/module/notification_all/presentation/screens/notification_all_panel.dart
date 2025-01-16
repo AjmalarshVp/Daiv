@@ -7,6 +7,7 @@ import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
+import '../widgets/coming_soon.dart';
 import '../widgets/notification_card.dart';
 
 class NotificationItem {
@@ -80,7 +81,7 @@ class _NotificationAllState extends State<NotificationAll> {
     ),
     NotificationItem(
       title: "Pujari Booked",
-      category: "Orders",
+      category: "All",
       timestamp: "9:45 AM  |  1 Oct 2024",
       buttonText: "View Details",
       description: "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is successfully placed and scheduled on 7th October, 05:00 AM",
@@ -101,7 +102,7 @@ class _NotificationAllState extends State<NotificationAll> {
     ),
     NotificationItem(
       title: "Pujari Out for Puja",
-      category: "Orders",
+      category: "All",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
           "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is Out for Puja.",
@@ -123,7 +124,7 @@ class _NotificationAllState extends State<NotificationAll> {
     ),
     NotificationItem(
       title: "Order Placed",
-      category: "Orders",
+      category: "All",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
           "Your order for Ganesh Puja Kit is successfully placed and arriving on or before 7th October ",
@@ -133,7 +134,7 @@ class _NotificationAllState extends State<NotificationAll> {
     ),
     NotificationItem(
       title: "Order Delivered",
-      category: "Orders",
+      category: "All",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
           "Your order for Ganesh Puja Kit is successfully delivered.",
@@ -163,7 +164,7 @@ class _NotificationAllState extends State<NotificationAll> {
     ),
     NotificationItem(
       title: "Seva Completed",
-      category: "Orders",
+      category: "All",
       timestamp: "12:30 PM, 13-Dec-2024",
       description:
           "Your Abhisekam Seva for today is completed at Meenashi Amman Temple, Coimbatore",
@@ -304,6 +305,8 @@ class _NotificationAllState extends State<NotificationAll> {
                 Expanded(
                   child: ListView(
                     children: [
+                      8.hGap,
+                      if (selectedType == 'Orders') const ComingSoon(),
                       if (newNotifications.isNotEmpty) ...[
                         Padding(
                           padding: const EdgeInsets.only(left: 8.0),
