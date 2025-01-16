@@ -8,6 +8,9 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
@@ -102,8 +105,34 @@ class HomeCategoryWidgets extends StatelessWidget {
                         ),
                       ),
                     ),
-                  );
-                },
+                    borderRadius: BorderRadius.all(Radius.circular(10))),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        image[index],
+                        width: 60,
+                        height: 51,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: SizedBox(
+                          height: 40,
+                          width: 80,
+                          child: Text(
+                            category[index],
+                            textAlign: TextAlign.start,
+                            style: theme
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(color: Colors.black),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
               ),
             );
           },

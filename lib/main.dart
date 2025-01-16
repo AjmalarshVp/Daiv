@@ -6,7 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
+import 'package:fvp/fvp.dart' as fvp;
 import 'firebase_options.dart';
 
 @pragma('vm:entry-point')
@@ -23,6 +23,7 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  fvp.registerWith();
   runApp(const MyApp());
 }
 

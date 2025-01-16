@@ -84,11 +84,9 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
     try {
       GetConfiguredTempleModel data = await repository.getConfiguredTemple();
-      if (data.frameDietyUrlMapList.isNotEmpty) {
-        emit(TempleGodState(
-            gods: data.frameDietyUrlMapList,
-            len: data.frameDietyUrlMapList.length));
-      }
+      emit(TempleGodState(
+          gods: data.frameDietyUrlMapList,
+          len: data.frameDietyUrlMapList.length));
     } catch (e) {
       //
     }

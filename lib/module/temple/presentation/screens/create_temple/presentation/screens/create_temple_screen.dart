@@ -55,6 +55,62 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     super.initState();
   }
 
+  void showError(BuildContext context, String message) {
+    showCustomBottomSheet(
+      context: context,
+      message: message,
+      isError: true,
+    );
+  }
+
+  void showSuccess(BuildContext context, String message) {
+    showCustomBottomSheet(
+      context: context,
+      message: message,
+      isError: false,
+    );
+  }
+
+
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required bool isError,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 70,
+        outerPadding: EdgeInsets.zero,
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.check_circle_outline_sharp,
+                  color: Colors.green,
+                ),
+                SizedBox(width: 4,),
+                Text(
+                  message,
+                  style: TextStyle(
+                    color: isError ? Colors.red : Colors.black,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    Future.delayed(Duration(seconds: 3), () {
+      Navigator.of(context).pop();  // Close the bottom sheet
+    });
+
+}
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -84,14 +140,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 if (state is DeityUploadState) {
                   context.pop();
                   if (state.uploaded) {
-                    CustomSnackBar(context: context, message: 'Error')
-                        .showError();
+                    showError(context, 'Error');
                   } else {
-                    CustomSnackBar(context: context, message: 'Done')
-                        .showSuccess();
+                    showSuccess(context, 'Uploaded Successfully');  // Success message
                   }
                   _bloc.add(GetAllDeity());
                 }
+
               },
               child: Column(
                 children: [
@@ -179,6 +234,92 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ],
                           ),
                         ),
+                      ),
+                      10.wGap,
+                      BlocBuilder<CreateTempleBloc, CreateTempleState>(
+                        buildWhen: (pre, cur) {
+                          return cur is GetUserDeityState;
+                        },
+                        builder: (context, state) {
+                          if (state is GetUserDeityState) {
+                            return SizedBox(
+                              height: 80.h,
+                              width: 280.w,
+                              child: ValueListenableBuilder(
+                                  valueListenable: selectedDev,
+                                  builder: (context, val, _) {
+                                    return ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: state.allDeity.length,
+                                      itemBuilder: (context, index) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            if (selectedIndex.contains(state
+                                                .allDeity[index].id
+                                                .toString())) {
+                                              selectedIndex.remove(state
+                                                  .allDeity[index].id
+                                                  .toString());
+                                            } else {
+                                              if (selectedIndex.length < 5) {
+                                                selectedIndex.add(state
+                                                    .allDeity[index].id
+                                                    .toString());
+                                              } else {
+                                                _showCustomBottomSheet(context);
+                                              }
+                                            }
+                                            selectedDev.value =
+                                                selectedIndex.length;
+                                          },
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsets.only(right: 10.w),
+                                            child: DecoratedBox(
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                gradient: selectedIndex
+                                                        .contains(state
+                                                            .allDeity[index].id
+                                                            .toString())
+                                                    ? theme
+                                                        .extension<
+                                                            CustomCardTheme>()!
+                                                        .outLineBorderGradient
+                                                    : theme
+                                                        .extension<
+                                                            CustomCardTheme>()!
+                                                        .outLineDisableBorderGradient,
+                                              ),
+                                              child: Container(
+                                                margin: const EdgeInsets.all(2),
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  color: Colors.white,
+                                                ),
+                                                width: 80.w,
+                                                height: 80.h,
+                                                child: Container(
+                                                  width: 60.w,
+                                                  height: 60.h,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  }),
+                            );
+                          } else {
+                            return const SizedBox.shrink();
+                          }
+                        },
                       )
                     ],
                   ),
@@ -187,11 +328,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     listener: (context, state) {
                       if (state is TempleConfigured) {
                         if (state.isConfigured) {
-                          CustomSnackBar(context: context, message: 'Done')
-                              .showSuccess();
+                          showSuccess(context, 'Uploaded Successfully');
                         } else {
-                          CustomSnackBar(context: context, message: 'Error')
-                              .showSuccess();
+                          showError(context, 'Error');
                         }
                       }
                     },
@@ -313,7 +452,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ),
                           );
                         } else {
-                          return const SizedBox.shrink();
+                          return const Padding(
+                            padding: EdgeInsets.all(10.0),
+                            child: SizedBox(
+                              child: Text('No results found'),
+                            ),
+                          );
                         }
                       } else {
                         return const SizedBox.shrink();
@@ -367,7 +511,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomSvgIcons(
-                icon: SvgIcons.galleryIcon,
+                icon: SvgIcons.closeCircleIcon,
+                color: Colors.red,
               ),
               10.wGap,
               TextWidget(
@@ -408,10 +553,11 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       textContent: 'Enter deity name',
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
-                          .semiBold16!
+                          .bold16!
                           .copyWith(
                             color: Colors.black,
                           ),
+                      tAlign: TextAlign.center,
                     ),
                     CustomSvgIcons(
                       height: 15.h,
@@ -424,19 +570,26 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 ),
                 20.hGap,
                 Container(
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.black),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   height: 45.h,
-                  child: TextField(
-                    controller: _nameController,
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      errorBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: TextField(
+                      controller: _nameController,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        isDense: true,
+                      ),
+                      textAlign: TextAlign.start,
+                      textAlignVertical: TextAlignVertical.center,
                     ),
                   ),
                 ),
@@ -444,18 +597,27 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CommonElevatedButton(
-                      isDisable: true,
-                      isBorderEnable: true,
-                      bgColor: Colors.white,
-                      width: 163.w,
-                      label: 'Cancel',
-                      labelTStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .semiBold16!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
+                    GestureDetector(
+                      onTap: (){
+                        context.pop();
+                      },
+                      child: CommonElevatedButton(
+
+
+                        isDisable: true,
+                        isBorderEnable: true,
+                        bgColor: Colors.white,
+                        width: 163.w,
+                        label: 'Cancel',
+                        textColor: Colors.black,
+                        labelTStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .semiBold16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+
+                      ),
                     ),
                     CommonElevatedButton(
                       onPressed: () {

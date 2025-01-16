@@ -70,7 +70,11 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
             valueListenable: isInitialised,
             builder: (context, value, _) {
               if (value) {
-                return VideoPlayer(controller);
+                return Center(
+                  child: AspectRatio(
+                      aspectRatio: controller.value.aspectRatio,
+                      child: VideoPlayer(controller)),
+                );
               } else {
                 return const SizedBox();
               }
@@ -176,7 +180,10 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                           children: [
                             if (isLiked) CustomSvgIcons(icon: SvgIcons.heart),
                             if (!isLiked)
-                              CustomSvgIcons(icon: SvgIcons.filledFav),
+                              const Icon(
+                                Icons.favorite,
+                                color: Colors.red,
+                              ),
                             SizedBox(height: 4),
                             Text(
                               isLiked ? '0' : '1',

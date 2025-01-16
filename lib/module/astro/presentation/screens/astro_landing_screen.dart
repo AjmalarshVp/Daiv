@@ -1,5 +1,9 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -53,6 +57,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   bool isRashiSelected = false;
   RashiModel? currSelectedRashi;
   late String zodiac;
+  late AstroBloc _bloc;
 
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
@@ -64,11 +69,16 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     DateTime(2024, 12, 28),
   };
 
+  String userName = '';
+  String profileImage = '';
+
   @override
   void initState() {
     super.initState();
 
     _tabController = TabController(length: tabs.length, vsync: this);
+    _bloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
+      ..add(FetchAstroPanchangEvent(selectedDate));
   }
 
   @override
@@ -86,39 +96,96 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     final size = MediaQuery.sizeOf(context);
 
     return MultiBlocProvider(
-        providers: [
-          BlocProvider<AstroBloc>(
-            create: (_) => AstroBloc(
-                astroRepository: AstroRepositoryImpl(NetworkService())),
+      providers: [
+        BlocProvider<AstroBloc>(
+          create: (_) => _bloc,
+        ),
+        BlocProvider<ProfileBloc>(
+          create: (_) => ProfileBloc(
+            profileRepository: ProfileRepository(),
+          )..add(FetchUserProfileEvent()),
+        ),
+      ],
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<ProfileBloc, ProfileState>(
+            listener: (context, state) {
+              if (state is UserProfileFetchedState) {
+                userName = state.userProfile.fullName ?? '';
+                profileImage = state.userProfile.profilePicturePath ?? '';
+                print('profile picture path $profileImage');
+              }
+            },
           ),
         ],
         child: BlocBuilder<AstroBloc, AstroState>(builder: (context, state) {
           print("Current state: $state");
-
           if (state is AstroPanchangLoadingState) {
             print("AstroPanchangLoadingState triggered");
             return CustomScaffold(
               appBar: CustomAppBar(
-                title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+                title: userName,
+                // title: BlocBuilder<ProfileBloc, ProfileState>(
+                //   builder: (context, state) {
+                //     if (state is UserProfileFetchedState) {
+                //       return Text(
+                //         "Hi, ${state.userProfile.fullName ?? ''}",
+                //         style: Theme.of(context)
+                //             .extension<TextStyleThemeExtension>()
+                //             ?.medium16!
+                //             .copyWith(
+                //           color: Colors.black,
+                //         ),
+                //       );
+                //     }
+                //     return Text(
+                //       "Hi, ",
+                //       style: Theme.of(context)
+                //           .extension<TextStyleThemeExtension>()
+                //           ?.medium16!
+                //           .copyWith(
+                //         color: Colors.black,
+                //       ),
+                //     );
+                //   },
+                // ),
                 leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage);
                   },
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: UserDetails.instance?.image != null
-                            ? NetworkImage(
-                                '${UserDetails.instance?.image}',
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            10.wGap,
+                            if (state.userProfile.profilePicturePath != null)
+                              CircleAvatar(
+                                radius: 23,
+                                backgroundImage: NetworkImage(
+                                    state.userProfile.profilePicturePath),
                               )
-                            : const AssetImage(AssetsPath.daivLogo),
-                      ),
-                    ),
+                            else
+                              const CircleAvatar(
+                                radius: 23,
+                                backgroundImage:
+                                    AssetImage(AssetsPath.daivLogo),
+                              ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
+                          const CircleAvatar(
+                            radius: 23,
+                            backgroundImage: AssetImage(AssetsPath.daivLogo),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 searchIcon: true,
@@ -149,26 +216,67 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           }
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Hi, ${UserDetails.instance?.name ?? ''}',
+              title: '',
+              titleWidget: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is UserProfileFetchedState) {
+                    return Text(
+                      "Hi, ${state.userProfile.fullName ?? ''}",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium16!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
+                    );
+                  }
+                  return Text(
+                    "Hi, ",
+                    style: Theme.of(context)
+                        .extension<TextStyleThemeExtension>()
+                        ?.medium16!
+                        .copyWith(
+                          color: Colors.black,
+                        ),
+                  );
+                },
+              ),
               leadingWidget: GestureDetector(
                 onTap: () {
                   context.push(Routes.profileLandingPage);
                 },
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: UserDetails.instance?.image != null
-                          ? NetworkImage(
-                              '${UserDetails.instance?.image}',
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    if (state is UserProfileFetchedState) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
+                          if (state.userProfile.profilePicturePath != null)
+                            CircleAvatar(
+                              radius: 23,
+                              backgroundImage: NetworkImage(
+                                  state.userProfile.profilePicturePath),
                             )
-                          : const AssetImage(AssetsPath.daivLogo),
-                    ),
-                  ),
+                          else
+                            const CircleAvatar(
+                              radius: 23,
+                              backgroundImage: AssetImage(AssetsPath.daivLogo),
+                            ),
+                        ],
+                      );
+                    }
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        10.wGap,
+                        const CircleAvatar(
+                          radius: 23,
+                          backgroundImage: AssetImage(AssetsPath.daivLogo),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
               action: [
@@ -891,185 +999,209 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                                 ),
                                               ],
                                             ),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      'Panchang',
-                                                      style: style.bold16,
-                                                    ),
-                                                    const Icon(
-                                                        CupertinoIcons.forward),
-                                                  ],
-                                                ),
-                                                10.hGap,
-                                                PanchangText(
-                                                  textExtractor: (panchang) =>
-                                                      "${panchang.date}",
-                                                  style: style.bold14,
-                                                  defaultMessage: "",
-                                                ),
-                                                5.hGap,
-                                                PanchangText(
-                                                  textExtractor: (panchang) =>
-                                                      "${panchang.paksha}",
-                                                  style:
-                                                      style.regular14?.copyWith(
-                                                    color: theme.primaryColor,
-                                                  ),
-                                                  defaultMessage: "",
-                                                ),
-                                                10.hGap,
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      child: Container(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(10),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(14),
-                                                          color: Colors.white,
-                                                          border: Border.all(
-                                                            color: theme
-                                                                .disabledColor
-                                                                .withOpacity(
-                                                                    0.3),
+                                            child: BlocBuilder<AstroBloc,
+                                                AstroState>(
+                                              buildWhen: (pre, cur) {
+                                                return (cur
+                                                    is AstroPanchangLoadedState);
+                                              },
+                                              builder: (context, state) {
+                                                if (state
+                                                    is AstroPanchangLoadedState) {
+                                                  return Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            'Panchang',
+                                                            style: style.bold16,
                                                           ),
-                                                          gradient:
-                                                              LinearGradient(
-                                                            begin: Alignment
-                                                                .centerLeft,
-                                                            end: Alignment
-                                                                .center,
-                                                            colors: [
-                                                              const Color(
-                                                                      0xFF63FF14)
-                                                                  .withOpacity(
-                                                                      0.1),
-                                                              Colors.white
-                                                                  .withOpacity(
-                                                                      0.3),
-                                                            ],
-                                                          ),
+                                                          const Icon(
+                                                              CupertinoIcons
+                                                                  .forward),
+                                                        ],
+                                                      ),
+                                                      10.hGap,
+                                                      PanchangText(
+                                                        textExtractor:
+                                                            (panchang) => state
+                                                                .panchang.date,
+                                                        style: style.bold14,
+                                                        defaultMessage: "",
+                                                      ),
+                                                      5.hGap,
+                                                      PanchangText(
+                                                        textExtractor:
+                                                            (panchang) => state
+                                                                .panchang
+                                                                .paksha,
+                                                        style: style.regular14
+                                                            ?.copyWith(
+                                                          color: theme
+                                                              .primaryColor,
                                                         ),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              'Shubh Muhurat',
-                                                              style: style
-                                                                  .bold14
-                                                                  ?.copyWith(
-                                                                color: const Color(
-                                                                    0xFF63FF14),
+                                                        defaultMessage: "",
+                                                      ),
+                                                      10.hGap,
+                                                      Row(
+                                                        children: [
+                                                          Expanded(
+                                                            child: Container(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(10),
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            14),
+                                                                color: Colors
+                                                                    .white,
+                                                                border:
+                                                                    Border.all(
+                                                                  color: theme
+                                                                      .disabledColor
+                                                                      .withOpacity(
+                                                                          0.3),
+                                                                ),
+                                                                gradient:
+                                                                    LinearGradient(
+                                                                  begin: Alignment
+                                                                      .centerLeft,
+                                                                  end: Alignment
+                                                                      .center,
+                                                                  colors: [
+                                                                    const Color(
+                                                                            0xFF63FF14)
+                                                                        .withOpacity(
+                                                                            0.1),
+                                                                    Colors.white
+                                                                        .withOpacity(
+                                                                            0.3),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  Text(
+                                                                    'Shubh Muhurat',
+                                                                    style: style
+                                                                        .bold14
+                                                                        ?.copyWith(
+                                                                      color: const Color(
+                                                                          0xFF63FF14),
+                                                                    ),
+                                                                  ),
+                                                                  7.hGap,
+                                                                  PanchangText(
+                                                                    textExtractor:
+                                                                        (panchang) {
+                                                                      final start =
+                                                                          panchang.amritKaal?.start ??
+                                                                              "";
+                                                                      final end =
+                                                                          panchang.amritKaal?.end ??
+                                                                              "";
+                                                                      return (start.isNotEmpty &&
+                                                                              end.isNotEmpty)
+                                                                          ? "$start $end"
+                                                                          : start.isNotEmpty
+                                                                              ? start
+                                                                              : end;
+                                                                    },
+                                                                    style: style
+                                                                        .regular14lightGrey,
+                                                                    defaultMessage:
+                                                                        "",
+                                                                  ),
+                                                                ],
                                                               ),
                                                             ),
-                                                            7.hGap,
-                                                            PanchangText(
-                                                              textExtractor:
-                                                                  (panchang) {
-                                                                final start = panchang
-                                                                        .amritKaal
-                                                                        ?.start ??
-                                                                    "";
-                                                                final end = panchang
-                                                                        .amritKaal
-                                                                        ?.end ??
-                                                                    "";
-                                                                return (start
-                                                                            .isNotEmpty &&
-                                                                        end.isNotEmpty)
-                                                                    ? "$start $end"
-                                                                    : start.isNotEmpty
-                                                                        ? start
-                                                                        : end;
-                                                              },
-                                                              style: style
-                                                                  .regular14lightGrey,
-                                                              defaultMessage:
-                                                                  "",
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    10.wGap,
-                                                    Expanded(
-                                                      child: Container(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(10),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(14),
-                                                          color: Colors.white,
-                                                          border: Border.all(
-                                                            color: theme
-                                                                .disabledColor
-                                                                .withOpacity(
-                                                                    0.3),
                                                           ),
-                                                          gradient:
-                                                              LinearGradient(
-                                                            begin: Alignment
-                                                                .centerLeft,
-                                                            end: Alignment
-                                                                .center,
-                                                            colors: [
-                                                              Colors.red
-                                                                  .withOpacity(
-                                                                      0.1),
-                                                              Colors.white
-                                                                  .withOpacity(
-                                                                      0.3),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              'Rahu Kaal',
-                                                              style: style
-                                                                  .bold14
-                                                                  ?.copyWith(
-                                                                color:
-                                                                    Colors.red,
+                                                          10.wGap,
+                                                          Expanded(
+                                                            child: Container(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(10),
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            14),
+                                                                color: Colors
+                                                                    .white,
+                                                                border:
+                                                                    Border.all(
+                                                                  color: theme
+                                                                      .disabledColor
+                                                                      .withOpacity(
+                                                                          0.3),
+                                                                ),
+                                                                gradient:
+                                                                    LinearGradient(
+                                                                  begin: Alignment
+                                                                      .centerLeft,
+                                                                  end: Alignment
+                                                                      .center,
+                                                                  colors: [
+                                                                    Colors.red
+                                                                        .withOpacity(
+                                                                            0.1),
+                                                                    Colors.white
+                                                                        .withOpacity(
+                                                                            0.3),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  Text(
+                                                                    'Rahu Kaal',
+                                                                    style: style
+                                                                        .bold14
+                                                                        ?.copyWith(
+                                                                      color: Colors
+                                                                          .red,
+                                                                    ),
+                                                                  ),
+                                                                  7.hGap,
+                                                                  PanchangText(
+                                                                    textExtractor:
+                                                                        (panchang) =>
+                                                                            "${panchang.rahuKaal}",
+                                                                    style: style
+                                                                        .regular14lightGrey,
+                                                                    defaultMessage:
+                                                                        "",
+                                                                  ),
+                                                                ],
                                                               ),
                                                             ),
-                                                            7.hGap,
-                                                            PanchangText(
-                                                              textExtractor:
-                                                                  (panchang) =>
-                                                                      "${panchang.rahuKaal}",
-                                                              style: style
-                                                                  .regular14lightGrey,
-                                                              defaultMessage:
-                                                                  "",
-                                                            ),
-                                                          ],
-                                                        ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
+                                                    ],
+                                                  );
+                                                } else {
+                                                  return const SizedBox
+                                                      .shrink();
+                                                }
+                                              },
                                             ),
                                           ),
                                           15.hGap,
@@ -1965,160 +2097,198 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                           ),
                                         ],
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                'Panchang',
-                                                style: style.bold16,
-                                              ),
-                                              const Icon(
-                                                  CupertinoIcons.forward),
-                                            ],
-                                          ),
-                                          10.hGap,
-                                          PanchangText(
-                                            textExtractor: (panchang) =>
-                                                "${panchang.date}",
-                                            style: style.bold14,
-                                            defaultMessage: "",
-                                          ),
-                                          5.hGap,
-                                          PanchangText(
-                                            textExtractor: (panchang) =>
-                                                "${panchang.paksha}",
-                                            style: style.regular14?.copyWith(
-                                              color: theme.primaryColor,
-                                            ),
-                                            defaultMessage: "",
-                                          ),
-                                          10.hGap,
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.all(10),
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
-                                                    color: Colors.white,
-                                                    border: Border.all(
-                                                      color: theme.disabledColor
-                                                          .withOpacity(0.3),
+                                      child: BlocBuilder<AstroBloc, AstroState>(
+                                        buildWhen: (pre, cur) {
+                                          return (cur
+                                              is AstroPanchangLoadedState);
+                                        },
+                                        builder: (context, state) {
+                                          if (state
+                                              is AstroPanchangLoadedState) {
+                                            return Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      'Panchang',
+                                                      style: style.bold16,
                                                     ),
-                                                    gradient: LinearGradient(
-                                                      begin:
-                                                          Alignment.centerLeft,
-                                                      end: Alignment.center,
-                                                      colors: [
-                                                        const Color(0xFF63FF14)
-                                                            .withOpacity(0.1),
-                                                        Colors.white
-                                                            .withOpacity(0.3),
-                                                      ],
-                                                    ),
+                                                    const Icon(
+                                                        CupertinoIcons.forward),
+                                                  ],
+                                                ),
+                                                10.hGap,
+                                                PanchangText(
+                                                  textExtractor: (panchang) =>
+                                                      state.panchang.date,
+                                                  style: style.bold14,
+                                                  defaultMessage: "",
+                                                ),
+                                                5.hGap,
+                                                PanchangText(
+                                                  textExtractor: (panchang) =>
+                                                      state.panchang.paksha,
+                                                  style:
+                                                      style.regular14?.copyWith(
+                                                    color: theme.primaryColor,
                                                   ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Shubh Muhurat',
-                                                        style: style.bold14
-                                                            ?.copyWith(
-                                                          color: const Color(
-                                                              0xFF63FF14),
+                                                  defaultMessage: "",
+                                                ),
+                                                10.hGap,
+                                                Row(
+                                                  children: [
+                                                    Expanded(
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(10),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(14),
+                                                          color: Colors.white,
+                                                          border: Border.all(
+                                                            color: theme
+                                                                .disabledColor
+                                                                .withOpacity(
+                                                                    0.3),
+                                                          ),
+                                                          gradient:
+                                                              LinearGradient(
+                                                            begin: Alignment
+                                                                .centerLeft,
+                                                            end: Alignment
+                                                                .center,
+                                                            colors: [
+                                                              const Color(
+                                                                      0xFF63FF14)
+                                                                  .withOpacity(
+                                                                      0.1),
+                                                              Colors.white
+                                                                  .withOpacity(
+                                                                      0.3),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              'Shubh Muhurat',
+                                                              style: style
+                                                                  .bold14
+                                                                  ?.copyWith(
+                                                                color: const Color(
+                                                                    0xFF63FF14),
+                                                              ),
+                                                            ),
+                                                            7.hGap,
+                                                            PanchangText(
+                                                              textExtractor:
+                                                                  (panchang) {
+                                                                final start = panchang
+                                                                        .amritKaal
+                                                                        ?.start ??
+                                                                    "";
+                                                                final end = panchang
+                                                                        .amritKaal
+                                                                        ?.end ??
+                                                                    "";
+                                                                return (start
+                                                                            .isNotEmpty &&
+                                                                        end.isNotEmpty)
+                                                                    ? "$start $end"
+                                                                    : start.isNotEmpty
+                                                                        ? start
+                                                                        : end;
+                                                              },
+                                                              style: style
+                                                                  .regular14lightGrey,
+                                                              defaultMessage:
+                                                                  "",
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      7.hGap,
-                                                      PanchangText(
-                                                        textExtractor:
-                                                            (panchang) {
-                                                          final start = panchang
-                                                                  .amritKaal
-                                                                  ?.start ??
-                                                              "";
-                                                          final end = panchang
-                                                                  .amritKaal
-                                                                  ?.end ??
-                                                              "";
-                                                          return (start
-                                                                      .isNotEmpty &&
-                                                                  end.isNotEmpty)
-                                                              ? "$start $end"
-                                                              : start.isNotEmpty
-                                                                  ? start
-                                                                  : end;
-                                                        },
-                                                        style: style
-                                                            .regular14lightGrey,
-                                                        defaultMessage: "",
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                              10.wGap,
-                                              Expanded(
-                                                child: Container(
-                                                  padding:
-                                                      const EdgeInsets.all(10),
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            14),
-                                                    color: Colors.white,
-                                                    border: Border.all(
-                                                      color: theme.disabledColor
-                                                          .withOpacity(0.3),
                                                     ),
-                                                    gradient: LinearGradient(
-                                                      begin:
-                                                          Alignment.centerLeft,
-                                                      end: Alignment.center,
-                                                      colors: [
-                                                        Colors.red
-                                                            .withOpacity(0.1),
-                                                        Colors.white
-                                                            .withOpacity(0.3),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Rahu Kaal',
-                                                        style: style.bold14
-                                                            ?.copyWith(
-                                                          color: Colors.red,
+                                                    10.wGap,
+                                                    Expanded(
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(10),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(14),
+                                                          color: Colors.white,
+                                                          border: Border.all(
+                                                            color: theme
+                                                                .disabledColor
+                                                                .withOpacity(
+                                                                    0.3),
+                                                          ),
+                                                          gradient:
+                                                              LinearGradient(
+                                                            begin: Alignment
+                                                                .centerLeft,
+                                                            end: Alignment
+                                                                .center,
+                                                            colors: [
+                                                              Colors.red
+                                                                  .withOpacity(
+                                                                      0.1),
+                                                              Colors.white
+                                                                  .withOpacity(
+                                                                      0.3),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              'Rahu Kaal',
+                                                              style: style
+                                                                  .bold14
+                                                                  ?.copyWith(
+                                                                color:
+                                                                    Colors.red,
+                                                              ),
+                                                            ),
+                                                            7.hGap,
+                                                            PanchangText(
+                                                              textExtractor:
+                                                                  (panchang) =>
+                                                                      "${panchang.rahuKaal}",
+                                                              style: style
+                                                                  .regular14lightGrey,
+                                                              defaultMessage:
+                                                                  "",
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      7.hGap,
-                                                      PanchangText(
-                                                        textExtractor: (panchang) =>
-                                                            "${panchang.rahuKaal}",
-                                                        style: style
-                                                            .regular14lightGrey,
-                                                        defaultMessage: "",
-                                                      ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
+                                              ],
+                                            );
+                                          } else {
+                                            return const SizedBox.shrink();
+                                          }
+                                        },
                                       ),
                                     ),
                                     10.hGap,
@@ -2308,7 +2478,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
             // return Center(child: Text("unkonw", style: TextStyle(color: Colors.white, fontSize: 20),)) ;
 
-            ));
+            ),
+      ),
+    );
   }
 }
 

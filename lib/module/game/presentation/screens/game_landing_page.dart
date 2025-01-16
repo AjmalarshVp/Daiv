@@ -11,7 +11,6 @@ import 'package:daiv/module/game/presentation/widgets/card_gradient_border.dart'
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -303,28 +302,37 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                     ),
                                   ),
                                   10.hGap,
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: CommonElevatedButton(
-                                      onPressed: () async {
-                                        controller.add(randomIndex);
-                                        _bloc.add(PostLuckPoints(
-                                            id: state.data.tryLocks[randomIndex]
-                                                .id));
-                                        Future.delayed(
-                                            const Duration(seconds: 5), () {
-                                          earnedMudras.value = state
-                                              .data.tryLocks[randomIndex].coins
-                                              .toString();
-                                        });
-                                        // animateRotation(
-                                        //     rotations, const Duration(seconds: 1), 55, 3);
-                                      },
-                                      width: 163.w,
-                                      label: "Spin Now",
-                                      isDisable: state.data.played,
-                                    ),
-                                  ),
+                                  ValueListenableBuilder(
+                                      valueListenable: earnedMudras,
+                                      builder: (context, val, _) {
+                                        return Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: CommonElevatedButton(
+                                            onPressed: () async {
+                                              controller.add(randomIndex);
+                                              _bloc.add(PostLuckPoints(
+                                                  id: state
+                                                      .data
+                                                      .tryLocks[randomIndex]
+                                                      .id));
+                                              Future.delayed(
+                                                  const Duration(seconds: 5),
+                                                  () {
+                                                earnedMudras.value = state.data
+                                                    .tryLocks[randomIndex].coins
+                                                    .toString();
+                                              });
+                                              // animateRotation(
+                                              //     rotations, const Duration(seconds: 1), 55, 3);
+                                            },
+                                            width: 163.w,
+                                            label: "Spin Now",
+                                            isDisable: val.isEmpty
+                                                ? state.data.played
+                                                : true,
+                                          ),
+                                        );
+                                      }),
                                 ],
                               );
                             } else {

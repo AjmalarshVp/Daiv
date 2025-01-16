@@ -23,8 +23,9 @@ class SpinnerBloc extends Bloc<SpinnerEvent, SpinnerState> {
 
   _getBhagyaEvent(GetBhagyaEvent event, emit) async {
     data.clear();
-    data.addAll(await repo.getYourBhagya());
-    emit(ShowBhagyaState(data: data));
+    BhagyaChakraModel res = await repo.getYourBhagya();
+    data.addAll(res.bhagyaChakraResponses);
+    emit(ShowBhagyaState(data: data, played: res.played));
   }
 
   _postBhagyaPoints(PostBhagyaPoints event, emit) async {

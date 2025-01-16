@@ -17,6 +17,7 @@ class AudioPlayerService {
   AudioPlayerService._internal();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
+  bool isRepeat = false;
   late AudioArguments queue;
   late Song currentSong;
   int songIndex = 0;
@@ -37,9 +38,23 @@ class AudioPlayerService {
       debugPrint('${queue.songsUrl[allSong.index]}Error playing audio: $e');
     }
     _audioPlayer.playerStateStream.listen((playerState) {
-      if (playerState.processingState == ProcessingState.completed) {
-        allSong.onEnd?.call();
-        nextSong();
+      if (playerState.processingState == ProcessingState.completed &&
+          playerState.processingState != ProcessingState.loading &&
+          playerState.processingState != ProcessingState.ready) {
+        allSong.onDone?.call();
+        if (isRepeat) {
+          allSong.onEnd?.call(queue.index);
+
+          playAudio(queue);
+        } else {
+          if (songIndex < queue.songsUrl.length - 1) {
+            allSong.onEnd?.call(songIndex + 1);
+
+            playAudio(
+              AudioArguments(songsUrl: queue.songsUrl, index: songIndex + 1),
+            );
+          }
+        }
       }
     });
   }
@@ -68,6 +83,26 @@ class AudioPlayerService {
     await _audioPlayer.stop();
   }
 
+  // Shuffle the audio
+  Future<void> shuffleAudio() async {
+    queue.songsUrl.shuffle();
+  }
+
+  // Mute the audio
+  Future<void> muteAudio() async {
+    await _audioPlayer.setVolume(0.0);
+  }
+
+  // Mute the audio
+  Future<void> unMuteAudio() async {
+    await _audioPlayer.setVolume(1.0);
+  }
+
+  // repeat the audio
+  Future<void> repeatAudio(bool makeRepeat) async {
+    isRepeat = makeRepeat;
+  }
+
   // Seek to a specific position in the audio
   Future<void> seekTo(Duration position) async {
     await _audioPlayer.seek(position);
@@ -78,9 +113,12 @@ class AudioPlayerService {
 
     if (songIndex < queue.songsUrl.length - 1) {
       songIndex++;
-
+      print('|-------------------------------------------------------|');
+      print(
+          '|-------------      min      $songIndex           ------------------|');
+      print('|-------------------------------------------------------|');
       playAudio(
-        queue,
+        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
       );
       intStreamController.value = songIndex;
     }
@@ -93,7 +131,7 @@ class AudioPlayerService {
       songIndex--;
 
       playAudio(
-        queue,
+        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
       );
       intStreamController.value = songIndex;
     }
@@ -136,6 +174,12 @@ class AudioPlayerService {
 class AudioArguments {
   final List<String> songsUrl;
   final int index;
-  final VoidCallback? onEnd;
-  AudioArguments({required this.songsUrl, this.index = 0, this.onEnd});
+  final Function(int index)? onEnd;
+  final Function()? onDone;
+  AudioArguments({
+    required this.songsUrl,
+    this.index = 0,
+    this.onEnd,
+    this.onDone,
+  });
 }

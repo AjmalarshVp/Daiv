@@ -35,3 +35,5 @@ final class GetUserProfileEvent extends ProfileEvent{}
 final class GetFollowersAndFollowingEvent extends ProfileEvent{}
 
 final class GetAllGeneralUsersEvent extends ProfileEvent{}
+
+final class GetAllMudrasHistoryEvent extends ProfileEvent{}

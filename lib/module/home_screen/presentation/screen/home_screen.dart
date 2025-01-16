@@ -11,6 +11,7 @@ import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../store/cart/presentation/bloc/cart_bloc.dart';
 import '../widgets/home_category_widgets.dart';
 import '../widgets/product_view.dart';
 
@@ -94,8 +96,8 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context, state) {
           return CustomScaffold(
               appBar: CustomAppBar(
-                leadingExpand: true,
                 backGroundColor: Colors.white,
+                leadingWidth: 190.w,
                 leadingWidget: GestureDetector(
                   onTap: () {
                     context.push(Routes.profileLandingPage).then((v) {
@@ -116,14 +118,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           backgroundImage: AssetImage(AssetsPath.daivLogo),
                         ),
                       10.wGap,
-                      Text(
-                        "Hi, ${UserDetails.instance?.name ?? ''}",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
+                      SizedBox(
+                        width: 120.w,
+                        child: Text(
+                          "Hi, ${(UserDetails.instance?.name ?? '').split(' ').first}",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(
+                                  color: Colors.black,
+                                  overflow: TextOverflow.ellipsis),
+                        ),
                       ),
                     ],
                   ),
@@ -145,20 +150,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        const SizedBox(
-                          height: 85,
-                        ),
-                        GestureDetector(
-                            onTap: () {},
-                            child: const HomeScreenBannerWidget()),
-                        HomeCategoryWidgets(),
-                        const SpinnerWidget(),
-                        const HomeProductView(),
-                        const DivineWidget(),
-                        const CreateTempleWidget()
-                      ],
+                    child: BlocProvider(
+                      create: (BuildContext context) =>
+                          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                      child: BlocBuilder<CartBloc, CartState>(
+                        builder: (context, state) {
+                          return Column(
+                            children: [
+                              const SizedBox(
+                                height: 85,
+                              ),
+                              GestureDetector(
+                                  onTap: () {},
+                                  child: const HomeScreenBannerWidget()),
+                              HomeCategoryWidgets(),
+                              const SpinnerWidget(),
+                              const HomeProductView(),
+                              const DivineWidget(),
+                              const CreateTempleWidget()
+                            ],
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ],

@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+
 class TextFieldValidators {
   TextFieldValidators({required this.context});
 
@@ -12,6 +13,14 @@ class TextFieldValidators {
     }
     return null;
   }
+
+  String? validateBio(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppLocalizations.of(context)!.enterValidBio;
+    }
+    return null;
+  }
+
 
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
@@ -43,4 +52,8 @@ class TextFieldValidators {
     }
     return null;
   }
+}
+
+extension on AppLocalizations {
+  String? get enterValidBio => 'Please enter valid bio';
 }

@@ -19,6 +19,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<FetchUserProfileEvent>(_fetchUserProfileEvent);
     on<GetFollowersAndFollowingEvent>(_getFollowersAndFollowingEvent);
     on<GetAllGeneralUsersEvent>(_getAllGeneralUsersEvent);
+    on<GetAllMudrasHistoryEvent>(_getAllMudrasHistoryEvent);
   }
 
   Future<void> _onProfileEvent(
@@ -57,6 +58,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(UserProfilePostLoading());
       try {
         await profileRepository.updateUserProfile(event.profile);
+        final res = await profileRepository.fetchUserProfile();
+        UserDetails.setUserDetails(
+          name: res.fullName ?? '',
+          email: res.email ?? '',
+          phoneNumber: res.phoneNumber ?? '',
+          currLanguage: '',
+        );
         emit(UserProfilePostSuccess("Profile updated successfully!"));
       } catch (e) {
         emit(UserProfilePostError("Failed to update profile: $e"));
@@ -120,6 +128,18 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     try {
       final res = await profileRepository.getAllGeneralUsers();
       return emit(AllGeneralUsersFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getAllMudrasHistoryEvent(
+    GetAllMudrasHistoryEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllMudrasHistory();
+      return emit(MudrasHistoryFetchedState(res));
     } catch (e) {
       return;
     }

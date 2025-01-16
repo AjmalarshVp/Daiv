@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../utils/constants/routes_name.dart';
+import 'package:share_plus/share_plus.dart';
+
 
 class AboutBookScreen extends StatefulWidget {
   const AboutBookScreen({required this.book, super.key});
@@ -23,6 +25,23 @@ class AboutBookScreen extends StatefulWidget {
 
 class _BookreadState extends State<AboutBookScreen> {
   bool hasStartedReading = false;
+  bool _isSharing = false;
+
+  void _shareContent() async {
+    if (_isSharing) return;
+    setState(() {
+      _isSharing = true;
+    });
+
+    try {
+      await Share.share('widget.book.bookName');
+    } finally {
+      setState(() {
+        _isSharing = false;
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +56,7 @@ class _BookreadState extends State<AboutBookScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: () {},
+                onTap: _shareContent,
                 child: Align(
                   alignment: Alignment.bottomRight,
                   child: CustomSvgIcons(

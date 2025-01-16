@@ -8,6 +8,7 @@ class Routes {
   static const homeScreen = '/homeScreen';
   static const mainTab = '/mainTab';
   static const splashLanguageScreen = '/splashLanguageScreen';
+  static const languageSelectionScreen = '/languageSelectionScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
@@ -125,4 +126,5 @@ class Routes {
   static const allExploreTempleScreen = '/allExploreTempleScreen';
   static const singleExploreTempleScreen = '/singleExploreTempleScreen';
   static const selectDeityScreen = '/selectDeityScreen';
+  static const exploreTempleDietyStateScreen = '/exploreTempleDietyStateScreen';
 }

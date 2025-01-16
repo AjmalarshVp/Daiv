@@ -15,6 +15,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/domain/profile_repository_impl.dart';
@@ -36,6 +37,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     ..add(GetMyReels(isMyProfile: true));
   late final ProfileBloc editProfileBloc;
   UserProfileModel? profileData;
+  bool canShare = true;
 
   @override
   void initState() {
@@ -71,16 +73,17 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
         searchIcon: true,
         notificationIcon: true,
         addNewAction: [
-          10.wGap,
-          CustomSvgIcons(
-            onTap: () {
-              HamburgerMenu.show(context);
-            },
-            icon: SvgIcons.drawerIcon,
-            height: 35,
-            width: 35,
-          ),
+            15.wGap,
+            CustomSvgIcons(
+              onTap: () {
+                HamburgerMenu.show(context);
+              },
+              icon: SvgIcons.drawerIcon,
+              height: 35,
+              width: 35,
+            ),
         ],
+
       ),
       body: BlocProvider(
         create: (_) => editProfileBloc,
@@ -165,8 +168,20 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                               ),
                               10.wGap,
                               GestureDetector(
-                                onTap: () {
-                                  // context.push(Routes.editProfileScreen);
+                                onTap: () async {
+                                  ShareResult result;
+                                  if (canShare) {
+                                    canShare = false;
+
+                                      result = await Share.share('_');
+
+                                    if (result.status ==
+                                            ShareResultStatus.dismissed ||
+                                        result.status ==
+                                            ShareResultStatus.success) {
+                                      canShare = true;
+                                    }
+                                  }
                                 },
                                 child: CustomSvgIcons(
                                   icon: SvgIcons.shareIcon,

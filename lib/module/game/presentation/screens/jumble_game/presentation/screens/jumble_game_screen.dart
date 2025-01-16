@@ -180,6 +180,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             jumbleGameResult = state.results;
             isResultsChecking = false;
             if (jumbleGameResult != null) {
+               timer?.cancel();
               if (jumbleGameResult!.currentAttemptSuccessful! &&
                   jumbleGameResult!.gameCompleted!) {
                 // showDialog(
@@ -332,6 +333,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                 //   },
                 // );
               }
+              return timer?.cancel();
+
             }
           }
         },
@@ -545,6 +548,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           child: CommonElevatedButton(
                             label: 'Check',
                             bgColor: Colors.white,
+                            textColor: Colors.black,
                             isDisable: isResultsChecking,
                             labelTStyle:
                                 availableWords.length == selectedWords.length

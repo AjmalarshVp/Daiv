@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isSearchVisible;
   final bool isFavVisible;
   final bool isNotificationVisible;
-  final bool? leadingExpand;
+  final double? leadingWidth;
   final PreferredSizeWidget? bottom;
   final TextStyle? titleStyle;
   final Brightness? statusBarBrightness;
@@ -37,6 +37,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool notificationIcon;
   final bool favIcon;
   final bool cartIcon;
+  final Widget? titleWidget;
 
   CustomAppBar({
     super.key,
@@ -55,12 +56,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.isFavVisible = true,
     this.isNotificationVisible = true,
     this.isSearchVisible = true,
-    this.leadingExpand = false,
+    this.leadingWidth,
     this.bottom,
     this.titleStyle,
     this.statusBarBrightness,
     this.statusBarColor,
     this.statusBarIconBrightness,
+    this.titleWidget,
   });
 
   @override
@@ -86,21 +88,22 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: leadingExpand! ? 160.w : 50,
-      title: TextWidget(
-        textContent: title,
-        tStyle: titleStyle != null
-            ? titleStyle!
-            : centerTitle
-                ? Theme.of(context)
-                    .extension<TextStyleThemeExtension>()!
-                    .regular18!
-                    .copyWith(color: Colors.black)
-                : Theme.of(context)
-                    .extension<TextStyleThemeExtension>()!
-                    .regular18!
-                    .copyWith(color: Colors.black),
-      ),
+      leadingWidth: leadingWidth,
+      title: titleWidget ??
+          TextWidget(
+            textContent: title,
+            tStyle: titleStyle != null
+                ? titleStyle!
+                : centerTitle
+                    ? Theme.of(context)
+                        .extension<TextStyleThemeExtension>()!
+                        .regular18!
+                        .copyWith(color: Colors.black)
+                    : Theme.of(context)
+                        .extension<TextStyleThemeExtension>()!
+                        .regular18!
+                        .copyWith(color: Colors.black),
+          ),
       actions: action ??
           [
             if (searchIcon)
