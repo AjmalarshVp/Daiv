@@ -30,99 +30,90 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return BlocProvider(
-      create: (context) =>
-          HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchFaq()),
-      child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
-        listener: (context, state) {},
-        builder: (context, state) {
-          return CustomScaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(
-              title: 'Help Centre',
+    return CustomScaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: CustomAppBar(
+        title: 'Help Centre',
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.bg,
             ),
-            body: Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(
-                    AssetsPath.bg,
-                  ),
-                  fit: BoxFit.fill,
-                ),
-              ),
-              child: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        height: 48.h,
-                        alignment: Alignment.topCenter,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.5),
-                              spreadRadius: 0,
-                              blurRadius: 10,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: TextField(
-                          onChanged: (text) {
-                            print(
-                                "Search text changed: $text"); // Debugging print
-                            context.read<HelpCenterBloc>().add(SearchFaq(query: text));
-                          },
-                          controller: _search,
-                          style: style.regular12!.copyWith(
-                            color: const Color(0xff67687C),
-                          ),
-                          textAlignVertical: TextAlignVertical.top,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: 'Search',
-                            hintStyle: style.regular12!.copyWith(
-                              color: const Color(0xff67687C),
-                            ),
-                            prefixIcon: Icon(Icons.search, size: 24),
-                          ),
-                        ),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  height: 48.h,
+                  alignment: Alignment.topCenter,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.5),
+                        spreadRadius: 0,
+                        blurRadius: 10,
+                        offset: const Offset(0, 5),
                       ),
-                      24.hGap,
-                      GestureDetector(
-                        onTap: () => context.push(Routes.raisedIssueScreen),
-                        child: const HelpCenterCard(
-                          cardName: 'IssuesCard',
-                        ),
-                      ),
-                      24.hGap,
-                      GestureDetector(
-                        onTap: () => context.push(Routes.orderRelatedIssues),
-                        child: const HelpCenterCard(
-                          cardName: 'Order Related Issues',
-                          // Order Related Issues,
-                        ),
-                      ),
-                      24.hGap,
-                      TextWidget(
-                        textContent: 'FAQs',
-                        tStyle: style.bold16!.copyWith(
-                          color: const Color(0xff363B4B),
-                        ),
-                      ),
-                      24.hGap,
-                      Expanded(child: FaqListWidget()),
                     ],
                   ),
+                  child: TextField(
+                    onChanged: (text) {
+                      print(
+                          "Search text changed: $text"); // Debugging print
+                      context.read<HelpCenterBloc>().add(SearchFaq(query: text));
+                    },
+                    controller: _search,
+                    style: style.regular12!.copyWith(
+                      color: const Color(0xff67687C),
+                    ),
+                    textAlignVertical: TextAlignVertical.top,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: 'Search',
+                      hintStyle: style.regular12!.copyWith(
+                        color: const Color(0xff67687C),
+                      ),
+                      prefixIcon: Icon(Icons.search, size: 24),
+                    ),
+                  ),
                 ),
-              ),
+                24.hGap,
+                GestureDetector(
+                  onTap: () => context.push(Routes.raisedIssueScreen),
+                  child: const HelpCenterCard(
+                    cardName: 'IssuesCard',
+                  ),
+                ),
+                24.hGap,
+                GestureDetector(
+                  onTap: () => context.push(Routes.orderRelatedIssues),
+                  child: const HelpCenterCard(
+                    cardName: 'Order Related Issues',
+                    // Order Related Issues,
+                  ),
+                ),
+                24.hGap,
+                TextWidget(
+                  textContent: 'FAQs',
+                  tStyle: style.bold16!.copyWith(
+                    color: const Color(0xff363B4B),
+                  ),
+                ),
+                24.hGap,
+                Expanded(child: FaqListWidget()),
+              ],
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

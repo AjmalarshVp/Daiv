@@ -121,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       SizedBox(
                         width: 120.w,
                         child: Text(
-                          "Hi, ${(UserDetails.instance?.name ?? '').split(' ').first}",
+                          "Hi, ${(UserDetails.instance?.name ?? '')}",
                           style: Theme.of(context)
                               .extension<TextStyleThemeExtension>()
                               ?.medium16!
