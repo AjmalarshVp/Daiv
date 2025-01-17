@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreenBannerWidget extends StatelessWidget {
@@ -45,9 +46,9 @@ class HomeScreenBannerWidget extends StatelessWidget {
                         context.push(Routes.sevaListScreen);
                       },
                       shadow: true,
-                      label: "Explore Now",
-                      width: 100,
-                      height: 42,
+                      label: "Explore seva booking",
+                      width: 200.w,
+                      height: 40.h,
                       labelTStyle:
                           const TextStyle(color: Colors.white, fontSize: 12),
                     )

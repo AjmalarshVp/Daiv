@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
@@ -75,7 +76,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(left: 10),
                         child: SizedBox(
-                          height: 40,
+                          height: 48.h,
                           width: 80,
                           child: Text(
                             category[index],
