@@ -40,6 +40,7 @@ class _QuizScreenState extends State<QuizScreen> {
         timeVal.value--;
       }
     });
+
     super.initState();
   }
 

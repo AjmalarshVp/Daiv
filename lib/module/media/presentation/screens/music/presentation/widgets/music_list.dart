@@ -98,14 +98,15 @@ class _MusicListState extends State<MusicList> {
                           print('Add to Queue tapped');
                         },
                         onAddToFavouritesTap: () {
-                          print('Add to Favourites tapped');
+                          musicBloc.add(LikeUnlikeMusic(songId: music.id));
                         },
                         onShareTap: () async {
                           if (!_isSharing) {
                             setState(() {
                               _isSharing = true;
                             });
-                            await Share.share('Check out this song: ${music.songName}');
+                            await Share.share(
+                                'Check out this song: ${music.songName}');
                             setState(() {
                               _isSharing = false;
                             });
@@ -121,7 +122,7 @@ class _MusicListState extends State<MusicList> {
                         },
                       );
                     },
-                    child: Padding(
+                    child: Container(
                       padding: const EdgeInsets.all(8.0),
                       child: CustomSvgIcons(
                           touchableWidth: 80.w,
