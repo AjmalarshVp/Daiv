@@ -127,7 +127,7 @@ class _MusicListState extends State<MusicList> {
                       child: CustomSvgIcons(
                           touchableWidth: 80.w,
                           touchableHeight: 80.h,
-                          icon: SvgIcons.horizontalThreeDots),
+                          icon: SvgIcons.menuThreeDot),
                     ),
                   )
                 ],

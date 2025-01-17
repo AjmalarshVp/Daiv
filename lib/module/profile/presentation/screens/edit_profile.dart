@@ -169,11 +169,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
       },
       builder: (context, state) {
         if (state is UserProfileLoadingState) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
 
         return CustomScaffold(
           backgroundColor: Colors.white,
+          resizeToAvoidBottomInset: false,
           appBar: CustomAppBar(
             title: 'Profile',
             titleStyle: style.bold18!,
