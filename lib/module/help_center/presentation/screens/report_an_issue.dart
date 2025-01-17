@@ -79,6 +79,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     // );
 
     // try {
+    print('object--------------0');
 
     _bloc.add(SaveReportIssueRequest(saveReportIssue: saveReportIssue));
     // final helpCenterRepository =
@@ -133,8 +134,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return BlocProvider(
-      create: (context) =>
-          HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchReportAnIssue()),
+      create: (context) => _bloc,
       child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
         listener: (context, state) {
           if (state is SaveReportIssueSuccessState) {
@@ -174,7 +174,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                       24.hGap,
                       SizedBox(
                         height: 400,
-                        child: ReporAnIssuesListWidget(
+                        child: ReportAnIssuesListWidget(
                           selectedReasonId: _selectReporAnIssueID,
                           onReasonSelected: (int? value) {
                             setState(() {

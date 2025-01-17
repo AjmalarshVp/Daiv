@@ -107,9 +107,6 @@
 //   }
 // }
 
-
-import 'dart:convert';
-
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
 import '../data/model/faq_model.dart';
@@ -141,7 +138,8 @@ class HelpCenterRepositoryImpl implements IHelpCenterRepository {
         endpoint: ApiEndPoints.getAllRaisedIssue,
       );
       print('Response Body: ${response.body}');
-      var data = response.body is List ? response.body : response.body['issues'];
+      var data =
+          response.body is List ? response.body : response.body['issues'];
 
       if (data is List) {
         return data.map((item) => ReportAnIssueModel.fromJson(item)).toList();
@@ -161,22 +159,14 @@ class HelpCenterRepositoryImpl implements IHelpCenterRepository {
         endpoint: ApiEndPoints.postSaveReportAnIssue,
         data: saveReportIssue.toJson(),
       );
-      print('Request Body: ${jsonEncode(saveReportIssue.toJson())}');
-      print('Response Body: ${response.body}');
 
-      if (response.code == 200 && response.body != null) {
-        final Map<String, dynamic> responseData = response.body;
-        if (responseData['success'] == true) {
-          return true;
-        } else {
-          throw Exception('Failed to save report issue');
-        }
+      if (response.error) {
+        return false;
       } else {
-        throw Exception('Failed to save report issue');
+        return true;
       }
     } catch (e) {
-      print('Error during saving report issue: $e');
-      throw Exception('Error saving report issue: $e');
+      return false;
     }
   }
 }

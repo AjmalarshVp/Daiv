@@ -34,42 +34,39 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
-    return BlocProvider(
-      create: (context) =>
-          HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchReportAnIssue()),
-      child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
-        listener: (context, state) {
-          if (state is ReportAnIssueLoadingState) {
-          } else if (state is ReportAnIssueErrorState) {}
-        },
-        builder: (context, state) {
-          if (state is HelpCenterLoadingState) {
-            return const Center(child: CircularProgressIndicator());
-          } else if (state is ReportAnIssueLoadedState) {
-            // final issues = state.issues;
-            return CustomScaffold(
-              appBar: CustomAppBar(
-                title: 'Raised Issues',
-                action: [
-                  GestureDetector(
-                    onTap: () => context.push(Routes.reportIssueScreen),
-                    child: const Text('Report issue'),
-                  ),
-                  15.wGap,
-                ],
-              ),
-              body: Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(AssetsPath.bg),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    child: Column(
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: 'Raised Issues',
+        action: [
+          GestureDetector(
+            onTap: () => context.push(Routes.reportIssueScreen),
+            child: const Text('Report issue'),
+          ),
+          15.wGap,
+        ],
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(AssetsPath.bg),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: BlocProvider(
+              create: (context) => HelpCenterBloc(HelpCenterRepositoryImpl())
+                ..add(FetchReportAnIssue()),
+              child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
+                listener: (context, state) {
+                  if (state is ReportAnIssueLoadingState) {
+                  } else if (state is ReportAnIssueErrorState) {}
+                },
+                builder: (context, state) {
+                  if (state is ReportAnIssueLoadedState) {
+                    // final issues = state.issues;
+                    return Column(
                       children: [
                         SizedBox(
                           height: 32.h,
@@ -115,20 +112,21 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                         if (state is ReportAnIssueLoadingState)
                           const CircularProgressIndicator(),
                         // if (state is ReportAnIssueLoadedState)
-                        Expanded(
+                        const Expanded(
                           child: RaisedIssueListWidget(),
                         ),
                         if (state is ReportAnIssueErrorState)
                           Center(child: Text(state.issues as String)),
                       ],
-                    ),
-                  ),
-                ),
+                    );
+                  } else {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                },
               ),
-            );
-          }
-          return Container();
-        },
+            ),
+          ),
+        ),
       ),
     );
   }

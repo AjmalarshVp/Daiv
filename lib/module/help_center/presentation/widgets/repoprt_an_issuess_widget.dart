@@ -5,26 +5,28 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../common_import.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_state.dart';
 
-class ReporAnIssuesListWidget extends StatelessWidget {
+class ReportAnIssuesListWidget extends StatelessWidget {
   final ValueChanged<int?> onReasonSelected;
   final int? selectedReasonId;
 
-  const ReporAnIssuesListWidget({
-    Key? key,
+  const ReportAnIssuesListWidget({
+    super.key,
     required this.onReasonSelected,
     this.selectedReasonId,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final TextStyleThemeExtension textStyleExtension =
-    Theme.of(context).extension<TextStyleThemeExtension>()!;
+        Theme.of(context).extension<TextStyleThemeExtension>()!;
 
     return BlocBuilder<HelpCenterBloc, HelpCenterState>(
+      buildWhen: (pre, cur) {
+        return (cur is ReportAnIssueLoadedState);
+      },
       builder: (context, state) {
         if (state is ReportAnIssueLoadingState) {
           return const Center(child: Text("Loading..."));
@@ -41,11 +43,14 @@ class ReporAnIssuesListWidget extends StatelessWidget {
                 child: Container(
                   margin: const EdgeInsets.all(1),
                   child: ReporAnIssuesList(
-                    title: issue.name, // Using name from RaisedIssue model
+                    title: issue.name,
+                    // Using name from RaisedIssue model
                     value: issue.id,
-                    groupValue: selectedReasonId ?? 0, // Use selectedReasonId from parent
+                    groupValue: selectedReasonId ?? 0,
+                    // Use selectedReasonId from parent
                     onChanged: (int? selectedValue) {
-                      onReasonSelected(selectedValue); // Notify the parent widget
+                      onReasonSelected(
+                          selectedValue); // Notify the parent widget
                     },
                     theme: textStyleExtension,
                     style: textStyleExtension.regular18,
