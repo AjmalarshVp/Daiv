@@ -30,8 +30,9 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       width: size.width / 1.5,
                       child: Column(
                         children: [
+
                           Text(
-                            "Discover divine grace by Exploring Temple ",
+                            '"Your path to devotion starts with Seva today!"',
                             style: theme
                                 .extension<TextStyleThemeExtension>()
                                 ?.medium20!

@@ -12,7 +12,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     "Puja Essentials",
     "Book Prasadam",
     "Book Purohit",
-    "Anand Kshetra"
+    "Fun  \nZone"
   ];
   final List<String> image = [
     AssetsPath.homePoojaIcon,

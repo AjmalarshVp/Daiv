@@ -37,7 +37,8 @@ class _SplashScreenState extends State<SplashScreen>
                 height: MediaQuery.of(context).size.height,
                 width: MediaQuery.of(context).size.width,
                 child: Image.asset(
-                  AssetsPath.bg,
+                  AssetsPath.mvpbg,
+                  // AssetsPath.bg,
                   fit: BoxFit.fill,
                 ),
               ),

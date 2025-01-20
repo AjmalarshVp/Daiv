@@ -158,16 +158,27 @@ class _HomeScreenState extends State<HomeScreen> {
                           return Column(
                             children: [
                               const SizedBox(
-                                height: 85,
+                                height: 107,
+                              ),
+                              Container(
+                                height: 95,
+                                width: double.infinity,
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(AssetsPath.flower_wall),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
                               ),
                               GestureDetector(
-                                  onTap: () {},
-                                  child: const HomeScreenBannerWidget()),
+                                onTap: () {},
+                                child: const HomeScreenBannerWidget(),
+                              ),
                               HomeCategoryWidgets(),
                               const SpinnerWidget(),
                               const HomeProductView(),
                               const DivineWidget(),
-                              const CreateTempleWidget()
+                              const CreateTempleWidget(),
                             ],
                           );
                         },

@@ -69,7 +69,7 @@ class _DivineWidgetState extends State<DivineWidget> {
                 right: 20,
                 child: CommonElevatedButton(
                   shadow: true,
-                  label: "Explore Now",
+                  label: "Try Now",
                   width: 100,
                   height: 42,
                   labelTStyle: const TextStyle(color: Colors.white, fontSize: 12),
@@ -114,7 +114,7 @@ class _DivineWidgetState extends State<DivineWidget> {
                         SizedBox(
                           width: MediaQuery.of(context).size.width / 2,
                           child: Text(
-                            'Tap to uncover your divine message',
+                            '"Tap to uncover your divine message"',
                             style: theme
                                 .extension<TextStyleThemeExtension>()
                                 ?.medium18,
