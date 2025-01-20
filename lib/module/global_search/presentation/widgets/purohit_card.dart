@@ -118,12 +118,9 @@ class PurohitCard extends StatelessWidget {
                               ),
                             ),
                              8.hGap,
-                            const Text(
+                            Text(
                               'Blessings, Peace,\n and Prosperity in\n Every Purchase.',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                              ),
+                              style: style.bold16,
                             ),
                           ],
                         ),

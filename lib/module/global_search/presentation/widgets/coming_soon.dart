@@ -40,17 +40,15 @@ class _ComingSoonWidgetState extends State<ComingSoonWidget> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(38),
+                  Padding(
+                    padding: const EdgeInsets.all(38),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           'Coming Soon!',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
+                            style: style.bold16,
+
                         ),
 
                       ],

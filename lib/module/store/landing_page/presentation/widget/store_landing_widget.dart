@@ -163,13 +163,10 @@ class StoreCardDiolog extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 8),
-                              const Text(
+                              8.hGap,
+                               Text(
                                 'Blessings, Peace,\n and Prosperity in\n Every Purchase.',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: style.bold16,
                               ),
                             ],
                           ),

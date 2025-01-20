@@ -47,7 +47,7 @@ class _CommunitySearchCardState extends State<CommunitySearchCard> {
 
           ],
         ),
-        SizedBox(height: 10,),
+        10.hGap,
         SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.42,
           child: Card(
@@ -162,29 +162,21 @@ class _CommunitySearchCardState extends State<CommunitySearchCard> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const SizedBox(height: 5),
-
+                             5.hGap,
                               SizedBox(
                                 width: 320.w,
                                 child: Row(
                                   children: [
                                     Text(
                                       'Kedarnath',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
+                                      style: style.bold16,
                                     ),
                                     // 100.wGap,
                                     const Spacer(),
                                     Text(
                                       'Event date:Event date: 29/12/2024}',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
+                                      style: style.bold12,
+
                                     ),
                                   ],
                                 ),
@@ -200,10 +192,8 @@ class _CommunitySearchCardState extends State<CommunitySearchCard> {
                                         'We are thrilled to invite you to join us for our Annual Diwali Festival at Sri Radha Krishna Temple on Saturday',
                                         overflow: TextOverflow.ellipsis,
                                         maxLines: 4,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black87,
-                                        ),
+                                        style: style.bold14,
+
                                       ),
                                     ),
                                   ],

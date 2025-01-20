@@ -6,6 +6,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -66,6 +68,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return Scaffold(
       body: Stack(
         children: [
@@ -145,11 +149,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                       children: [
                         Text(
                           onboardingData[_currentIndex]["headtext"]!,
-                          style: const TextStyle(
-                            color: Color(0xFFF2CF66),
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: style.bold22?.copyWith(color: Color(0xFFF2CF66),),
                         ),
                          10.hGap,
                         Text(
