@@ -1,17 +1,22 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+
 class SevaComingsoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Container(
           width: double.infinity,
-          height: 400,
+          height: 400.h,
           child: Stack(
             children: [
               Container(
@@ -37,7 +42,7 @@ class SevaComingsoon extends StatelessWidget {
                 child: Column(
                   children: [
                     Container(
-                      height: 70,
+                      height: 70.h,
                       decoration: const BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(AssetsPath.flower),
@@ -67,13 +72,10 @@ class SevaComingsoon extends StatelessWidget {
                               end: Alignment.bottomRight,
                             ).createShader(bounds),
                             blendMode: BlendMode.srcIn,
-                            child: const Text(
-                              "Coming Soon",
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+
+                            child: TextWidget(
+                                textContent: 'Coming Soon',
+                                tStyle: style.regular12! ),
                           ),
                         ),
                       ),
@@ -83,32 +85,29 @@ class SevaComingsoon extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildIconCard(AssetsPath.seva, 'Seva'),
-                          _buildIconCard(AssetsPath.prasad, 'Prasad'),
-                          _buildIconCard(AssetsPath.donation, 'Donation'),
-                          _buildIconCard(AssetsPath.state, 'State'),
+                          _buildIconCard(style,AssetsPath.seva, 'Seva'),
+                          _buildIconCard(style,AssetsPath.prasad, 'Prasad'),
+                          _buildIconCard(style,AssetsPath.donation, 'Donation'),
+                          _buildIconCard(style,AssetsPath.state, 'State'),
                         ],
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text(
-                        '"Our Seva section is launching soon! Prepare for personalized spiritual services and doorstep delivery of blessings."',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 10,
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: TextWidget(textContent: '"Our Seva section is launching soon! Prepare for personalized spiritual services and doorstep delivery of blessings."',
+                          tStyle: style.bold10!.copyWith(
                             color: Color(0xff020101),
-                            fontWeight: FontWeight.w500),
-                      ),
+                          )),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          _buildDeityCard(AssetsPath.godlakshmi, 'Lakshmi'),
-                          _buildDeityCard(AssetsPath.godGanesha, 'Ganesh'),
-                          _buildDeityCard(AssetsPath.godVishnu, 'Vishnu'),
-                          _buildDeityCard(AssetsPath.godShiva, 'Shiva'),
+                          _buildDeityCard(style,AssetsPath.godlakshmi, 'Lakshmi'),
+                          _buildDeityCard(style,AssetsPath.godGanesha, 'Ganesh'),
+                          _buildDeityCard(style,AssetsPath.godVishnu, 'Vishnu'),
+                          _buildDeityCard(style,AssetsPath.godShiva, 'Shiva'),
                         ],
                       ),
                     ),
@@ -122,7 +121,7 @@ class SevaComingsoon extends StatelessWidget {
     );
   }
 
-  Widget _buildIconCard(String imagePath, String title) {
+  Widget _buildIconCard(TextStyleThemeExtension style,String imagePath, String title) {
     return Column(
       children: [
         Stack(
@@ -160,30 +159,30 @@ class SevaComingsoon extends StatelessWidget {
                 ),
                 child: Center(
                   child: SizedBox(
-                    height: 39,
-                      width: 37,
+                    height: 39.h,
+                      width: 37.w,
                       child: Image.asset(imagePath)),
                 ),
               ),
             ),
           ],
         ),
-        SizedBox(height: 4),
-        Text(
-          title,
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600,color: Color(0xff020101)),
+       4.hGap,
+        TextWidget(
+          textContent: title,
+          tStyle: style.bold10!,
         ),
       ],
     );
   }
 
 
-  Widget _buildDeityCard(String imagePath, String name) {
+  Widget _buildDeityCard(TextStyleThemeExtension style,String imagePath, String name) {
     return Column(
       children: [
         Container(
-          width: 60,
-          height: 60,
+          width: 60.w,
+          height: 60.h,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             image: DecorationImage(
@@ -192,10 +191,10 @@ class SevaComingsoon extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 4),
-        Text(
-          name,
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600,color: Color(0xff020101)),
+        4.hGap,
+        TextWidget(
+          textContent: name,
+          tStyle: style.bold10!,
         ),
       ],
     );
