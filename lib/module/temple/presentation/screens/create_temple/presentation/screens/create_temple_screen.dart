@@ -18,6 +18,7 @@ import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
   const ShowCaseCreateTempleScreen({super.key, required this.isShownCase});
+
   final bool isShownCase;
 
   @override
@@ -46,6 +47,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   final List<String> selectedIndex = [];
   final ValueNotifier<int> selectedDev = ValueNotifier<int>(0);
   final TextEditingController _nameController = TextEditingController();
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback(
@@ -71,7 +73,6 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     );
   }
 
-
   void showCustomBottomSheet({
     required BuildContext context,
     required String message,
@@ -92,7 +93,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   Icons.check_circle_outline_sharp,
                   color: Colors.green,
                 ),
-                SizedBox(width: 4,),
+                SizedBox(
+                  width: 4,
+                ),
                 Text(
                   message,
                   style: TextStyle(
@@ -106,10 +109,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       ),
     );
     Future.delayed(Duration(seconds: 3), () {
-      Navigator.of(context).pop();  // Close the bottom sheet
+      Navigator.of(context).pop(); // Close the bottom sheet
     });
-
-}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -142,11 +144,11 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   if (state.uploaded) {
                     showError(context, 'Error');
                   } else {
-                    showSuccess(context, 'Uploaded Successfully');  // Success message
+                    showSuccess(
+                        context, 'Uploaded Successfully'); // Success message
                   }
                   _bloc.add(GetAllDeity());
                 }
-
               },
               child: Column(
                 children: [
@@ -306,7 +308,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                   height: 60.h,
                                                   decoration: BoxDecoration(
                                                     shape: BoxShape.circle,
-                                                    image: DecorationImage(image: NetworkImage(state.allDeity[index].dietyFileUrl,),),
+                                                    image: DecorationImage(
+                                                      image: NetworkImage(
+                                                        state.allDeity[index]
+                                                            .dietyFileUrl,
+                                                      ),
+                                                    ),
                                                   ),
                                                 ),
                                               ),
@@ -453,10 +460,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ),
                           );
                         } else {
-                          return const Padding(
+                          return Padding(
                             padding: EdgeInsets.all(10.0),
                             child: SizedBox(
-                              child: Text('No results found'),
+                              child: Text(_searchController.text.isNotEmpty
+                                  ? 'No results found'
+                                  : ""),
                             ),
                           );
                         }
@@ -599,12 +608,10 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     GestureDetector(
-                      onTap: (){
+                      onTap: () {
                         context.pop();
                       },
                       child: CommonElevatedButton(
-
-
                         isDisable: true,
                         isBorderEnable: true,
                         bgColor: Colors.white,
@@ -617,7 +624,6 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             .copyWith(
                               color: Colors.black,
                             ),
-
                       ),
                     ),
                     CommonElevatedButton(

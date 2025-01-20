@@ -3,6 +3,7 @@ import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
@@ -12,6 +13,8 @@ import 'package:daiv/module/store/landing_page/presentation/screens/store_landin
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class MainTab extends StatefulWidget {
   const MainTab({super.key, this.title});
@@ -24,6 +27,7 @@ class MainTab extends StatefulWidget {
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   late MotionTabBarController _motionTabBarController;
+  late MainTabBloc _bloc;
 
   final SecureStorage prefs = SecureStorage();
   final FireBasePushNotification notification = FireBasePushNotification();
@@ -38,7 +42,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-
+    _bloc = MainTabBloc()..add(InitiateDeepLink());
     _motionTabBarController = MotionTabBarController(
       initialIndex: 0,
       length: 6,
@@ -93,18 +97,35 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           });
         },
       ),
-      body: TabBarView(
-        physics: const NeverScrollableScrollPhysics(),
-        // swipe navigation handling is not supported
-        controller: _motionTabBarController,
-        children: const [
-          HomeScreen(),
-          AstroLandingScreen(),
-          ReelsLandingPage(),
-          MediaLandingPage(),
-          SevaLandingScreen(),
-          StoreLandingScreen(),
-        ],
+      body: BlocProvider(
+        create: (context) => _bloc,
+        child: BlocListener<MainTabBloc, MainBlocState>(
+          listener: (context, state) {
+            if (state is RouteByDeepLinkState) {
+              while (context.canPop()) {
+                context.pop();
+              }
+              if (state.extra == '') {
+                context.push(state.path);
+              } else {
+                context.push(state.path, extra: state.extra);
+              }
+            }
+          },
+          child: TabBarView(
+            physics: const NeverScrollableScrollPhysics(),
+            // swipe navigation handling is not supported
+            controller: _motionTabBarController,
+            children: const [
+              HomeScreen(),
+              AstroLandingScreen(),
+              ReelsLandingPage(),
+              MediaLandingPage(),
+              SevaLandingScreen(),
+              StoreLandingScreen(),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -17,3 +17,5 @@ final class TarotErrorState extends TarotState{
 
   TarotErrorState(this.error);
 }
+
+final class CloseButtonClickState extends TarotState{}

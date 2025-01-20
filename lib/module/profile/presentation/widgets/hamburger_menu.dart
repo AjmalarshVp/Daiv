@@ -89,15 +89,18 @@ class HamburgerMenu {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(10),
-                child: Align(
-                  alignment: Alignment.topRight,
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 15,top: 15),
                   child: CustomSvgIcons(
                     onTap: () {
                       context.pop();
                     },
                     icon: SvgIcons.closeIcon,
+                    size: 20,
+                    width: 10,
+                    height: 15,
                   ),
                 ),
               ),

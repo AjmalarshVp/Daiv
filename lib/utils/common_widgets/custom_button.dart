@@ -110,7 +110,7 @@ class CommonElevatedButton extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        label,
+                        label.isNotEmpty ? label : "",
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
