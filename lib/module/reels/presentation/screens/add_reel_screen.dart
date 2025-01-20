@@ -5,6 +5,7 @@ import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -46,8 +47,19 @@ class AddReelScreenState extends State<AddReelScreen> {
       firstCamera,
       ResolutionPreset.medium,
     );
-    await _controller.initialize();
-
+    try {
+      await _controller.initialize();
+    } catch (e) {
+      initialised.value = false;
+      if (context.mounted) {
+        context.pop();
+        CustomSnackBar(
+          context: context,
+          message: 'Please enable camera and mic permissions',
+        ).showWarning();
+      }
+      return;
+    }
     initialised.value = true;
   }
 

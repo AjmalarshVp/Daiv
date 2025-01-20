@@ -438,14 +438,6 @@ final router = GoRouter(
       builder: (context, state) => const MusicLandingScreen(),
     ),
     GoRoute(
-      path: Routes.termsAndCondition,
-      builder: (context, state) => const TermsAndConditions(),
-    ),
-    GoRoute(
-      path: Routes.termsAndCondition,
-      builder: (context, state) => const TermsAndConditions(),
-    ),
-    GoRoute(
       path: Routes.tarotCardScreen,
       builder: (context, state) => const TarotCardScreen(),
     ),

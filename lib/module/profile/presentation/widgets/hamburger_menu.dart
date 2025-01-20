@@ -16,9 +16,9 @@ class HamburgerMenu {
       {'label': 'My Orders', 'icon': SvgIcons.myorders},
       {'label': 'Community Channel', 'icon': SvgIcons.languages},
       // {'label': 'Coupons', 'icon': SvgIcons.coupons},
-      {'label': 'Languages', 'icon': SvgIcons.languages},
+      {'label': 'Languages', 'icon': SvgIcons.languageIcon},
       {'label': 'Account Setting', 'icon': SvgIcons.setting},
-      {'label': 'Donations', 'icon': SvgIcons.donations},
+      {'label': 'My Donations', 'icon': SvgIcons.donations},
       {'label': 'Help Centre', 'icon': SvgIcons.help},
     ];
 
@@ -49,7 +49,7 @@ class HamburgerMenu {
         case 'Account Setting':
           context.push(Routes.accountSettingsScreen);
           break;
-        case 'Donations':
+        case 'My Donations':
           context.push(Routes.donationCertificateScreen);
           break;
         case 'Help Centre':
@@ -67,8 +67,6 @@ class HamburgerMenu {
           context.pop();
 
           LogoutDailogWidget.show(context);
-
-
 
           SecureStorage().deleteAll();
           context.go(Routes.authenticationScreen);
@@ -91,16 +89,19 @@ class HamburgerMenu {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: CustomSvgIcons(
-                  onTap: () {
-                    context.pop();
-                  },
-                  icon: SvgIcons.closeIcon,
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: CustomSvgIcons(
+                    onTap: () {
+                      context.pop();
+                    },
+                    icon: SvgIcons.closeIcon,
+                  ),
                 ),
               ),
-              10.hGap,
+              5.hGap,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: buttonData1.map((button) {
