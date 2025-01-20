@@ -93,11 +93,17 @@ class HamburgerMenu {
             children: [
               Align(
                 alignment: Alignment.topRight,
-                child: CustomSvgIcons(
-                  onTap: () {
-                    context.pop();
-                  },
-                  icon: SvgIcons.closeIcon,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 15,top: 15),
+                  child: CustomSvgIcons(
+                    onTap: () {
+                      context.pop();
+                    },
+                    icon: SvgIcons.closeIcon,
+                    size: 20,
+                    width: 10,
+                    height: 15,
+                  ),
                 ),
               ),
               10.hGap,

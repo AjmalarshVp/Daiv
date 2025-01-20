@@ -55,11 +55,17 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
         if (petalTexts[_result.value] == "Better Luck next time") {
           SpinnerDialogBox.showFailureDialog(context);
+          setState(() {
+            isPlayed = true;
+          });
         } else {
           SpinnerDialogBox.showWohDialog(
             context,
             value: petalTexts[_result.value],
           );
+          setState(() {
+            isPlayed = true;
+          });
         }
         _spinnerBloc.add(PostBhagyaPoints(id: idx));
       },
@@ -302,7 +308,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       ],
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                           horizontal: 16.0,
                           vertical:
                               8.0), // Adjust the padding as per your needs
@@ -318,17 +324,20 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     // const SizedBox(height: 50),
                     const Spacer(),
-                    if(isPlayed)
-                    TextWidget(textContent: 'Come back for your next spin in:', tStyle: style.medium14Black!.copyWith(color: Colors.black,),),
+                    if (isPlayed)
+                      TextWidget(
+                        textContent: 'Come back for your next spin in:',
+                        tStyle: style.medium14Black!.copyWith(
+                          color: Colors.black,
+                        ),
+                      ),
                     20.hGap,
                     // Start button
                     GestureDetector(
-                        onTap:isPlayed? (){}:_startAndStopWheel,
+                        onTap: isPlayed ? () {} : _startAndStopWheel,
                         child: CommonElevatedButton(
-                          label: isPlayed ?"23h:59m:59s":"Lucky Spin",
+                          label: isPlayed ? "23h:59m:59s" : "Lucky Spin",
                           width: size.width - 50,
-
-
                         )),
                     const SizedBox(height: 20),
                   ],
