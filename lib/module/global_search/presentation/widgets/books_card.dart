@@ -79,19 +79,14 @@ class _BooksCardState extends State<BooksCard> {
                               children: [
                                 Text(
                                   'Ramayan', // Update dynamically using `index`
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: style.bold16,
+
                                 ),
                                 4.wGap,
                                 Text(
                                   'Vyasa',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.grey,
-                                  ),
+                                  style: style.bold16,
+
                                 ),
                               ],
                             ),
