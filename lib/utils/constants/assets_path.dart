@@ -177,6 +177,24 @@ class AssetsPath {
   static const donation = "assets/png/donation.png";
   static const state = "assets/png/state.png";
 
+  static const mvpbg = "assets/png/mvp_bg.png";
+  static const purohit = "assets/png/purohit_man.png";
+  static const bg_new = "assets/png/bg_new.png";
+  static const flower_wall = "assets/png/flower_wall.png";
+
+  static const store_image1 = "assets/png/store_image.png";
+  static const store_image2 = "assets/png/store_image2.png";
+  static const store_image3 = "assets/png/store_image3.png";
+  static const store_image4 = "assets/png/store_image4.png";
+  static const community_image = "assets/png/community_image.png";
+  static const custompaint = "assets/png/custompaint.png";
+  static const image_1 = "assets/png/imge_1.png";
+  static const music_image = "assets/png/music_image.png";
+
+
+
+
+
 }
 
 class GifPath {
