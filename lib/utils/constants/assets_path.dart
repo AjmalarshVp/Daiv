@@ -180,7 +180,6 @@ class AssetsPath {
   static const mvpbg = "assets/png/mvp_bg.png";
   static const purohit = "assets/png/purohit_man.png";
   static const bg_new = "assets/png/bg_new.png";
-  static const flower = "assets/png/flower.png";
   static const flower_wall = "assets/png/flower_wall.png";
 
   static const store_image1 = "assets/png/store_image.png";
