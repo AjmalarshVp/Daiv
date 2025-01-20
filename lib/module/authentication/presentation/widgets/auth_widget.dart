@@ -105,7 +105,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                                   color: const Color(0xff020101),
                                 ),
                             onChanged: (code) {
-                              countryCode.value = code.code ?? '+91';
+                              countryCode.value = code.dialCode ?? '+91';
                             },
                             flagWidth: 23,
                             initialSelection: 'In',
