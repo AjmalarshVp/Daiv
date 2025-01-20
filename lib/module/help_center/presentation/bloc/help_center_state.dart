@@ -69,7 +69,6 @@
 // }
 //
 
-
 // help_center_state.dart
 // HelpCenter States
 import '../../data/model/faq_model.dart';
@@ -95,6 +94,7 @@ class HelpCenterFaqLoadedState extends HelpCenterState {
 
 class HelpCenterFaqErrorLoadingState extends HelpCenterState {
   final String error;
+
   HelpCenterFaqErrorLoadingState({required this.error});
 }
 
@@ -119,9 +119,9 @@ class ReportAnIssueErrorState extends HelpCenterState {
 
 class SaveReportIssueInitialState extends HelpCenterState {}
 
-class SaveReportIssueLoadingState extends HelpCenterState {}
-
-class SaveReportIssueSuccessState extends HelpCenterState {}
+class SaveReportIssueSuccessState extends HelpCenterState {
+  SaveReportIssueSuccessState();
+}
 
 class SaveReportIssueErrorState extends HelpCenterState {
   final String error;

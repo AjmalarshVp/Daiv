@@ -166,6 +166,16 @@ class AssetsPath {
   static const coinsIcon = "assets/images/coin.png";
   static const usersIcon = "assets/images/users.png";
   static const star = "assets/png/star.png";
+  static const idolPujari = "assets/png/idol_poojari.png";
+  static const flower = "assets/png/flower.png";
+  static const godlakshmi = "assets/png/lakshmi.png";
+  static const godGanesha = "assets/png/ganeshaa.png";
+  static const godVishnu = "assets/png/vishnu2.png";
+  static const godShiva = "assets/png/shiva2.png";
+  static const seva = "assets/png/seva.png";
+  static const prasad = "assets/png/prasadam.png";
+  static const donation = "assets/png/donation.png";
+  static const state = "assets/png/state.png";
 
   static const mvpbg = "assets/png/mvp_bg.png";
   static const purohit = "assets/png/purohit_man.png";

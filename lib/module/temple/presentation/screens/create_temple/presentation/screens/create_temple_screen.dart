@@ -306,6 +306,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                   height: 60.h,
                                                   decoration: BoxDecoration(
                                                     shape: BoxShape.circle,
+                                                    image: DecorationImage(image: NetworkImage(state.allDeity[index].dietyFileUrl,),),
                                                   ),
                                                 ),
                                               ),

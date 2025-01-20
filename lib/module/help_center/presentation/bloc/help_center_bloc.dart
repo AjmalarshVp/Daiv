@@ -112,7 +112,9 @@
 //   }
 // }
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../domain/i_help_center_repository.dart';
 import 'help_center_event.dart';
 import 'help_center_state.dart';
@@ -145,7 +147,9 @@ class HelpCenterBloc extends Bloc<HelpCenterEvent, HelpCenterState> {
     if (state is HelpCenterFaqLoadedState) {
       final currentState = state as HelpCenterFaqLoadedState;
       final filteredFaqs = currentState.faqs.content
-          .where((faq) => faq.question?.toLowerCase().contains(event.query.toLowerCase()) ?? false)
+          .where((faq) =>
+              faq.question?.toLowerCase().contains(event.query.toLowerCase()) ??
+              false)
           .toList();
       emit(HelpCenterFaqLoadedState(
         faqs: currentState.faqs,
@@ -157,7 +161,8 @@ class HelpCenterBloc extends Bloc<HelpCenterEvent, HelpCenterState> {
 
   // Report An Issue BLoC methods
 
-  Future<void> _fetchReportAnIssue(FetchReportAnIssue event, Emitter<HelpCenterState> emit) async {
+  Future<void> _fetchReportAnIssue(
+      FetchReportAnIssue event, Emitter<HelpCenterState> emit) async {
     try {
       emit(ReportAnIssueLoadingState());
       final issues = await _repository.fetchRaisedIssues();
@@ -167,29 +172,39 @@ class HelpCenterBloc extends Bloc<HelpCenterEvent, HelpCenterState> {
     }
   }
 
-  void _selectReportAnIssue(SelectReportAnIssue event, Emitter<HelpCenterState> emit) {
+  void _selectReportAnIssue(
+      SelectReportAnIssue event, Emitter<HelpCenterState> emit) {
     if (state is ReportAnIssueLoadedState) {
       final currentState = state as ReportAnIssueLoadedState;
-      final updatedSelectedIds = Set<int>.from(currentState.selectedIssueIds)..add(event.issueId);
-      emit(ReportAnIssueLoadedState(issues: currentState.issues, selectedIssueIds: updatedSelectedIds));
+      final updatedSelectedIds = Set<int>.from(currentState.selectedIssueIds)
+        ..add(event.issueId);
+      emit(ReportAnIssueLoadedState(
+          issues: currentState.issues, selectedIssueIds: updatedSelectedIds));
     }
   }
 
-  void _deselectReportAnIssue(DeSelectReportAnIssue event, Emitter<HelpCenterState> emit) {
+  void _deselectReportAnIssue(
+      DeSelectReportAnIssue event, Emitter<HelpCenterState> emit) {
     if (state is ReportAnIssueLoadedState) {
       final currentState = state as ReportAnIssueLoadedState;
-      final updatedSelectedIds = Set<int>.from(currentState.selectedIssueIds)..remove(event.issueId);
-      emit(ReportAnIssueLoadedState(issues: currentState.issues, selectedIssueIds: updatedSelectedIds));
+      final updatedSelectedIds = Set<int>.from(currentState.selectedIssueIds)
+        ..remove(event.issueId);
+      emit(ReportAnIssueLoadedState(
+          issues: currentState.issues, selectedIssueIds: updatedSelectedIds));
     }
   }
 
   // Save Report Issue BLoC method
 
-  Future<void> _saveReportIssueRequest(SaveReportIssueRequest event, Emitter<HelpCenterState> emit) async {
+  Future<void> _saveReportIssueRequest(
+      SaveReportIssueRequest event, Emitter<HelpCenterState> emit) async {
     try {
-      emit(SaveReportIssueLoadingState());
-      final success = await _repository.saveReportIssue(event.saveReportIssue);
+      bool success = await _repository.saveReportIssue(event.saveReportIssue);
+      print('object-------$success-------3');
+
       if (success) {
+        print('object--------------2');
+
         emit(SaveReportIssueSuccessState());
       } else {
         emit(SaveReportIssueErrorState(error: 'Failed to save report issue'));

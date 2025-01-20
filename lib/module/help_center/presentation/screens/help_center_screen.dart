@@ -30,28 +30,27 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return BlocProvider(
-      create: (context) =>
-          HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchFaq()),
-      child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
-        listener: (context, state) {},
-        builder: (context, state) {
-          return CustomScaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(
-              title: 'Help Centre',
+    return CustomScaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: CustomAppBar(
+        title: 'Help Centre',
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.bg,
             ),
-            body: Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(
-                    AssetsPath.bg,
-                  ),
-                  fit: BoxFit.fill,
-                ),
-              ),
-              child: SafeArea(
-                child: Padding(
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: BlocProvider(
+          create: (context) =>
+              HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchFaq()),
+          child: SafeArea(
+            child: BlocBuilder<HelpCenterBloc, HelpCenterState>(
+              builder: (context, state) {
+                return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 15.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,7 +74,9 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                           onChanged: (text) {
                             print(
                                 "Search text changed: $text"); // Debugging print
-                            context.read<HelpCenterBloc>().add(SearchFaq(query: text));
+                            context
+                                .read<HelpCenterBloc>()
+                                .add(SearchFaq(query: text));
                           },
                           controller: _search,
                           style: style.regular12!.copyWith(
@@ -88,7 +89,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                             hintStyle: style.regular12!.copyWith(
                               color: const Color(0xff67687C),
                             ),
-                            prefixIcon: Icon(Icons.search, size: 24),
+                            prefixIcon: const Icon(Icons.search, size: 24),
                           ),
                         ),
                       ),
@@ -115,14 +116,14 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         ),
                       ),
                       24.hGap,
-                      Expanded(child: FaqListWidget()),
+                      const Expanded(child: FaqListWidget()),
                     ],
                   ),
-                ),
-              ),
+                );
+              },
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

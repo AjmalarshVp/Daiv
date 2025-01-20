@@ -31,44 +31,44 @@ class _QuizLpState extends State<QuizLp> {
               fit: BoxFit.fill,
             ),
           ),
-          child:  Padding(
+          child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 80.0),
             child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(AssetsPath.quizLp),
-                  36.hGap,
-                  Text(
-                    'Brain Battle',
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(AssetsPath.quizLp),
+                36.hGap,
+                Text(
+                  'Brain Battle',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xff0D0C11),
+                  ),
+                ),
+                24.hGap,
+                SizedBox(
+                  width: 263,
+                  height: 44,
+                  child: Text(
+                    '"Test your knowledge and win exciting rewards!"',
+                    textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xff0D0C11),
+                      fontSize: 16,
+                      color: Color(0xff2C2C39),
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  24.hGap,
-                  SizedBox(
-                    width: 263,
-                    height: 44,
-                    child: Text(
-                      '"Test your knowledge and win exciting rewards!"',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xff2C2C39),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  30.hGap,
-                 CommonElevatedButton(label: 'Play now !',
-                   onPressed:(){ context.push(Routes.quizScreen);}
-
-                 )
-                ],
-              ),
+                ),
+                30.hGap,
+                CommonElevatedButton(
+                    label: 'Play now !',
+                    onPressed: () {
+                      context.push(Routes.quizScreen);
+                    })
+              ],
+            ),
           ),
-
         ),
       ),
     );

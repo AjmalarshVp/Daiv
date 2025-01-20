@@ -1,13 +1,15 @@
+import 'package:daiv/module/help_center/presentation/bloc/help_center_bloc.dart';
+import 'package:daiv/module/help_center/presentation/bloc/help_center_state.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:daiv/module/help_center/presentation/bloc/help_center_state.dart';
-import 'package:daiv/module/help_center/presentation/bloc/help_center_bloc.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 
 class FaqListWidget extends StatelessWidget {
+  const FaqListWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
