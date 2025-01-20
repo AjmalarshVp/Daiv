@@ -157,11 +157,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         builder: (context, state) {
                           return Column(
                             children: [
-                              const SizedBox(
-                                height: 107,
+                               SizedBox(
+                                height: 107.h,
                               ),
                               Container(
-                                height: 95,
+                                height: 95.h,
                                 width: double.infinity,
                                 decoration: const BoxDecoration(
                                   image: DecorationImage(

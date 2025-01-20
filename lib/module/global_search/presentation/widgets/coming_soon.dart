@@ -1,3 +1,5 @@
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
@@ -29,8 +31,8 @@ class _ComingSoonWidgetState extends State<ComingSoonWidget> {
           child: CustomPaint(
             painter: GradientBorderPainter(),
             child: Container(
-              width: 351,
-              height: 109,
+              width: 351.w,
+              height: 109.h,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 color: Colors.white,
@@ -58,8 +60,8 @@ class _ComingSoonWidgetState extends State<ComingSoonWidget> {
                     padding: const EdgeInsets.all(8),
                     child: Image.asset(
                       widget.image,
-                      width: 120,
-                      height: 120,
+                      width: 120.w,
+                      height: 120.h,
                       fit: BoxFit.contain,
                     ),
                   ),

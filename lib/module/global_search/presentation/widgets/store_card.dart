@@ -66,8 +66,8 @@ class StoreCard extends StatelessWidget {
                       top: -28,
                       left: -0.9,
                       child: Container(
-                        width: 429,
-                        height: 116,
+                        width: 429.w,
+                        height: 116.h,
                         decoration: const BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(
@@ -117,8 +117,8 @@ class StoreCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 8),
-                              const Text(
+                              8.wGap,
+                               Text(
                                 'Blessings, Peace,\n and Prosperity in\n Every Purchase.',
                                 style: TextStyle(
                                   fontSize: 16,
@@ -128,7 +128,7 @@ class StoreCard extends StatelessWidget {
                             ],
                           ),
                           Container(
-                           width: 160,
+                           width: 160.w,
                             child: Stack(
                               children: [
                                 Positioned(
@@ -136,8 +136,8 @@ class StoreCard extends StatelessWidget {
                                   top: 117,
                                   child: Image.asset(
                                     'assets/png/store_image2.png',
-                                    width: 50,
-                                    height: 50,
+                                    width: 50.w,
+                                    height: 50.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -146,8 +146,8 @@ class StoreCard extends StatelessWidget {
                                   top: 138,
                                   child: Image.asset(
                                     'assets/png/store_image2.png',
-                                    width: 55,
-                                    height: 55,
+                                    width: 55.w,
+                                    height: 55.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -156,8 +156,8 @@ class StoreCard extends StatelessWidget {
                                   top: 118,
                                   child: Image.asset(
                                     AssetsPath.store_image3,
-                                    width: 66,
-                                    height: 62,
+                                    width: 66.w,
+                                    height: 62.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -166,8 +166,8 @@ class StoreCard extends StatelessWidget {
                                   top: 45,
                                   child: Image.asset(
                                     AssetsPath.store_image1,
-                                    width: 120,
-                                    height: 120,
+                                    width: 120.w,
+                                    height: 120.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -177,8 +177,8 @@ class StoreCard extends StatelessWidget {
                                   child: Image.asset(
                                     AssetsPath.store_image4,
                                     // 'assets/png/store_image2.png',
-                                    width: 85,
-                                    height: 53,
+                                    width: 85.w,
+                                    height: 53.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),

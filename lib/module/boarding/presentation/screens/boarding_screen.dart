@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -150,7 +151,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                         10.hGap,
                         Text(
                           onboardingData[_currentIndex]["title"]!,
                           textAlign: TextAlign.center,
@@ -167,7 +168,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 60),
+                        60.hGap,
                         if (_currentIndex != onboardingData.length - 1)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -176,8 +177,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                               GestureDetector(
                                 onTap: _navigateToPreviousPage,
                                 child: Container(
-                                  width: 60,
-                                  height: 60,
+                                  width: 60.w,
+                                  height: 60.h,
                                   decoration: const BoxDecoration(
                                       color: Colors.black12,
                                       border: Border(
@@ -206,8 +207,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                   return Container(
                                     margin:
                                     const EdgeInsets.symmetric(horizontal: 4),
-                                    width: 8,
-                                    height: 8,
+                                    width: 8.w,
+                                    height: 8.h,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: _currentIndex == index
@@ -221,8 +222,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                               GestureDetector(
                                 onTap: _navigateToNextPage,
                                 child: Container(
-                                  width: 60,
-                                  height: 60,
+                                  width: 60.w,
+                                  height: 60.h,
                                   decoration: const BoxDecoration(
                                       color: Colors.black12,
                                       border: Border(

@@ -1,9 +1,11 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/bloc/splash_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -67,9 +69,9 @@ class _SplashScreenState extends State<SplashScreen>
                               color: Color(0xFF5E3516),),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        6.wGap,
                         Image.asset(AssetsPath.star, width: 30, height: 30),
-                        const SizedBox(width: 6),
+                        6.wGap,
                         Transform.translate(
                           offset: const Offset(0, -5),
                           child: Transform.rotate(

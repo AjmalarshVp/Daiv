@@ -262,7 +262,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                       );
                                     },
                                     options: CarouselOptions(
-                                      height: 230,
+                                      height: 230.h,
                                       enlargeCenterPage: true,
                                       autoPlay: true,
                                       autoPlayInterval:

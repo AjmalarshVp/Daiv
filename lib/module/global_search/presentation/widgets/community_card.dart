@@ -143,7 +143,7 @@ class _CommunitySearchCardState extends State<CommunitySearchCard> {
                                   // ),
                                   CustomSvgIcons(
                                     icon: SvgIcons.tumbs_up,
-                                    height: 17,
+                                    height: 17.h,
                                   ),
                                   5.wGap,
                                   Text('12k', style: style.bold12),

@@ -1,3 +1,5 @@
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
@@ -37,9 +39,9 @@ class _BooksCardState extends State<BooksCard> {
             // ),
           ],
         ),
-        const SizedBox(height: 10),
+        10.wGap,
         SizedBox(
-          height: 100,
+          height: 100.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: 2,
@@ -51,8 +53,8 @@ class _BooksCardState extends State<BooksCard> {
                   child: CustomPaint(
                     painter: GradientBorderPainter(),
                     child: Container(
-                      width: 251,
-                      height: 126,
+                      width: 251.w,
+                      height: 126.h,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         color: Colors.white,
@@ -64,12 +66,12 @@ class _BooksCardState extends State<BooksCard> {
                             padding: const EdgeInsets.all(8.0),
                             child: Image.asset(
                               AssetsPath.sacred, // Update dynamically if needed
-                              width: 120,
-                              height: 120,
+                              width: 120.w,
+                              height: 120.h,
                               fit: BoxFit.contain,
                             ),
                           ),
-                          const Padding(
+                           Padding(
                             padding: EdgeInsets.all(18.0),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -82,7 +84,7 @@ class _BooksCardState extends State<BooksCard> {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                4.wGap,
                                 Text(
                                   'Vyasa',
                                   style: TextStyle(

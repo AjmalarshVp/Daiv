@@ -112,8 +112,8 @@ class StoreCardDiolog extends StatelessWidget {
                       top: -28,
                       left: -0.9,
                       child: Container(
-                        width: 429,
-                        height: 116,
+                        width: 429.w,
+                        height: 116.h,
                         decoration: const BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(
@@ -182,8 +182,8 @@ class StoreCardDiolog extends StatelessWidget {
                                   top: 117,
                                   child: Image.asset(
                                     'assets/png/store_image2.png',
-                                    width: 50,
-                                    height: 50,
+                                    width: 50.w,
+                                    height: 50.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -202,8 +202,8 @@ class StoreCardDiolog extends StatelessWidget {
                                   top: 118,
                                   child: Image.asset(
                                     AssetsPath.store_image3,
-                                    width: 66,
-                                    height: 62,
+                                    width: 66.w,
+                                    height: 62.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -223,8 +223,8 @@ class StoreCardDiolog extends StatelessWidget {
                                   child: Image.asset(
                                     AssetsPath.store_image4,
                                     // 'assets/png/store_image2.png',
-                                    width: 85,
-                                    height: 53,
+                                    width: 85.w,
+                                    height: 53.h,
                                     fit: BoxFit.contain,
                                   ),
                                 ),

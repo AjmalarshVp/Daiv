@@ -66,8 +66,8 @@ class PurohitCard extends StatelessWidget {
                     top: -28,
                     left: -0.9,
                     child: Container(
-                      width: 429,
-                      height: 116,
+                      width: 429.w,
+                      height: 116.h,
                       decoration: const BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(
@@ -117,7 +117,7 @@ class PurohitCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            SizedBox(height: 8),
+                             8.hGap,
                             const Text(
                               'Blessings, Peace,\n and Prosperity in\n Every Purchase.',
                               style: TextStyle(
@@ -128,8 +128,8 @@ class PurohitCard extends StatelessWidget {
                           ],
                         ),
                         Container(
-                          width: 160,
-                          height: 290,
+                          width: 160.w,
+                          height: 290.h,
                           decoration: BoxDecoration(
                             image: DecorationImage(
                               image: AssetImage('assets/png/purohit_man.png'),
