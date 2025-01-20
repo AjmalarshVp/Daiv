@@ -73,17 +73,16 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
         searchIcon: true,
         notificationIcon: true,
         addNewAction: [
-            15.wGap,
-            CustomSvgIcons(
-              onTap: () {
-                HamburgerMenu.show(context);
-              },
-              icon: SvgIcons.drawerIcon,
-              height: 35,
-              width: 35,
-            ),
+          15.wGap,
+          CustomSvgIcons(
+            onTap: () {
+              HamburgerMenu.show(context);
+            },
+            icon: SvgIcons.drawerIcon,
+            height: 35,
+            width: 35,
+          ),
         ],
-
       ),
       body: BlocProvider(
         create: (_) => editProfileBloc,
@@ -173,7 +172,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                   if (canShare) {
                                     canShare = false;
 
-                                      result = await Share.share('_');
+                                    result = await Share.share('_');
 
                                     if (result.status ==
                                             ShareResultStatus.dismissed ||

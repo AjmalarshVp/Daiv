@@ -28,10 +28,10 @@ class _BooksListScreenState extends State<BooksListScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.args.categoryName,
-        favIcon: false,
-        notificationIcon: false,
+        favIcon: true,
+        notificationIcon: true,
         cartIcon: false,
-        searchIcon: false,
+        searchIcon: true,
       ),
       body: SafeArea(
         child: widget.args.bookPreview.isNotEmpty

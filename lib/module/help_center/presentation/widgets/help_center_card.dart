@@ -20,10 +20,10 @@ class HelpCenterCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Container(
-        height: 56.h,
+        height: 65.h,
         width: MediaQuery.sizeOf(context).width,
         margin: const EdgeInsets.all(1),
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           color: Colors.white,
