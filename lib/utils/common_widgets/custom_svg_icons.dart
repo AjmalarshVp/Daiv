@@ -249,6 +249,8 @@ class SvgIcons {
   static String whiteHeart = "assets/svg/white_heart.svg";
   static String redHeart = "assets/svg/red_heart.svg";
   static String checkicon = "assets/svg/checkicon.svg";
+  static String radioButton = "assets/svg/radio_icon.svg";
+  static String filledRadioButton = "assets/svg/filled_radio.svg";
   static String tumbs_up = "assets/svg/tumbs_up.svg";
 
 }
