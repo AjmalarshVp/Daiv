@@ -287,8 +287,10 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       onPressed: () =>
                                                           context.pop(),
                                                       shadow: true,
-                                                      isBorderEnable: true,
+                                                      // isBorderEnable: true,
                                                       label: 'Cancel',
+                                                      bgColor: Color(0xffFFFFFF),
+                                                      textColor: Colors.black,
                                                     ),
                                                   ),
                                                 ],
@@ -303,7 +305,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                         CustomSvgIcons(
                                             icon: SvgIcons.deleteIcon),
                                         5.wGap,
-                                        Text('Delete Shan',
+                                        Text('Delete Clip',
                                             style: style.bold14),
                                       ],
                                     ),

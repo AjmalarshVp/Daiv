@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
-
 import 'arguments/edit_reel_screen_args.dart';
 
 class AddReelScreen extends StatefulWidget {
@@ -34,34 +33,43 @@ class AddReelScreenState extends State<AddReelScreen> {
 
   ValueNotifier<bool> initialised = ValueNotifier(false);
 
+  CameraDescription? currentCamera;
+
+
   @override
   void initState() {
     super.initState();
     getCamera();
   }
 
-  void getCamera() async {
+  Future<void> getCamera() async {
     final cameras = await availableCameras();
-    final firstCamera = cameras.first;
+    currentCamera = cameras.first;
     _controller = CameraController(
-      firstCamera,
+      currentCamera!,
       ResolutionPreset.medium,
     );
-    try {
-      await _controller.initialize();
-    } catch (e) {
-      initialised.value = false;
-      if (context.mounted) {
-        context.pop();
-        CustomSnackBar(
-          context: context,
-          message: 'Please enable camera and mic permissions',
-        ).showWarning();
-      }
-      return;
-    }
+    await _controller.initialize();
     initialised.value = true;
   }
+
+  void switchCamera() async {
+    final cameras = await availableCameras();
+    if (currentCamera == cameras[0]) {
+      currentCamera = cameras[1];
+    } else {
+      currentCamera = cameras[0];
+    }
+
+    _controller = CameraController(
+      currentCamera!,
+      ResolutionPreset.medium,
+    );
+    await _controller.initialize();
+    setState(() {});
+  }
+
+
 
   @override
   void dispose() {
@@ -87,6 +95,7 @@ class AddReelScreenState extends State<AddReelScreen> {
     if (video != null) {
       setState(() {
         recordedFile = video;
+        isGalleryVideo = true;
         _videoPlayerController = VideoPlayerController.file(File(video.path))
           ..initialize().then((_) {
             setState(() {}); // Refresh the UI after initialization
@@ -113,6 +122,7 @@ class AddReelScreenState extends State<AddReelScreen> {
       final file = await _controller.stopVideoRecording();
       setState(() {
         recordedFile = file;
+        isGalleryVideo = false;
         _isRecording = false;
       });
       _playVideo();
@@ -126,6 +136,8 @@ class AddReelScreenState extends State<AddReelScreen> {
   }
 
   XFile? recordedFile;
+  bool isGalleryVideo = false;
+
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +146,9 @@ class AddReelScreenState extends State<AddReelScreen> {
       appBar: CustomAppBar(
         backGroundColor: Colors.white,
         title: '',
-        action: [
+        action: recordedFile == null || !isGalleryVideo
+            ? <Widget>
+        [
           GestureDetector(
             onTap: _toggleFlash,
             child: CustomSvgIcons(
@@ -144,7 +158,8 @@ class AddReelScreenState extends State<AddReelScreen> {
             ),
           ),
           20.wGap,
-        ],
+        ]
+            : <Widget>[],
       ),
       body: ValueListenableBuilder<bool>(
         valueListenable: initialised,
@@ -240,7 +255,9 @@ class AddReelScreenState extends State<AddReelScreen> {
                               ),
                       ),
                       recordedFile == null
-                          ? CustomSvgIcons(icon: SvgIcons.camSwitch)
+                          ? GestureDetector(
+                          onTap: switchCamera,
+                          child: CustomSvgIcons(icon: SvgIcons.camSwitch))
                           : Container(),
                     ],
                   ),

@@ -75,7 +75,7 @@ class _TempleScreenState extends State<TempleScreen>
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Your Temple',
+        title: 'Daiv Mandir',
         action: [
           CustomSvgIcons(
             onTap: () async {

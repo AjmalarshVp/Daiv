@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   bool _isSharing = false;
   bool isLiked = false;
   bool isFollow = false;
+  int? selectedIndex;
+
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
@@ -312,8 +315,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                 },
                                                 child: Text(
                                                     isFollow
-                                                        ? 'Follow'
-                                                        : 'Unfollow',
+                                                        ? 'Unfollow'
+                                                        : 'Follow',
                                                     style: const TextStyle(
                                                         fontSize: 16,
                                                         fontWeight:
@@ -324,18 +327,33 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                             ],
                                           ),
                                           16.hGap,
-                                          Row(
-                                            children: [
-                                              5.wGap,
-                                              const Text(
-                                                'Not interested',
-                                                style: TextStyle(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w700,
-                                                    fontFamily:
-                                                        'Cabinet Grotest'),
-                                              ),
-                                            ],
+                                          GestureDetector(
+                                            onTap: () {
+                                              context.pop();
+                                              showCustomBottomSheet(
+                                                context: context,
+                                                message:
+                                                'Thanks For Your Feedback',
+                                                description: '',
+                                                icon: Icons
+                                                    .check_circle_outline,
+                                                iconColor: Colors
+                                                    .green,
+                                              );
+                                            },
+                                            child: Row(
+                                              children: [
+                                                5.wGap,
+                                                const Text(
+                                                  'Not interested',
+                                                  style: TextStyle(
+                                                      fontSize: 16,
+                                                      fontWeight: FontWeight.w700,
+                                                      fontFamily:
+                                                          'Cabinet Grotest'),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                           16.hGap,
                                           Row(
@@ -348,7 +366,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     context: context,
                                                     builder: (ctx) =>
                                                         CustomBottomSheetContent(
-                                                      height: 200,
+                                                      height: 455.h,
                                                       outerPadding:
                                                           EdgeInsets.zero,
                                                       widget: Column(
@@ -385,53 +403,70 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                           10.hGap,
                                                           const Text(
                                                               'Why are you reporting this post?'),
+                                                          10.hGap,
                                                           ValueListenableBuilder(
                                                               valueListenable:
                                                                   selectedVal,
                                                               builder: (context,
                                                                   val, _) {
                                                                 return SizedBox(
-                                                                  height: 60.h,
+                                                                  height: 200.h,
                                                                   child: ListView
                                                                       .builder(
                                                                           itemCount: report
                                                                               .length,
                                                                           itemBuilder:
                                                                               (context, index) {
-                                                                            return Container(
-                                                                              height: 20.h,
-                                                                              margin: EdgeInsets.symmetric(vertical: 5.h),
-                                                                              child: Row(
-                                                                                children: [
-                                                                                  Container(
-                                                                                    height: 20.h,
-                                                                                    width: 20.w,
-                                                                                    padding: const EdgeInsets.all(10),
-                                                                                    decoration: BoxDecoration(
-                                                                                      border: Border.all(
-                                                                                        color: const Color(0xffAE6F29),
-                                                                                      ),
-                                                                                      shape: BoxShape.circle,
+
+                                                                            return GestureDetector(
+                                                                              onTap: () {
+                                                                                setState(() {
+                                                                                  selectedIndex = index;
+                                                                                });
+                                                                              },
+                                                                              child: Container(
+                                                                                height: 20.h,
+                                                                                margin: EdgeInsets.symmetric(vertical: 8.h,),
+                                                                                child: Row(
+                                                                                  children: [
+                                                                                    CustomSvgIcons(
+                                                                                        icon:
+                                                                                        selectedIndex == index
+                                                                                            ? SvgIcons.filledRadioButton
+                                                                                            : SvgIcons.radioButton),
+
+
+                                                                                    10.wGap,
+                                                                                    Text(
+                                                                                      report[index],
                                                                                     ),
-                                                                                    child: Container(
-                                                                                      height: 10.h,
-                                                                                      width: 10.w,
-                                                                                      decoration: const BoxDecoration(
-                                                                                        shape: BoxShape.circle,
-                                                                                        color: Color(0xffAE6F29),
-                                                                                      ),
-                                                                                    ),
-                                                                                  ),
-                                                                                  10.wGap,
-                                                                                  Text(
-                                                                                    report[index],
-                                                                                  ),
-                                                                                ],
+                                                                                  ],
+                                                                                ),
                                                                               ),
                                                                             );
                                                                           }),
                                                                 );
+                                                                
                                                               }),
+                                                          15.hGap,
+                                                          CommonElevatedButton(label: 'Submit',
+                                                          onPressed:() {
+                                                            if (selectedIndex !=
+                                                                null) {
+                                                              context.pop();
+                                                              showCustomBottomSheet(
+                                                                context: context,
+                                                                message:
+                                                                'Thanks For Your Feedback',
+                                                                description: '',
+                                                                icon: Icons
+                                                                    .check_circle_outline,
+                                                                iconColor: Colors
+                                                                    .green,
+                                                              );
+                                                            }
+                                                          }
+                                                          )
                                                         ],
                                                       ),
                                                     ),
