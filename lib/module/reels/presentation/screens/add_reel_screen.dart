@@ -153,7 +153,7 @@ class AddReelScreenState extends State<AddReelScreen> {
             onTap: _toggleFlash,
             child: CustomSvgIcons(
               icon: flashMode == FlashMode.torch
-                  ? SvgIcons.astroIcon
+                  ? SvgIcons.flashoffIcon
                   : SvgIcons.flashIcon,
             ),
           ),
