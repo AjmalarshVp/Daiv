@@ -14,12 +14,14 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
   const VideoPlayerScreen({super.key, required this.videoArguments});
+
   final VideoArguments videoArguments;
 
   @override
@@ -99,6 +101,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return PopScope(
@@ -387,13 +391,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                         setState(() {
                                           _isSharing = true;
                                         });
-                                        await Share.share('_');
+                                        await Share.share(appLocalizations
+                                            .videoShareTemplates);
                                         setState(() {
                                           _isSharing = false;
                                         });
                                       }
                                     },
-
                                     color: const Color(0xff67687C),
                                     icon: SvgIcons.shareIcon,
                                   ),
@@ -607,6 +611,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
       context: ctx,
       isScrollControlled: true,
       builder: (BuildContext context) {
+        final appLocalizations = AppLocalizations.of(context)!;
+
         return CustomBottomSheetContent(
           outerPadding: EdgeInsets.zero,
           height: 120.h,
@@ -654,26 +660,39 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                   ),
                 ),
                 15.hGap,
-                Row(
-                  children: [
-                    CustomSvgIcons(
-                      icon: SvgIcons.shareIcon,
-                      color: theme
-                          .extension<CustomColors>()!
-                          .grayColors
-                          .secondColor,
-                    ),
-                    10.wGap,
-                    TextWidget(
-                      textContent: 'Share',
-                      tStyle: theme
-                          .extension<TextStyleThemeExtension>()!
-                          .bold16!
-                          .copyWith(
-                            color: const Color(0xff2C2C39),
-                          ),
-                    )
-                  ],
+                GestureDetector(
+                  onTap: () async {
+                    if (!_isSharing) {
+                      setState(() {
+                        _isSharing = true;
+                      });
+                      await Share.share(appLocalizations.videoShareTemplates);
+                      setState(() {
+                        _isSharing = false;
+                      });
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.shareIcon,
+                        color: theme
+                            .extension<CustomColors>()!
+                            .grayColors
+                            .secondColor,
+                      ),
+                      10.wGap,
+                      TextWidget(
+                        textContent: 'Share',
+                        tStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold16!
+                            .copyWith(
+                              color: const Color(0xff2C2C39),
+                            ),
+                      )
+                    ],
+                  ),
                 ),
               ],
             ),
