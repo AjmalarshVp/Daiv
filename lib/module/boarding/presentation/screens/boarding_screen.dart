@@ -23,22 +23,22 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     {
       "image": AssetsPath.onBoardingImage,
       "headtext":"Explore Temple Seva",
-      "title": '"Experience the power of archana and pooja, done in your name."',
+      "title": '"Experience the power of archana and\n pooja, done in your name."',
     },
     {
       "image": AssetsPath.onBoardingImage2,
       "headtext":"Find Purohit with Ease",
-      "title": '"Share your details, and we’ll arrange a Purohit for spiritual experience."',
+      "title": '"Share your details, and we’ll arrange a\n Purohit for spiritual experience."',
     },
     {
       "image": AssetsPath.onBoardingImage3,
       "headtext":"Create your Daiv Mandir",
-      "title": '"Craft a space of devotion that reflects your unique spiritual journey."',
+      "title": '"Craft a space of devotion that reflects\n your unique spiritual journey."',
     },
     {
       "image": AssetsPath.onBoardingImage4,
       "headtext":"Get your Puja Samagri",
-      "title": '"Find everything you need for pooja, from samagri to sacred decor."',
+      "title": '"Find everything you need for pooja,\n from samagri to sacred decor."',
     },
   ];
 

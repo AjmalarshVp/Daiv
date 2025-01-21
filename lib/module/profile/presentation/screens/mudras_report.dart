@@ -175,7 +175,7 @@ class MudrasReporteState extends State<MudrasReport> {
                         else if (historyData != null &&
                             historyData!.content.isEmpty)
                           const Align(
-                            alignment: Alignment.topLeft,
+                            alignment: Alignment.topCenter,
                             child: Padding(
                               padding: EdgeInsets.all(8.0),
                               child: Text(

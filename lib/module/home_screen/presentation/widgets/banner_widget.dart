@@ -48,7 +48,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       },
                       shadow: true,
                       label: "Explore seva booking",
-                      width: 200.w,
+                      width: 185.w,
                       height: 40.h,
                       labelTStyle:
                           const TextStyle(color: Colors.white, fontSize: 12),
