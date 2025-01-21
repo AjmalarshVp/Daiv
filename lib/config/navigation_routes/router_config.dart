@@ -129,6 +129,7 @@ import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
@@ -142,6 +143,7 @@ import 'package:daiv/module/store/categories/presentation/screens/arguments/more
 import 'package:daiv/module/store/categories/presentation/screens/more_categories_screen.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/favourite_screen.dart';
+import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
@@ -215,7 +217,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.splashLanguageScreen,
       builder: (context, state) => SplashLanguageScreen(),
-    ),GoRoute(
+    ),
+    GoRoute(
       path: Routes.languageSelectionScreen,
       builder: (context, state) => const LanguageSelectionScreen(),
     ),
@@ -310,10 +313,10 @@ final router = GoRouter(
       path: Routes.spinningScreen,
       builder: (context, state) => const BhagyaChakraSpinner(),
     ),
-    GoRoute(
-      path: Routes.mudraHistoryScreen,
-      builder: (context, state) => const MudraHistoryScreen(),
-    ),
+    // GoRoute(
+    //   path: Routes.mudraHistoryScreen,
+    //   builder: (context, state) => const MudraHistoryScreen(),
+    // ),
     GoRoute(
       path: Routes.videoLandingPage,
       builder: (context, state) => const VideoLandingPage(),
@@ -783,6 +786,14 @@ final router = GoRouter(
       builder: (context, state) => ExploreListScreen(
         data: state.extra as List<temple.Content>,
       ),
+    ),
+    GoRoute(
+      path: Routes.storeLandingScreen,
+      builder: (context, state) => const StoreLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.sevaLandingScreen,
+      builder: (context, state) => const SevaLandingScreen(),
     ),
   ],
 );

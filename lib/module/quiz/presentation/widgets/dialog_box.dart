@@ -174,7 +174,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Well Played',
+                  textContent: 'Good try!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!

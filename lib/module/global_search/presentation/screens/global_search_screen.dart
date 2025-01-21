@@ -21,7 +21,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../book_screen/presentation/widgets/book_widget.dart';
 import 'package:daiv/module/community_screen/data/community_posts_model.dart'
-as comm;
+    as comm;
 import '../../../community_screen/data/community_posts_model.dart';
 import '../../../community_screen/presentation/screen/community_details.dart';
 import '../../../community_screen/presentation/screen/painter.dart';
@@ -142,8 +142,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                     children: [
                       32.hGap,
                       BlocBuilder<SearchBloc, SearchState>(
-                        buildWhen: (pre, cur) =>
-                        (cur is SetFilterState || cur is RemoveFilterState),
+                        // buildWhen: (pre, cur) =>
+                        //     (cur is SetFilterState || cur is RemoveFilterState),
                         builder: (context, state) {
                           if (state is SetFilterState) {
                             return Row(
@@ -155,19 +155,23 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                     foregroundColor: Colors.black,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8.0),
-                                      side: BorderSide(color: Colors.grey.shade300),
+                                      side: BorderSide(
+                                          color: Colors.grey.shade300),
                                     ),
-                                    padding: EdgeInsets.symmetric(horizontal: 17.w),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 17.w),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       CustomSvgIcons(
-                                        icon: categories[int.parse(state.id)]['icon']!,
+                                        icon: categories[int.parse(state.id)]
+                                            ['icon']!,
                                       ),
                                       8.wGap,
                                       Text(
-                                        categories[int.parse(state.id)]['name']!,
+                                        categories[int.parse(state.id)]
+                                            ['name']!,
                                         style: style.medium14!,
                                         textAlign: TextAlign.center,
                                       ),
@@ -213,14 +217,20 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                             );
                           }
                           final categoryName =
-                          categories[int.parse(state.id)]['name']!;
+                              categories[int.parse(state.id)]['name']!;
                           switch (categoryName) {
                             case 'Pujari':
-                              return ComingSoonWidget(image: AssetsPath.purohit,);
+                              return ComingSoonWidget(
+                                image: AssetsPath.purohit,
+                              );
                             case 'Samagri':
-                              return ComingSoonWidget(image: AssetsPath.lordganesha,);
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
                             case 'Puja Kit':
-                              return ComingSoonWidget(image: AssetsPath.lordganesha,);
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
                             case 'Music':
                               return MusicCard();
                             case 'Books':
@@ -240,7 +250,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           ),
         ),
       ),
-
     );
   }
 }

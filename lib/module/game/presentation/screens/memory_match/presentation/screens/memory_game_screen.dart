@@ -11,6 +11,7 @@ import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -67,8 +68,15 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         GameDialogBox.showFailureDialog(context,
             buttonName: 'Try again!',
             desc: 'Try again, make it count!', onTap: () {
-          context.pop();
-          context.pop();
+          context.pushReplacement(
+            Routes.memoryGameScreen,
+            extra: MemoryGameArgument(
+              image: widget.images.image,
+              id: widget.images.id,
+              currentLevel: widget.images.currentLevel,
+              allLevels: widget.images.allLevels,
+            ),
+          );
         });
       }
     });
@@ -268,8 +276,27 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
       GameDialogBox.showWohDialog(context,
           desc: 'Congratulations Levelled Up',
           buttonName: 'Level ${widget.images.nextId}', onTap: () {
-        context.pop();
-        context.pop();
+        if (widget.images.currentLevel - 1 < widget.images.allLevels.length) {
+          context.pushReplacement(
+            Routes.memoryGameScreen,
+            extra: MemoryGameArgument(
+              image:
+                  widget.images.allLevels[widget.images.currentLevel].allImages,
+              id: widget.images.allLevels[widget.images.currentLevel].id,
+              nextId: (widget.images.currentLevel <
+                      widget.images.allLevels.length - 1)
+                  ? widget.images.allLevels[widget.images.currentLevel]
+                      .sequenceLevel
+                  : null,
+              currentLevel: widget
+                  .images.allLevels[widget.images.currentLevel].sequenceLevel,
+              allLevels: widget.images.allLevels,
+            ),
+          );
+        } else {
+          context.pop();
+          context.pop();
+        }
       });
     }
     return completed;

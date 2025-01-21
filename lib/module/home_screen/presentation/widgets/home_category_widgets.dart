@@ -22,9 +22,9 @@ class HomeCategoryWidgets extends StatelessWidget {
     AssetsPath.homeGameIcon,
   ];
   final List<String> routes = [
-    Routes.productsAndCategoryScreen,
-    Routes.prasadListScreen,
-    Routes.pujariLandingScreen,
+    Routes.storeLandingScreen,
+    Routes.sevaLandingScreen,
+    Routes.storeLandingScreen,
     Routes.gameLandingPage
   ];
 
