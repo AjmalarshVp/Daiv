@@ -136,19 +136,20 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
             child: Stack(
               children: [
                 Positioned(
-                    top: 20,
-                    left: 10,
-                    child: GestureDetector(
-                      onTap: () {
-                        context.push(Routes.mudraHistoryScreen);
-                      },
-                      child: Image.asset(
-                        AssetsPath.spinningCoin,
-                        height: 50,
-                        width: 59,
-                        fit: BoxFit.contain,
-                      ),
-                    )),
+                  top: 20,
+                  left: 10,
+                  child: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.mudrasReportScreen);
+                    },
+                    child: Image.asset(
+                      AssetsPath.spinningCoin,
+                      height: 50,
+                      width: 59,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
