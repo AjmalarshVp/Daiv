@@ -136,17 +136,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               SizedBox(
                                 height: 97.h,
                               ),
-                          
-                              // Container(
-                              //   height: 95.h,
-                              //   width: double.infinity,
-                              //   decoration: const BoxDecoration(
-                              //     image: DecorationImage(
-                              //       image: AssetImage(AssetsPath.flower_wall),
-                              //       fit: BoxFit.cover,
-                              //     ),
-                              //   ),
-                              // ),
                               GestureDetector(
                                 onTap: () {},
                                 child: const HomeScreenBannerWidget(),
