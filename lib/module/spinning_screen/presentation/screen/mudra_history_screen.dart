@@ -19,7 +19,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Madras",
+        title: "Mudras",
         backGroundColor: Colors.white,
         favIcon: false,
       ),

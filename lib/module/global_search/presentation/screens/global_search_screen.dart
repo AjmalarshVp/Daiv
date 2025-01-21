@@ -19,6 +19,15 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../book_screen/presentation/widgets/book_widget.dart';
+import 'package:daiv/module/community_screen/data/community_posts_model.dart'
+    as comm;
+import '../../../community_screen/data/community_posts_model.dart';
+import '../../../community_screen/presentation/screen/community_details.dart';
+import '../../../community_screen/presentation/screen/painter.dart';
+import '../widgets/books_card.dart';
+import '../widgets/coming_soon.dart';
+
 class GlobalSearchScreen extends StatefulWidget {
   const GlobalSearchScreen({super.key});
 
@@ -29,6 +38,7 @@ class GlobalSearchScreen extends StatefulWidget {
 class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   final TextEditingController _editingController = TextEditingController();
   final SearchBloc _bloc = SearchBloc(SearchRepository());
+  comm.CommunityPostsModel? communityPosts;
 
   final List<Map<String, String>> categories = [
     {'icon': SvgIcons.songIcon, 'name': 'Music'},
@@ -122,9 +132,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             create: (context) => _bloc,
             child: BlocListener<SearchBloc, SearchState>(
               listener: (context, state) {
-                // if (state is VideoListState) {
-                //   videosDAta = state.video;
-                // }
+                // Add your listener logic if required
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -134,10 +142,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                     children: [
                       32.hGap,
                       BlocBuilder<SearchBloc, SearchState>(
-                        buildWhen: (pre, cur) {
-                          return (cur is SetFilterState ||
-                              cur is RemoveFilterState);
-                        },
+                        // buildWhen: (pre, cur) =>
+                        //     (cur is SetFilterState || cur is RemoveFilterState),
                         builder: (context, state) {
                           if (state is SetFilterState) {
                             return Row(
@@ -189,42 +195,53 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                         },
                       ),
                       24.hGap,
-                      SevaCard(),
-                      24.hGap,
-                      PurohitCard(),
-                      24.hGap,
-                      StoreCard(),
-                      24.hGap,
-                      PrasadmCard(),
-                      24.hGap,
                       BlocBuilder<SearchBloc, SearchState>(
                         builder: (context, state) {
-                          if (state is MusicListState) {
-                            return state.music.isNotEmpty
-                                ? MusicCard(
-                                    musicModel: state.music,
-                                  )
-                                : const SizedBox();
+                          if (state is! SetFilterState) {
+                            return Column(
+                              children: [
+                                SevaCard(),
+                                24.hGap,
+                                PurohitCard(),
+                                24.hGap,
+                                MusicCard(),
+                                24.hGap,
+                                PrasadmCard(),
+                                24.hGap,
+                                BooksCard(),
+                                24.hGap,
+                                CommunitySearchCard(),
+                                24.hGap,
+                                StoreCard(),
+                              ],
+                            );
                           }
-                          return const SizedBox();
+                          final categoryName =
+                              categories[int.parse(state.id)]['name']!;
+                          switch (categoryName) {
+                            case 'Pujari':
+                              return ComingSoonWidget(
+                                image: AssetsPath.purohit,
+                              );
+                            case 'Samagri':
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
+                            case 'Puja Kit':
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
+                            case 'Music':
+                              return MusicCard();
+                            case 'Books':
+                              return BooksCard();
+                            case 'Community':
+                              return CommunitySearchCard();
+                            default:
+                              return const SizedBox();
+                          }
                         },
                       ),
-                      24.hGap,
-                      BlocBuilder<SearchBloc, SearchState>(
-                        builder: (context, state) {
-                          if (state is VideoListState) {
-                            return state.video.isNotEmpty
-                                ? VideoCard(
-                                    videoData: state.video,
-                                  )
-                                : const SizedBox();
-                          }
-                          return const SizedBox();
-                        },
-                      ),
-                      24.hGap,
-                      CommunitySearchCard(),
-                      15.hGap,
                     ],
                   ),
                 ),

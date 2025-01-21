@@ -151,7 +151,7 @@ class _OptionsState extends State<Options> {
                                   id: widget.videoArguments.id.toString())),
                               icon: state.result
                                   ? SvgIcons.filledFav
-                                  : SvgIcons.heart,
+                                  : SvgIcons.heartIcon,
                             );
                           } else {
                             return CustomSvgIcons(
@@ -159,7 +159,7 @@ class _OptionsState extends State<Options> {
                                   id: widget.videoArguments.id.toString())),
                               icon: widget.videoArguments.isFav
                                   ? SvgIcons.filledFav
-                                  : SvgIcons.heart,
+                                  : SvgIcons.heartIcon,
                             );
                           }
                         },

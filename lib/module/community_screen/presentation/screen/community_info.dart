@@ -24,6 +24,7 @@ class CommunityInfoScreen extends StatefulWidget {
 class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
   bool isJoined = false;
+  bool isMute = true;
 
   @override
   void initState() {
@@ -293,23 +294,49 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                           children: [
                             CustomPaint(
                               painter: GradientBorderPainter(),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    'Mute Notification',
-                                    style: TextStyle(fontSize: 16),
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                    color: Colors.white,
+                                    border: Border(
+                                      top: BorderSide.none,
+                                      right: BorderSide(
+                                          color: Colors.black, width: 0.5),
+                                      left: BorderSide(
+                                          color: Colors.black, width: 0.5),
+                                      bottom: BorderSide(
+                                          color: Colors.black, width: 0.2),
+                                    ),
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10))),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 3, left: 6, bottom: 3),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        'Mute Notification',
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                      Switch(
+                                        activeTrackColor:
+                                            const Color(0xff8C5E26),
+                                        activeColor: Colors.white,
+                                        inactiveThumbColor: Colors.white,
+                                        inactiveTrackColor: Color(0xff8C5E26),
+                                        value: isMute,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            isMute = !isMute;
+                                          });
+                                        },
+                                      ),
+                                    ],
                                   ),
-                                  Switch(
-                                    activeTrackColor: const Color(0xff8C5E26),
-                                    activeColor: Colors.white,
-                                    value: true,
-                                    onChanged: (value) {
-                                      // Handle toggle
-                                    },
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 16),

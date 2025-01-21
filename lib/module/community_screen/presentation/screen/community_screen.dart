@@ -49,49 +49,6 @@ class CommunityScreen extends StatefulWidget {
 }
 
 class _CommunityScreenState extends State<CommunityScreen> {
-  final List<CommunityChannel> communityChannels = [
-    CommunityChannel(
-      title: 'Sri Ayyapa Swamy',
-      description: 'Good morning devotees',
-      imageUrl:
-          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-      date: '07/10/24',
-      notificationCount: 2,
-    ),
-    CommunityChannel(
-      title: 'Marudhamalai Murgan Temple',
-      description: 'Murga the almighty 🙏',
-      imageUrl:
-          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-      date: '07/10/24',
-      notificationCount: 3,
-    ),
-    CommunityChannel(
-      title: 'Marudhamalai Murgan Temple',
-      description: 'Murga the almighty 🙏',
-      imageUrl:
-          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-      date: '07/10/24',
-      notificationCount: 3,
-    ),
-    CommunityChannel(
-      title: 'Marudhamalai Murgan Temple',
-      description: 'Murga the almighty 🙏',
-      imageUrl:
-          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-      date: '07/10/24',
-      notificationCount: 3,
-    ),
-    CommunityChannel(
-      title: 'Marudhamalai Murgan Temple',
-      description: 'Murga the almighty 🙏',
-      imageUrl:
-          'https://media.istockphoto.com/id/508628776/photo/sunset-over-kandariya-mahadeva-temple.jpg?s=612x612&w=0&k=20&c=YOpVZmLiY4ccl_aoWRJhfqLpNEDgjyOGuTAKbobCO-U=',
-      date: '07/10/24',
-      notificationCount: 3,
-    ),
-  ];
-
   bool isLoading = false;
 
   List<Content> exploreCommList = [];
@@ -212,10 +169,18 @@ class _CommunityScreenState extends State<CommunityScreen> {
                               const Spacer(),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(
+                                  context
+                                      .push(
                                     Routes.exploreListScreen,
                                     extra: exploreCommList,
-                                  );
+                                  )
+                                      .then((v) {
+                                    if (context.mounted) {
+                                      context
+                                          .read<CommunityBloc>()
+                                          .add(GetCommunityEvent());
+                                    }
+                                  });
                                 },
                                 child: Text(
                                   "See More",

@@ -3,12 +3,15 @@ import 'package:daiv/module/tarot/domain/i_tarot_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'tarot_event.dart';
+
 part 'tarot_state.dart';
 
 class TarotBloc extends Bloc<TarotEvent, TarotState> {
   final ITarotRepository _repository;
+
   TarotBloc(this._repository) : super(TarotInitialState()) {
     on<GetTarotEvent>(_getTarotEvent);
+    on<CloseButtonClick>(closeButtonClick);
   }
 
   void _getTarotEvent(GetTarotEvent event, Emitter<TarotState> emit) async {
@@ -21,5 +24,9 @@ class TarotBloc extends Bloc<TarotEvent, TarotState> {
     } catch (e) {
       return emit(TarotErrorState(e.toString()));
     }
+  }
+
+  void closeButtonClick(CloseButtonClick event, Emitter<TarotState> emit) {
+    emit(CloseButtonClickState());
   }
 }

@@ -6,9 +6,9 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class MusicCard extends StatelessWidget {
-  final List<SearchMusicModel> musicModel;
+  // final List<SearchMusicModel> musicModel;
 
-  const MusicCard({super.key, required this.musicModel});
+  const MusicCard({super.key, });
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +24,14 @@ class MusicCard extends StatelessWidget {
               textContent: 'Music',
               tStyle: style.bold16!,
             ),
-            TextWidget(
-              textContent: 'See More',
-              tStyle: style.medium14!.copyWith(
-                color: const Color(0xff8C5E26),
-                decoration: TextDecoration.underline,
-                decorationColor: const Color(0xff8C5E26),
-              ),
-            ),
+            // TextWidget(
+            //   textContent: 'See More',
+            //   tStyle: style.medium14!.copyWith(
+            //     color: const Color(0xff8C5E26),
+            //     decoration: TextDecoration.underline,
+            //     decorationColor: const Color(0xff8C5E26),
+            //   ),
+            // ),
           ],
         ),
         12.hGap,
@@ -52,22 +52,22 @@ class MusicCard extends StatelessWidget {
                         width: 118.w,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          image: DecorationImage(
-                            image: NetworkImage(
-                              musicModel[index].songImage?.filePath ?? "",
+                          image: const DecorationImage(
+                            image: AssetImage(
+                              AssetsPath.music_image,
                             ),
                             fit: BoxFit.fill,
                           ),
                         ),
                       ),
                       TextWidget(
-                        textContent: musicModel[index].songName ?? "",
+                        textContent:'Lorem ipsum',
                         maxLines: 1,
                         overFlow: TextOverflow.ellipsis,
                         tStyle: style.bold14!,
                       ),
                       TextWidget(
-                        textContent: musicModel[index].singerName ?? "",
+                        textContent: 'Singer name',
                         maxLines: 1,
                         overFlow: TextOverflow.ellipsis,
                         tStyle: style.regular12!.copyWith(

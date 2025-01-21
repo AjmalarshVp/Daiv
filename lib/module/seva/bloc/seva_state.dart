@@ -143,8 +143,14 @@ final class AllDeitiesFetchedState extends SevaState {
   AllDeitiesFetchedState(this.allDeities);
 }
 
-final class AllTempleByDeitiesNameFetchedState extends SevaState{
+final class AllTempleByDeitiesNameFetchedState extends SevaState {
   final TempleDataByDeityModel templeData;
 
   AllTempleByDeitiesNameFetchedState(this.templeData);
+}
+
+final class TempleAddedFavState extends SevaState {
+  final bool isAdded;
+
+  TempleAddedFavState(this.isAdded);
 }

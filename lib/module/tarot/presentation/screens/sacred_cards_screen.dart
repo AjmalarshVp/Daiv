@@ -11,6 +11,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +31,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   String tarotContent = '';
   bool isLoading = false;
   bool isTarotPlayed = false;
+  late TarotBloc bloc;
 
   late Timer _timer;
   String _timeLeft = ".";
@@ -54,12 +56,15 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
     });
   }
 
-
-
   @override
   void initState() {
     super.initState();
     date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    bloc = TarotBloc(TarotRepositoryImpl())
+      ..add(GetTarotEvent(
+        date: date,
+        isText: true,
+      ));
     _countDownTillTomorrow();
   }
 
@@ -74,13 +79,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => TarotBloc(TarotRepositoryImpl())
-        ..add(
-          GetTarotEvent(
-            date: date,
-            isText: true,
-          ),
-        ),
+      create: (context) => bloc,
       child: BlocConsumer<TarotBloc, TarotState>(
         listener: (context, state) {
           if (state is TarotLoadingState) {
@@ -97,6 +96,9 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
             tarotContent = '';
             isTarotPlayed = true;
           }
+          if (state is CloseButtonClickState) {
+            isTarotPlayed = true;
+          }
         },
         builder: (context, state) {
           return CustomScaffold(
@@ -105,10 +107,16 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
+                  onTap: () {
+                    context.push(Routes.globalSearchScreen);
+                  },
                 ),
                 20.wGap,
                 CustomSvgIcons(
                   icon: SvgIcons.notificationIcon,
+                  onTap: () {
+                    context.push(Routes.notificationAllPage);
+                  },
                 ),
                 15.wGap,
               ],
@@ -263,10 +271,12 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                   children: [
                     const Spacer(),
                     CustomSvgIcons(
-                      icon: SvgIcons.closeCircleIcon,
-                      color: Colors.white,
-                      onTap: () => context.pop(),
-                    ),
+                        icon: SvgIcons.closeCircleIcon,
+                        color: Colors.white,
+                        onTap: () {
+                          bloc.add(CloseButtonClick());
+                          context.pop();
+                        }),
                     10.wGap,
                   ],
                 ),
@@ -277,7 +287,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                     height: 238,
                     child: TextWidget(
                       textContent:
-                      '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                          '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
                           'Om Shreem Maha Lakshmiyai Namaha."',
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,

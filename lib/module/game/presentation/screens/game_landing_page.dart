@@ -100,7 +100,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Anand Kshetra',
+        title: 'Fun Zone',
         action: [
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -251,57 +251,59 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                 children: [
                                   SizedBox(
                                     height: 250.h,
-                                    child: FortuneWheel(
-                                      animateFirst: false,
-                                      indicators: [
-                                        FortuneIndicator(
-                                          alignment: Alignment.topCenter,
-                                          child: Container(
-                                            height: 25.h,
-                                            width: 25.w,
-                                            decoration: const BoxDecoration(
-                                              image: DecorationImage(
-                                                image: AssetImage(
-                                                  'assets/images/game_pointer.png',
+                                    child: Container(
+                                      child: FortuneWheel(
+                                        animateFirst: false,
+                                        indicators: [
+                                          FortuneIndicator(
+                                            alignment: Alignment.topCenter,
+                                            child: Container(
+                                              height: 25.h,
+                                              width: 25.w,
+                                              decoration: const BoxDecoration(
+                                                image: DecorationImage(
+                                                  image: AssetImage(
+                                                    'assets/images/game_pointer.png',
+                                                  ),
+                                                  fit: BoxFit.fill,
                                                 ),
-                                                fit: BoxFit.fill,
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                      // selected: controller.stream,
-                                      items: List.generate(
-                                          state.data.tryLocks.length, (index) {
-                                        return FortuneItem(
-                                          onHorizontalDragStart:
-                                              (dragStartDetails) {},
-                                          onVerticalDragStart:
-                                              (dragStartDetails) {},
-                                          onHorizontalDragDown:
-                                              (dragStartDetails) {},
-                                          onHorizontalDragUpdate:
-                                              (dragStartDetails) {},
-                                          style: FortuneItemStyle(
-                                              color: getColor()),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Text(state
-                                                  .data.tryLocks[index].coins
-                                                  .toString()),
-                                              10.wGap,
-                                              Image.asset(
-                                                AssetsPath.coinIcon,
-                                              )
-                                            ],
-                                          ),
-                                        );
-                                      }),
+                                        ],
+                                        // selected: controller.stream,
+                                        items: List.generate(
+                                            state.data.tryLocks.length, (index) {
+                                          return FortuneItem(
+                                            onHorizontalDragStart:
+                                                (dragStartDetails) {},
+                                            onVerticalDragStart:
+                                                (dragStartDetails) {},
+                                            onHorizontalDragDown:
+                                                (dragStartDetails) {},
+                                            onHorizontalDragUpdate:
+                                                (dragStartDetails) {},
+                                            style: FortuneItemStyle(
+                                                color: getColor()),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(state
+                                                    .data.tryLocks[index].coins
+                                                    .toString()),
+                                                10.wGap,
+                                                Image.asset(
+                                                  AssetsPath.coinIcon,
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        }),
+                                      ),
                                     ),
                                   ),
-                                  10.hGap,
+                                  20.hGap,
                                   ValueListenableBuilder(
                                       valueListenable: earnedMudras,
                                       builder: (context, val, _) {
@@ -409,46 +411,49 @@ class _GameLandingPageState extends State<GameLandingPage> {
                           },
                         ),
                       ),
-                      ValueListenableBuilder(
-                          valueListenable: earnedMudras,
-                          builder: (context, val, _) {
-                            if (val.isEmpty) {
-                              return const SizedBox.shrink();
-                            }
-                            return ClipRRect(
-                              borderRadius:
-                                  BorderRadius.circular(15), // Rounded corners
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(
-                                    sigmaX: 10, sigmaY: 10), // Blur effect
-                                child: Container(
-                                  height: 70.h,
-                                  width: 250.w,
-                                  decoration: BoxDecoration(
-                                    color: Colors.black
-                                        .withOpacity(0.2), // Blurred color
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      TextWidget(
-                                        textContent: 'Wohooo!',
-                                        tStyle: style.bold26!.copyWith(
-                                          color: Colors.black,
+                      Positioned(
+                        bottom: 85,
+                        child: ValueListenableBuilder(
+                            valueListenable: earnedMudras,
+                            builder: (context, val, _) {
+                              if (val.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+                              return ClipRRect(
+                                borderRadius:
+                                    BorderRadius.circular(15), // Rounded corners
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                      sigmaX: 10, sigmaY: 10), // Blur effect
+                                  child: Container(
+                                    height: 70.h,
+                                    width: 250.w,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white
+                                          .withOpacity(0.2), // Blurred color
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        TextWidget(
+                                          textContent: 'Wohooo!',
+                                          tStyle: style.bold26!.copyWith(
+                                            color: Colors.black,
+                                          ),
                                         ),
-                                      ),
-                                      TextWidget(
-                                        textContent: 'Earned $val Mudras !!',
-                                        tStyle: style.regular14!.copyWith(
-                                          color: Colors.black,
+                                        TextWidget(
+                                          textContent: 'Earned $val Mudras !!',
+                                          tStyle: style.regular14!.copyWith(
+                                            color: Colors.black,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          }),
+                              );
+                            }),
+                      ),
                       // Stack(
                       //   alignment: Alignment.center,
                       //   children: [

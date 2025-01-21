@@ -133,10 +133,16 @@ final class GetAllTempleItemsByTempleIdEvent extends SevaEvent {
   GetAllTempleItemsByTempleIdEvent(this.templeId);
 }
 
-final class GetAllDeitiesEvent extends SevaEvent{}
+final class GetAllDeitiesEvent extends SevaEvent {}
 
-final class GetTempleByDietyNameEvent extends SevaEvent{
+final class GetTempleByDietyNameEvent extends SevaEvent {
   final String dietyName;
 
   GetTempleByDietyNameEvent(this.dietyName);
+}
+
+final class AddTempleToFavEvent extends SevaEvent {
+  final String templeId;
+
+  AddTempleToFavEvent(this.templeId);
 }

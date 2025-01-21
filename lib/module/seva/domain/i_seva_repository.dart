@@ -64,4 +64,5 @@ abstract interface class ISevaRepository {
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
   Future<AllDeityModel> getAllDeities();
   Future<TempleDataByDeityModel> getAllTemplesByDeity(String deityName);
+  Future<bool> addTempleToFav(String templeId);
 }
