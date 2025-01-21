@@ -37,7 +37,6 @@ class _HomeScreenState extends State<HomeScreen> {
   late final ProfileBloc _bloc;
   @override
   void initState() {
-    songs = parseSongs(jsonString);
     super.initState();
     _bloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(FetchUserProfileEvent());
@@ -136,6 +135,17 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               SizedBox(
                                 height: 97.h,
+                                height: 107.h,
+                              ),
+                              Container(
+                                height: 95.h,
+                                width: double.infinity,
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage(AssetsPath.flower_wall),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
                               ),
                               // Container(
                               //   height: 95.h,

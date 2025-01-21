@@ -45,41 +45,8 @@ class MudrasReport extends StatefulWidget {
 }
 
 class MudrasReporteState extends State<MudrasReport> {
-  // Dummy prize history list
-  final List<PrizeHistory> prizeHistoryList = [
-    PrizeHistory(
-      prizeName: "Bagyachakra",
-      priceDetails: "You earned 50 Mudras on Bagyachakra",
-      creditDebit: "Credit",
-      amount: 50,
-    ),
-    PrizeHistory(
-      prizeName: "Seva",
-      priceDetails: "You earned 50 Mudras on Bagyachakra",
-      creditDebit: "Credit",
-      amount: 50,
-    ),
-    PrizeHistory(
-      prizeName: "Bagyachakra",
-      priceDetails: "You earned 50 Mudras on Bagyachakra",
-      creditDebit: "Credit",
-      amount: 50,
-    ),
-    PrizeHistory(
-      prizeName: "Seva",
-      priceDetails: "You redeem 50 Mudras on Bagyachakra",
-      creditDebit: "Debit",
-      amount: 50,
-    ),
-    PrizeHistory(
-      prizeName: "Bagyachakra",
-      priceDetails: "You earned 50 Mudras on Bagyachakra",
-      creditDebit: "Credit",
-      amount: 30.25,
-    ),
-  ];
-
   MudrasHistoryModel? historyData;
+  int totalCoins = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -116,6 +83,11 @@ class MudrasReporteState extends State<MudrasReport> {
                   listener: (context, state) {
                     if (state is MudrasHistoryFetchedState) {
                       historyData = state.history;
+                      if (historyData != null) {
+                        for (var i in historyData!.content) {
+                          totalCoins += i.points?.toInt() ?? 0;
+                        }
+                      }
                     }
                   },
                   builder: (context, state) {
@@ -132,7 +104,7 @@ class MudrasReporteState extends State<MudrasReport> {
                         ),
                         20.hGap,
                         CoinsCard(
-                          mudras: widget.totalCoins,
+                          mudras: totalCoins,
                           onPressed: () {},
                         ),
                         20.hGap,

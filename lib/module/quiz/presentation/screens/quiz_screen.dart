@@ -35,12 +35,6 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     _bloc = QuizBloc(QuizRepoImpl())..add(GetQuestionsEvent());
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (timeVal.value > 0) {
-        timeVal.value--;
-      }
-    });
-
     super.initState();
   }
 
@@ -88,6 +82,13 @@ class _QuizScreenState extends State<QuizScreen> {
               return (cur is ResultState);
             },
             listener: (context, state) {
+              if (state is QuestionsState) {
+                _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+                  if (timeVal.value > 0) {
+                    timeVal.value--;
+                  }
+                });
+              }
               if (state is ResultState) {
                 if (state.correctAnswer == state.totalQuestion) {
                   QuizDialogBox.showWohDialog(context);
@@ -245,6 +246,8 @@ class _QuizScreenState extends State<QuizScreen> {
                     ),
                   ],
                 );
+              } else if (state is NoQuizForToday) {
+                return const Center(child: Text('No quiz for today!'));
               } else {
                 return const Column(
                   mainAxisAlignment: MainAxisAlignment.center,

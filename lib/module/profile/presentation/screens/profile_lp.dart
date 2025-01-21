@@ -14,6 +14,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -52,6 +53,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalizations = AppLocalizations.of(context)!;
 
     // Variables for user data
     String? userImage;
@@ -172,7 +174,8 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                   if (canShare) {
                                     canShare = false;
 
-                                    result = await Share.share('_');
+                                    result = await Share.share(
+                                        appLocalizations.profileShare);
 
                                     if (result.status ==
                                             ShareResultStatus.dismissed ||

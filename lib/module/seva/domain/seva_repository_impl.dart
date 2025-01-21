@@ -216,4 +216,15 @@ final class SevaRepositoryImpl implements ISevaRepository {
     );
     return TempleDataByDeityModel.fromJson(res.body);
   }
+
+  @override
+  Future<bool> addTempleToFav(String templeId) async {
+    final res = await _networkService.post(
+      endpoint: ApiEndPoints.addTempleFav,
+      queryParameters: {
+        'templeId': templeId,
+      },
+    );
+    return res.code == 200 || res.code == 201;
+  }
 }
