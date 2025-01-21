@@ -30,7 +30,10 @@ class SpinnerDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: () {
+                      context.pop();
+                      context.pop();
+                    },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
@@ -89,7 +92,9 @@ class SpinnerDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: () {
+                      context.pop();
+                    },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),

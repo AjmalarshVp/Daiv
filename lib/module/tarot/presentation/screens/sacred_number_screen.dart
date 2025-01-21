@@ -11,6 +11,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +31,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   String tarotContent = '';
   bool isLoading = false;
   bool isTarotPlayed = false;
+  late TarotBloc bloc;
 
   late Timer _timer;
   String _timeLeft = "";
@@ -59,6 +61,14 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
     super.initState();
     date = DateFormat('yyyy-MM-dd').format(DateTime.now());
     _countDownTillTomorrow();
+
+    bloc = TarotBloc(TarotRepositoryImpl())
+      ..add(
+        GetTarotEvent(
+          date: date,
+          isText: false,
+        ),
+      );
   }
 
   @override
@@ -72,13 +82,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => TarotBloc(TarotRepositoryImpl())
-        ..add(
-          GetTarotEvent(
-            date: date,
-            isText: false,
-          ),
-        ),
+      create: (context) => bloc,
       child: BlocConsumer<TarotBloc, TarotState>(
         listener: (context, state) {
           if (state is TarotLoadingState) {
@@ -95,6 +99,9 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
             tarotContent = '';
             isTarotPlayed = true;
           }
+          if (state is CloseButtonClickState) {
+            isTarotPlayed = true;
+          }
         },
         builder: (context, state) {
           return CustomScaffold(
@@ -103,10 +110,16 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
+                  onTap: () {
+                    context.push(Routes.globalSearchScreen);
+                  },
                 ),
                 20.wGap,
                 CustomSvgIcons(
                   icon: SvgIcons.notificationIcon,
+                  onTap: () {
+                    context.push(Routes.notificationAllPage);
+                  },
                 ),
                 15.wGap,
               ],
@@ -215,9 +228,11 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                             ),
                           ),
                           const Spacer(),
-                          CommonElevatedButton(
-                            label: _timeLeft,
-                          ),
+                          _timeLeft.isNotEmpty
+                              ? CommonElevatedButton(
+                                  label: _timeLeft,
+                                )
+                              : const SizedBox(),
                           10.hGap,
                         ],
                       ),
@@ -264,7 +279,10 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     CustomSvgIcons(
                       icon: SvgIcons.closeCircleIcon,
                       color: Colors.white,
-                      onTap: () => context.pop(),
+                      onTap: () {
+                        bloc.add(CloseButtonClick());
+                        context.pop();
+                      },
                     ),
                     10.wGap,
                   ],
@@ -307,7 +325,6 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                 //   textColor: Colors.black,
                 //   bgColor: Colors.white,
                 // ),
-
               ],
             ),
           ),

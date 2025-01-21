@@ -31,7 +31,7 @@ class GradientBorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
-      ..shader = LinearGradient(
+      ..shader = const LinearGradient(
         colors: [Colors.white, Color(0x1E1E1E)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,

@@ -42,9 +42,6 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        onBackPressed: () {
-          context.pop();
-        },
         title: 'Videos',
         searchIcon: true,
         notificationIcon: true,

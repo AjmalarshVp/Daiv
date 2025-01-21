@@ -1,13 +1,16 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget({super.key, required this.triggerEvent});
@@ -105,7 +108,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                                   color: const Color(0xff020101),
                                 ),
                             onChanged: (code) {
-                              countryCode.value = code.code ?? '+91';
+                              countryCode.value = code.dialCode ?? '+91';
                             },
                             flagWidth: 23,
                             initialSelection: 'In',
@@ -227,45 +230,54 @@ class _AuthWidgetState extends State<AuthWidget> {
           ),
         ),
         (MediaQuery.of(context).size.height * 0.02).hGap,
-        Text.rich(
-          maxLines: 2,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: 11, fontWeight: FontWeight.w500, height: 1.7.h),
-          const TextSpan(
-            children: <TextSpan>[
-              TextSpan(
-                text: "By continuing you agree to our\n",
-                style: TextStyle(
-                  color: Color(0xff8D8E9F),
-                ),
+        Text(
+          'By continuing you agree to our',
+          style: theme
+              .extension<TextStyleThemeExtension>()!
+              .regular14lightGrey
+              ?.copyWith(
+                fontSize: 12,
               ),
-              TextSpan(
-                text: 'Terms & Conditions',
-                style: TextStyle(
-                  color: Colors.black,
-                  decoration: TextDecoration.underline,
-                  decorationColor: Colors.black38,
-                  decorationThickness: 2,
-                ),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () => context.push(Routes.termsAndCondition),
+              child: Text(
+                'Terms & conditions',
+                style: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .bold14
+                    ?.copyWith(
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
               ),
-              TextSpan(
-                text: '   |   ',
-                style: TextStyle(
-                  color: Colors.black,
-                ),
+            ),
+            10.wGap,
+            Text(
+              '|',
+              style:
+                  theme.extension<TextStyleThemeExtension>()!.bold14?.copyWith(
+                        fontSize: 10,
+                      ),
+            ),
+            10.wGap,
+            GestureDetector(
+              onTap: () => context.push(Routes.privacyPolicy),
+              child: Text(
+                'Privacy policy',
+                style: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .bold14
+                    ?.copyWith(
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
               ),
-              TextSpan(
-                text: 'Privacy Policy',
-                style: TextStyle(
-                  color: Colors.black,
-                  decoration: TextDecoration.underline,
-                  decorationColor: Colors.black38,
-                  decorationThickness: 2,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

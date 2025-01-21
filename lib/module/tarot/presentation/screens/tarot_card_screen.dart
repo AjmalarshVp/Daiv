@@ -25,6 +25,7 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Divine Message',
+
         favIcon: false,
         cartIcon: false,
       ),

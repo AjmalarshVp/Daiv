@@ -172,6 +172,7 @@ class SvgIcons {
   static String myorders = 'assets/svg/My_Orders.svg';
   static String community = 'assets/svg/Community_Channel.svg';
   static String languages = 'assets/svg/Languages.svg';
+  static String languageIcon = 'assets/svg/language_icon.svg';
   static String coupons = 'assets/svg/Coupons_Referrals.svg';
   static String setting = 'assets/svg/Setting.svg';
   static String view_more = 'assets/svg/view_more.svg';
@@ -250,4 +251,6 @@ class SvgIcons {
   static String checkicon = "assets/svg/checkicon.svg";
   static String radioButton = "assets/svg/radio_icon.svg";
   static String filledRadioButton = "assets/svg/filled_radio.svg";
+  static String tumbs_up = "assets/svg/tumbs_up.svg";
+
 }
