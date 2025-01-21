@@ -9,10 +9,11 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../utils/constants/routes_name.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../utils/constants/routes_name.dart';
 
 class AboutBookScreen extends StatefulWidget {
   const AboutBookScreen({required this.book, super.key});
@@ -27,24 +28,10 @@ class _BookreadState extends State<AboutBookScreen> {
   bool hasStartedReading = false;
   bool _isSharing = false;
 
-  void _shareContent() async {
-    if (_isSharing) return;
-    setState(() {
-      _isSharing = true;
-    });
-
-    try {
-      await Share.share('widget.book.bookName');
-    } finally {
-      setState(() {
-        _isSharing = false;
-      });
-    }
-  }
-
-
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.book.bookName ?? '',
@@ -56,7 +43,20 @@ class _BookreadState extends State<AboutBookScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: _shareContent,
+                onTap: () async {
+                  if (_isSharing) return;
+                  setState(() {
+                    _isSharing = true;
+                  });
+
+                  try {
+                    await Share.share(appLocalizations.bookShareTemplates);
+                  } finally {
+                    setState(() {
+                      _isSharing = false;
+                    });
+                  }
+                },
                 child: Align(
                   alignment: Alignment.bottomRight,
                   child: CustomSvgIcons(

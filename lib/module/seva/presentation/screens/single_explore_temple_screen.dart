@@ -45,10 +45,12 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
 
   late final SevaBloc _sevaBloc;
   temple.ExploreTempleDataWithAllItems? templeData;
+  bool isJoined = false;
 
   @override
   void initState() {
     super.initState();
+    isJoined = widget.temple.favourite ?? false;
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(
         GetAllTempleItemsByTempleIdEvent(
@@ -104,10 +106,19 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               ),
                               const SizedBox(width: 10),
                               CustomButton(
-                                label: 'Join',
+                                label: isJoined ? 'Leave' : 'Join',
                                 textColor: Colors.black,
                                 bgColor: Colors.white,
-                                onPressed: () {},
+                                onPressed: () {
+                                  _sevaBloc.add(
+                                    AddTempleToFavEvent(
+                                      widget.temple.templeId.toString(),
+                                    ),
+                                  );
+                                  setState(() {
+                                    isJoined = !isJoined;
+                                  });
+                                },
                               )
                             ],
                           ),

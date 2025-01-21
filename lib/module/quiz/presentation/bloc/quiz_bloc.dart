@@ -24,6 +24,7 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
     List<Questions> data = await repository.getQuestions();
     if (data.isEmpty) {
       emit(NoQuizForToday());
+      print('no quiz for today');
     } else {
       allQue.addAll(data);
       emit(QuestionsState(

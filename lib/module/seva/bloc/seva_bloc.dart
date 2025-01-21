@@ -38,6 +38,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetAllTempleItemsByTempleIdEvent>(_getAllTempleItemsByTempleIdEvent);
     on<GetAllDeitiesEvent>(_getAllDeitiesEvent);
     on<GetTempleByDietyNameEvent>(_getTempleByDietyNameEvent);
+    on<AddTempleToFavEvent>(_addTempleToFavEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -294,6 +295,18 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(AllTempleByDeitiesNameFetchedState(res));
     } catch (e) {
       return;
+    }
+  }
+
+  void _addTempleToFavEvent(
+    AddTempleToFavEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    try {
+      final res = await repository.addTempleToFav(event.templeId);
+      return emit(TempleAddedFavState(res));
+    } catch (e) {
+      return emit(TempleAddedFavState(false));
     }
   }
 }

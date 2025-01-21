@@ -1,3 +1,4 @@
+import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../home_screen/presentation/widgets/create_temple.dart';
@@ -40,69 +41,77 @@ class ExploreChannelsListwidget extends StatefulWidget {
 class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white, // Explicitly set background color to white
-      child: ListView.builder(
-        itemCount: widget.data.length, // List length should be dynamic
-        itemBuilder: (context, index) {
-          // Create the community list item
-          final community = widget.data[index];
-          return ListTile(
-            leading: CircleAvatar(
-              backgroundImage: NetworkImage(
-                community.templeThumbnail?.filePath ?? '',
+    return BlocProvider(
+      create: (context) => CommunityBloc(CommunityRepositoryImpl()),
+      child: Container(
+        color: Colors.white, // Explicitly set background color to white
+        child: ListView.builder(
+          itemCount: widget.data.length, // List length should be dynamic
+          itemBuilder: (context, index) {
+            // Create the community list item
+            final community = widget.data[index];
+            return ListTile(
+              leading: CircleAvatar(
+                backgroundImage: NetworkImage(
+                  community.templeThumbnail?.filePath ?? '',
+                ),
               ),
-            ),
-            title: Text(
-              community.templeName ?? '',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: Colors.black,
-                  ),
-            ),
-            subtitle: Text(
-              '${community.followerCount.toString()} Followers', // Replace with dynamic data
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 12,
-                    color: Colors.black,
-                  ),
-            ),
-            trailing: Container(
-              width: 60,
-              height: 30,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(10)),
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.transparent.withOpacity(0.3),
-                    spreadRadius: 4,
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  )
-                ],
+              title: Text(
+                community.templeName ?? '',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: Colors.black,
+                    ),
               ),
-              child: UnicornOutlineButton(
-                strokeWidth: 2,
-                radius: 10,
-                gradient: const LinearGradient(
-                  colors: [
-                    Color(0xffF2CF66),
-                    Color(0xffFFEAAE),
-                    Color(0xffCD9738)
+              subtitle: Text(
+                '${community.followerCount.toString()} Followers', // Replace with dynamic data
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 12,
+                      color: Colors.black,
+                    ),
+              ),
+              trailing: Container(
+                width: 60,
+                height: 30,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.transparent.withOpacity(0.3),
+                      spreadRadius: 4,
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    )
                   ],
                 ),
-                onPressed: () {
-                  if (widget.onJoinTap != null) {
-                    widget.onJoinTap!();
-                  }
-                },
-                child: const Text('Join', style: TextStyle(fontSize: 15)),
+                child: UnicornOutlineButton(
+                  strokeWidth: 2,
+                  radius: 10,
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xffF2CF66),
+                      Color(0xffFFEAAE),
+                      Color(0xffCD9738)
+                    ],
+                  ),
+                  onPressed: () {
+                    context.read<CommunityBloc>().add(
+                          JoinCommunityEvent(
+                            widget.data[index].id.toString(),
+                          ),
+                        );
+                    setState(() {
+                      widget.data.removeAt(index);
+                    });
+                  },
+                  child: const Text('Join', style: TextStyle(fontSize: 15)),
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

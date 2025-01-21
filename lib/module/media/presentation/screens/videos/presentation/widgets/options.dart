@@ -50,6 +50,8 @@ class _OptionsState extends State<Options> {
     return "$minutes:$seconds";
   }
 
+  bool _isSharing = false;
+
   bool isFav = false;
   late VideoBloc _bloc;
   bool isFavLoading = false;
@@ -166,8 +168,17 @@ class _OptionsState extends State<Options> {
                       CustomSvgIcons(
                         icon: SvgIcons.shareIcon,
                         color: Colors.white,
-                        onTap: () {
-                          Share.share('_');
+                        onTap: () async {
+                          if (!_isSharing) {
+                            setState(() {
+                              _isSharing = true;
+                            });
+                            await Share.share(
+                                appLocalizations.videoShareTemplates);
+                            setState(() {
+                              _isSharing = false;
+                            });
+                          }
                         },
                       ),
                       20.wGap,
