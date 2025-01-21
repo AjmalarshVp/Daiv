@@ -1,9 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:share_plus/share_plus.dart';
-
-
-
 
 void showOptions({
   required BuildContext context,
@@ -37,10 +33,9 @@ void showOptions({
                 height: 24.0,
                 icon: SvgIcons.musicQueueIcon,
               ),
-              title:
-                  const Text(
-                    'Add to Queue',
-                  ),
+              title: const Text(
+                'Add to Queue',
+              ),
               onTap: () {
                 Navigator.pop(context);
                 // Show "Added to Queue" text with an SVG icon
@@ -76,7 +71,6 @@ void showOptions({
                 if (onAddToQueueTap != null) onAddToQueueTap();
               },
             ),
-
           ListTile(
             leading: CustomSvgIcons(
               width: 24.0,
@@ -108,13 +102,7 @@ void showOptions({
               icon: SvgIcons.shareIcon,
             ),
             title: const Text('Share'),
-            onTap: () async {
-              if (!isSharing) {
-                isSharing = true;
-                await Share.share('share');
-                isSharing = false;
-              }
-            },
+            onTap: () => onShareTap?.call(),
           ),
         ],
       ),

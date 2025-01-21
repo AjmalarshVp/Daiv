@@ -6,7 +6,8 @@
     "enterValidPinCode",
     "enterPhoneNumber",
     "enterValidPincode",
-    "nowPlaying"
+    "nowPlaying",
+    "otherReelShare"
   ],
 
   "kn": [
@@ -16,6 +17,7 @@
     "enterValidPinCode",
     "enterPhoneNumber",
     "enterValidPincode",
-    "nowPlaying"
+    "nowPlaying",
+    "otherReelShare"
   ]
 }

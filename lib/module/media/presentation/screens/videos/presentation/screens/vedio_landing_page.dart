@@ -13,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -162,6 +163,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       context: ctx,
       isScrollControlled: true,
       builder: (BuildContext context) {
+        final appLocalizations = AppLocalizations.of(context)!;
+
         return CustomBottomSheetContent(
           outerPadding: EdgeInsets.zero,
           height: 120.h,
@@ -220,7 +223,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                 15.hGap,
                 GestureDetector(
                   onTap: () async {
-                    Share.share('_');
+                    Share.share(appLocalizations.videoShareTemplates);
                   },
                   child: Row(
                     children: [

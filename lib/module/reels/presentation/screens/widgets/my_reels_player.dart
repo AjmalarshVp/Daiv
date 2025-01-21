@@ -7,6 +7,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
@@ -15,6 +16,7 @@ class MyReelsPlayer extends StatefulWidget {
   const MyReelsPlayer({super.key, required this.reelContent});
 
   final MyReelContent reelContent;
+
   @override
   State<MyReelsPlayer> createState() => _MyReelsPlayerState();
 }
@@ -64,6 +66,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Stack(
       children: [
         ValueListenableBuilder<bool>(
@@ -199,7 +203,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                             setState(() {
                               _isSharing = true;
                             });
-                            await Share.share('Check out this song:');
+                            await Share.share(
+                                appLocalizations.reelShareTemplates);
                             setState(() {
                               _isSharing = false;
                             });
