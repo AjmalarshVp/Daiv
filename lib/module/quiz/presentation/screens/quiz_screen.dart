@@ -24,7 +24,7 @@ class _QuizScreenState extends State<QuizScreen> {
   late QuizBloc _bloc;
   final ValueNotifier<double> timeVal = ValueNotifier<double>(30);
   final ValueNotifier<String> answer = ValueNotifier<String>('');
-  late Timer _timer;
+  Timer? _timer;
 
   String get formattedTime {
     int minutes = timeVal.value ~/ 60;
@@ -36,6 +36,28 @@ class _QuizScreenState extends State<QuizScreen> {
   void initState() {
     _bloc = QuizBloc(QuizRepoImpl())..add(GetQuestionsEvent());
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer?.cancel();
+  }
+
+  void _startTimer() {
+    if (_timer != null && _timer!.isActive) {
+      _timer?.cancel();
+    }
+    timeVal.value = 30.0;
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (timeVal.value > 0) {
+        timeVal.value--;
+      } else {
+        if (_timer != null && _timer!.isActive) {
+          _timer?.cancel();
+        }
+      }
+    });
   }
 
   List<String> alphabet = ["A", "B", "C", "D", "E", "F"];
@@ -82,13 +104,6 @@ class _QuizScreenState extends State<QuizScreen> {
               return (cur is ResultState);
             },
             listener: (context, state) {
-              if (state is QuestionsState) {
-                _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-                  if (timeVal.value > 0) {
-                    timeVal.value--;
-                  }
-                });
-              }
               if (state is ResultState) {
                 if (state.correctAnswer == state.totalQuestion) {
                   QuizDialogBox.showWohDialog(context);
@@ -111,12 +126,8 @@ class _QuizScreenState extends State<QuizScreen> {
               answer.value = '';
               if (state is QuestionsState) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  timeVal.value = 30.0;
+                  _startTimer();
                 });
-
-                List<String> sortedOptions = List.from(state.question.options)
-                  ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-
                 return Column(
                   children: [
                     24.hGap,
