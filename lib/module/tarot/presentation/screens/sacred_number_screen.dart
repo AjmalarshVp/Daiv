@@ -106,7 +106,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
         builder: (context, state) {
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Sacred Cards',
+              title: 'Sacred Numbers',
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
@@ -142,7 +142,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       TextWidget(
                         maxLines: 2,
                         textContent:
-                            '"Unfold the message that destiny holds for you."',
+                            '"Pick a number to unveil it’s divine meaning."',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),
@@ -300,9 +300,9 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     width: 263,
                     height: 238,
                     child: TextWidget(
-                      textContent:
-                          '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                          'Om Shreem Maha Lakshmiyai Namaha."',
+                      textContent: tarotContent,
+                          // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                          // 'Om Shreem Maha Lakshmiyai Namaha."',
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,
                       ),

@@ -188,6 +188,7 @@ class SvgIcons {
   static String uncheckedIcon = "assets/svg/unchecked_icon.svg";
   static String locationIcon = "assets/svg/location.svg";
   static String flashIcon = "assets/svg/flash_icon.svg";
+  static String flashoffIcon = "assets/svg/flashoff.svg";
   static String camSwitch = "assets/svg/cam_switch.svg";
   static String musicOutlinedIcon = "assets/svg/music.svg";
   static String boxalphabet = "assets/svg/boxalphabet.svg";

@@ -1,3 +1,5 @@
+import 'package:daiv/module/profile/data/model/follower_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
@@ -162,5 +164,37 @@ class ProfileRepository implements IProfileRepository {
       endpoint: ApiEndPoints.getMudrasHistory,
     );
     return MudrasHistoryModel.fromJson(res.body);
+  }
+
+  @override
+  Future<bool> toggleFollow(int userId) async {
+    final res = await _networkService
+        .put(endpoint: ApiEndPoints.toggleFollow, queryParameters: {
+      "followingId": userId,
+    });
+    return res.body ?? false;
+  }
+
+  @override
+  Future<List<FollowerDataModel>> getAllFollowers() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowers,
+    );
+    FollowerDetails followerDetails = FollowerDetails.fromJson(res.body);
+    List<FollowerDataModel>? followingList = followerDetails.content;
+    print("........$followerDetails");
+
+    return followingList ?? [];
+  }
+
+  @override
+  Future<List<FollowingDataModel>> getAllFollowing() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowing,
+    );
+    FollowingDetails followerDetails = FollowingDetails.fromJson(res.body);
+
+    List<FollowingDataModel>? followingList = followerDetails.content;
+    return followingList ?? [];
   }
 }
