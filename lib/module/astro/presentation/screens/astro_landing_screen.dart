@@ -127,13 +127,13 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                         10.wGap,
                         if (state.userProfile.profilePicturePath != null)
                           CircleAvatar(
-                            radius: 23,
+                            radius: 20,
                             backgroundImage: NetworkImage(
                                 state.userProfile.profilePicturePath),
                           )
                         else
                           const CircleAvatar(
-                            radius: 23,
+                            radius: 10,
                             backgroundImage: AssetImage(AssetsPath.daivLogo),
                           ),
                       ],
@@ -163,6 +163,21 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
               15.wGap,
             ],
           ),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           backgroundColor: Colors.white,
           body: Stack(
             children: [
