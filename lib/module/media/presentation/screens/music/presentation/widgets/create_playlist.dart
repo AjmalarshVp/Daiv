@@ -26,14 +26,14 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
           ),
         ],
       ),
-      child: Row(
+      child: const Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              const Icon(Icons.add, color: Colors.grey, size: 24),
-              const SizedBox(width: 8),
-              const Text(
+              Icon(Icons.add, color: Colors.grey, size: 24),
+              SizedBox(width: 8),
+              Text(
                 "Create Playlist",
                 style: TextStyle(
                   fontSize: 16,
@@ -43,7 +43,7 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
               ),
             ],
           ),
-          const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
+          Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
         ],
       ),
     );

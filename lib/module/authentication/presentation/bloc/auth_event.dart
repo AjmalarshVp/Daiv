@@ -30,3 +30,5 @@ class VerifyOtpEvent extends AuthEvent {
 class TryLetterEvent extends AuthEvent {
   TryLetterEvent();
 }
+
+class GoToEvent extends AuthEvent {}

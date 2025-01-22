@@ -1,5 +1,10 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
   HomeCategoryWidgets({super.key});
@@ -8,13 +13,19 @@ class HomeCategoryWidgets extends StatelessWidget {
     "Puja Essentials",
     "Book Prasadam",
     "Book Purohit",
-    "Anand Kshetra"
+    "Fun  \nZone"
   ];
   final List<String> image = [
-    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
-    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640",
-    "https://m.media-amazon.com/images/I/81-D183LI5L._AC_UF894,1000_QL80_.jpg",
-    "https://cycle.in/cdn/shop/files/SampoornaDurgaPoojaKit01.jpg?v=1724394136&width=640"
+    AssetsPath.homePoojaIcon,
+    AssetsPath.homeBookPrasadam,
+    AssetsPath.homeBookPurohit,
+    AssetsPath.homeGameIcon,
+  ];
+  final List<String> routes = [
+    Routes.storeLandingScreen,
+    Routes.sevaLandingScreen,
+    Routes.storeLandingScreen,
+    Routes.gameLandingPage
   ];
 
   @override
@@ -25,7 +36,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
-        height: size.height * 0.21,
+        height: size.height * 0.22,
         child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
@@ -37,45 +48,48 @@ class HomeCategoryWidgets extends StatelessWidget {
           ),
           itemCount: 4,
           itemBuilder: (context, index) {
-            return Container(
-              decoration: const BoxDecoration(
-                  color: Colors.white,
-                  border: Border(
-                    top: BorderSide.none,
-                    // BorderSide(
-                    //     color: Colors.grey, width: 0.5),
-
-                    left: BorderSide(color: Colors.grey, width: 0.5),
-                    // White border on left
-                    bottom: BorderSide(
-                        color: Colors.grey, width: 0.1), // No border on bottom
-                  ),
-                  borderRadius: BorderRadius.all(Radius.circular(10))),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  children: [
-                    Image.network(
-                      image[index],
-                      width: 50,
-                      height: 46,
+            return GestureDetector(
+              onTap: () {
+                context.push(routes[index],
+                    extra: (routes[index] == Routes.productsAndCategoryScreen)
+                        ? ProductsCategoryScreenArgs(context: context)
+                        : null);
+              },
+              child: Container(
+                decoration: const BoxDecoration(
+                    color: Colors.white,
+                    border: Border(
+                      top: BorderSide.none,
+                      left: BorderSide(color: Colors.grey, width: 0.5),
+                      bottom: BorderSide(color: Colors.grey, width: 0.1),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: SizedBox(
-                        height: 40,
-                        width: 80,
-                        child: Text(
-                          category[index],
-                          textAlign: TextAlign.start,
-                          style: theme
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(color: Colors.black),
-                        ),
+                    borderRadius: BorderRadius.all(Radius.circular(10))),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        image[index],
+                        width: 60,
+                        height: 51,
                       ),
-                    )
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: SizedBox(
+                          height: 48.h,
+                          width: 80,
+                          child: Text(
+                            category[index],
+                            textAlign: TextAlign.start,
+                            style: theme
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(color: Colors.black),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             );

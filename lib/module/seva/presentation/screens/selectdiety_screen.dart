@@ -1,52 +1,34 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/module/seva/data/all_deity_model.dart' as deity;
+import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
-import '../../data/seva_module.dart'; // Reusing the Seva module
-import '../widgets/seva_widget.dart'; // Reusing Seva widget
-import '../widgets/search_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class DeityListScreen extends StatefulWidget {
-  const DeityListScreen({super.key});
+  const DeityListScreen({super.key, required this.allDeityData});
+  final deity.AllDeityModel allDeityData;
 
   @override
   DeityListScreenState createState() => DeityListScreenState();
 }
 
 class DeityListScreenState extends State<DeityListScreen> {
-  final List<Seva> deityList = [
-    Seva(name: 'Saraswati', image: 'assets/png/saraswati.png'),
-    Seva(name: 'Shiva', image: 'assets/png/shivaa.png'),
-    Seva(name: 'Vishnu', image: 'assets/png/vishnu.png'),
-    Seva(name: 'Durga', image: 'assets/png/durga.png'),
-    Seva(name: 'Parvathi', image: 'assets/png/parvati.png'),
-    Seva(name: 'Ganesh', image: 'assets/png/ganesh.png'),
-    Seva(name: 'Krishna', image: 'assets/png/krishna.png'),
-    Seva(name: 'Hanuman', image: 'assets/png/hanuman.png'),
-    Seva(name: 'Ram', image: 'assets/png/ram.png'),
-  ];
-
-  List<Seva> filteredDeityList = [];
   TextEditingController searchController = TextEditingController();
+  String selectedId = '';
+  List<deity.Content> allDeitiesList = [];
 
   @override
   void initState() {
     super.initState();
-    filteredDeityList = deityList;
-    searchController.addListener(_filterDeities);
-  }
-
-  void _filterDeities() {
-    String query = searchController.text.toLowerCase();
-    setState(() {
-      filteredDeityList = deityList
-          .where((deity) => deity.name.toLowerCase().contains(query))
-          .toList();
-    });
+    allDeitiesList = widget.allDeityData.content;
   }
 
   @override
   void dispose() {
-    searchController.removeListener(_filterDeities);
     searchController.dispose();
     super.dispose();
   }
@@ -63,20 +45,84 @@ class DeityListScreenState extends State<DeityListScreen> {
           SearchWidget(
             searchController: searchController,
             onSearch: (query) {
-              _filterDeities();
+              setState(() {
+                allDeitiesList = widget.allDeityData.content.where((deity) {
+                  return deity.dietyName!
+                      .toLowerCase()
+                      .contains(query.toLowerCase());
+                }).toList();
+                print('all deities $allDeitiesList');
+              });
             },
           ),
           Expanded(
             child: ListView.builder(
-              itemCount: filteredDeityList.length,
+              itemCount: allDeitiesList.length,
               itemBuilder: (context, index) {
-                return SevaModuleWidget(seva: filteredDeityList[index]);
+                final item = allDeitiesList[index];
+                return Container(
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          item.dietyUrl ?? '',
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) {
+                            return const Center(
+                                child: CircularProgressIndicator());
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 15),
+                      Expanded(
+                        child: Text(
+                          item.dietyName ?? '',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF363B4B),
+                          ),
+                        ),
+                      ),
+                      Radio<String>(
+                        value: item.dietyName.toString(),
+                        groupValue: selectedId,
+                        onChanged: (value) {
+                          if (value != null) {
+                            setState(() {
+                              selectedId = value;
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                );
               },
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: CommonElevatedButton(label: 'Apply'),
+            child: CommonElevatedButton(
+              label: 'Apply',
+              isDisable: selectedId.isEmpty,
+              onPressed: () {
+                context.push(
+                  Routes.exploreTempleDietyStateScreen,
+                  extra: selectedId,
+                );
+              },
+            ),
           ),
         ],
       ),

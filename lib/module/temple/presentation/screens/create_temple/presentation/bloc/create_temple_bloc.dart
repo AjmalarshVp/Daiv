@@ -53,8 +53,17 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
   _getAllDeity(GetAllDeity event, Emitter<CreateTempleState> emit) async {
     try {
       DeityModel deity = await repository.getAllDeities();
+
+      List<Deity> userGod = [];
+
+      for (var action in deity.deity) {
+        if (action.userUploaded) {
+          userGod.add(action);
+        }
+      }
       if (deity.deity.isNotEmpty) {
         emit(GetDeityState(allDeity: deity.deity));
+        emit(GetUserDeityState(allDeity: userGod));
       } else {
         emit(GetDeityState(allDeity: const []));
       }

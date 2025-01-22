@@ -5,7 +5,7 @@ class LanguageUseCase {
   Future<String> checkIfThereAnyLocale() async {
     return await SecureStorage()
             .read(key: SecureStorageEnum.selectedLocale.name) ??
-        'en';
+        'en_US';
   }
 
   static String getLanguage(String locale) {

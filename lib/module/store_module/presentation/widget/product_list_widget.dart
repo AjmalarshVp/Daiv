@@ -1,13 +1,11 @@
+import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
+import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../utils/common_widgets/custom_border_widget.dart';
-import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/assets_path.dart';
-import '../../../../utils/constants/routes_name.dart';
-import '../screen/arguments/product_details_args.dart';
-import '../screen/Product_detail_screen.dart';
 
 class ProductListWidget extends StatefulWidget {
   final String categoryName;
@@ -17,7 +15,6 @@ class ProductListWidget extends StatefulWidget {
   final String amount;
   final String offer;
   final String price;
-
 
   const ProductListWidget({
     required this.categoryName,
@@ -75,16 +72,17 @@ class _ProductListWidgetState extends State<ProductListWidget> {
                           height: 130,
                           width: 138,
                           child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),  // Clip the image with the same radius
+                            borderRadius: BorderRadius.circular(
+                                12), // Clip the image with the same radius
                             child: Image.network(
                               widget.imagePath,
                               height: 108,
                               width: 102,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                             ),
                           ),
                         ),
-                      const SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
                           widget.productName,
                           style: const TextStyle(
@@ -169,12 +167,10 @@ class _ProductListWidgetState extends State<ProductListWidget> {
             width: double.infinity,
             height: 29,
             onPressed: () {
-              // Add your cart functionality here
             },
           ),
         ],
       ),
     );
-
   }
 }

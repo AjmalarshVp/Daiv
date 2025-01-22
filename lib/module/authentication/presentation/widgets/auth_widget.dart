@@ -5,9 +5,11 @@ import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget({super.key, required this.triggerEvent});
@@ -22,7 +24,7 @@ class _AuthWidgetState extends State<AuthWidget> {
   final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
   final FocusNode phoneNumberFocusNode = FocusNode();
   final ValueNotifier<int> effect = ValueNotifier<int>(
-      0); // 0 is for disable , 1 is for enable , 2 is for Error
+      0); // 0 is for disable , 1 is for enable , 2 is for Error, 3 is for loading
 
   @override
   void dispose() {
@@ -50,11 +52,11 @@ class _AuthWidgetState extends State<AuthWidget> {
         const Align(
           alignment: Alignment.centerLeft,
           child: TextWidget(
-            textContent: 'Enter your phone number*',
+            textContent: 'Enter your Phone Number*',
             tStyle: TextStyle(
-                color: Color(0xff8D8E9F),
-                fontSize: 16,
-                fontWeight: FontWeight.w400),
+                color: Color(0xff2C2C39),
+                fontSize: 14,
+                fontWeight: FontWeight.w700),
           ),
         ),
         10.hGap,
@@ -100,12 +102,12 @@ class _AuthWidgetState extends State<AuthWidget> {
                             padding: EdgeInsets.only(right: 0.w),
                             textStyle: theme
                                 .extension<TextStyleThemeExtension>()!
-                                .regular14!
+                                .semiBold16!
                                 .copyWith(
-                                  color: const Color(0xffACAEC3),
+                                  color: const Color(0xff020101),
                                 ),
                             onChanged: (code) {
-                              countryCode.value = code.code ?? '+91';
+                              countryCode.value = code.dialCode ?? '+91';
                             },
                             flagWidth: 23,
                             initialSelection: 'In',
@@ -162,7 +164,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             style: const TextStyle(
                               color: Colors.black,
                               fontSize: 14,
-                              fontWeight: FontWeight.w400,
+                              fontWeight: FontWeight.w600,
                               letterSpacing: 4,
                             ),
                             inputFormatters: [
@@ -184,6 +186,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     if (_controller.text.length < 10) {
                       effect.value = 2;
                     } else {
+                      effect.value = 3;
                       // function to trigger for otp
                       widget.triggerEvent(
                         GetOtpEvent(
@@ -194,6 +197,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     }
                   },
                   label: 'Generate OTP',
+                  isLoading: value == 3,
                   isDisable: (value == 0 || value == 2) ? true : false,
                 )
               ],
@@ -227,45 +231,54 @@ class _AuthWidgetState extends State<AuthWidget> {
           ),
         ),
         (MediaQuery.of(context).size.height * 0.02).hGap,
-        Text.rich(
-          maxLines: 2,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: 11, fontWeight: FontWeight.w500, height: 1.7.h),
-          const TextSpan(
-            children: <TextSpan>[
-              TextSpan(
-                text: "By continuing you agree to our\n",
-                style: TextStyle(
-                  color: Color(0xff8D8E9F),
-                ),
+        Text(
+          'By continuing you agree to our',
+          style: theme
+              .extension<TextStyleThemeExtension>()!
+              .regular14lightGrey
+              ?.copyWith(
+                fontSize: 12,
               ),
-              TextSpan(
-                text: 'Terms & Conditions',
-                style: TextStyle(
-                  color: Colors.black,
-                  decoration: TextDecoration.underline,
-                  decorationColor: Colors.black38,
-                  decorationThickness: 2,
-                ),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () => context.push(Routes.termsAndCondition),
+              child: Text(
+                'Terms & conditions',
+                style: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .bold14
+                    ?.copyWith(
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
               ),
-              TextSpan(
-                text: '   |   ',
-                style: TextStyle(
-                  color: Colors.black,
-                ),
+            ),
+            10.wGap,
+            Text(
+              '|',
+              style:
+                  theme.extension<TextStyleThemeExtension>()!.bold14?.copyWith(
+                        fontSize: 10,
+                      ),
+            ),
+            10.wGap,
+            GestureDetector(
+              onTap: () => context.push(Routes.privacyPolicy),
+              child: Text(
+                'Privacy policy',
+                style: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .bold14
+                    ?.copyWith(
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
               ),
-              TextSpan(
-                text: 'Privacy Policy',
-                style: TextStyle(
-                  color: Colors.black,
-                  decoration: TextDecoration.underline,
-                  decorationColor: Colors.black38,
-                  decorationThickness: 2,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

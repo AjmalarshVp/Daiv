@@ -1,0 +1,325 @@
+import 'package:daiv/common_import.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
+
+class StoreFilterScreen extends StatefulWidget {
+  const StoreFilterScreen({super.key});
+
+  @override
+  State<StoreFilterScreen> createState() => _StoreFilterScreenState();
+}
+
+class _StoreFilterScreenState extends State<StoreFilterScreen> {
+  RangeValues _priceRange = const RangeValues(0, 10000);
+
+  List<String> categories = ["Price", "Category", "Discounts"];
+  int selectedCategoryIndex = 0;
+
+  Map<String, List<Map<String, String>>> categoryOptions = {
+    "Category": [
+      {"name": "Daily Puja Kit"},
+      {"name": "Idols Combo Kit"},
+      {"name": "Festival Kits"},
+      {"name": "Puja Utensils"},
+      {"name": "Flowers Kit"},
+    ],
+    "Discounts": [
+      {"name": "50% & above "},
+      {"name": "40% & above "},
+      {"name": "30% & above "},
+      {"name": "20% & above "},
+      {"name": "10% & above "},
+    ],
+  };
+
+  Map<String, List<bool>> categorySelection = {};
+
+  TextEditingController searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    categoryOptions.forEach((key, value) {
+      categorySelection[key] = List.generate(value.length, (index) => false);
+    });
+  }
+
+  void applyFilters(BuildContext context) {
+    Map<String, dynamic> selectedFilters = {};
+    selectedFilters["Price"] = {
+      "min": _priceRange.start.toInt(),
+      "max": _priceRange.end.toInt(),
+    };
+
+    categoryOptions.forEach((category, options) {
+      List<String> selectedOptions = [];
+      for (int i = 0; i < options.length; i++) {
+        if (categorySelection[category]![i]) {
+          selectedOptions.add(options[i]['name']!);
+        }
+      }
+      selectedFilters[category] = selectedOptions;
+    });
+
+    context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScaffold(
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        title: 'Filter',
+      ),
+      body: SafeArea(
+        child: Row(
+          children: [
+            Container(
+              width: 125,
+              decoration: BoxDecoration(
+                  border: Border(
+                right: BorderSide(color: Colors.grey.shade200, width: 1),
+                bottom: BorderSide(color: Colors.grey.shade200, width: 1),
+              )),
+              child: ListView.builder(
+                itemCount: categories.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    selectedTileColor: const Color(0xffcd9738),
+                    title: Text(
+                      categories[index],
+                      style: TextStyle(
+                        color: selectedCategoryIndex == index
+                            ? Colors.white
+                            : Colors.black,
+                        fontWeight: selectedCategoryIndex == index
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                      ),
+                    ),
+                    selected: selectedCategoryIndex == index,
+                    onTap: () {
+                      setState(() {
+                        selectedCategoryIndex = index;
+                      });
+                    },
+                  );
+                },
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (categories[selectedCategoryIndex] == "Price")
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          20.hGap,
+                          const Text("Select price range"),
+                          5.hGap,
+                          SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              activeTrackColor: const Color(0xffcd9738),
+                              inactiveTrackColor: Colors.grey.shade300,
+                              thumbColor: Colors.white,
+                              overlayColor: const Color(0x29cd9738),
+                              valueIndicatorColor: const Color(0xffcd9738),
+                              activeTickMarkColor: Colors.transparent,
+                              inactiveTickMarkColor: Colors.transparent,
+                              trackHeight: 6.0,
+                              thumbShape: const _CustomThumbShape(),
+                            ),
+                            child: RangeSlider(
+                              values: _priceRange,
+                              min: 0,
+                              max: 10000,
+                              divisions: 30,
+                              labels: RangeLabels(
+                                "₹${_priceRange.start.toInt()}",
+                                "₹${_priceRange.end.toInt()}",
+                              ),
+                              onChanged: (RangeValues values) {
+                                setState(() {
+                                  _priceRange = values;
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                  if (categories[selectedCategoryIndex] != "Price")
+                    Expanded(
+                      child: Column(
+                        children: [
+                          categories[selectedCategoryIndex] == "Category"
+                              ? SizedBox()
+                              : const Padding(
+                                  padding: EdgeInsets.all(8.0),
+                                ),
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: categoryOptions[
+                                      categories[selectedCategoryIndex]]!
+                                  .where((option) => option['name']!
+                                      .toLowerCase()
+                                      .contains(
+                                          searchController.text.toLowerCase()))
+                                  .length,
+                              itemBuilder: (context, index) {
+                                var filteredOptions = categoryOptions[
+                                        categories[selectedCategoryIndex]]!
+                                    .where((option) => option['name']!
+                                        .toLowerCase()
+                                        .contains(searchController.text
+                                            .toLowerCase()))
+                                    .toList();
+                                var option = filteredOptions[index];
+                                int optionIndex = categoryOptions[
+                                        categories[selectedCategoryIndex]]!
+                                    .indexOf(option);
+
+                                bool isMultiSelectionCategory =
+                                    categories[selectedCategoryIndex] ==
+                                            "Category" ||
+                                        categories[selectedCategoryIndex] ==
+                                            "Discounts";
+                                return InkWell(
+                                  child: Container(
+                                    margin: const EdgeInsets.symmetric(
+                                        vertical: 4.0, horizontal: 8.0),
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      children: [
+                                        if (isMultiSelectionCategory)
+                                          Checkbox(
+                                            activeColor:
+                                                const Color(0xffcd9738),
+                                            checkColor: Colors.white,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                            ),
+                                            value: categorySelection[categories[
+                                                    selectedCategoryIndex]]![
+                                                optionIndex],
+                                            onChanged: (bool? value) {
+                                              setState(() {
+                                                categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex] = value!;
+                                              });
+                                            },
+                                          ),
+                                        const SizedBox(width: 5),
+                                        Expanded(
+                                          child: Text(
+                                            option['name']!,
+                                            style: const TextStyle(
+                                              fontSize:
+                                                  18, // Increased font size for better visibility
+                                              fontWeight: FontWeight
+                                                  .w500, // Slightly bolder text for emphasis
+                                              color: Colors.black, // Text color
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  // Bottom buttons
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Row(
+          children: [
+            Expanded(
+              child: CommonElevatedButton(
+                label: "Clear All",
+                onPressed: () {
+                  setState(() {
+                    _priceRange = const RangeValues(0, 10000);
+                    categorySelection.forEach((key, value) {
+                      for (int i = 0; i < value.length; i++) {
+                        value[i] = false;
+                      }
+                    });
+                    searchController.clear();
+                  });
+                },
+                shadow: true,
+                bgColor: Colors.white,
+                textColor: Colors.black,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: CommonElevatedButton(
+                label: "Apply",
+                onPressed: () => applyFilters(context),
+                shadow: true,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CustomThumbShape extends SliderComponentShape {
+  const _CustomThumbShape();
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) {
+    return const Size(24.0, 24.0); // Custom thumb size
+  }
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter? labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    final Paint fillPaint = Paint()
+      ..color = sliderTheme.thumbColor!
+      ..style = PaintingStyle.fill;
+
+    final Paint borderPaint = Paint()
+      ..color = Colors.red
+      ..strokeWidth = 20.0
+      ..style = PaintingStyle.stroke;
+
+    context.canvas.drawCircle(center, 12.0, fillPaint); // Filled circle
+    context.canvas.drawCircle(center, 12.0, borderPaint); // Border circle
+  }
+}

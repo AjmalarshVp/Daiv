@@ -1,0 +1,200 @@
+import 'package:daiv/module/profile/data/model/follower_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
+import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/general_users_model.dart';
+import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
+import 'package:daiv/module/profile/data/model/total_coins_model.dart';
+import 'package:dio/dio.dart';
+
+import '../../../../core/network/network_service.dart';
+import '../../../../utils/constants/api_end_points.dart';
+import '../model/ph_otp_model.dart';
+import '../model/ph_otp_verify_model.dart';
+import '../model/user_profile_get_model.dart';
+import '../model/user_profile_post_model.dart';
+import 'i_profile_repository.dart';
+
+class ProfileRepository implements IProfileRepository {
+  final _networkService = NetworkService();
+
+  @override
+  Future<PhOtpSent> sendOtp(
+      {required String countryCode, required String phoneNumber}) async {
+    try {
+      final response = await _networkService.post(
+        endpoint: ApiEndPoints.postSendOtp,
+        data: {
+          'countryCode': countryCode,
+          'phoneNumber': phoneNumber,
+        },
+      );
+
+      print('Response status code: ${response.code}');
+      print('Response Body: ${response.body}');
+      print('Response Message: ${response.message}');
+
+      if (response.code == 200) {
+        return PhOtpSent.fromJson(response.body);
+      } else {
+        throw Exception('Failed to send OTP: ${response.message}');
+      }
+    } catch (e) {
+      print('Error when making network call: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> verifyPhone(PhoneVerificationRequest request) async {
+    try {
+      final response = await _networkService.post(
+        endpoint: ApiEndPoints.postVerifyOtp,
+        data: request.toJson(),
+      );
+
+      print('Response Body: ${response.body}');
+      print('Response Message: ${response.message}');
+
+      if (response.code != 200) {
+        throw Exception('Failed to verify phone');
+      }
+    } catch (e) {
+      print('Error when making network call: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<UserProfileModel> fetchUserProfile() async {
+    try {
+      print('Fetching User Profile...');
+      final response = await _networkService.get(
+        endpoint: ApiEndPoints.getUserProfile,
+      );
+
+      if (response.body is Map<String, dynamic>) {
+        return UserProfileModel.fromJson(response.body);
+      } else {
+        throw Exception('Unexpected response format: ${response.body}');
+      }
+    } catch (e) {
+      print('Error fetching User Profile: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> updateUserProfile(UserProfilePost profile) async {
+    try {
+      final queryParameters = {
+        "fullName": profile.fullName,
+        "email": profile.email,
+        "countryCode": profile.countryCode,
+        "phoneNumber": profile.phoneNumber,
+        "bio": profile.bio,
+        "address": profile.address,
+      };
+
+      final formData = FormData.fromMap({
+        if (profile.profilePicture.isNotEmpty)
+          "profilePicture":
+              await MultipartFile.fromFile(profile.profilePicture),
+      });
+
+      final response = await _networkService.post(
+        endpoint: ApiEndPoints.postUpdateUserProfile,
+        queryParameters: queryParameters,
+        formData: formData,
+      );
+
+      if (response.code == 200 && response.body != null) {
+        return "Profile updated successfully!";
+      } else {
+        return "Failed to update profile: ${response.message}";
+      }
+    } catch (e) {
+      return "Error occurred while updating profile: $e";
+    }
+  }
+
+  @override
+  Future<bool> verifyEmail() async {
+    try {
+      final response = await _networkService.get(
+        endpoint: ApiEndPoints.postVerifyEmail,
+      );
+
+      if (response.error) {
+        throw response;
+      } else {
+        return true;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  Future<TotalCoinsModel> getTotalCoins() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getTotalCoins,
+    );
+    return TotalCoinsModel.fromJson(res.body);
+  }
+
+  @override
+  Future<FollowersFollowingModel> getAllFollowersAndFollowing() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowersAndFollowing,
+    );
+    return FollowersFollowingModel.fromJson(res.body);
+  }
+
+  @override
+  Future<GeneralUserModel> getAllGeneralUsers() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getGeneralUsers,
+    );
+    return GeneralUserModel.fromJson(res.body);
+  }
+
+  @override
+  Future<MudrasHistoryModel> getAllMudrasHistory() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getMudrasHistory,
+    );
+    return MudrasHistoryModel.fromJson(res.body);
+  }
+
+  @override
+  Future<bool> toggleFollow(int userId) async {
+    final res = await _networkService
+        .put(endpoint: ApiEndPoints.toggleFollow, queryParameters: {
+      "followingId": userId,
+    });
+    return res.body ?? false;
+  }
+
+  @override
+  Future<List<FollowerDataModel>> getAllFollowers() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowers,
+    );
+    FollowerDetails followerDetails = FollowerDetails.fromJson(res.body);
+    List<FollowerDataModel>? followingList = followerDetails.content;
+    print("........$followerDetails");
+
+    return followingList ?? [];
+  }
+
+  @override
+  Future<List<FollowingDataModel>> getAllFollowing() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getFollowing,
+    );
+    FollowingDetails followerDetails = FollowingDetails.fromJson(res.body);
+
+    List<FollowingDataModel>? followingList = followerDetails.content;
+    return followingList ?? [];
+  }
+}

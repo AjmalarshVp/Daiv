@@ -13,6 +13,20 @@ class TextFieldValidators {
     return null;
   }
 
+  String? validateBio(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppLocalizations.of(context)!.enterValidBio;
+    }
+    return null;
+  }
+
+  String? validateDob(String? value) {
+    if (value == null || value.trim().isEmpty || value.trim().length < 10) {
+      return 'Enter valid Date of Birth';
+    }
+    return null;
+  }
+
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return AppLocalizations.of(context)!.enterValidEmail;
@@ -43,4 +57,8 @@ class TextFieldValidators {
     }
     return null;
   }
+}
+
+extension on AppLocalizations {
+  String? get enterValidBio => 'Please enter valid bio';
 }

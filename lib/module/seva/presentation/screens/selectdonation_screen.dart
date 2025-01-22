@@ -1,9 +1,17 @@
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/temple_explore_args.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
-import '../../data/seva_module.dart';
-import '../widgets/seva_widget.dart';
-import '../widgets/search_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class DonationListScreen extends StatefulWidget {
   const DonationListScreen({super.key});
@@ -13,69 +21,108 @@ class DonationListScreen extends StatefulWidget {
 }
 
 class DonationListScreenState extends State<DonationListScreen> {
-  final List<Seva> donationList = [
-    Seva(name: 'Annadaan Donation', image: 'assets/png/annadaan.png'),
-    Seva(name: 'Godaan Donation', image: 'assets/png/godaan.png'),
-    Seva(name: 'Clothes Donation', image: 'assets/png/clothes.png'),
-    Seva(name: 'Education Donation', image: 'assets/png/education.png'),
-    Seva(name: 'Deep Daan', image: 'assets/png/deep.png'),
-    Seva(name: 'Samagri Donation', image: 'assets/png/samagri.png'),
-  ];
-
-  List<Seva> filteredDonationList = [];
+  List<Content> filteredDonationList = [];
   TextEditingController searchController = TextEditingController();
+  late final SevaBloc _bloc;
+  Set<Content> selectedDonations = {};
+  String selectedItemId = '';
 
   @override
   void initState() {
     super.initState();
-    filteredDonationList = donationList;
-    searchController.addListener(_filterDonations);
-  }
-
-  void _filterDonations() {
-    String query = searchController.text.toLowerCase();
-    setState(() {
-      filteredDonationList = donationList
-          .where((donation) => donation.name.toLowerCase().contains(query))
-          .toList();
-    });
+    _bloc = SevaBloc(SevaRepositoryImpl())
+      ..add(GetAllDonationsEvent('DONATION_CAMPAIGN'));
   }
 
   @override
   void dispose() {
-    searchController.removeListener(_filterDonations);
     searchController.dispose();
     super.dispose();
   }
 
+  void handleSelection(Content seva, bool isSelected) {
+    setState(() {
+      if (isSelected && selectedDonations.isEmpty) {
+        selectedDonations.add(seva);
+      } else {
+        selectedDonations.remove(seva);
+      }
+      print('curr donation in $selectedDonations');
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: 'Select Donation',
-      ),
-      body: Column(
-        children: [
-          SearchWidget(
-            searchController: searchController,
-            onSearch: (query) {
-              _filterDonations();
-            },
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: filteredDonationList.length,
-              itemBuilder: (context, index) {
-                return SevaModuleWidget(seva: filteredDonationList[index]);
-              },
+    return BlocProvider(
+      create: (context) => _bloc,
+      child: BlocConsumer<SevaBloc, SevaState>(
+        listener: (context, state) {
+          if (state is AllDonationsFetchedState) {
+            filteredDonationList.addAll(state.sevaRes.content);
+          }
+        },
+        builder: (context, state) {
+          return CustomScaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(
+              title: 'Select Donation',
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: CommonElevatedButton(label: 'Apply'),
-          ),
-        ],
+            body: SafeArea(
+              child: Column(
+                children: [
+                  SearchWidget(
+                    searchController: searchController,
+                    onSearch: (query) {
+                      if (state is AllPrasadhamFetchedState) {
+                        setState(() {
+                          filteredDonationList =
+                              state.prasadhamModel.content.where((seva) {
+                            return seva.itemName!
+                                .toLowerCase()
+                                .contains(query.toLowerCase());
+                          }).toList();
+                        });
+                      }
+                    },
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: filteredDonationList.length,
+                      itemBuilder: (context, index) {
+                        final donation = filteredDonationList[index];
+                        return SevaModuleWidget(
+                          item: donation,
+                          selectedItemId: selectedItemId,
+                          onSelectionChange: (selectedId) {
+                            setState(() {
+                              selectedItemId = selectedId;
+                            });
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: CommonElevatedButton(
+                      label: 'Apply',
+                      isDisable: selectedItemId.isEmpty,
+                      onPressed: () {
+                        context.push(
+                          Routes.templeExploreLandingScreen,
+                          extra: TempleExploreArgs(
+                            itemId: selectedItemId,
+                            item: 'DONATION_CAMPAIGN',
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

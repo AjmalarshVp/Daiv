@@ -5,12 +5,143 @@ class ApiEndPoints {
   static const otpLogin = 'auth/otp/login';
   static const registerUser = 'auth/register/user';
   static const profile = 'user/profiles';
-  static const addFCMToken = "addFCMToken";
+  static const addFCMToken = "fcm/notification/mapping";
   static const getAllDeity = "worship/dieties";
   static const userTempleConfig = "worship/user/config";
   static const getTempleConfig = "worship/temple/config";
   static const searchDeity = "worship/dieties/search";
   static const getArti = "worship/artiSongs";
   static const searchArtiSong = "worship/artiSongs/search";
-  static const postNewDeity = "user/diety";
+  static const postNewDeity = "worship/user/diety";
+  static const getFaq = "user/profiles/faq";
+  static const getAllRaisedIssue = "user/profiles/help-center/all";
+  static const getAstroPredictions = "astro/predictions";
+  static const getAstroPanchang = "astro/panchang";
+  static const getUserProfile = "user/profiles";
+  static const getCalendarEvents = "calendar/get/all";
+
+  static const postUpdateUserProfile = "/user/profiles/update";
+  static const postSendOtp = "/user/profiles/send/otp";
+  static const postVerifyOtp = "/user/profiles/update/phone";
+  static const postVerifyEmail = "/user/profiles/verify/send-email";
+
+  static const getQuiz = "quiz/question/quizzes";
+  static const postQuizAnswer = "quiz/question/answer";
+  static const addReels = "reels/upload";
+  static const getMyReels = "reels/all";
+  static const musicCategory = "song/category/all";
+  static const musicCategoryById = "song/category/songs";
+  static const createPlayList = "song/playlist/create";
+  static const getAllPlayList = "song/all/playlist";
+  static const dailyMixMusic = "song/daily/mix";
+  static const getAllArtist = "singer/all/songs";
+  static const getAllAlbum = "album/all/songs";
+  static const getdeleteAccReason = "user/profiles/all/delete/reason";
+  static const getTarotData = "tarot/get/tarot/data";
+
+  static String addSongToPlayList(int songId, int playListId) {
+    return 'song/playlist/toggle/$songId/$playListId';
+  }
+
+  static String fetchPlayListSongById(int playListId) {
+    return 'song/playlist/$playListId';
+  }
+
+  static const getAllVideoCategory = "video/category";
+  static const getAllTrendingVideo = "video/trending-videos";
+  static const postRecent = "video/recentlyPlayed";
+  static const postDeleteAccount = "user/profiles/user/delete/request";
+  static const postSaveReportAnIssue = "user/profiles/user-help";
+  static const putFavVideo = "video/favourite";
+  static const getRecentlyPlayed = "video/recentlyPlayed";
+
+  static String getCategoryVideos(String id) => "video/$id/category";
+
+  static String getGameByID(String id) => "memory/match/level/$id";
+
+  static String postGameCompleted(String id) => "memory/match/$id/complete";
+  static String getMemoryGameLevel = "memory/match/all/level";
+
+  static String deleteReels(int id) => "reels/delete/$id";
+  static const getReels = "reels/personalized/reels";
+  static const getBookCategories = "books/categories";
+  static const getBookPreviewById = "books/category";
+  static const getAboutBook = "books/";
+  static const continueBookRead = "books/continue-reading";
+  static const getBookContent = "books/chapters/";
+  static const getCommunities = "temple/user/temple";
+  static const joinCommunity = "temple/join/";
+  static const getMeditationLevels = "/meditation";
+  static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const addNewAddress = "e-commerce/user/address/add";
+  static const deleteAddress = "e-commerce/user/address/delete";
+  static const getAllAddress = "e-commerce/user/address/all";
+  static const updateAddress = "e-commerce/user/address/update";
+  static const addToCart = "e-commerce/cart/add-product";
+  static const getCart = "e-commerce/cart";
+  static const eCommFavourites = "e-commerce/favourites";
+  static const eCommAddFavourite = "e-commerce/favourites/add";
+  static const eCommDeleteFavourite = "e-commerce/favourites/delete";
+  static const eCommProductDetails = "e-commerce/product/details";
+  static const eCommCategories = "e-commerce/product/category";
+
+  static String eCommSubCategories(int categoryId) =>
+      'e-commerce/product/category/$categoryId/sub-categories';
+
+  static String eCommProductsByCategory(int categoryId) =>
+      'e-commerce/product/category/$categoryId';
+
+  static String eCommProductsBySubCategory(int subCategoryId) =>
+      'e-commerce/product/sub-category/$subCategoryId';
+
+  static String eCommProductReviews(int productId) =>
+      'e-commerce/product/feedback/$productId';
+  static const getTryLuck = "try/lock/all";
+  static const postLuck = "try/lock/award";
+
+  static String getCommunityPosts(String templeId) =>
+      "community/post/$templeId/all";
+  static const addBookFavorite = "books/favorite/create";
+  static const removeBookFavorite = "books/favorites/";
+  static const likeCommunity = "community/post/like/";
+  static const addBookToContinueReading = "books/continue-reading/add";
+  static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
+  static const getTryBhagya = "bhagya/chakra/all";
+  static const postBhagya = "bhagya/chakra/spin/award";
+  static const getJumbleWordsLevels = "game/levels/page";
+  static const getSevaByItem = 'temple/user/order/booking-items';
+  static const eCommerceBanner = '/e-commerce/banner';
+  static const getTemplesByItem = 'temple/user/order/by-selected-item';
+  static const getSevaByTemple = 'temple/user/order/items-list';
+  static const searchVideo = 'video/search';
+  static const searchMusic = 'song/search';
+
+  static const getFavVideos = 'video/allFavourite';
+  static const getFavMusic = 'song/favourite/all';
+  static const getFavBook = 'books/favourites/all';
+  static const getFavTemple = 'temple/favourite';
+  static const addTempleFav = 'temple/favourite/toggle';
+  static const likeMusic = 'song/favourite/';
+  static const likeBook = 'books/favorite/create';
+  static const orderSeva = 'temple/user/order/seva';
+  static const getPujariCategory = 'purohit/puja/categories/all';
+  static const getAllOptions = 'purohit/states/caste';
+  static const getFilteredPujari = 'purohit/getAll';
+
+  static String getPujariSubCategory(int categoryId) =>
+      'purohit/category/$categoryId/subcategories';
+
+  static String getCategoryDetail(int categoryId) =>
+      'purohit/subcategory/$categoryId';
+  static const orderPrasadham = 'temple/user/order/prasad';
+  static const orderDonation = 'temple/user/order/donate/';
+  static const getTotalCoins = 'game/user/totalPoints';
+  static const getFollowersAndFollowing = 'follower/followerCount';
+  static const getGeneralUsers = 'follower/profile/data';
+  static const getExploreTemple = 'temple/explore';
+  static const getMudrasHistory = 'game/user/earn/points';
+  static const getAllMainDeities = 'temple/main-deity/list';
+  static const toggleFollow = 'follower/toggle';
+  static const getFollowers = 'follower/followers';
+  static const getFollowing = 'follower/by-following-id';
 }

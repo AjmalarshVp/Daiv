@@ -1,9 +1,7 @@
+import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
-
-import '../../common_import.dart';
-import 'custom_text_widget.dart';
 
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -15,12 +13,12 @@ class CommonElevatedButton extends StatelessWidget {
   final bool isBorderEnable;
   final double? width;
   final double? height;
-  final bool isListTile;
   final bool isDisable;
   final Widget? suffixWidget;
   final Gradient? gradient;
   final bool? isLoading;
   final Color? color;
+  final Color? textColor;
   final Color? bgColor;
   final Widget? buttonWidget;
   final bool? shadow;
@@ -35,11 +33,11 @@ class CommonElevatedButton extends StatelessWidget {
       this.labelTStyle,
       this.height,
       this.suffixWidget,
-      this.isListTile = false,
       this.isDisable = false,
       this.gradient,
       this.isLoading = false,
       this.color,
+      this.textColor,
       this.bgColor,
       this.buttonWidget,
       this.shadow = false})
@@ -103,43 +101,21 @@ class CommonElevatedButton extends StatelessWidget {
           ),
           child: isLoading!
               ? const Center(
-                  child: CircularProgressIndicator(),
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
                 )
               : buttonWidget ??
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (labelTStyle == null) ...[
-                        TextWidget(
-                          tStyle: isListTile
-                              ? Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()!
-                                  .medium15!
-                              : Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()!
-                                  .bold16!
-                                  .copyWith(
-                                      color: isDisable
-                                          ? Colors.white
-                                          : isBorderEnable
-                                              ? Colors.white
-                                              : Theme.of(context)
-                                                  .extension<
-                                                      ButtonWithBorder>()!
-                                                  .buttonStyle
-                                                  .textStyle!
-                                                  .color),
-                          textContent: label,
-                        )
-                      ] else ...[
-                        TextWidget(
-                          tStyle: labelTStyle ??
-                              Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()!
-                                  .bold14!,
-                          textContent: label,
-                        )
-                      ],
+                      Text(
+                        label.isNotEmpty ? label : "",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()!
+                            .bold16!
+                            .copyWith(color: textColor ?? Colors.white),
+                      ),
                       if (suffixWidget != null) ...[
                         const SizedBox(
                           width: 10,

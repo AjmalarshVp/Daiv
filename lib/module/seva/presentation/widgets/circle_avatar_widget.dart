@@ -1,36 +1,52 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/module/seva/data/seva_module.dart';
+import 'package:daiv/module/seva/data/all_deity_model.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:go_router/go_router.dart';
+
+class SevaTempModel {
+  final String name;
+  final String image;
+
+  SevaTempModel({required this.name, required this.image});
+}
 
 class SevaCircleAvatarWidget extends StatelessWidget {
-  SevaCircleAvatarWidget({super.key});
+  const SevaCircleAvatarWidget({
+    super.key,
+    required this.allDeitiesList,
+  });
 
-  final List<Seva> deityList = [
-    Seva(name: 'Saraswati', image: 'assets/png/saraswati.png'),
-    Seva(name: 'Shiva', image: 'assets/png/shivaa.png'),
-    Seva(name: 'Vishnu', image: 'assets/png/vishnu.png'),
-    Seva(name: 'Durga', image: 'assets/png/durga.png'),
-    Seva(name: 'Parvathi', image: 'assets/png/parvati.png'),
-    Seva(name: 'Ganesh', image: 'assets/png/ganesh.png'),
-    Seva(name: 'Krishna', image: 'assets/png/krishna.png'),
-    Seva(name: 'Hanuman', image: 'assets/png/hanuman.png'),
-    Seva(name: 'Ram', image: 'assets/png/ram.png'),
-  ];
+  final List<Content> allDeitiesList;
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       shrinkWrap: true,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            CircleAvatar(
-              radius: 35,
-              backgroundImage: AssetImage(deityList[index].image),
-            ),
-            Text(deityList[index].name)
-          ],
+      itemCount: allDeitiesList.length > 4 ? 4 : allDeitiesList.length,
+      itemBuilder: (context, index) => GestureDetector(
+        onTap: () {
+          context.push(
+            Routes.exploreTempleDietyStateScreen,
+            extra: allDeitiesList[index].dietyName,
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 35,
+                backgroundImage: NetworkImage(
+                  allDeitiesList[index].dietyUrl ?? '',
+                ),
+              ),
+              Text(
+                allDeitiesList[index].dietyName ?? '',
+              ),
+            ],
+          ),
         ),
       ),
     );

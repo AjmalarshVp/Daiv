@@ -1,0 +1,255 @@
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/global_search/data/searc_video_model.dart';
+import 'package:daiv/module/global_search/domain/isearch_repository.dart';
+import 'package:daiv/module/global_search/domain/search_repository.dart';
+import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
+import 'package:daiv/module/global_search/presentation/widgets/community_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
+import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/prasadam_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/purohit_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/store_card.dart';
+import 'package:daiv/module/global_search/presentation/widgets/video_card.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../book_screen/presentation/widgets/book_widget.dart';
+import 'package:daiv/module/community_screen/data/community_posts_model.dart'
+    as comm;
+import '../../../community_screen/data/community_posts_model.dart';
+import '../../../community_screen/presentation/screen/community_details.dart';
+import '../../../community_screen/presentation/screen/painter.dart';
+import '../widgets/books_card.dart';
+import '../widgets/coming_soon.dart';
+
+class GlobalSearchScreen extends StatefulWidget {
+  const GlobalSearchScreen({super.key});
+
+  @override
+  State<GlobalSearchScreen> createState() => _GlobalSearchScreenState();
+}
+
+class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
+  final TextEditingController _editingController = TextEditingController();
+  final SearchBloc _bloc = SearchBloc(SearchRepository());
+  comm.CommunityPostsModel? communityPosts;
+
+  final List<Map<String, String>> categories = [
+    {'icon': SvgIcons.songIcon, 'name': 'Music'},
+    {'icon': SvgIcons.videoIcon, 'name': 'Videos'},
+    {'icon': SvgIcons.bookIcon, 'name': 'Books'},
+    {'icon': SvgIcons.pujariIcon, 'name': 'Pujari'},
+    {'icon': SvgIcons.samagriIcon, 'name': 'Samagri'},
+    {'icon': SvgIcons.poojaIcon, 'name': 'Puja Kit'},
+    {'icon': SvgIcons.communityIcon, 'name': 'Community'},
+    {'icon': SvgIcons.sevaaIcon, 'name': 'Seva'},
+    {'icon': SvgIcons.prasadamIcon, 'name': 'Prasadam'},
+    {'icon': SvgIcons.donationIcon, 'name': 'Donation'},
+  ];
+  List<SearchVideoModel> videosDAta = [];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return CustomScaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: CustomAppBar(
+        title: '',
+        action: [
+          Container(
+            height: 48.h,
+            width: 300.w,
+            alignment: Alignment.topCenter,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.5),
+                  spreadRadius: 0,
+                  blurRadius: 10,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: TextField(
+              onChanged: (text) {
+                //
+              },
+              onSubmitted: (val) {
+                print(".......$val");
+                _bloc.add(SearchDataEvent(searchText: val));
+              },
+              controller: _editingController,
+              style: theme
+                  .extension<TextStyleThemeExtension>()!
+                  .regular12!
+                  .copyWith(
+                    color: const Color(0xff67687C),
+                  ),
+              textAlignVertical: TextAlignVertical.top,
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                hintText: 'Search',
+                hintStyle: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .regular12!
+                    .copyWith(
+                      color: const Color(0xff67687C),
+                    ),
+                prefixIcon: CustomSvgIcons(
+                  icon: SvgIcons.searchIcon,
+                  height: 15.h,
+                ),
+              ),
+            ),
+          ),
+          15.wGap,
+        ],
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              AssetsPath.bg,
+            ),
+            fit: BoxFit.fill,
+          ),
+        ),
+        child: SafeArea(
+          child: BlocProvider(
+            create: (context) => _bloc,
+            child: BlocListener<SearchBloc, SearchState>(
+              listener: (context, state) {
+                // Add your listener logic if required
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      32.hGap,
+                      BlocBuilder<SearchBloc, SearchState>(
+                        // buildWhen: (pre, cur) =>
+                        //     (cur is SetFilterState || cur is RemoveFilterState),
+                        builder: (context, state) {
+                          if (state is SetFilterState) {
+                            return Row(
+                              children: [
+                                ElevatedButton(
+                                  onPressed: () {},
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                    foregroundColor: Colors.black,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8.0),
+                                      side: BorderSide(
+                                          color: Colors.grey.shade300),
+                                    ),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 17.w),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CustomSvgIcons(
+                                        icon: categories[int.parse(state.id)]
+                                            ['icon']!,
+                                      ),
+                                      8.wGap,
+                                      Text(
+                                        categories[int.parse(state.id)]
+                                            ['name']!,
+                                        style: style.medium14!,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                10.wGap,
+                                CustomSvgIcons(
+                                  onTap: () => _bloc.add(RemoveFilterEvent()),
+                                  icon: SvgIcons.cutIcon,
+                                ),
+                              ],
+                            );
+                          }
+                          return FilterByCategory(
+                            categories: categories,
+                            onPressed: (int index) {
+                              _bloc.add(SetFilterEvent(id: index.toString()));
+                            },
+                          );
+                        },
+                      ),
+                      24.hGap,
+                      BlocBuilder<SearchBloc, SearchState>(
+                        builder: (context, state) {
+                          if (state is! SetFilterState) {
+                            return Column(
+                              children: [
+                                SevaCard(),
+                                24.hGap,
+                                PurohitCard(),
+                                24.hGap,
+                                MusicCard(),
+                                24.hGap,
+                                PrasadmCard(),
+                                24.hGap,
+                                BooksCard(),
+                                24.hGap,
+                                CommunitySearchCard(),
+                                24.hGap,
+                                StoreCard(),
+                              ],
+                            );
+                          }
+                          final categoryName =
+                              categories[int.parse(state.id)]['name']!;
+                          switch (categoryName) {
+                            case 'Pujari':
+                              return ComingSoonWidget(
+                                image: AssetsPath.purohit,
+                              );
+                            case 'Samagri':
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
+                            case 'Puja Kit':
+                              return ComingSoonWidget(
+                                image: AssetsPath.lordganesha,
+                              );
+                            case 'Music':
+                              return MusicCard();
+                            case 'Books':
+                              return BooksCard();
+                            case 'Community':
+                              return CommunitySearchCard();
+                            default:
+                              return const SizedBox();
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

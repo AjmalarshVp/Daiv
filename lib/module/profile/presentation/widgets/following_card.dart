@@ -1,0 +1,75 @@
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
+
+class FollowingCards extends StatelessWidget {
+  final String imagePath;
+  final String name;
+  final bool status;
+  final VoidCallback onButtonPressed;
+  final bool isFollowWidget;
+  final bool buttonLoading;
+
+  const FollowingCards(
+      {super.key,
+      required this.imagePath,
+      required this.name,
+      required this.status,
+      required this.onButtonPressed,
+      required this.isFollowWidget,
+      required this.buttonLoading});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundImage: NetworkImage(imagePath),
+                onBackgroundImageError: (_, __) =>
+                    const Icon(Icons.error), // Fallback for image errors
+              ),
+              20.wGap,
+              TextWidget(
+                textContent: name,
+                tStyle: style.bold14!.copyWith(
+                  color: Colors.black,
+                ),
+              ),
+            ],
+          ),
+          buttonLoading
+              ? const CircularProgressIndicator()
+              : GestureDetector(
+                  onTap: onButtonPressed,
+                  child: GradientBorderContainer(
+                    padding: EdgeInsets.zero,
+                    width: 85,
+                    height: 35,
+                    borderRadius: 8,
+                    gradientColors: const [
+                      Color(0xFFFFEAAE),
+                      Color(0xFFCD9738),
+                    ],
+                    child: Text(isFollowWidget
+                        ? status
+                            ? 'Remove'
+                            : "Follow"
+                        : "Unfollow"),
+                  ),
+                )
+        ],
+      ),
+    );
+  }
+}

@@ -1,15 +1,24 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-
-import '../screen/books_list_screen.dart';
-
-// import '../screen/books_list_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class BookBannerWidget extends StatefulWidget {
-  BookBannerWidget({required this.categoryName});
+  const BookBannerWidget({
+    super.key,
+    required this.categoryName,
+    required this.bookPreview,
+    this.onShowAllTap,
+  });
 
   final String categoryName;
+  final List<BooksResponse> bookPreview;
+  final VoidCallback? onShowAllTap;
 
   @override
   _BookBannerWidgetState createState() => _BookBannerWidgetState();
@@ -18,8 +27,11 @@ class BookBannerWidget extends StatefulWidget {
 class _BookBannerWidgetState extends State<BookBannerWidget> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.all(8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -30,162 +42,111 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                 children: [
                   Image.asset(
                     AssetsPath.Group3,
-                    height: 30,
-                    width: 30,
+                    height: 20,
+                    width: 20,
                     fit: BoxFit.cover,
                   ),
                   const SizedBox(width: 5),
                   Text(
                     widget.categoryName,
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: style.bold16,
                   ),
                 ],
               ),
               GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => BooksListScreen(
-                              args: BooksListScreenArgs(
-                                  categoryName: widget.categoryName),
-                            )),
-                  );
-                },
-                child: const Text(
+                onTap: widget.onShowAllTap,
+                child: Text(
                   'Show All',
-                  style: TextStyle(
+                  style: style.regular14?.copyWith(
+                    color: theme.primaryColor,
                     decoration: TextDecoration.underline,
-                    color: Colors.brown,
+                    decorationColor: theme.primaryColor,
                   ),
                 ),
               )
             ],
           ),
-          SizedBox(height: 10),
-          Container(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: Image.asset(
-                            AssetsPath.vrata,
-                            width: 100,
-                            height: 140,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Indra and Vrata',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold, // Bold text
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Rigveda',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal, // Normal text
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: Image.asset(
-                            AssetsPath.mytho2,
-                            height: 140,
-                            width: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Krishna and Kalki',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Bhagavatha',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal, // Normal text
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: Image.asset(
-                            AssetsPath.mytho2,
-                            height: 140,
-                            width: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Matsya Avatar',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 100,
-                          child: Text(
-                            'Vyasa',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+          10.hGap,
+          if (widget.bookPreview.isNotEmpty)
+            SizedBox(
+              height: size.height * 0.24,
+              child: ListView.separated(
+                itemCount: widget.bookPreview.length,
+                scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
+                itemBuilder: (ctx, idx) => ShowBookWidget(
+                  author: widget.bookPreview[idx].authorName ?? '',
+                  image: widget.bookPreview[idx].thumbnailUrl ?? '',
+                  name: widget.bookPreview[idx].bookName ?? '',
+                  onTap: (){
+                    context.push(
+                      Routes.aboutBookScreen,
+                      extra: widget.bookPreview[idx],
+                    );
+                  },
+                ),
+                separatorBuilder: (ctx, idx) => 15.wGap,
               ),
+            )
+          else
+            Text(
+              'No books available',
+              style: style.regular14lightGrey,
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class ShowBookWidget extends StatelessWidget {
+  const ShowBookWidget({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.author,
+    this.onTap,
+  });
+
+  final String image;
+  final String name;
+  final String author;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8.0),
+            child: Image.network(
+              image,
+              height: 140,
+              width: 120,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Text(
+            name,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+            maxLines: 1,
+            textAlign: TextAlign.left,
+            overflow: TextOverflow.ellipsis,
+          ),
+          Text(
+            author,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.normal,
+              color: Theme.of(context).disabledColor,
+            ),
+            textAlign: TextAlign.left,
           ),
         ],
       ),

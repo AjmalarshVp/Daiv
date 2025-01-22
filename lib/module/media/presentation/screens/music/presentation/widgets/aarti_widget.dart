@@ -1,21 +1,21 @@
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/screen/albums_artists_list_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
-import '../../data/arati_model.dart';
+import '../../data/album_model.dart' as album;
 
-class PopularAratiWidget extends StatefulWidget {
-  final List<PopularAratiModel> aratiList;
+class PopularAlbumsWidget extends StatefulWidget {
+  final album.AlbumModel albums;
 
-  const PopularAratiWidget({Key? key, required this.aratiList})
-      : super(key: key);
+  const PopularAlbumsWidget({super.key, required this.albums});
 
   @override
-  State<PopularAratiWidget> createState() => _PopularAratiWidgetState();
+  State<PopularAlbumsWidget> createState() => _PopularAlbumsWidgetState();
 }
 
-class _PopularAratiWidgetState extends State<PopularAratiWidget> {
+class _PopularAlbumsWidgetState extends State<PopularAlbumsWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -23,57 +23,23 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
+          CommonSeeMoreListTile(
+            txt: "Popular Albums",
+            isSeeMore: true,
             onTap: () {
-              context.push(Routes.musicListPage,
-                  extra: MusicListArgs(appBarName: "Popular Arati"));
+              context.push(Routes.albumsArtistsListScreen,
+                  extra: AlbumsArtistListArgs(
+                      widget.albums, null, 'Popular Albums', true));
             },
-            child:  CommonSeeMoreListTile(
-              txt: "Popular Arati",
-              isSeeMore: false, onTap: () {  },
-            ),
           ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-
-          // Row(
-          //   children: [
-          //     Image.asset(
-          //       "assets/png/Group 3.png",
-          //       width: 20,
-          //       height: 20,
-          //       fit: BoxFit.cover,
-          //     ),
-          //     const SizedBox(width: 12),
-          //     const Text(
-          //       "Popular Arati",
-          //       style: TextStyle(
-          //         fontSize: 18,
-          //         fontWeight: FontWeight.bold,
-          //         color: Colors.black87,
-          //       ),
-          //     ),
-          //   ],
-          // ),
-          // const Text(
-          //       "Show More",
-          //       style: TextStyle(
-          //         fontSize: 14,
-          //         color: Colors.brown,
-          //         decoration: TextDecoration.underline,
-          //       ),
-          //     ),
-          //   ],
-          // ),
           const SizedBox(height: 12),
           SizedBox(
             height: 120,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: widget.aratiList.length,
+              itemCount: widget.albums.content.length,
               itemBuilder: (context, index) {
-                return _buildAratiContainer(widget.aratiList[index]);
+                return _buildAlbumContainer(widget.albums.content[index]);
               },
             ),
           ),
@@ -82,33 +48,44 @@ class _PopularAratiWidgetState extends State<PopularAratiWidget> {
     );
   }
 
-  Widget _buildAratiContainer(PopularAratiModel arati) {
-    return Container(
-      margin: const EdgeInsets.only(right: 12.0),
-      width: 120,
-      height: 120,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        image: DecorationImage(
-          image: AssetImage(arati.imagePath),
-          fit: BoxFit.cover,
+  Widget _buildAlbumContainer(album.Content album) {
+    return GestureDetector(
+      onTap: () {
+        context.push(
+          Routes.musicListPage,
+          extra: MusicListArgs(
+            appBarName: album.albumName ?? '',
+            songs: album.songResponseList,
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 12.0),
+        width: 120,
+        height: 120,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          image: DecorationImage(
+            image: NetworkImage(album.albumImage?.filePath ?? ''),
+            fit: BoxFit.cover,
+          ),
         ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            bottom: 8,
-            left: 8,
-            child: Text(
-              arati.aratiName,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
+        child: Stack(
+          children: [
+            Positioned(
+              bottom: 8,
+              left: 8,
+              child: Text(
+                album.albumName ?? '',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

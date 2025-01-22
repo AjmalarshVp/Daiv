@@ -1,22 +1,30 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
+import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
+import 'package:daiv/module/reels/presentation/screens/arguments/edit_reel_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_progress_dialog.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 class EditReelScreen extends StatefulWidget {
   const EditReelScreen({
     super.key,
-    required this.videoPlayerController,
+    required this.args,
   });
-  final VideoPlayerController videoPlayerController;
+
+  final EditReelScreenArgs args;
 
   @override
   State<EditReelScreen> createState() => _EditReelScreenState();
@@ -24,12 +32,36 @@ class EditReelScreen extends StatefulWidget {
 
 class _EditReelScreenState extends State<EditReelScreen> {
   Offset dragPosition = const Offset(50, 100);
+  bool isOnSpeaker = true;
+
+  late ReelBloc _bloc;
 
   @override
   void initState() {
     super.initState();
-    widget.videoPlayerController.play();
-    widget.videoPlayerController.setLooping(true);
+    _bloc = ReelBloc(reelApi: ReelApiImpl());
+    widget.args.videoPlayerController.play();
+    widget.args.videoPlayerController.setLooping(true);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    widget.args.videoPlayerController.dispose();
+  }
+
+  void _switchVolume() async {
+    setState(() {
+      if (widget.args.videoPlayerController.value.volume <= 0) {
+        widget.args.videoPlayerController
+            .setVolume(1)
+            .then((v) => isOnSpeaker = true);
+      } else {
+        widget.args.videoPlayerController
+            .setVolume(0)
+            .then((v) => isOnSpeaker = false);
+      }
+    });
   }
 
   @override
@@ -42,66 +74,138 @@ class _EditReelScreenState extends State<EditReelScreen> {
         backGroundColor: Colors.white,
         title: '',
         action: [
-          CustomSvgIcons(icon: SvgIcons.speakerIcon),
+          GestureDetector(
+            onTap: _switchVolume,
+            child: CustomSvgIcons(
+              icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.muteIcon,
+            ),
+          ),
           10.wGap,
         ],
       ),
       backgroundColor: Colors.white,
-      body: Padding(
-        padding: const EdgeInsets.all(15),
-        child: Column(
-          children: [
-            Expanded(child: buildReelEditWidget(style)),
-            20.hGap,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+      body: BlocProvider(
+        create: (_) => _bloc,
+        child: BlocListener<ReelBloc, ReelState>(
+          listener: (context, state) {
+            if (state is Uploading) {
+              CustomProgressDialog.show(context, "Uploading...");
+            }
+            if (state is ReelAdded) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  backgroundColor: Colors.white,
+                  content: Container(
+                    height: 70,
+                    padding: const EdgeInsets.all(10),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomSvgIcons(
+                          width: 24.0,
+                          height: 24.0,
+                          icon: SvgIcons.checkicon,
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Uploaded Successfully!',
+                          style: TextStyle(
+                            fontSize: 20.0,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+
+              // Trigger additional actions
+              BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
+                  .add(GetMyReels(isMyProfile: true));
+
+              // Navigate back by popping multiple routes
+              context.pop();
+              context.pop();
+              context.pop();
+              context.pop();
+            }
+
+            if (state is Error) {
+              CustomProgressDialog.dismiss(context);
+              context.pop();
+              CustomSnackBar(context: context, message: state.errorMessage)
+                  .showError();
+            }
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(15),
+            child: Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: theme.disabledColor,
-                    ),
-                    shape: BoxShape.circle,
-                  ),
-                  padding: const EdgeInsets.all(14),
-                  child: const Icon(Icons.camera_alt),
-                ),
-                GestureDetector(
-                  onTap: () =>
-                      _openBottomSheetForMusic(context, theme, style, size),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: theme.disabledColor,
+                Expanded(child: buildReelEditWidget(style)),
+                20.hGap,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    GestureDetector(
+                      onTap: () => context.pop(),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        padding: const EdgeInsets.all(14),
+                        child: const Icon(Icons.camera_alt),
                       ),
-                      color: const Color(0xFFF3F1EB),
-                      shape: BoxShape.circle,
                     ),
-                    padding: const EdgeInsets.all(24),
-                    child: CustomSvgIcons(
-                      icon: SvgIcons.musicOutlinedIcon,
-                      height: 30,
-                    ),
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    _openBottomSheetForUpload(context, theme, style, size);
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: theme.disabledColor,
+                    GestureDetector(
+                      onTap: () =>
+                          _openBottomSheetForMusic(context, theme, style, size),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
+                          color: const Color(0xFFF3F1EB),
+                          shape: BoxShape.circle,
+                        ),
+                        padding: const EdgeInsets.all(24),
+                        child: CustomSvgIcons(
+                          icon: SvgIcons.musicOutlinedIcon,
+                          height: 30,
+                        ),
                       ),
-                      shape: BoxShape.circle,
                     ),
-                    padding: const EdgeInsets.all(14),
-                    child: const Icon(CupertinoIcons.forward),
-                  ),
+                    GestureDetector(
+                      onTap: () {
+                        _openBottomSheetForUpload(context, theme, style, size);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        padding: const EdgeInsets.all(14),
+                        child: const Icon(CupertinoIcons.forward),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -125,7 +229,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 width: 1,
                 height: 1,
                 child: VideoPlayer(
-                  widget.videoPlayerController,
+                  widget.args.videoPlayerController,
                 ),
               ),
             ),
@@ -140,29 +244,29 @@ class _EditReelScreenState extends State<EditReelScreen> {
                 dragPosition += details.delta; // Move DragTarget
               });
             },
-            child: Row(
+            child: const Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    AssetsPath.aartiIcon,
-                    width: 35,
-                    height: 35,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                10.wGap,
-                Text(
-                  'Om Jai Jagadhish',
-                  style: style.bold14?.copyWith(
-                    color: Colors.white,
-                  ),
-                ),
-                10.wGap,
-                CustomSvgIcons(
-                  icon: SvgIcons.musicOutlinedIcon,
-                  color: Colors.white,
-                ),
+                // ClipRRect(
+                //   borderRadius: BorderRadius.circular(8),
+                //   child: Image.asset(
+                //     AssetsPath.aartiIcon,
+                //     width: 35,
+                //     height: 35,
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
+                // 10.wGap,
+                // Text(
+                //   'Om Jai Jagadhish',
+                //   style: style.bold14?.copyWith(
+                //     color: Colors.white,
+                //   ),
+                // ),
+                // 10.wGap,
+                // CustomSvgIcons(
+                //   icon: SvgIcons.musicOutlinedIcon,
+                //   color: Colors.white,
+                // ),
               ],
             ),
           ),
@@ -194,7 +298,15 @@ class _EditReelScreenState extends State<EditReelScreen> {
                   'Choose Aarti Song',
                   style: style.bold14,
                 ),
-                const Icon(Icons.close),
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: const Icon(
+                    Icons.close,
+                    size: 32,
+                  ),
+                )
               ],
             ),
             7.hGap,
@@ -394,6 +506,8 @@ class _EditReelScreenState extends State<EditReelScreen> {
     Size size,
   ) {
     final captionController = TextEditingController();
+    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
     showModalBottomSheet(
       context: context,
       clipBehavior: Clip.none,
@@ -413,8 +527,12 @@ class _EditReelScreenState extends State<EditReelScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('New Shan', style: style.bold14),
-                  const Icon(Icons.close),
+                  Text('New Reel', style: style.bold14),
+                  GestureDetector(
+                      onTap: () {
+                        context.pop();
+                      },
+                      child: const Icon(Icons.close)),
                 ],
               ),
             ),
@@ -429,9 +547,14 @@ class _EditReelScreenState extends State<EditReelScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: CustomTextFormField(
-                      textEditingController: captionController,
-                      hintText: 'Write a Caption',
+                    child: Form(
+                      key: _formKey,
+                      child: CustomTextFormField(
+                        textEditingController: captionController,
+                        hintText: 'Write a Caption',
+                        validator: (value) =>
+                            (value ?? '').isEmpty ? "Write a caption" : null,
+                      ),
                     ),
                   )
                 ],
@@ -441,6 +564,15 @@ class _EditReelScreenState extends State<EditReelScreen> {
             CommonElevatedButton(
               label: 'Upload',
               shadow: true,
+              onPressed: () {
+                if (_formKey.currentState!.validate()) {
+                  _bloc.add(AddReel(
+                      description: captionController.text,
+                      reelsVideo: widget.args.recordedFile,
+                      duration: widget.args.videoPlayerController.value.duration
+                          .inSeconds));
+                }
+              },
             ),
             7.hGap,
           ],

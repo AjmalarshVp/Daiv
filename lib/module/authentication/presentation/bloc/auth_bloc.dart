@@ -21,6 +21,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<GetOtpEvent>(_getOtp);
     on<TryLetterEvent>(_tryLetterAgain);
     on<VerifyOtpEvent>(_verifyOtp);
+    on<GoToEvent>(_goTo);
   }
   _initiate(InitiateAuthEvent event, Emitter<AuthState> emit) {
     emit(AuthLogInState());
@@ -85,7 +86,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ));
         }
       } on NetworkResponseModel catch (e) {
-        if (e.code == 404) {
+        if (e.code == 417) {
           emit(
             InvalidOtp(
               data: SignInResModel(
@@ -114,5 +115,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   _tryLetterAgain(TryLetterEvent event, Emitter<AuthState> emit) {
     emit(TryAgainState(errorMessage: ''));
+  }
+
+  _goTo(GoToEvent event, Emitter<AuthState> emit) async {
+    await Future.delayed(const Duration(seconds: 3));
+    emit(GoToState());
   }
 }

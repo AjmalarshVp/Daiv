@@ -9,6 +9,10 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../../../utils/constants/routes_name.dart';
+import '../widgets/fav_hamburger_widget.dart';
 
 class SongPlayer extends StatefulWidget {
   const SongPlayer({super.key, required this.songs});
@@ -23,6 +27,8 @@ class _SongPlayerState extends State<SongPlayer>
     with SingleTickerProviderStateMixin {
   final AudioPlayerService _service = AudioPlayerService();
   final ValueNotifier<bool> isPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isRepeatPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isShufflePlaying = ValueNotifier<bool>(false);
   late ValueNotifier<int> index;
   late AnimationController _controller;
 
@@ -36,23 +42,39 @@ class _SongPlayerState extends State<SongPlayer>
 
     _controller.repeat();
 
-    // if (!_service.isPlaying) {
-    index = ValueNotifier<int>(widget.songs.index);
+    // Initialize index with default value
+    index = ValueNotifier<int>(
+        widget.songs.index ?? 0); // Ensure default value if index is null
+
+    // Wait for asynchronous tasks like playing the song
     List<String> songUrls = [];
-    for (var i in widget.songs.songs) {
-      songUrls.add(i.songUrl);
+    for (var song in widget.songs.songs) {
+      songUrls.add(song.songAudio?.filePath ?? "");
     }
+
     _service
-        .playAudio(AudioArguments(songsUrl: songUrls, index: 0))
+        .playAudio(AudioArguments(
+            songsUrl: songUrls,
+            index: widget.songs.index,
+            onEnd: (int num) {
+              index.value = num;
+            }))
         .then((val) {
+      // Update the state that the song is playing
       isPlaying.value = true;
+
+      // Print the favourite status after the async operation
+      print("Favourite status: ${widget.songs.songs[index.value].favourite}");
+    }).catchError((error) {
+      // Handle error if any while playing audio
+      print("Error playing audio: $error");
     });
-    // }
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _service.stopAudio();
     super.dispose();
   }
 
@@ -71,9 +93,27 @@ class _SongPlayerState extends State<SongPlayer>
     return CustomScaffold(
       appBar: CustomAppBar(
         title: "Now Playing",
-        isFavVisible: true,
-        isSearchVisible: true,
-        isNotificationVisible: true,
+        action: [
+          CustomSvgIcons(
+            icon: SvgIcons.searchIcon,
+          ),
+          const SizedBox(width: 25), // Gap between icons
+          CustomSvgIcons(icon: SvgIcons.notificationIcon),
+          const SizedBox(width: 25), // Gap between icons
+
+          CustomSvgIcons(
+            icon: widget.songs.songs[index.value].favourite
+                ? SvgIcons.favFilledIcon
+                : SvgIcons.heart,
+            onTap: () {
+              context.push(Routes.savedItemsScreen);
+              // Print the status of 'favourite' when tapped
+              print(" status ${widget.songs.songs[index.value].favourite}");
+            },
+          ),
+
+          const SizedBox(width: 15), // Gap between icons\
+        ],
       ),
       body: Container(
         height: MediaQuery.of(context).size.height,
@@ -106,7 +146,9 @@ class _SongPlayerState extends State<SongPlayer>
                         ],
                         image: DecorationImage(
                           image: NetworkImage(
-                            widget.songs.songs[index.value].thumbnailUrl,
+                            widget.songs.songs[index.value].songImage
+                                    ?.filePath ??
+                                "",
                           ),
                           fit: BoxFit.cover,
                         ),
@@ -143,13 +185,17 @@ class _SongPlayerState extends State<SongPlayer>
                                         CrossAxisAlignment.start,
                                     children: [
                                       TextWidget(
-                                        textContent: widget
-                                            .songs.songs[index.value].title,
+                                        textContent: widget.songs
+                                                .songs[index.value].songName ??
+                                            "",
                                         tStyle: style.medium20!,
                                       ),
                                       TextWidget(
-                                        textContent: widget.songs
-                                            .songs[index.value].artistName,
+                                        textContent: widget
+                                                .songs
+                                                .songs[index.value]
+                                                .singerName ??
+                                            "",
                                         tStyle: style.regular14lightGrey!
                                             .copyWith(fontSize: 16),
                                       ),
@@ -157,8 +203,16 @@ class _SongPlayerState extends State<SongPlayer>
                                   ),
                                   CustomSvgIcons(
                                     height: 15.h,
-                                    icon: SvgIcons.horizontalThreeDots,
-                                    onTap: () {},
+                                    icon: SvgIcons.menuThreeDot,
+                                    onTap: () {
+                                      FavouritesHamburger.show(
+                                          context,
+                                          widget.songs.songs[index.value].id,
+                                          widget.songs.songs[index.value]
+                                              .favourite,
+                                          widget.songs.songs[index.value]
+                                              .songName);
+                                    },
                                   ),
                                 ],
                               ),
@@ -166,12 +220,21 @@ class _SongPlayerState extends State<SongPlayer>
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  CustomSvgIcons(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    icon: SvgIcons.shuffleIcon,
-                                    onTap: () {},
-                                  ),
+                                  ValueListenableBuilder(
+                                      valueListenable: isShufflePlaying,
+                                      builder: (context, val, _) {
+                                        return CustomSvgIcons(
+                                          height: 20.h,
+                                          width: 20.w,
+                                          icon: SvgIcons.shuffleIcon,
+                                          color: val ? Colors.red : null,
+                                          onTap: () {
+                                            isShufflePlaying.value =
+                                                !isShufflePlaying.value;
+                                            _service.shuffleAudio();
+                                          },
+                                        );
+                                      }),
                                   CustomSvgIcons(
                                     height: 20.h,
                                     width: 20.w,
@@ -233,24 +296,37 @@ class _SongPlayerState extends State<SongPlayer>
                                       height: 20.h,
                                       width: 20.w,
                                       icon: SvgIcons.forwardIcon,
-                                      onTap: () {
-                                        if (index.value <
-                                            widget.songs.songs.length) {
-                                          index.value = index.value + 1;
+                                      onTap: index.value + 1 ==
+                                              widget.songs.songs.length
+                                          ? () {}
+                                          : () {
+                                              if (index.value <
+                                                  widget.songs.songs.length) {
+                                                index.value = index.value + 1;
 
-                                          _service.nextSong().then((val) {
-                                            isPlaying.value = true;
-                                          });
-                                        }
-                                      },
+                                                _service.nextSong().then((val) {
+                                                  isPlaying.value = true;
+                                                });
+                                              }
+                                            },
                                     ),
                                   ),
-                                  CustomSvgIcons(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    icon: SvgIcons.repeatIcon,
-                                    onTap: () {},
-                                  ),
+                                  ValueListenableBuilder(
+                                      valueListenable: isRepeatPlaying,
+                                      builder: (context, val, _) {
+                                        return CustomSvgIcons(
+                                          height: 20.h,
+                                          width: 20.w,
+                                          icon: SvgIcons.repeatIcon,
+                                          color: val ? Colors.red : null,
+                                          onTap: () {
+                                            isRepeatPlaying.value =
+                                                !isRepeatPlaying.value;
+                                            _service.repeatAudio(
+                                                isRepeatPlaying.value);
+                                          },
+                                        );
+                                      }),
                                 ],
                               ),
                               20.hGap,

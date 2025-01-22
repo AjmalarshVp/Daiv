@@ -1,14 +1,15 @@
+import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/dailymix_model.dart';
 
 class DailyMixWidget extends StatefulWidget {
-  final List<DailyMixModel> mixes;
+  final List<SongResponseList> mixes;
 
-  const DailyMixWidget({Key? key, required this.mixes}) : super(key: key);
+  const DailyMixWidget({super.key, required this.mixes});
 
   @override
   State<DailyMixWidget> createState() => _DailyMixWidgetState();
@@ -23,7 +24,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
         GestureDetector(
           onTap: () {
             context.push(Routes.musicListPage,
-                extra: MusicListArgs(appBarName: "Daily Mix"));
+                extra: MusicListArgs(appBarName: "Daily Mix", songs: []));
           },
           child: CommonSeeMoreListTile(
             txt: 'Daily Mix',
@@ -39,52 +40,58 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
     );
   }
 
-  Widget _buildMixContainer(DailyMixModel mix) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8.0),
-      padding: const EdgeInsets.all(12.0),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.4),
-            spreadRadius: 4,
-            blurRadius: 2,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Image.asset(
-            mix.image,
-            width: 40,
-            height: 40,
-            fit: BoxFit.cover,
-          ),
-          const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                mix.text,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+  Widget _buildMixContainer(SongResponseList mix) {
+    return GestureDetector(
+      onTap: () {
+        context.push(Routes.songPlayerScreen,
+            extra: SongPLayerArguments(index: 0, songs: widget.mixes));
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8.0),
+        padding: const EdgeInsets.all(12.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.4),
+              spreadRadius: 4,
+              blurRadius: 2,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Image.network(
+              mix.songImage?.filePath ?? "",
+              width: 40,
+              height: 40,
+              fit: BoxFit.cover,
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  mix.songName ?? "",
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
                 ),
-              ),
-              Text(
-                mix.artist,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
+                Text(
+                  mix.singerName ?? "",
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

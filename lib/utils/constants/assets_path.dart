@@ -29,6 +29,7 @@ class AssetsPath {
   static const memoryGameIcon = "assets/png/memory_icon.png";
   static const jumbleGameIcon = "assets/png/jumble_icon.png";
   static const devotionGameIcon = "assets/png/devotion_icon.png";
+  static const mindfulArcadeIcon = "assets/png/mindful_arcade.png";
   static const quizGameIcon = "assets/png/quiz_icon.png";
   static const findGameIcon = "assets/png/find_icon.png";
   static const spinnerImage = "assets/png/spinner.png";
@@ -46,6 +47,7 @@ class AssetsPath {
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
   static const sevaBanner = "assets/png/seva_baaner.png";
+  static const quizLp = "assets/png/quiz_lp.png";
 
   static const devi = 'assets/png/devi_one.png';
   static const god1 = "assets/png/god_1.png";
@@ -83,6 +85,12 @@ class AssetsPath {
   static const bhagavadgita = "assets/png/Bhagvadgita.png";
   static const videosicon = "assets/png/videos.png";
   static const song_playing = "assets/png/song_playing.png";
+  static const sha1 = "assets/png/sha1.png";
+  static const sha2 = "assets/png/sha2.png";
+  static const sha3 = "assets/png/sha3.png";
+  static const sha4 = "assets/png/sha4.png";
+  static const sha5 = "assets/png/sha5.png";
+  static const pujari = "assets/png/pujari_booked.png";
   static const tarotNumSelectorCard = "assets/png/tarot_num_selector_card.png";
   static const tarotCardSelectorCard =
       "assets/png/tarot_card_selector_card.png";
@@ -92,14 +100,14 @@ class AssetsPath {
   static const tarotOpenCard = "assets/png/tarot_open_card.png";
   static const tarotDialogCard = "assets/png/tarot_dialog_card.png";
   static const accesories = "assets/png/accesories.png";
-  static const Ganesha = "assets/png/Ganesha.png";
+  static const ganesha = "assets/png/Ganesha.png";
   static const samagri = "assets/png/samagri.png";
   static const idols = "assets/png/idols.png";
   static const lordganesha = "assets/png/lordganesha.png";
   static const pujabsket = "assets/png/pujabasket.png";
   static const coconut = "assets/png/coconut.png";
   static const kit = "assets/png/kit.png";
-  static const ganesha = "assets/png/ganesha.png";
+  static const ganesha1 = "assets/png/ganesha.png";
   static const kalash = "assets/png/kalash.png";
   static const product = "assets/png/product.png";
   static const more = "assets/png/more.png";
@@ -109,8 +117,81 @@ class AssetsPath {
   static const mudra = 'assets/png/mudra.png';
   static const location = 'assets/png/location.png';
   static const flag = 'assets/png/flag.png';
-
   static const cartidol = 'assets/png/cartidol.png';
+  static const homeBookPrasadam = "assets/png/home_book_prasadam.png";
+  static const homePoojaIcon = "assets/png/home_pooja.png";
+  static const homeBookPurohit = "assets/png/home_book_purohit.png";
+  static const homeGameIcon = "assets/png/home_game.png";
+  static const homeProductImage = "assets/png/home_product_image.png";
+  static const homeProductImage2 = "assets/png/home_product_image2.png";
+  static const saraswati = "assets/png/saraswati.png";
+  static const homa = "assets/png/homa.png";
+  static const saraswati2 = "assets/png/saraswati2.png";
+  static const jatakaranam = "assets/png/jatakaranam.png";
+  static const shradh1 = "assets/png/shradh1.png";
+  static const shradh2 = "assets/png/shradh2.png";
+  static const ganeshahoma = "assets/png/ganeshahoma.png";
+  static const details_image1 = "assets/png/details_image1.png";
+  static const ramkishan = "assets/png/ramkishan.png";
+  static const ramkishan2 = "assets/png/ramkishan2.png";
+  static const ramkishan3 = "assets/png/ramkishan3.png";
+  static const ramkishan4 = "assets/png/ramkishan4.png";
+  static const profileimage = "assets/png/profileimage.png";
+  static const photovedio = "assets/png/photovedio.png";
+  static const bookedpujari = "assets/png/bookedpujari.png";
+  static const mudrapng = "assets/png/mudrapng.png";
+  static const meditation = "assets/png/meditation.png";
+  static const festival = "assets/png/festival.png";
+  static const instrument = "assets/png/instrument.png";
+  static const leo = "assets/png/Horoscope_leo";
+  static const plainBg = "assets/png/plain_bg.png";
+  static const user = "assets/png/user.png";
+  static const jammu = "assets/png/j&k.png";
+  static const rajastan = "assets/png/rajastan.png";
+  static const himachal = "assets/png/hp.png";
+  static const punjab = "assets/png/punjab.png";
+  static const coinIcon = "assets/png/coin_icon.png";
+  static const aquariusIcon = "assets/png/Aquarius.png";
+  static const ariesIcon = "assets/png/Aries.png";
+  static const cancerIcon = "assets/png/Cancer.png";
+  static const capricornIcon = "assets/png/Capricorn.png";
+  static const geminiIcon = "assets/png/Gemini.png";
+  static const leoIcon = "assets/png/Leo.png";
+  static const libraIcon = "assets/png/Libra.png";
+  static const piscesIcon = "assets/png/Pisces.png";
+  static const sagittariusIcon = "assets/png/Sagittarius.png";
+  static const scorpioIcon = "assets/png/Scorpio.png";
+  static const taurusIcon = "assets/png/Taurus.png";
+  static const virgoIcon = "assets/png/Virgo.png";
+  static const coinsIcon = "assets/images/coin.png";
+  static const usersIcon = "assets/images/users.png";
+  static const star = "assets/png/star.png";
+  static const idolPujari = "assets/png/idol_poojari.png";
+  static const flower = "assets/png/flower.png";
+  static const godlakshmi = "assets/png/lakshmi.png";
+  static const godGanesha = "assets/png/ganeshaa.png";
+  static const godVishnu = "assets/png/vishnu2.png";
+  static const godShiva = "assets/png/shiva2.png";
+  static const seva = "assets/png/seva.png";
+  static const prasad = "assets/png/prasadam.png";
+  static const donation = "assets/png/donation.png";
+  static const state = "assets/png/state.png";
+
+  static const mvpbg = "assets/png/mvp_bg.png";
+  static const purohit = "assets/png/purohit_man.png";
+  static const bg_new = "assets/png/bg_new.png";
+  static const flower_wall = "assets/png/flower_wall.png";
+
+  static const store_image1 = "assets/png/store_image.png";
+  static const store_image2 = "assets/png/store_image2.png";
+  static const store_image3 = "assets/png/store_image3.png";
+  static const store_image4 = "assets/png/store_image4.png";
+  static const community_image = "assets/png/community_image.png";
+  static const custompaint = "assets/png/custompaint.png";
+  static const image_1 = "assets/png/imge_1.png";
+  static const music_image = "assets/png/music_image.png";
+
+
 
 
 
@@ -130,4 +211,5 @@ class GifPath {
   static const moneyIcon = "assets/png/money_icon.png";
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
+  // static const meditationGif = "assets/gif/meditation.gif";
 }

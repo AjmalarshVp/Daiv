@@ -47,6 +47,10 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   static final List<String> languageList1 = [
     'English',
     'ಕನ್ನಡ',
+    'हिन्दी',
+    'తెలుగు',
+    'தமிழ்',
+
   ];
 
   String currSelectedLang = '';
@@ -54,6 +58,9 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   var getLocale = <String, String>{
     'english': 'en_US',
     'ಕನ್ನಡ': 'kn_IN',
+    'हिन्दी':'hi_IN',
+    'తెలుగు':'te_IN',
+    'தமிழ்':'tn_IN',
   };
 
   @override

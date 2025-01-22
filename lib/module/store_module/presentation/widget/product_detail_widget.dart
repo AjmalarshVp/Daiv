@@ -12,15 +12,17 @@ class ProductDetailWidget extends StatefulWidget {
   final String imagePath;
   final int rating;
 
-  const ProductDetailWidget({Key? key,
-    required this.imageUrls,
-    required this.productName,
-    required this.categoryText,
-    required this.mrp,
-    required this.offer,
-    required this.price,
-    required this.imagePath,
-    required this.rating}) : super(key: key);
+  const ProductDetailWidget(
+      {Key? key,
+      required this.imageUrls,
+      required this.productName,
+      required this.categoryText,
+      required this.mrp,
+      required this.offer,
+      required this.price,
+      required this.imagePath,
+      required this.rating})
+      : super(key: key);
 
   @override
   _ProductDetailWidgetState createState() => _ProductDetailWidgetState();
@@ -37,6 +39,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
       });
     }
   }
+
   void incrementQuantity() {
     setState(() {
       quantity++;
@@ -44,16 +47,18 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
   }
 
   final Map<String, String> getProductDescription = {
-
-    'Ganesha Combo Kit(small)': 'Ganesha idol + Flowers + Diya + Modak + Agarbatti',
+    'Ganesha Combo Kit(small)':
+        'Ganesha idol + Flowers + Diya + Modak + Agarbatti',
     'Rakhi Kit': 'Kalash + Coconut + Mango Leaves + Holy Water + Puja Thali',
   };
 
   @override
   Widget build(BuildContext context) {
     final Map<String, String> getProductDescription = {
-      'Ganesha Combo kit (small)': 'Ganesha idol + Flowers + Diya + Modak + Agarbatti',
-      'Kalasha kit': 'Kalash + Coconut + Mango Leaves + Holy Water + Puja Thali',
+      'Ganesha Combo kit (small)':
+          'Ganesha idol + Flowers + Diya + Modak + Agarbatti',
+      'Kalasha kit':
+          'Kalash + Coconut + Mango Leaves + Holy Water + Puja Thali',
     };
 
     print('Samagri Name: ${widget.productName}');
@@ -74,7 +79,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                 widget.imagePath,
                 width: 343,
                 height: 245,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
               );
             },
           ),
@@ -120,7 +125,9 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                     height: 24,
                     width: 24,
                   ),
-                  const SizedBox(width: 20,),
+                  const SizedBox(
+                    width: 20,
+                  ),
                   SvgPicture.asset(
                     SvgIcons.shareIcon,
                     height: 24,
@@ -130,9 +137,11 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
               ),
               SizedBox(height: 8),
               Text(
-                getProductDescription[widget.productName] ?? 'No description available',
+                getProductDescription[widget.productName] ??
+                    'No description available',
                 style: const TextStyle(
                   fontSize: 14,
+                  fontFamily: 'Manrope',
                   color: Color(0xFF67687C),
                 ),
               ),
@@ -142,7 +151,9 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                   Row(
                     children: List.generate(5, (index) {
                       return SvgPicture.asset(
-                        index < widget.rating ? SvgIcons.starIcon : SvgIcons.Vector,
+                        index < widget.rating
+                            ? SvgIcons.starIcon
+                            : SvgIcons.vector,
                         height: 12,
                         width: 13,
                       );
@@ -191,97 +202,97 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                 ],
               ),
               SizedBox(height: 8),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                'Add Quantity',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              GestureDetector(
-                onTap: decrementQuantity,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 4,
-                        offset: Offset(2, 2),
-                      ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '-',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                width: 60,
-                height: 40,
-                child: Center(
-                  child: Text(
-                    quantity.toString().padLeft(2, '0'),
-                    style: const TextStyle(
-                      fontSize: 16,
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    'Add Quantity',
+                    style: TextStyle(
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
                   ),
-                ),
+                ],
               ),
-              const SizedBox(width: 12),
-              GestureDetector(
-                onTap: incrementQuantity,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 4,
-                        offset: Offset(2, 2),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    onTap: decrementQuantity,
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.2),
+                            blurRadius: 4,
+                            offset: Offset(2, 2),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '+',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                      child: const Center(
+                        child: Text(
+                          '-',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Container(
+                    width: 60,
+                    height: 40,
+                    child: Center(
+                      child: Text(
+                        quantity.toString().padLeft(2, '0'),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  GestureDetector(
+                    onTap: incrementQuantity,
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.2),
+                            blurRadius: 4,
+                            offset: Offset(2, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Center(
+                        child: Text(
+                          '+',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
               const SizedBox(height: 16),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,7 +310,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                     children: [
                       Container(
                         width: 230,
-                        child:  TextFormField(
+                        child: TextFormField(
                           decoration: InputDecoration(
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -313,7 +324,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                      ),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       Container(
@@ -373,7 +384,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
               ),
             ],
           ),
-      ),
+        ),
       ],
     );
   }

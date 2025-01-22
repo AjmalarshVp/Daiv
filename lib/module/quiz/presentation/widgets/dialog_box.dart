@@ -5,6 +5,12 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+
+import '../../../../utils/constants/assets_path.dart';
+import '../../../astro/presentation/screens/talk_to_astrologer_screen.dart';
+
+
 
 class QuizDialogBox {
   static showFailureDialog(BuildContext context) {
@@ -50,11 +56,23 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
-                const Spacer(),
+                SizedBox(height: 10),
+                Image.asset(
+                  GifPath.sad, // Path to your GIF file
+                  height: 100,  // Adjust the height if needed
+                  width: 100,   // Adjust the width if needed
+                ),
+                 Spacer(),
                 CommonElevatedButton(
                   width: 135.w,
                   label: 'Read Astro',
+                  textColor: Colors.black,
                   bgColor: Colors.white,
+                  onPressed: () {
+                    context.push(
+                        Routes.astroLandingScreen
+                    );
+                  },
                 ),
               ],
             ),
@@ -121,6 +139,7 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Read Astro',
                   bgColor: Colors.white,
+                    textColor:Colors.black,
                 ),
               ],
             ),
@@ -155,7 +174,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Well Played',
+                  textContent: 'Good try!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -187,6 +206,11 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  onPressed: () {
+                    context.push(
+                        Routes.gameLandingPage
+                    );
+                  },
                 ),
               ],
             ),
@@ -238,6 +262,12 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
+                SizedBox(height: 10),
+                Image.asset(
+                  GifPath.mudras,
+                  height: 100,
+                  width: 100,
+                ),
                 const Spacer(),
                 TextWidget(
                   textContent:
@@ -253,6 +283,12 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  textColor: Colors.black,
+                  onPressed: () {
+                    context.push(
+                        Routes.gameLandingPage
+                    );
+                  },
                 ),
               ],
             ),

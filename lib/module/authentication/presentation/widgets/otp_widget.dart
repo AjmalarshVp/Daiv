@@ -63,6 +63,7 @@ class _OtpWidgetState extends State<OtpWidget> {
     activeFieldBorderColor: Colors.red,
     filledFieldBorderColor: Colors.red,
     defaultFieldBorderColor: Colors.red,
+    fieldBorderWidth: 0.5,
     textStyle: TextStyle(
       fontSize: 20.0,
       color: Colors.red,
@@ -120,11 +121,11 @@ class _OtpWidgetState extends State<OtpWidget> {
                 .extension<TextStyleThemeExtension>()!
                 .regular16Gray!
                 .copyWith(
-                  color: const Color(0xff2C2C39),
-                ),
+                    color: const Color(0xff2C2C39),
+                    fontWeight: FontWeight.w700),
           ),
         ),
-        4.hGap,
+        10.hGap,
         Align(
           alignment: Alignment.centerLeft,
           child: SizedBox(
@@ -160,14 +161,15 @@ class _OtpWidgetState extends State<OtpWidget> {
                   focusNode: focusNode,
                 ),
                 if (widget.isInvalid != '') ...[
-                  4.hGap,
+                  5.hGap,
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextWidget(
-                      textContent: 'appLocalizations.verificationFailed',
+                      textContent: 'Invalid OTP',
                       tStyle: themeData
                           .extension<TextStyleThemeExtension>()!
-                          .regular14Red!,
+                          .regular14Red!
+                          .copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                 ]

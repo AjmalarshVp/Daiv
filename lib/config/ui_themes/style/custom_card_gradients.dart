@@ -5,17 +5,17 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
   final LinearGradient outLineDisableBorderGradient;
   final LinearGradient gameCardGradient;
   final LinearGradient tabBarLinearGradient;
-  final LinearGradient searchBoxGradient;
-  final LinearGradient musicBoxGradient;
+  final LinearGradient successBoxGradient;
+  final LinearGradient cancelBoxGradient;
   final Color productCardColor;
 
   CustomCardTheme({
     required this.outLineBorderGradient,
     required this.outLineDisableBorderGradient,
     required this.gameCardGradient,
-    required this.searchBoxGradient,
+    required this.successBoxGradient,
     required this.tabBarLinearGradient,
-    required this.musicBoxGradient,
+    required this.cancelBoxGradient,
     required this.productCardColor,
   });
 
@@ -34,8 +34,8 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
         outLineDisableBorderGradient:
             merchandiseTopGradient ?? outLineDisableBorderGradient,
         gameCardGradient: subCategoryGradient ?? gameCardGradient,
-        musicBoxGradient: musicBoxGradient ?? this.musicBoxGradient,
-        searchBoxGradient: searchBoxGradient ?? this.searchBoxGradient,
+        cancelBoxGradient: musicBoxGradient ?? this.cancelBoxGradient,
+        successBoxGradient: searchBoxGradient ?? this.successBoxGradient,
         productCardColor: productCardColor ?? this.productCardColor);
   }
 
@@ -51,8 +51,8 @@ class CustomCardTheme extends ThemeExtension<CustomCardTheme> {
         tabBarLinearGradient: tabBarLinearGradient,
         outLineDisableBorderGradient: outLineDisableBorderGradient,
         gameCardGradient: gameCardGradient,
-        searchBoxGradient: searchBoxGradient,
-        musicBoxGradient: musicBoxGradient,
+        successBoxGradient: successBoxGradient,
+        cancelBoxGradient: cancelBoxGradient,
         productCardColor: productCardColor);
   }
 }

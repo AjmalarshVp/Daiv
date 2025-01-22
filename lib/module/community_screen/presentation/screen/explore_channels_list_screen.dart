@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import '../../../../utils/common_widgets/custom_app_bar.dart';
+import '../widget/explore_list_widget.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+
+class ExploreListScreen extends StatefulWidget {
+  final List<Content> data;
+
+  const ExploreListScreen({super.key, required this.data});
+  @override
+  _ExploreListScreenState createState() => _ExploreListScreenState();
+}
+
+class _ExploreListScreenState extends State<ExploreListScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        title: 'Community',
+      ),
+      body: ExploreChannelsListwidget(
+        data: widget.data,
+      ),
+    );
+  }
+}

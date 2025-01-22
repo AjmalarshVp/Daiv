@@ -79,7 +79,7 @@ class SpinnerWidget extends StatelessWidget {
                           SizedBox(
                             width: size.width / 1.9,
                             child: Text(
-                              'Your lucky spin is just a click away!',
+                              '"Your lucky spin is just a click away!"',
                               style: theme
                                   .extension<TextStyleThemeExtension>()
                                   ?.medium18,

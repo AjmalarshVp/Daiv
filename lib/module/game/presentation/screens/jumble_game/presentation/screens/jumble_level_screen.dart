@@ -1,6 +1,9 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_game_levels_model.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/domain/jumble_game_repository_impl.dart';
+import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/bloc/jumble_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -8,6 +11,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class JumbleLevelScreen extends StatefulWidget {
@@ -20,116 +24,171 @@ class JumbleLevelScreen extends StatefulWidget {
 class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
   final ValueNotifier<int> selectedFlower = ValueNotifier<int>(0);
 
+  bool isLoading = false;
+  JumbleGameLevelsModel? levels;
+  List<LevelModel> levelData = [];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return CustomScaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Jumble words'),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextWidget(
-                  textContent: 'Levels',
-                  tStyle: style.bold28PrimaryColor!.copyWith(
-                    color: Colors.black,
+    return BlocProvider(
+      create: (context) => JumbleBloc(JumbleGameRepositoryImpl())
+        ..add(GetJumbleWordsLevelsEvent()),
+      child: BlocConsumer<JumbleBloc, JumbleState>(
+        listener: (context, state) {
+          if (state is JumbleGameLoadingState) {
+            isLoading = true;
+          }
+          if (state is JumbleWordsLevelsFetchedState) {
+            levels = state.levels;
+            levelData.clear();
+            if (levels != null) {
+              levels?.userJumbleMap.forEach((a, b) {
+                levelData.add(LevelModel(level: int.parse(a), isUnlocked: b));
+              });
+              if (levels!.nextLevel == null) {
+                levelData.firstWhere((e) => e.level == 1).isUnlocked = true;
+              }
+              print('levels are $levelData');
+            }
+            isLoading = false;
+          }
+        },
+        builder: (context, state) {
+          return CustomScaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(title: 'Jumble verse'),
+            body: Container(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(
+                    AssetsPath.bg,
                   ),
+                  fit: BoxFit.fill,
                 ),
-                59.hGap,
-                SizedBox(
-                  height: 600.h,
-                  child: ValueListenableBuilder(
-                    valueListenable: selectedFlower,
-                    builder: (context, val, _) {
-                      return GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          childAspectRatio: 0.9,
-                          crossAxisSpacing: 5,
-                          mainAxisSpacing: 5,
+              ),
+              child: SafeArea(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextWidget(
+                        textContent: 'Levels',
+                        tStyle: style.bold28PrimaryColor!.copyWith(
+                          color: Colors.black,
                         ),
-                        itemBuilder: (BuildContext context, int index) {
-                          return GestureDetector(
-                            onTap: () {
-                              // selectedFlower.value = index;
-                              context.push(Routes.jumbleGameScreen);
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                color:
-                                    // val == index
-                                    //     ? const Color(0xffCD9738)
-                                    //     :
-                                    null,
-                              ),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  gradient:
-                                      // val == index
-                                      //     ? theme
-                                      //         .extension<CustomCardTheme>()!
-                                      //         .outLineBorderGradient
-                                      //     :
-                                      theme
-                                          .extension<CustomCardTheme>()!
-                                          .outLineDisableBorderGradient,
+                      ),
+                      59.hGap,
+                      if (isLoading)
+                        const Center(child: CircularProgressIndicator())
+                      else if (levelData.isNotEmpty)
+                        SizedBox(
+                          height: 600.h,
+                          child: ValueListenableBuilder(
+                            valueListenable: selectedFlower,
+                            builder: (context, val, _) {
+                              return GridView.builder(
+                                itemCount: levelData.length,
+                                gridDelegate:
+                                    const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                  childAspectRatio: 0.9,
+                                  crossAxisSpacing: 5,
+                                  mainAxisSpacing: 5,
                                 ),
-                                child: Container(
-                                  height: 112.h,
-                                  width: 104.w,
-                                  margin: const EdgeInsets.all(1),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: Colors.white,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      CustomSvgIcons(
-                                        height: 40.h,
-                                        icon: (index == 0)
-                                            ? SvgIcons.unlockIcon
-                                            : SvgIcons.lockIcon,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      if (levelData[index].isUnlocked) {
+                                        context
+                                            .push(Routes.jumbleGameScreen)
+                                            .then((v) {
+                                          if (context.mounted) {
+                                            context.read<JumbleBloc>().add(
+                                                GetJumbleWordsLevelsEvent());
+                                          }
+                                        });
+                                      }
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        color: null,
                                       ),
-                                      TextWidget(
-                                        textContent: 'Level $index',
-                                        tStyle: style.regular16!.copyWith(
-                                          color: Colors.black,
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                          gradient: theme
+                                              .extension<CustomCardTheme>()!
+                                              .outLineDisableBorderGradient,
+                                        ),
+                                        child: Container(
+                                          height: 112.h,
+                                          width: 104.w,
+                                          margin: const EdgeInsets.all(1),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            color: Colors.white,
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceEvenly,
+                                            children: [
+                                              CustomSvgIcons(
+                                                height: 40.h,
+                                                icon:
+                                                    levelData[index].isUnlocked
+                                                        ? SvgIcons.unlockIcon
+                                                        : SvgIcons.lockIcon,
+                                              ),
+                                              TextWidget(
+                                                textContent:
+                                                    'Level ${levelData[index].level}',
+                                                tStyle:
+                                                    style.regular16!.copyWith(
+                                                  color: Colors.black,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    },
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                        )
+                      else
+                        Center(
+                          child: Text('No levels found',
+                              style: style.regular14lightGrey),
+                        ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
+  }
+}
+
+class LevelModel {
+  final int level;
+  bool isUnlocked;
+
+  LevelModel({required this.level, required this.isUnlocked});
+
+  @override
+  String toString() {
+    return 'level $level, isUnlocked $isUnlocked';
   }
 }

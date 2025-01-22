@@ -1,6 +1,8 @@
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class DailyMixButtonCard extends StatefulWidget {
@@ -62,91 +64,59 @@ class _DailyMixButtonCardState extends State<DailyMixButtonCard> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Stack(
-                children: [
-                  // Conditionally show the `song_playing` icon
-                  if (isPlaying)
-                    Align(
-                      alignment: Alignment
-                          .centerRight, // Right corner, vertically centered
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 15),
-                        child: SizedBox(
-                          width: 50, // Increased width of the image
-                          height: 90, // Increased height of the image
-                          child: Image.asset(
-                            AssetsPath
-                                .song_playing, // Replace with your asset path
-                            fit: BoxFit
-                                .contain, // Ensures the image stays within the size bounds
-                          ),
+              child: Container(
+                width: cardWidth,
+                padding: const EdgeInsets.all(4),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    // Thumbnail Image
+                    Padding(
+                      padding: const EdgeInsets.all(5.0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          widget.thumbnail,
+                          height: 50,
+                          width: 50,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),
-
-                  // Main Content Container
-                  Container(
-                    width: cardWidth, // Take full width of the available space
-                    padding: const EdgeInsets.all(4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                    const SizedBox(width: 5),
+                    // Song name and artist
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Thumbnail Image
-                        Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(
-                              widget.thumbnail,
-                              height: 70,
-                              width: 70,
-                              fit: BoxFit.cover,
+                        // Song name with overflow handling
+                        SizedBox(
+                          width: cardWidth -
+                              100, // Adjusting based on available space
+                          child: Text(
+                            widget.songname,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: style.bold12,
+                          ),
+                        ),
+                        5.hGap,
+                        SizedBox(
+                          width: cardWidth -
+                              100, // Adjusting based on available space
+                          child: Text(
+                            widget.artist,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: style.regular11Gray!.copyWith(
+                              color: Colors.grey,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        // Song name and artist
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Song name with overflow handling
-                            SizedBox(
-                              width: cardWidth -
-                                  100, // Adjusting based on available space
-                              child: Text(
-                                widget.songname,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: style.medium16!.copyWith(
-                                  // Use the custom text style
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
-                                height:
-                                    5), // Added spacing between song name and artist
-                            // Artist name with overflow handling
-                            SizedBox(
-                              width: cardWidth -
-                                  100, // Adjusting based on available space
-                              child: Text(
-                                widget.artist,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: style.medium14!.copyWith(
-                                  // Use the custom text style
-                                  color: Colors.grey,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
                       ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

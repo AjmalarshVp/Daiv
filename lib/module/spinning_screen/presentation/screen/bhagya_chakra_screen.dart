@@ -1,16 +1,21 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/spinning_screen/domain/BhagyaChakraRepoImpl.dart';
 import 'package:daiv/module/spinning_screen/presentation/bloc/spinner_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../widget/spinning_widget.dart';
+
 import '../widget/spinner_dialog.dart';
+import '../widget/spinning_widget.dart';
 
 class BhagyaChakraSpinner extends StatefulWidget {
   const BhagyaChakraSpinner({super.key});
@@ -24,38 +29,57 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   final ValueNotifier<int> _result = ValueNotifier<int>(0);
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
+  bool isPlayed = false;
 
   final List<String> petalTexts = [
-    "You will have a good day",
-    'You are lucky today',
-    'You’ve earned 10 Mudras',
-    'You’ve earned 15 Mudras',
-    'Better Luck next time',
-    'You’ve earned 50 Mudras',
+    "",
+    '',
+    "",
+    "",
+    '',
+    '',
   ];
 
   @override
   void initState() {
     super.initState();
+
     _wheelController = LuckyWheelController(
       vsync: this,
       totalParts: petalTexts.length,
       onRotationEnd: (idx) {
         _result.value = idx;
+
+        // Guard condition: Ensure the list is not empty and the index is valid
+        if (petalTexts.isEmpty || idx >= petalTexts.length) return;
+
         if (petalTexts[_result.value] == "Better Luck next time") {
           SpinnerDialogBox.showFailureDialog(context);
+          setState(() {
+            isPlayed = true;
+          });
         } else {
           SpinnerDialogBox.showWohDialog(
             context,
             value: petalTexts[_result.value],
           );
+          setState(() {
+            isPlayed = true;
+          });
         }
+        _spinnerBloc.add(PostBhagyaPoints(id: idx));
       },
     );
-    _spinnerBloc = SpinnerBloc();
+
+    _spinnerBloc = SpinnerBloc(BhagyaChakraRepoImpl())..add(GetBhagyaEvent());
   }
 
   void _startAndStopWheel() {
+    if (petalTexts.isEmpty) {
+      print("Warning: petalTexts is empty. Cannot start wheel.");
+      return;
+    }
+
     _wheelController.reset();
     _wheelController.start();
 
@@ -71,45 +95,61 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => SpinnerBloc(),
+      create: (context) => _spinnerBloc,
       child: BlocListener<SpinnerBloc, SpinnerState>(
         listener: (context, state) {
-          if (state is SpinnerValueState) {
-            print("state.............${state.value}");
+          if (state is ShowBhagyaState) {
+            if (state.data.isNotEmpty) {
+              // Add data to petalTexts only if it isn't already populated
+              petalTexts.clear();
+              if (petalTexts.isEmpty) {
+                for (var action in state.data) {
+                  petalTexts.add(action.name);
+                }
+                isPlayed = state.played;
+                setState(() {});
+              }
+            }
           }
         },
         child: Scaffold(
           appBar: CustomAppBar(
             title: "Bhagya Chakra",
             backGroundColor: Colors.white,
+            notificationIcon: true,
           ),
           body: Container(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
             decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(
-                      AssetsPath.bg,
-                    ),
-                    fit: BoxFit.cover)),
+              image: DecorationImage(
+                image: AssetImage(
+                  AssetsPath.bg,
+                ),
+                fit: BoxFit.cover,
+              ),
+            ),
             alignment: Alignment.center,
             child: Stack(
               children: [
                 Positioned(
-                    top: 20,
-                    left: 10,
-                    child: GestureDetector(
-                      onTap: () {
-                        context.push(Routes.mudraHistoryScreen);
-                      },
-                      child: Image.asset(
-                        AssetsPath.spinningCoin,
-                        height: 50,
-                        width: 59,
-                        fit: BoxFit.contain,
-                      ),
-                    )),
+                  top: 20,
+                  left: 10,
+                  child: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.mudrasReportScreen);
+                    },
+                    child: Image.asset(
+                      AssetsPath.spinningCoin,
+                      height: 50,
+                      width: 59,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -126,53 +166,181 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     const SizedBox(height: 50),
                     Stack(
+                      alignment: Alignment.center,
                       children: [
+                        GestureDetector(
+                          // onTap: _startAndStopWheel,
+                          // Start and stop the wheel
+                          child: Image.asset(
+                            'assets/images/wit_ce.png',
+                            height: 400,
+                          ),
+                        ),
+
+                        ...[
+                          Positioned(
+                            top: 65.h,
+                            left: 137.w,
+                            child: SizedBox(
+                              width: 90.w,
+                              height: 50.h,
+                              child: TextWidget(
+                                textContent: petalTexts[0],
+                                maxLines: 3,
+                                tAlign: TextAlign.center,
+                                overFlow: TextOverflow.ellipsis,
+                                tStyle: style.regular14!.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 135.h,
+                            right: 25.w,
+                            child: Transform.rotate(
+                              angle: 45,
+                              child: SizedBox(
+                                width: 90.w,
+                                height: 50.h,
+                                child: TextWidget(
+                                  textContent: petalTexts[1],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 270.h,
+                            right: 20.w,
+                            child: Transform.rotate(
+                              angle: 200,
+                              child: SizedBox(
+                                width: 90.w,
+                                height: 50.h,
+                                child: TextWidget(
+                                  textContent: petalTexts[2],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 63.h,
+                            child: SizedBox(
+                              width: 90.w,
+                              height: 50.h,
+                              child: TextWidget(
+                                textContent: petalTexts[3],
+                                maxLines: 3,
+                                tAlign: TextAlign.center,
+                                overFlow: TextOverflow.ellipsis,
+                                tStyle: style.regular14!.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 275.h,
+                            left: 25.w,
+                            child: Transform.rotate(
+                              angle: -200,
+                              child: SizedBox(
+                                width: 90.w,
+                                height: 50.h,
+                                child: TextWidget(
+                                  textContent: petalTexts[4],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 137.h,
+                            left: 25.w,
+                            child: Transform.rotate(
+                              angle: -45,
+                              child: SizedBox(
+                                width: 90.w,
+                                height: 50.h,
+                                child: TextWidget(
+                                  textContent: petalTexts[5],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular14!.copyWith(
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                         // The spinning wheel
                         BhagyaChakraWheel(
                           controller: _wheelController,
                           onResult: (result) {
                             _result.value = result;
                           },
-                          child: Image.asset('assets/images/wit_ce.png',
-                              width: MediaQuery.of(context).size.width,
-                              height: MediaQuery.of(context).size.height / 2),
-                        ),
-                        Positioned(
-                          top: MediaQuery.of(context).size.height * 0.15,
-                          right: 0,
-                          left: 0,
-                          child: Container(
-                            // alignment: Alignment.centerLeft,
-                            child: GestureDetector(
-                              onTap: _startAndStopWheel,
-                              // Start and stop the wheel
-                              child: Image.asset(
-                                'assets/images/Group 1686561294.png',
-                                height: 160,
-                              ),
-                            ),
+                          child: Image.asset(
+                            'assets/images/Group 1686561294.png',
+                            height: 160,
                           ),
+                          // child: Image.asset('assets/images/wit_ce.png',
+                          //     width: MediaQuery.of(context).size.width,
+                          //     height: MediaQuery.of(context).size.height / 2),
                         ),
                       ],
                     ),
-                    Text(
-                      "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium20!
-                          .copyWith(color: Colors.black54, fontSize: 14),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                          vertical:
+                              8.0), // Adjust the padding as per your needs
+                      child: Text(
+                        "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium20!
+                            .copyWith(color: Colors.black54, fontSize: 14),
+                      ),
                     ),
+
                     // const SizedBox(height: 50),
                     const Spacer(),
+                    if (isPlayed)
+                      TextWidget(
+                        textContent: 'Come back for your next spin in:',
+                        tStyle: style.medium14Black!.copyWith(
+                          color: Colors.black,
+                        ),
+                      ),
+                    20.hGap,
                     // Start button
                     GestureDetector(
-                        onTap: _startAndStopWheel,
+                        onTap: isPlayed ? () {} : _startAndStopWheel,
                         child: CommonElevatedButton(
-                          label: "Lucky Spin",
+                          label: isPlayed ? "23h:59m:59s" : "Lucky Spin",
                           width: size.width - 50,
                         )),
-                    const SizedBox(height: 60),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ],

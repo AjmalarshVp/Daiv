@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,7 +22,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -29,7 +30,10 @@ class SpinnerDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: () {
+                      context.pop();
+                      context.pop();
+                    },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
@@ -80,7 +84,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -88,7 +92,9 @@ class SpinnerDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: () {
+                      context.pop();
+                    },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
@@ -146,7 +152,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -217,7 +223,7 @@ class SpinnerDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 360.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -261,6 +267,10 @@ class SpinnerDialogBox {
                   height: 40,
                   width: 135.w,
                   label: 'Mudra History',
+                  onPressed: () {
+                    context.pop();
+                    context.push(Routes.mudrasReportScreen);
+                  },
                   labelTStyle:
                       const TextStyle(color: Colors.white, fontSize: 14),
                 ),

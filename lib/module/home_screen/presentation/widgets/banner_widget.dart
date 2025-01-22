@@ -2,6 +2,9 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreenBannerWidget extends StatelessWidget {
   const HomeScreenBannerWidget({super.key});
@@ -24,12 +27,13 @@ class HomeScreenBannerWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: 90,
+                      height: 90.h,
                       width: size.width / 1.5,
                       child: Column(
                         children: [
+
                           Text(
-                            "Discover divine grace by Exploring Temple ",
+                            '"Your path to devotion starts with Seva today!"',
                             style: theme
                                 .extension<TextStyleThemeExtension>()
                                 ?.medium20!
@@ -39,10 +43,13 @@ class HomeScreenBannerWidget extends StatelessWidget {
                       ),
                     ),
                     CommonElevatedButton(
+                      onPressed: () {
+                        context.push(Routes.sevaListScreen);
+                      },
                       shadow: true,
-                      label: "Explore Now",
-                      width: 100,
-                      height: 42,
+                      label: "Explore seva booking",
+                      width: 185.w,
+                      height: 40.h,
                       labelTStyle:
                           const TextStyle(color: Colors.white, fontSize: 12),
                     )
@@ -65,7 +72,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
             top: 30,
             child: Image.asset(
               AssetsPath.homeBanner,
-              height: 160,
+              height: 160.h,
             ))
       ],
     );

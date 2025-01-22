@@ -1,16 +1,17 @@
+import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/category_model.dart';
-
 class CategoryGrid extends StatefulWidget {
-  final List<Category> categories;
-  final Function(String) onCategorySelected; // Callback to update selected category
+  final List<MusicCategory> categories;
+  final Function(int) onCategorySelected;
+  int? selectedId;
 
-  const CategoryGrid({
-    Key? key,
+  CategoryGrid({
+    super.key,
     required this.categories,
-    required this.onCategorySelected, // Accept the callback
-  }) : super(key: key);
+    required this.onCategorySelected,
+    this.selectedId,
+  });
 
   @override
   State<CategoryGrid> createState() => _CategoryGridState();
@@ -37,7 +38,12 @@ class _CategoryGridState extends State<CategoryGrid> {
           itemCount: widget.categories.length,
           itemBuilder: (context, index) {
             final category = widget.categories[index];
-            final isSelected = selectedCategoryIndex == index;
+            final isSelected = widget.selectedId == widget.categories[index].id;
+
+            print("selectedCategoryIndex");
+            print(category);
+            print(selectedCategoryIndex);
+            print(index);
 
             return GestureDetector(
               onTap: () {
@@ -46,7 +52,8 @@ class _CategoryGridState extends State<CategoryGrid> {
                     selectedCategoryIndex = null; // Deselect
                   } else {
                     selectedCategoryIndex = index; // Select the category
-                    widget.onCategorySelected(category.name); // Update parent with selected category name
+                    widget.onCategorySelected(category.id ??
+                        0); // Update parent with selected category name
                   }
                 });
               },
@@ -63,7 +70,7 @@ class _CategoryGridState extends State<CategoryGrid> {
 }
 
 class CategoryCard extends StatelessWidget {
-  final Category category;
+  final MusicCategory category;
   final bool isSelected;
 
   const CategoryCard({
@@ -85,7 +92,6 @@ class CategoryCard extends StatelessWidget {
         ),
       ),
       child: Container(
-
         padding: const EdgeInsets.all(8.0),
         width: 167,
         height: 40,
@@ -93,15 +99,15 @@ class CategoryCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(
-              category.image,
-              width: 25,
-              height: 25,
+            Image.network(
+              category.image?.filePath ?? "",
+              width: 35,
+              height: 35,
               fit: BoxFit.cover,
             ),
             SizedBox(width: 12),
             Text(
-              category.name,
+              category.name ?? "",
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,

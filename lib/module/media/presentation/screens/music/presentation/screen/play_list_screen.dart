@@ -1,19 +1,25 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/mini_player_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 
 class ListOfPlaylistScreen extends StatefulWidget {
-  const ListOfPlaylistScreen({super.key});
+  final PlayListArgs args;
+
+  const ListOfPlaylistScreen({super.key, required this.args});
 
   @override
   State<ListOfPlaylistScreen> createState() => _ListOfPlaylistScreenState();
@@ -22,12 +28,14 @@ class ListOfPlaylistScreen extends StatefulWidget {
 class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
   late MusicBloc _bloc;
   final TextEditingController _controller = TextEditingController();
+  List<PlayListData> playlist = [];
+  bool isLoading = true;
 
   @override
   void initState() {
-    // _bloc = MusicBloc(repository: MusicRepositoryImpl())
-    //   ..add(GetUserAllPlaylist());
-    // _bloc.add(GetShakePlaylist());
+    _bloc = MusicBloc(repository: MusicRepositoryImpl())
+      ..add(GetUserAllPlayList());
+
     super.initState();
   }
 
@@ -36,143 +44,189 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
     final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
-    return CustomScaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: "Music",
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          110.hGap,
-          GestureDetector(
-            onTap: () {
-              _showCustomBottomSheet(context);
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: 10, right: 10),
-              child: Container(
-                width: size.width,
-                height: 60,
-                decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                    border: Border(
-                      top: BorderSide(color: Colors.grey, width: 0.3),
-                      left: BorderSide(color: Colors.grey, width: 0.5),
-                      bottom: BorderSide(color: Colors.grey, width: 1),
-                      right: BorderSide(color: Colors.grey, width: 1),
-                    ),
-                    color: Colors.white,
-                    boxShadow: []),
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      CustomSvgIcons(icon: SvgIcons.plusIcon),
-                      10.wGap,
-                      Center(
-                        child: Text(
-                          "Create your PlayList",
-                          style: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .bold18,
-                        ),
-                      ),
-                      const Spacer(),
-                      CustomSvgIcons(icon: SvgIcons.forwardArrow)
-                    ],
-                  ),
-                ),
-              ),
+    return BlocProvider.value(
+      value: _bloc,
+      child: BlocListener<MusicBloc, MusicState>(
+        listener: (context, state) {
+          if (state is UserPlaylist) {
+            isLoading = false;
+            playlist = state.playList;
+          }
+          if (state is ShowLoadingIndicator) {
+            isLoading = true;
+          }
+          if (state is HideLoadingIndicator) {
+            isLoading = false;
+          }
+        },
+        child: CustomScaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(
+              title: "Music",
             ),
-          ),
-          30.hGap,
-          Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: Text(
-              "My playlist",
-              style: theme.extension<TextStyleThemeExtension>()!.bold18,
-            ),
-          ),
-          Column(
-            children: [
-              Column(
-                children: [
-                  12.hGap,
-                  SizedBox(
-                    height: 420.h,
-                    child: ListView.builder(
-                        padding: EdgeInsets.zero,
-                        itemCount: 3,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {},
-                            child: Padding(
-                              padding: const EdgeInsets.all(0.0),
-                              child: Container(
-                                height: 70.h,
-                                color: Colors.white,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        decoration: const BoxDecoration(
-                                            image: DecorationImage(
-                                                image: NetworkImage(
-                                                    "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
-                                                fit: BoxFit.cover)),
-                                      ),
-                                      10.wGap,
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          TextWidget(
-                                            textContent: "Bhajan Playlist",
-                                            tStyle: theme
-                                                .extension<
-                                                    TextStyleThemeExtension>()!
-                                                .bold14!,
-                                          ),
-                                          TextWidget(
-                                            textContent: 'Songs',
-                                            tStyle: theme
-                                                .extension<
-                                                    TextStyleThemeExtension>()!
-                                                .regular12!,
-                                          ),
-                                        ],
-                                      ),
-                                      const Spacer(),
-                                      CustomSvgIcons(
-                                          icon: SvgIcons.horizontalThreeDots),
-                                      10.wGap
-                                    ],
-                                  ),
-                                ),
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                110.hGap,
+                GestureDetector(
+                  onTap: () {
+                    _showCustomBottomSheet(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 10, right: 10),
+                    child: Container(
+                      width: size.width,
+                      height: 60,
+                      decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          border: Border(
+                            top: BorderSide(color: Colors.grey, width: 0.3),
+                            left: BorderSide(color: Colors.grey, width: 0.5),
+                            bottom: BorderSide(color: Colors.grey, width: 1),
+                            right: BorderSide(color: Colors.grey, width: 1),
+                          ),
+                          color: Colors.white,
+                          boxShadow: []),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            CustomSvgIcons(icon: SvgIcons.plusIcon),
+                            10.wGap,
+                            Center(
+                              child: Text(
+                                "Create your PlayList",
+                                style: theme
+                                    .extension<TextStyleThemeExtension>()!
+                                    .bold18,
                               ),
                             ),
-                          );
-                        }),
+                            const Spacer(),
+                            CustomSvgIcons(icon: SvgIcons.forwardArrow)
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                ],
-              )
-            ],
-          )
-        ],
+                ),
+                30.hGap,
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Text(
+                    "My playlist",
+                    style: theme.extension<TextStyleThemeExtension>()!.bold18,
+                  ),
+                ),
+                BlocBuilder<MusicBloc, MusicState>(
+                  builder: (context, state) {
+                    return isLoading
+                        ? const Center(
+                            child: CircularProgressIndicator(),
+                          )
+                        : Column(
+                            children: [
+                              Column(
+                                children: [
+                                  12.hGap,
+                                  SizedBox(
+                                    height: 420.h,
+                                    child: ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        itemCount: playlist.length,
+                                        itemBuilder: (context, index) {
+                                          return GestureDetector(
+                                            onTap: widget.args.songId != null
+                                                ? () {
+                                                    _bloc.add(AddSongToPlayList(
+                                                        playListId:
+                                                            playlist[index]
+                                                                    .id ??
+                                                                0,
+                                                        songId: widget
+                                                                .args.songId ??
+                                                            0));
+                                                  }
+                                                : null,
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(0.0),
+                                              child: Container(
+                                                height: 70.h,
+                                                color: Colors.white,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
+                                                  child: Row(
+                                                    children: [
+                                                      Container(
+                                                        height: 60,
+                                                        width: 60,
+                                                        decoration: const BoxDecoration(
+                                                            image: DecorationImage(
+                                                                image: NetworkImage(
+                                                                    "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
+                                                                fit: BoxFit
+                                                                    .cover)),
+                                                      ),
+                                                      10.wGap,
+                                                      Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          TextWidget(
+                                                            textContent: playlist[
+                                                                        index]
+                                                                    .playlistName ??
+                                                                "",
+                                                            tStyle: theme
+                                                                .extension<
+                                                                    TextStyleThemeExtension>()!
+                                                                .bold14!,
+                                                          ),
+                                                          TextWidget(
+                                                            textContent:
+                                                                'Songs',
+                                                            tStyle: theme
+                                                                .extension<
+                                                                    TextStyleThemeExtension>()!
+                                                                .regular12!,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      const Spacer(),
+                                                      CustomSvgIcons(
+                                                          icon: SvgIcons
+                                                              .menuThreeDot),
+                                                      10.wGap
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }),
+                                  ),
+                                ],
+                              )
+                            ],
+                          );
+                  },
+                )
+              ],
+            ),
+            floatingActionButton: const Padding(
+              padding: EdgeInsets.all(12.0),
+              child: MiniPlayerWidget(),
+            ),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked),
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: MiniPlayerWidget(),
-      ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked
     );
   }
 
@@ -227,8 +281,10 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                         width: 160.w,
                         // isBorderEnable: true,
                         label: 'Cancel',
+                        labelTStyle: TextStyle(color: Colors.black),
                         color: Colors.white,
                         bgColor: Colors.white,
+                        textColor: Colors.black,
                         shadow: true,
                         onPressed: () {
                           context.pop();
@@ -241,8 +297,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                         label: 'Create',
                         onPressed: () {
                           if (_controller.text.isNotEmpty) {
-                            _bloc.add(CreateUserPlaylist(
-                                playlistName: _controller.text));
+                            _bloc.add(CreatePlaylist(name: _controller.text));
                           }
                           context.pop();
                         },

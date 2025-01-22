@@ -1,4 +1,6 @@
+import 'package:android_id/android_id.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 import 'package:daiv/utils/constants/enums.dart';
@@ -11,18 +13,31 @@ class FcmToken {
   final NetworkService _networkService = NetworkService();
 
   Future<void> sendFcm() async {
-    final SecureStorage prefs = SecureStorage();
+    const androidId = AndroidId();
+    String deviceId;
+    try {
+      deviceId = await androidId.getId() ?? '';
+    } catch (e) {
+      deviceId = '';
+    }
+
+    String platform = getDevicePlatform();
+
     var token = await messaging.getToken();
-    await prefs.write(key: SecureStorageEnum.fcmToken.name, value: token);
 
     FcmTokenModel fcmTokenModel = FcmTokenModel(
       tokenId: token ?? "",
-      deviceId: "a1b2c3d4e5f67890",
-      deviceType: "ANDROID",
+      deviceId: deviceId,
+      deviceType: platform,
     );
-    await _networkService.post(
+    NetworkResponseModel response = await _networkService.post(
       endpoint: ApiEndPoints.addFCMToken,
       data: fcmTokenModel.toJson(),
     );
+    if (response.error) {
+      return;
+    }
+    final SecureStorage prefs = SecureStorage();
+    await prefs.write(key: SecureStorageEnum.fcmToken.name, value: token);
   }
 }
