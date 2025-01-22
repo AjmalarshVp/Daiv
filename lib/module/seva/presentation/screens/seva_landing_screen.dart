@@ -38,6 +38,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   String profileImage = '';
 
   late final SevaBloc _sevaBloc;
+  late final ProfileBloc _profileBloc;
 
   @override
   void initState() {
@@ -45,6 +46,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(GetAllExploreTempleEvent())
       ..add(GetAllDeitiesEvent());
+    _profileBloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(FetchUserProfileEvent());
   }
 
   @override
@@ -56,11 +59,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
           create: (context) => _sevaBloc,
         ),
         BlocProvider<ProfileBloc>(
-          create: (context) =>
-              ProfileBloc(profileRepository: ProfileRepository())
-                ..add(
-                  FetchUserProfileEvent(),
-                ),
+          create: (context) => _profileBloc,
         ),
       ],
       child: MultiBlocListener(
@@ -87,70 +86,49 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
           child: BlocBuilder<SevaBloc, SevaState>(
             builder: (context, state) {
               return CustomScaffold(
-                appBar: AppBar(
-                  leading: GestureDetector(
+                appBar: CustomAppBar(
+                  backGroundColor: Colors.white,
+                  leadingWidth: 190.w,
+                  leadingWidget: GestureDetector(
                     onTap: () {
-                      context.push(Routes.profileLandingPage);
+                      context.push(Routes.profileLandingPage).then((v) {
+                        _profileBloc.add(FetchUserProfileEvent());
+                      });
                     },
-                    child: BlocBuilder<ProfileBloc, ProfileState>(
-                      builder: (context, state) {
-                        if (state is UserProfileFetchedState) {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              10.wGap,
-                              if (state.userProfile.profilePicturePath != null)
-                                CircleAvatar(
-                                  radius: 23,
-                                  backgroundImage: NetworkImage(
-                                      state.userProfile.profilePicturePath),
-                                )
-                              else
-                                const CircleAvatar(
-                                  radius: 23,
-                                  backgroundImage:
-                                      AssetImage(AssetsPath.daivLogo),
-                                ),
-                            ],
-                          );
-                        }
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            10.wGap,
-                            const CircleAvatar(
-                              radius: 23,
-                              backgroundImage: AssetImage(AssetsPath.daivLogo),
-                            ),
-                          ],
-                        );
-                      },
+                    child: Row(
+                      children: [
+                        10.wGap,
+                        if (UserDetails.instance?.image?.isNotEmpty ?? false)
+                          CircleAvatar(
+                            radius: 23,
+                            backgroundImage:
+                                NetworkImage(UserDetails.instance?.image ?? ''),
+                          )
+                        else
+                          const CircleAvatar(
+                            radius: 23,
+                            backgroundImage: AssetImage(AssetsPath.daivLogo),
+                          ),
+                        10.wGap,
+                        SizedBox(
+                          width: 120.w,
+                          child: Text(
+                            "Hi, ${(UserDetails.instance?.name ?? '')}",
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(
+                                    color: Colors.black,
+                                    overflow: TextOverflow.ellipsis),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  title: BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
-                        return Text(
-                          "Hi, ${state.userProfile.fullName ?? ''}",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                                color: Colors.black,
-                              ),
-                        );
-                      }
-                      return Text(
-                        "Hi, ",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      );
-                    },
-                  ),
+                  title: '',
+                  notificationIcon: true,
+                  searchIcon: true,
+                  cartIcon: true,
                 ),
                 body: SafeArea(
                   child: Stack(

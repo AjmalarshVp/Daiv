@@ -26,14 +26,21 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
       emit(NoQuizForToday());
       print('no quiz for today');
     } else {
+      allQue.clear();
       allQue.addAll(data);
-      emit(QuestionsState(
-          question: data.first, index: 0, totalQues: data.length));
+      emit(
+        QuestionsState(
+          question: data.first,
+          index: 0,
+          totalQues: data.length,
+        ),
+      );
     }
   }
 
   _nextQuestionEvent(NextQuestionEvent event, Emitter<QuizState> emit) {
     if (event.continuePost) {
+      answerModel.clear();
       answerModel.add(Answer(questionId: event.queId, answer: event.ans));
       if (allQue[index].answer == event.ans) {
         correctAns++;

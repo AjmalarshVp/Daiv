@@ -178,69 +178,80 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                   padding: const EdgeInsets.all(8.0),
                   child: Column(
                     children: [
-                      Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.white54,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.all(3),
-                        child: TabBar(
-                          tabAlignment: TabAlignment.fill,
-                          controller: _tabController,
-                          dividerColor:
-                              const Color(0xffF7F7F7).withOpacity(0.02),
-                          labelColor: theme.primaryColor,
-                          labelStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14,
-                          unselectedLabelStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14
-                              ?.copyWith(color: const Color(0xFF8D8E9F)),
-                          unselectedLabelColor: theme
-                              .extension<BottomNavigationBarThemeData>()
-                              ?.unselectedItemColor,
-                          indicatorWeight: 0,
-                          indicator: BoxDecoration(
-                            border: Border.all(color: const Color(0xffF7F7F7)),
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color:
-                                    const Color(0xFF000000).withOpacity(0.14),
-                                blurRadius: 3,
-                                spreadRadius: 1,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
+                      BlocProvider(
+                        create: (context) => AstroBloc(
+                          astroRepository: AstroRepositoryImpl(
+                            NetworkService(),
                           ),
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicatorColor: Colors.grey,
-                          indicatorPadding: EdgeInsets.zero,
-                          padding: EdgeInsets.zero,
-                          labelPadding: EdgeInsets.zero,
-                          onTap: (index) {
-                            if (index == 1) {
-                              // Check if the second tab is selected
-                              final date =
-                                  selectedDate; // Ensure this is available in the scope
-                              print("Fetching Panchang data for date: $date");
-
-                              // Dispatch event to AstroBloc for fetching Panchang data
-                              context
-                                  .read<AstroBloc>()
-                                  .add(FetchAstroPanchangEvent(date));
-                            }
-                          },
-                          tabs: List.generate(
-                            tabs.length,
-                            (index) => Tab(
-                              text: tabs[index],
+                        ),
+                        child: Builder(builder: (context) {
+                          return Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Colors.white54,
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                          ),
-                        ),
+                            padding: const EdgeInsets.all(3),
+                            child: TabBar(
+                              tabAlignment: TabAlignment.fill,
+                              controller: _tabController,
+                              dividerColor:
+                                  const Color(0xffF7F7F7).withOpacity(0.02),
+                              labelColor: theme.primaryColor,
+                              labelStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold14,
+                              unselectedLabelStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold14
+                                  ?.copyWith(color: const Color(0xFF8D8E9F)),
+                              unselectedLabelColor: theme
+                                  .extension<BottomNavigationBarThemeData>()
+                                  ?.unselectedItemColor,
+                              indicatorWeight: 0,
+                              indicator: BoxDecoration(
+                                border:
+                                    Border.all(color: const Color(0xffF7F7F7)),
+                                borderRadius: BorderRadius.circular(10),
+                                color: Colors.white,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFF000000)
+                                        .withOpacity(0.14),
+                                    blurRadius: 3,
+                                    spreadRadius: 1,
+                                    offset: const Offset(0, 5),
+                                  ),
+                                ],
+                              ),
+                              indicatorSize: TabBarIndicatorSize.tab,
+                              indicatorColor: Colors.grey,
+                              indicatorPadding: EdgeInsets.zero,
+                              padding: EdgeInsets.zero,
+                              labelPadding: EdgeInsets.zero,
+                              onTap: (index) {
+                                if (index == 1) {
+                                  // Check if the second tab is selected
+                                  final date =
+                                      selectedDate; // Ensure this is available in the scope
+                                  print(
+                                      "Fetching Panchang data for date: $date");
+
+                                  // Dispatch event to AstroBloc for fetching Panchang data
+                                  context
+                                      .read<AstroBloc>()
+                                      .add(FetchAstroPanchangEvent(date));
+                                }
+                              },
+                              tabs: List.generate(
+                                tabs.length,
+                                (index) => Tab(
+                                  text: tabs[index],
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
                       ),
                       10.hGap,
                       // if (state is AstroPanchangLoadedState ||
