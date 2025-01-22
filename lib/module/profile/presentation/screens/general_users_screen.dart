@@ -58,7 +58,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is AllGeneralUsersFetchedState) {
-             // usersList.addAll(state.generalUsers.content);
+            // usersList.addAll(state.generalUsers.content);
             usersList = state.generalUsers.content
                 .where((user) => !(user.following ?? false))
                 .toList();
@@ -76,7 +76,9 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
               return user;
             }).toList();
             filteredUsersList = usersList;
-            _searchController.clear();
+            if (_searchController.text.isNotEmpty) {
+              _searchController.clear();
+            }
             followLoading = false;
           }
           if (state is ToggleLoading) {

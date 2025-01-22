@@ -63,7 +63,12 @@ class _FollowReportState extends State<FollowReport> {
 
   List<FollowingDataModel> followingList = [];
   List<FollowerDataModel> followerList = [];
+  List<FollowingDataModel> filteredFollowingList = [];
+  List<FollowerDataModel> filteredFollowerList = [];
+
   bool isLoading = true;
+  bool buttonLoading = false;
+  int userId = 0;
 
   @override
   void initState() {
@@ -74,6 +79,29 @@ class _FollowReportState extends State<FollowReport> {
       )
       ..add(GetAllFollowingEvent());
     selectedType = widget.type;
+    _searchController.addListener(_filterSearchResults);
+  }
+
+  void _filterSearchResults() {
+    String query = _searchController.text.toLowerCase();
+
+    if (selectedType == 'Followers') {
+      setState(() {
+        filteredFollowerList = followerList
+            .where((follower) =>
+                follower.followerName!.toLowerCase().contains(query) ||
+                follower.following.toString().toLowerCase().contains(query))
+            .toList();
+      });
+    } else {
+      setState(() {
+        filteredFollowingList = followingList
+            .where((following) =>
+                following.followingName!.toLowerCase().contains(query) ||
+                following.following.toString().toLowerCase().contains(query))
+            .toList();
+      });
+    }
   }
 
   GeneralUserModel? generalUsers;
@@ -88,13 +116,47 @@ class _FollowReportState extends State<FollowReport> {
         listener: (context, state) {
           if (state is FollowerListState) {
             followerList = state.followerDataModel;
-            print(followerList[0].followerName);
+            filteredFollowerList = followerList;
             isLoading = false;
           }
           if (state is FollowingListState) {
             followingList = state.followerDataModel;
-            print(followingList);
+            filteredFollowingList = followingList;
+
             isLoading = false;
+          }
+          if (state is ToggleLoading) {
+            buttonLoading = true;
+          }
+          if (state is ToggleFollowState) {
+            userId = state.userId;
+            if (state.isFollower) {
+              followerList = followerList.map((user) {
+                print(state.userId);
+                if (user.followerId == state.userId) {
+                  return user.copyWith(following: state.toggle);
+                }
+                return user;
+              }).toList();
+              filteredFollowerList = followerList;
+              buttonLoading = false;
+              if (_searchController.text.isNotEmpty) {
+                _searchController.clear();
+              }
+            }
+            if (state.isFollowing) {
+              print("ajmal");
+              filteredFollowingList = filteredFollowingList.map((user) {
+                if (user.followingId == state.userId) {
+                  followerList.remove(user);
+                }
+                return user;
+              }).toList();
+              if (_searchController.text.isNotEmpty) {
+                _searchController.clear();
+              }
+              buttonLoading = false;
+            }
           }
         },
         builder: (context, state) {
@@ -202,8 +264,9 @@ class _FollowReportState extends State<FollowReport> {
                                     });
                                   },
                                   child: TextWidget(
-                                    textContent: '$Follower Followers ',
-                                    tStyle: style.bold16!.copyWith(
+                                    textContent:
+                                        '${followerList.length} Followers ',
+                                    tStyle: style.bold14!.copyWith(
                                       color: selectedType == 'Followers'
                                           ? theme.primaryColor
                                           : theme.disabledColor,
@@ -250,8 +313,9 @@ class _FollowReportState extends State<FollowReport> {
                                     });
                                   },
                                   child: TextWidget(
-                                    textContent: '$Following Following',
-                                    tStyle: style.bold16!.copyWith(
+                                    textContent:
+                                        '${followingList.length} Following',
+                                    tStyle: style.bold14!.copyWith(
                                       color: selectedType == 'Followers'
                                           ? theme.disabledColor
                                           : theme
@@ -276,10 +340,12 @@ class _FollowReportState extends State<FollowReport> {
                                           shrinkWrap: true,
                                           physics:
                                               const NeverScrollableScrollPhysics(),
-                                          itemCount: followerList.length,
+                                          itemCount:
+                                              filteredFollowerList.length,
+                                          // followerList.length,
                                           itemBuilder: (context, index) {
                                             final follower =
-                                                followerList[index];
+                                                filteredFollowerList[index];
                                             return FollowingCards(
                                               imagePath:
                                                   follower.followerUrl ?? "",
@@ -289,9 +355,16 @@ class _FollowReportState extends State<FollowReport> {
                                               onButtonPressed: () {
                                                 print(follower.id);
                                                 profileBloc.add(ToggleFollow(
-                                                    userId: follower.id ?? 0));
+                                                    userId:
+                                                        follower.followerId ??
+                                                            0,
+                                                    isFollower: true));
                                               },
                                               isFollowWidget: true,
+                                              buttonLoading:
+                                                  userId == follower.followerId
+                                                      ? buttonLoading
+                                                      : false,
                                             );
                                           },
                                         )
@@ -299,10 +372,11 @@ class _FollowReportState extends State<FollowReport> {
                                           shrinkWrap: true,
                                           physics:
                                               const NeverScrollableScrollPhysics(),
-                                          itemCount: followingList.length,
+                                          itemCount:
+                                              filteredFollowingList.length,
                                           itemBuilder: (context, index) {
                                             final followingData =
-                                                followingList[index];
+                                                filteredFollowingList[index];
                                             return FollowingCards(
                                               imagePath:
                                                   followingData.followingUrl ??
@@ -314,10 +388,16 @@ class _FollowReportState extends State<FollowReport> {
                                                   false,
                                               onButtonPressed: () {
                                                 profileBloc.add(ToggleFollow(
-                                                    userId:
-                                                        followingData.id ?? 0));
+                                                    userId: followingData
+                                                            .followingId ??
+                                                        0,
+                                                    isFollowing: true));
                                               },
                                               isFollowWidget: false,
+                                              buttonLoading: userId ==
+                                                      followingData.followingId
+                                                  ? buttonLoading
+                                                  : false,
                                             );
                                           },
                                         ),

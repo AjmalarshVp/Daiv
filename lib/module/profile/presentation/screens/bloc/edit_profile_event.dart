@@ -37,11 +37,18 @@ final class GetFollowersAndFollowingEvent extends ProfileEvent {}
 final class GetAllGeneralUsersEvent extends ProfileEvent {}
 
 final class GetAllMudrasHistoryEvent extends ProfileEvent {}
+
 final class GetAllFollowersEvent extends ProfileEvent {}
+
 final class GetAllFollowingEvent extends ProfileEvent {}
 
 final class ToggleFollow extends ProfileEvent {
   final int userId;
+  final bool isFollowing;
+  final bool isFollower;
 
-  ToggleFollow({required this.userId});
+  ToggleFollow(
+      {required this.userId,
+      this.isFollower = false,
+      this.isFollowing = false});
 }

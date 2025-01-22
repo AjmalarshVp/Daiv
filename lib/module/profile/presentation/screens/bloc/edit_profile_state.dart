@@ -120,14 +120,25 @@ final class MudrasHistoryFetchedState extends ProfileState {
 final class ToggleFollowState extends ProfileState {
   final bool toggle;
   final int userId;
+  final bool isFollowing;
+  final bool isFollower;
 
-  ToggleFollowState(this.toggle, this.userId);
+  ToggleFollowState(
+      {required this.toggle,
+      required this.userId,
+      this.isFollowing = false,
+      this.isFollower = false});
 }
 
 final class ToggleLoading extends ProfileState {
   final int userId;
+  final bool isFollowing;
+  final bool isFollower;
 
-  ToggleLoading({required this.userId});
+  ToggleLoading(
+      {required this.userId,
+      this.isFollower = false,
+      this.isFollowing = false});
 }
 
 final class ToggleHideLoading extends ProfileState {}

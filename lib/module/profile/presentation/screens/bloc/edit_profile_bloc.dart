@@ -157,7 +157,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       final res = await profileRepository.getAllFollowers();
 
       emit(FollowerListState(followerDataModel: res));
-
     } catch (e) {
       return;
     }
@@ -180,10 +179,17 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     Emitter<ProfileState> emit,
   ) async {
     try {
-      emit(ToggleLoading(userId: event.userId));
+      emit(ToggleLoading(
+          userId: event.userId,
+          isFollower: event.isFollower,
+          isFollowing: event.isFollowing));
       bool res = await profileRepository.toggleFollow(event.userId);
       emit(ToggleHideLoading());
-      emit(ToggleFollowState(res, event.userId));
+      emit(ToggleFollowState(
+          toggle: res,
+          userId: event.userId,
+          isFollowing: event.isFollowing,
+          isFollower: event.isFollower));
     } catch (e) {
       emit(ToggleHideLoading());
     }

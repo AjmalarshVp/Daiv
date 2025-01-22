@@ -11,6 +11,7 @@ class FollowingCards extends StatelessWidget {
   final bool status;
   final VoidCallback onButtonPressed;
   final bool isFollowWidget;
+  final bool buttonLoading;
 
   const FollowingCards(
       {super.key,
@@ -18,7 +19,8 @@ class FollowingCards extends StatelessWidget {
       required this.name,
       required this.status,
       required this.onButtonPressed,
-      required this.isFollowWidget});
+      required this.isFollowWidget,
+      required this.buttonLoading});
 
   @override
   Widget build(BuildContext context) {
@@ -33,37 +35,39 @@ class FollowingCards extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 20,
-                backgroundImage: AssetImage(imagePath),
+                backgroundImage: NetworkImage(imagePath),
                 onBackgroundImageError: (_, __) =>
                     const Icon(Icons.error), // Fallback for image errors
               ),
               20.wGap,
               TextWidget(
                 textContent: name,
-                tStyle: style.bold16!.copyWith(
+                tStyle: style.bold14!.copyWith(
                   color: Colors.black,
                 ),
               ),
             ],
           ),
-          GestureDetector(
-            onTap: onButtonPressed,
-            child: GradientBorderContainer(
-              padding: EdgeInsets.zero,
-              width: 85,
-              height: 35,
-              borderRadius: 8,
-              gradientColors: const [
-                Color(0xFFFFEAAE),
-                Color(0xFFCD9738),
-              ],
-              child: Text(isFollowWidget
-                  ? status
-                      ? 'Remove'
-                      : "Follow"
-                  : "Unfollow"),
-            ),
-          )
+          buttonLoading
+              ? const CircularProgressIndicator()
+              : GestureDetector(
+                  onTap: onButtonPressed,
+                  child: GradientBorderContainer(
+                    padding: EdgeInsets.zero,
+                    width: 85,
+                    height: 35,
+                    borderRadius: 8,
+                    gradientColors: const [
+                      Color(0xFFFFEAAE),
+                      Color(0xFFCD9738),
+                    ],
+                    child: Text(isFollowWidget
+                        ? status
+                            ? 'Remove'
+                            : "Follow"
+                        : "Unfollow"),
+                  ),
+                )
         ],
       ),
     );
