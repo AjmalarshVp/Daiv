@@ -88,7 +88,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       color: Colors.black,
                     ),
                   ),
-
                   CustomSvgIcons(
                     icon: SvgIcons.cross,
                     onTap: () {

@@ -199,6 +199,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       fontWeight: FontWeight.w400,
                       fontFamily: 'Manrope',
                     ),
+                    textAlign: TextAlign.justify,
                   ),
                   const SizedBox(height: 16),
                 ],
@@ -218,6 +219,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   Text(
                     '${widget.community.templeHistory}',
                     style: TextStyle(fontSize: 16, height: 1.5),
+                    textAlign: TextAlign.justify,
                   ),
                   const SizedBox(height: 16),
                 ],
