@@ -7,6 +7,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -38,6 +39,8 @@ class _MusicListState extends State<MusicList> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return BlocProvider.value(
       value: musicBloc,
       child: ListView.builder(
@@ -106,7 +109,7 @@ class _MusicListState extends State<MusicList> {
                               _isSharing = true;
                             });
                             await Share.share(
-                                'Check out this song: ${music.songName}');
+                                appLocalizations.songShareTemplates);
                             setState(() {
                               _isSharing = false;
                             });
@@ -127,7 +130,7 @@ class _MusicListState extends State<MusicList> {
                       child: CustomSvgIcons(
                           touchableWidth: 80.w,
                           touchableHeight: 80.h,
-                          icon: SvgIcons.horizontalThreeDots),
+                          icon: SvgIcons.menuThreeDot),
                     ),
                   )
                 ],

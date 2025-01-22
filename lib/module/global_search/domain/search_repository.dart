@@ -42,7 +42,7 @@ class SearchRepository implements ISearchRepository {
   Future<List<SearchMusicModel>?> getMusic(String text) async {
     final response = await networkService.get(
       endpoint: ApiEndPoints.searchMusic,
-      queryParameters: {"searchTerm": text, "languageCode": "en_US"},
+      queryParameters: {"query": text, "languageCode": "en_US"},
     );
     if (response.error) {
       return [];

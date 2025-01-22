@@ -41,6 +41,7 @@ class _BooksState extends State<Books> {
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: 'Books',
+          titleStyle: style.bold18,
           searchIcon: true,
           notificationIcon: true,
           favIcon: true,

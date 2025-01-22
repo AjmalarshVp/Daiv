@@ -268,7 +268,8 @@ class SpinnerDialogBox {
                   width: 135.w,
                   label: 'Mudra History',
                   onPressed: () {
-                    context.push(Routes.mudraHistoryScreen);
+                    context.pop();
+                    context.push(Routes.mudrasReportScreen);
                   },
                   labelTStyle:
                       const TextStyle(color: Colors.white, fontSize: 14),

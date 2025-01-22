@@ -99,7 +99,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 Text(
                   message,
                   style: TextStyle(
-                    color: isError ? Colors.red : Colors.black,
+                    color: isError ? Colors.red : Colors.black,fontWeight: FontWeight.bold
                   ),
                 ),
               ],
@@ -116,6 +116,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -145,7 +146,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     showError(context, 'Error');
                   } else {
                     showSuccess(
-                        context, 'Uploaded Successfully'); // Success message
+                        context, 'Uploaded Successfully',); // Success message
                   }
                   _bloc.add(GetAllDeity());
                 }

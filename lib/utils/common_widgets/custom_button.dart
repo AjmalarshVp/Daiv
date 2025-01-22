@@ -3,8 +3,6 @@ import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 
-import 'custom_text_widget.dart';
-
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
@@ -103,7 +101,9 @@ class CommonElevatedButton extends StatelessWidget {
           ),
           child: isLoading!
               ? const Center(
-                  child: CircularProgressIndicator(),
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
                 )
               : buttonWidget ??
                   Row(

@@ -1,28 +1,46 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class TempleExploreWidget extends StatelessWidget {
+class TempleExploreWidget extends StatefulWidget {
   const TempleExploreWidget({
     super.key,
     required this.temples,
   });
+
   final List<Content> temples;
+
+  @override
+  State<TempleExploreWidget> createState() => _TempleExploreWidgetState();
+}
+
+class _TempleExploreWidgetState extends State<TempleExploreWidget> {
+  List<bool> likedList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    for (var i in widget.temples) {
+      likedList.add(i.favourite ?? false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return ListView.builder(
       scrollDirection: Axis.horizontal,
-      itemCount: temples.length > 3 ? 3 : temples.length,
+      itemCount: widget.temples.length > 3 ? 3 : widget.temples.length,
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
-        final temple = temples[index];
+        final temple = widget.temples[index];
         return GestureDetector(
           onTap: () => context.push(
             Routes.singleExploreTempleScreen,
@@ -71,8 +89,22 @@ class TempleExploreWidget extends StatelessWidget {
                         Positioned(
                           top: 15,
                           right: 15,
-                          child: CustomSvgIcons(
-                            icon: SvgIcons.favIcon,
+                          child: GestureDetector(
+                            onTap: () {
+                              context.read<SevaBloc>().add(
+                                    AddTempleToFavEvent(
+                                      temple.templeId.toString(),
+                                    ),
+                                  );
+                              setState(() {
+                                likedList[index] = !likedList[index];
+                              });
+                            },
+                            child: CustomSvgIcons(
+                              icon: likedList[index]
+                                  ? SvgIcons.favFilledIcon
+                                  : SvgIcons.favIcon,
+                            ),
                           ),
                         ),
                       ],

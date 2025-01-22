@@ -9,6 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,6 +35,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBar(
         title: 'Help Centre',
+        titleStyle: style.bold18,
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -89,7 +91,10 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                             hintStyle: style.regular12!.copyWith(
                               color: const Color(0xff67687C),
                             ),
-                            prefixIcon: const Icon(Icons.search, size: 24),
+                            prefixIcon: const Icon(
+                              CupertinoIcons.search,
+                              color: const Color(0xff67687C),
+                            ),
                           ),
                         ),
                       ),
@@ -97,7 +102,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       GestureDetector(
                         onTap: () => context.push(Routes.raisedIssueScreen),
                         child: const HelpCenterCard(
-                          cardName: 'IssuesCard',
+                          cardName: 'Raise an issue',
                         ),
                       ),
                       24.hGap,

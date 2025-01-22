@@ -303,7 +303,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                       ),
                                     ),
                                   ),
-                                  10.hGap,
+                                  20.hGap,
                                   ValueListenableBuilder(
                                       valueListenable: earnedMudras,
                                       builder: (context, val, _) {
@@ -411,46 +411,49 @@ class _GameLandingPageState extends State<GameLandingPage> {
                           },
                         ),
                       ),
-                      ValueListenableBuilder(
-                          valueListenable: earnedMudras,
-                          builder: (context, val, _) {
-                            if (val.isEmpty) {
-                              return const SizedBox.shrink();
-                            }
-                            return ClipRRect(
-                              borderRadius:
-                                  BorderRadius.circular(15), // Rounded corners
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(
-                                    sigmaX: 10, sigmaY: 10), // Blur effect
-                                child: Container(
-                                  height: 70.h,
-                                  width: 250.w,
-                                  decoration: BoxDecoration(
-                                    color: Colors.black
-                                        .withOpacity(0.2), // Blurred color
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      TextWidget(
-                                        textContent: 'Wohooo!',
-                                        tStyle: style.bold26!.copyWith(
-                                          color: Colors.black,
+                      Positioned(
+                        bottom: 85,
+                        child: ValueListenableBuilder(
+                            valueListenable: earnedMudras,
+                            builder: (context, val, _) {
+                              if (val.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+                              return ClipRRect(
+                                borderRadius:
+                                    BorderRadius.circular(15), // Rounded corners
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                      sigmaX: 10, sigmaY: 10), // Blur effect
+                                  child: Container(
+                                    height: 70.h,
+                                    width: 250.w,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white
+                                          .withOpacity(0.2), // Blurred color
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        TextWidget(
+                                          textContent: 'Wohooo!',
+                                          tStyle: style.bold26!.copyWith(
+                                            color: Colors.black,
+                                          ),
                                         ),
-                                      ),
-                                      TextWidget(
-                                        textContent: 'Earned $val Mudras !!',
-                                        tStyle: style.regular14!.copyWith(
-                                          color: Colors.black,
+                                        TextWidget(
+                                          textContent: 'Earned $val Mudras !!',
+                                          tStyle: style.regular14!.copyWith(
+                                            color: Colors.black,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          }),
+                              );
+                            }),
+                      ),
                       // Stack(
                       //   alignment: Alignment.center,
                       //   children: [

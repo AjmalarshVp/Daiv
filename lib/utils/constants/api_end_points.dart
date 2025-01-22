@@ -19,6 +19,7 @@ class ApiEndPoints {
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
   static const getCalendarEvents = "calendar/get/all";
+
   static const postUpdateUserProfile = "/user/profiles/update";
   static const postSendOtp = "/user/profiles/send/otp";
   static const postVerifyOtp = "/user/profiles/update/phone";
@@ -119,6 +120,7 @@ class ApiEndPoints {
   static const getFavMusic = 'song/favourite/all';
   static const getFavBook = 'books/favourites/all';
   static const getFavTemple = 'temple/favourite';
+  static const addTempleFav = 'temple/favourite/toggle';
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
   static const orderSeva = 'temple/user/order/seva';
