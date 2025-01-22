@@ -19,6 +19,7 @@ class ApiEndPoints {
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
   static const getCalendarEvents = "calendar/get/all";
+
   static const postUpdateUserProfile = "/user/profiles/update";
   static const postSendOtp = "/user/profiles/send/otp";
   static const postVerifyOtp = "/user/profiles/update/phone";
@@ -126,8 +127,10 @@ class ApiEndPoints {
   static const getPujariCategory = 'purohit/puja/categories/all';
   static const getAllOptions = 'purohit/states/caste';
   static const getFilteredPujari = 'purohit/getAll';
+
   static String getPujariSubCategory(int categoryId) =>
       'purohit/category/$categoryId/subcategories';
+
   static String getCategoryDetail(int categoryId) =>
       'purohit/subcategory/$categoryId';
   static const orderPrasadham = 'temple/user/order/prasad';
