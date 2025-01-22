@@ -10,10 +10,8 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/b
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -160,11 +158,10 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   //   },
                   // );
                   GameDialogBox.showFailureDialog(context,
-                      buttonName: 'Try again!',
-                      desc: 'Time is up!', onTap: () {
-                        context.pop();
-                        context.pop();
-                      });
+                      buttonName: 'Try again!', desc: 'Time is up!', onTap: () {
+                    context.pop();
+                    context.pop();
+                  });
                   return timer?.cancel();
                 }
               });
@@ -180,7 +177,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             jumbleGameResult = state.results;
             isResultsChecking = false;
             if (jumbleGameResult != null) {
-               timer?.cancel();
+              timer?.cancel();
               if (jumbleGameResult!.currentAttemptSuccessful! &&
                   jumbleGameResult!.gameCompleted!) {
                 // showDialog(
@@ -256,17 +253,18 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                 GameDialogBox.showFailureDialog(context,
                     buttonName: 'Try again!',
                     desc: 'Try again, make it count!', onTap: () {
-                      context.pop();
-                      context.pop();
-                    });
-
+                  context.pop();
+                  context.pop();
+                });
               } else {
                 GameDialogBox.showWohDialog(context,
                     desc: 'Congratulations Levelled Up',
-                    buttonName: 'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}', onTap: () {
-                      context.pop();
-                      context.pop();
-                    });
+                    buttonName:
+                        'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
+                    onTap: () {
+                  context.pop();
+                  context.pop();
+                });
                 // showDialog(
                 //   context: context,
                 //   builder: (BuildContext ctx) {
@@ -334,7 +332,6 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                 // );
               }
               return timer?.cancel();
-
             }
           }
         },
@@ -569,10 +566,9 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                 for (var i in rows) {
                                   resultRows.add({
                                     "rowNumber": idx++,
-                                    "shloka": i.join(' ').trim(),
+                                    "shloka": i.join('&').trim(),
                                   });
                                 }
-                                print('result map $resultRows');
                                 context.read<JumbleBloc>().add(
                                       CheckJumbleGameResultEvent(
                                         level: jumbleWordData!.nextLevel

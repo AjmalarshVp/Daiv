@@ -11,9 +11,9 @@ import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/dob_formatter.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/text_field_validators.dart';
-import 'package:date_format_field/date_format_field.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -39,11 +39,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
   final DateFormat backendFormat = DateFormat('yyyy-MM-dd');
 
-  final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final ValueNotifier<String> selectedGender = ValueNotifier<String>('');
-  final ValueNotifier<bool> validate = ValueNotifier<bool>(false);
 
   final TextEditingController _dateController = TextEditingController();
+  final FocusNode dobFocus = FocusNode();
 
   final TextEditingController _emailController = TextEditingController();
   final FocusNode emailFocus = FocusNode();
@@ -140,78 +139,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     textFieldValidators.validateName(value),
                               ),
                               20.hGap,
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  'Date of Birth*',
-                                  style: TextStyle(
-                                    color: const Color(0xff2C2C39),
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w900,
-                                    fontFamily: GoogleFonts.plusJakartaSans()
-                                        .fontFamily,
-                                  ),
-                                ),
-                              ),
-                              4.hGap,
-                              ValueListenableBuilder(
-                                valueListenable: selectDate,
-                                builder: (BuildContext context, value,
-                                    Widget? child) {
-                                  return Container(
-                                    height: 55.h,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 15),
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                        color: (value == 'null')
-                                            ? Colors.red
-                                            : themeData.disabledColor,
-                                      ),
-                                    ),
-                                    child: Theme(
-                                      data: ThemeData(
-                                        textTheme: const TextTheme(
-                                          displayMedium: TextStyle(
-                                            color: Colors.black,
-                                          ),
-                                        ),
-                                      ),
-                                      child: DateFormatField(
-                                        addCalendar: false,
-                                        type: DateFormatType.type2,
-                                        decoration: InputDecoration(
-                                          hintText: 'DD/MM/YYYY',
-                                          hintStyle: themeData
-                                              .extension<
-                                                  TextStyleThemeExtension>()!
-                                              .medium11!
-                                              .copyWith(color: Colors.black),
-                                          border: InputBorder.none,
-                                          focusedErrorBorder: InputBorder.none,
-                                          disabledBorder: InputBorder.none,
-                                          focusedBorder: InputBorder.none,
-                                          errorBorder: InputBorder.none,
-                                          enabledBorder: InputBorder.none,
-                                        ),
-                                        controller: _dateController,
-                                        onComplete: (date) {
-                                          if (date != null) {
-// Validate the date format or range here if needed
-                                            selectDate.value =
-                                                frontendFormat.format(date);
-                                          } else {
-// Clear the value if the input is invalid
-                                            selectDate.value = '';
-                                          }
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
+                              CustomTextFormField(
+                                textEditingController: _dateController,
+                                labelText: 'Date of Birth*',
+                                hintText: 'DD/MM/YYYY',
+                                focusNode: dobFocus,
+                                validator: (value) =>
+                                    textFieldValidators.validateDob(value),
+                                textInputType: TextInputType.number,
+                                inputFormatters: [DateInputFormatter()],
                               ),
                               20.hGap,
                               CustomTextFormField(
@@ -318,36 +254,29 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ),
                         ),
                         const Spacer(),
-                        ValueListenableBuilder(
-                            valueListenable: selectedGender,
-                            builder: (context, val, _) {
-                              return CommonElevatedButton(
-                                onPressed: () {
-                                  if (val == '') {
-                                    selectDate.value = 'null';
-                                  } else {
-                                    if (_formKey.currentState!.validate()) {
-                                      _bloc.add(CreateAccount(
-                                          name: _nameController.text,
-                                          email: _emailController.text,
-                                          gender: selectedGender.value
-                                              .toUpperCase(),
-                                          phoneNumber: widget.args.phoneNumber,
-                                          dob: backendFormat.format(
-                                              frontendFormat
-                                                  .parse(selectDate.value)),
-                                          languageCode: "en_US"));
-                                    }
-                                  }
-                                },
-                                label: 'Continue',
-                                isDisable: (_nameController.text.isEmpty ||
-                                    _emailController.text.isEmpty ||
-                                    val.isEmpty ||
-                                    selectDate.value.isEmpty ||
-                                    selectDate.value == 'null'),
-                              );
-                            }),
+                        CommonElevatedButton(
+                          onPressed: () {
+                            bool isValid = _formKey.currentState!.validate();
+                            if (selectedGender.value == '') {
+                              CustomSnackBar(
+                                      context: context,
+                                      message: 'Select gender')
+                                  .showError();
+                            } else {
+                              if (isValid) {
+                                _bloc.add(CreateAccount(
+                                    name: _nameController.text,
+                                    email: _emailController.text,
+                                    gender: selectedGender.value.toUpperCase(),
+                                    phoneNumber: widget.args.phoneNumber,
+                                    dob: backendFormat.format(frontendFormat
+                                        .parse(_dateController.text)),
+                                    languageCode: "en_US"));
+                              }
+                            }
+                          },
+                          label: 'Continue',
+                        ),
                         20.hGap,
                       ],
                     ),

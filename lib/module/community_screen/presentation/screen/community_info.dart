@@ -343,6 +343,9 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                             // Leave Button
                             Center(
                               child: CommonElevatedButton(
+                                bgColor: Colors.white,
+                                textColor: Colors.black,
+                                shadow:true ,
                                 label: "Leave Channel",
                                 onPressed: () {
                                   _showLeaveBottomSheet(
