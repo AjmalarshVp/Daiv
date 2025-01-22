@@ -10,8 +10,6 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import '../../../../utils/constants/assets_path.dart';
 import '../../../astro/presentation/screens/talk_to_astrologer_screen.dart';
 
-
-
 class QuizDialogBox {
   static showFailureDialog(BuildContext context) {
     final theme = Theme.of(context);
@@ -59,19 +57,17 @@ class QuizDialogBox {
                 SizedBox(height: 10),
                 Image.asset(
                   GifPath.sad, // Path to your GIF file
-                  height: 100,  // Adjust the height if needed
-                  width: 100,   // Adjust the width if needed
+                  height: 100, // Adjust the height if needed
+                  width: 100, // Adjust the width if needed
                 ),
-                 Spacer(),
+                Spacer(),
                 CommonElevatedButton(
                   width: 135.w,
                   label: 'Read Astro',
                   textColor: Colors.black,
                   bgColor: Colors.white,
                   onPressed: () {
-                    context.push(
-                        Routes.astroLandingScreen
-                    );
+                    context.push(Routes.astroLandingScreen);
                   },
                 ),
               ],
@@ -139,7 +135,7 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Read Astro',
                   bgColor: Colors.white,
-                    textColor:Colors.black,
+                  textColor: Colors.black,
                 ),
               ],
             ),
@@ -207,9 +203,7 @@ class QuizDialogBox {
                   label: 'Play Games',
                   bgColor: Colors.white,
                   onPressed: () {
-                    context.push(
-                        Routes.gameLandingPage
-                    );
+                    context.push(Routes.gameLandingPage);
                   },
                 ),
               ],
@@ -285,9 +279,7 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(
-                        Routes.gameLandingPage
-                    );
+                    context.push(Routes.gameLandingPage);
                   },
                 ),
               ],
