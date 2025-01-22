@@ -41,7 +41,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   late AstroBloc _bloc;
 
   String selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-
   String userName = '';
   String profileImage = '';
 
@@ -229,9 +228,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               print("Fetching Panchang data for date: $date");
 
                               // Dispatch event to AstroBloc for fetching Panchang data
-                              context
-                                  .read<AstroBloc>()
-                                  .add(FetchAstroPanchangEvent(date));
+                              _bloc.add(FetchAstroPanchangEvent(date));
                             }
                           },
                           tabs: List.generate(

@@ -3,13 +3,18 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
+
+import '../../../../core/network/network_service.dart';
+import '../../domain/astro_repository_impl.dart';
+import '../bloc/astro_event.dart';
+import 'calender_text_widget.dart';
 
 class CalenderWidget extends StatefulWidget {
   const CalenderWidget({super.key});
@@ -19,6 +24,7 @@ class CalenderWidget extends StatefulWidget {
 }
 
 class _CalenderWidgetState extends State<CalenderWidget> {
+  late AstroBloc _astroBloc;
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
   final Set<DateTime> _markedDays = {
@@ -26,6 +32,15 @@ class _CalenderWidgetState extends State<CalenderWidget> {
     DateTime(2024, 12, 10),
     DateTime(2024, 12, 28),
   };
+  String selectCalenderDate = '';
+
+  @override
+  void initState() {
+    _astroBloc =
+        AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
+          ..add(FetchAstroCalendarEvent(selectCalenderDate));
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -298,131 +313,124 @@ class _CalenderWidgetState extends State<CalenderWidget> {
               ),
             ],
           ),
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 50,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    color: Colors.white,
-                  ),
-                  alignment: Alignment.center,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('5',
-                          style: style.bold22?.copyWith(
-                            fontSize: 20,
-                          )),
-                      Text('Dec',
-                          style: style.bold22?.copyWith(
-                            fontSize: 20,
-                          )),
-                    ],
-                  ),
-                ),
-                5.wGap,
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: Colors.white,
+          BlocProvider(
+            create: (context) => _astroBloc,
+            child: BlocBuilder<AstroBloc, AstroState>(
+              builder: (context, state) {
+                if (state is AstroCalendarLoadedState) {
+                  final contentList = state.calendar.content;
+
+                  print("Received content: ${contentList.length} events");
+
+                  return SingleChildScrollView(
+                    child: SizedBox(
+                      height: 500.0, // Set a fixed height for the content
+                      child: ListView.builder(
+                        itemCount: contentList.length,
+                        itemBuilder: (context, index) {
+                          final event = contentList[index];
+                          DateTime date = DateTime.parse(event.date);
+
+                          return SizedBox(
+                            width: double.infinity,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Date section (Day and Month)
+                                Container(
+                                  width: 50,
+                                  height: 100,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Colors.white,
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      // Day (e.g., 26)
+                                      CalendarText(
+                                        textExtractor: (content) {
+                                          return DateFormat('d').format(date);
+                                        },
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 20),
+                                        defaultMessage: "",
+                                        data: state.calendar.content,
+                                      ),
+                                      10.hGap,
+                                      // Add spacing between day and month
+
+                                      // Month (e.g., Jan)
+                                      CalendarText(
+                                        textExtractor: (content) {
+                                          return DateFormat('MMM').format(date);
+                                        },
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 20),
+                                        defaultMessage: "",
+                                        data: state.calendar.content,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(width: 5),
+                                // Event details section
+                                Expanded(
+                                  child: Container(
+                                    height: 100,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      color: Colors.white,
+                                    ),
+                                    padding: const EdgeInsets.all(10),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        CalendarText(
+                                          textExtractor: (content) =>
+                                              event.eventName ?? "",
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16),
+                                          defaultMessage: "No event name",
+                                          data: state.calendar.content,
+                                        ),
+                                        SizedBox(height: 10), // Add spacing
+
+                                        // Event Description (Only once)
+                                        Expanded(
+                                          child: CalendarText(
+                                            data: state.calendar.content,
+                                            textExtractor: (content) =>
+                                                event.description ??
+                                                "No description available",
+                                            style: TextStyle(fontSize: 14),
+                                            defaultMessage:
+                                                "No description available",
+                                          ),
+                                        ),
+                                        SizedBox(height: 10),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            'https://youmeandtrends.com/wp-content/uploads/2016/06/Dancing-Ganesha-God.jpg',
-                            width: double.maxFinite,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        10.hGap,
-                        Text(
-                          'Ganesh Chathurthi',
-                          style: style.bold16,
-                        ),
-                        10.hGap,
-                        const Text(
-                          'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
-                        ),
-                        10.hGap,
-                        CommonElevatedButton(
-                          label: 'Book Seva',
-                          height: 40.h,
-                          width: 120.w,
-                          labelTStyle: style.medium12?.copyWith(
-                            color: Colors.white,
-                          ),
-                          shadow: true,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          10.hGap,
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 50,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    color: Colors.white,
-                  ),
-                  alignment: Alignment.center,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('18',
-                          style: style.bold22?.copyWith(
-                            fontSize: 20,
-                          )),
-                      Text('Dec',
-                          style: style.bold22?.copyWith(
-                            fontSize: 20,
-                          )),
-                    ],
-                  ),
-                ),
-                5.wGap,
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: Colors.white,
-                    ),
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Ganesh Pooja',
-                          style: style.bold16,
-                        ),
-                        10.hGap,
-                        const Text(
-                          'You will remain influential in modern activities. Everyone will be impressed by your new ideas.',
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+                  );
+                } else {
+                  return const Center(child: SizedBox());
+                }
+              },
             ),
           ),
         ],

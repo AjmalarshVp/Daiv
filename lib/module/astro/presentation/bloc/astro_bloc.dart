@@ -4,7 +4,6 @@ import '../../domain/astro_repository_impl.dart';
 import 'astro_event.dart';
 import 'astro_state.dart';
 
-
 class AstroBloc extends Bloc<AstroEvent, AstroState> {
   final AstroRepositoryImpl astroRepository;
 
@@ -15,9 +14,9 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
   }
 
   Future<void> _onFetchAstroPanchang(
-      FetchAstroPanchangEvent event,
-      Emitter<AstroState> emit,
-      ) async {
+    FetchAstroPanchangEvent event,
+    Emitter<AstroState> emit,
+  ) async {
     emit(AstroPanchangLoadingState());
     try {
       final panchang = await astroRepository.fetchAstroPanchang(event.date);
@@ -26,10 +25,11 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
       emit(AstroPanchangErrorState(message: e.toString()));
     }
   }
+
   Future<void> _onFetchAstroPrediction(
-      FetchAstroPredictionEvent event,
-      Emitter<AstroState> emit,
-      ) async {
+    FetchAstroPredictionEvent event,
+    Emitter<AstroState> emit,
+  ) async {
     print('Event Received: $event');
     emit(AstroLoadingState()); // This will emit loading state initially
     try {
@@ -38,21 +38,24 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
         event.date,
       );
       print('Prediction Fetched: $prediction');
-      emit(AstroPredictionLoadedState(prediction)); // Emitting loaded state when data is fetched
+      emit(AstroPredictionLoadedState(
+          prediction)); // Emitting loaded state when data is fetched
     } catch (e) {
       print('Error: $e');
-      emit(AstroErrorState(message: e.toString())); // Emitting error state if something goes wrong
+      emit(AstroErrorState(
+          message:
+              e.toString())); // Emitting error state if something goes wrong
     }
   }
 
-
   Future<void> _onFetchAstroCalendar(
-      FetchAstroCalendarEvent event,
-      Emitter<AstroState> emit,
-      ) async {
+    FetchAstroCalendarEvent event,
+    Emitter<AstroState> emit,
+  ) async {
     emit(AstroLoadingState());
     try {
       final calendar = await astroRepository.fetchAstroCalendar(event.date);
+      print('onject---------------1');
       emit(AstroCalendarLoadedState(calendar: calendar));
     } catch (e) {
       emit(AstroErrorState(message: e.toString()));

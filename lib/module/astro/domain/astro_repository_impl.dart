@@ -1,8 +1,8 @@
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
+import '../data/models/astro_event_calender_model.dart';
 import '../data/models/astro_panchang_model.dart';
 import '../data/models/astro_prediction_model.dart';
-import '../data/models/astro_event_calender_model.dart';
 import 'i_astro_repository.dart';
 
 class AstroRepositoryImpl implements IAstroRepository {
@@ -13,7 +13,7 @@ class AstroRepositoryImpl implements IAstroRepository {
   @override
   Future<AstroPanchang> fetchAstroPanchang(String date) async {
     try {
-      print("Fetching Astro Panchang for date: $date"); 
+      print("Fetching Astro Panchang for date: $date");
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getAstroPanchang,
         queryParameters: {'date': date},
@@ -31,7 +31,8 @@ class AstroRepositoryImpl implements IAstroRepository {
   }
 
   @override
-  Future<AstroPrediction> fetchAstroPrediction(String zodiac, String date) async {
+  Future<AstroPrediction> fetchAstroPrediction(
+      String zodiac, String date) async {
     try {
       print("Fetching Astro Prediction for zodiac: $zodiac and date: $date");
       final response = await _networkService.get(
@@ -53,10 +54,14 @@ class AstroRepositoryImpl implements IAstroRepository {
   @override
   Future<AstroCalendar> fetchAstroCalendar(String date) async {
     try {
-      print("Fetching Astro Calendar for date: $date"); 
+      print("Fetching Astro Calendar for date: $date");
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getCalendarEvents,
-        queryParameters: {'date': date},
+        queryParameters: {
+          'date': date,
+          'page': 0,
+          'size': 100,
+        },
       );
       print("Response received: ${response.body}");
       if (response.body is Map<String, dynamic>) {

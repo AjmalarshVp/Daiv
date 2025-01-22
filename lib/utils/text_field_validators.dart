@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class TextFieldValidators {
   TextFieldValidators({required this.context});
 
@@ -21,6 +20,12 @@ class TextFieldValidators {
     return null;
   }
 
+  String? validateDob(String? value) {
+    if (value == null || value.trim().isEmpty || value.trim().length < 10) {
+      return 'Enter valid Date of Birth';
+    }
+    return null;
+  }
 
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
