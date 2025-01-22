@@ -253,4 +253,9 @@ class SvgIcons {
   static String filledRadioButton = "assets/svg/filled_radio.svg";
   static String tumbs_up = "assets/svg/tumbs_up.svg";
 
+  static String call_icon = "assets/svg/call.svg";
+  static String copy_icon = "assets/svg/copy.svg";
+  static String mail_icon = "assets/svg/mail.svg";
+
+
 }

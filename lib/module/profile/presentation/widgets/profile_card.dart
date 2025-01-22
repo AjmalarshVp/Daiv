@@ -26,6 +26,7 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
     }
 
     Widget getImage() {
+      print("Gender: ${widget.gender}");
       // If profile picture is available and it's not empty
       if (widget.profilepic != null && widget.profilepic!.isNotEmpty) {
         // If it's a network image, return Image.network
@@ -47,30 +48,23 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           );
         }
       } else {
-        // If no profile picture is provided, use gender-based default images
         print("Using default image based on gender");
         switch (widget.gender.toLowerCase()) {
-          case 'male':
+          case 'Male':
             return CustomSvgIcons(
               icon: SvgIcons.maleIcon,
-              height: 67,
-              width: 67,
+              height: 67.h,
+              width: 67.w,
             );
-          case 'female':
+          case 'Female':
             return CustomSvgIcons(
               icon: SvgIcons.femaleIcon,
-              height: 67,
-              width: 67,
-            );
-          case 'others':
-            return CustomSvgIcons(
-              icon: SvgIcons.othersIcon,
-              height: 67,
-              width: 67,
+              height: 67.h,
+              width: 67.w,
             );
           default:
             return CustomSvgIcons(
-              icon: SvgIcons.maleIcon,
+              icon: SvgIcons.othersIcon,
               height: 67,
               width: 67,
             );
