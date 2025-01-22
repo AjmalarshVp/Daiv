@@ -75,7 +75,7 @@ class _TempleScreenState extends State<TempleScreen>
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Your Temple',
+        title: 'Daiv Mandir',
         action: [
           CustomSvgIcons(
             onTap: () async {
@@ -157,6 +157,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.first.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -182,6 +183,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.first.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -202,6 +204,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.last.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -227,6 +230,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.first.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -247,6 +251,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[1].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -267,6 +272,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.asset(
                                         state.gods.last.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -292,6 +298,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.first.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -312,6 +319,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[1].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -332,6 +340,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[2].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -352,6 +361,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.last.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -377,6 +387,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.first.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -397,6 +408,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[1].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -417,6 +429,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[2].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -437,6 +450,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods[3].dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
@@ -457,6 +471,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       ),
                                       child: Image.network(
                                         state.gods.last.dietyUrl,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),

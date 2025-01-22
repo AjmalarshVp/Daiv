@@ -20,7 +20,7 @@ class Routes {
   static const jumbleLevelScreen = '/jumbleLevelScreen';
   static const jumbleGameScreen = '/jumbleGameScreen';
   static const spinningScreen = '/spinningScreen';
-  static const mudraHistoryScreen = '/mudraHistoryScreen';
+  // static const mudraHistoryScreen = '/mudraHistoryScreen';
   static const videoLandingPage = '/videoLandingPage';
   static const songPlayerScreen = '/songPlayerScreen';
   static const videoPlayerScreen = '/videoPlayerScreen';
@@ -127,4 +127,6 @@ class Routes {
   static const singleExploreTempleScreen = '/singleExploreTempleScreen';
   static const selectDeityScreen = '/selectDeityScreen';
   static const exploreTempleDietyStateScreen = '/exploreTempleDietyStateScreen';
+  static const storeLandingScreen = '/storeLandingScreen';
+  static const sevaLandingScreen = '/sevaLandingScreen';
 }

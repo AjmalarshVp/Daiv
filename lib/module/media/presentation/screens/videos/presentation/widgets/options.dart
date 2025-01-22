@@ -50,6 +50,8 @@ class _OptionsState extends State<Options> {
     return "$minutes:$seconds";
   }
 
+  bool _isSharing = false;
+
   bool isFav = false;
   late VideoBloc _bloc;
   bool isFavLoading = false;
@@ -149,7 +151,7 @@ class _OptionsState extends State<Options> {
                                   id: widget.videoArguments.id.toString())),
                               icon: state.result
                                   ? SvgIcons.filledFav
-                                  : SvgIcons.heart,
+                                  : SvgIcons.heartIcon,
                             );
                           } else {
                             return CustomSvgIcons(
@@ -157,7 +159,7 @@ class _OptionsState extends State<Options> {
                                   id: widget.videoArguments.id.toString())),
                               icon: widget.videoArguments.isFav
                                   ? SvgIcons.filledFav
-                                  : SvgIcons.heart,
+                                  : SvgIcons.heartIcon,
                             );
                           }
                         },
@@ -166,8 +168,17 @@ class _OptionsState extends State<Options> {
                       CustomSvgIcons(
                         icon: SvgIcons.shareIcon,
                         color: Colors.white,
-                        onTap: () {
-                          Share.share('_');
+                        onTap: () async {
+                          if (!_isSharing) {
+                            setState(() {
+                              _isSharing = true;
+                            });
+                            await Share.share(
+                                appLocalizations.videoShareTemplates);
+                            setState(() {
+                              _isSharing = false;
+                            });
+                          }
                         },
                       ),
                       20.wGap,

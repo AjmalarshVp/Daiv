@@ -12,6 +12,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../store/landing_page/presentation/widget/store_landing_widget.dart';
 import '../../../store/products/data/model/products_model.dart';
 
 class HomeProductView extends StatefulWidget {
@@ -61,54 +62,56 @@ class _HomeProductViewState extends State<HomeProductView> {
                               .copyWith(color: Colors.black),
                         ),
                         const Spacer(),
-                        BlocProvider(
-                          create: (BuildContext context) =>
-                              CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-                          child: BlocBuilder<CartBloc, CartState>(
-                            builder: (context, state) {
-                              return GestureDetector(
-                                onTap: () => context.push(
-                                    Routes.productsAndCategoryScreen,
-                                    extra: ProductsCategoryScreenArgs(
-                                      context: context,
-                                    )),
-                                child: Text(
-                                  "See More",
-                                  style: theme
-                                      .extension<TextStyleThemeExtension>()
-                                      ?.medium13!
-                                      .copyWith(
-                                          color: const Color(0xff8C5E26),
-                                          decoration: TextDecoration.underline,
-                                          decorationColor:
-                                              const Color(0xff8C5E26)),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
+                        // BlocProvider(
+                        //   create: (BuildContext context) =>
+                        //       CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                        //   child: BlocBuilder<CartBloc, CartState>(
+                        //     builder: (context, state) {
+                        //       return GestureDetector(
+                        //         onTap: () => context.push(
+                        //             Routes.productsAndCategoryScreen,
+                        //             extra: ProductsCategoryScreenArgs(
+                        //               context: context,
+                        //             )),
+                        //         child: Text(
+                        //           "See More",
+                        //           style: theme
+                        //               .extension<TextStyleThemeExtension>()
+                        //               ?.medium13!
+                        //               .copyWith(
+                        //                   color: const Color(0xff8C5E26),
+                        //                   decoration: TextDecoration.underline,
+                        //                   decorationColor:
+                        //                       const Color(0xff8C5E26)),
+                        //         ),
+                        //       );
+                        //     },
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 300,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: state.data.response.length,
-                    itemBuilder: (context, index) => GestureDetector(
-                      onTap: () => context.push(Routes.productDetailsScreen,
-                          extra: ProductDetailsScreenArgs(
-                            productId: state.data.response[index].productId,
-                            context: context,
-                          )),
-                      child: Padding(
-                          padding: EdgeInsets.all(6.0),
-                          child: ProductCard(
-                            data: state.data.response[index],
-                          )),
-                    ),
-                  ),
+                  // child: StoreCardDiolog(),
+                  // child: ListView.builder(
+                  //   scrollDirection: Axis.horizontal,
+                  //   itemCount: state.data.response.length,
+                  //   itemBuilder: (context, index) => GestureDetector(
+                  //     onTap: () => context.push(Routes.productDetailsScreen,
+                  //         extra: ProductDetailsScreenArgs(
+                  //           productId: state.data.response[index].productId,
+                  //           context: context,
+                  //         )),
+                  //     child: Padding(
+                  //         padding: EdgeInsets.all(6.0),
+                  //         child: ProductCard(
+                  //           data: state.data.response[index],
+                  //         )),
+                  //   ),
+                  // ),
+                  child: StoreCardDiolog(),
                 ),
               ],
             );

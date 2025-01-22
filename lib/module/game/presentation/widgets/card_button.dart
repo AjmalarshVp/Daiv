@@ -67,6 +67,7 @@ class CardButton extends StatelessWidget {
                   textContent: buttonName,
                   tStyle: style.medium12!.copyWith(
                     color: Colors.black,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ],

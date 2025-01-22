@@ -58,7 +58,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
         builder: (context, state) {
           return CustomScaffold(
             backgroundColor: Colors.white,
-            appBar: CustomAppBar(title: 'Jumble words'),
+            appBar: CustomAppBar(title: 'Jumble verse'),
             body: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(

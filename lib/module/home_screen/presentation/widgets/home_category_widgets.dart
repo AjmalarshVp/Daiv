@@ -13,7 +13,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     "Puja Essentials",
     "Book Prasadam",
     "Book Purohit",
-    "Anand Kshetra"
+    "Fun  \nZone"
   ];
   final List<String> image = [
     AssetsPath.homePoojaIcon,
@@ -22,9 +22,9 @@ class HomeCategoryWidgets extends StatelessWidget {
     AssetsPath.homeGameIcon,
   ];
   final List<String> routes = [
-    Routes.productsAndCategoryScreen,
-    Routes.prasadListScreen,
-    Routes.pujariLandingScreen,
+    Routes.storeLandingScreen,
+    Routes.sevaLandingScreen,
+    Routes.storeLandingScreen,
     Routes.gameLandingPage
   ];
 
@@ -36,7 +36,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
-        height: size.height * 0.21,
+        height: size.height * 0.22,
         child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,

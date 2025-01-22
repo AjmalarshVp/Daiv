@@ -25,6 +25,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../global_search/presentation/widgets/store_card.dart';
+
 class StoreLandingScreen extends StatefulWidget {
   const StoreLandingScreen({super.key});
 
@@ -34,6 +36,14 @@ class StoreLandingScreen extends StatefulWidget {
 
 class StoreLandingScreenState extends State<StoreLandingScreen> {
   String? selectedCategoryName;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+    });
+  }
+
 
   final ValueNotifier<int> _currentIndex = ValueNotifier(0);
 
@@ -230,7 +240,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                       );
                                     },
                                     options: CarouselOptions(
-                                      height: 230,
+                                      height: 230.h,
                                       enlargeCenterPage: true,
                                       autoPlay: true,
                                       autoPlayInterval:
@@ -269,7 +279,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                 ],
                               );
                             } else {
-                              return const SizedBox();
+                              return const StoreCardDiolog();
                             }
                           }),
                         )
