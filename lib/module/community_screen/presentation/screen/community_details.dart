@@ -1,27 +1,23 @@
-import 'dart:ui';
-
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/community_screen/data/community_posts_model.dart'
     as comm;
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-
-import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../utils/constants/routes_name.dart';
+import 'package:share_plus/share_plus.dart';
 
 class CommunityDetailsScreen extends StatefulWidget {
   const CommunityDetailsScreen({super.key, required this.community});
+
   final Content community;
 
   @override
@@ -32,6 +28,7 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
   late CommunityBloc _communityBloc;
   comm.CommunityPostsModel? communityPosts;
   bool isLoading = false;
+  bool canShare = true;
 
   @override
   void initState() {
@@ -41,6 +38,8 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _communityBloc
         ..add(
@@ -93,7 +92,7 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                           widget.community.templeThumbnail?.filePath ?? '',
                         ),
                       ),
-                     10.wGap, // Space between the image and text
+                      10.wGap, // Space between the image and text
                       Flexible(
                         child: Text(
                           '${widget.community.templeName}',
@@ -113,16 +112,27 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                 actions: [
                   CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   20.wGap,
-                  CustomSvgIcons(icon: SvgIcons.shareIcon, height: 16),
+                  CustomSvgIcons(
+                      onTap: () async {
+                        ShareResult result;
+                        if (canShare) {
+                          canShare = false;
+
+                          result = await Share.share(
+                              appLocalizations.communityChannelShare);
+
+                          if (result.status == ShareResultStatus.dismissed ||
+                              result.status == ShareResultStatus.success) {
+                            canShare = true;
+                          }
+                        }
+                      },
+                      icon: SvgIcons.shareIcon,
+                      height: 16),
                   20.wGap,
                 ],
-
               ),
             ),
-
-
-
-
 
             // CustomAppBar(
             //   automaticallyImplyLeading: true,
@@ -197,6 +207,7 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
 
 class CommunityCard extends StatefulWidget {
   const CommunityCard({super.key, required this.post});
+
   final comm.Content post;
 
   @override
@@ -205,6 +216,7 @@ class CommunityCard extends StatefulWidget {
 
 class _CommunityCardState extends State<CommunityCard> {
   bool isLiked = false;
+  bool canShare = true;
   int currPostLike = 0;
 
   @override
@@ -216,6 +228,8 @@ class _CommunityCardState extends State<CommunityCard> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
@@ -316,6 +330,20 @@ class _CommunityCardState extends State<CommunityCard> {
                               Text('$currPostLike', style: style.bold12),
                               15.wGap,
                               CustomSvgIcons(
+                                onTap: () async {
+                                  ShareResult result;
+                                  if (canShare) {
+                                    canShare = false;
+                                    result = await Share.share(
+                                        appLocalizations.communityPostShare);
+                                    if (result.status ==
+                                            ShareResultStatus.dismissed ||
+                                        result.status ==
+                                            ShareResultStatus.success) {
+                                      canShare = true;
+                                    }
+                                  }
+                                },
                                 icon: SvgIcons.shareIcon,
                                 height: 17,
                               ),
@@ -330,33 +358,31 @@ class _CommunityCardState extends State<CommunityCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 5),
-
-                              SizedBox(
-                                width: 320.w,
-                                child: Row(
-                                  children: [
-                                    Text(
-                                      '${widget.post.eventName}',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
-                                    ),
-                                // 100.wGap,
-                                    const Spacer(),
-                                    Text(
-                                  'Event date:${ DateFormat('yyyy-MM-dd').format(widget.post.eventDate??DateTime.now())}',
+                          SizedBox(
+                            width: 320.w,
+                            child: Row(
+                              children: [
+                                Text(
+                                  '${widget.post.eventName}',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.black87,
                                   ),
                                 ),
-                                  ],
+                                // 100.wGap,
+                                const Spacer(),
+                                Text(
+                                  'Event date:${DateFormat('yyyy-MM-dd').format(widget.post.eventDate ?? DateTime.now())}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                  ),
                                 ),
-                              ),
-
+                              ],
+                            ),
+                          ),
                           const SizedBox(height: 5),
                           SizedBox(
                             width: MediaQuery.sizeOf(context).width * 0.8,

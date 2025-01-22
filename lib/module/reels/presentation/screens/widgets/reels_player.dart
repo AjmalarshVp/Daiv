@@ -31,6 +31,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   bool _isSharing = false;
   bool isLiked = false;
   bool isFollow = false;
+  bool isExpanded = false;
   int? selectedIndex;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
@@ -109,107 +110,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
           child: Column(
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            CircleAvatar(
-                              backgroundImage: NetworkImage(
-                                widget.reelContent.reels.profilePicturePath,
-                              ),
-                              radius: 18,
-                            ),
-                            const SizedBox(width: 10),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.reelContent.reels.fullName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Row(
-                                  children: [
-                                    CustomSvgIcons(
-                                      icon: SvgIcons.musicIcon,
-                                      color: Colors.white,
-                                      height: 15,
-                                    ),
-                                    8.wGap,
-                                    SizedBox(
-                                      width: 90.w,
-                                      child: Text(
-                                        "Ganesha Mantra",
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: style.regularWhite14?.copyWith(
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 2),
-                            GestureDetector(
-                              onTap: () {
-                                if (isFollow) {
-                                  showCustomBottomSheet(
-                                    context: context,
-                                    message:
-                                        'Following @${widget.reelContent.reels.fullName}',
-                                    description: '',
-                                    icon: Icons.check_circle_outline,
-                                    iconColor: Colors.green,
-                                  );
-                                } else {
-                                  showCustomBottomSheet(
-                                    context: context,
-                                    message:
-                                        'Unfollowing @${widget.reelContent.reels.fullName}',
-                                    description: '',
-                                    icon: Icons.check_circle_outline,
-                                    iconColor: Colors.green,
-                                  );
-                                }
-                                setState(() {
-                                  isFollow = !isFollow;
-                                });
-                              },
-                              child: Container(
-                                height: 30.h,
-                                width: 90.w,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(color: Colors.white),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  isFollow ? 'Follow' : 'Unfollow',
-                                  style: const TextStyle(color: Colors.white),
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          widget.reelContent.reels.description,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Right Section (Action Buttons)
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -226,6 +128,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                         child: Column(
                           children: [
                             CustomSvgIcons(
+                                height: 23.h,
                                 icon:
                                     // widget.reelContent.userReelInteraction.liked
                                     isLiked
@@ -254,10 +157,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             });
                           }
                         },
-                        child: const Icon(
-                          Icons.share_outlined,
+                        child: CustomSvgIcons(
+                          height: 23.h,
+                          icon: SvgIcons.shareIcon,
                           color: Colors.white,
-                          size: 32,
                         ),
                       ),
                       20.hGap,
@@ -495,15 +398,132 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             ),
                           );
                         },
-                        child: const Icon(
-                          Icons.more_horiz,
-                          size: 28,
-                          color: Colors.white,
+                        child: SizedBox(
+                          height: 23.h,
+                          width: 23.w,
+                          child: CustomSvgIcons(
+                            height: 23.h,
+                            icon: SvgIcons.horizontalThreeDots,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       20.hGap,
                     ],
                   ),
+                ],
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              backgroundImage: NetworkImage(
+                                widget.reelContent.reels.profilePicturePath,
+                              ),
+                              radius: 18,
+                            ),
+                            const SizedBox(width: 10),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.reelContent.reels.fullName,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    CustomSvgIcons(
+                                      icon: SvgIcons.musicIcon,
+                                      color: Colors.white,
+                                      height: 15,
+                                    ),
+                                    8.wGap,
+                                    SizedBox(
+                                      width: 90.w,
+                                      child: Text(
+                                        "Ganesha Mantra",
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: style.regularWhite14?.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            GestureDetector(
+                              onTap: () {
+                                if (isFollow) {
+                                  showCustomBottomSheet(
+                                    context: context,
+                                    message:
+                                        'Following @${widget.reelContent.reels.fullName}',
+                                    description: '',
+                                    icon: Icons.check_circle_outline,
+                                    iconColor: Colors.green,
+                                  );
+                                } else {
+                                  showCustomBottomSheet(
+                                    context: context,
+                                    message:
+                                        'Unfollowing @${widget.reelContent.reels.fullName}',
+                                    description: '',
+                                    icon: Icons.check_circle_outline,
+                                    iconColor: Colors.green,
+                                  );
+                                }
+                                setState(() {
+                                  isFollow = !isFollow;
+                                });
+                              },
+                              child: Container(
+                                height: 30.h,
+                                width: 90.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(color: Colors.white),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  isFollow ? 'Follow' : 'Unfollow',
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              isExpanded = !isExpanded;
+                            });
+                          },
+                          child: Text(
+                            widget.reelContent.reels.description,
+                            maxLines: isExpanded ? null : 1,
+                            // overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Right Section (Action Buttons)
                 ],
               ),
               10.hGap,
