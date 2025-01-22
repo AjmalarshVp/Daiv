@@ -286,31 +286,17 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                     width: 263,
                     height: 238,
                     child: TextWidget(
-                      textContent:
-                          '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                          'Om Shreem Maha Lakshmiyai Namaha."',
+                      textContent: tarotContent,
+                          // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                          // 'Om Shreem Maha Lakshmiyai Namaha."',
+
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,
                       ),
                     ),
                   ),
                 ),
-                // 20.hGap,
-                // TextWidget(
-                //   textContent:
-                //       '"Facing challenges in your love life?\n\nClick below to visit the Temple section and book a Seva. Offer donations, aarti, or prasadam to invite blessings and bring harmony to your relationship."',
-                //   tStyle: style.bold14!.copyWith(
-                //     color: Colors.black,
-                //   ),
-                // ),
-                // 40.hGap,
-                // CommonElevatedButton(
-                //   height: 56.h,
-                //   width: 156.w,
-                //   label: 'Book Seva',
-                //   textColor: Colors.black,
-                //   bgColor: Colors.white,
-                // ),
+
               ],
             ),
           ),
