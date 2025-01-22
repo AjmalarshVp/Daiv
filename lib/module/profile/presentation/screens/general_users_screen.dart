@@ -21,20 +21,67 @@ class GeneralUsersScreen extends StatefulWidget {
 
 class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
   List<Content> usersList = [];
+  late ProfileBloc profileBloc;
+  bool isFollow = false;
+  bool followLoading = false;
+  int userId = 0;
+  List<Content> filteredUsersList = [];
+  bool isDisplay = false;
+
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    profileBloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(
+        GetAllGeneralUsersEvent(),
+      );
+    _searchController.addListener(_filterUsers);
+  }
+
+  void _filterUsers() {
+    final query = _searchController.text.toLowerCase();
+    setState(() {
+      filteredUsersList = usersList
+          .where((user) => (user.fullName?.toLowerCase() ?? '').contains(query))
+          .toList();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => ProfileBloc(profileRepository: ProfileRepository())
-        ..add(
-          GetAllGeneralUsersEvent(),
-        ),
+      create: (context) => profileBloc,
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is AllGeneralUsersFetchedState) {
-            usersList.addAll(state.generalUsers.content);
+             // usersList.addAll(state.generalUsers.content);
+            usersList = state.generalUsers.content
+                .where((user) => !(user.following ?? false))
+                .toList();
+
+            filteredUsersList = usersList;
+          }
+          if (state is ToggleFollowState) {
+            isDisplay = true;
+            isFollow = state.toggle;
+            userId = state.userId;
+            usersList = usersList.map((user) {
+              if (user.userId == userId) {
+                return user.copyWith(following: isFollow);
+              }
+              return user;
+            }).toList();
+            filteredUsersList = usersList;
+            _searchController.clear();
+            followLoading = false;
+          }
+          if (state is ToggleLoading) {
+            userId = state.userId;
+            followLoading = true;
           }
         },
         builder: (context, state) {
@@ -63,7 +110,8 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
                         ],
                       ),
                       child: TextField(
-                        // controller: _searchController,
+                        controller: _searchController,
+                        onSubmitted: (v) {},
                         style: theme
                             .extension<TextStyleThemeExtension>()!
                             .regular19!
@@ -95,10 +143,10 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
                     Expanded(
                       child: ListView.separated(
                         shrinkWrap: true,
-                        itemCount: usersList.length,
+                        itemCount: filteredUsersList.length,
                         separatorBuilder: (context, idx) => 25.hGap,
                         itemBuilder: (ctx, idx) {
-                          final user = usersList[idx];
+                          final user = filteredUsersList[idx];
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -125,39 +173,27 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
                                   ),
                                 ],
                               ),
-                              if (user.following ?? false)
-                                Container(
-                                  padding: EdgeInsets.zero,
-                                  width: 85,
-                                  height: 35,
-                                  decoration: BoxDecoration(
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: theme.disabledColor,
-                                        spreadRadius: 3,
-                                        blurRadius: 3,
+                              followLoading && userId == user.userId
+                                  ? const CircularProgressIndicator()
+                                  : GestureDetector(
+                                      onTap: () {
+                                        profileBloc.add(ToggleFollow(
+                                            userId: user.userId!.toInt()));
+                                      },
+                                      child: GradientBorderContainer(
+                                        padding: EdgeInsets.zero,
+                                        width: 85,
+                                        height: 35,
+                                        borderRadius: 8,
+                                        gradientColors: const [
+                                          Color(0xFFFFEAAE),
+                                          Color(0xFFCD9738),
+                                        ],
+                                        child: Text(user.following!
+                                            ? 'Remove'
+                                            : "Follow"),
                                       ),
-                                      BoxShadow(
-                                        color: theme.disabledColor,
-                                        spreadRadius: 3,
-                                        blurRadius: 3,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Text('Remove'),
-                                )
-                              else
-                                const GradientBorderContainer(
-                                  padding: EdgeInsets.zero,
-                                  width: 85,
-                                  height: 35,
-                                  borderRadius: 8,
-                                  gradientColors: [
-                                    Color(0xFFFFEAAE),
-                                    Color(0xFFCD9738),
-                                  ],
-                                  child: Text('Follow'),
-                                )
+                                    )
                             ],
                           );
                         },

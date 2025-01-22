@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,6 +21,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetFollowersAndFollowingEvent>(_getFollowersAndFollowingEvent);
     on<GetAllGeneralUsersEvent>(_getAllGeneralUsersEvent);
     on<GetAllMudrasHistoryEvent>(_getAllMudrasHistoryEvent);
+    on<ToggleFollow>(_toggleFollow);
+    on<GetAllFollowersEvent>(_getAllFollowersEvent);
+    on<GetAllFollowingEvent>(_getAllFollowingEvent);
   }
 
   Future<void> _onProfileEvent(
@@ -139,9 +143,49 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ) async {
     try {
       final res = await profileRepository.getAllMudrasHistory();
-      return emit(MudrasHistoryFetchedState(res));
+      emit(MudrasHistoryFetchedState(res));
     } catch (e) {
       return;
+    }
+  }
+
+  void _getAllFollowersEvent(
+    GetAllFollowersEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllFollowers();
+
+      emit(FollowerListState(followerDataModel: res));
+
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getAllFollowingEvent(
+    GetAllFollowingEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      final res = await profileRepository.getAllFollowing();
+      emit(FollowingListState(followerDataModel: res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _toggleFollow(
+    ToggleFollow event,
+    Emitter<ProfileState> emit,
+  ) async {
+    try {
+      emit(ToggleLoading(userId: event.userId));
+      bool res = await profileRepository.toggleFollow(event.userId);
+      emit(ToggleHideLoading());
+      emit(ToggleFollowState(res, event.userId));
+    } catch (e) {
+      emit(ToggleHideLoading());
     }
   }
 }

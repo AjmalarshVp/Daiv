@@ -1,4 +1,5 @@
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
@@ -14,6 +15,7 @@ import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../data/model/follower_model.dart';
 import '../widgets/following_card.dart';
 
 class FollowingData {
@@ -56,44 +58,22 @@ class _FollowReportState extends State<FollowReport> {
   final TextEditingController _searchController = TextEditingController();
 
   int Follower = 356;
-  final List<FollowingData> followingList = [
-    FollowingData(
-        imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.sha5, name: 'Akash', status: 'Unfollow'),
-    FollowingData(
-        imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
-  ];
 
-  final List<FollowerData> followerList = [
-    FollowerData(
-        imagePath: AssetsPath.sha5, name: 'Abhishek', status: 'Unfollow'),
-    FollowerData(imagePath: AssetsPath.sha1, name: 'Megha', status: 'Unfollow'),
-    FollowerData(
-        imagePath: AssetsPath.sha2, name: 'Prashanth', status: 'Unfollow'),
-    FollowerData(imagePath: AssetsPath.sha5, name: 'Akash', status: 'Unfollow'),
-    FollowerData(
-        imagePath: AssetsPath.shankIcon, name: 'Rohan', status: 'Unfollow'),
-    FollowerData(
-        imagePath: AssetsPath.bhajanIcon, name: 'Chandu', status: 'Unfollow'),
-    FollowerData(
-        imagePath: AssetsPath.archivetick, name: 'Tanvi', status: 'Unfollow'),
-    FollowerData(
-        imagePath: AssetsPath.bellIcon, name: 'Deepu', status: 'Follow'),
-  ];
+  late ProfileBloc profileBloc;
+
+  List<FollowingDataModel> followingList = [];
+  List<FollowerDataModel> followerList = [];
+  bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
-    selectedType =
-        widget.type; // Initialize the selectedType with the passed type
+    profileBloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(
+        GetAllFollowersEvent(),
+      )
+      ..add(GetAllFollowingEvent());
+    selectedType = widget.type;
   }
 
   GeneralUserModel? generalUsers;
@@ -103,19 +83,18 @@ class _FollowReportState extends State<FollowReport> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
-      create: (context) => ProfileBloc(profileRepository: ProfileRepository())
-        ..add(
-          GetAllGeneralUsersEvent(),
-        ),
+      create: (context) => profileBloc,
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
-          if (state is AllGeneralUsersFetchedState) {
-            generalUsers = state.generalUsers;
-            // for(var i in generalUsers!.content){
-            //   if(i.following ?? false){
-            //
-            //   }
-            // }
+          if (state is FollowerListState) {
+            followerList = state.followerDataModel;
+            print(followerList[0].followerName);
+            isLoading = false;
+          }
+          if (state is FollowingListState) {
+            followingList = state.followerDataModel;
+            print(followingList);
+            isLoading = false;
           }
         },
         builder: (context, state) {
@@ -249,11 +228,11 @@ class _FollowReportState extends State<FollowReport> {
                                         : Colors.black,
                                     backgroundColor: selectedType == 'Following'
                                         ? Colors.white
-                                        : Colors
-                                            .transparent, // Text color when selected
-                                    elevation: selectedType == 'Following'
-                                        ? 5
-                                        : 0, // Elevation for selected state
+                                        : Colors.transparent,
+                                    // Text color when selected
+                                    elevation:
+                                        selectedType == 'Following' ? 5 : 0,
+                                    // Elevation for selected state
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
                                     ),
@@ -286,58 +265,65 @@ class _FollowReportState extends State<FollowReport> {
                         ),
                       ),
                       10.hGap,
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.vertical,
-                          child: Container(
-                            child: selectedType == 'Followers'
-                                ? SingleChildScrollView(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: followerList.map((follower) {
-                                        return Column(
-                                          children: [
-                                            FollowerCard(
-                                              imagePath: follower.imagePath,
-                                              name: follower.name,
-                                              status: follower.status,
-                                              onButtonPressed: () {},
-                                            ),
-                                            12.hGap,
-                                          ],
-                                        );
-                                      }).toList(),
-                                    ),
-                                  )
-                                : SingleChildScrollView(
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, // Align the children to the start of the column
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children:
-                                          followingList.map((followingData) {
-                                        return Column(
-                                          children: [
-                                            FollowingCards(
+                      isLoading
+                          ? CircularProgressIndicator()
+                          : Expanded(
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.vertical,
+                                child: Container(
+                                  child: selectedType == 'Followers'
+                                      ? ListView.builder(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount: followerList.length,
+                                          itemBuilder: (context, index) {
+                                            final follower =
+                                                followerList[index];
+                                            return FollowingCards(
                                               imagePath:
-                                                  followingData.imagePath,
-                                              name: followingData.name,
-                                              status: followingData.status,
-                                              onButtonPressed: () {},
-                                            ),
-                                            12.hGap,
-                                          ],
-                                        );
-                                      }).toList(),
-                                    ),
-                                  ),
-                          ),
-                        ),
-                      ),
+                                                  follower.followerUrl ?? "",
+                                              name: follower.followerName ?? "",
+                                              status:
+                                                  follower.following ?? false,
+                                              onButtonPressed: () {
+                                                print(follower.id);
+                                                profileBloc.add(ToggleFollow(
+                                                    userId: follower.id ?? 0));
+                                              },
+                                              isFollowWidget: true,
+                                            );
+                                          },
+                                        )
+                                      : ListView.builder(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount: followingList.length,
+                                          itemBuilder: (context, index) {
+                                            final followingData =
+                                                followingList[index];
+                                            return FollowingCards(
+                                              imagePath:
+                                                  followingData.followingUrl ??
+                                                      "",
+                                              name:
+                                                  followingData.followingName ??
+                                                      "",
+                                              status: followingData.following ??
+                                                  false,
+                                              onButtonPressed: () {
+                                                profileBloc.add(ToggleFollow(
+                                                    userId:
+                                                        followingData.id ?? 0));
+                                              },
+                                              isFollowWidget: false,
+                                            );
+                                          },
+                                        ),
+                                ),
+                              ),
+                            ),
                     ],
                   ),
                 ),

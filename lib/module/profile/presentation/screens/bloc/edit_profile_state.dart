@@ -1,3 +1,5 @@
+import 'package:daiv/module/profile/data/model/follower_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
@@ -74,6 +76,7 @@ class VerificationMailSent extends ProfileState {
   final bool error;
 
   VerificationMailSent(this.error);
+
   @override
   List<Object> get props => [error];
 }
@@ -108,8 +111,35 @@ final class AllGeneralUsersFetchedState extends ProfileState {
   AllGeneralUsersFetchedState(this.generalUsers);
 }
 
-final class MudrasHistoryFetchedState extends ProfileState{
+final class MudrasHistoryFetchedState extends ProfileState {
   final MudrasHistoryModel history;
 
   MudrasHistoryFetchedState(this.history);
+}
+
+final class ToggleFollowState extends ProfileState {
+  final bool toggle;
+  final int userId;
+
+  ToggleFollowState(this.toggle, this.userId);
+}
+
+final class ToggleLoading extends ProfileState {
+  final int userId;
+
+  ToggleLoading({required this.userId});
+}
+
+final class ToggleHideLoading extends ProfileState {}
+
+final class FollowerListState extends ProfileState {
+  final List<FollowerDataModel> followerDataModel;
+
+  FollowerListState({required this.followerDataModel});
+}
+
+final class FollowingListState extends ProfileState {
+  final List<FollowingDataModel> followerDataModel;
+
+  FollowingListState({required this.followerDataModel});
 }
