@@ -1,6 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -25,7 +24,7 @@ class _AuthWidgetState extends State<AuthWidget> {
   final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
   final FocusNode phoneNumberFocusNode = FocusNode();
   final ValueNotifier<int> effect = ValueNotifier<int>(
-      0); // 0 is for disable , 1 is for enable , 2 is for Error
+      0); // 0 is for disable , 1 is for enable , 2 is for Error, 3 is for loading
 
   @override
   void dispose() {
@@ -187,6 +186,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     if (_controller.text.length < 10) {
                       effect.value = 2;
                     } else {
+                      effect.value = 3;
                       // function to trigger for otp
                       widget.triggerEvent(
                         GetOtpEvent(
@@ -197,6 +197,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     }
                   },
                   label: 'Generate OTP',
+                  isLoading: value == 3,
                   isDisable: (value == 0 || value == 2) ? true : false,
                 )
               ],
