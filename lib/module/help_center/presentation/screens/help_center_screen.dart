@@ -102,7 +102,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       GestureDetector(
                         onTap: () => context.push(Routes.raisedIssueScreen),
                         child: const HelpCenterCard(
-                          cardName: 'IssuesCard',
+                          cardName: 'Raise an issue',
                         ),
                       ),
                       24.hGap,

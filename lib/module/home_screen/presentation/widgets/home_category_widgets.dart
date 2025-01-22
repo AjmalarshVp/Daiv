@@ -36,7 +36,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
-        height: size.height * 0.21,
+        height: size.height * 0.22,
         child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,

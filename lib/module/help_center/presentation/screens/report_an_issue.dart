@@ -5,9 +5,11 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../data/model/save_report_issue_model.dart';
 import '../../domain/help_center_repository_impl.dart';
 import '../bloc/help_center_bloc.dart';
@@ -114,6 +116,9 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
         actions: [
           TextButton(
             onPressed: () {
+              context.push(
+                Routes.raisedIssueScreen,
+              );
               Navigator.of(ctx).pop();
             },
             child: const Text(
@@ -123,6 +128,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
               ),
             ),
           ),
+
         ],
       ),
     );
