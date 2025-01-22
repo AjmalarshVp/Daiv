@@ -19,6 +19,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
+
 
 
 class SingleExploreTempleScreen extends StatefulWidget {
@@ -63,29 +66,29 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   }
 
   void showBottomSheet(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     showModalBottomSheet(
       context: context,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (BuildContext context) {
         return Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Contact Us',
-                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600,fontSize:16,),
+                  TextWidget(
+                    textContent:'Contact Us',
+                    tStyle: style.bold18!.copyWith(
+                      color: Colors.black,
+                    ),
                   ),
-                  // CustomSvgIcons(
-                  //   icon: SvgIcons.cross,
-                  //   height: 24,
-                  //   width: 24,
-                  // ),
+
                   CustomSvgIcons(
                     icon: SvgIcons.cross,
                     onTap: () {
@@ -94,14 +97,14 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              16.hGap,
               Container(
-                width: 327,
-                height: 136,
+                width: 327.w,
+                height: 136.h,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   color: Colors.white,
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Color(0x29000000),
                       offset: Offset(0, 8),
@@ -119,30 +122,32 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                         children: [
                           CustomSvgIcons(
                             icon: SvgIcons.mail_icon,
-                            height: 24,
-                            width: 24,
+                            height: 24.h,
+                            width: 24.w,
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'lorem.ipsum@example.com',
-                            style: TextStyle(
+                          8.wGap,
+                          TextWidget(
+                            textContent: 'lorem.ipsum@example.com',
+                            tStyle: style.bold12!.copyWith(
                               color: Color(0xFFA06329),
                               decoration: TextDecoration.underline,
                               decorationColor: Color(0xFFA06329),
                             ),
                           ),
+
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
                               Clipboard.setData(ClipboardData(text: 'lorem.ipsum@example.com'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Email copied to clipboard!')),
+                                const SnackBar(content: Text('Email copied to clipboard!')),
                               );
+                              Navigator.pop(context);
                             },
                             child: CustomSvgIcons(
                               icon: SvgIcons.copy_icon,
-                              height: 24,
-                              width: 24,
+                              height: 24.h,
+                              width: 24.w,
                             ),
                           ),
                         ],
@@ -154,30 +159,31 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                         children: [
                           CustomSvgIcons(
                             icon: SvgIcons.call_icon,
-                            height: 24,
-                            width: 24,
+                            height: 24.h,
+                            width: 24.w,
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '(900) 555-0120',
-                            style: TextStyle(
-                              color: Color(0xFFA06329),
-                              decoration: TextDecoration.underline,
-                              decorationColor: Color(0xFFA06329),
-                            ),
+                           8.wGap,
+                           TextWidget(
+                             textContent:'(900) 555-0120',
+                             tStyle: style.bold12!.copyWith(
+                               color: Color(0xFFA06329),
+                               decoration: TextDecoration.underline,
+                               decorationColor: Color(0xFFA06329),
+                             ),
                           ),
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
                               Clipboard.setData(ClipboardData(text: '+91 977382787'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Text copied to clipboard!')),
+                                const SnackBar(content: Text('Text copied to clipboard!')),
                               );
+                              Navigator.pop(context);
                             },
                             child: CustomSvgIcons(
                               icon: SvgIcons.copy_icon,
-                              height: 24,
-                              width: 24,
+                              height: 24.h,
+                              width: 24.w,
                             ),
                           ),
                         ],
