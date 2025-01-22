@@ -174,6 +174,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
         return CustomScaffold(
           backgroundColor: Colors.white,
+          resizeToAvoidBottomInset: false,
           extendBody: false,
           appBar: CustomAppBar(
             title: 'Profile',

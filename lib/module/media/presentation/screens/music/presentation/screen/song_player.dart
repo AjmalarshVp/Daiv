@@ -203,7 +203,7 @@ class _SongPlayerState extends State<SongPlayer>
                                   ),
                                   CustomSvgIcons(
                                     height: 15.h,
-                                    icon: SvgIcons.horizontalThreeDots,
+                                    icon: SvgIcons.menuThreeDot,
                                     onTap: () {
                                       FavouritesHamburger.show(
                                           context,
@@ -221,20 +221,20 @@ class _SongPlayerState extends State<SongPlayer>
                                     MainAxisAlignment.spaceAround,
                                 children: [
                                   ValueListenableBuilder(
-                                    valueListenable: isShufflePlaying,
-                                    builder: (context,val,_) {
-                                      return CustomSvgIcons(
-                                        height: 20.h,
-                                        width: 20.w,
-                                        icon: SvgIcons.shuffleIcon,
-                                        color: val? Colors.red:null,
-                                        onTap: () {
-                                          isShufflePlaying.value = !isShufflePlaying.value;
-                                          _service.shuffleAudio();
-                                        },
-                                      );
-                                    }
-                                  ),
+                                      valueListenable: isShufflePlaying,
+                                      builder: (context, val, _) {
+                                        return CustomSvgIcons(
+                                          height: 20.h,
+                                          width: 20.w,
+                                          icon: SvgIcons.shuffleIcon,
+                                          color: val ? Colors.red : null,
+                                          onTap: () {
+                                            isShufflePlaying.value =
+                                                !isShufflePlaying.value;
+                                            _service.shuffleAudio();
+                                          },
+                                        );
+                                      }),
                                   CustomSvgIcons(
                                     height: 20.h,
                                     width: 20.w,

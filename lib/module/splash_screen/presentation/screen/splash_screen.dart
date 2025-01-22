@@ -66,11 +66,19 @@ class _SplashScreenState extends State<SplashScreen>
                             style: TextStyle(
                               fontSize: 30,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF5E3516),),
+                              color: Color(0xFF5E3516),
+                            ),
                           ),
                         ),
                         6.wGap,
-                        Image.asset(AssetsPath.star, width: 30, height: 30),
+                        Transform.translate(
+                          offset: const Offset(0, 10),  // Move the star image down by 5 units
+                          child: Image.asset(
+                            AssetsPath.star,
+                            width: 30,
+                            height: 30,
+                          ),
+                        ),
                         6.wGap,
                         Transform.translate(
                           offset: const Offset(0, -5),

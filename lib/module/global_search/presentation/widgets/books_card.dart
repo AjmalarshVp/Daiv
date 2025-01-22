@@ -78,9 +78,8 @@ class _BooksCardState extends State<BooksCard> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Ramayan', // Update dynamically using `index`
+                                  'Ramayan',
                                   style: style.bold16,
-
                                 ),
                                 4.wGap,
                                 Text(

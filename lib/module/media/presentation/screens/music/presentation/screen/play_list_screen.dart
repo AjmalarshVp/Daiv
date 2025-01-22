@@ -1,23 +1,20 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/bottom_sheet.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/mini_player_widget.dart';
-import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 
 class ListOfPlaylistScreen extends StatefulWidget {
   final PlayListArgs args;
@@ -205,7 +202,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                       const Spacer(),
                                                       CustomSvgIcons(
                                                           icon: SvgIcons
-                                                              .horizontalThreeDots),
+                                                              .menuThreeDot),
                                                       10.wGap
                                                     ],
                                                   ),
@@ -287,7 +284,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                         labelTStyle: TextStyle(color: Colors.black),
                         color: Colors.white,
                         bgColor: Colors.white,
-                        textColor:Colors.black,
+                        textColor: Colors.black,
                         shadow: true,
                         onPressed: () {
                           context.pop();
