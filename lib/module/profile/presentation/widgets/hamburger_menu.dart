@@ -65,12 +65,9 @@ class HamburgerMenu {
           break;
         case 'Logout':
           context.pop();
-
-          LogoutDailogWidget.show(context);
-
-          SecureStorage().deleteAll();
-          context.go(Routes.authenticationScreen);
+          LogoutDailogWidget.show(context); // Show the logout confirmation dialog
           break;
+
         default:
           print("No action defined for $label");
       }
@@ -161,3 +158,6 @@ class HamburgerMenu {
     );
   }
 }
+
+
+
