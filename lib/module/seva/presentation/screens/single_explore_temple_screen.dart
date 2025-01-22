@@ -17,6 +17,9 @@ import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/services.dart';
+
+
 
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
@@ -58,6 +61,140 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
         ),
       );
   }
+
+  void showBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Contact Us',
+                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600,fontSize:16,),
+                  ),
+                  // CustomSvgIcons(
+                  //   icon: SvgIcons.cross,
+                  //   height: 24,
+                  //   width: 24,
+                  // ),
+                  CustomSvgIcons(
+                    icon: SvgIcons.cross,
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: 327,
+                height: 136,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0x29000000),
+                      offset: Offset(0, 8),
+                      blurRadius: 24,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: SvgIcons.mail_icon,
+                            height: 24,
+                            width: 24,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'lorem.ipsum@example.com',
+                            style: TextStyle(
+                              color: Color(0xFFA06329),
+                              decoration: TextDecoration.underline,
+                              decorationColor: Color(0xFFA06329),
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              Clipboard.setData(ClipboardData(text: 'lorem.ipsum@example.com'));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Email copied to clipboard!')),
+                              );
+                            },
+                            child: CustomSvgIcons(
+                              icon: SvgIcons.copy_icon,
+                              height: 24,
+                              width: 24,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: SvgIcons.call_icon,
+                            height: 24,
+                            width: 24,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '(900) 555-0120',
+                            style: TextStyle(
+                              color: Color(0xFFA06329),
+                              decoration: TextDecoration.underline,
+                              decorationColor: Color(0xFFA06329),
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              Clipboard.setData(ClipboardData(text: '+91 977382787'));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Text copied to clipboard!')),
+                              );
+                            },
+                            child: CustomSvgIcons(
+                              icon: SvgIcons.copy_icon,
+                              height: 24,
+                              width: 24,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -363,10 +500,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: CommonElevatedButton(
-                      label: 'Proceed',
+                      label: 'Contact Us',
                       isDisable: false,
                       bgColor: null,
                       onPressed: () {
+                        showBottomSheet(context);
                         CustomSnackBar(
                           context: context,
                           message: 'Not available',
