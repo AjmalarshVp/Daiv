@@ -19,6 +19,10 @@ import 'package:intl/intl.dart';
 class HeroScopeWidgets extends StatefulWidget {
   const HeroScopeWidgets({super.key});
 
+
+
+
+
   @override
   State<HeroScopeWidgets> createState() => _HeroScopeWidgetsState();
 }
@@ -26,7 +30,14 @@ class HeroScopeWidgets extends StatefulWidget {
 class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
   bool isRashiSelected = false;
   RashiModel? currSelectedRashi;
-  late String zodiac;
+  late String zodiac = 'Aries';
+
+
+
+
+
+
+
   String selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   List<RashiModel> rashiList = [
     RashiModel(rashiName: 'Aries', icon: AssetsPath.ariesIcon),
@@ -42,6 +53,14 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     RashiModel(rashiName: 'Aquarius', icon: AssetsPath.aquariusIcon),
     RashiModel(rashiName: 'Pisces', icon: AssetsPath.piscesIcon),
   ];
+// Assuming you have a method that selects a rashi
+  void selectRashi(RashiModel rashi) {
+    setState(() {
+      currSelectedRashi = rashi;
+      zodiac = rashi.rashiName;  // Update the zodiac name
+      isRashiSelected = true;  // Mark that a rashi has been selected
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -123,6 +142,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                       const Spacer(),
                       GestureDetector(
                         onTap: () => setState(() {
+                          print(    'Want to change rashi?');
                           currSelectedRashi = null;
                           isRashiSelected = false;
                           context.read<AstroBloc>().add(
@@ -142,42 +162,26 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                       )
 
-                      // GestureDetector(
-                      //   onTap: () => setState(() {
-                      //     currSelectedRashi = null;
-                      //     isRashiSelected = false;
-                      //     context
-                      //         .read<
-                      //             AstroPredictionBloc>()
-                      //         .add(
-                      //             FetchAstroPrediction(
-                      //           zodiac: zodiac,
-                      //           date: selectedDate,
-                      //         ));
-                      //   }),
-                      //   child: Text(
-                      //     'Want to change rashi?',
-                      //     style: style.medium14
-                      //         ?.copyWith(
-                      //       color:
-                      //           theme.primaryColor,
-                      //       decoration:
-                      //           TextDecoration
-                      //               .underline,
-                      //       decorationColor:
-                      //           theme.primaryColor,
-                      //     ),
-                      //   ),
-                      // ),
                     ],
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomSvgIcons(
-                        icon: currSelectedRashi?.icon ?? '',
-                        height: 40,
-                      ),
+                      if (isRashiSelected)
+                        // CustomSvgIcons(
+                        //   icon: currSelectedRashi?.icon ?? '', // fallback icon
+                        //   height: 100,
+                        //   width: 100,
+                        // ),
+
+                        Image.asset(
+                          currSelectedRashi?.icon ?? 'assets/png/default_icon.png', // Provide a default image path
+                          height: 100,
+                          width: 100,
+                          fit: BoxFit.contain,
+                        ),
+
+
                       10.wGap,
 
                       Expanded(
@@ -185,40 +189,13 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           textExtractor: (prediction) =>
                               prediction.totalScoreText,
                           // Example
+
+
+                          // style: style.medium14,
                           style: style.medium14,
                         ),
                       )
-                      // Expanded(
-                      //   child: BlocConsumer<AstroPredictionBloc, AstroPredictionState>(
-                      //     listener: (context, state) {
-                      //       if (state is AstroPredictionErrorState) {
-                      //         ScaffoldMessenger.of(context).showSnackBar(
-                      //           SnackBar(content: Text(state.message)),
-                      //         );
-                      //       }
-                      //     },
-                      //     builder: (context, state) {
-                      //       if (state is AstroPredictionLoadedState) {
-                      //         return Text(
-                      //           state.prediction.totalScoreText,
-                      //           style: style.medium14,
-                      //         );
-                      //       } else if (state is AstroPredictionLoadingState) {
-                      //         return CircularProgressIndicator();
-                      //       } else if (state is AstroPredictionErrorState) {
-                      //         return Text(
-                      //           'Error: ${state.message}',
-                      //           style: style.medium14?.copyWith(color: Colors.red),
-                      //         );
-                      //       } else {
-                      //         return Text(
-                      //           'Select a Rashi to view predictions.',
-                      //           style: style.medium14,
-                      //         );
-                      //       }
-                      //     },
-                      //   ),
-                      // ),
+
                     ],
                   ),
                   10.hGap,
@@ -238,7 +215,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 FetchAstroPredictionEvent(
                                   zodiac: (currSelectedRashi?.rashiName ?? '')
                                       .toUpperCase(),
-                                  // Convert zodiac to uppercase
                                   date: selectedDate, // Pass the desired date
                                 ),
                               );
@@ -283,118 +259,28 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     childAspectRatio: 0.7,
                   ),
                   itemBuilder: (ctx, idx) =>
-                      //     GestureDetector(
-                      //   onTap: () {
-                      //     setState(() {
-                      //       currSelectedRashi =
-                      //           rashiList[idx];
-                      //       isRashiSelected = true;
-                      //     });
-                      //
-                      //     context
-                      //         .read<AstroPredictionBloc>()
-                      //         .add(
-                      //           FetchAstroPrediction(
-                      //             zodiac: (currSelectedRashi
-                      //                         ?.rashiName ??
-                      //                     '')
-                      //                 .toUpperCase(),
-                      //             // Convert zodiac to uppercase
-                      //             date:
-                      //                 selectedDate, // Pass the desired date
-                      //           ),
-                      //         );
-                      //
-                      //     print(currSelectedRashi
-                      //             ?.rashiName ??
-                      //         '');
-                      //
-                      //     print((currSelectedRashi
-                      //             ?.rashiName ??
-                      //         ''));
-                      //     print(selectedDate);
-                      //     print("rashi selected");
-                      //   },
-                      //   child: BlocListener<
-                      //       AstroPredictionBloc,
-                      //       AstroPredictionState>(
-                      //     listener: (context, state) {
-                      //       if (state
-                      //           is AstroPredictionLoadedState) {
-                      //         // Access and print the fetched response
-                      //         final prediction =
-                      //             state.prediction;
-                      //         print(
-                      //             "Fetched Prediction:");
-                      //         print(
-                      //             "Total Score Text: ${prediction.totalScoreText}");
-                      //         print(
-                      //             "Lucky Color: ${prediction.luckyColor}");
-                      //         print(
-                      //             "Lucky Numbers: ${prediction.luckyNumbers}");
-                      //         print(
-                      //             "Health Aspect: ${prediction.health.splitResponse}");
-                      //         // Add other details to print as required
-                      //       } else if (state
-                      //           is AstroPredictionErrorState) {
-                      //         print(
-                      //             "Error fetching prediction: ${state.message}");
-                      //       }
-                      //     },
-                      //     child: Column(
-                      //       mainAxisSize:
-                      //           MainAxisSize.min,
-                      //       children: [
-                      //         Container(
-                      //           width: 85,
-                      //           height: 85,
-                      //           decoration: BoxDecoration(
-                      //             borderRadius:
-                      //                 BorderRadius
-                      //                     .circular(15),
-                      //             color: Colors.white,
-                      //             boxShadow: [
-                      //               BoxShadow(
-                      //                 color: Colors.black
-                      //                     .withOpacity(
-                      //                         0.14),
-                      //                 blurRadius: 2,
-                      //                 spreadRadius: 2,
-                      //                 offset:
-                      //                     const Offset(
-                      //                         1, 3),
-                      //               ),
-                      //             ],
-                      //           ),
-                      //           child: Image.asset(
-                      //             rashiList[idx].icon,
-                      //             height: 20,
-                      //             fit: BoxFit.contain,
-                      //           ),
-                      //         ),
-                      //         5.hGap,
-                      //         Text(rashiList[idx]
-                      //             .rashiName),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
+
                       GestureDetector(
                         onTap: () {
                           setState(() {
                             currSelectedRashi = rashiList[idx];
                             isRashiSelected = true;
+                            print("____________________________________________");
+                            selectRashi(rashiList[idx]);
+                            print(rashiList[idx].icon);  // Debugging the icon path
+                            print(currSelectedRashi?.icon);
+
                           });
 
                           // Dispatch FetchAstroPredictionEvent using the common AstroBloc
-                          context.read<AstroBloc>().add(
-                                FetchAstroPredictionEvent(
-                                  zodiac: (currSelectedRashi?.rashiName ?? '')
-                                      .toUpperCase(),
-                                  // Convert zodiac to uppercase
-                                  date: selectedDate, // Pass the desired date
-                                ),
-                              );
+                          // context.read<AstroBloc>().add(
+                          //       FetchAstroPredictionEvent(
+                          //         zodiac: (currSelectedRashi?.rashiName ?? '')
+                          //             .toUpperCase(),
+                          //         // Convert zodiac to uppercase
+                          //         date: selectedDate, // Pass the desired date
+                          //       ),
+                          //     );
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -620,7 +506,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                               children: [
                                 Expanded(
                                   child: Container(
-                                    padding: const EdgeInsets.all(10),
+                                    padding: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(14),
                                       color: Colors.white,
@@ -672,7 +558,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 10.wGap,
                                 Expanded(
                                   child: Container(
-                                    padding: const EdgeInsets.all(10),
+                                    padding: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(14),
                                       color: Colors.white,
