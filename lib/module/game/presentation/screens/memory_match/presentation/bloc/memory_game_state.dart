@@ -9,7 +9,9 @@ class MemoryGameInitial extends MemoryGameState {}
 
 class MemoryGameStartState extends MemoryGameState {
   final List<GameLevels> allImage;
+
   MemoryGameStartState({required this.allImage});
+
   @override
-  List<Object> get props => [allImage];
+  List<Object> get props => [allImage.length];
 }
