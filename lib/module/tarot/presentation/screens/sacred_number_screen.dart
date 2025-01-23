@@ -142,7 +142,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       TextWidget(
                         maxLines: 2,
                         textContent:
-                            '"Unfold the message that destiny holds for you."',
+                            '"Pick a number to unveil it’s divine meaning."',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),

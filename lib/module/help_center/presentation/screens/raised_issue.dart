@@ -61,11 +61,13 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
               child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
                 listener: (context, state) {
                   if (state is ReportAnIssueLoadingState) {
-                  } else if (state is ReportAnIssueErrorState) {}
+                    // Handle loading state here
+                  } else if (state is ReportAnIssueErrorState) {
+                    // Handle error state here
+                  }
                 },
                 builder: (context, state) {
                   if (state is ReportAnIssueLoadedState) {
-                    // final issues = state.issues;
                     return Column(
                       children: [
                         SizedBox(
@@ -77,14 +79,14 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                                 .extension<TextStyleThemeExtension>()!
                                 .bold14!
                                 .copyWith(
-                                  color: const Color(0xffEC9F4F),
-                                ),
+                              color: const Color(0xffEC9F4F),
+                            ),
                             unselectedLabelStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold14!
                                 .copyWith(
-                                  color: const Color(0xff8D8E9F),
-                                ),
+                              color: const Color(0xff8D8E9F),
+                            ),
                             indicatorSize: TabBarIndicatorSize.tab,
                             indicator: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
@@ -95,7 +97,7 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                                   spreadRadius: 1,
                                   blurRadius: 5,
                                   offset: const Offset(0, 3),
-                                )
+                                ),
                               ],
                             ),
                             tabs: const [
@@ -109,11 +111,20 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                           ),
                         ),
                         24.hGap,
-                        if (state is ReportAnIssueLoadingState)
-                          const CircularProgressIndicator(),
-                        // if (state is ReportAnIssueLoadedState)
-                        const Expanded(
-                          child: RaisedIssueListWidget(),
+                        Expanded(
+                          child: TabBarView(
+                            controller: _tabController,
+                            children: [
+                              // Open Tab Content
+                              if (state is ReportAnIssueLoadingState)
+                                const Center(child: CircularProgressIndicator()),
+                              if (state is ReportAnIssueLoadedState)
+                                const RaisedIssueListWidget(),
+                              Center(
+                                child: Text("No results found"),
+                              ),
+                            ],
+                          ),
                         ),
                         if (state is ReportAnIssueErrorState)
                           Center(child: Text(state.issues as String)),

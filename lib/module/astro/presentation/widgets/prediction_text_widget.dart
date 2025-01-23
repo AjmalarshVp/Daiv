@@ -16,7 +16,7 @@ class PredictionText extends StatelessWidget {
     required this.textExtractor,
     this.colorExtractor,
     this.style,
-    this.defaultMessage = 'Select a Rashi to view predictions.',
+    this.defaultMessage = '',
     this.loadingWidget,
   });
 
@@ -46,7 +46,7 @@ class PredictionText extends StatelessWidget {
         } else if (state is AstroLoadingState) {
           return loadingWidget ??
               const Center(
-                child: Text("data"),
+                child: Text(""),
               );
           // return loadingWidget ?? CircularProgressIndicator();
         } else if (state is AstroErrorState) {

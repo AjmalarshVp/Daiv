@@ -20,9 +20,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
-  const VideoPlayerScreen({super.key, required this.videoArguments});
+  VideoPlayerScreen({super.key, required this.videoArguments});
 
-  final VideoArguments videoArguments;
+  VideoArguments videoArguments;
 
   @override
   State<VideoPlayerScreen> createState() => _VideoPlayerScreenState();
@@ -459,10 +459,31 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                       return const SizedBox.shrink();
                                     }
                                     return TrendingVideoWidget(
+                                      isFromLanding: false,
                                       padding: EdgeInsets.zero,
                                       showMore: false,
                                       categoryName: 'Trending Videos',
                                       data: state.model,
+                                      onPlay: (VideoArguments argument) async {
+                                        widget.videoArguments = argument;
+                                        if (isPlaying.value) {
+                                          await _playerController.pause();
+                                          isPlaying.value = false;
+                                        }
+                                        _playerController =
+                                            VideoPlayerController.networkUrl(
+                                                Uri.parse(
+                                                    widget.videoArguments.url));
+
+                                        futureController =
+                                            _playerController.initialize();
+                                        _playerController
+                                            .play()
+                                            .whenComplete(() {
+                                          isPlaying.value = true;
+                                        });
+                                        setState(() {});
+                                      },
                                       onPressedThreeDot: (index) {
                                         _showCustomBottomSheet(
                                           context,

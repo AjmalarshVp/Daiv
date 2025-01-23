@@ -16,7 +16,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
     return Stack(
       children: [
         SizedBox(
-          height: 195,
+          height: 195.h,
           child: Row(
             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -47,7 +47,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                         context.push(Routes.sevaListScreen);
                       },
                       shadow: true,
-                      label: "Explore seva booking",
+                      label: "Explore Seva Booking",
                       width: 185.w,
                       height: 40.h,
                       labelTStyle:

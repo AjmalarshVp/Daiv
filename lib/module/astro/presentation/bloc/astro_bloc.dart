@@ -55,6 +55,7 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
     emit(AstroLoadingState());
     try {
       final calendar = await astroRepository.fetchAstroCalendar(event.date);
+      // final calendar = await astroRepository.fetchAstroCalendar(event.date ?? '');
       print('onject---------------1');
       emit(AstroCalendarLoadedState(calendar: calendar));
     } catch (e) {
