@@ -12,6 +12,7 @@ part 'create_temple_state.dart';
 
 class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
   late TempleRepo repository;
+
   CreateTempleBloc({required this.repository}) : super(CreateTempleInitial()) {
     on<PostNewDeity>(_postNewDeity);
     on<PickImageEvent>(_pickImageEvent);
@@ -19,6 +20,7 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
     on<ConfigTemple>(_configTemple);
     on<SearchEvent>(_searchEvent);
   }
+
   _postNewDeity(PostNewDeity event, Emitter<CreateTempleState> emit) async {
     var data = FormData.fromMap({
       "title": event.nameOfDeity,
@@ -87,7 +89,11 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
 
     bool done = await repository
         .postTempleConfig(TempleConfig(frameDietyMapList: configData));
-    emit(TempleConfigured(isConfigured: done));
+    emit(TempleConfigured(
+      isConfigured: done,
+      len: configData.length,
+      id: configData.first.dietyId,
+    ));
   }
 
   _searchEvent(SearchEvent event, Emitter<CreateTempleState> emit) async {

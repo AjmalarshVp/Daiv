@@ -13,5 +13,5 @@ class MemoryGameStartState extends MemoryGameState {
   MemoryGameStartState({required this.allImage});
 
   @override
-  List<Object> get props => [allImage.length];
+  List<Object> get props => [Random().nextDouble()];
 }
