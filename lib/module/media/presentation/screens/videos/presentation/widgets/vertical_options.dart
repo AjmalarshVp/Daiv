@@ -60,6 +60,9 @@ class _VerticalOptionState extends State<VerticalOption> {
       if (widget.controller.value.isInitialized) {
         updateDateDuration.value =
             formatDuration(widget.controller.value.position);
+        if (widget.controller.value.isCompleted) {
+          widget.isPlaying.value = false;
+        }
       }
     });
     super.initState();

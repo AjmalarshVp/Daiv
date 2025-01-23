@@ -234,8 +234,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                     ],
                                   );
                                 }
-                                return const Center(
-                                  child: CircularProgressIndicator(),
+                                return SizedBox(
+                                  height: 130.h,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
                                 );
                               },
                             ),
@@ -301,8 +304,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                     ],
                                   );
                                 }
-                                return const Center(
-                                  child: CircularProgressIndicator(),
+                                return SizedBox(
+                                  height: 130.h,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
                                 );
                               },
                             ),
