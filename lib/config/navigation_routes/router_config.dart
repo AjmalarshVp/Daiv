@@ -180,7 +180,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => const MainTab(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

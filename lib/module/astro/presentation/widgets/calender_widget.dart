@@ -8,10 +8,13 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/network/network_service.dart';
+import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
 import 'calender_text_widget.dart';
@@ -27,6 +30,10 @@ class _CalenderWidgetState extends State<CalenderWidget> {
   late AstroBloc _astroBloc;
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
+  DateTime today = DateTime.now();
+
+
+
   final Set<DateTime> _markedDays = {
     DateTime(2024, 12, 5),
     DateTime(2024, 12, 10),
@@ -75,7 +82,21 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 setState(() {
                   _selectedDay = selectedDay;
                   _focusedDay = focusedDay;
+
+
+
                 });
+
+                String formattedDate =
+                DateFormat('yyyy-MM-dd').format(selectedDay);
+
+                print("Fetching calendar date: $formattedDate");
+
+
+
+               _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
+
+
               },
               calendarStyle: CalendarStyle(
                 defaultTextStyle:
@@ -172,7 +193,23 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                             'Panchang',
                             style: style.bold16,
                           ),
-                          const Icon(CupertinoIcons.forward),
+                          // const Icon(CupertinoIcons.forward),
+
+
+                          // GestureDetector(
+                          //   onTap: () {
+                          //
+                          //     context.push(
+                          //       Routes.astroLandingScreen,
+                          //       extra: 2,
+                          //     );
+                          //   },
+                          //   child: CustomSvgIcons(
+                          //     icon: SvgIcons.forward_arow,
+                          //     height: 20,
+                          //   ),
+                          // ),
+
                         ],
                       ),
                       10.hGap,
@@ -194,47 +231,93 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         children: [
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
                                 color: Colors.white,
                                 border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
+                                  color: theme.disabledColor
+                                      .withOpacity(0.3),
                                 ),
                                 gradient: LinearGradient(
                                   begin: Alignment.centerLeft,
                                   end: Alignment.center,
                                   colors: [
-                                    const Color(0xFF63FF14).withOpacity(0.1),
-                                    Colors.white.withOpacity(0.3),
+                                    const Color(0xFF63FF14)
+                                        .withOpacity(0.1),
+                                    Colors.white.withOpacity(0.1),
                                   ],
                                 ),
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     'Shubh Muhurat',
                                     style: style.bold14?.copyWith(
-                                      color: const Color(0xFF63FF14),
+                                      color: const Color(0xFF009945),
                                     ),
                                   ),
                                   7.hGap,
+                                  // PanchangText(
+                                  //   textExtractor: (panchang) {
+                                  //     final start =
+                                  //         panchang.amritKaal?.start ??
+                                  //             "";
+                                  //     final end =
+                                  //         panchang.amritKaal?.end ?? "";
+                                  //     return (start.isNotEmpty &&
+                                  //             end.isNotEmpty)
+                                  //         ? "$start $end"
+                                  //         : start.isNotEmpty
+                                  //             ? start
+                                  //             : end;
+                                  //   },
+                                  //   style: style.regular14lightGrey,
+                                  //   defaultMessage: "",
+                                  // ),
+
                                   PanchangText(
                                     textExtractor: (panchang) {
                                       final start =
-                                          panchang.amritKaal?.start ?? "";
-                                      final end = panchang.amritKaal?.end ?? "";
-                                      return (start.isNotEmpty &&
-                                              end.isNotEmpty)
-                                          ? "$start $end"
-                                          : start.isNotEmpty
-                                              ? start
-                                              : end;
+                                          panchang.amritKaal?.start ??
+                                              "";
+                                      final end =
+                                          panchang.amritKaal?.end ?? "";
+
+                                      // Helper function to format time without seconds
+                                      String formatTime(String time) {
+                                        if (time.isEmpty) return "";
+                                        try {
+                                          final parsedTime = DateFormat(
+                                              "hh:mm:ss a")
+                                              .parse(
+                                              time); // Parse time with seconds
+                                          return DateFormat("hh:mm a")
+                                              .format(
+                                              parsedTime); // Format without seconds
+                                        } catch (e) {
+                                          return time; // Return the original if parsing fails
+                                        }
+                                      }
+
+                                      final formattedStart =
+                                      formatTime(start);
+                                      final formattedEnd =
+                                      formatTime(end);
+
+                                      return (formattedStart
+                                          .isNotEmpty &&
+                                          formattedEnd.isNotEmpty)
+                                          ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                          : formattedStart.isNotEmpty
+                                          ? formattedStart
+                                          : formattedEnd;
                                     },
-                                    style: style.regular14lightGrey,
+                                    style: style.regularGrey14,
                                     defaultMessage: "",
-                                  ),
+                                  )
                                 ],
                               ),
                             ),
@@ -242,24 +325,26 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                           10.wGap,
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
                                 color: Colors.white,
                                 border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
+                                  color: theme.disabledColor
+                                      .withOpacity(0.3),
                                 ),
                                 gradient: LinearGradient(
                                   begin: Alignment.centerLeft,
                                   end: Alignment.center,
                                   colors: [
                                     Colors.red.withOpacity(0.1),
-                                    Colors.white.withOpacity(0.3),
+                                    Colors.white.withOpacity(0.1),
                                   ],
                                 ),
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     'Rahu Kaal',
@@ -268,12 +353,23 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                                     ),
                                   ),
                                   7.hGap,
+                                  // PanchangText(
+                                  //   textExtractor: (panchang) =>
+                                  //       panchang.rahuKaal,
+                                  //   style: style.regularGrey14,
+                                  //   defaultMessage: "",
+                                  // ),
                                   PanchangText(
-                                    textExtractor: (panchang) =>
-                                        panchang.rahuKaal,
-                                    style: style.regular14lightGrey,
+                                    textExtractor: (panchang) {
+                                      final rahuKaal =
+                                          panchang.rahuKaal ?? "";
+                                      return rahuKaal
+                                          .replaceAll("to", "-")
+                                          .trim();
+                                    },
+                                    style: style.regularGrey14,
                                     defaultMessage: "",
-                                  ),
+                                  )
                                 ],
                               ),
                             ),
@@ -307,11 +403,18 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   height: 65,
                 ),
               ),
-              Text(
-                'Upcoming Events',
-                style: style.bold16,
-              ),
-            ],
+    Text(
+    _selectedDay != null &&
+    _selectedDay!.year == today.year &&
+    _selectedDay!.month == today.month &&
+    _selectedDay!.day == today.day
+    ? 'Today\'s Events'
+        : 'Upcoming Events',
+    style: style.bold18,
+
+    )
+
+    ],
           ),
           BlocProvider(
             create: (context) => _astroBloc,
@@ -322,111 +425,117 @@ class _CalenderWidgetState extends State<CalenderWidget> {
 
                   print("Received content: ${contentList.length} events");
 
-                  return SingleChildScrollView(
-                    child: SizedBox(
-                      height: 500.0, // Set a fixed height for the content
-                      child: ListView.builder(
-                        itemCount: contentList.length,
-                        itemBuilder: (context, index) {
-                          final event = contentList[index];
-                          DateTime date = DateTime.parse(event.date);
+                  return
 
-                          return SizedBox(
-                            width: double.infinity,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Date section (Day and Month)
-                                Container(
-                                  width: 50,
-                                  height: 100,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: Colors.white,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      // Day (e.g., 26)
-                                      CalendarText(
-                                        textExtractor: (content) {
-                                          return DateFormat('d').format(date);
-                                        },
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 20),
-                                        defaultMessage: "",
-                                        data: state.calendar.content,
-                                      ),
-                                      10.hGap,
-                                      // Add spacing between day and month
 
-                                      // Month (e.g., Jan)
-                                      CalendarText(
-                                        textExtractor: (content) {
-                                          return DateFormat('MMM').format(date);
-                                        },
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 20),
-                                        defaultMessage: "",
-                                        data: state.calendar.content,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(width: 5),
-                                // Event details section
-                                Expanded(
-                                  child: Container(
-                                    height: 100,
+
+                    SingleChildScrollView(
+                      child: SizedBox(
+                        height: 500.0, // Set a fixed height for the content
+                        child: contentList.isNotEmpty
+                            ? ListView.builder(
+                          itemCount: contentList.length,
+                          itemBuilder: (context, index) {
+                            final event = contentList[index];
+                            DateTime date = DateTime.parse(event.date);
+
+                            return SizedBox(
+                              width: double.infinity,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Date section (Day and Month)
+                                  Container(
+                                    width: 50,
+                                    height: 80,
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(14),
+                                      borderRadius: BorderRadius.circular(10),
                                       color: Colors.white,
                                     ),
-                                    padding: const EdgeInsets.all(10),
+                                    alignment: Alignment.center,
                                     child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        CalendarText(
-                                          textExtractor: (content) =>
-                                              event.eventName ?? "",
+                                        // Day (e.g., 26)
+                                        Text(
+                                          DateFormat('d').format(date),
                                           style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 16),
-                                          defaultMessage: "No event name",
-                                          data: state.calendar.content,
-                                        ),
-                                        SizedBox(height: 10), // Add spacing
-
-                                        // Event Description (Only once)
-                                        Expanded(
-                                          child: CalendarText(
-                                            data: state.calendar.content,
-                                            textExtractor: (content) =>
-                                                event.description ??
-                                                "No description available",
-                                            style: TextStyle(fontSize: 14),
-                                            defaultMessage:
-                                                "No description available",
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 20,
                                           ),
                                         ),
-                                        SizedBox(height: 10),
+                                        SizedBox(height: 10), // Add spacing between day and month
+
+                                        // Month (e.g., Jan)
+                                        Text(
+                                          DateFormat('MMM').format(date),
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 20,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
-                                ),
-                              ],
+                                  SizedBox(width: 5),
+                                  // Event details section
+                                  Expanded(
+                                    child: Container(
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        color: Colors.white,
+                                      ),
+                                      padding: const EdgeInsets.all(10),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          // Event Name
+                                          Text(
+                                            event.eventName ?? "No event name",
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16,
+                                            ),
+                                          ),
+                                          SizedBox(height: 10), // Add spacing
+
+                                          // Event Description
+                                          Text(
+                                            event.description ?? "No description available",
+                                            style: TextStyle(fontSize: 12),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis, // Limit text overflow
+                                          ),
+                                          SizedBox(height: 10),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        )
+                            : Center(
+                          child: Text(
+                            "No events for this specific date",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey,
                             ),
-                          );
-                        },
+                          ),
+                        ),
                       ),
-                    ),
-                  );
+                    );
+
+
+
+
+
+
                 } else {
                   return const Center(child: SizedBox());
                 }

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/module/game/presentation/screens/memory_match/domain/memory_game_repo.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/model/memory_game_model.dart';
 import 'package:equatable/equatable.dart';
@@ -8,6 +10,7 @@ part 'memory_game_state.dart';
 
 class MemoryGameBloc extends Bloc<MemoryGameEvent, MemoryGameState> {
   late MemoryGameRepo repository;
+
   MemoryGameBloc(this.repository) : super(MemoryGameInitial()) {
     on<GetMemoryGameEvent>(_getMemoryGameEvent);
     on<PostCompleteGameEvent>(_postCompleteGameEvent);

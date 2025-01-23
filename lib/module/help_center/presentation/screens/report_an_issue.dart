@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/model/save_report_issue_model.dart';
@@ -16,6 +17,8 @@ import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
 import '../bloc/help_center_state.dart';
 import '../widgets/repoprt_an_issuess_widget.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 
 class ReportAnIssueScreen extends StatefulWidget {
   const ReportAnIssueScreen({super.key});
@@ -134,6 +137,53 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     );
   }
 
+  void _showSuccessBottomSheet(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomSvgIcons(
+                    icon: SvgIcons.checkicon,
+                  ),
+                  6.wGap,
+                  TextWidget(
+                    tStyle: style.bold18!.copyWith(
+                      color: Colors.black,
+                    ),
+                    textContent: 'Thank you',
+                  ),
+                ],
+              ),
+              8.hGap,
+              TextWidget(
+                textContent:'Your issue has been recorded and will be\n available within 8 hours.',
+                tStyle: style.semiBold14!.copyWith(
+                  color: Colors.grey,
+                ),
+                tAlign: TextAlign.center,
+              ),
+
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -144,8 +194,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
       child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
         listener: (context, state) {
           if (state is SaveReportIssueSuccessState) {
-            _showDialog(context, 'Report Saved',
-                'Your issue report has been successfully saved.');
+            _showSuccessBottomSheet(context);
             _otherReasonController.clear(); // Clear the input fields
             _otherReasonController.clear();
           }
@@ -158,7 +207,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
         builder: (context, state) {
           return CustomScaffold(
             resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(title: 'Report an issue'),
+            appBar: CustomAppBar(title: 'Raise an issue'),
             body: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
@@ -231,6 +280,11 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                                 disabledBorder: InputBorder.none,
                                 hintText: 'Item Missing',
                               ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                                FilteringTextInputFormatter.deny(RegExp(r'^\d+$')),
+                              ],
+
                             ),
                           ),
                         ),

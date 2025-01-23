@@ -47,6 +47,7 @@ class MyReelContent {
   final MyReelsVideo reelsVideo;
   final String fullName;
   final String profilePicturePath;
+  final int likeCount;
 
   MyReelContent({
     required this.id,
@@ -54,6 +55,7 @@ class MyReelContent {
     required this.reelsVideo,
     required this.fullName,
     required this.profilePicturePath,
+    required this.likeCount,
   });
 
   factory MyReelContent.fromJson(Map<String, dynamic> json) => MyReelContent(
@@ -63,6 +65,7 @@ class MyReelContent {
         fullName: json["fullName"],
         profilePicturePath: json["profilePicturePath"] ??
             'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
+        likeCount: json["likeCount"],
       );
 }
 

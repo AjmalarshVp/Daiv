@@ -165,7 +165,7 @@ class StoreCardDiolog extends StatelessWidget {
                               ),
                               8.hGap,
                                Text(
-                                'Blessings, Peace,\n and Prosperity in\n Every Purchase.',
+                                '"Blessings, Peace,\n and Prosperity in\n Every Purchase."',
                                 style: style.bold16,
                               ),
                             ],

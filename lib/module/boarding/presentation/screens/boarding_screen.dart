@@ -130,7 +130,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                   filter: ImageFilter.blur(
                       sigmaX: 10.0, sigmaY: 10.0, tileMode: TileMode.mirror),
                   child: Container(
-                    height: 275,
+                    height: 275.h,
                     decoration: BoxDecoration(
                         color: Colors.grey.withOpacity(0.2),
                         borderRadius: const BorderRadius.only(
@@ -265,7 +265,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 backgroundColor: Colors.transparent,
                                 shadowColor: Colors.transparent,
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 120, vertical: 17),
+                                    horizontal: 90, vertical: 17),
                               ),
                               child: const Text(
                                 'Get Started',
@@ -300,7 +300,7 @@ class OnboardingPage extends StatelessWidget {
       children: [
         Image.asset(
           image,
-          fit: BoxFit.cover,
+          fit: BoxFit.fill,
           width: double.infinity,
           height: double.infinity,
         ),

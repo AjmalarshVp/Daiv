@@ -31,7 +31,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
 
   bool colorPatter = false;
 
-  // final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
+  final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
   final ValueNotifier<String> earnedMudras = ValueNotifier<String>('');
   StreamController<int> controller = StreamController<int>();
 
@@ -187,11 +187,11 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       buttonName: 'Mindful Arcade',
                       buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),
-                    CardButton(
-                      onPressed: () {},
-                      buttonName: 'Find the items',
-                      buttonIcon: AssetsPath.findGameIcon,
-                    ),
+                    // CardButton(
+                    //   onPressed: () {},
+                    //   buttonName: 'Find the items',
+                    //   buttonIcon: AssetsPath.findGameIcon,
+                    // ),
                   ],
                 ),
                 24.hGap,
@@ -291,8 +291,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                       ],
                                       // selected: controller.stream,
                                       items: List.generate(
-                                          state.data.tryLocks.length,
-                                          (index) {
+                                          state.data.tryLocks.length, (index) {
                                         return FortuneItem(
                                           onHorizontalDragStart:
                                               (dragStartDetails) {},
@@ -343,41 +342,41 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                       ],
                                     )
                                   else
-                                    ValueListenableBuilder(
-                                        valueListenable: earnedMudras,
-                                        builder: (context, val, _) {
-                                          return Align(
-                                            alignment: Alignment.bottomCenter,
-                                            child: CommonElevatedButton(
-                                              onPressed: () async {
-                                                controller.add(randomIndex);
-                                                _bloc.add(PostLuckPoints(
-                                                    id: state
-                                                            .data
-                                                            .tryLocks[
-                                                                randomIndex]
-                                                            .id ??
-                                                        -1));
-                                                Future.delayed(
-                                                    const Duration(seconds: 5),
-                                                    () {
-                                                  earnedMudras.value = state
+
+                                  ValueListenableBuilder(
+                                      valueListenable: earnedMudras,
+                                      builder: (context, val, _) {
+                                        return Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: CommonElevatedButton(
+                                            onPressed: () async {
+                                              controller.add(randomIndex);
+                                              _bloc.add(PostLuckPoints(
+                                                  id: state
                                                       .data
                                                       .tryLocks[randomIndex]
-                                                      .coins
-                                                      .toString();
-                                                });
-                                                // animateRotation(
-                                                //     rotations, const Duration(seconds: 1), 55, 3);
-                                              },
-                                              width: 163.w,
-                                              label: "Spin Now",
-                                              isDisable: val.isEmpty
-                                                  ? state.data.played ?? false
-                                                  : true,
-                                            ),
-                                          );
-                                        }),
+                                                      .id));
+                                              Future.delayed(
+                                                  const Duration(seconds: 5),
+                                                  () {
+                                                earnedMudras.value = state.data
+                                                    .tryLocks[randomIndex].coins
+                                                    .toString();
+                                              });
+                                              animateRotation(
+                                                  rotations,
+                                                  const Duration(seconds: 1),
+                                                  55,
+                                                  3);
+                                            },
+                                            width: 163.w,
+                                            label: "Spin Now",
+                                            isDisable: val.isEmpty
+                                                ? state.data.played
+                                                : true,
+                                          ),
+                                        );
+                                      }),
                                 ],
                               );
                             } else {

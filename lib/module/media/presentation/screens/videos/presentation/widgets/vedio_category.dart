@@ -74,12 +74,19 @@ class VideoCategory extends StatelessWidget {
                                     model: state.model, name: categoryName),
                               )
                               .whenComplete(onPop),
-                          child: TextWidget(
-                            textContent: 'Show More',
-                            tStyle: style.medium14!.copyWith(
-                              color: const Color(0xff8C5E26),
-                              decoration: TextDecoration.underline,
-                              decorationColor: const Color(0xff8C5E26),
+                          child: Container(
+                            decoration: const BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                              color: Color(0xff8C5E26),
+                              width: 1.2,
+                            ))),
+                            child: TextWidget(
+                              textContent: 'Show More',
+                              tStyle: style.medium14!.copyWith(
+                                height: 1.2,
+                                color: const Color(0xff8C5E26),
+                              ),
                             ),
                           ),
                         ),
@@ -88,7 +95,7 @@ class VideoCategory extends StatelessWidget {
                   ),
                   12.hGap,
                   SizedBox(
-                    height: 168.h,
+                    height: 185.h,
                     width: MediaQuery.sizeOf(context).width,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
