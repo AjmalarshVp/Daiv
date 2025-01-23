@@ -306,36 +306,37 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                               ),
                                             ],
                                           ),
+
                                           16.hGap,
-                                          GestureDetector(
-                                            onTap: () {
-                                              context.pop();
-                                              showCustomBottomSheet(
-                                                context: context,
-                                                message:
-                                                    'Thanks For Your Feedback',
-                                                description: '',
-                                                icon:
-                                                    Icons.check_circle_outline,
-                                                iconColor: Colors.green,
-                                              );
-                                            },
-                                            child: Row(
-                                              children: [
-                                                5.wGap,
-                                                const Text(
-                                                  'Not interested',
-                                                  style: TextStyle(
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                      fontFamily:
-                                                          'Cabinet Grotest'),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          16.hGap,
+                                          // GestureDetector(
+                                          //   onTap: () {
+                                          //     context.pop();
+                                          //     showCustomBottomSheet(
+                                          //       context: context,
+                                          //       message:
+                                          //           'Thanks For Your Feedback',
+                                          //       description: '',
+                                          //       icon:
+                                          //           Icons.check_circle_outline,
+                                          //       iconColor: Colors.green,
+                                          //     );
+                                          //   },
+                                          //   child: Row(
+                                          //     children: [
+                                          //       5.wGap,
+                                          //       const Text(
+                                          //         'Not interested',
+                                          //         style: TextStyle(
+                                          //             fontSize: 16,
+                                          //             fontWeight:
+                                          //                 FontWeight.w700,
+                                          //             fontFamily:
+                                          //                 'Cabinet Grotest'),
+                                          //       ),
+                                          //     ],
+                                          //   ),
+                                          // ),
+                                          // 16.hGap,
                                           Row(
                                             children: [
                                               5.wGap,
