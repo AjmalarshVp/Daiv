@@ -16,7 +16,8 @@ class SevaComingsoon extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Container(
           width: double.infinity,
-          height: 410.h,
+          // height: MediaQuery.of(context).size.height * 0.5,
+          height: 430.h,
           child: Stack(
             children: [
               Container(
