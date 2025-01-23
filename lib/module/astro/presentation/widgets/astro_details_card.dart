@@ -81,13 +81,21 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       height: 65,
                     ),
                   ),
+                  // Text(
+                  //   widget.zodiac,
+                  //   style: style.bold16,
+                  // ),
                   Text(
-                    widget.zodiac,
+                    widget.zodiac.length > 0
+                        ? widget.zodiac[0].toUpperCase() + widget.zodiac.substring(1).toLowerCase()
+                        : '',
                     style: style.bold16,
-                  ),
+                  )
+,
                   const Spacer(),
                   GestureDetector(
                     onTap: () => context.pop(),
+
                     child: Text(
                       'Want to change rashi?',
                       style: style.medium14?.copyWith(
@@ -102,10 +110,17 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomSvgIcons(
-                    icon: widget.icon,
-                    // icon: SvgIcons.leoIcon,
-                    height: 40,
+                  // CustomSvgIcons(
+                  //   icon: widget.icon,
+                  //   // icon: SvgIcons.leoIcon,
+                  //   height: 40,
+                  // ),
+
+                  Image.asset(
+                    widget.icon ?? 'assets/png/default_icon.png', // Provide a default image path
+                    height: 100,
+                    width: 100,
+                    fit: BoxFit.contain,
                   ),
                   10.wGap,
                   Expanded(

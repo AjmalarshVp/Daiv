@@ -16,16 +16,17 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 
-
-
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
+
   final Content temple;
 
   @override
@@ -52,6 +53,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   late final SevaBloc _sevaBloc;
   temple.ExploreTempleDataWithAllItems? templeData;
   bool isJoined = false;
+  bool canShare = true;
 
   @override
   void initState() {
@@ -83,12 +85,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextWidget(
-                    textContent:'Contact Us',
+                    textContent: 'Contact Us',
                     tStyle: style.bold18!.copyWith(
                       color: Colors.black,
                     ),
                   ),
-
                   CustomSvgIcons(
                     icon: SvgIcons.cross,
                     onTap: () {
@@ -134,13 +135,15 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               decorationColor: Color(0xFFA06329),
                             ),
                           ),
-
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
-                              Clipboard.setData(ClipboardData(text: 'lorem.ipsum@example.com'));
+                              Clipboard.setData(ClipboardData(
+                                  text: 'lorem.ipsum@example.com'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Email copied to clipboard!')),
+                                const SnackBar(
+                                    content:
+                                        Text('Email copied to clipboard!')),
                               );
                               Navigator.pop(context);
                             },
@@ -162,21 +165,23 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             height: 24.h,
                             width: 24.w,
                           ),
-                           8.wGap,
-                           TextWidget(
-                             textContent:'(900) 555-0120',
-                             tStyle: style.bold12!.copyWith(
-                               color: Color(0xFFA06329),
-                               decoration: TextDecoration.underline,
-                               decorationColor: Color(0xFFA06329),
-                             ),
+                          8.wGap,
+                          TextWidget(
+                            textContent: '(900) 555-0120',
+                            tStyle: style.bold12!.copyWith(
+                              color: Color(0xFFA06329),
+                              decoration: TextDecoration.underline,
+                              decorationColor: Color(0xFFA06329),
+                            ),
                           ),
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
-                              Clipboard.setData(ClipboardData(text: '+91 977382787'));
+                              Clipboard.setData(
+                                  ClipboardData(text: '+91 977382787'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Text copied to clipboard!')),
+                                const SnackBar(
+                                    content: Text('Text copied to clipboard!')),
                               );
                               Navigator.pop(context);
                             },
@@ -199,11 +204,10 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     );
   }
 
-
-
-
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _sevaBloc,
       child: CustomScaffold(
@@ -331,7 +335,23 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                 ),
                               ),
                               GestureDetector(
-                                onTap: () {},
+                                onTap: () async {
+                                  ShareResult result;
+                                  if (canShare) {
+                                    canShare = false;
+
+                                    result = await Share.share(
+                                        appLocalizations.templeShare(
+                                            widget.temple.templeName ?? ''));
+
+                                    if (result.status ==
+                                            ShareResultStatus.dismissed ||
+                                        result.status ==
+                                            ShareResultStatus.success) {
+                                      canShare = true;
+                                    }
+                                  }
+                                },
                                 child: CustomSvgIcons(
                                   icon: SvgIcons.shareIcon,
                                   height: 15,
@@ -589,6 +609,7 @@ class DonationWidget extends StatelessWidget {
     required this.onDonationAdd2,
     required this.onDonationAdd3,
   });
+
   final void Function(int, String) onDonationAdd1;
   final void Function(int, String) onDonationAdd2;
   final void Function(int, String) onDonationAdd3;
@@ -801,6 +822,7 @@ class PrasadhamWidget extends StatelessWidget {
     required this.onTotalAmountChange1,
     required this.onTotalAmountChange2,
   });
+
   final void Function(int, String, int) onTotalAmountChange1;
   final void Function(int, String, int) onTotalAmountChange2;
 

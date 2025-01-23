@@ -11,6 +11,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'add_new_address_screen.dart';
+
 class AddressSettingsScreen extends StatefulWidget {
   const AddressSettingsScreen({super.key});
 
@@ -181,11 +183,15 @@ class AddressWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               GestureDetector(
-                  onTap: onEditTap,
+                  onTap: () {
+                    context.push(Routes.addNewAddressScreen);
+                  },
                   child: CustomSvgIcons(icon: SvgIcons.editIcon)),
               50.hGap,
               GestureDetector(
-                  onTap: onDeleteTap,
+                  onTap: () {
+                      context.push(Routes.deleteAccLandingScreen);
+                  },
                   child: CustomSvgIcons(icon: SvgIcons.deleteIcon)),
             ],
           ),

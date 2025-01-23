@@ -1,6 +1,10 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/quiz/domain/quiz_repo_impl.dart';
+import 'package:daiv/module/quiz/presentation/bloc/quiz_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../common_import.dart';
@@ -16,8 +20,37 @@ class QuizLp extends StatefulWidget {
 }
 
 class _QuizLpState extends State<QuizLp> {
+  late QuizBloc _quizBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _quizBloc = QuizBloc(QuizRepoImpl())..add(GetQuestionsEvent());
+  }
+
+  String getCountdownToNextMidnight() {
+    // Get the current date and time
+    DateTime now = DateTime.now();
+
+    // Calculate the next day's date at 12:00 AM
+    DateTime nextMidnight = DateTime(now.year, now.month, now.day + 1);
+
+    // Calculate the remaining time as a Duration
+    Duration countdown = nextMidnight.difference(now);
+
+    // Extract hours, minutes, and seconds
+    int hours = countdown.inHours;
+    int minutes = countdown.inMinutes % 60;
+    int seconds = countdown.inSeconds % 60;
+
+    // Return the formatted string
+    return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       appBar: CustomAppBar(title: 'Quiz'),
       body: SafeArea(
@@ -31,43 +64,98 @@ class _QuizLpState extends State<QuizLp> {
               fit: BoxFit.fill,
             ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 80.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(AssetsPath.quizLp),
-                36.hGap,
-                Text(
-                  'Brain Battle',
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              40.hGap,
+              Image.asset(AssetsPath.quizLp),
+              36.hGap,
+              Text(
+                'Brain Battle',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xff0D0C11),
+                ),
+              ),
+              24.hGap,
+              SizedBox(
+                width: 263,
+                height: 44,
+                child: Text(
+                  '"Test your knowledge and win exciting rewards!"',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xff0D0C11),
+                    fontSize: 16,
+                    color: Color(0xff2C2C39),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                24.hGap,
-                SizedBox(
-                  width: 263,
-                  height: 44,
-                  child: Text(
-                    '"Test your knowledge and win exciting rewards!"',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Color(0xff2C2C39),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+              ),
+              30.hGap,
+              const Spacer(),
+              BlocProvider<QuizBloc>(
+                create: (context) => _quizBloc,
+                child: BlocConsumer<QuizBloc, QuizState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+                    if (state is NoQuizForToday) {
+                      return Container(
+                        width: MediaQuery.sizeOf(context).width,
+                        color: Colors.white,
+                        padding: EdgeInsets.all(12),
+                        alignment: Alignment.center,
+                        child: Column(
+                          children: [
+                            Text(
+                              'Come back for your next Quiz in:',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                            35.hGap,
+                            CommonElevatedButton(
+                              label: getCountdownToNextMidnight(),
+                            ),
+                          ],
+                        ),
+                      );
+                    } else if (state is QuestionsState && state.totalQues > 0) {
+                      return CommonElevatedButton(
+                        width: double.maxFinite,
+                        height: 100,
+                        label: 'Play now !',
+                        onPressed: () {
+                          context.push(Routes.quizScreen);
+                        },
+                      );
+                    }
+                    return Container(
+                      width: MediaQuery.sizeOf(context).width,
+                      color: Colors.white,
+                      padding: EdgeInsets.all(12),
+                      alignment: Alignment.center,
+                      child: Column(
+                        children: [
+                          Text(
+                            'Come back for your next Quiz in:',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                          35.hGap,
+                          CommonElevatedButton(
+                            label: getCountdownToNextMidnight(),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
-                30.hGap,
-                CommonElevatedButton(
-                    label: 'Play now !',
-                    onPressed: () {
-                      context.push(Routes.quizScreen);
-                    })
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -57,8 +57,8 @@ class LogoutDailogWidget {
                   HamburgerMenu.show(context);
                 },
                 label: 'Cancel',
+                textColor: Colors.black,
                 labelTStyle: style.bold16?.copyWith(
-                  color: Colors.black,
                 ),
               ),
             ],

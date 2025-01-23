@@ -645,57 +645,68 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
           ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
+
           floatingActionButton: Padding(
             padding: const EdgeInsets.all(5),
-            child: CommonElevatedButton(
-              onPressed: () async {
-                if (_formKey.currentState?.validate() ?? false) {
-                  final profile = UserProfilePost(
-                    fullName: _nameController.text,
-                    email: _emailController.text,
-                    phoneNumber: _phoneController.text,
-                    bio: _bioController.text,
-                    address: _addressController.text,
-                    countryCode: countryCode.value,
-                    profilePicture: userImage ?? '',
-                  );
+            child: ValueListenableBuilder(
+              valueListenable: _bioController,
+              builder: (context, val, _) {
+                return CommonElevatedButton(
+                  onPressed: () async {
+                    if (val == '') {
+                      selectDate.value = 'null';
+                    } else {
+                      if (_formKey.currentState!.validate()) {
+                        var profile = UserProfilePost(
+                          fullName: _nameController.text,
+                          email: _emailController.text,
+                          phoneNumber: _phoneController.text,
+                          bio: _bioController.text,
+                          address: _addressController.text,
+                          countryCode: '+91',
+                          profilePicture: userImage ?? '',
+                        );
 
-                  final profileRepository = ProfileRepository();
+                        final profileRepository = ProfileRepository();
 
-                  String message =
-                      await profileRepository.updateUserProfile(profile);
+                        String message = await profileRepository.updateUserProfile(profile);
 
-                  if (message.contains("successfully")) {
-                    showCustomBottomSheet(
-                      context: context,
-                      message: 'Updated',
-                      description: 'Your profile updated successfully.',
-                      icon: Icons.check_circle_outline,
-                      iconColor: Colors.green,
-                    );
-                  } else {
-                    showCustomBottomSheet(
-                      context: context,
-                      message: 'Error',
-                      description: 'Failed to update profile.',
-                      icon: Icons.error_outline,
-                      iconColor: Colors.red,
-                    );
-                  }
+                        if (message.contains("successfully")) {
+                          showCustomBottomSheet(
+                            context: context,
+                            message: 'Updated',
+                            description: 'Your profile updated successfully.',
+                            icon: Icons.check_circle_outline,
+                            iconColor: Colors.green,
+                          );
+                        } else {
+                          showCustomBottomSheet(
+                            context: context,
+                            message: 'Error',
+                            description: 'Failed to update profile.',
+                            icon: Icons.error_outline,
+                            iconColor: Colors.red,
+                          );
+                        }
 
-                  Future.delayed(
-                    const Duration(milliseconds: 300),
-                  ).then((onValue) {
-                    context.pop();
-                    context.pop();
-                  });
-                }
+                        // Close the sheet after 300ms
+                        Future.delayed(const Duration(milliseconds: 300), () {
+                          context.pop();
+                          context.pop();
+                        });
+                      }
+                    }
+                  },
+                  label: 'Update',
+                  isDisable: (_nameController.text.isEmpty ||
+                      _emailController.text.isEmpty ||
+                      _phoneController.text.isEmpty ||
+                      _bioController.text.isEmpty),
+                );
               },
-              label: 'Update',
             ),
           ),
+
         );
       },
     );

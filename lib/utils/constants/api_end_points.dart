@@ -141,4 +141,7 @@ class ApiEndPoints {
   static const getExploreTemple = 'temple/explore';
   static const getMudrasHistory = 'game/user/earn/points';
   static const getAllMainDeities = 'temple/main-deity/list';
+  static const toggleFollow = 'follower/toggle';
+  static const getFollowers = 'follower/followers';
+  static const getFollowing = 'follower/by-following-id';
 }

@@ -49,8 +49,17 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
               });
               if (levels!.nextLevel == null) {
                 levelData.firstWhere((e) => e.level == 1).isUnlocked = true;
+              } else {
+                int nextLevel = levels!.nextLevel;
+                print('next level $nextLevel');
+                for (int i = 0; i < nextLevel; i++) {
+                  if (i + 1 == nextLevel) {
+                    levelData[i].isUnlocked = true;
+                  } else {
+                    levelData[i].isUnlocked = false;
+                  }
+                }
               }
-              print('levels are $levelData');
             }
             isLoading = false;
           }
