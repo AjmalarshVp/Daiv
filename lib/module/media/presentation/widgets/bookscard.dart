@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class BookButtonCard extends StatelessWidget {
@@ -48,8 +47,7 @@ class BookButtonCard extends StatelessWidget {
           child: Container(
             width: 270.w,
             // height: 80.h, // Increased height for more space
-            padding:
-                const EdgeInsets.all(4), // Reduced padding to fit content
+            padding: const EdgeInsets.all(4), // Reduced padding to fit content
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
@@ -67,7 +65,13 @@ class BookButtonCard extends StatelessWidget {
                       thumbnail,
                       height: 260.h, // Further increased height of image
                       width: 70.w, // Adjusted width for better fit
-                      fit: BoxFit.fitHeight, // Ensures the image fits well
+                      fit: BoxFit.fitHeight,
+                      errorBuilder: (context, _, __) {
+                        return SizedBox(
+                          height: 260.h,
+                          width: 70.w,
+                        );
+                      }, // Ensures the image fits well
                     ),
                   ),
                 ),
