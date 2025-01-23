@@ -1,7 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
-import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -55,12 +53,17 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
               ),
               GestureDetector(
                 onTap: widget.onShowAllTap,
-                child: Text(
-                  'Show All',
-                  style: style.regular14?.copyWith(
+                child: Container(
+                  decoration: BoxDecoration(
+                      border: Border(
+                          bottom: BorderSide(
                     color: theme.primaryColor,
-                    decoration: TextDecoration.underline,
-                    decorationColor: theme.primaryColor,
+                    width: 1.2,
+                  ))),
+                  child: Text(
+                    'Show All',
+                    style: style.regular14
+                        ?.copyWith(color: theme.primaryColor, height: 1.2),
                   ),
                 ),
               )
@@ -78,7 +81,7 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                   author: widget.bookPreview[idx].authorName ?? '',
                   image: widget.bookPreview[idx].thumbnailUrl ?? '',
                   name: widget.bookPreview[idx].bookName ?? '',
-                  onTap: (){
+                  onTap: () {
                     context.push(
                       Routes.aboutBookScreen,
                       extra: widget.bookPreview[idx],

@@ -49,12 +49,13 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
         data.content.insert(
             0,
             MyReelContent(
-                id: 0,
-                description: '',
-                reelsVideo: MyReelsVideo(filePath: ''),
-                fullName: '',
-                profilePicturePath:
-                    '')); // Adding dummy content to show Add Clip Widget at first index
+              id: 0,
+              description: '',
+              reelsVideo: MyReelsVideo(filePath: ''),
+              fullName: '',
+              profilePicturePath: '',
+              likeCount: 0,
+            )); // Adding dummy content to show Add Clip Widget at first index
       }
       emit(MyReels(data: data));
     } on NetworkResponseModel catch (e) {

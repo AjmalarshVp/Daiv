@@ -34,6 +34,7 @@ class BooksResponse {
     required this.authorName,
     required this.thumbnailUrl,
     required this.favourite,
+    this.continueChapter,
   });
 
   final num? bookId;
@@ -41,6 +42,7 @@ class BooksResponse {
   final String? authorName;
   final String? thumbnailUrl;
   final bool? favourite;
+  final num? continueChapter;
 
   BooksResponse copyWith({
     num? bookId,
