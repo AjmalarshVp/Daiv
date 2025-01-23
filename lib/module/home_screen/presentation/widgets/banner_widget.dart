@@ -44,7 +44,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                     ),
                     CommonElevatedButton(
                       onPressed: () {
-                        context.push(Routes.sevaListScreen);
+                        context.push(Routes.sevaLandingScreen);
                       },
                       shadow: true,
                       label: "Explore Seva Booking",

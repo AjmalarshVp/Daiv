@@ -138,7 +138,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         borderRadius: BorderRadius.circular(12),
                         image: DecorationImage(
                           image: NetworkImage(
-                            state.question.image.filePath,
+                            state.question.image?.filePath ?? '',
                           ),
                           fit: BoxFit.fill,
                         ),
@@ -184,8 +184,9 @@ class _QuizScreenState extends State<QuizScreen> {
                                             const Duration(milliseconds: 300))
                                         .whenComplete(() {
                                       _bloc.add(NextQuestionEvent(
-                                          ans: state.question.options[index],
-                                          queId: state.question.id));
+                                        ans: state.question.options[index],
+                                        queId: state.question.id ?? -1,
+                                      ));
                                     });
                                   },
                                   child: DecoratedBox(

@@ -92,6 +92,25 @@ class _GameLandingPageState extends State<GameLandingPage> {
     super.initState();
   }
 
+  String getCountdownToNextMidnight() {
+    // Get the current date and time
+    DateTime now = DateTime.now();
+
+    // Calculate the next day's date at 12:00 AM
+    DateTime nextMidnight = DateTime(now.year, now.month, now.day + 1);
+
+    // Calculate the remaining time as a Duration
+    Duration countdown = nextMidnight.difference(now);
+
+    // Extract hours, minutes, and seconds
+    int hours = countdown.inHours;
+    int minutes = countdown.inMinutes % 60;
+    int seconds = countdown.inSeconds % 60;
+
+    // Return the formatted string
+    return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -127,7 +146,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
       body: Container(
@@ -214,7 +233,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   padding:
                       EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                   onPressed: () {},
-                  height: 420.h,
+                  height: 450.h,
                   widgets: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -302,40 +321,66 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                     ),
                                   ),
                                   20.hGap,
-                                  ValueListenableBuilder(
-                                      valueListenable: earnedMudras,
-                                      builder: (context, val, _) {
-                                        return Align(
-                                          alignment: Alignment.bottomCenter,
-                                          child: CommonElevatedButton(
-                                            onPressed: () async {
-                                              controller.add(randomIndex);
-                                              _bloc.add(PostLuckPoints(
-                                                  id: state
+                                  if (state.data.played ?? false)
+                                    Column(
+                                      children: [
+                                        const Center(
+                                          child: Text(
+                                            'Come back for your next spin in:',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        5.hGap,
+                                        CommonElevatedButton(
+                                          label: getCountdownToNextMidnight(),
+                                          isDisable: true,
+                                          width: 150.w,
+                                        ),
+                                      ],
+                                    )
+                                  else
+                                    ValueListenableBuilder(
+                                        valueListenable: earnedMudras,
+                                        builder: (context, val, _) {
+                                          return Align(
+                                            alignment: Alignment.bottomCenter,
+                                            child: CommonElevatedButton(
+                                              onPressed: () async {
+                                                controller.add(randomIndex);
+                                                _bloc.add(PostLuckPoints(
+                                                    id: state
+                                                            .data
+                                                            .tryLocks[
+                                                                randomIndex]
+                                                            .id ??
+                                                        -1));
+                                                Future.delayed(
+                                                    const Duration(seconds: 5),
+                                                    () {
+                                                  earnedMudras.value = state
                                                       .data
                                                       .tryLocks[randomIndex]
-                                                      .id));
-                                              Future.delayed(
-                                                  const Duration(seconds: 5),
-                                                  () {
-                                                earnedMudras.value = state.data
-                                                    .tryLocks[randomIndex].coins
-                                                    .toString();
-                                              });
-                                              animateRotation(
+                                                      .coins
+                                                      .toString();
+                                                });
+                                                animateRotation(
                                                   rotations,
                                                   const Duration(seconds: 1),
                                                   55,
-                                                  3);
-                                            },
-                                            width: 163.w,
-                                            label: "Spin Now",
-                                            isDisable: val.isEmpty
-                                                ? state.data.played
-                                                : true,
-                                          ),
-                                        );
-                                      }),
+                                                  3,
+                                                );
+                                              },
+                                              width: 163.w,
+                                              label: "Spin Now",
+                                              isDisable: val.isEmpty
+                                                  ? state.data.played ?? false
+                                                  : true,
+                                            ),
+                                          );
+                                        }),
                                 ],
                               );
                             } else {
