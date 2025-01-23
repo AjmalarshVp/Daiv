@@ -1,13 +1,11 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
-import 'package:daiv/module/book_screen/data/book_chapter_model.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
-import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
+import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/module/game/presentation/widgets/card_button.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/widgets/bookscard.dart';
@@ -201,18 +199,16 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                             return BookButtonCard(
                                               onPressed: () {
                                                 context.push(
-                                                  Routes.bookReadScreen,
-                                                  extra: BookReadScreenArgs(
+                                                  Routes.chapterListScreen,
+                                                  extra: ChapterScreenArgs(
                                                     bookName:
                                                         item.book?.bookName ??
                                                             '',
-                                                    chapter: Chapter(
-                                                      chapterId: item.chapterId,
-                                                      chapterNumber:
-                                                          item.chapterNumber,
-                                                      chapterName:
-                                                          item.chapterName,
-                                                    ),
+                                                    bookId: item.book?.bookId
+                                                            .toString() ??
+                                                        '',
+                                                    continueChapter:
+                                                        item.chapterId,
                                                   ),
                                                 );
                                               },

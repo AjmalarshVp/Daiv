@@ -198,9 +198,11 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     context.pop();
                                                     showCustomBottomSheet(
                                                       context: context,
-                                                      message: 'Following @${widget.reelContent.reels.fullName}',
+                                                      message:
+                                                          'Following @${widget.reelContent.reels.fullName}',
                                                       description: '',
-                                                      icon: Icons.check_circle_outline,
+                                                      icon: Icons
+                                                          .check_circle_outline,
                                                       iconColor: Colors.green,
                                                     );
                                                     setState(() {
@@ -210,35 +212,52 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     context.pop();
                                                     showModalBottomSheet(
                                                       context: context,
-                                                      builder: (ctx) => CustomBottomSheetContent(
-                                                        outerPadding: EdgeInsets.zero,
+                                                      builder: (ctx) =>
+                                                          CustomBottomSheetContent(
+                                                        outerPadding:
+                                                            EdgeInsets.zero,
                                                         widget: Column(
-                                                          mainAxisSize: MainAxisSize.min,
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
                                                           children: [
                                                             Container(
                                                               width: 50,
                                                               height: 5,
-                                                              decoration: BoxDecoration(
-                                                                borderRadius: BorderRadius.circular(10),
-                                                                color: Colors.grey,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10),
+                                                                color:
+                                                                    Colors.grey,
                                                               ),
                                                             ),
                                                             10.hGap,
                                                             Text(
                                                               'Are you sure you want to unfollow @${widget.reelContent.reels.fullName}?',
-                                                              style: style.bold14,
+                                                              style:
+                                                                  style.bold14,
                                                             ),
                                                             20.hGap,
                                                             Row(
                                                               children: [
                                                                 Expanded(
-                                                                  child: CommonElevatedButton(
-                                                                    shadow: true,
-                                                                    label: 'Unfollow',
-                                                                    onPressed: () {
-                                                                      Navigator.pop(ctx);
-                                                                      setState(() {
-                                                                        isFollow = false;
+                                                                  child:
+                                                                      CommonElevatedButton(
+                                                                    shadow:
+                                                                        true,
+                                                                    label:
+                                                                        'Unfollow',
+                                                                    onPressed:
+                                                                        () {
+                                                                      Navigator
+                                                                          .pop(
+                                                                              ctx);
+                                                                      setState(
+                                                                          () {
+                                                                        isFollow =
+                                                                            false;
                                                                       });
                                                                     },
                                                                   ),
@@ -249,12 +268,20 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                             Row(
                                                               children: [
                                                                 Expanded(
-                                                                  child: CommonElevatedButton(
-                                                                    onPressed: () => Navigator.pop(ctx),
-                                                                    shadow: true,
-                                                                    label: 'Cancel',
-                                                                    bgColor: Color(0xffFFFFFF),
-                                                                    textColor: Colors.black,
+                                                                  child:
+                                                                      CommonElevatedButton(
+                                                                    onPressed: () =>
+                                                                        Navigator.pop(
+                                                                            ctx),
+                                                                    shadow:
+                                                                        true,
+                                                                    label:
+                                                                        'Cancel',
+                                                                    bgColor: Color(
+                                                                        0xffFFFFFF),
+                                                                    textColor:
+                                                                        Colors
+                                                                            .black,
                                                                   ),
                                                                 ),
                                                               ],
@@ -266,45 +293,50 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                   }
                                                 },
                                                 child: Text(
-                                                  isFollow ? 'Unfollow' : 'Follow',
-                                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, fontFamily: 'Cabinet Grotest'),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-
-
-                                          16.hGap,
-                                          GestureDetector(
-                                            onTap: () {
-                                              context.pop();
-                                              showCustomBottomSheet(
-                                                context: context,
-                                                message:
-                                                    'Thanks For Your Feedback',
-                                                description: '',
-                                                icon:
-                                                    Icons.check_circle_outline,
-                                                iconColor: Colors.green,
-                                              );
-                                            },
-                                            child: Row(
-                                              children: [
-                                                5.wGap,
-                                                const Text(
-                                                  'Not interested',
-                                                  style: TextStyle(
+                                                  isFollow
+                                                      ? 'Unfollow'
+                                                      : 'Follow',
+                                                  style: const TextStyle(
                                                       fontSize: 16,
                                                       fontWeight:
                                                           FontWeight.w700,
                                                       fontFamily:
                                                           'Cabinet Grotest'),
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
+
                                           16.hGap,
+                                          // GestureDetector(
+                                          //   onTap: () {
+                                          //     context.pop();
+                                          //     showCustomBottomSheet(
+                                          //       context: context,
+                                          //       message:
+                                          //           'Thanks For Your Feedback',
+                                          //       description: '',
+                                          //       icon:
+                                          //           Icons.check_circle_outline,
+                                          //       iconColor: Colors.green,
+                                          //     );
+                                          //   },
+                                          //   child: Row(
+                                          //     children: [
+                                          //       5.wGap,
+                                          //       const Text(
+                                          //         'Not interested',
+                                          //         style: TextStyle(
+                                          //             fontSize: 16,
+                                          //             fontWeight:
+                                          //                 FontWeight.w700,
+                                          //             fontFamily:
+                                          //                 'Cabinet Grotest'),
+                                          //       ),
+                                          //     ],
+                                          //   ),
+                                          // ),
+                                          // 16.hGap,
                                           Row(
                                             children: [
                                               5.wGap,

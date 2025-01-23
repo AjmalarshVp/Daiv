@@ -164,8 +164,8 @@ class _EditReelScreenState extends State<EditReelScreen> {
                           ),
                           shape: BoxShape.circle,
                         ),
-                        padding: const EdgeInsets.all(14),
-                        child: const Icon(Icons.camera_alt),
+                        padding: const EdgeInsets.all(17),
+                        child: CustomSvgIcons(icon: SvgIcons.refreshIcon),
                       ),
                     ),
                     GestureDetector(
