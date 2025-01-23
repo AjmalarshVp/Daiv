@@ -32,6 +32,7 @@ class MediaLandingPage extends StatefulWidget {
 
 class _MediaLandingPageState extends State<MediaLandingPage> {
   late final ProfileBloc _bloc;
+  final BooksBloc booksBloc = BooksBloc(BookRepositoryImpl());
 
   @override
   void initState() {
@@ -125,7 +126,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                               Expanded(
                                 child: CardButton(
                                   onPressed: () {
-                                    context.push(Routes.booksScreen);
+                                    context.push(Routes.booksScreen).then((_) {
+                                      booksBloc.add(
+                                        GetContinueReadBooksEvent(),
+                                      );
+                                    });
                                   },
                                   buttonName: 'Books',
                                   buttonIcon: AssetsPath.booksicon,
@@ -155,7 +160,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                           ),
                           24.hGap,
                           BlocProvider(
-                            create: (context) => BooksBloc(BookRepositoryImpl())
+                            create: (context) => booksBloc
                               ..add(
                                 GetContinueReadBooksEvent(),
                               ),

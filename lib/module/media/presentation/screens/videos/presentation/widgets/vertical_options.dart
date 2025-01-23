@@ -159,7 +159,7 @@ class _VerticalOptionState extends State<VerticalOption> {
             ),
             const Spacer(),
             Container(
-              height: 52.h,
+              height: 55.h,
               margin: EdgeInsets.only(left: 5.w, right: 5.w),
               child: ValueListenableBuilder<String>(
                 builder: (context, value, child) {
