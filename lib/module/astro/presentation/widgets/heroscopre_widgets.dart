@@ -324,11 +324,15 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 child: Image.asset(
                                   rashiList[idx].icon,
                                   height: 20,
-                                  fit: BoxFit.contain,
+                                  width: 20,
+                                  // fit: BoxFit.cover,
                                 ),
                               ),
                               5.hGap,
-                              Text(rashiList[idx].rashiName),
+                              Text(
+                                rashiList[idx].rashiName,
+                                style: style.medium16,
+                              ),
                             ],
                           ),
                         )),
@@ -374,15 +378,15 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           children: [
                             Image.asset(
                               GifPath.chakraImage,
-                              height: 25,
-                              fit: BoxFit.cover,
-                              width: 25,
+                              height: 40,
+                              fit: BoxFit.fitHeight,
+                              width: 35,
                             ),
                             8.wGap,
                             Expanded(
                               child: Text(
                                 'Spin the Bhagya chakra',
-                                style: style.bold12,
+                                style: style.bold16,
                               ),
                             ),
                           ],
@@ -390,8 +394,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
-                          style: style.regular14lightGrey?.copyWith(
-                            fontSize: 13,
+                          style: style.regular12Grey?.copyWith(
                           ),
                         ),
                         12.hGap,
@@ -399,8 +402,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           onPressed: () => context.push(Routes.spinningScreen),
                           label: 'Try your luck!',
                           // width: 90,
-                          height: 35.h,
-                          labelTStyle: style.medium12?.copyWith(
+                          height: 40,
+                          width: 120,
+                          labelTStyle: style.regular12?.copyWith(
                             color: Colors.white,
                           ),
                         ),
@@ -424,7 +428,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           children: [
                             Image.asset(
                               GifPath.tarotCard,
-                              height: 25,
+                              height: 40,
                               fit: BoxFit.cover,
                               width: 25,
                             ),
@@ -432,7 +436,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                             Expanded(
                               child: Text(
                                 'Get a Divine Message',
-                                style: style.bold12,
+                                style: style.bold16,
                               ),
                             ),
                           ],
@@ -440,17 +444,17 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
-                          style: style.regular14lightGrey?.copyWith(
-                            fontSize: 13,
-                          ),
-                        ),
+    style: style.regular12Grey?.copyWith(
+
+    ),),
                         12.hGap,
                         CommonElevatedButton(
                           onPressed: () => context.push(Routes.tarotCardScreen),
                           label: 'Try your luck!',
                           // width: 90,
-                          height: 30,
-                          labelTStyle: style.medium12?.copyWith(
+                          height: 40,
+                          width: 120,
+                          labelTStyle: style.regular12?.copyWith(
                             color: Colors.white,
                           ),
                         ),
@@ -473,161 +477,227 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   10.hGap,
-                  Container(
-                    width: double.maxFinite,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF000000).withOpacity(0.14),
-                          blurRadius: 3,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: BlocBuilder<AstroBloc, AstroState>(
-                      buildWhen: (pre, cur) {
-                        return (cur is AstroPanchangLoadedState);
-                      },
-                      builder: (context, state) {
-                        if (state is AstroPanchangLoadedState) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    'Panchang',
-                                    style: style.bold16,
-                                  ),
-                                  const Icon(CupertinoIcons.forward),
-                                ],
-                              ),
-                              10.hGap,
-                              PanchangText(
-                                textExtractor: (panchang) =>
-                                    state.panchang.date,
-                                style: style.bold14,
-                                defaultMessage: "",
-                              ),
-                              5.hGap,
-                              PanchangText(
-                                textExtractor: (panchang) =>
-                                    state.panchang.paksha,
-                                style: style.regular14?.copyWith(
-                                  color: theme.primaryColor,
+                  Center(
+
+                    child: Container(
+                      width: double.maxFinite,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFF000000).withOpacity(0.14),
+                            blurRadius: 3,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
+                      ),
+                      child: BlocBuilder<AstroBloc, AstroState>(
+                        buildWhen: (pre, cur) {
+                          return (cur is AstroPanchangLoadedState);
+                        },
+                        builder: (context, state) {
+                          if (state is AstroPanchangLoadedState) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Panchang',
+                                      style: style.bold16,
+                                    ),
+                                    // GestureDetector(
+                                    //   onTap: () {
+                                    //
+                                    //     context.push(Routes.sacredSolutionsScreen);
+                                    //   },
+                                    //   child: CustomSvgIcons(
+                                    //     icon: SvgIcons.forward_arow,
+                                    //     height: 20,
+                                    //   ),
+                                    //
+                                    //
+                                    // ),
+                                  ],
                                 ),
-                                defaultMessage: "",
-                              ),
-                              10.hGap,
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                          color: theme.disabledColor
-                                              .withOpacity(0.3),
+                                10.hGap,
+                                PanchangText(
+                                  textExtractor: (panchang) =>
+                                      state.panchang.date,
+                                  style: style.bold14,
+                                  defaultMessage: "",
+                                ),
+                                5.hGap,
+                                PanchangText(
+                                  textExtractor: (panchang) =>
+                                      state.panchang.paksha,
+                                  style: style.regular14?.copyWith(
+                                    color: theme.primaryColor,
+                                  ),
+                                  defaultMessage: "",
+                                ),
+                                10.hGap,
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        padding: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(14),
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: theme.disabledColor
+                                                .withOpacity(0.3),
+                                          ),
+                                          gradient: LinearGradient(
+                                            begin: Alignment.centerLeft,
+                                            end: Alignment.center,
+                                            colors: [
+                                              const Color(0xFF63FF14)
+                                                  .withOpacity(0.1),
+                                              Colors.white.withOpacity(0.1),
+                                            ],
+                                          ),
                                         ),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.center,
-                                          colors: [
-                                            const Color(0xFF63FF14)
-                                                .withOpacity(0.1),
-                                            Colors.white.withOpacity(0.3),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Shubh Muhurat',
+                                              style: style.bold14?.copyWith(
+                                                color: const Color(0xFF009945),
+                                              ),
+                                            ),
+                                            7.hGap,
+                                            // PanchangText(
+                                            //   textExtractor: (panchang) {
+                                            //     final start =
+                                            //         panchang.amritKaal?.start ??
+                                            //             "";
+                                            //     final end =
+                                            //         panchang.amritKaal?.end ?? "";
+                                            //     return (start.isNotEmpty &&
+                                            //             end.isNotEmpty)
+                                            //         ? "$start $end"
+                                            //         : start.isNotEmpty
+                                            //             ? start
+                                            //             : end;
+                                            //   },
+                                            //   style: style.regular14lightGrey,
+                                            //   defaultMessage: "",
+                                            // ),
+
+                                            PanchangText(
+                                              textExtractor: (panchang) {
+                                                final start =
+                                                    panchang.amritKaal?.start ??
+                                                        "";
+                                                final end =
+                                                    panchang.amritKaal?.end ?? "";
+
+                                                // Helper function to format time without seconds
+                                                String formatTime(String time) {
+                                                  if (time.isEmpty) return "";
+                                                  try {
+                                                    final parsedTime = DateFormat(
+                                                            "hh:mm:ss a")
+                                                        .parse(
+                                                            time); // Parse time with seconds
+                                                    return DateFormat("hh:mm a")
+                                                        .format(
+                                                            parsedTime); // Format without seconds
+                                                  } catch (e) {
+                                                    return time; // Return the original if parsing fails
+                                                  }
+                                                }
+
+                                                final formattedStart =
+                                                    formatTime(start);
+                                                final formattedEnd =
+                                                    formatTime(end);
+
+                                                return (formattedStart
+                                                            .isNotEmpty &&
+                                                        formattedEnd.isNotEmpty)
+                                                    ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                                    : formattedStart.isNotEmpty
+                                                        ? formattedStart
+                                                        : formattedEnd;
+                                              },
+                                              style: style.regularGrey14,
+                                              defaultMessage: "",
+                                            )
                                           ],
                                         ),
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'Shubh Muhurat',
-                                            style: style.bold14?.copyWith(
-                                              color: const Color(0xFF63FF14),
-                                            ),
-                                          ),
-                                          7.hGap,
-                                          PanchangText(
-                                            textExtractor: (panchang) {
-                                              final start =
-                                                  panchang.amritKaal?.start ??
-                                                      "";
-                                              final end =
-                                                  panchang.amritKaal?.end ?? "";
-                                              return (start.isNotEmpty &&
-                                                      end.isNotEmpty)
-                                                  ? "$start $end"
-                                                  : start.isNotEmpty
-                                                      ? start
-                                                      : end;
-                                            },
-                                            style: style.regular14lightGrey,
-                                            defaultMessage: "",
-                                          ),
-                                        ],
-                                      ),
                                     ),
-                                  ),
-                                  10.wGap,
-                                  Expanded(
-                                    child: Container(
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                          color: theme.disabledColor
-                                              .withOpacity(0.3),
+                                    10.wGap,
+                                    Expanded(
+                                      child: Container(
+                                        padding: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(14),
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: theme.disabledColor
+                                                .withOpacity(0.3),
+                                          ),
+                                          gradient: LinearGradient(
+                                            begin: Alignment.centerLeft,
+                                            end: Alignment.center,
+                                            colors: [
+                                              Colors.red.withOpacity(0.1),
+                                              Colors.white.withOpacity(0.1),
+                                            ],
+                                          ),
                                         ),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.center,
-                                          colors: [
-                                            Colors.red.withOpacity(0.1),
-                                            Colors.white.withOpacity(0.3),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Rahu Kaal',
+                                              style: style.bold14?.copyWith(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                            7.hGap,
+                                            // PanchangText(
+                                            //   textExtractor: (panchang) =>
+                                            //       panchang.rahuKaal,
+                                            //   style: style.regularGrey14,
+                                            //   defaultMessage: "",
+                                            // ),
+                                            PanchangText(
+                                              textExtractor: (panchang) {
+                                                final rahuKaal =
+                                                    panchang.rahuKaal ?? "";
+                                                return rahuKaal
+                                                    .replaceAll("to", "-")
+                                                    .trim();
+                                              },
+                                              style: style.regularGrey14,
+                                              defaultMessage: "",
+                                            )
                                           ],
                                         ),
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'Rahu Kaal',
-                                            style: style.bold14?.copyWith(
-                                              color: Colors.red,
-                                            ),
-                                          ),
-                                          7.hGap,
-                                          PanchangText(
-                                            textExtractor: (panchang) =>
-                                                panchang.rahuKaal,
-                                            style: style.regular14lightGrey,
-                                            defaultMessage: "",
-                                          ),
-                                        ],
-                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          );
-                        } else {
-                          return const SizedBox.shrink();
-                        }
-                      },
+                                  ],
+                                ),
+                              ],
+                            );
+                          } else {
+                            return const SizedBox.shrink();
+                          }
+                        },
+                      ),
                     ),
                   ),
                   15.hGap,

@@ -8,10 +8,13 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/network/network_service.dart';
+import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
 import 'calender_text_widget.dart';
@@ -190,7 +193,23 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                             'Panchang',
                             style: style.bold16,
                           ),
-                          const Icon(CupertinoIcons.forward),
+                          // const Icon(CupertinoIcons.forward),
+
+
+                          // GestureDetector(
+                          //   onTap: () {
+                          //
+                          //     context.push(
+                          //       Routes.astroLandingScreen,
+                          //       extra: 2,
+                          //     );
+                          //   },
+                          //   child: CustomSvgIcons(
+                          //     icon: SvgIcons.forward_arow,
+                          //     height: 20,
+                          //   ),
+                          // ),
+
                         ],
                       ),
                       10.hGap,
@@ -212,47 +231,93 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         children: [
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
                                 color: Colors.white,
                                 border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
+                                  color: theme.disabledColor
+                                      .withOpacity(0.3),
                                 ),
                                 gradient: LinearGradient(
                                   begin: Alignment.centerLeft,
                                   end: Alignment.center,
                                   colors: [
-                                    const Color(0xFF63FF14).withOpacity(0.1),
-                                    Colors.white.withOpacity(0.3),
+                                    const Color(0xFF63FF14)
+                                        .withOpacity(0.1),
+                                    Colors.white.withOpacity(0.1),
                                   ],
                                 ),
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     'Shubh Muhurat',
                                     style: style.bold14?.copyWith(
-                                      color: const Color(0xFF63FF14),
+                                      color: const Color(0xFF009945),
                                     ),
                                   ),
                                   7.hGap,
+                                  // PanchangText(
+                                  //   textExtractor: (panchang) {
+                                  //     final start =
+                                  //         panchang.amritKaal?.start ??
+                                  //             "";
+                                  //     final end =
+                                  //         panchang.amritKaal?.end ?? "";
+                                  //     return (start.isNotEmpty &&
+                                  //             end.isNotEmpty)
+                                  //         ? "$start $end"
+                                  //         : start.isNotEmpty
+                                  //             ? start
+                                  //             : end;
+                                  //   },
+                                  //   style: style.regular14lightGrey,
+                                  //   defaultMessage: "",
+                                  // ),
+
                                   PanchangText(
                                     textExtractor: (panchang) {
                                       final start =
-                                          panchang.amritKaal?.start ?? "";
-                                      final end = panchang.amritKaal?.end ?? "";
-                                      return (start.isNotEmpty &&
-                                              end.isNotEmpty)
-                                          ? "$start $end"
-                                          : start.isNotEmpty
-                                              ? start
-                                              : end;
+                                          panchang.amritKaal?.start ??
+                                              "";
+                                      final end =
+                                          panchang.amritKaal?.end ?? "";
+
+                                      // Helper function to format time without seconds
+                                      String formatTime(String time) {
+                                        if (time.isEmpty) return "";
+                                        try {
+                                          final parsedTime = DateFormat(
+                                              "hh:mm:ss a")
+                                              .parse(
+                                              time); // Parse time with seconds
+                                          return DateFormat("hh:mm a")
+                                              .format(
+                                              parsedTime); // Format without seconds
+                                        } catch (e) {
+                                          return time; // Return the original if parsing fails
+                                        }
+                                      }
+
+                                      final formattedStart =
+                                      formatTime(start);
+                                      final formattedEnd =
+                                      formatTime(end);
+
+                                      return (formattedStart
+                                          .isNotEmpty &&
+                                          formattedEnd.isNotEmpty)
+                                          ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                          : formattedStart.isNotEmpty
+                                          ? formattedStart
+                                          : formattedEnd;
                                     },
-                                    style: style.regular14lightGrey,
+                                    style: style.regularGrey14,
                                     defaultMessage: "",
-                                  ),
+                                  )
                                 ],
                               ),
                             ),
@@ -260,24 +325,26 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                           10.wGap,
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
                                 color: Colors.white,
                                 border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
+                                  color: theme.disabledColor
+                                      .withOpacity(0.3),
                                 ),
                                 gradient: LinearGradient(
                                   begin: Alignment.centerLeft,
                                   end: Alignment.center,
                                   colors: [
                                     Colors.red.withOpacity(0.1),
-                                    Colors.white.withOpacity(0.3),
+                                    Colors.white.withOpacity(0.1),
                                   ],
                                 ),
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     'Rahu Kaal',
@@ -286,12 +353,23 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                                     ),
                                   ),
                                   7.hGap,
+                                  // PanchangText(
+                                  //   textExtractor: (panchang) =>
+                                  //       panchang.rahuKaal,
+                                  //   style: style.regularGrey14,
+                                  //   defaultMessage: "",
+                                  // ),
                                   PanchangText(
-                                    textExtractor: (panchang) =>
-                                        panchang.rahuKaal,
-                                    style: style.regular14lightGrey,
+                                    textExtractor: (panchang) {
+                                      final rahuKaal =
+                                          panchang.rahuKaal ?? "";
+                                      return rahuKaal
+                                          .replaceAll("to", "-")
+                                          .trim();
+                                    },
+                                    style: style.regularGrey14,
                                     defaultMessage: "",
-                                  ),
+                                  )
                                 ],
                               ),
                             ),

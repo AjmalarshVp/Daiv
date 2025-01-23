@@ -32,8 +32,8 @@ class AstroLandingScreen extends StatefulWidget {
 
 class _AstroLandingScreenState extends State<AstroLandingScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-
+  late TabController _tabController;
+  int _selectedTabIndex = 0;
   final tabs = ['Horoscope', 'Panchang', 'Calendar'];
 
   RashiModel? currSelectedRashi;
@@ -88,96 +88,96 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           ),
         ],
         child: CustomScaffold(
+
+
+
+
           appBar: CustomAppBar(
             title: '',
-            titleWidget: BlocBuilder<ProfileBloc, ProfileState>(
-              builder: (context, state) {
-                if (state is UserProfileFetchedState) {
-                  return Text(
-                    "Hi, ${state.userProfile.fullName ?? ''}",
-                    style: Theme.of(context)
-                        .extension<TextStyleThemeExtension>()
-                        ?.medium16!
-                        .copyWith(
-                          color: Colors.black,
-                        ),
-                  );
-                }
-                return Text(
-                  "Hi, ",
-                  style: Theme.of(context)
-                      .extension<TextStyleThemeExtension>()
-                      ?.medium16!
-                      .copyWith(
-                        color: Colors.black,
-                      ),
-                );
-              },
-            ),
+
+            leadingWidth: 190.w,
             leadingWidget: GestureDetector(
               onTap: () {
                 context.push(Routes.profileLandingPage);
               },
-              child: BlocBuilder<ProfileBloc, ProfileState>(
-                builder: (context, state) {
-                  if (state is UserProfileFetchedState) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        10.wGap,
-                        if (state.userProfile.profilePicturePath != null)
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundImage: NetworkImage(
-                                state.userProfile.profilePicturePath),
-                          )
-                        else
+              child: Row(
+                children: [
+                  BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            10.wGap,
+                            if (state.userProfile.profilePicturePath != null)
+                              CircleAvatar(
+                                radius: 23,
+                                backgroundImage: NetworkImage(
+                                    state.userProfile.profilePicturePath),
+                              )
+                            else
+                              const CircleAvatar(
+                                radius: 23,
+                                backgroundImage: AssetImage(AssetsPath.daivLogo),
+                              ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
                           const CircleAvatar(
-                            radius: 10,
+                            radius: 23,
                             backgroundImage: AssetImage(AssetsPath.daivLogo),
                           ),
-                      ],
-                    );
-                  }
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      10.wGap,
-                      const CircleAvatar(
-                        radius: 23,
-                        backgroundImage: AssetImage(AssetsPath.daivLogo),
-                      ),
-                    ],
-                  );
-                },
+                        ],
+                      );
+                    },
+                  ),
+                  10.wGap,
+
+                  BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Text(
+                          "Hi, ${state.userProfile.fullName ?? ''}",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(
+                            color: Colors.black,
+                          ),
+                        );
+                      }
+                      return Text(
+                        "Hi, ",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                          color: Colors.black,
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
-            action: [
-              GestureDetector(
-                  onTap: () {
-                    context.push(Routes.globalSearchScreen);
-                  },
-                  child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
-              15.wGap,
-              CustomSvgIcons(icon: SvgIcons.notificationIcon),
-              15.wGap,
-            ],
+            notificationIcon: true,
+            searchIcon: true,
+            cartIcon: false,
+            // action: [
+            //   GestureDetector(
+            //       onTap: () {
+            //         context.push(Routes.globalSearchScreen);
+            //       },
+            //       child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
+            //   15.wGap,
+            //   CustomSvgIcons(icon: SvgIcons.notificationIcon),
+            //   15.wGap,
+            // ],
           ),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
           backgroundColor: Colors.white,
           body: Stack(
             children: [
