@@ -31,7 +31,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
 
   bool colorPatter = false;
 
-  // final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
+  final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
   final ValueNotifier<String> earnedMudras = ValueNotifier<String>('');
   StreamController<int> controller = StreamController<int>();
 
@@ -107,7 +107,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
             child: Container(
               height: 36,
               width: 140,
-              decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
+              decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
               child: Row(
                 children: [
                   const Padding(
@@ -168,11 +168,11 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       buttonName: 'Mindful Arcade',
                       buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),
-                    CardButton(
-                      onPressed: () {},
-                      buttonName: 'Find the items',
-                      buttonIcon: AssetsPath.findGameIcon,
-                    ),
+                    // CardButton(
+                    //   onPressed: () {},
+                    //   buttonName: 'Find the items',
+                    //   buttonIcon: AssetsPath.findGameIcon,
+                    // ),
                   ],
                 ),
                 24.hGap,
@@ -251,56 +251,54 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                 children: [
                                   SizedBox(
                                     height: 250.h,
-                                    child: Container(
-                                      child: FortuneWheel(
-                                        animateFirst: false,
-                                        indicators: [
-                                          FortuneIndicator(
-                                            alignment: Alignment.topCenter,
-                                            child: Container(
-                                              height: 25.h,
-                                              width: 25.w,
-                                              decoration: const BoxDecoration(
-                                                image: DecorationImage(
-                                                  image: AssetImage(
-                                                    'assets/images/game_pointer.png',
-                                                  ),
-                                                  fit: BoxFit.fill,
+                                    child: FortuneWheel(
+                                      animateFirst: false,
+                                      indicators: [
+                                        FortuneIndicator(
+                                          alignment: Alignment.topCenter,
+                                          child: Container(
+                                            height: 25.h,
+                                            width: 25.w,
+                                            decoration: const BoxDecoration(
+                                              image: DecorationImage(
+                                                image: AssetImage(
+                                                  'assets/images/game_pointer.png',
                                                 ),
+                                                fit: BoxFit.fill,
                                               ),
                                             ),
                                           ),
-                                        ],
-                                        // selected: controller.stream,
-                                        items: List.generate(
-                                            state.data.tryLocks.length, (index) {
-                                          return FortuneItem(
-                                            onHorizontalDragStart:
-                                                (dragStartDetails) {},
-                                            onVerticalDragStart:
-                                                (dragStartDetails) {},
-                                            onHorizontalDragDown:
-                                                (dragStartDetails) {},
-                                            onHorizontalDragUpdate:
-                                                (dragStartDetails) {},
-                                            style: FortuneItemStyle(
-                                                color: getColor()),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(state
-                                                    .data.tryLocks[index].coins
-                                                    .toString()),
-                                                10.wGap,
-                                                Image.asset(
-                                                  AssetsPath.coinIcon,
-                                                )
-                                              ],
-                                            ),
-                                          );
-                                        }),
-                                      ),
+                                        ),
+                                      ],
+                                      // selected: controller.stream,
+                                      items: List.generate(
+                                          state.data.tryLocks.length, (index) {
+                                        return FortuneItem(
+                                          onHorizontalDragStart:
+                                              (dragStartDetails) {},
+                                          onVerticalDragStart:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragDown:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragUpdate:
+                                              (dragStartDetails) {},
+                                          style: FortuneItemStyle(
+                                              color: getColor()),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(state
+                                                  .data.tryLocks[index].coins
+                                                  .toString()),
+                                              10.wGap,
+                                              Image.asset(
+                                                AssetsPath.coinIcon,
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      }),
                                     ),
                                   ),
                                   20.hGap,
@@ -324,8 +322,11 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                                     .tryLocks[randomIndex].coins
                                                     .toString();
                                               });
-                                              // animateRotation(
-                                              //     rotations, const Duration(seconds: 1), 55, 3);
+                                              animateRotation(
+                                                  rotations,
+                                                  const Duration(seconds: 1),
+                                                  55,
+                                                  3);
                                             },
                                             width: 163.w,
                                             label: "Spin Now",
@@ -420,8 +421,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                 return const SizedBox.shrink();
                               }
                               return ClipRRect(
-                                borderRadius:
-                                    BorderRadius.circular(15), // Rounded corners
+                                borderRadius: BorderRadius.circular(
+                                    15), // Rounded corners
                                 child: BackdropFilter(
                                   filter: ImageFilter.blur(
                                       sigmaX: 10, sigmaY: 10), // Blur effect

@@ -101,9 +101,12 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                           currentLevel: state
                                               .allImage[index].sequenceLevel,
                                           allLevels: state.allImage,
+                                          context: context,
                                         ),
                                       )
                                           .whenComplete(() {
+                                        print('object------p--------1');
+
                                         _bloc.add(GetMemoryGameEvent());
                                       });
                                     }
