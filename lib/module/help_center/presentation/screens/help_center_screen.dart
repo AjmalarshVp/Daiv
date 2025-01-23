@@ -36,6 +36,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
       appBar: CustomAppBar(
         title: 'Help Centre',
         titleStyle: style.bold18,
+        leadingWidth: 20,
       ),
       body: Container(
         decoration: const BoxDecoration(

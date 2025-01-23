@@ -115,6 +115,7 @@ class ApiEndPoints {
   static const getSevaByTemple = 'temple/user/order/items-list';
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
+  static const searchBook = 'books/search';
 
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';

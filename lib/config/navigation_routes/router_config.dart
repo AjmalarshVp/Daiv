@@ -216,7 +216,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.splashLanguageScreen,
-      builder: (context, state) => SplashLanguageScreen(),
+      builder: (context, state) => const SplashLanguageScreen(),
     ),
     GoRoute(
       path: Routes.languageSelectionScreen,
@@ -249,7 +249,7 @@ final router = GoRouter(
             astroRepository: AstroRepositoryImpl(
                 NetworkService()), // Pass the required argument
           ),
-          child: AstroLandingScreen(),
+          child: const AstroLandingScreen(),
         );
       },
     ),
@@ -474,7 +474,7 @@ final router = GoRouter(
     ),
     GoRoute(
         path: Routes.communityLandingPage,
-        builder: (context, state) => CommunityScreen()),
+        builder: (context, state) => const CommunityScreen()),
     GoRoute(
         path: Routes.communityDetailsScreen,
         builder: (context, state) => CommunityDetailsScreen(
@@ -492,21 +492,19 @@ final router = GoRouter(
             )),
     GoRoute(
       path: Routes.accountSettingsScreen,
-      builder: (context, state) => AccountSettingsScreen(),
+      builder: (context, state) => const AccountSettingsScreen(),
     ),
     GoRoute(
       path: Routes.notificationSettingsScreen,
-      builder: (context, state) => NotificationSettingsScreen(),
+      builder: (context, state) => const NotificationSettingsScreen(),
     ),
     GoRoute(
       path: Routes.addressSettingsScreen,
-      builder: (context, state) => AddressSettingsScreen(),
+      builder: (context, state) => const AddressSettingsScreen(),
     ),
     GoRoute(
       path: Routes.mudrasReportScreen,
-      builder: (context, state) => MudrasReport(
-        totalCoins: state.extra as int,
-      ),
+      builder: (context, state) => const MudrasReport(),
     ),
 
     GoRoute(
@@ -522,15 +520,15 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.myOrdersScreen,
-      builder: (context, state) => MyOrders(),
+      builder: (context, state) => const MyOrders(),
     ),
     GoRoute(
       path: Routes.followReport,
-      builder: (context, state) => FollowReport(type: 'Followers'),
+      builder: (context, state) => const FollowReport(type: 'Followers'),
     ),
     GoRoute(
       path: Routes.addAddressScreen,
-      builder: (context, state) => AddNewAddressScreen(),
+      builder: (context, state) => const AddNewAddressScreen(),
     ),
     GoRoute(
       path: Routes.notificationAllPage,
@@ -538,7 +536,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.deleteAccLandingScreen,
-      builder: (context, state) => DeleteAccountScreen(),
+      builder: (context, state) => const DeleteAccountScreen(),
     ),
     GoRoute(
       path: Routes.donationCertificateScreen,
@@ -546,7 +544,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
-      builder: (context, state) => SevaSeeMoreScreen(),
+      builder: (context, state) => const SevaSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
@@ -568,7 +566,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.globalSearchScreen,
-      builder: (context, state) => GlobalSearchScreen(),
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
     GoRoute(
       path: Routes.mainCategoriesScreen,

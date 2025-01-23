@@ -34,3 +34,5 @@ final class MusicListState extends SearchState {
 
   MusicListState({required this.music});
 }
+
+final class SearchingState extends SearchState{}

@@ -1,31 +1,43 @@
 class TryLuckModel {
-  List<TryLock> tryLocks;
-  bool played;
-
   TryLuckModel({
     required this.tryLocks,
+    required this.timeLeft,
     required this.played,
   });
 
-  factory TryLuckModel.fromJson(Map<String, dynamic> json) => TryLuckModel(
-        tryLocks: List<TryLock>.from(
-            json["tryLocks"].map((x) => TryLock.fromJson(x))),
-        played: json["played"],
-      );
+  final List<TryLock> tryLocks;
+  final String? timeLeft;
+  final bool? played;
+
+  TryLuckModel copyWith({
+    List<TryLock>? tryLocks,
+    String? timeLeft,
+    bool? played,
+  }) {
+    return TryLuckModel(
+      tryLocks: tryLocks ?? this.tryLocks,
+      timeLeft: timeLeft ?? this.timeLeft,
+      played: played ?? this.played,
+    );
+  }
+
+  factory TryLuckModel.fromJson(Map<String, dynamic> json){
+    return TryLuckModel(
+      tryLocks: json["tryLocks"] == null ? [] : List<TryLock>.from(json["tryLocks"]!.map((x) => TryLock.fromJson(x))),
+      timeLeft: json["timeLeft"],
+      played: json["played"],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
-        "tryLocks": List<dynamic>.from(tryLocks.map((x) => x.toJson())),
-        "played": played,
-      };
+    "tryLocks": tryLocks.map((x) => x?.toJson()).toList(),
+    "timeLeft": timeLeft,
+    "played": played,
+  };
+
 }
 
 class TryLock {
-  int id;
-  int coins;
-  int createdBy;
-  DateTime createdAt;
-  DateTime updatedAt;
-
   TryLock({
     required this.id,
     required this.coins,
@@ -34,19 +46,44 @@ class TryLock {
     required this.updatedAt,
   });
 
-  factory TryLock.fromJson(Map<String, dynamic> json) => TryLock(
-        id: json["id"],
-        coins: json["coins"],
-        createdBy: json["createdBy"],
-        createdAt: DateTime.parse(json["createdAt"]),
-        updatedAt: DateTime.parse(json["updatedAt"]),
-      );
+  final int? id;
+  final num? coins;
+  final num? createdBy;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  TryLock copyWith({
+    int? id,
+    num? coins,
+    num? createdBy,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return TryLock(
+      id: id ?? this.id,
+      coins: coins ?? this.coins,
+      createdBy: createdBy ?? this.createdBy,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  factory TryLock.fromJson(Map<String, dynamic> json){
+    return TryLock(
+      id: json["id"],
+      coins: json["coins"],
+      createdBy: json["createdBy"],
+      createdAt: DateTime.tryParse(json["createdAt"] ?? ""),
+      updatedAt: DateTime.tryParse(json["updatedAt"] ?? ""),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "coins": coins,
-        "createdBy": createdBy,
-        "createdAt": createdAt.toIso8601String(),
-        "updatedAt": updatedAt.toIso8601String(),
-      };
+    "id": id,
+    "coins": coins,
+    "createdBy": createdBy,
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
+  };
+
 }

@@ -35,9 +35,10 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     emit(RemoveFilterState());
   }
 
-  Future<void> getSearch(SearchDataEvent event, emit) async {
+  Future<void> getSearch(
+      SearchDataEvent event, Emitter<SearchState> emit) async {
     videoList?.clear();
-
+    emit(SearchingState());
     try {
       final results = await Future.wait([
         _fetchVideo(event.searchText),
@@ -49,15 +50,9 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       bookList = results[1] as List<BookSearch>?;
       musicList = results[2] as List<SearchMusicModel>?;
 
-      if (videoList != null && videoList!.isNotEmpty) {
-        emit(BookListState(book: bookList! ?? []));
-      }
-      if (bookList != null && bookList!.isNotEmpty) {
-        emit((video: videoList! ?? []));
-      }
-      if (musicList != null && musicList!.isNotEmpty) {
-        emit(MusicListState(music: musicList! ?? []));
-      }
+      emit(VideoListState(video: videoList ?? []));
+      emit(BookListState(book: bookList ?? []));
+      emit(MusicListState(music: musicList ?? []));
     } catch (e) {
       print('An unexpected error occurred: $e');
     }
@@ -76,7 +71,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     try {
       return await searchRepository.getBook(searchText);
     } catch (e) {
-      print('Error fetching videos: $e');
+      print('Error fetching books: $e');
       return null;
     }
   }
@@ -85,7 +80,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     try {
       return await searchRepository.getMusic(searchText);
     } catch (e) {
-      print('Error fetching videos: $e');
+      print('Error fetching songs: $e');
       return null;
     }
   }

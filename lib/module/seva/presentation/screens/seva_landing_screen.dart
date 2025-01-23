@@ -254,10 +254,13 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
-                                    padding:
-                                        EdgeInsets.only(left: 15, right: 10),
+                                    padding: const EdgeInsets.only(
+                                      left: 15,
+                                      right: 10,
+                                    ),
                                     child: CommonSeeMoreListTile(
                                       txt: 'Explore Temples',
+                                      seeMoreText: 'Show More',
                                       isSeeMore: true,
                                       onTap: () {
                                         context.push(
@@ -286,8 +289,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
-                                    padding:
-                                        EdgeInsets.only(left: 15, right: 10),
+                                    padding: const EdgeInsets.only(
+                                        left: 15, right: 10),
                                     child: CommonSeeMoreListTile(
                                       txt: 'God of Your Choice',
                                       isSeeMore: true,

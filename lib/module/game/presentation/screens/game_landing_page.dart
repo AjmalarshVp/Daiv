@@ -92,6 +92,25 @@ class _GameLandingPageState extends State<GameLandingPage> {
     super.initState();
   }
 
+  String getCountdownToNextMidnight() {
+    // Get the current date and time
+    DateTime now = DateTime.now();
+
+    // Calculate the next day's date at 12:00 AM
+    DateTime nextMidnight = DateTime(now.year, now.month, now.day + 1);
+
+    // Calculate the remaining time as a Duration
+    Duration countdown = nextMidnight.difference(now);
+
+    // Extract hours, minutes, and seconds
+    int hours = countdown.inHours;
+    int minutes = countdown.inMinutes % 60;
+    int seconds = countdown.inSeconds % 60;
+
+    // Return the formatted string
+    return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -107,7 +126,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
             child: Container(
               height: 36,
               width: 140,
-              decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
+              decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
               child: Row(
                 children: [
                   const Padding(
@@ -127,7 +146,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
       body: Container(
@@ -214,7 +233,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   padding:
                       EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                   onPressed: () {},
-                  height: 420.h,
+                  height: 450.h,
                   widgets: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -251,90 +270,114 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                 children: [
                                   SizedBox(
                                     height: 250.h,
-                                    child: Container(
-                                      child: FortuneWheel(
-                                        animateFirst: false,
-                                        indicators: [
-                                          FortuneIndicator(
-                                            alignment: Alignment.topCenter,
-                                            child: Container(
-                                              height: 25.h,
-                                              width: 25.w,
-                                              decoration: const BoxDecoration(
-                                                image: DecorationImage(
-                                                  image: AssetImage(
-                                                    'assets/images/game_pointer.png',
-                                                  ),
-                                                  fit: BoxFit.fill,
+                                    child: FortuneWheel(
+                                      animateFirst: false,
+                                      indicators: [
+                                        FortuneIndicator(
+                                          alignment: Alignment.topCenter,
+                                          child: Container(
+                                            height: 25.h,
+                                            width: 25.w,
+                                            decoration: const BoxDecoration(
+                                              image: DecorationImage(
+                                                image: AssetImage(
+                                                  'assets/images/game_pointer.png',
                                                 ),
+                                                fit: BoxFit.fill,
                                               ),
                                             ),
                                           ),
-                                        ],
-                                        // selected: controller.stream,
-                                        items: List.generate(
-                                            state.data.tryLocks.length, (index) {
-                                          return FortuneItem(
-                                            onHorizontalDragStart:
-                                                (dragStartDetails) {},
-                                            onVerticalDragStart:
-                                                (dragStartDetails) {},
-                                            onHorizontalDragDown:
-                                                (dragStartDetails) {},
-                                            onHorizontalDragUpdate:
-                                                (dragStartDetails) {},
-                                            style: FortuneItemStyle(
-                                                color: getColor()),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(state
-                                                    .data.tryLocks[index].coins
-                                                    .toString()),
-                                                10.wGap,
-                                                Image.asset(
-                                                  AssetsPath.coinIcon,
-                                                )
-                                              ],
-                                            ),
-                                          );
-                                        }),
-                                      ),
-                                    ),
-                                  ),
-                                  20.hGap,
-                                  ValueListenableBuilder(
-                                      valueListenable: earnedMudras,
-                                      builder: (context, val, _) {
-                                        return Align(
-                                          alignment: Alignment.bottomCenter,
-                                          child: CommonElevatedButton(
-                                            onPressed: () async {
-                                              controller.add(randomIndex);
-                                              _bloc.add(PostLuckPoints(
-                                                  id: state
-                                                      .data
-                                                      .tryLocks[randomIndex]
-                                                      .id));
-                                              Future.delayed(
-                                                  const Duration(seconds: 5),
-                                                  () {
-                                                earnedMudras.value = state.data
-                                                    .tryLocks[randomIndex].coins
-                                                    .toString();
-                                              });
-                                              // animateRotation(
-                                              //     rotations, const Duration(seconds: 1), 55, 3);
-                                            },
-                                            width: 163.w,
-                                            label: "Spin Now",
-                                            isDisable: val.isEmpty
-                                                ? state.data.played
-                                                : true,
+                                        ),
+                                      ],
+                                      // selected: controller.stream,
+                                      items: List.generate(
+                                          state.data.tryLocks.length,
+                                          (index) {
+                                        return FortuneItem(
+                                          onHorizontalDragStart:
+                                              (dragStartDetails) {},
+                                          onVerticalDragStart:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragDown:
+                                              (dragStartDetails) {},
+                                          onHorizontalDragUpdate:
+                                              (dragStartDetails) {},
+                                          style: FortuneItemStyle(
+                                              color: getColor()),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(state
+                                                  .data.tryLocks[index].coins
+                                                  .toString()),
+                                              10.wGap,
+                                              Image.asset(
+                                                AssetsPath.coinIcon,
+                                              )
+                                            ],
                                           ),
                                         );
                                       }),
+                                    ),
+                                  ),
+                                  20.hGap,
+                                  if (state.data.played ?? false)
+                                    Column(
+                                      children: [
+                                        const Center(
+                                          child: Text(
+                                            'Come back for your next spin in:',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        5.hGap,
+                                        CommonElevatedButton(
+                                          label: getCountdownToNextMidnight(),
+                                          isDisable: true,
+                                          width: 150.w,
+                                        ),
+                                      ],
+                                    )
+                                  else
+                                    ValueListenableBuilder(
+                                        valueListenable: earnedMudras,
+                                        builder: (context, val, _) {
+                                          return Align(
+                                            alignment: Alignment.bottomCenter,
+                                            child: CommonElevatedButton(
+                                              onPressed: () async {
+                                                controller.add(randomIndex);
+                                                _bloc.add(PostLuckPoints(
+                                                    id: state
+                                                            .data
+                                                            .tryLocks[
+                                                                randomIndex]
+                                                            .id ??
+                                                        -1));
+                                                Future.delayed(
+                                                    const Duration(seconds: 5),
+                                                    () {
+                                                  earnedMudras.value = state
+                                                      .data
+                                                      .tryLocks[randomIndex]
+                                                      .coins
+                                                      .toString();
+                                                });
+                                                // animateRotation(
+                                                //     rotations, const Duration(seconds: 1), 55, 3);
+                                              },
+                                              width: 163.w,
+                                              label: "Spin Now",
+                                              isDisable: val.isEmpty
+                                                  ? state.data.played ?? false
+                                                  : true,
+                                            ),
+                                          );
+                                        }),
                                 ],
                               );
                             } else {
@@ -420,8 +463,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                 return const SizedBox.shrink();
                               }
                               return ClipRRect(
-                                borderRadius:
-                                    BorderRadius.circular(15), // Rounded corners
+                                borderRadius: BorderRadius.circular(
+                                    15), // Rounded corners
                                 child: BackdropFilter(
                                   filter: ImageFilter.blur(
                                       sigmaX: 10, sigmaY: 10), // Blur effect
