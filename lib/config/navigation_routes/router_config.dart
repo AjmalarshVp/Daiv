@@ -180,7 +180,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) =>  RegistrationScreen(args: RegistrationScreenArgs(needRegister: true, phoneNumber: 84958948594),),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,

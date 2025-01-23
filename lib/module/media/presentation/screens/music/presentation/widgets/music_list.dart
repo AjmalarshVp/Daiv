@@ -30,10 +30,12 @@ class MusicList extends StatefulWidget {
 class _MusicListState extends State<MusicList> {
   bool _isSharing = false;
   late MusicBloc musicBloc;
+  List<bool>isFav=[];
 
   @override
   void initState() {
     musicBloc = MusicBloc(repository: MusicRepositoryImpl());
+
     super.initState();
   }
 
@@ -97,6 +99,7 @@ class _MusicListState extends State<MusicList> {
                       showOptions(
                         context: context,
                         showAddToQueue: true,
+                        isFav: music.favourite,
                         onAddToQueueTap: () {
                           print('Add to Queue tapped');
                         },
@@ -126,11 +129,17 @@ class _MusicListState extends State<MusicList> {
                       );
                     },
                     child: Container(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CustomSvgIcons(
-                          touchableWidth: 80.w,
-                          touchableHeight: 80.h,
-                          icon: SvgIcons.menuThreeDot),
+                      height: 60,
+                      width: 40,
+
+                      // padding: const EdgeInsets.all(8.0),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: CustomSvgIcons(
+                            touchableWidth: 80.w,
+                            touchableHeight: 80.h,
+                            icon: SvgIcons.menuThreeDot),
+                      ),
                     ),
                   )
                 ],
