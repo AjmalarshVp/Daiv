@@ -100,9 +100,9 @@ class _BookreadState extends State<AboutBookScreen> {
                       .push(
                     Routes.chapterListScreen,
                     extra: ChapterScreenArgs(
-                      bookName: widget.book.bookName ?? '',
-                      bookId: widget.book.bookId.toString(),
-                    ),
+                        bookName: widget.book.bookName ?? '',
+                        bookId: widget.book.bookId.toString(),
+                        continueChapter: widget.book.continueChapter),
                   )
                       .then((_) {
                     if (mounted) {

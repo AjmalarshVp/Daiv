@@ -95,43 +95,46 @@ class _AuthWidgetState extends State<AuthWidget> {
                     ),
                     child: Row(
                       children: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.35,
-                          height: MediaQuery.of(context).size.height * 0.05,
-                          child: CountryCodePicker(
-                            padding: EdgeInsets.only(right: 0.w),
-                            textStyle: theme
-                                .extension<TextStyleThemeExtension>()!
-                                .semiBold16!
-                                .copyWith(
-                                  color: const Color(0xff020101),
-                                ),
-                            onChanged: (code) {
-                              countryCode.value = code.dialCode ?? '+91';
-                            },
-                            flagWidth: 23,
-                            initialSelection: 'In',
-                            hideSearch: true,
-                            showCountryOnly: false,
-                            alignLeft: false,
-                            showDropDownButton: true,
-                            dialogBackgroundColor: Colors.black,
-                            dialogTextStyle: const TextStyle(
-                              color: Colors.white,
-                            ),
-                            closeIcon: const Icon(
-                              Icons.close,
-                              color: Colors.white,
-                            ),
-                            barrierColor: Colors.black.withOpacity(0.20),
-                            boxDecoration: BoxDecoration(boxShadow: const [
-                              BoxShadow(
-                                color: Colors.black,
+                        IgnorePointer(
+                          /// remove IgnorePointer to get the dialog box to select country code
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.35,
+                            height: MediaQuery.of(context).size.height * 0.05,
+                            child: CountryCodePicker(
+                              padding: EdgeInsets.only(right: 0.w),
+                              textStyle: theme
+                                  .extension<TextStyleThemeExtension>()!
+                                  .semiBold16!
+                                  .copyWith(
+                                    color: const Color(0xff020101),
+                                  ),
+                              onChanged: (code) {
+                                countryCode.value = code.dialCode ?? '+91';
+                              },
+                              flagWidth: 23,
+                              initialSelection: 'In',
+                              hideSearch: true,
+                              showCountryOnly: false,
+                              alignLeft: false,
+                              showDropDownButton: true,
+                              dialogBackgroundColor: Colors.black,
+                              dialogTextStyle: const TextStyle(
+                                color: Colors.white,
                               ),
-                            ], borderRadius: BorderRadius.circular(12)),
-                            dialogSize: Size(
-                                (MediaQuery.of(context).size.width * 0.4),
-                                MediaQuery.of(context).size.height * 0.4),
+                              closeIcon: const Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
+                              barrierColor: Colors.black.withOpacity(0.20),
+                              boxDecoration: BoxDecoration(boxShadow: const [
+                                BoxShadow(
+                                  color: Colors.black,
+                                ),
+                              ], borderRadius: BorderRadius.circular(12)),
+                              dialogSize: Size(
+                                  (MediaQuery.of(context).size.width * 0.4),
+                                  MediaQuery.of(context).size.height * 0.4),
+                            ),
                           ),
                         ),
                         Container(

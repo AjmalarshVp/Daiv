@@ -10,6 +10,7 @@ class CardButton extends StatelessWidget {
       required this.onPressed,
       required this.buttonName,
       required this.buttonIcon});
+
   final VoidCallback onPressed;
   final String buttonName;
   final String buttonIcon;
@@ -45,7 +46,7 @@ class CardButton extends StatelessWidget {
           ),
           child: Container(
             height: 136.h,
-            width: 80.w,
+            width: 100.w,
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
