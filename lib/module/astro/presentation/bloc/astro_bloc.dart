@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 import '../../domain/astro_repository_impl.dart';
 import 'astro_event.dart';
@@ -6,6 +7,7 @@ import 'astro_state.dart';
 
 class AstroBloc extends Bloc<AstroEvent, AstroState> {
   final AstroRepositoryImpl astroRepository;
+  List<DateTime> _markedDays = [];
 
   AstroBloc({required this.astroRepository}) : super(AstroLoadingState()) {
     on<FetchAstroPanchangEvent>(_onFetchAstroPanchang);
@@ -51,13 +53,22 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
   Future<void> _onFetchAstroCalendar(
     FetchAstroCalendarEvent event,
     Emitter<AstroState> emit,
+
   ) async {
     emit(AstroLoadingState());
     try {
       final calendar = await astroRepository.fetchAstroCalendar(event.date);
-      // final calendar = await astroRepository.fetchAstroCalendar(event.date ?? '');
-      print('onject---------------1');
-      emit(AstroCalendarLoadedState(calendar: calendar));
+
+      final DateFormat dateFormat = DateFormat('yyyy-MM-dd');
+      final markedDates = calendar.content
+          .map((item) => DateTime.parse(item.date))
+          .map((date) => dateFormat.format(date))
+          .toList();
+
+
+
+
+      emit(AstroCalendarLoadedState(calendar: calendar, markedDates: _markedDays));
     } catch (e) {
       emit(AstroErrorState(message: e.toString()));
     }
