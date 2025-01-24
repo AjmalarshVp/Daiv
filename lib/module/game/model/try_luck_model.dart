@@ -7,34 +7,36 @@ class TryLuckModel {
 
   final List<TryLock> tryLocks;
   final String? timeLeft;
-  final bool? played;
+  final bool played;
 
   TryLuckModel copyWith({
     List<TryLock>? tryLocks,
     String? timeLeft,
-    bool? played,
+    required bool played,
   }) {
     return TryLuckModel(
       tryLocks: tryLocks ?? this.tryLocks,
       timeLeft: timeLeft ?? this.timeLeft,
-      played: played ?? this.played,
+      played: played,
     );
   }
 
-  factory TryLuckModel.fromJson(Map<String, dynamic> json){
+  factory TryLuckModel.fromJson(Map<String, dynamic> json) {
     return TryLuckModel(
-      tryLocks: json["tryLocks"] == null ? [] : List<TryLock>.from(json["tryLocks"]!.map((x) => TryLock.fromJson(x))),
+      tryLocks: json["tryLocks"] == null
+          ? []
+          : List<TryLock>.from(
+              json["tryLocks"]!.map((x) => TryLock.fromJson(x))),
       timeLeft: json["timeLeft"],
       played: json["played"],
     );
   }
 
   Map<String, dynamic> toJson() => {
-    "tryLocks": tryLocks.map((x) => x?.toJson()).toList(),
-    "timeLeft": timeLeft,
-    "played": played,
-  };
-
+        "tryLocks": tryLocks.map((x) => x?.toJson()).toList(),
+        "timeLeft": timeLeft,
+        "played": played,
+      };
 }
 
 class TryLock {
@@ -68,7 +70,7 @@ class TryLock {
     );
   }
 
-  factory TryLock.fromJson(Map<String, dynamic> json){
+  factory TryLock.fromJson(Map<String, dynamic> json) {
     return TryLock(
       id: json["id"],
       coins: json["coins"],
@@ -79,11 +81,10 @@ class TryLock {
   }
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "coins": coins,
-    "createdBy": createdBy,
-    "createdAt": createdAt?.toIso8601String(),
-    "updatedAt": updatedAt?.toIso8601String(),
-  };
-
+        "id": id,
+        "coins": coins,
+        "createdBy": createdBy,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+      };
 }
