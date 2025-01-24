@@ -1,18 +1,17 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../utils/common_widgets/custom_scaffold.dart';
-import '../widgets/chapter_list_widget.dart';
 
 class ChapterListScreen extends StatefulWidget {
   const ChapterListScreen({super.key, required this.args});
@@ -63,7 +62,7 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                     AddToContinueReadingEvent(
                                       bookId: widget.args.bookId,
                                       chapterId: data[idx].chapterId.toString(),
-                                      resumeContent: 'a',
+                                      resumeContent: ' ',
                                     ),
                                   );
                               context.push(
@@ -89,9 +88,32 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
-                                    style: style.bold14,
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
+                                        style: style.bold14,
+                                      ),
+                                      if (data[idx].chapterId ==
+                                          widget.args.continueChapter)
+                                        Container(
+                                          decoration: const BoxDecoration(
+                                              border: Border(
+                                                  bottom: BorderSide(
+                                            color: Color(0xff8C5E26),
+                                            width: 1.2,
+                                          ))),
+                                          child: TextWidget(
+                                            textContent: 'Continue Reading',
+                                            tStyle: style.medium14!.copyWith(
+                                              height: 1.2,
+                                              color: const Color(0xff8C5E26),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                   Text(
                                     data[idx].chapterName ?? '',

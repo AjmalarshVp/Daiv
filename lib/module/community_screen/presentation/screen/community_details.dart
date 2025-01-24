@@ -66,18 +66,14 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
             appBar: PreferredSize(
               preferredSize: const Size.fromHeight(50), // Adjust height here
               child: AppBar(
+                leadingWidth: 20,
                 automaticallyImplyLeading: true,
-                leading: Row(
-                  // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
-                  children: [
-                    IconButton(
-                      onPressed: () => context.pop(),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 15,
-                      ),
-                    ),
-                  ],
+                leading: IconButton(
+                  onPressed: () => context.pop(),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 15,
+                  ),
                 ),
                 title: GestureDetector(
                   onTap: () {

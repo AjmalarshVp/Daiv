@@ -38,6 +38,7 @@ class ApiEndPoints {
   static const getAllAlbum = "album/all/songs";
   static const getdeleteAccReason = "user/profiles/all/delete/reason";
   static const getTarotData = "tarot/get/tarot/data";
+  static const putTarotData = "tarot/update/card/index";
 
   static String addSongToPlayList(int songId, int playListId) {
     return 'song/playlist/toggle/$songId/$playListId';
@@ -115,6 +116,7 @@ class ApiEndPoints {
   static const getSevaByTemple = 'temple/user/order/items-list';
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
+  static const searchBook = 'books/search';
 
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';

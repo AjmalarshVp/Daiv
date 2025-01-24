@@ -9,6 +9,7 @@ class SelectingCard extends StatelessWidget {
       required this.cardDsc,
       required this.cardAssets,
       required this.onPressed});
+
   final String cardDsc;
   final String cardAssets;
   final VoidCallback onPressed;
@@ -42,7 +43,7 @@ class SelectingCard extends StatelessWidget {
                 ),
               ),
             ),
-            180.hGap,
+            170.hGap,
             TextWidget(
               textContent: 'Tap to select',
               tStyle: style.medium14!.copyWith(

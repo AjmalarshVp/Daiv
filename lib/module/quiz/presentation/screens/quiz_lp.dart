@@ -122,36 +122,19 @@ class _QuizLpState extends State<QuizLp> {
                         ),
                       );
                     } else if (state is QuestionsState && state.totalQues > 0) {
-                      return CommonElevatedButton(
-                        width: double.maxFinite,
-                        height: 100,
-                        label: 'Play now !',
-                        onPressed: () {
-                          context.push(Routes.quizScreen);
-                        },
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: CommonElevatedButton(
+                          width: double.maxFinite,
+                          height: 50,
+                          label: 'Play now !',
+                          onPressed: () {
+                            context.push(Routes.quizScreen);
+                          },
+                        ),
                       );
                     }
-                    return Container(
-                      width: MediaQuery.sizeOf(context).width,
-                      color: Colors.white,
-                      padding: EdgeInsets.all(12),
-                      alignment: Alignment.center,
-                      child: Column(
-                        children: [
-                          Text(
-                            'Come back for your next Quiz in:',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                            ),
-                          ),
-                          35.hGap,
-                          CommonElevatedButton(
-                            label: getCountdownToNextMidnight(),
-                          ),
-                        ],
-                      ),
-                    );
+                    return const Center(child: CircularProgressIndicator());
                   },
                 ),
               ),

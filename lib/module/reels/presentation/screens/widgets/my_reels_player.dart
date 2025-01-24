@@ -182,16 +182,23 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                         },
                         child: Column(
                           children: [
-                            if (isLiked) CustomSvgIcons(icon: SvgIcons.heart),
                             if (!isLiked)
+                              const Icon(
+                                Icons.favorite_border,
+                                color: Colors.white,
+                              ),
+                            if (isLiked)
                               const Icon(
                                 Icons.favorite,
                                 color: Colors.red,
                               ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              isLiked ? '0' : '1',
-                              style: TextStyle(color: Colors.white),
+                              '${widget.reelContent.likeCount + (isLiked ? 1 : 0)}',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -294,7 +301,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       shadow: true,
                                                       // isBorderEnable: true,
                                                       label: 'Cancel',
-                                                      bgColor: Color(0xffFFFFFF),
+                                                      bgColor:
+                                                          Color(0xffFFFFFF),
                                                       textColor: Colors.black,
                                                     ),
                                                   ),

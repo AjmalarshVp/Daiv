@@ -18,6 +18,8 @@ class _ExploreListScreenState extends State<ExploreListScreen> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'Community',
+        searchIcon: true,
+        notificationIcon: true,
       ),
       body: ExploreChannelsListwidget(
         data: widget.data,

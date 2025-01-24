@@ -27,8 +27,8 @@ class SearchRepository implements ISearchRepository {
   @override
   Future<List<BookSearch>?> getBook(String text) async {
     final response = await networkService.get(
-      endpoint: ApiEndPoints.searchVideo,
-      queryParameters: {"searchTerm": text, "languageCode": "en_US"},
+      endpoint: ApiEndPoints.searchBook,
+      queryParameters: {"bookNameOrAuthorName": text, "languageCode": "en_US"},
     );
     if (response.error) {
       return [];

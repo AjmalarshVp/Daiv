@@ -1,4 +1,6 @@
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -39,7 +41,10 @@ class LogoutDailogWidget {
               20.hGap,
               CommonElevatedButton(
                 label: 'Log Out',
-                onPressed: () {
+                onPressed: () async {
+                  final SecureStorage prefs = SecureStorage();
+
+                  await prefs.deleteAll();
                   context.pop();
 
                   context.go(Routes.authenticationScreen);
@@ -60,8 +65,7 @@ class LogoutDailogWidget {
                 label: 'Cancel',
                   shadow: true,
                 textColor: Colors.black,
-                labelTStyle: style.bold16?.copyWith(
-                ),
+                labelTStyle: style.bold16?.copyWith(),
               ),
             ],
           ),

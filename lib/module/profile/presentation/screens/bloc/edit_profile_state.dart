@@ -34,7 +34,10 @@ class PhoneVerificationInitialState extends ProfileState {}
 
 class PhoneVerificationLoadingState extends ProfileState {}
 
-class PhoneVerificationSuccessState extends ProfileState {}
+class PhoneVerificationSuccessState extends ProfileState {
+  final String number;
+  PhoneVerificationSuccessState({required this.number});
+}
 
 class PhoneVerificationErrorState extends ProfileState {
   final String message;

@@ -32,6 +32,8 @@ class _SongPlayerState extends State<SongPlayer>
   late ValueNotifier<int> index;
   late AnimationController _controller;
 
+  List<String> songUrls = [];
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +49,6 @@ class _SongPlayerState extends State<SongPlayer>
         widget.songs.index ?? 0); // Ensure default value if index is null
 
     // Wait for asynchronous tasks like playing the song
-    List<String> songUrls = [];
     for (var song in widget.songs.songs) {
       songUrls.add(song.songAudio?.filePath ?? "");
     }
@@ -102,7 +103,7 @@ class _SongPlayerState extends State<SongPlayer>
           const SizedBox(width: 25), // Gap between icons
 
           CustomSvgIcons(
-            icon: widget.songs.songs[index.value].favourite
+            icon: widget.songs.songs[index.value].favourite ?? false
                 ? SvgIcons.favFilledIcon
                 : SvgIcons.heart,
             onTap: () {
@@ -240,12 +241,27 @@ class _SongPlayerState extends State<SongPlayer>
                                     width: 20.w,
                                     icon: SvgIcons.backWardIcon,
                                     onTap: () {
+                                      print('index val ${index.value}');
                                       if (index.value > 0) {
                                         index.value = index.value - 1;
 
                                         _service.prevSong().then((val) {
                                           isPlaying.value = true;
                                         });
+                                      } else {
+                                        _service
+                                            .playAudio(
+                                              AudioArguments(
+                                                songsUrl: songUrls,
+                                                index: index.value,
+                                                onEnd: (int num) {
+                                                  index.value = num;
+                                                },
+                                              ),
+                                            )
+                                            .then(
+                                              (v) => isPlaying.value = true,
+                                            );
                                       }
                                     },
                                   ),
@@ -298,7 +314,20 @@ class _SongPlayerState extends State<SongPlayer>
                                       icon: SvgIcons.forwardIcon,
                                       onTap: index.value + 1 ==
                                               widget.songs.songs.length
-                                          ? () {}
+                                          ? () {
+                                              _service
+                                                  .playAudio(
+                                                    AudioArguments(
+                                                      songsUrl: songUrls,
+                                                      index: index.value,
+                                                      onEnd: (int num) {
+                                                        index.value = num;
+                                                      },
+                                                    ),
+                                                  )
+                                                  .then((v) =>
+                                                      isPlaying.value = true);
+                                            }
                                           : () {
                                               if (index.value <
                                                   widget.songs.songs.length) {

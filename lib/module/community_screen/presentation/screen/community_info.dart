@@ -294,7 +294,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CustomPaint(
+                            /*CustomPaint(
                               painter: GradientBorderPainter(),
                               child: Container(
                                 decoration: const BoxDecoration(
@@ -341,7 +341,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 16),*/
                             // Leave Button
                             Center(
                               child: CommonElevatedButton(

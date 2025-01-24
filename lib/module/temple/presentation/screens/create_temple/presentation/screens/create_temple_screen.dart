@@ -92,7 +92,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   Icons.check_circle_outline_sharp,
                   color: Colors.green,
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 4,
                 ),
                 Text(
@@ -112,7 +112,6 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -138,6 +137,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   }
                 }
                 if (state is DeityUploadState) {
+                  context.pop();
                   if (state.uploaded) {
                     showError(context, 'Error');
                   } else {
@@ -146,6 +146,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       'Uploaded Successfully',
                     ); // Success message
                   }
+                  context.pop();
+                  _nameController.clear();
+                  _bloc.add(GetAllDeity());
                 }
               },
               child: Column(
@@ -450,7 +453,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                           );
                         } else {
                           return Padding(
-                            padding: EdgeInsets.all(10.0),
+                            padding: const EdgeInsets.all(10.0),
                             child: SizedBox(
                               child: Text(_searchController.text.isNotEmpty
                                   ? 'No results found'

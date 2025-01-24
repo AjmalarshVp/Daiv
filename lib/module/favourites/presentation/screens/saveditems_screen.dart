@@ -273,9 +273,8 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
+                color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
+                fontWeight: FontWeight.w700),
           ),
         ),
       ),

@@ -31,7 +31,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   late final ProfileBloc _bloc;
   @override
   void initState() {
@@ -39,8 +38,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _bloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(FetchUserProfileEvent());
   }
-
-
 
   String userName = '';
   String profileImage = '';
@@ -67,44 +64,69 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context, state) {
           return CustomScaffold(
               appBar: CustomAppBar(
-                backGroundColor: Colors.white,
-                leadingWidth: 190.w,
+                title: '',
+                titleWidget: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    if (state is UserProfileFetchedState) {
+                      return Text(
+                        "Hi, ${state.userProfile.fullName ?? ''}",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                          color: Colors.black,
+                        ),
+                      );
+                    }
+                    return Text(
+                      "Hi, ",
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.medium16!
+                          .copyWith(
+                        color: Colors.black,
+                      ),
+                    );
+                  },
+                ),
                 leadingWidget: GestureDetector(
                   onTap: () {
-                    context.push(Routes.profileLandingPage).then((v) {
-                      _bloc.add(FetchUserProfileEvent());
-                    });
+                    context.push(Routes.profileLandingPage);
                   },
-                  child: Row(
-                    children: [
-                      10.wGap,
-                      if (profileImage.isNotEmpty)
-                        CircleAvatar(
-                          radius: 23,
-                          backgroundImage: NetworkImage(profileImage),
-                        )
-                      else
-                        const CircleAvatar(
-                          radius: 23,
-                          backgroundImage: AssetImage(AssetsPath.daivLogo),
-                        ),
-                      10.wGap,
-                      SizedBox(
-                        width: 120.w,
-                        child: Text(
-                          "Hi, ${(UserDetails.instance?.name ?? '')}",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                                  color: Colors.black,
-                                  overflow: TextOverflow.ellipsis),
-                        ),
-                      ),
-                    ],
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      if (state is UserProfileFetchedState) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            10.wGap,
+                            if (state.userProfile.profilePicturePath != null)
+                              CircleAvatar(
+                                radius: 23,
+                                backgroundImage: NetworkImage(
+                                    state.userProfile.profilePicturePath),
+                              )
+                            else
+                              const CircleAvatar(
+                                radius: 23,
+                                backgroundImage: AssetImage(AssetsPath.daivLogo),
+                              ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          10.wGap,
+                          const CircleAvatar(
+                            radius: 23,
+                            backgroundImage: AssetImage(AssetsPath.daivLogo),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
-                title: '',
                 notificationIcon: true,
                 searchIcon: true,
                 cartIcon: true,
@@ -131,10 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               SizedBox(
                                 height: 97.h,
                               ),
-                              GestureDetector(
-                                onTap: () {},
-                                child: const HomeScreenBannerWidget(),
-                              ),
+                              const HomeScreenBannerWidget(),
                               HomeCategoryWidgets(),
                               const SpinnerWidget(),
                               const HomeProductView(),

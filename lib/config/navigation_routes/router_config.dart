@@ -11,8 +11,6 @@ import 'package:daiv/module/authentication/presentation/screens/authentication_s
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
-import 'package:daiv/module/community_screen/data/community_temple_model.dart'
-    as temple;
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
@@ -21,6 +19,8 @@ import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dar
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart'
+    as temple;
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
@@ -134,8 +134,6 @@ import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
-import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
@@ -216,7 +214,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.splashLanguageScreen,
-      builder: (context, state) => SplashLanguageScreen(),
+      builder: (context, state) => const SplashLanguageScreen(),
     ),
     GoRoute(
       path: Routes.languageSelectionScreen,
@@ -249,7 +247,7 @@ final router = GoRouter(
             astroRepository: AstroRepositoryImpl(
                 NetworkService()), // Pass the required argument
           ),
-          child: AstroLandingScreen(),
+          child: const AstroLandingScreen(),
         );
       },
     ),
@@ -474,7 +472,7 @@ final router = GoRouter(
     ),
     GoRoute(
         path: Routes.communityLandingPage,
-        builder: (context, state) => CommunityScreen()),
+        builder: (context, state) => const CommunityScreen()),
     GoRoute(
         path: Routes.communityDetailsScreen,
         builder: (context, state) => CommunityDetailsScreen(
@@ -492,21 +490,19 @@ final router = GoRouter(
             )),
     GoRoute(
       path: Routes.accountSettingsScreen,
-      builder: (context, state) => AccountSettingsScreen(),
+      builder: (context, state) => const AccountSettingsScreen(),
     ),
     GoRoute(
       path: Routes.notificationSettingsScreen,
-      builder: (context, state) => NotificationSettingsScreen(),
+      builder: (context, state) => const NotificationSettingsScreen(),
     ),
     GoRoute(
       path: Routes.addressSettingsScreen,
-      builder: (context, state) => AddressSettingsScreen(),
+      builder: (context, state) => const AddressSettingsScreen(),
     ),
     GoRoute(
       path: Routes.mudrasReportScreen,
-      builder: (context, state) => MudrasReport(
-        totalCoins: state.extra as int,
-      ),
+      builder: (context, state) => const MudrasReport(),
     ),
 
     GoRoute(
@@ -522,23 +518,20 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.myOrdersScreen,
-      builder: (context, state) => MyOrders(),
+      builder: (context, state) => const MyOrders(),
     ),
     GoRoute(
       path: Routes.followReport,
-      builder: (context, state) => FollowReport(type: 'Followers'),
+      builder: (context, state) => const FollowReport(type: 'Followers'),
     ),
     GoRoute(
       path: Routes.addAddressScreen,
-      builder: (context, state) => AddNewAddressScreen(),
+      builder: (context, state) => const AddNewAddressScreen(),
     ),
-    GoRoute(
-      path: Routes.notificationAllPage,
-      builder: (context, state) => NotificationAll(),
-    ),
+
     GoRoute(
       path: Routes.deleteAccLandingScreen,
-      builder: (context, state) => DeleteAccountScreen(),
+      builder: (context, state) => const DeleteAccountScreen(),
     ),
     GoRoute(
       path: Routes.donationCertificateScreen,
@@ -546,7 +539,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
-      builder: (context, state) => SevaSeeMoreScreen(),
+      builder: (context, state) => const SevaSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
@@ -568,7 +561,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.globalSearchScreen,
-      builder: (context, state) => GlobalSearchScreen(),
+      builder: (context, state) => const GlobalSearchScreen(),
     ),
     GoRoute(
       path: Routes.mainCategoriesScreen,

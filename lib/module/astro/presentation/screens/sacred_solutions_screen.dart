@@ -138,7 +138,9 @@ class SolutionWidget extends StatelessWidget {
                   child: Text(
                     'Book now',
                     style: style.regular14?.copyWith(
-                      color: theme.primaryColor,
+                      // color: theme.primaryColor,
+
+                      color: Color(0xffa06329),
                       decoration: TextDecoration.underline,
                       decorationColor: theme.primaryColor,
                     ),

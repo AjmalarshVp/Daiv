@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -32,35 +30,14 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   bool isLoading = false;
   bool isTarotPlayed = false;
   late TarotBloc bloc;
+  DateTime now = DateTime.now();
 
-  late Timer _timer;
-  String _timeLeft = "";
-
-  void _countDownTillTomorrow() {
-    DateTime now = DateTime.now();
-    DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      Duration difference = tomorrow.difference(DateTime.now());
-      if (difference.isNegative) {
-        timer.cancel();
-        setState(() {
-          _timeLeft = "Countdown Complete!";
-        });
-      } else {
-        setState(() {
-          _timeLeft =
-              '${difference.inHours.toString().padLeft(2, '0')}h:${(difference.inMinutes % 60).toString().padLeft(2, '0')}m:${(difference.inSeconds % 60).toString().padLeft(2, '0')}s';
-        });
-      }
-    });
-  }
+  String leftTime = '';
 
   @override
   void initState() {
     super.initState();
     date = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    _countDownTillTomorrow();
 
     bloc = TarotBloc(TarotRepositoryImpl())
       ..add(
@@ -74,7 +51,6 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   @override
   void dispose() {
     super.dispose();
-    _timer.cancel();
   }
 
   @override
@@ -92,7 +68,15 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
           if (state is TarotFetchState) {
             isLoading = false;
             tarotContent = state.tarot.tarotContents ?? '';
-            isTarotPlayed = tarotContent.isEmpty;
+            isTarotPlayed = !state.tarot.firstTimePlayed;
+            leftTime = state.tarot.timeLeft?.replaceAllMapped(
+                  RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
+                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+                ) ??
+                '';
+            selectedCard.value = state.tarot.cardIndex == null
+                ? ''
+                : state.tarot.cardIndex.toString() ?? '';
           }
           if (state is TarotErrorState) {
             isLoading = false;
@@ -228,11 +212,9 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                             ),
                           ),
                           const Spacer(),
-                          _timeLeft.isNotEmpty
-                              ? CommonElevatedButton(
-                                  label: _timeLeft,
-                                )
-                              : const SizedBox(),
+                          CommonElevatedButton(
+                            label: leftTime,
+                          ),
                           10.hGap,
                         ],
                       ),
@@ -252,6 +234,10 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        bloc.add(PostCardEvent(
+            cardIndex: int.parse(index),
+            date: DateFormat('yyyy-MM-dd').format(now),
+            isText: false));
         return Dialog(
           insetPadding: const EdgeInsets.all(0),
           backgroundColor: Colors.transparent,
@@ -301,8 +287,8 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     height: 238,
                     child: TextWidget(
                       textContent: tarotContent,
-                          // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                          // 'Om Shreem Maha Lakshmiyai Namaha."',
+                      // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                      // 'Om Shreem Maha Lakshmiyai Namaha."',
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,
                       ),
