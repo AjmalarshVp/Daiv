@@ -48,7 +48,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 TextWidget(
                   textContent: 'Please select a reason',
@@ -191,6 +191,9 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       context: context,
       isScrollControlled: false,
       builder: (context) {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pop(context);
+        });
         return CustomBottomSheetContent(
           height: 140.h,
           outerPadding: EdgeInsets.zero,

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
@@ -10,6 +12,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
+
 
 class AddNewAddressScreen extends StatefulWidget {
   const AddNewAddressScreen({super.key});
@@ -26,6 +30,47 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
   final _localityStreetAreaController = TextEditingController();
   final _nameController = TextEditingController();
   final _numberController = TextEditingController();
+  bool _isSwitchOn = false;
+  final ValueNotifier<String> selectDate = ValueNotifier<String>('');
+  final _formKey = GlobalKey<FormState>();
+
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _cityController.dispose();
+    _stateController.dispose();
+
+    _flatNoBuildingNoController.dispose();
+    _localityStreetAreaController.dispose();
+    _numberController.dispose();
+    super.dispose();
+  }
+
+  Future<void> getCurrentLocation() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
+      LocationPermission ask = await Geolocator.requestPermission();
+
+      if (ask == LocationPermission.whileInUse || ask == LocationPermission.always) {
+        Position currentPosition = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.best,
+        );
+        log("Latitude=${currentPosition.latitude}");
+        log("Longitude=${currentPosition.longitude}");
+      } else {
+        log("Location permission denied");
+      }
+    } else {
+      Position currentPosition = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.best,
+      );
+      log("Latitude=${currentPosition.latitude}");
+      log("Longitude=${currentPosition.longitude}");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,29 +96,35 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(13),
-                        border: Border.all(
-                          color: theme.disabledColor,
+                    GestureDetector(
+                      onTap: () {
+                        getCurrentLocation();
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
+                        ),
+                        padding: EdgeInsets.all(8),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.my_location,
+                              color: theme.primaryColor,
+                            ),
+                            5.wGap,
+                            Text(
+                              'Use my current location',
+                              style: style.bold14,
+                            ),
+                          ],
                         ),
                       ),
-                      padding: EdgeInsets.all(8),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.my_location,
-                            color: theme.primaryColor,
-                          ),
-                          5.wGap,
-                          Text(
-                            'Use my current location',
-                            style: style.bold14,
-                          ),
-                        ],
-                      ),
                     ),
+
                     20.hGap,
                     Text(
                       'Pincode*',
@@ -158,7 +209,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Expanded(
                           child: CustomTextFormField(
                             textEditingController:
-                                _localityStreetAreaController,
+                            _localityStreetAreaController,
                           ),
                         ),
                       ],
@@ -170,13 +221,17 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Text('Use as default address'),
                         Align(
                           alignment: Alignment.center,
-                          child: CupertinoSwitch(
+                          child:CupertinoSwitch(
                             thumbColor: Colors.white,
                             focusColor: theme.primaryColor,
-                            value: false,
+                            value: _isSwitchOn, // Use the state variable
                             activeColor: theme.primaryColor,
                             trackColor: const Color(0xFFFFEAAE),
-                            onChanged: (v) {},
+                            onChanged: (bool value) {
+                              setState(() {
+                                _isSwitchOn = value; // Update the state when toggled
+                              });
+                            },
                           ),
                         ),
                       ],
@@ -294,8 +349,35 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                       ),
                     ),
                     10.hGap,
-                    CommonElevatedButton(label: 'Save Address', shadow: false),
                     10.hGap,
+
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: ValueListenableBuilder(
+                        valueListenable: _numberController,
+                        builder: (context, val, _) {
+                          return CommonElevatedButton(
+                            onPressed: () async {
+                              if (val == '') {
+                                selectDate.value = 'null';
+                              } else {
+                                if (_formKey.currentState!.validate()) {
+
+                                }
+                              }
+                            },
+                            label: 'Save Address',
+                            isDisable: (
+                                _pinCodeController.text.isEmpty ||
+                                    _localityStreetAreaController.text.isEmpty ||
+                                    _stateController.text.isEmpty ||
+                                    _numberController.text.isEmpty ||
+                                    _nameController.text.isEmpty
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   ],
                 ),
               ),

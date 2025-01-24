@@ -106,12 +106,12 @@ class ReporAnIssuesList extends StatelessWidget {
         ),
       ),
       leading: Transform.scale(
-        scale: 1.5,
+        scale: 1.0,
         child: Radio<int>(
           value: value,
           groupValue: groupValue,
           onChanged: onChanged,
-          activeColor: const Color(0xffEC9F4F),
+          activeColor: const Color(0xffCD9738),
         ),
       ),
       visualDensity: VisualDensity.compact,

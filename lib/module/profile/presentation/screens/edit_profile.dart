@@ -74,7 +74,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> _pickImage() async {
     final XFile? pickedFile =
-        await _picker.pickImage(source: ImageSource.gallery);
+    await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       // _cropImage(pickedFile.path);
@@ -135,7 +135,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     final TextFieldValidators textFieldValidators =
-        TextFieldValidators(context: context);
+    TextFieldValidators(context: context);
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
@@ -210,7 +210,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   child: ProfileImageWidget(
                                     profilepic: userImage ?? _profilePicture,
                                     gender: _genderController.text,
+
                                   ),
+
                                 ),
                                 Positioned(
                                   bottom: -20,
@@ -279,14 +281,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   SizedBox(
-                                    width: size.width * 0.30,
+                                    width: size.width * 0.35,
                                     child: CountryCodePicker(
                                       padding: EdgeInsets.only(right: 0.w),
                                       textStyle: theme
                                           .extension<TextStyleThemeExtension>()!
                                           .bold16,
                                       onChanged: (code) {
-                                        countryCode.value = code.dialCode ?? '';
+                                        // countryCode.value = code.code ?? '+91';
                                       },
                                       flagWidth: 30,
                                       initialSelection: 'IN',
@@ -302,18 +304,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         Icons.close,
                                         color: Colors.white,
                                       ),
-                                      barrierColor:
-                                          Colors.black.withOpacity(0.20),
-                                      boxDecoration: BoxDecoration(
-                                        boxShadow: const [
-                                          BoxShadow(color: Colors.black)
-                                        ],
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
+                                      barrierColor: Colors.black.withOpacity(0.20),
+                                      boxDecoration: BoxDecoration(boxShadow: const [
+                                        BoxShadow(
+                                          color: Colors.black,
+                                        ),
+                                      ], borderRadius: BorderRadius.circular(12)),
                                       dialogSize: Size(
-                                        MediaQuery.of(context).size.width * 0.4,
-                                        MediaQuery.of(context).size.height * 0.4,
-                                      ),
+                                          (MediaQuery.of(context).size.width * 0.4),
+                                          MediaQuery.of(context).size.height * 0.4),
                                     ),
                                   ),
                                   // Vertical Divider
@@ -327,13 +326,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     width: 170.w,
                                     child: TextField(
                                       onChanged: (number) {
-                                        // Validate phone number
-                                        if (number.length == 10) {
-                                          effect.value = 1; // Valid number
-                                        } else {
-                                          effect.value =
-                                              0; // Invalid or incomplete number
-                                        }
+                                        if (number != _phoneController.text || number.length == 10) {
+                                            effect.value = 1;
+                                            print("Phone number matches the API value. Effect value set to 0.");
+                                          } else {
+                                            effect.value = 0;
+                                            print("Valid phone number entered but does not match the API value. Effect value set to 1.");
+                                          }
                                       },
                                       decoration: const InputDecoration(
                                         filled: true,
@@ -369,11 +368,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             ),
                                           );
                                         } else if (state
-                                            is PhOtpSentSuccessState) {
+                                        is PhOtpSentSuccessState) {
                                           // OTP sent successfully, close the loading dialog
-                    
+
                                           Navigator.of(context,
-                                                  rootNavigator: true)
+                                              rootNavigator: true)
                                               .pop(); // Close the loading dialog
                                           _showOtpDialog(
                                               context,
@@ -383,7 +382,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           print("OTP sent successfully.");
                                         } else if (state is PhOtpSentErrorState) {
                                           Navigator.of(context,
-                                                  rootNavigator: true)
+                                              rootNavigator: true)
                                               .pop(); // Close the loading dialog
                                           _showOtpDialog(
                                               context,
@@ -407,7 +406,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                               _phoneController.text;
                                           print(
                                               "Phone number on tap: $phoneNumber");
-                    
+
                                           // Dispatching the event to send OTP
                                           BlocProvider.of<ProfileBloc>(context)
                                               .add(
@@ -421,19 +420,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           textContent: "Send OTP",
                                           tStyle: themeData
                                               .extension<
-                                                  TextStyleThemeExtension>()!
+                                              TextStyleThemeExtension>()!
                                               .semiBold12!
                                               .copyWith(
-                                                color: const Color(0xff8C5E26),
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationColor:
-                                                    const Color(0xff8C5E26),
-                                              ),
+                                            color: const Color(0xff8C5E26),
+                                            decoration:
+                                            TextDecoration.underline,
+                                            decorationColor:
+                                            const Color(0xff8C5E26),
+                                          ),
                                         ),
                                       ),
                                     ),
-                    
+
+
                                   // BlocListener<ProfileBloc, ProfileState>(
                                   //   listener: (context, state) {
                                   //     String phoneNumber = _phoneController.text;
@@ -531,9 +531,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     .extension<TextStyleThemeExtension>()!
                                     .semiBold12!
                                     .copyWith(
-                                        color: const Color(0xff8C5E26),
-                                        decoration: TextDecoration.underline,
-                                        decorationColor: const Color(0xff8C5E26)),
+                                    color: const Color(0xff8C5E26),
+                                    decoration: TextDecoration.underline,
+                                    decorationColor: const Color(0xff8C5E26)),
                               ),
                             ),
                           ],
@@ -568,7 +568,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       onChanged: (email) {
                                         // Validate email
                                         if (textFieldValidators
-                                                .validateEmail(email) ==
+                                            .validateEmail(email) ==
                                             null) {
                                           effect1.value = 1; // Valid email
                                         } else {
@@ -604,7 +604,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           return GestureDetector(
                                             onTap: () {
                                               BlocProvider.of<ProfileBloc>(
-                                                      context)
+                                                  context)
                                                   .add(
                                                 VerifyEmailEvent(),
                                               );
@@ -616,16 +616,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                 textContent: 'Verify',
                                                 tStyle: themeData
                                                     .extension<
-                                                        TextStyleThemeExtension>()!
+                                                    TextStyleThemeExtension>()!
                                                     .semiBold12!
                                                     .copyWith(
-                                                        color: const Color(
-                                                            0xff8C5E26),
-                                                        decoration: TextDecoration
-                                                            .underline,
-                                                        decorationColor:
-                                                            const Color(
-                                                                0xff8C5E26)),
+                                                    color: const Color(
+                                                        0xff8C5E26),
+                                                    decoration: TextDecoration
+                                                        .underline,
+                                                    decorationColor:
+                                                    const Color(
+                                                        0xff8C5E26)),
                                               ),
                                             ),
                                           );
@@ -645,9 +645,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
           ),
-
+          floatingActionButtonLocation:
+          FloatingActionButtonLocation.centerFloat,
           floatingActionButton: Padding(
-            padding: const EdgeInsets.all(5),
+            padding: const EdgeInsets.all(8),
             child: ValueListenableBuilder(
               valueListenable: _bioController,
               builder: (context, val, _) {
