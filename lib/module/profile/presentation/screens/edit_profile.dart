@@ -441,24 +441,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             }
                                           },
                                           child: GestureDetector(
-                                            onTap: () {
-                                              // Directly dispatch the SendOtpEvent to the Bloc
-                                              String phoneNumber =
-                                                  _phoneController.text;
-                                              print(
-                                                  "Phone number on tap: $phoneNumber");
+                                            onTap: isChange
+                                                ? () {}
+                                                : () {
+                                                    // Directly dispatch the SendOtpEvent to the Bloc
+                                                    String phoneNumber =
+                                                        _phoneController.text;
+                                                    print(
+                                                        "Phone number on tap: $phoneNumber");
 
-                                              // Dispatching the event to send OTP
-                                              BlocProvider.of<ProfileBloc>(
-                                                      context)
-                                                  .add(
-                                                SendOtpEvent(
-                                                  countryCode:
-                                                      countryCode.value,
-                                                  phoneNumber: phoneNumber,
-                                                ),
-                                              );
-                                            },
+                                                    // Dispatching the event to send OTP
+                                                    BlocProvider.of<
+                                                                ProfileBloc>(
+                                                            context)
+                                                        .add(
+                                                      SendOtpEvent(
+                                                        countryCode:
+                                                            countryCode.value,
+                                                        phoneNumber:
+                                                            phoneNumber,
+                                                      ),
+                                                    );
+                                                  },
                                             child: isChange
                                                 ? SizedBox()
                                                 : TextWidget(
