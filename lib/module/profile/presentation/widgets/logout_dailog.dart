@@ -53,6 +53,7 @@ class LogoutDailogWidget {
                   color: Colors.white,
                 ),
               ),
+
               20.hGap,
               CommonElevatedButton(
                 bgColor: Colors.white,
@@ -62,6 +63,7 @@ class LogoutDailogWidget {
                   HamburgerMenu.show(context);
                 },
                 label: 'Cancel',
+                  shadow: true,
                 textColor: Colors.black,
                 labelTStyle: style.bold16?.copyWith(),
               ),

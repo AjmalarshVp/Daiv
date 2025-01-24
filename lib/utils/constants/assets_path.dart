@@ -191,6 +191,9 @@ class AssetsPath {
   static const image_1 = "assets/png/imge_1.png";
   static const music_image = "assets/png/music_image.png";
 
+  static const female_icon = "assets/png/female_icon.png";
+  static const male_icon = "assets/png/male_icon.png";
+  static const other_icon = "assets/png/other_icon.png";
 
 
 

@@ -23,22 +23,22 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     {
       "image": AssetsPath.onBoardingImage,
       "headtext":"Explore Temple Seva",
-      "title": '"Experience the power of archana and\n pooja, done in your name."',
+      "title": '"Experience the power of archana and pooja, done in your name."',
     },
     {
       "image": AssetsPath.onBoardingImage2,
       "headtext":"Find Purohit with Ease",
-      "title": '"Share your details, and we’ll arrange a\n Purohit for spiritual experience."',
+      "title": '"Share your details, and we’ll arrange a Purohit for spiritual experience."',
     },
     {
       "image": AssetsPath.onBoardingImage3,
       "headtext":"Create your Daiv Mandir",
-      "title": '"Craft a space of devotion that reflects\n your unique spiritual journey."',
+      "title": '"Craft a space of devotion that reflects your unique spiritual journey."',
     },
     {
       "image": AssetsPath.onBoardingImage4,
       "headtext":"Get your Puja Samagri",
-      "title": '"Find everything you need for pooja,\n from samagri to sacred decor."',
+      "title": '"Find everything you need for pooja, from samagri to sacred decor."',
     },
   ];
 
@@ -149,26 +149,30 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                       children: [
                         Text(
                           onboardingData[_currentIndex]["headtext"]!,
-                          style: style.bold22?.copyWith(color: Color(0xFFF2CF66),),
+                          style: style.bold18?.copyWith(color: Color(0xFFF2CF66),),
                         ),
                          10.hGap,
-                        Text(
-                          onboardingData[_currentIndex]["title"]!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            shadows: [
-                              Shadow(
-                                offset: Offset(0, 1),
-                                blurRadius: 6.0,
-                                color: Colors.black45,
-                              ),
-                            ],
+                        SizedBox(
+                          width:343.w,
+                          height: 70.h,
+                          child: Text(
+                            onboardingData[_currentIndex]["title"]!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  offset: Offset(0, 1),
+                                  blurRadius: 6.0,
+                                  color: Colors.black45,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        60.hGap,
+                        40.hGap,
                         if (_currentIndex != onboardingData.length - 1)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -265,7 +269,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 backgroundColor: Colors.transparent,
                                 shadowColor: Colors.transparent,
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 90, vertical: 17),
+                                    horizontal: 70, vertical: 17),
                               ),
                               child: const Text(
                                 'Get Started',

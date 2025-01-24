@@ -144,9 +144,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final size = MediaQuery.sizeOf(context);
 
     return BlocProvider(
-      create: (context) => profileBloc,
-      child: BlocConsumer<ProfileBloc, ProfileState>(
-        listener: (context, state) {
+        create: (context) => profileBloc,
+        child:
+            BlocConsumer<ProfileBloc, ProfileState>(listener: (context, state) {
           if (state is PhOtpSentSuccessState) {
             setState(() {
               _isOtpSent = true;
@@ -181,8 +181,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               const SnackBar(content: Text('OTP Verified!')),
             );
           }
-        },
-        builder: (context, state) {
+        }, builder: (context, state) {
           if (state is UserProfileLoadingState) {
             return const Center(child: CircularProgressIndicator());
           }
@@ -442,24 +441,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             }
                                           },
                                           child: GestureDetector(
-                                            onTap: () {
-                                              // Directly dispatch the SendOtpEvent to the Bloc
-                                              String phoneNumber =
-                                                  _phoneController.text;
-                                              print(
-                                                  "Phone number on tap: $phoneNumber");
+                                            onTap: isChange
+                                                ? () {}
+                                                : () {
+                                                    // Directly dispatch the SendOtpEvent to the Bloc
+                                                    String phoneNumber =
+                                                        _phoneController.text;
+                                                    print(
+                                                        "Phone number on tap: $phoneNumber");
 
-                                              // Dispatching the event to send OTP
-                                              BlocProvider.of<ProfileBloc>(
-                                                      context)
-                                                  .add(
-                                                SendOtpEvent(
-                                                  countryCode:
-                                                      countryCode.value,
-                                                  phoneNumber: phoneNumber,
-                                                ),
-                                              );
-                                            },
+                                                    // Dispatching the event to send OTP
+                                                    BlocProvider.of<
+                                                                ProfileBloc>(
+                                                            context)
+                                                        .add(
+                                                      SendOtpEvent(
+                                                        countryCode:
+                                                            countryCode.value,
+                                                        phoneNumber:
+                                                            phoneNumber,
+                                                      ),
+                                                    );
+                                                  },
                                             child: isChange
                                                 ? SizedBox()
                                                 : TextWidget(
@@ -765,9 +768,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
           );
-        },
-      ),
-    );
+        }));
   }
 
   @override

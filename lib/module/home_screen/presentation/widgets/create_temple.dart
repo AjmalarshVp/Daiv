@@ -70,7 +70,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                             "Never miss your pooja again!",
                             style: theme
                                 .extension<TextStyleThemeExtension>()
-                                ?.bold16!
+                                ?.bold18!
                                 .copyWith(color: const Color(0xff904D1E)),
                           ),
                           const SizedBox(
@@ -78,8 +78,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                           ),
                           Text(
                             state.gods.isNotEmpty
-                                ? 'View your temple with your daiva established.'
-                                : "Create your temple with your daiva established.",
+                                ? "View your temple with your daiva established."
+                                : 'Create your  temple with your daiva established.',
                             style: theme
                                 .extension<TextStyleThemeExtension>()
                                 ?.regular13!
