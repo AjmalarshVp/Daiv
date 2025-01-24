@@ -31,7 +31,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
   DateTime today = DateTime.now();
-  List<DateTime> _markedDays = [];
   String selectCalenderDate = '';
 
   @override
@@ -98,34 +97,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
 
                       _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
                     },
-                    // calendarStyle: CalendarStyle(
-                    //   defaultTextStyle:
-                    //       const TextStyle(color: Colors.black, fontSize: 16),
-                    //   weekendTextStyle:
-                    //       const TextStyle(color: Colors.black, fontSize: 16),
-                    //   todayDecoration: const BoxDecoration(
-                    //     shape: BoxShape.circle,
-                    //     // color: Colors.transparent,
-                    //     image: DecorationImage(
-                    //       fit: BoxFit.contain,
-                    //       image: AssetImage(AssetsPath.currentDate),
-                    //
-                    //       //abbu
-                    //     ),
-                    //   ),
-                    //   selectedDecoration: BoxDecoration(
-                    //     color: Colors.brown.shade100,
-                    //     shape: BoxShape.circle,
-                    //
-                    //   ),
-                    //   markersAlignment: Alignment.bottomCenter,
-                    //   markerDecoration: const BoxDecoration(
-                    //     color: Colors.red,
-                    //     shape: BoxShape.circle,
-                    //   ),
-                    // ),
-
-                    calendarStyle: CalendarStyle(
+                                       calendarStyle: CalendarStyle(
                       defaultTextStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
@@ -414,34 +386,29 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 if (state is AstroCalendarLoadedState) {
                   final contentList = state.calendar.content;
 
-                  // Get the current date
                   DateTime currentDate = DateTime.now();
-                  print("Current Date: $currentDate"); // Debugging line
+                  // print("Current Date: $currentDate"); // Debugging line
 
-                  // Filter out future dates
                   final upcomingEvents = contentList.where((event) {
                     DateTime eventDate = DateTime.parse(event.date)
                         .toLocal(); // Convert to local time
                     bool isUpcoming = eventDate.isAfter(currentDate) ||
                         eventDate.isAtSameMomentAs(currentDate);
-                    print(
-                        "Event: ${event.eventName}, Event Date: $eventDate, isUpcoming: $isUpcoming"); // Debugging line
+                    // print(
+                    //     "Event: ${event.eventName}, Event Date: $eventDate, isUpcoming: $isUpcoming");
                     return isUpcoming;
                   }).toList();
 
-                  // If _selectedDay is not null, add it to the event list (if not already present)
                   if (_selectedDay != null) {
-                    print("Selected Date: $_selectedDay"); // Debugging line
+                    // print("Selected Date: $_selectedDay");
 
-                    // Normalize both _selectedDay and event date to date only (no time)
                     DateTime selectedDayWithoutTime = DateTime(
                         _selectedDay!.year,
                         _selectedDay!.month,
                         _selectedDay!.day);
-                    print(
-                        "Normalized Selected Date: $selectedDayWithoutTime"); // Debugging line
+                    // print(
+                    //     "Normalized Selected Date: $selectedDayWithoutTime");
 
-                    // Filter events matching the selected date (even if it's in the past)
                     final selectedDayEvents = contentList.where((event) {
                       DateTime eventDate = DateTime.parse(event.date)
                           .toLocal(); // Convert to local time
@@ -451,12 +418,11 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                           eventDate.day); // Remove time portion
                       bool isSelectedDay = eventDateWithoutTime
                           .isAtSameMomentAs(selectedDayWithoutTime);
-                      print(
-                          "Event: ${event.eventName}, Event Date: $eventDateWithoutTime, isSelectedDay: $isSelectedDay"); // Debugging line
+                      // print(
+                      //     "Event: ${event.eventName}, Event Date: $eventDateWithoutTime, isSelectedDay: $isSelectedDay");
                       return isSelectedDay;
                     }).toList();
 
-                    // Add the selected day events to the upcoming events list only if not already present
                     for (var event in selectedDayEvents) {
                       if (!upcomingEvents.any((e) => e.date == event.date)) {
                         upcomingEvents.add(event);
@@ -464,8 +430,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                     }
                   }
 
-                  print(
-                      "Filtered Upcoming Events Count: ${upcomingEvents.length}"); // Debugging line
+
 
                   return SizedBox(
                     height: 500.0, // Set a fixed height for the content
@@ -482,7 +447,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Date section (Day and Month)
                                     Container(
                                       width: 50,
                                       height: 80,
@@ -560,16 +524,14 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                               );
                             },
                           )
-                        : Center(
-                            child: Text(
-                              "No events for this date",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ),
+                        : Text(
+                      "No events for this date",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey,
+                      ),
+                    ),
                   );
                 } else {
                   return const Center(child: SizedBox());
@@ -578,129 +540,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             ),
           )
 
-          // BlocProvider(
-          //   create: (context) => _astroBloc,
-          //   child: BlocBuilder<AstroBloc, AstroState>(
-          //     builder: (context, state) {
-          //       if (state is AstroCalendarLoadedState) {
-          //         final contentList = state.calendar.content;
-          //
-          //         print("Received content: ${contentList.length} events");
-          //
-          //         return SizedBox(
-          //             height: 500.0, // Set a fixed height for the content
-          //             child: contentList.isNotEmpty
-          //                 ? ListView.builder(
-          //               itemCount: contentList.length,
-          //               itemBuilder: (context, index) {
-          //                 final event = contentList[index];
-          //                 DateTime date = DateTime.parse(event.date);
-          //
-          //                 return SizedBox(
-          //                   width: double.infinity,
-          //                   child: Row(
-          //                     crossAxisAlignment:
-          //                     CrossAxisAlignment.start,
-          //                     children: [
-          //                       // Date section (Day and Month)
-          //                       Container(
-          //                         width: 50,
-          //                         height: 80,
-          //                         decoration: BoxDecoration(
-          //                           borderRadius:
-          //                           BorderRadius.circular(10),
-          //                           color: Colors.white,
-          //                         ),
-          //                         alignment: Alignment.center,
-          //                         child: Column(
-          //                           mainAxisAlignment:
-          //                           MainAxisAlignment.center,
-          //                           crossAxisAlignment:
-          //                           CrossAxisAlignment.center,
-          //                           children: [
-          //                             Text(
-          //                               DateFormat('d').format(date),
-          //                               style: TextStyle(
-          //                                 fontWeight: FontWeight.bold,
-          //                                 fontSize: 20,
-          //                               ),
-          //                             ),
-          //                             SizedBox(
-          //                                 height:
-          //                                 10),
-          //                             Text(
-          //                               DateFormat('MMM').format(date),
-          //                               style: TextStyle(
-          //                                 fontWeight: FontWeight.bold,
-          //                                 fontSize: 20,
-          //                               ),
-          //                             ),
-          //                           ],
-          //                         ),
-          //                       ),
-          //                       SizedBox(width: 5),
-          //                       // Event details section
-          //                       Expanded(
-          //                         child: Container(
-          //                           height: 100,
-          //                           decoration: BoxDecoration(
-          //                             borderRadius:
-          //                             BorderRadius.circular(14),
-          //                             color: Colors.white,
-          //                           ),
-          //                           padding: const EdgeInsets.all(10),
-          //                           child: Column(
-          //                             crossAxisAlignment:
-          //                             CrossAxisAlignment.start,
-          //                             children: [
-          //                               // Event Name
-          //                               Text(
-          //                                 event.eventName ??
-          //                                     "No event name",
-          //                                 style: TextStyle(
-          //                                   fontWeight: FontWeight.bold,
-          //                                   fontSize: 16,
-          //                                 ),
-          //                               ),
-          //                               SizedBox(
-          //                                   height: 10), // Add spacing
-          //
-          //                               // Event Description
-          //                               Text(
-          //                                 event.description ??
-          //                                     "No description available",
-          //                                 style: TextStyle(fontSize: 12),
-          //                                 maxLines: 2,
-          //                                 overflow: TextOverflow
-          //                                     .ellipsis, // Limit text overflow
-          //                               ),
-          //                               SizedBox(height: 10),
-          //                             ],
-          //                           ),
-          //                         ),
-          //                       ),
-          //                     ],
-          //                   ),
-          //                 );
-          //               },
-          //             )
-          //                 : Center(
-          //               child: Text(
-          //                 "No events for this specific date",
-          //                 style: TextStyle(
-          //                   fontSize: 16,
-          //                   fontWeight: FontWeight.bold,
-          //                   color: Colors.grey,
-          //                 ),
-          //               ),
-          //             ),
-          //           );
-          //       } else {
-          //         return const Center(child: SizedBox());
-          //       }
-          //     },
-          //   ),
-          // ),
+
         ],
       ),
     );

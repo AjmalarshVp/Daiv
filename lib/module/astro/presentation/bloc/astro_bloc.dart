@@ -59,14 +59,12 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
     try {
       final calendar = await astroRepository.fetchAstroCalendar(event.date);
 
-      final DateFormat dateFormat = DateFormat('yyyy-MM-dd'); // Format to the desired pattern
+      final DateFormat dateFormat = DateFormat('yyyy-MM-dd');
       final markedDates = calendar.content
-          .map((item) => DateTime.parse(item.date)) // Parse the date string
-          .map((date) => dateFormat.format(date)) // Format to 'yyyy-MM-dd' string
+          .map((item) => DateTime.parse(item.date))
+          .map((date) => dateFormat.format(date))
           .toList();
 
-      // Print the formatted dates
-      print('Extracted marked dates: $markedDates');
 
 
 
