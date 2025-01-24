@@ -34,12 +34,10 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
             break;
         }
         if (path.isNotEmpty) {
-          if (!isClosed) {
-            emit(RouteByDeepLinkState(
-              path: path,
-              extra: query,
-            ));
-          }
+          emit(RouteByDeepLinkState(
+            path: path,
+            extra: query,
+          ));
         }
       }
     }
