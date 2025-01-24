@@ -1,6 +1,5 @@
-// import 'package:daiv/module/favourites/presentation/widgets/gradientborder_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
@@ -32,15 +31,18 @@ class NotificationItem {
     required this.category,
     required this.state,
     this.showTopRightIcon = false,
-    this.iconText,  });
+    this.iconText,
+  });
 }
 
 class NotificationAll extends StatefulWidget {
+  const NotificationAll({super.key});
+
   @override
-  _NotificationAllState createState() => _NotificationAllState();
+  NotificationAllState createState() => NotificationAllState();
 }
 
-class _NotificationAllState extends State<NotificationAll> {
+class NotificationAllState extends State<NotificationAll> {
   String selectedType = 'All';
 
   final List<NotificationItem> notifications = [
@@ -50,12 +52,11 @@ class _NotificationAllState extends State<NotificationAll> {
       timestamp: "9:45 AM  |  16 Oct 2024",
       buttonText: " ",
       description:
-      "Glad to have you! 🪔 Dive into devotion with Seva booking, Prasad delivery, Donations, and more!",
+          "Glad to have you! 🪔 Dive into devotion with Seva booking, Prasad delivery, Donations, and more!",
       imagePath: '',
       onPressed: () {},
       state: '',
     ),
-
     NotificationItem(
       title: "Donation Payment Confirmation",
       category: "All",
@@ -66,14 +67,12 @@ class _NotificationAllState extends State<NotificationAll> {
       imagePath: '',
       onPressed: () {},
       state: 'New',
-
     ),
     NotificationItem(
       title: "New Like!",
       category: "General",
       timestamp: "9:45 AM  |  22 Oct 2024",
-      description:
-          "Your clip is touching hearts! It has received xyz likes!",
+      description: "Your clip is touching hearts! It has received xyz likes!",
       buttonText: "See the clip",
       imagePath: "",
       onPressed: () {},
@@ -84,9 +83,11 @@ class _NotificationAllState extends State<NotificationAll> {
       category: "All",
       timestamp: "9:45 AM  |  1 Oct 2024",
       buttonText: "View Details",
-      description: "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is successfully placed and scheduled on 7th October, 05:00 AM",
+      description:
+          "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is successfully placed and scheduled on 7th October, 05:00 AM",
       imagePath: "",
-      onPressed: () {}, state: 'New',
+      onPressed: () {},
+      state: 'New',
       showTopRightIcon: true,
       iconText: "Online",
     ),
@@ -98,7 +99,8 @@ class _NotificationAllState extends State<NotificationAll> {
           "Less than 60 minutes left to play ‘Bhagya Chakra’ 🎡 and unlock divine blessings today.",
       buttonText: "Spin Now",
       imagePath: "",
-      onPressed: () {}, state: 'New',
+      onPressed: () {},
+      state: 'New',
     ),
     NotificationItem(
       title: "Pujari Out for Puja",
@@ -108,7 +110,8 @@ class _NotificationAllState extends State<NotificationAll> {
           "Your booking of pujari Kishan Ji for Bhaglamukhi Pooja Havan is Out for Puja.",
       buttonText: "View Details",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
       showTopRightIcon: true,
       iconText: "Offline",
     ),
@@ -120,7 +123,8 @@ class _NotificationAllState extends State<NotificationAll> {
           "Your clip received xyz reports. Review its content to ensure it aligns with Terms and Conditions.",
       buttonText: "See the Clip",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
     NotificationItem(
       title: "Order Placed",
@@ -130,17 +134,18 @@ class _NotificationAllState extends State<NotificationAll> {
           "Your order for Ganesh Puja Kit is successfully placed and arriving on or before 7th October ",
       buttonText: "Trcak Order",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
     NotificationItem(
       title: "Order Delivered",
       category: "All",
       timestamp: "12:30 PM, 13-Dec-2024",
-      description:
-          "Your order for Ganesh Puja Kit is successfully delivered.",
+      description: "Your order for Ganesh Puja Kit is successfully delivered.",
       buttonText: "View Deatils",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
     NotificationItem(
       title: "Time is ticking!",
@@ -150,7 +155,8 @@ class _NotificationAllState extends State<NotificationAll> {
           "Quiz time is almost over! 🎓 Answer now to earn rewards and blessings before the clock strikes midnight.",
       buttonText: "Play Now",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
     NotificationItem(
       title: "Seva Started",
@@ -160,7 +166,8 @@ class _NotificationAllState extends State<NotificationAll> {
           "Your Abhisekam Seva for today is started at Meenashi Amman Temple, Coimbatore",
       buttonText: "View Deatils",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
     NotificationItem(
       title: "Seva Completed",
@@ -170,37 +177,35 @@ class _NotificationAllState extends State<NotificationAll> {
           "Your Abhisekam Seva for today is completed at Meenashi Amman Temple, Coimbatore",
       buttonText: "View Resources",
       imagePath: "",
-      onPressed: () {}, state: 'Past',
+      onPressed: () {},
+      state: 'Past',
     ),
-
+  ];
+  final List<String> categories = [
+    'All',
+    'Orders',
+    'General',
   ];
 
   @override
   Widget build(BuildContext context) {
-    final categories = [
-      'All',
-      'Orders',
-      'General',
-    ];
-
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
-    final filteredNotifications = selectedType == 'All'
-        ? notifications
-        : notifications.where((item) => item.category == selectedType).toList();
-
+    // final filteredNotifications = selectedType == 'All'
+    //     ? notifications
+    //     : notifications.where((item) => item.category == selectedType).toList();
 
     final newNotifications = notifications
         .where((item) =>
-    item.state == 'New' &&
-        (selectedType == 'All' || item.category == selectedType))
+            item.state == 'New' &&
+            (selectedType == 'All' || item.category == selectedType))
         .toList();
 
     final pastNotifications = notifications
         .where((item) =>
-    item.state == 'Past' &&
-        (selectedType == 'All' || item.category == selectedType))
+            item.state == 'Past' &&
+            (selectedType == 'All' || item.category == selectedType))
         .toList();
 
     return CustomScaffold(
@@ -219,6 +224,7 @@ class _NotificationAllState extends State<NotificationAll> {
             child: Column(
               children: [
                 SingleChildScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: categories.map((category) {
@@ -229,10 +235,10 @@ class _NotificationAllState extends State<NotificationAll> {
                           });
                         },
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.0),
+                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
                           child: selectedType == category
                               ? Container(
-                                 height: 44,
+                                  height: 44,
                                   width: 103,
                                   decoration: BoxDecoration(
                                     color: Colors
@@ -252,30 +258,29 @@ class _NotificationAllState extends State<NotificationAll> {
                                     ),
                                   ),
                                 )
-
-                           : CustomPaint(
-                            // painter: GradientBorderPainter(),
-                             child: Padding(
-                                      padding: const EdgeInsets.all(2),
-                                      child: Container(
-                                        height: 44,
-                                        width: 103,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
-                                          color: Colors.white,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(10),
-                                          child: TextWidget(
-                                            textContent: category,
-                                            tStyle: style.regular14!.copyWith(
-                                              color: Colors.black,
-                                            ),
+                              : CustomPaint(
+                                  // painter: GradientBorderPainter(),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(2),
+                                    child: Container(
+                                      height: 44,
+                                      width: 103,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Colors.white,
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(10),
+                                        child: TextWidget(
+                                          textContent: category,
+                                          tStyle: style.regular14!.copyWith(
+                                            color: Colors.black,
                                           ),
                                         ),
                                       ),
                                     ),
-                           ),
+                                  ),
+                                ),
                         ),
                       );
                     }).toList(),
@@ -315,7 +320,7 @@ class _NotificationAllState extends State<NotificationAll> {
                             style: theme.textTheme.titleLarge,
                           ),
                         ),
-                       8.hGap,
+                        8.hGap,
                         ...newNotifications.map((item) {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),

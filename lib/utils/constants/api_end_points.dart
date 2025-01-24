@@ -6,6 +6,7 @@ class ApiEndPoints {
   static const registerUser = 'auth/register/user';
   static const profile = 'user/profiles';
   static const addFCMToken = "fcm/notification/mapping";
+  static const getNotification = "fcm/messaging/notifications";
   static const getAllDeity = "worship/dieties";
   static const userTempleConfig = "worship/user/config";
   static const getTempleConfig = "worship/temple/config";
