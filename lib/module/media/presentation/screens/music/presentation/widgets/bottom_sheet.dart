@@ -1,15 +1,15 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 
-void showOptions({
-  required BuildContext context,
-  VoidCallback? onAddToQueueTap,
-  VoidCallback? onAddToFavouritesTap,
-  VoidCallback? onAddToPlayListTap,
-  VoidCallback? onShareTap,
-  bool showAddToQueue = false,
-  bool isSharing = false,
-}) {
+void showOptions(
+    {required BuildContext context,
+    VoidCallback? onAddToQueueTap,
+    VoidCallback? onAddToFavouritesTap,
+    VoidCallback? onAddToPlayListTap,
+    VoidCallback? onShareTap,
+    bool showAddToQueue = false,
+    bool isSharing = false,
+    bool isFav = false}) {
   showModalBottomSheet(
     context: context,
     builder: (context) => Padding(
@@ -87,7 +87,7 @@ void showOptions({
             leading: CustomSvgIcons(
               width: 24.0,
               height: 24.0,
-              icon: SvgIcons.heart,
+              icon: !isFav ? SvgIcons.filledFav : SvgIcons.heart,
             ),
             title: const Text('Add to Favourites'),
             onTap: () {
