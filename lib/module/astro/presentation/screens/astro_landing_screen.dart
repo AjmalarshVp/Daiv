@@ -88,13 +88,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           ),
         ],
         child: CustomScaffold(
-
-
-
-
           appBar: CustomAppBar(
             title: '',
-
             leadingWidth: 190.w,
             leadingWidget: GestureDetector(
               onTap: () {

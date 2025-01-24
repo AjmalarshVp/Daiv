@@ -15,6 +15,7 @@ class LevelWidget extends StatelessWidget {
     required this.id,
     this.nextId,
     required this.onTap,
+    this.isDisabled = false,
   });
 
   final ThemeData theme;
@@ -25,34 +26,41 @@ class LevelWidget extends StatelessWidget {
   final int id;
   final int? nextId;
   final VoidCallback onTap;
+  final bool isDisabled;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        height: 120.h,
-        width: 90.w,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: theme.disabledColor,
+      child: Opacity(
+        opacity: isDisabled ? 0.4 : 1,
+        child: Container(
+          height: 120.h,
+          width: 90.w,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: theme.disabledColor,
+            ),
+            borderRadius: BorderRadius.circular(14),
           ),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CustomSvgIcons(
-              icon:
-                  isLocked ? SvgIcons.levelLockIcon : SvgIcons.levelUnlockIcon,
-            ),
-            Text(
-              'Level $level',
-              style: style.medium14,
-            ),
-          ],
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomSvgIcons(
+                icon: isLocked
+                    ? SvgIcons.levelLockIcon
+                    : isDisabled
+                        ? SvgIcons.levelsDisabledIcon
+                        : SvgIcons.levelUnlockIcon,
+              ),
+              Text(
+                'Level $level',
+                style: style.medium14,
+              ),
+            ],
+          ),
         ),
       ),
     );

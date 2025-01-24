@@ -28,6 +28,8 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
   JumbleGameLevelsModel? levels;
   List<LevelModel> levelData = [];
 
+  int? nextLevel;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -50,9 +52,9 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
               if (levels!.nextLevel == null) {
                 levelData.firstWhere((e) => e.level == 1).isUnlocked = true;
               } else {
-                int nextLevel = levels!.nextLevel;
+                nextLevel = levels!.nextLevel;
                 print('next level $nextLevel');
-                for (int i = 0; i < nextLevel; i++) {
+                for (int i = 0; i < (nextLevel ?? 0); i++) {
                   if (i + 1 == nextLevel) {
                     levelData[i].isUnlocked = true;
                   } else {
@@ -121,48 +123,61 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                                         });
                                       }
                                     },
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        color: null,
-                                      ),
-                                      child: DecoratedBox(
+                                    child: Opacity(
+                                      opacity: (nextLevel != null &&
+                                              index < (nextLevel! - 1))
+                                          ? 0.4
+                                          : 1,
+                                      child: Container(
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(12),
-                                          gradient: theme
-                                              .extension<CustomCardTheme>()!
-                                              .outLineDisableBorderGradient,
+                                          color: null,
                                         ),
-                                        child: Container(
-                                          height: 112.h,
-                                          width: 104.w,
-                                          margin: const EdgeInsets.all(1),
+                                        child: DecoratedBox(
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(12),
-                                            color: Colors.white,
+                                            gradient: theme
+                                                .extension<CustomCardTheme>()!
+                                                .outLineDisableBorderGradient,
                                           ),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceEvenly,
-                                            children: [
-                                              CustomSvgIcons(
-                                                height: 40.h,
-                                                icon:
-                                                    levelData[index].isUnlocked
-                                                        ? SvgIcons.unlockIcon
-                                                        : SvgIcons.lockIcon,
-                                              ),
-                                              TextWidget(
-                                                textContent:
-                                                    'Level ${levelData[index].level}',
-                                                tStyle:
-                                                    style.regular16!.copyWith(
-                                                  color: Colors.black,
+                                          child: Container(
+                                            height: 112.h,
+                                            width: 104.w,
+                                            margin: const EdgeInsets.all(1),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              color: Colors.white,
+                                            ),
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                CustomSvgIcons(
+                                                  height: 40.h,
+                                                  icon: levelData[index]
+                                                          .isUnlocked
+                                                      ? SvgIcons.unlockIcon
+                                                      : (nextLevel != null &&
+                                                              index <
+                                                                  (nextLevel! -
+                                                                      1))
+                                                          ? SvgIcons
+                                                              .levelsDisabledIcon
+                                                          : SvgIcons.lockIcon,
                                                 ),
-                                              ),
-                                            ],
+                                                TextWidget(
+                                                  textContent:
+                                                      'Level ${levelData[index].level}',
+                                                  tStyle:
+                                                      style.regular16!.copyWith(
+                                                    color: Colors.black,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),

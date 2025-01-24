@@ -63,110 +63,128 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         builder: (context, state) {
           return CustomScaffold(
-              appBar: CustomAppBar(
-                title: '',
-                titleWidget: BlocBuilder<ProfileBloc, ProfileState>(
-                  builder: (context, state) {
-                    if (state is UserProfileFetchedState) {
-                      return Text(
-                        "Hi, ${state.userProfile.fullName ?? ''}",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                          color: Colors.black,
-                        ),
-                      );
-                    }
-                    return Text(
-                      "Hi, ",
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium16!
-                          .copyWith(
-                        color: Colors.black,
-                      ),
-                    );
-                  },
-                ),
-                leadingWidget: GestureDetector(
-                  onTap: () {
-                    context.push(Routes.profileLandingPage);
-                  },
-                  child: BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
+            appBar: CustomAppBar(
+              title: '',
+              leadingWidth: 190.w,
+              leadingWidget: GestureDetector(
+                onTap: () {
+                  context.push(Routes.profileLandingPage);
+                },
+                child: Row(
+                  children: [
+                    BlocBuilder<ProfileBloc, ProfileState>(
+                      builder: (context, state) {
+                        if (state is UserProfileFetchedState) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              10.wGap,
+                              if (state.userProfile.profilePicturePath != null)
+                                CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage: NetworkImage(
+                                      state.userProfile.profilePicturePath),
+                                )
+                              else
+                                const CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage:
+                                      AssetImage(AssetsPath.daivLogo),
+                                ),
+                            ],
+                          );
+                        }
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             10.wGap,
-                            if (state.userProfile.profilePicturePath != null)
-                              CircleAvatar(
-                                radius: 23,
-                                backgroundImage: NetworkImage(
-                                    state.userProfile.profilePicturePath),
-                              )
-                            else
-                              const CircleAvatar(
-                                radius: 23,
-                                backgroundImage: AssetImage(AssetsPath.daivLogo),
-                              ),
+                            const CircleAvatar(
+                              radius: 23,
+                              backgroundImage: AssetImage(AssetsPath.daivLogo),
+                            ),
                           ],
                         );
-                      }
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          10.wGap,
-                          const CircleAvatar(
-                            radius: 23,
-                            backgroundImage: AssetImage(AssetsPath.daivLogo),
-                          ),
-                        ],
-                      );
-                    },
+                      },
+                    ),
+                    10.wGap,
+                    BlocBuilder<ProfileBloc, ProfileState>(
+                      builder: (context, state) {
+                        if (state is UserProfileFetchedState) {
+                          return Text(
+                            "Hi, ${state.userProfile.fullName ?? ''}",
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(
+                                  color: Colors.black,
+                                ),
+                          );
+                        }
+                        return Text(
+                          "Hi, ",
+                          style: Theme.of(context)
+                              .extension<TextStyleThemeExtension>()
+                              ?.medium16!
+                              .copyWith(
+                                color: Colors.black,
+                              ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              notificationIcon: true,
+              searchIcon: true,
+              cartIcon: true,
+              // action: [
+              //   GestureDetector(
+              //       onTap: () {
+              //         context.push(Routes.globalSearchScreen);
+              //       },
+              //       child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
+              //   15.wGap,
+              //   CustomSvgIcons(icon: SvgIcons.notificationIcon),
+              //   15.wGap,
+              // ],
+            ),
+            body: Stack(
+              children: [
+                Container(
+                  height: size.height,
+                  width: size.width,
+                  decoration: const BoxDecoration(
+                    image: DecorationImage(
+                        image: AssetImage(AssetsPath.bg),
+                        fit: BoxFit.fitHeight),
                   ),
                 ),
-                notificationIcon: true,
-                searchIcon: true,
-                cartIcon: true,
-              ),
-              body: Stack(
-                children: [
-                  Container(
-                    height: size.height,
-                    width: size.width,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(AssetsPath.bg),
-                          fit: BoxFit.fitHeight),
+                SingleChildScrollView(
+                  child: BlocProvider(
+                    create: (BuildContext context) =>
+                        CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                    child: BlocBuilder<CartBloc, CartState>(
+                      builder: (context, state) {
+                        return Column(
+                          children: [
+                            SizedBox(
+                              height: 97.h,
+                            ),
+                            const HomeScreenBannerWidget(),
+                            HomeCategoryWidgets(),
+                            const SpinnerWidget(),
+                            const HomeProductView(),
+                            const DivineWidget(),
+                            const CreateTempleWidget(),
+                          ],
+                        );
+                      },
                     ),
                   ),
-                  SingleChildScrollView(
-                    child: BlocProvider(
-                      create: (BuildContext context) =>
-                          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-                      child: BlocBuilder<CartBloc, CartState>(
-                        builder: (context, state) {
-                          return Column(
-                            children: [
-                              SizedBox(
-                                height: 97.h,
-                              ),
-                              const HomeScreenBannerWidget(),
-                              HomeCategoryWidgets(),
-                              const SpinnerWidget(),
-                              const HomeProductView(),
-                              const DivineWidget(),
-                              const CreateTempleWidget(),
-                            ],
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ));
+                ),
+              ],
+            ),
+          );
         },
       ),
     );

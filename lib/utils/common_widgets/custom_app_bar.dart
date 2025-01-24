@@ -72,15 +72,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       leading: leadingWidget ??
           (leading
-              ? IconButton(
-                  onPressed: onBackPressed ??
-                      () {
-                        context.pop();
-                      },
-                  icon: const Icon(
-                    CupertinoIcons.back,
-                    size: 25,
-                    color: Colors.black,
+              ? Padding(
+                  padding: const EdgeInsets.only(left: 5),
+                  child: IconButton(
+                    onPressed: onBackPressed ??
+                        () {
+                          context.pop();
+                        },
+                    icon: const Icon(
+                      CupertinoIcons.back,
+                      size: 25,
+                      color: Colors.black,
+                    ),
                   ),
                 )
               : null),
@@ -88,7 +91,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: leadingWidth,
+      leadingWidth: leadingWidth ?? 27,
       title: titleWidget ??
           TextWidget(
             textContent: title,

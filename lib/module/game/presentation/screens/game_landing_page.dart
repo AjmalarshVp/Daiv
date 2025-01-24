@@ -34,6 +34,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
   final ValueNotifier<double> rotations = ValueNotifier<double>(0.0);
   final ValueNotifier<String> earnedMudras = ValueNotifier<String>('');
   StreamController<int> controller = StreamController<int>();
+  late Timer _timer;
+  String _countdownText = '';
 
   final Map<int, double> data = {
     0: 0.0,
@@ -109,6 +111,34 @@ class _GameLandingPageState extends State<GameLandingPage> {
 
     // Return the formatted string
     return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
+  void _startCountdown() {
+    _updateCountdown(); // Set the initial countdown value
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      setState(() {
+        _updateCountdown();
+      });
+    });
+  }
+
+  void _updateCountdown() {
+    DateTime now = DateTime.now();
+    DateTime nextMidnight = DateTime(now.year, now.month, now.day + 1);
+    Duration countdown = nextMidnight.difference(now);
+
+    int hours = countdown.inHours;
+    int minutes = countdown.inMinutes % 60;
+    int seconds = countdown.inSeconds % 60;
+
+    _countdownText =
+        '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
   }
 
   @override
@@ -258,11 +288,16 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       ),
                       BlocProvider(
                         create: (context) => _bloc,
-                        child: BlocBuilder<GameBloc, GameState>(
+                        child: BlocConsumer<GameBloc, GameState>(
+                          listener: (context, state) {
+                            if (state is ShowLuckState &&
+                                (state.data.played ?? false)) {
+                              _startCountdown();
+                            }
+                          },
                           builder: (context, state) {
                             if (state is ShowLuckState) {
                               Random random = Random();
-
                               int randomIndex =
                                   random.nextInt(state.data.tryLocks.length);
                               return Column(
@@ -335,7 +370,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                         ),
                                         5.hGap,
                                         CommonElevatedButton(
-                                          label: getCountdownToNextMidnight(),
+                                          label: _countdownText,
                                           isDisable: true,
                                           width: 150.w,
                                         ),

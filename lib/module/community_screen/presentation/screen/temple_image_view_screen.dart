@@ -18,11 +18,11 @@ class TempleImageViewScreen extends StatelessWidget {
       body: Stack(
         children: [
           Image.network(
-                args.image,
-                width: size.width,
-                height: size.height,
-                fit: BoxFit.fitHeight,
-              ),
+            args.image,
+            width: size.width,
+            height: size.height,
+            fit: BoxFit.cover,
+          ),
           SizedBox(
             height: 100.h,
             width: double.maxFinite,
