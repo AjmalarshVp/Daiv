@@ -19,30 +19,29 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
 
   _initiateDeepLink(InitiateDeepLink event, Emitter<MainBlocState> emit) {
     if (Platform.isAndroid) {
-      appLinks.uriLinkStream.listen((uri) async {
-        if (uri.path.isNotEmpty && !uri.path.contains('link')) {
-          switch (uri.path) {
-            case Routes.profileScreen:
-              {
-                path = Routes.profileScreen;
-                query = uri.queryParameters['token'] ?? '';
-              }
-              break;
-            default:
-              {
-                path = uri.path;
-              }
-              break;
-          }
-
-          if (path.isNotEmpty) {
+      if (event.data.path.isNotEmpty && !event.data.path.contains('link')) {
+        switch (event.data.path) {
+          case Routes.profileLandingPage:
+            {
+              path = Routes.profileLandingPage;
+              query = event.data.queryParameters['token'] ?? '';
+            }
+            break;
+          default:
+            {
+              path = event.data.path;
+            }
+            break;
+        }
+        if (path.isNotEmpty) {
+          if (!isClosed) {
             emit(RouteByDeepLinkState(
               path: path,
               extra: query,
             ));
           }
         }
-      });
+      }
     }
   }
 }
