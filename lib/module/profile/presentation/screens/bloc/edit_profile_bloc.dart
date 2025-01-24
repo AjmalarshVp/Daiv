@@ -36,6 +36,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           countryCode: event.countryCode,
           phoneNumber: event.phoneNumber,
         );
+        print("otpsent..........fail");
+        print(otpSent);
         emit(PhOtpSentSuccessState(otpSent: otpSent));
       } catch (e) {
         print('Error while sending OTP: $e');
@@ -46,7 +48,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(PhoneVerificationLoadingState());
       try {
         await profileRepository.verifyPhone(event.request);
-        emit(PhoneVerificationSuccessState());
+        emit(PhoneVerificationSuccessState(number: event.request.phoneNumber));
       } catch (e) {
         emit(PhoneVerificationErrorState(e.toString()));
       }
@@ -71,6 +73,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         );
         emit(UserProfilePostSuccess("Profile updated successfully!"));
       } catch (e) {
+        print("finalcath");
         emit(UserProfilePostError("Failed to update profile: $e"));
       }
     }
