@@ -23,6 +23,14 @@ class ChapterListScreen extends StatefulWidget {
 }
 
 class _BookIndexScreenState extends State<ChapterListScreen> {
+  final ValueNotifier<num> continueChapter = ValueNotifier(-1);
+
+  @override
+  void initState() {
+    super.initState();
+    continueChapter.value = widget.args.continueChapter ?? -1;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -65,13 +73,18 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                       resumeContent: ' ',
                                     ),
                                   );
-                              context.push(
+                              context
+                                  .push(
                                 Routes.bookReadScreen,
                                 extra: BookReadScreenArgs(
                                   bookName: widget.args.bookName ?? '',
                                   chapter: data[idx],
                                 ),
-                              );
+                              )
+                                  .then((_) {
+                                continueChapter.value =
+                                    data[idx].chapterId ?? -1;
+                              });
                             },
                             child: Container(
                               width: double.maxFinite,
@@ -96,23 +109,31 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                         'Chapter ${data[idx].chapterNumber.toString().padLeft(2, '0')}',
                                         style: style.bold14,
                                       ),
-                                      if (data[idx].chapterId ==
-                                          widget.args.continueChapter)
-                                        Container(
-                                          decoration: const BoxDecoration(
-                                              border: Border(
-                                                  bottom: BorderSide(
-                                            color: Color(0xff8C5E26),
-                                            width: 1.2,
-                                          ))),
-                                          child: TextWidget(
-                                            textContent: 'Continue Reading',
-                                            tStyle: style.medium14!.copyWith(
-                                              height: 1.2,
-                                              color: const Color(0xff8C5E26),
-                                            ),
-                                          ),
-                                        ),
+                                      ValueListenableBuilder(
+                                          valueListenable: continueChapter,
+                                          builder: (context, value, _) {
+                                            if (data[idx].chapterId == value) {
+                                              return Container(
+                                                decoration: const BoxDecoration(
+                                                    border: Border(
+                                                        bottom: BorderSide(
+                                                  color: Color(0xff8C5E26),
+                                                  width: 1.2,
+                                                ))),
+                                                child: TextWidget(
+                                                  textContent:
+                                                      'Continue Reading',
+                                                  tStyle:
+                                                      style.medium14!.copyWith(
+                                                    height: 1.2,
+                                                    color:
+                                                        const Color(0xff8C5E26),
+                                                  ),
+                                                ),
+                                              );
+                                            }
+                                            return 0.hGap;
+                                          }),
                                     ],
                                   ),
                                   Text(
