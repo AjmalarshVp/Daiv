@@ -78,7 +78,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> _pickImage() async {
     final XFile? pickedFile =
-    await _picker.pickImage(source: ImageSource.gallery);
+        await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
@@ -138,15 +138,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     final TextFieldValidators textFieldValidators =
-    TextFieldValidators(context: context);
+        TextFieldValidators(context: context);
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
 
     return BlocProvider(
-      create: (context) => profileBloc,
-      child: BlocConsumer<ProfileBloc, ProfileState>(
-        listener: (context, state) {
+        create: (context) => profileBloc,
+        child:
+            BlocConsumer<ProfileBloc, ProfileState>(listener: (context, state) {
           if (state is PhOtpSentSuccessState) {
             setState(() {
               _isOtpSent = true;
@@ -181,8 +181,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               const SnackBar(content: Text('OTP Verified!')),
             );
           }
-        },
-        builder: (context, state) {
+        }, builder: (context, state) {
           if (state is UserProfileLoadingState) {
             return const Center(child: CircularProgressIndicator());
           }
@@ -703,49 +702,25 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
               ),
             ),
-          ),
-          floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerFloat,
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.all(8),
-            child: ValueListenableBuilder(
-              valueListenable: _bioController,
-              builder: (context, val, _) {
-                return CommonElevatedButton(
-                  onPressed: () async {
-                    if (val == '') {
-                      selectDate.value = 'null';
-                    } else {
-                      if (_formKey.currentState!.validate()) {
-                        var profile = UserProfilePost(
-                          fullName: _nameController.text,
-                          email: _emailController.text,
-                          phoneNumber: _phoneController.text,
-                          bio: _bioController.text,
-                          address: _addressController.text,
-                          countryCode: '+91',
-                          profilePicture: userImage ?? '',
-                        );
-
-                        final profileRepository = ProfileRepository();
-
-                        String message = await profileRepository.updateUserProfile(profile);
-
-                        if (message.contains("successfully")) {
-                          showCustomBottomSheet(
-                            context: context,
-                            message: 'Updated',
-                            description: 'Your profile updated successfully.',
-                            icon: Icons.check_circle_outline,
-                            iconColor: Colors.green,
-                          );
-                        } else {
-                          showCustomBottomSheet(
-                            context: context,
-                            message: 'Error',
-                            description: 'Failed to update profile.',
-                            icon: Icons.error_outline,
-                            iconColor: Colors.red,
+            bottomNavigationBar: Padding(
+              padding: const EdgeInsets.all(5),
+              child: ValueListenableBuilder(
+                valueListenable: _bioController,
+                builder: (context, val, _) {
+                  return CommonElevatedButton(
+                    onPressed: () async {
+                      if (val == '') {
+                        selectDate.value = 'null';
+                      } else {
+                        if (_formKey.currentState!.validate()) {
+                          var profile = UserProfilePost(
+                            fullName: _nameController.text,
+                            email: _emailController.text,
+                            phoneNumber: _phoneController.text,
+                            bio: _bioController.text,
+                            address: _addressController.text,
+                            countryCode: '+91',
+                            profilePicture: userImage ?? '',
                           );
 
                           final profileRepository = ProfileRepository();
@@ -789,9 +764,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
           );
-        },
-      
-    );
+        }));
   }
 
   @override
