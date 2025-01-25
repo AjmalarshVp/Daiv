@@ -24,9 +24,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   void Function()? onBackPressed;
   final Color? backGroundColor;
   final Widget? leadingWidget;
-  final bool isSearchVisible;
-  final bool isFavVisible;
-  final bool isNotificationVisible;
   final double? leadingWidth;
   final PreferredSizeWidget? bottom;
   final TextStyle? titleStyle;
@@ -53,9 +50,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = false,
     this.leadingWidget,
     this.backGroundColor,
-    this.isFavVisible = true,
-    this.isNotificationVisible = true,
-    this.isSearchVisible = true,
     this.leadingWidth,
     this.bottom,
     this.titleStyle,

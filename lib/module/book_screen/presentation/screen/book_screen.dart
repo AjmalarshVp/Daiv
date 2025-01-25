@@ -204,6 +204,7 @@ class _BooksState extends State<Books> {
                                 }
                               });
                             },
+                            bookBlocContext: context,
                           );
                         } else {
                           return BookBannerHoriWidget(
