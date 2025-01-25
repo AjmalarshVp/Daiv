@@ -258,4 +258,6 @@ class SvgIcons {
   static String copy_icon = "assets/svg/copy.svg";
   static String mail_icon = "assets/svg/mail.svg";
   static String refreshIcon = "assets/svg/refresh.svg";
+  static String cross_icon = "assets/svg/cross_icon.svg";
+
 }
