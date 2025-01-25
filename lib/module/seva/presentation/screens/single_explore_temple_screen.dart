@@ -1,3 +1,5 @@
+import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
+import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
     as temple;
@@ -252,20 +254,30 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                 ),
                               ),
                               const SizedBox(width: 10),
-                              CustomButton(
-                                label: isJoined ? 'Leave' : 'Join',
-                                textColor: Colors.black,
-                                bgColor: Colors.white,
-                                onPressed: () {
-                                  _sevaBloc.add(
-                                    AddTempleToFavEvent(
-                                      widget.temple.templeId.toString(),
-                                    ),
-                                  );
-                                  setState(() {
-                                    isJoined = !isJoined;
-                                  });
-                                },
+                              BlocProvider(
+                                create: (context) =>
+                                    CommunityBloc(CommunityRepositoryImpl()),
+                                child:
+                                    BlocBuilder<CommunityBloc, CommunityState>(
+                                  builder: (context, state) {
+                                    return CustomButton(
+                                      label: isJoined ? 'Leave' : 'Join',
+                                      textColor: Colors.black,
+                                      bgColor: Colors.white,
+                                      onPressed: () {
+                                        context.read<CommunityBloc>().add(
+                                              JoinCommunityEvent(
+                                                widget.temple.templeId
+                                                    .toString(),
+                                              ),
+                                            );
+                                        setState(() {
+                                          isJoined = !isJoined;
+                                        });
+                                      },
+                                    );
+                                  },
+                                ),
                               )
                             ],
                           ),

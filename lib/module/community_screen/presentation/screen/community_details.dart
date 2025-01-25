@@ -109,22 +109,23 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                   CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   20.wGap,
                   CustomSvgIcons(
-                      onTap: () async {
-                        ShareResult result;
-                        if (canShare) {
-                          canShare = false;
+                    onTap: () async {
+                      ShareResult result;
+                      if (canShare) {
+                        canShare = false;
 
-                          result = await Share.share(
-                              appLocalizations.communityChannelShare);
+                        result = await Share.share(
+                            appLocalizations.communityChannelShare);
 
-                          if (result.status == ShareResultStatus.dismissed ||
-                              result.status == ShareResultStatus.success) {
-                            canShare = true;
-                          }
+                        if (result.status == ShareResultStatus.dismissed ||
+                            result.status == ShareResultStatus.success) {
+                          canShare = true;
                         }
-                      },
-                      icon: SvgIcons.shareIcon,
-                      height: 16),
+                      }
+                    },
+                    icon: SvgIcons.shareIcon,
+                    height: 16,
+                  ),
                   20.wGap,
                 ],
               ),

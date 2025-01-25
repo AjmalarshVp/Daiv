@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/quiz/domain/quiz_repo_impl.dart';
 import 'package:daiv/module/quiz/presentation/bloc/quiz_bloc.dart';
@@ -21,6 +22,8 @@ class QuizLp extends StatefulWidget {
 
 class _QuizLpState extends State<QuizLp> {
   late QuizBloc _quizBloc;
+  late Timer _timer;
+  String _countdownText = '';
 
   @override
   void initState() {
@@ -45,6 +48,34 @@ class _QuizLpState extends State<QuizLp> {
 
     // Return the formatted string
     return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
+  void _startCountdown() {
+    _updateCountdown(); // Set the initial countdown value
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      setState(() {
+        _updateCountdown();
+      });
+    });
+  }
+
+  void _updateCountdown() {
+    DateTime now = DateTime.now();
+    DateTime nextMidnight = DateTime(now.year, now.month, now.day + 1);
+    Duration countdown = nextMidnight.difference(now);
+
+    int hours = countdown.inHours;
+    int minutes = countdown.inMinutes % 60;
+    int seconds = countdown.inSeconds % 60;
+
+    _countdownText =
+        '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer.cancel();
   }
 
   @override
@@ -97,7 +128,11 @@ class _QuizLpState extends State<QuizLp> {
               BlocProvider<QuizBloc>(
                 create: (context) => _quizBloc,
                 child: BlocConsumer<QuizBloc, QuizState>(
-                  listener: (context, state) {},
+                  listener: (context, state) {
+                    if (state is NoQuizForToday) {
+                      _startCountdown();
+                    }
+                  },
                   builder: (context, state) {
                     if (state is NoQuizForToday) {
                       return Container(
@@ -116,7 +151,7 @@ class _QuizLpState extends State<QuizLp> {
                             ),
                             35.hGap,
                             CommonElevatedButton(
-                              label: getCountdownToNextMidnight(),
+                              label: _countdownText,
                             ),
                           ],
                         ),
