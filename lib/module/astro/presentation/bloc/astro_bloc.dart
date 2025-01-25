@@ -13,6 +13,7 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
     on<FetchAstroPanchangEvent>(_onFetchAstroPanchang);
     on<FetchAstroPredictionEvent>(_onFetchAstroPrediction);
     on<FetchAstroCalendarEvent>(_onFetchAstroCalendar);
+    on<FetchAstroCalendarDatesEvent>(_onFetchAstroCalendarDates);
   }
 
   Future<void> _onFetchAstroPanchang(
@@ -64,13 +65,43 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
           .map((item) => DateTime.parse(item.date))
           .map((date) => dateFormat.format(date))
           .toList();
-
-
-
-
       emit(AstroCalendarLoadedState(calendar: calendar, markedDates: _markedDays));
     } catch (e) {
       emit(AstroErrorState(message: e.toString()));
     }
   }
+
+
+
+  Future<void> _onFetchAstroCalendarDates(
+      FetchAstroCalendarDatesEvent event,
+      Emitter<AstroState> emit,
+      ) async {
+    print('Fetching Calendar Dates for date: ${event.date}');
+    emit(AstroLoadingState());
+    try {
+      final calendar = await astroRepository.fetchAstroCalendarDates(event.date);
+      print('Calendar Dates Fetched: $calendar');
+
+      final DateFormat dateFormat = DateFormat('yyyy-MM-dd');
+      final markedDates = calendar.content
+          .map((item) => DateTime.parse(item.date))
+          .map((date) => dateFormat.format(date))
+          .toList();
+      print('Marked Dates: $markedDates');
+      emit(AstroCalendarDatesLoadedState(calendar: calendar, markedDates: _markedDays));
+    } catch (e) {
+      print('Error fetching Calendar Dates: $e');
+      emit(AstroErrorState(message: e.toString()));
+    }
+  }
+
+
+
+
+
+
+
+
+
 }
