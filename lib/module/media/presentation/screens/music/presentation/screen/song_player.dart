@@ -9,9 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../../../../utils/constants/routes_name.dart';
 import '../widgets/fav_hamburger_widget.dart';
 
 class SongPlayer extends StatefulWidget {
@@ -63,13 +61,7 @@ class _SongPlayerState extends State<SongPlayer>
         .then((val) {
       // Update the state that the song is playing
       isPlaying.value = true;
-
-      // Print the favourite status after the async operation
-      print("Favourite status: ${widget.songs.songs[index.value].favourite}");
-    }).catchError((error) {
-      // Handle error if any while playing audio
-      print("Error playing audio: $error");
-    });
+    }).catchError((error) {});
   }
 
   @override
@@ -94,27 +86,9 @@ class _SongPlayerState extends State<SongPlayer>
     return CustomScaffold(
       appBar: CustomAppBar(
         title: "Now Playing",
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-          ),
-          const SizedBox(width: 25), // Gap between icons
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          const SizedBox(width: 25), // Gap between icons
-
-          CustomSvgIcons(
-            icon: widget.songs.songs[index.value].favourite ?? false
-                ? SvgIcons.favFilledIcon
-                : SvgIcons.heart,
-            onTap: () {
-              context.push(Routes.savedItemsScreen);
-              // Print the status of 'favourite' when tapped
-              print(" status ${widget.songs.songs[index.value].favourite}");
-            },
-          ),
-
-          const SizedBox(width: 15), // Gap between icons\
-        ],
+        favIcon: true,
+        notificationIcon: true,
+        searchIcon: true,
       ),
       body: Container(
         height: MediaQuery.of(context).size.height,

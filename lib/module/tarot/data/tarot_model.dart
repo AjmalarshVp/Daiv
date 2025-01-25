@@ -15,11 +15,11 @@ class TarotModel {
   final DateTime? updatedAt;
   final int? cardIndex;
   final bool firstTimePlayed;
-  final String? timeLeft;
+  final String timeLeft;
 
   TarotModel copyWith({
     int? id,
-    String? tarotContents,
+    required String tarotContents,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
