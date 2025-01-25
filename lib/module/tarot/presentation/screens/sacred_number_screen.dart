@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -32,7 +34,41 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   late TarotBloc bloc;
   DateTime now = DateTime.now();
 
-  String leftTime = '';
+  final ValueNotifier<String> leftTime = ValueNotifier<String>('00:00:00');
+
+  Timer? timer;
+
+  void startCountdown() {
+    String decrementTime(String time) {
+      List<String> parts = time.split(':');
+      int hours = int.parse(parts[0].replaceAll('h', ''));
+      int minutes = int.parse(parts[1].replaceAll('m', ''));
+      int seconds = int.parse(parts[2].replaceAll('s', ''));
+
+      if (seconds > 0) {
+        seconds--;
+      } else {
+        if (minutes > 0) {
+          minutes--;
+          seconds = 59;
+        } else {
+          if (hours > 0) {
+            hours--;
+            minutes = 59;
+            seconds = 59;
+          } else {
+            timer?.cancel();
+            return "00h:00m:00s";
+          }
+        }
+      }
+      return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+    }
+
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      leftTime.value = decrementTime(leftTime.value);
+    });
+  }
 
   @override
   void initState() {
@@ -50,6 +86,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
 
   @override
   void dispose() {
+    timer?.cancel();
     super.dispose();
   }
 
@@ -69,11 +106,11 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
             isLoading = false;
             tarotContent = state.tarot.tarotContents ?? '';
             isTarotPlayed = !state.tarot.firstTimePlayed;
-            leftTime = state.tarot.timeLeft?.replaceAllMapped(
-                  RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
-                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
-                ) ??
-                '';
+            leftTime.value = state.tarot.timeLeft.replaceAllMapped(
+              RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
+              (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+            );
+            startCountdown();
             selectedCard.value = state.tarot.cardIndex == null
                 ? ''
                 : state.tarot.cardIndex.toString() ?? '';
@@ -212,9 +249,13 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                             ),
                           ),
                           const Spacer(),
-                          CommonElevatedButton(
-                            label: leftTime,
-                          ),
+                          ValueListenableBuilder<String>(
+                              valueListenable: leftTime,
+                              builder: (context, time, _) {
+                                return CommonElevatedButton(
+                                  label: time,
+                                );
+                              }),
                           10.hGap,
                         ],
                       ),
