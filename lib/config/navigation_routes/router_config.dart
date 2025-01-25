@@ -97,7 +97,6 @@ import 'package:daiv/module/pujari/presentation/screens/pujari_landing_screen.da
 import 'package:daiv/module/pujari/presentation/screens/pujari_list_screen.dart';
 import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/pujari/presentation/screens/select_pujari_screen.dart';
-import 'package:daiv/module/quiz/presentation/screens/quiz_landing_page.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_lp.dart';
 import 'package:daiv/module/quiz/presentation/screens/quiz_screen.dart';
 import 'package:daiv/module/reels/presentation/screens/add_reel_screen.dart';
@@ -292,12 +291,9 @@ final router = GoRouter(
         images: state.extra as MemoryGameArgument,
       ),
     ),
+
     GoRoute(
       path: Routes.quizLandingPage,
-      builder: (context, state) => const QuizLandingPage(),
-    ),
-    GoRoute(
-      path: Routes.quizLp,
       builder: (context, state) => const QuizLp(),
     ),
     GoRoute(
@@ -309,7 +305,7 @@ final router = GoRouter(
       builder: (context, state) => const JumbleGameScreen(),
     ),
     GoRoute(
-      path: Routes.spinningScreen,
+      path: Routes.bhagyaChakraLandingPage,
       builder: (context, state) => const BhagyaChakraSpinner(),
     ),
     // GoRoute(

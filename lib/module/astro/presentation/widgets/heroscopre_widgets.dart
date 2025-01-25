@@ -10,7 +10,6 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -394,12 +393,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
-                          style: style.regular12Grey?.copyWith(
-                          ),
+                          style: style.regular12Grey?.copyWith(),
                         ),
                         12.hGap,
                         CommonElevatedButton(
-                          onPressed: () => context.push(Routes.spinningScreen),
+                          onPressed: () =>
+                              context.push(Routes.bhagyaChakraLandingPage),
                           label: 'Try your luck!',
                           // width: 90,
                           height: 40,
@@ -444,9 +443,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
-    style: style.regular12Grey?.copyWith(
-
-    ),),
+                          style: style.regular12Grey?.copyWith(),
+                        ),
                         12.hGap,
                         CommonElevatedButton(
                           onPressed: () => context.push(Routes.tarotCardScreen),
@@ -478,7 +476,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 children: [
                   10.hGap,
                   Center(
-
                     child: Container(
                       width: double.maxFinite,
                       padding: const EdgeInsets.all(10),
@@ -548,7 +545,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       child: Container(
                                         padding: const EdgeInsets.all(5),
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(14),
+                                          borderRadius:
+                                              BorderRadius.circular(14),
                                           color: Colors.white,
                                           border: Border.all(
                                             color: theme.disabledColor
@@ -599,7 +597,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                     panchang.amritKaal?.start ??
                                                         "";
                                                 final end =
-                                                    panchang.amritKaal?.end ?? "";
+                                                    panchang.amritKaal?.end ??
+                                                        "";
 
                                                 // Helper function to format time without seconds
                                                 String formatTime(String time) {
@@ -642,7 +641,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       child: Container(
                                         padding: const EdgeInsets.all(5),
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(14),
+                                          borderRadius:
+                                              BorderRadius.circular(14),
                                           color: Colors.white,
                                           border: Border.all(
                                             color: theme.disabledColor

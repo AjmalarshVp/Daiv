@@ -197,7 +197,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizLp);
+                    context.push(Routes.quizLandingPage);
                   },
                   height: 70.h,
                   widgets: Row(

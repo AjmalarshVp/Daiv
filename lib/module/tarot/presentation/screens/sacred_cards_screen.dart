@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -24,6 +26,7 @@ class SacredCardsScreen extends StatefulWidget {
 
 class _SacredCardsScreenState extends State<SacredCardsScreen> {
   final ValueNotifier<String> selectedCard = ValueNotifier<String>('');
+  final ValueNotifier<String> leftTime = ValueNotifier<String>('00:00:00');
   DateTime now = DateTime.now();
 
   String date = '';
@@ -32,29 +35,39 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   bool isTarotPlayed = false;
   late TarotBloc bloc;
 
-  String leftTime = '';
+  Timer? timer;
 
-  // late Timer _timer;
-  // String _timeLeft = ".";
+  void startCountdown() {
+    String decrementTime(String time) {
+      List<String> parts = time.split(':');
+      int hours = int.parse(parts[0].replaceAll('h', ''));
+      int minutes = int.parse(parts[1].replaceAll('m', ''));
+      int seconds = int.parse(parts[2].replaceAll('s', ''));
 
-  // void _countDownTillTomorrow() {
-  //   DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-  //
-  //   _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-  //     Duration difference = tomorrow.difference(DateTime.now());
-  //     if (difference.isNegative) {
-  //       timer.cancel();
-  //       setState(() {
-  //         _timeLeft = "Countdown Complete!";
-  //       });
-  //     } else {
-  //       setState(() {
-  //         _timeLeft =
-  //             '${difference.inHours.toString().padLeft(2, '0')}h:${(difference.inMinutes % 60).toString().padLeft(2, '0')}m:${(difference.inSeconds % 60).toString().padLeft(2, '0')}s';
-  //       });
-  //     }
-  //   });
-  // }
+      if (seconds > 0) {
+        seconds--;
+      } else {
+        if (minutes > 0) {
+          minutes--;
+          seconds = 59;
+        } else {
+          if (hours > 0) {
+            hours--;
+            minutes = 59;
+            seconds = 59;
+          } else {
+            timer?.cancel();
+            return "00h:00m:00s";
+          }
+        }
+      }
+      return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+    }
+
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      leftTime.value = decrementTime(leftTime.value);
+    });
+  }
 
   @override
   void initState() {
@@ -71,7 +84,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   @override
   void dispose() {
     super.dispose();
-    // _timer.cancel();
+    timer?.cancel();
   }
 
   @override
@@ -90,11 +103,12 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
             isLoading = false;
             tarotContent = state.tarot.tarotContents ?? '';
             isTarotPlayed = !state.tarot.firstTimePlayed;
-            leftTime = state.tarot.timeLeft?.replaceAllMapped(
-                  RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
-                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
-                ) ??
-                '';
+            leftTime.value = state.tarot.timeLeft.replaceAllMapped(
+              RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
+              (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+            );
+            startCountdown();
+
             selectedCard.value = state.tarot.cardIndex == null
                 ? ''
                 : state.tarot.cardIndex.toString();
@@ -187,8 +201,6 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                                           }
                                           return GestureDetector(
                                             onTap: () {
-                                              print(
-                                                  'object------${val}--------1');
                                               if (val.isEmpty &&
                                                   !isTarotPlayed) {
                                                 selectedCard.value =
@@ -233,9 +245,13 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                           ),
                         ),
                         const Spacer(),
-                        CommonElevatedButton(
-                          label: leftTime,
-                        ),
+                        ValueListenableBuilder<String>(
+                            valueListenable: leftTime,
+                            builder: (context, time, _) {
+                              return CommonElevatedButton(
+                                label: time,
+                              );
+                            }),
                         10.hGap,
                       ],
                     ),
