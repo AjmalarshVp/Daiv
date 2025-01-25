@@ -20,6 +20,7 @@ class Routes {
   static const jumbleLevelScreen = '/jumbleLevelScreen';
   static const jumbleGameScreen = '/jumbleGameScreen';
   static const spinningScreen = '/spinningScreen';
+
   // static const mudraHistoryScreen = '/mudraHistoryScreen';
   static const videoLandingPage = '/videoLandingPage';
   static const songPlayerScreen = '/songPlayerScreen';
@@ -71,7 +72,6 @@ class Routes {
   static const communityLandingPage = '/communityLandingPage';
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
-  static const profileScreen = '/profileScreen';
   static const globalSearchScreen = '/globalSearchScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';

@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
@@ -26,6 +27,8 @@ class MainTab extends StatefulWidget {
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
+  final AppLinks appLinks = AppLinks();
+
   late MotionTabBarController _motionTabBarController;
   late MainTabBloc _bloc;
 
@@ -42,7 +45,11 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _bloc = MainTabBloc()..add(InitiateDeepLink());
+    _bloc = MainTabBloc();
+
+    appLinks.uriLinkStream
+        .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
+
     _motionTabBarController = MotionTabBarController(
       initialIndex: 0,
       length: 6,
