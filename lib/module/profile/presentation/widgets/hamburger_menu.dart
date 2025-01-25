@@ -108,8 +108,8 @@ class HamburgerMenu {
                   return TextButton.icon(
                     icon: CustomSvgIcons(
                       icon: button['icon'] as String,
-                      height: 30,
-                      width: 30,
+                      height: 20,
+                      width: 20,
                     ),
                     label: Text(
                       button['label'] ?? '',
