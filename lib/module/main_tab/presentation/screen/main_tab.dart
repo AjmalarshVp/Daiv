@@ -4,6 +4,7 @@ import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
@@ -18,9 +19,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainTab extends StatefulWidget {
-  const MainTab({super.key, this.title});
+  const MainTab({super.key, this.index});
 
-  final String? title;
+  final MainTabArgument? index;
 
   @override
   MainTabState createState() => MainTabState();
@@ -51,7 +52,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
 
     _motionTabBarController = MotionTabBarController(
-      initialIndex: 0,
+      initialIndex: widget.index?.index ?? 0,
       length: 6,
       vsync: this,
     );

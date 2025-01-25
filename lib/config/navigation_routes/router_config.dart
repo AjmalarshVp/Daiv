@@ -60,6 +60,7 @@ import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.d
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
@@ -230,7 +231,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mainTab,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => MainTab(
+        index: state.extra as MainTabArgument?,
+      ),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
