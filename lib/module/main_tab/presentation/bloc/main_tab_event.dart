@@ -6,5 +6,7 @@ sealed class MainTabEvent extends Equatable {
 }
 
 class InitiateDeepLink extends MainTabEvent {
-  InitiateDeepLink();
+  final Uri data;
+
+  InitiateDeepLink({required this.data});
 }

@@ -55,7 +55,7 @@ class _HomeProductViewState extends State<HomeProductView> {
                             )),
                         10.wGap,
                         Text(
-                          "Samagr Combos & Kits",
+                          "Samagri Combos & Kits",
                           style: theme
                               .extension<TextStyleThemeExtension>()
                               ?.medium18!

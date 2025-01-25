@@ -11,8 +11,6 @@ import 'package:daiv/module/authentication/presentation/screens/authentication_s
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
-import 'package:daiv/module/community_screen/data/community_temple_model.dart'
-    as temple;
 import 'package:daiv/module/book_screen/presentation/screen/about_book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/book_read_screen_args.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/books_list_screen_args.dart';
@@ -21,6 +19,8 @@ import 'package:daiv/module/book_screen/presentation/screen/book_read_screen.dar
 import 'package:daiv/module/book_screen/presentation/screen/book_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/books_list_screen.dart';
 import 'package:daiv/module/book_screen/presentation/screen/chapter_list_screen.dart';
+import 'package:daiv/module/community_screen/data/community_temple_model.dart'
+    as temple;
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/module/community_screen/presentation/screen/community_details.dart';
@@ -134,7 +134,6 @@ import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
-import 'package:daiv/module/spinning_screen/presentation/screen/mudra_history_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
@@ -180,7 +179,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -530,10 +529,7 @@ final router = GoRouter(
       path: Routes.addAddressScreen,
       builder: (context, state) => const AddNewAddressScreen(),
     ),
-    GoRoute(
-      path: Routes.notificationAllPage,
-      builder: (context, state) => NotificationAll(),
-    ),
+
     GoRoute(
       path: Routes.deleteAccLandingScreen,
       builder: (context, state) => const DeleteAccountScreen(),

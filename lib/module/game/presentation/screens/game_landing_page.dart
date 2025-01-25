@@ -356,7 +356,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                     ),
                                   ),
                                   20.hGap,
-                                  if (state.data.played ?? false)
+                                  if (state.data.played)
                                     Column(
                                       children: [
                                         const Center(

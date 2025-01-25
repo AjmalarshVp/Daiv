@@ -168,7 +168,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
               ),
               8.hGap,
               TextWidget(
-                textContent:'Your issue has been recorded and will be\n available within 8 hours.',
+                textContent:'Your issue has been noted and will be\n resolved within 48 hours',
                 tStyle: style.semiBold14!.copyWith(
                   color: Colors.grey,
                 ),
@@ -221,10 +221,16 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       10.hGap,
-                      TextWidget(
-                        textContent: 'Please select a issue',
-                        tStyle: style.bold16!
-                            .copyWith(color: const Color(0xff363B4B)),
+                      Padding(
+                        padding:  EdgeInsets.symmetric(horizontal: 34.w),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextWidget(
+                            textContent: 'Please select an issue',
+                            tStyle: style.bold16!
+                                .copyWith(color: const Color(0xff363B4B)),
+                          ),
+                        ),
                       ),
                       24.hGap,
                       SizedBox(
@@ -242,7 +248,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                       if (_selectReporAnIssueID != null &&
                           _selectReporAnIssueID == 10)
                         TextWidget(
-                          textContent: 'write problem *',
+                          textContent: 'Reason*',
                           tStyle: style.medium16!
                               .copyWith(color: const Color(0xff363B4B)),
                         ),
@@ -278,7 +284,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                                   ),
                                 ),
                                 disabledBorder: InputBorder.none,
-                                hintText: 'Item Missing',
+                                hintText: 'Item Detected',
                               ),
                               inputFormatters: [
                                 FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
