@@ -92,7 +92,7 @@ class SpinnerWidget extends StatelessWidget {
                   ),
                   CommonElevatedButton(
                     onPressed: () {
-                      context.push(Routes.spinningScreen);
+                      context.push(Routes.bhagyaChakraLandingPage);
                     },
                     shadow: true,
                     label: "Spin Now",
