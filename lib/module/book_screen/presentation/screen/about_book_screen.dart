@@ -29,6 +29,14 @@ class _BookreadState extends State<AboutBookScreen> {
   bool _isSharing = false;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.book.continueChapter != null) {
+      hasStartedReading = true;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 

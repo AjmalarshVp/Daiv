@@ -1,9 +1,11 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
+import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class BookBannerWidget extends StatefulWidget {
@@ -12,17 +14,19 @@ class BookBannerWidget extends StatefulWidget {
     required this.categoryName,
     required this.bookPreview,
     this.onShowAllTap,
+    required this.bookBlocContext,
   });
 
   final String categoryName;
   final List<BooksResponse> bookPreview;
   final VoidCallback? onShowAllTap;
+  final BuildContext bookBlocContext;
 
   @override
-  _BookBannerWidgetState createState() => _BookBannerWidgetState();
+  BookBannerWidgetState createState() => BookBannerWidgetState();
 }
 
-class _BookBannerWidgetState extends State<BookBannerWidget> {
+class BookBannerWidgetState extends State<BookBannerWidget> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -82,10 +86,19 @@ class _BookBannerWidgetState extends State<BookBannerWidget> {
                   image: widget.bookPreview[idx].thumbnailUrl ?? '',
                   name: widget.bookPreview[idx].bookName ?? '',
                   onTap: () {
-                    context.push(
+                    context
+                        .push(
                       Routes.aboutBookScreen,
                       extra: widget.bookPreview[idx],
-                    );
+                    )
+                        .then((_) {
+                      if (context.mounted) {
+                        context
+                            .read<BooksBloc>()
+                            .add(GetContinueReadBooksEvent());
+                      }
+                    });
+                    ;
                   },
                 ),
                 separatorBuilder: (ctx, idx) => 15.wGap,
