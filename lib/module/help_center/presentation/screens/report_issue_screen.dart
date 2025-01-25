@@ -31,7 +31,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       appBar: CustomAppBar(
         title: 'Report an issue',
       ),
@@ -218,7 +218,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
               10.hGap,
               TextWidget(
                 textContent:
-                    'Your Issue has been noted and will be resolved within 48 hours',
+                    'Your issue has been noted and will be resolved within 48 hours',
                 maxLines: 2,
                 tStyle: theme
                     .extension<TextStyleThemeExtension>()!

@@ -262,15 +262,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               style: style.bold14!,
                             ),
                             20.hGap,
-                            CustomTextFormField(
-                              textEditingController: _bioController,
-                              labelText: 'Bio',
-                              labelStyle: style.bold14!,
-                              focusNode: bioFocus,
-                              // validator: (value) =>
-                              //     textFieldValidators.validateBio(value),
-                              style: style.bold14!,
-                            ),
+
+                                CustomTextFormField(
+                                  textEditingController: _bioController,
+                                  labelText: 'Bio',
+                                  labelStyle: style.bold14!,
+                                  focusNode: bioFocus,
+                                  style: style.bold14!,
+                                ),
+
                             20.hGap,
                             Align(
                               alignment: Alignment.centerLeft,
@@ -709,7 +709,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             bottomNavigationBar: Padding(
               padding: const EdgeInsets.all(5),
               child: ValueListenableBuilder(
-                valueListenable: _bioController,
+                valueListenable: _phoneController,
                 builder: (context, val, _) {
                   return CommonElevatedButton(
                     onPressed: () async {
@@ -761,8 +761,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     label: 'Update',
                     isDisable: (_nameController.text.isEmpty ||
                         _emailController.text.isEmpty ||
-                        _phoneController.text.isEmpty ||
-                        _bioController.text.isEmpty),
+                        _phoneController.text.isEmpty
+                        ),
                   );
                 },
               ),

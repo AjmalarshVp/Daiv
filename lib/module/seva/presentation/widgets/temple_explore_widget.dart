@@ -91,14 +91,61 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           right: 15,
                           child: GestureDetector(
                             onTap: () {
+                              // Trigger event to add/remove temple to/from favorites
                               context.read<SevaBloc>().add(
-                                    AddTempleToFavEvent(
-                                      temple.templeId.toString(),
-                                    ),
-                                  );
+                                AddTempleToFavEvent(
+                                  temple.templeId.toString(),
+                                ),
+                              );
+
+                              // Update the liked status
                               setState(() {
                                 likedList[index] = !likedList[index];
                               });
+
+                              String bottomSheetText = likedList[index]
+                                  ? "Added to Favorites"
+                                  : "Removed from Favorites";
+
+                              String bottomSheetIcon = likedList[index]
+                                  ? SvgIcons.checkicon
+                                  : SvgIcons.cross_icon;
+
+                              showModalBottomSheet(
+                                context: context,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20),
+                                  ),
+                                ),
+                                builder: (context) {
+                                  Future.delayed(Duration(seconds: 3), () {
+                                    Navigator.of(context).pop();
+                                  });
+
+                                  return Container(
+                                    height: 110.h,
+                                    alignment: Alignment.center,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        CustomSvgIcons(
+                                          icon: bottomSheetIcon,
+                                          height: 25.h,
+                                          width: 25.w,
+                                        ),
+                                        10.wGap,
+                                        Text(
+                                          bottomSheetText,
+                                          style: Theme.of(context)
+                                              .extension<TextStyleThemeExtension>()
+                                              ?.bold18!,
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              );
                             },
                             child: CustomSvgIcons(
                               icon: likedList[index]
@@ -106,12 +153,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   : SvgIcons.favIcon,
                             ),
                           ),
+
+
                         ),
                       ],
                     ),
-                    const SizedBox(
-                      height: 5,
-                    ),
+                    5.hGap,
                     Padding(
                       padding: const EdgeInsets.only(left: 0),
                       child: Text(

@@ -642,26 +642,43 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
             child: Column(
               children: [
                 GestureDetector(
-                  onTap: () => _bloc.add(DoFavEvent(id: id.toString())),
+                  onTap: () {
+                    Navigator.pop(context);
+                    // Add the item to favorites
+                    _bloc.add(DoFavEvent(id: id.toString()));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Row(
+                          children: [
+                            Icon(
+                              Icons.check_circle_outline,
+                              color: Colors.green,
+                              size: 24,
+                            ),
+                            SizedBox(width: 8),
+                            Text('Added to favorites'),
+                          ],
+                        ),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  },
                   child: Row(
                     children: [
                       BlocProvider.value(
                         value: blocCtx.read<VideoBloc>(),
                         child: BlocBuilder<VideoBloc, VideoState>(
                           buildWhen: (pre, cur) {
-                            return (cur is FavState);
+                            return cur is FavState;
                           },
                           builder: (context, state) {
                             if (state is FavState) {
                               return CustomSvgIcons(
-                                icon: state.result
-                                    ? SvgIcons.filledFav
-                                    : SvgIcons.heart,
+                                icon: state.result ? SvgIcons.filledFav : SvgIcons.heart,
                               );
                             } else {
                               return CustomSvgIcons(
-                                icon:
-                                    isFav ? SvgIcons.filledFav : SvgIcons.heart,
+                                icon: isFav ? SvgIcons.filledFav : SvgIcons.heart,
                               );
                             }
                           },
@@ -670,16 +687,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       10.wGap,
                       TextWidget(
                         textContent: 'Add to favourites',
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
+                        tStyle: theme.extension<TextStyleThemeExtension>()!
                             .bold16!
-                            .copyWith(
-                              color: const Color(0xff2C2C39),
-                            ),
-                      )
+                            .copyWith(color: const Color(0xff2C2C39)),
+                      ),
                     ],
                   ),
                 ),
+
                 15.hGap,
                 GestureDetector(
                   onTap: () async {

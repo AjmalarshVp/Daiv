@@ -572,6 +572,13 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                             ),
                                           ),
                                           10.hGap,
+                                          CircleAvatar(
+                                            backgroundImage: NetworkImage(
+                                              widget.reelContent.reels.profilePicturePath,
+                                            ),
+                                            radius: 28,
+                                          ),
+                                          10.hGap,
                                           Text(
                                             'Are you sure you want to unfollow @${widget.reelContent.reels.fullName}?',
                                             style: style.bold14,
