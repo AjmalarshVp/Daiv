@@ -9,6 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -57,6 +58,19 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
           }
           if (state is HideLoadingIndicator) {
             isLoading = false;
+          }
+          if (state is MusicAddedToPlayListSuccess) {
+            if (state.added) {
+              CustomSnackBar(
+                context: context,
+                message: "Song added successfully",
+              ).showSuccess();
+            } else {
+              CustomSnackBar(
+                context: context,
+                message: "Song Already exist",
+              ).showWarning();
+            }
           }
         },
         child: CustomScaffold(

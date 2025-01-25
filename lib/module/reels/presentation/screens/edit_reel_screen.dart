@@ -74,13 +74,13 @@ class _EditReelScreenState extends State<EditReelScreen> {
         backGroundColor: Colors.white,
         title: '',
         action: [
-          GestureDetector(
-            onTap: _switchVolume,
-            child: CustomSvgIcons(
-              icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.muteIcon,
-            ),
-          ),
-          10.wGap,
+          // GestureDetector(
+          //   onTap: _switchVolume,
+          //   child: CustomSvgIcons(
+          //     icon: isOnSpeaker ? SvgIcons.speakerIcon : SvgIcons.muteIcon,
+          //   ),
+          // ),
+          // 10.wGap,
         ],
       ),
       backgroundColor: Colors.white,
@@ -168,24 +168,24 @@ class _EditReelScreenState extends State<EditReelScreen> {
                         child: CustomSvgIcons(icon: SvgIcons.refreshIcon),
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () =>
-                          _openBottomSheetForMusic(context, theme, style, size),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: theme.disabledColor,
-                          ),
-                          color: const Color(0xFFF3F1EB),
-                          shape: BoxShape.circle,
-                        ),
-                        padding: const EdgeInsets.all(24),
-                        child: CustomSvgIcons(
-                          icon: SvgIcons.musicOutlinedIcon,
-                          height: 30,
-                        ),
-                      ),
-                    ),
+                    // GestureDetector(
+                    //   onTap: () =>
+                    //       _openBottomSheetForMusic(context, theme, style, size),
+                    //   child: Container(
+                    //     decoration: BoxDecoration(
+                    //       border: Border.all(
+                    //         color: theme.disabledColor,
+                    //       ),
+                    //       color: const Color(0xFFF3F1EB),
+                    //       shape: BoxShape.circle,
+                    //     ),
+                    //     padding: const EdgeInsets.all(24),
+                    //     child: CustomSvgIcons(
+                    //       icon: SvgIcons.musicOutlinedIcon,
+                    //       height: 30,
+                    //     ),
+                    //   ),
+                    // ),
                     GestureDetector(
                       onTap: () {
                         _openBottomSheetForUpload(context, theme, style, size);

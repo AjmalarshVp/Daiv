@@ -152,6 +152,7 @@ import 'package:daiv/module/store/review/presentation/screens/arguments/review_s
 import 'package:daiv/module/store/review/presentation/screens/review_screen.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
+import 'package:daiv/module/store_module/presentation/screen/add_address_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/category_list_screen.dart';
@@ -172,13 +173,16 @@ import '../../module/astro/domain/astro_repository_impl.dart';
 import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/store/address/data/model/address_model.dart';
+import '../../module/store/address/presentation/screens/address.dart';
+// import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) => SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -523,7 +527,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.addAddressScreen,
-      builder: (context, state) => const AddNewAddressScreen(),
+      builder: (context, state) => AddAddressScreen(
+        address: state.extra != null && state.extra is Address
+            ? state.extra as Address
+            : null,
+      ),
     ),
 
     GoRoute(

@@ -46,7 +46,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     theme: theme,
                     style: style,
                     onTap: () {
-                      context.push(Routes.addressSettingsScreen);
+                      context.push(Routes.ecommAddressLandingScreen);
                     },
                     title: 'Address Settings',
                   ),
