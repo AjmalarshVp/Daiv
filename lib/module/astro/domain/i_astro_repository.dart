@@ -6,4 +6,5 @@ abstract class IAstroRepository {
   Future<AstroPanchang> fetchAstroPanchang(String date);
   Future<AstroPrediction> fetchAstroPrediction(String zodiac, String date);
   Future<AstroCalendar> fetchAstroCalendar(String date);
+  Future<AstroCalendar> fetchAstroCalendarDates(String date);
 }

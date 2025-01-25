@@ -394,8 +394,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
-                          style: style.regular12Grey?.copyWith(
-                          ),
+                          style: style.regular12Grey?.copyWith(),
                         ),
                         12.hGap,
                         CommonElevatedButton(
@@ -444,9 +443,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         8.hGap,
                         Text(
                           '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
-    style: style.regular12Grey?.copyWith(
-
-    ),),
+                          style: style.regular12Grey?.copyWith(),
+                        ),
                         12.hGap,
                         CommonElevatedButton(
                           onPressed: () => context.push(Routes.tarotCardScreen),
@@ -478,7 +476,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 children: [
                   10.hGap,
                   Center(
-
                     child: Container(
                       width: double.maxFinite,
                       padding: const EdgeInsets.all(10),
@@ -509,7 +506,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                   children: [
                                     Text(
                                       'Panchang',
-                                      style: style.bold16,
+                                      style: style.bold18,
                                     ),
                                     // GestureDetector(
                                     //   onTap: () {
@@ -526,12 +523,17 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                   ],
                                 ),
                                 10.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) =>
-                                      state.panchang.date,
+
+                                Text(
+                                  "Today",
                                   style: style.bold14,
-                                  defaultMessage: "",
                                 ),
+                                // PanchangText(
+                                //   textExtractor: (panchang) =>
+                                //       state.panchang.date,
+                                //   style: style.bold14,
+                                //   defaultMessage: "",
+                                // ),
                                 5.hGap,
                                 PanchangText(
                                   textExtractor: (panchang) =>
@@ -548,7 +550,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       child: Container(
                                         padding: const EdgeInsets.all(5),
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(14),
+                                          borderRadius:
+                                              BorderRadius.circular(14),
                                           color: Colors.white,
                                           border: Border.all(
                                             color: theme.disabledColor
@@ -599,7 +602,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                     panchang.amritKaal?.start ??
                                                         "";
                                                 final end =
-                                                    panchang.amritKaal?.end ?? "";
+                                                    panchang.amritKaal?.end ??
+                                                        "";
 
                                                 // Helper function to format time without seconds
                                                 String formatTime(String time) {
@@ -642,7 +646,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       child: Container(
                                         padding: const EdgeInsets.all(5),
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(14),
+                                          borderRadius:
+                                              BorderRadius.circular(14),
                                           color: Colors.white,
                                           border: Border.all(
                                             color: theme.disabledColor

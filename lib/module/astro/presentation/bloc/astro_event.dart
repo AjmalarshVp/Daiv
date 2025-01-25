@@ -16,3 +16,8 @@ class FetchAstroCalendarEvent extends AstroEvent {
   final String date;
   FetchAstroCalendarEvent(this.date);
 }
+
+class FetchAstroCalendarDatesEvent extends AstroEvent {
+  final String date;
+  FetchAstroCalendarDatesEvent(this.date);
+}
