@@ -1,5 +1,5 @@
-abstract class NotificationRepo {
-  getAllNotifications();
+import 'package:daiv/module/notification_all/data/model/get_notification_model.dart';
 
-  postNotificationSeen();
+abstract class NotificationRepo {
+  Future<NotificationModel> getAllNotifications();
 }

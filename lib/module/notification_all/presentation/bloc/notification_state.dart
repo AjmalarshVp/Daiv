@@ -8,5 +8,7 @@ class NotificationState extends Equatable {
 class NotificationInitialState extends NotificationState {}
 
 class AllNotificationState extends NotificationState {
-  AllNotificationState();
+  final NotificationModel data;
+
+  AllNotificationState({required this.data});
 }

@@ -1,5 +1,9 @@
+import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
+import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
@@ -43,6 +47,7 @@ class NotificationAll extends StatefulWidget {
 }
 
 class NotificationAllState extends State<NotificationAll> {
+  late NotificationBloc _bloc;
   String selectedType = 'All';
 
   final List<NotificationItem> notifications = [
@@ -188,25 +193,15 @@ class NotificationAllState extends State<NotificationAll> {
   ];
 
   @override
+  void initState() {
+    _bloc = NotificationBloc(NotificationRepoImpl())..add(GetNotification());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
-    // final filteredNotifications = selectedType == 'All'
-    //     ? notifications
-    //     : notifications.where((item) => item.category == selectedType).toList();
-
-    final newNotifications = notifications
-        .where((item) =>
-            item.state == 'New' &&
-            (selectedType == 'All' || item.category == selectedType))
-        .toList();
-
-    final pastNotifications = notifications
-        .where((item) =>
-            item.state == 'Past' &&
-            (selectedType == 'All' || item.category == selectedType))
-        .toList();
 
     return CustomScaffold(
       backgroundColor: Colors.white,
@@ -221,152 +216,191 @@ class NotificationAllState extends State<NotificationAll> {
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
-            child: Column(
-              children: [
-                SingleChildScrollView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: categories.map((category) {
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedType = category;
-                          });
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                          child: selectedType == category
-                              ? Container(
-                                  height: 44,
-                                  width: 103,
-                                  decoration: BoxDecoration(
-                                    color: Colors
-                                        .grey.shade300, // Background color
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 12, horizontal: 16),
-                                    child: Center(
-                                      child: TextWidget(
-                                        textContent: category,
-                                        tStyle: style.bold14!.copyWith(
-                                          color: Colors.black,
-                                        ),
-                                      ),
+            child: BlocProvider(
+              create: (context) => _bloc,
+              child: Column(
+                children: [
+                  SingleChildScrollView(
+                    physics: const NeverScrollableScrollPhysics(),
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: categories.map((category) {
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              selectedType = category;
+                            });
+                          },
+                          child: Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 2.0),
+                            child: selectedType == category
+                                ? Container(
+                                    height: 44,
+                                    width: 103,
+                                    decoration: BoxDecoration(
+                                      color: Colors
+                                          .grey.shade300, // Background color
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
-                                  ),
-                                )
-                              : CustomPaint(
-                                  // painter: GradientBorderPainter(),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(2),
-                                    child: Container(
-                                      height: 44,
-                                      width: 103,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8),
-                                        color: Colors.white,
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(10),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 12, horizontal: 16),
+                                      child: Center(
                                         child: TextWidget(
                                           textContent: category,
-                                          tStyle: style.regular14!.copyWith(
+                                          tStyle: style.bold14!.copyWith(
                                             color: Colors.black,
                                           ),
                                         ),
                                       ),
                                     ),
+                                  )
+                                : CustomPaint(
+                                    // painter: GradientBorderPainter(),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(2),
+                                      child: Container(
+                                        height: 44,
+                                        width: 103,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          color: Colors.white,
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(10),
+                                          child: TextWidget(
+                                            textContent: category,
+                                            tStyle: style.regular14!.copyWith(
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                        ),
-                      );
-                    }).toList(),
+                          ),
+                        );
+                      }).toList(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                // Expanded(
-                //   child: ListView.builder(
-                //     itemCount: filteredNotifications.length,
-                //     itemBuilder: (context, index) {
-                //       final item = filteredNotifications[index];
-                //       return Padding(
-                //         padding: const EdgeInsets.symmetric(vertical: 8.0),
-                //         child: NotificationCardS(
-                //           title: item.title,
-                //           timestamp: item.timestamp,
-                //           description: item.description,
-                //           buttonText: item.buttonText,
-                //           imagePath: item.imagePath,
-                //           onPressed: item.onPressed,
-                //         ),
-                //       );
-                //     },
-                //   ),
-                // ),
+                  const SizedBox(height: 10),
+                  // Expanded(
+                  //   child: ListView.builder(
+                  //     itemCount: filteredNotifications.length,
+                  //     itemBuilder: (context, index) {
+                  //       final item = filteredNotifications[index];
+                  //       return Padding(
+                  //         padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  //         child: NotificationCardS(
+                  //           title: item.title,
+                  //           timestamp: item.timestamp,
+                  //           description: item.description,
+                  //           buttonText: item.buttonText,
+                  //           imagePath: item.imagePath,
+                  //           onPressed: item.onPressed,
+                  //         ),
+                  //       );
+                  //     },
+                  //   ),
+                  // ),
 
-                Expanded(
-                  child: ListView(
-                    children: [
-                      8.hGap,
-                      if (selectedType == 'Orders') const ComingSoon(),
-                      if (newNotifications.isNotEmpty) ...[
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
-                          child: Text(
-                            'New',
-                            style: theme.textTheme.titleLarge,
-                          ),
-                        ),
+                  Expanded(
+                    child: ListView(
+                      children: [
                         8.hGap,
-                        ...newNotifications.map((item) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: NotificationCardS(
-                              title: item.title,
-                              timestamp: item.timestamp,
-                              description: item.description,
-                              buttonText: item.buttonText,
-                              imagePath: item.imagePath,
-                              onPressed: item.onPressed,
-                              showTopRightIcon: item.showTopRightIcon,
-                              iconText: item.iconText,
-                            ),
-                          );
+                        if (selectedType == 'Orders') const ComingSoon(),
+                        BlocBuilder<NotificationBloc, NotificationState>(
+                            builder: (context, state) {
+                          if (state is AllNotificationState) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (state.data.today.isNotEmpty) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 8.0),
+                                    child: Text(
+                                      'New',
+                                      style: theme.textTheme.titleLarge,
+                                    ),
+                                  ),
+                                  8.hGap,
+                                  ...List.generate(state.data.today.length,
+                                      (index) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 8.0),
+                                      child: NotificationCardS(
+                                        title: state.data.today[index].title,
+                                        timestamp:
+                                            state.data.today[index].sentAt,
+                                        description:
+                                            state.data.today[index].message,
+                                        buttonText: state
+                                            .data.today[index].buttonContent,
+                                        imagePath: '',
+                                        onPressed: () {
+                                          context.push(
+                                              state.data.today[index].path);
+                                        },
+                                        showTopRightIcon: false,
+                                      ),
+                                    );
+                                  })
+                                ],
+                                if (state.data.allMessages.isNotEmpty) ...[
+                                  16.hGap,
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 8.0),
+                                    child: Text(
+                                      'Past',
+                                      style: theme.textTheme.titleLarge,
+                                    ),
+                                  ),
+                                  8.hGap,
+                                  ...List.generate(
+                                      state.data.allMessages.length, (index) {
+                                    print(
+                                        'object----$index-----${state.data.allMessages.length}');
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 8.0),
+                                      child: NotificationCardS(
+                                        title:
+                                            state.data.allMessages[index].title,
+                                        timestamp: state
+                                            .data.allMessages[index].sentAt,
+                                        description: state
+                                            .data.allMessages[index].message,
+                                        buttonText: state.data
+                                            .allMessages[index].buttonContent,
+                                        imagePath: '',
+                                        onPressed: () {
+                                          context.push(state
+                                              .data.allMessages[index].path);
+                                        },
+                                        showTopRightIcon: false,
+                                      ),
+                                    );
+                                  })
+                                ],
+                              ],
+                            );
+                          } else {
+                            return const Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text('No notification'),
+                              ],
+                            );
+                          }
                         }),
                       ],
-                      if (pastNotifications.isNotEmpty) ...[
-                        16.hGap,
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
-                          child: Text(
-                            'Past',
-                            style: theme.textTheme.titleLarge,
-                          ),
-                        ),
-                        8.hGap,
-                        ...pastNotifications.map((item) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: NotificationCardS(
-                              title: item.title,
-                              timestamp: item.timestamp,
-                              description: item.description,
-                              buttonText: item.buttonText,
-                              imagePath: item.imagePath,
-                              onPressed: item.onPressed,
-                              showTopRightIcon: item.showTopRightIcon,
-                              iconText: item.iconText,
-                            ),
-                          );
-                        }),
-                      ],
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
