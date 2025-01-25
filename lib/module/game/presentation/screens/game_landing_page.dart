@@ -197,7 +197,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                 24.hGap,
                 CardGradientBorder(
                   onPressed: () {
-                    context.push(Routes.quizLp);
+                    context.push(Routes.quizLandingPage);
                   },
                   height: 70.h,
                   widgets: Row(
@@ -458,7 +458,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         ),
                       ),
                       Positioned(
-                        bottom: 85,
+                        bottom: 95,
                         child: ValueListenableBuilder(
                             valueListenable: earnedMudras,
                             builder: (context, val, _) {
