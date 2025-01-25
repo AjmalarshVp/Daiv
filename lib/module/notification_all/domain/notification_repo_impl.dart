@@ -9,11 +9,19 @@ class NotificationRepoImpl extends NotificationRepo {
   final NetworkService _service = NetworkService();
 
   @override
-  Future<NotificationModel> getAllNotifications() async {
+  Future<NotificationModel> getAllNotifications(String type) async {
     try {
-      NetworkResponseModel model = await _service.get(
-        endpoint: ApiEndPoints.getNotification,
-      );
+      NetworkResponseModel model;
+      if (type == '') {
+        model = await _service.get(
+          endpoint: ApiEndPoints.getNotification,
+        );
+      } else {
+        model = await _service
+            .get(endpoint: ApiEndPoints.getNotification, queryParameters: {
+          'category': type,
+        });
+      }
       if (model.error) {
         throw model;
       }

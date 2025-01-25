@@ -2,6 +2,8 @@
 
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
+import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
@@ -120,9 +122,29 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               Row(
                 children: [
                   15.wGap,
-                  CustomSvgIcons(
-                    icon: SvgIcons.notificationdot,
-                    onTap: () => context.push(Routes.notificationAllPage),
+                  BlocProvider(
+                    create: (context) =>
+                        NotificationBloc(NotificationRepoImpl())
+                          ..add(GetNotification(type: '')),
+                    child: BlocBuilder<NotificationBloc, NotificationState>(
+                      builder: (context, state) {
+                        if (state is AllNotificationState) {
+                          return CustomSvgIcons(
+                            icon: (state.data.today.isEmpty)
+                                ? SvgIcons.notificationIcon
+                                : SvgIcons.notificationdot,
+                            onTap: () =>
+                                context.push(Routes.notificationAllPage),
+                          );
+                        } else {
+                          return CustomSvgIcons(
+                            icon: SvgIcons.notificationIcon,
+                            onTap: () =>
+                                context.push(Routes.notificationAllPage),
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ],
               ),
@@ -149,7 +171,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ...?addNewAction,
             15.wGap,
-          ], // Corrected here
+          ],
+      // Corrected here
       systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: statusBarColor ?? Colors.transparent,
           statusBarBrightness: statusBarBrightness ?? Brightness.light,

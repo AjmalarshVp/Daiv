@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/module/notification_all/data/model/get_notification_model.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo.dart';
 import 'package:equatable/equatable.dart';
@@ -15,7 +17,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   _getNotification(
       GetNotification event, Emitter<NotificationState> emit) async {
-    NotificationModel data = await repository.getAllNotifications();
+    print('object-------${event.type}');
+    NotificationModel data = await repository.getAllNotifications(event.type);
 
     emit(AllNotificationState(data: data));
   }
