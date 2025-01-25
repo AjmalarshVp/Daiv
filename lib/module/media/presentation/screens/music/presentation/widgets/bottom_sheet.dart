@@ -87,12 +87,41 @@ void showOptions(
             leading: CustomSvgIcons(
               width: 24.0,
               height: 24.0,
-              icon: !isFav ? SvgIcons.filledFav : SvgIcons.heart,
+              icon: !isFav ? SvgIcons.heart : SvgIcons.filledFav,
             ),
             title: const Text('Add to Favourites'),
             onTap: () {
               Navigator.pop(context);
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  backgroundColor: Colors.white,
+                  content: Container(
+                    height: 70,
+                    padding: const EdgeInsets.all(10),
+                    color: Colors.white,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomSvgIcons(
+                          width: 24.0,
+                          height: 24.0,
+                          icon: SvgIcons.checkicon,
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Added to Favourites',
+                          style: TextStyle(
+                            fontSize: 16.0,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
             },
           ),
           ListTile(

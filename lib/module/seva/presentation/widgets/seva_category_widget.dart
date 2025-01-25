@@ -234,7 +234,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             txt,
             style: theme
                 .extension<TextStyleThemeExtension>()
-                ?.medium18!
+                ?.bold18!
                 .copyWith(color: Colors.black),
           ),
         ),
