@@ -13,7 +13,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'music_event.dart';
-
 part 'music_state.dart';
 
 class MusicBloc extends Bloc<MusicEvent, MusicState> {
@@ -191,6 +190,6 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
 
   _likeUnLikeMusics(LikeUnlikeMusic event, Emitter<MusicState> emit) async {
     bool res = await repository.likeMusic(event.songId);
-    // emit(LikeUnlikeMusic(data: res));
+    emit(SongLikedState(data: res));
   }
 }

@@ -183,13 +183,21 @@ class _SongPlayerState extends State<SongPlayer>
                                     touchableWidth: 30.w,
                                     icon: SvgIcons.menuThreeDot,
                                     onTap: () {
-                                      FavouritesHamburger.show(
-                                          context,
-                                          widget.songs.songs[index.value].id,
+                                      FavouritesHamburger()
+                                          .show(
+                                              context,
+                                              widget
+                                                  .songs.songs[index.value].id,
+                                              widget.songs.songs[index.value]
+                                                  .favourite,
+                                              widget.songs.songs[index.value]
+                                                  .songName)
+                                          .then((value) {
+                                        if (value != null) {
                                           widget.songs.songs[index.value]
-                                              .favourite,
-                                          widget.songs.songs[index.value]
-                                              .songName);
+                                              .favourite = value;
+                                        }
+                                      });
                                     },
                                   ),
                                 ],

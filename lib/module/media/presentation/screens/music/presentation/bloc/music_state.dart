@@ -88,12 +88,12 @@ final class FetchArtistsState extends MusicState {
 }
 
 class SongLikedState extends MusicState {
-  final int songId;
+  final bool data;
 
-  SongLikedState({required this.songId});
+  SongLikedState({required this.data});
 
   @override
-  List<Object> get props => [songId];
+  List<Object> get props => [data];
 }
 
 class SongLikeErrorState extends MusicState {
