@@ -20,7 +20,8 @@ class VideoCategory extends StatelessWidget {
       required this.id,
       required this.onPressedThreeDot,
       required this.onPop});
-  final Function(VideoContent index) onPressedThreeDot;
+  final Function(VideoContent index, BuildContext blocContext, int categoryId)
+      onPressedThreeDot;
   final VoidCallback onPop;
 
   final String categoryName;
@@ -174,9 +175,12 @@ class VideoCategory extends StatelessWidget {
                                     ),
                                     CustomSvgIcons(
                                       height: 20.h,
+                                      expandTouchable: true,
+                                      touchableHeight: 22.h,
+                                      touchableWidth: 20.w,
                                       icon: SvgIcons.menuThreeDot,
-                                      onTap: () =>
-                                          onPressedThreeDot(state.model[index]),
+                                      onTap: () => onPressedThreeDot(
+                                          state.model[index], context, id),
                                     ),
                                     0.wGap,
                                   ],

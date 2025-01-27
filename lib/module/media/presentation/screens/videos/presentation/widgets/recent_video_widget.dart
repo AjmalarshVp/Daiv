@@ -126,6 +126,9 @@ class RecentVideoWidget extends StatelessWidget {
                             ),
                             CustomSvgIcons(
                               height: 20.h,
+                              expandTouchable: true,
+                              touchableHeight: 22.h,
+                              touchableWidth: 20.w,
                               icon: SvgIcons.menuThreeDot,
                               onTap: () => onPressedThreeDot(data[index]),
                             ),

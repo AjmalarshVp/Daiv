@@ -3,9 +3,13 @@ import 'package:flutter/material.dart';
 class AddAddressWidget extends StatefulWidget {
   final String text;
   final TextEditingController controller;
+  final TextInputType? keyboardType;
 
   const AddAddressWidget(
-      {Key? key, required this.controller, required this.text})
+      {Key? key,
+      required this.controller,
+      required this.text,
+      this.keyboardType})
       : super(key: key);
 
   @override
@@ -35,7 +39,7 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
           height: 50,
           child: TextField(
             controller: widget.controller,
-            keyboardType: TextInputType.number,
+            keyboardType: widget.keyboardType,
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 borderSide: const BorderSide(

@@ -1,16 +1,12 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/store_module/presentation/widget/phone_number_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../../utils/common_widgets/custom_snack_bar.dart';
-import '../../../../../utils/constants/assets_path.dart';
 import '../../data/model/address_model.dart';
 import '../../domain/address_repo_impl.dart';
 import '../bloc/address_bloc.dart';
@@ -446,6 +442,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     AddAddressWidget(
                       text: 'Pin Code*',
                       controller: pinCode,
+                      keyboardType: TextInputType.number,
                     ),
                     const SizedBox(height: 16),
                     Row(
