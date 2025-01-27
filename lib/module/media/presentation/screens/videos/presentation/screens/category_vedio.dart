@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 class CategoryVideo extends StatefulWidget {
   const CategoryVideo({super.key, required this.argument});
+
   final CategoryVideoArgument argument;
 
   @override
@@ -149,6 +150,9 @@ class _CategoryVideoState extends State<CategoryVideo> {
                               ],
                             ),
                             CustomSvgIcons(
+                              expandTouchable: true,
+                              touchableHeight: 40.h,
+                              touchableWidth: 30.w,
                               onTap: () => _showCustomBottomSheet(context,
                                   false, widget.argument.model[index].id),
                               icon: SvgIcons.menuThreeDot,
