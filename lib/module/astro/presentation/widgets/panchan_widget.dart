@@ -22,24 +22,23 @@ class _PanchangWidgetState extends State<PanchangWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
 
+          Row(
+            children: [
+              TextWidget(
+                textContent: 'Today',
+                tStyle: theme
+                    .extension<TextStyleThemeExtension>()!
+                    .bold18!
+                    .copyWith(
+                  color: Colors.black,
+                ),
+                maxLines: 3,
+                tAlign: TextAlign.left,
+                overFlow: TextOverflow.ellipsis,
+              ),
 
-          // PanchangText(
-          //   textExtractor: (panchang) => panchang.day,
-          //   style: style.bold16,
-          //   defaultMessage: "",
-          // ),
 
-          TextWidget(
-            textContent: 'Today',
-            tStyle: theme
-                .extension<TextStyleThemeExtension>()!
-                .bold18!
-                .copyWith(
-              color: Colors.black,
-            ),
-            maxLines: 3,
-            tAlign: TextAlign.left,
-            overFlow: TextOverflow.ellipsis,
+            ],
           ),
           PanchangText(
             textExtractor: (panchang) => panchang.date,
@@ -240,17 +239,9 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-
-
-                                Text(
+Text(
                                   '(Sunrise)',
-                                  style: style.bold14,
-                                ),                              ],
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
+                                  style: style.bold14,),],)],),),),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -296,19 +287,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                 ),
                                 Text(
                                   '(Sunset)',
-                                  style: style.bold14,
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+                                  style: style.bold14,),],)],),),),],),],),),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -377,16 +356,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text(
-                                  '(Moonrise)',
-                                  style: style.bold14,
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
+                                Text('(Moonrise)', style: style.bold14,),],)],),),),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -399,10 +369,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                               color: const Color(0xFF000000).withOpacity(0.14),
                               blurRadius: 3,
                               spreadRadius: 1,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
+                              offset: const Offset(0, 5),),],),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -432,19 +399,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                 ),
                                 Text(
                                   '(Moonset)',
-                                  style: style.bold14,
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+                                  style: style.bold14,),],)],),),),],),],),),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -508,12 +463,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                               textExtractor: (panchang) =>
                                   "${panchang.amritKaal?.end}",
                               style: style.medium11,
-                              defaultMessage: "",
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                              defaultMessage: "",),],),),),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -529,8 +479,6 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                               style: style.bold14,
                             ),
                             7.hGap,
-
-                            // First PanchangText for 'start' time
                             PanchangText(
                               textExtractor: (panchang) =>
                                   "${panchang.brahmaMuhurta?['start']}",
@@ -538,44 +486,17 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                               defaultMessage: "",
                             ),
                             4.hGap,
-                            // Space between elements
-                            // "To" text in between
                             Text(
                               'To',
                               style: style.medium11,
                             ),
                             4.hGap,
-                            // Space between elements
-                            // Second PanchangText for 'end' time
+
                             PanchangText(
                               textExtractor: (panchang) =>
                                   "${panchang.brahmaMuhurta?['end']}",
                               style: style.medium11,
-                              defaultMessage: "",
-                            ),
-
-                            //
-                            // PanchangText(
-                            //   textExtractor: (panchang) {
-                            //     // Assuming brahmaMuhurta is a Map or an object with start and end properties
-                            //     final start = panchang.brahmaMuhurta?['start']; // or panchang.brahmaMuhurta.start
-                            //     final end = panchang.brahmaMuhurta?['end']; // or panchang.brahmaMuhurta.end
-                            //
-                            //     // Format the start and end times as you want
-                            //     return "${start} To\n${end}";
-                            //   },
-                            //   style: style.regular14lightGrey,
-                            //   defaultMessage: "",
-                            // )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+                              defaultMessage: "",),],),),),],),],),),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -631,27 +552,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   return "${parts[0]}\n     To \n${parts[1]}";
                                 }
                                 return timeRange; // Fallback if the expected format is not found
-                              },
-                              style: style.medium11,
-                              defaultMessage: "",
-                            ),
-                            ////break reponce with  /n
-                            // 4.hGap,
-                            // Text(
-                            //   'To',
-                            //   style: style
-                            //       .regular14lightGrey,
-                            // ),
-                            // 4.hGap,
-                            // PanchangText(
-                            //   textExtractor: (panchang) => "${panchang.gulikaKaal}",
-                            //   style: style
-                            //       .regular14lightGrey,                                                        defaultMessage: "",
-                            // ),
-                          ],
-                        ),
-                      ),
-                    ),
+                              }, style: style.medium11,
+                              defaultMessage: "",),],),),),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -674,34 +576,6 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   final parts = timeRange.split(" to ");
                                   return "${parts[0]}\n     To \n${parts[1]}";
                                 }
-                                return timeRange; // Fallback if the expected format is not found
-                              },
+                                return timeRange; },
                               style: style.medium11,
-                              defaultMessage: "",
-                            ),
-                            // Text(
-                            //   'To',
-                            //   style: style
-                            //       .regular14lightGrey,
-                            // ),
-                            // 4.hGap,
-                            // PanchangText(
-                            //   textExtractor: (panchang) => "${panchang.rahuKaal}",
-                            //   style: style
-                            //       .regular14lightGrey,                                                        defaultMessage: "",
-                            // ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          10.hGap,
-        ],
-      ),
-    );
-  }
-}
+                              defaultMessage: "",),],),),),],),],),), 10.hGap,],),);}}
