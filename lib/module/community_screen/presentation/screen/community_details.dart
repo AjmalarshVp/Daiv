@@ -282,7 +282,7 @@ class _CommunityCardState extends State<CommunityCard> {
                           child: Padding(
                             padding: const EdgeInsets.all(8),
                             child: Text(
-                              "Uploaded on ${widget.post.eventDate?.day}-${widget.post.eventDate?.month}-${widget.post.eventDate?.year}",
+                              "Uploaded on ${widget.post.updatedAt?.day}/${widget.post.updatedAt?.month}/${widget.post.updatedAt?.year}",
                               style: style.regular14lightGrey,
                             ),
                           ),
@@ -370,7 +370,7 @@ class _CommunityCardState extends State<CommunityCard> {
                                 // 100.wGap,
                                 const Spacer(),
                                 Text(
-                                  'Event date:${DateFormat('yyyy-MM-dd').format(widget.post.eventDate ?? DateTime.now())}',
+                                  'Event date:${DateFormat('yyyy/MM/dd').format(widget.post.eventDate ?? DateTime.now())}',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,

@@ -182,7 +182,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           ),
                         ),
                         5.wGap,
-                        CustomSvgIcons(
+                       /* CustomSvgIcons(
                           icon: SvgIcons.starIcon,
                           height: 15,
                         ),
@@ -204,7 +204,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                               .extension<TextStyleThemeExtension>()
                               ?.greyRegular10!
                               .copyWith(fontSize: 14),
-                        ),
+                        ),*/
                       ],
                     ),
                     5.hGap,

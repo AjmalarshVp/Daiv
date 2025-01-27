@@ -14,6 +14,7 @@ class ExploreTempleDataWithAllItems {
     required this.rating,
     required this.templeThumbnailUrl,
     required this.favourite,
+    required this.joined,
   });
 
   final num? templeId;
@@ -30,6 +31,7 @@ class ExploreTempleDataWithAllItems {
   final num? rating;
   final String? templeThumbnailUrl;
   final bool? favourite;
+  final bool? joined;
 
   ExploreTempleDataWithAllItems copyWith({
     num? templeId,
@@ -46,6 +48,7 @@ class ExploreTempleDataWithAllItems {
     num? rating,
     String? templeThumbnailUrl,
     bool? favourite,
+    bool? joined,
   }) {
     return ExploreTempleDataWithAllItems(
       templeId: templeId ?? this.templeId,
@@ -62,6 +65,7 @@ class ExploreTempleDataWithAllItems {
       rating: rating ?? this.rating,
       templeThumbnailUrl: templeThumbnailUrl ?? this.templeThumbnailUrl,
       favourite: favourite ?? this.favourite,
+      joined: joined ?? this.joined,
     );
   }
 
@@ -81,6 +85,7 @@ class ExploreTempleDataWithAllItems {
       rating: json["rating"],
       templeThumbnailUrl: json["templeThumbnailUrl"],
       favourite: json["favourite"],
+      joined: json["joined"],
     );
   }
 
@@ -99,6 +104,7 @@ class ExploreTempleDataWithAllItems {
     "rating": rating,
     "templeThumbnailUrl": templeThumbnailUrl,
     "favourite": favourite,
+    "joined": joined,
   };
 
 }
