@@ -45,7 +45,8 @@ class MeditationScreen extends StatefulWidget {
 
 GlobalKey imageKey = GlobalKey();
 
-class _MeditationScreenState extends State<MeditationScreen> {
+class _MeditationScreenState extends State<MeditationScreen>
+    with WidgetsBindingObserver {
   final AudioPlayerService _player = AudioPlayerService();
   late MeditationBloc _meditationBloc;
   String formatDuration(Duration d) {
@@ -57,12 +58,10 @@ class _MeditationScreenState extends State<MeditationScreen> {
 
   @override
   void initState() {
+    WidgetsBinding.instance.addObserver(this);
     _meditationBloc = MeditationBloc(MeditationRepoImpl());
-
     startMusic();
-
     super.initState();
-
     WidgetsBinding.instance.addPostFrameCallback(
         (_) => ShowCaseWidget.of(context).startShowCase([imageKey]));
   }
@@ -74,7 +73,7 @@ class _MeditationScreenState extends State<MeditationScreen> {
           index: 0,
           onDone: () {
             GameDialogBox.showWohDialog(context,
-                buttonName: 'Level ${widget.nextLevel}',
+                buttonName: 'Go to levels',
                 desc: 'Congratulations Levelled Up', onTap: () {
               context.go(Routes.meditationLevelScreen);
             });
@@ -89,8 +88,21 @@ class _MeditationScreenState extends State<MeditationScreen> {
   @override
   void dispose() {
     stopMusic();
-
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden) {
+      stopMusic();
+    } else if (state == AppLifecycleState.resumed) {
+      context.pop();
+    }
+    super.didChangeAppLifecycleState(state);
   }
 
   @override
