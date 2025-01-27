@@ -26,6 +26,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   bool _isSharing = false;
   bool isLiked = false;
   bool isFollow = false;
+  bool isExpanded = false;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -163,9 +164,15 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                           ],
                         ),
                         const SizedBox(height: 10),
-                        Text(
-                          widget.reelContent.description,
-                          style: const TextStyle(color: Colors.white),
+                        GestureDetector(
+                          onTap: () => setState(
+                            () => isExpanded = !isExpanded,
+                          ),
+                          child: Text(
+                            widget.reelContent.description,
+                            maxLines: isExpanded ? null : 1,
+                            style: const TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),

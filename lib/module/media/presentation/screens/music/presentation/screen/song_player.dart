@@ -178,6 +178,9 @@ class _SongPlayerState extends State<SongPlayer>
                                   ),
                                   CustomSvgIcons(
                                     height: 15.h,
+                                    expandTouchable: true,
+                                    touchableHeight: 40.h,
+                                    touchableWidth: 30.w,
                                     icon: SvgIcons.menuThreeDot,
                                     onTap: () {
                                       FavouritesHamburger.show(

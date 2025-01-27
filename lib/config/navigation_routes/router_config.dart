@@ -1,5 +1,4 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-import 'package:daiv/module/account_settings/presentation/screens/add_new_address_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
@@ -29,9 +28,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_scree
 import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
-import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/product_seemore_screen.dart';
@@ -60,7 +57,6 @@ import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.d
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
-import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
@@ -153,7 +149,6 @@ import 'package:daiv/module/store/review/presentation/screens/arguments/review_s
 import 'package:daiv/module/store/review/presentation/screens/review_screen.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/add_address_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/category_list_screen.dart';
@@ -232,7 +227,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mainTab,
       builder: (context, state) => MainTab(
-        index: state.extra as MainTabArgument?,
+        index: state.extra as int? ?? 0,
       ),
     ),
     GoRoute(
@@ -672,15 +667,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.musicShowMore,
-      builder: (context, state) => MusicSeeMoreScreen(
-        musicItems: state.extra as List<MusicContent>,
-      ),
+      builder: (context, state) => const MusicSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.videoShowMore,
-      builder: (context, state) => VideoSeeMoreScreen(
-        videoItems: state.extra as List<FavVideo>,
-      ),
+      builder: (context, state) => const VideoSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.templeShowMore,

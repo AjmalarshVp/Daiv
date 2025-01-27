@@ -11,6 +11,7 @@ part 'fav_state.dart';
 
 class FavBloc extends Bloc<FavEvent, FavState> {
   late FavRepo repository;
+
   FavBloc(this.repository) : super(FavInitial()) {
     on<GetFavVideos>(_getFavVideos);
     on<GetFavMusics>(_getFavMusics);
@@ -18,7 +19,9 @@ class FavBloc extends Bloc<FavEvent, FavState> {
     on<GetFavTemples>(_getFavTemples);
     on<LikeUnLikeMusics>(_likeUnLikeMusics);
     on<LikeUnLikeBook>(_likeUnLikeBook);
+    on<LikeUnLikeVideo>(_likeUnLikeVideo);
   }
+
   _getFavVideos(GetFavVideos event, Emitter<FavState> emit) async {
     List<FavVideo> data = await repository.getAllFavVideo();
     emit(FavVideosState(data: data));
@@ -46,5 +49,10 @@ class FavBloc extends Bloc<FavEvent, FavState> {
 
   _likeUnLikeBook(LikeUnLikeBook event, Emitter<FavState> emit) async {
     bool res = await repository.likeBook(event.id);
+  }
+
+  _likeUnLikeVideo(LikeUnLikeVideo event, Emitter<FavState> emit) async {
+    bool res = await repository.likeVideo(event.id);
+    add(GetFavVideos());
   }
 }

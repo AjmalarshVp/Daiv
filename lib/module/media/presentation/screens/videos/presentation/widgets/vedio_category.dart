@@ -20,12 +20,14 @@ class VideoCategory extends StatelessWidget {
       required this.id,
       required this.onPressedThreeDot,
       required this.onPop});
+
   final Function(VideoContent index) onPressedThreeDot;
   final VoidCallback onPop;
 
   final String categoryName;
   final bool showMore;
   final int id;
+
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
     int remainingSeconds = seconds % 60;
@@ -174,6 +176,9 @@ class VideoCategory extends StatelessWidget {
                                     ),
                                     CustomSvgIcons(
                                       height: 20.h,
+                                      expandTouchable: true,
+                                      touchableHeight: 20.h,
+                                      touchableWidth: 30.w,
                                       icon: SvgIcons.menuThreeDot,
                                       onTap: () =>
                                           onPressedThreeDot(state.model[index]),
