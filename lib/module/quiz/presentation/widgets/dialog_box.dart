@@ -54,11 +54,11 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
-                SizedBox(height: 10),
+                10.hGap,
                 Image.asset(
-                  GifPath.sad, // Path to your GIF file
-                  height: 100, // Adjust the height if needed
-                  width: 100, // Adjust the width if needed
+                  GifPath.sad,
+                  height: 100.h,
+                  width: 100.w,
                 ),
                 Spacer(),
                 CommonElevatedButton(
@@ -136,6 +136,9 @@ class QuizDialogBox {
                   label: 'Read Astro',
                   bgColor: Colors.white,
                   textColor: Colors.black,
+                  onPressed: () {
+                    context.push(Routes.astroLandingScreen);
+                  },
                 ),
               ],
             ),
@@ -187,6 +190,12 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
+               10.hGap,
+                Image.asset(
+                  GifPath.sad,
+                  height: 100.h,
+                  width: 100.w,
+                ),
                 const Spacer(),
                 TextWidget(
                   textContent:
@@ -202,6 +211,7 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  textColor: Colors.black,
                   onPressed: () {
                     context.push(Routes.gameLandingPage);
                   },
