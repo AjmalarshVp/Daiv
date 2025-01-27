@@ -7,6 +7,7 @@ class Routes {
   static const registrationScreen = '/registrationScreen';
   static const homeScreen = '/homeScreen';
   static const mainTab = '/mainTab';
+  static const reelsLandingPage = '/reelsLandingPage';
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const languageSelectionScreen = '/languageSelectionScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
