@@ -249,20 +249,26 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                       _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
                     },
                     calendarStyle: CalendarStyle(
-                      defaultTextStyle: const TextStyle(
+                      defaultTextStyle:  TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      weekendTextStyle: const TextStyle(
+                      weekendTextStyle:  TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      todayDecoration: const BoxDecoration(
+                      todayTextStyle: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                      ),
+
+                      todayDecoration:  BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.transparent,
                         image: DecorationImage(
                           fit: BoxFit.cover,
-                          image: AssetImage(AssetsPath.currentDate), // Image path
+                          image: AssetImage(AssetsPath.currentDate),
+                          // Image path
                         ),
                       ),
                       selectedDecoration: BoxDecoration(
