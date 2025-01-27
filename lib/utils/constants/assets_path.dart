@@ -14,6 +14,8 @@ class AssetsPath {
   static const temple = "assets/svg/temple.png";
 
   static const currentDate = "assets/png/CalanderDate.png";
+  static const selectedDate = "assets/svg/selected_date.svg";
+
 
   static const signUpCover = "assets/png/signup_cover.png";
   static const daivLogo = "assets/png/daiv_logo.png";
@@ -184,6 +186,7 @@ class AssetsPath {
   static const purohit = "assets/png/purohit_man.png";
   static const bg_new = "assets/png/bg_new.png";
   static const flower_wall = "assets/png/flower_wall.png";
+  // static const selectedDate = "assets/svg/selected_date.svg";
 
   static const store_image1 = "assets/png/store_image.png";
   static const store_image2 = "assets/png/store_image2.png";
@@ -207,7 +210,6 @@ class GifPath {
   static const wordWinWord = 'assets/gif/words_win_word.gif';
   static const chakraImage = "assets/png/chakra_image.png";
   static const tarotCard = "assets/png/tarot_card.png";
-  static const selectedDate = "assets/png/selected_date.png";
   static const heartIcon = "assets/png/health_icon.png";
   static const health = "assets/png/health_icon.png";
   static const loveIcon = "assets/png/love_icon.png";
