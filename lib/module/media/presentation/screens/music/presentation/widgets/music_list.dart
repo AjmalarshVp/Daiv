@@ -30,7 +30,7 @@ class MusicList extends StatefulWidget {
 class _MusicListState extends State<MusicList> {
   bool _isSharing = false;
   late MusicBloc musicBloc;
-  List<bool>isFav=[];
+  List<bool> isFav = [];
 
   @override
   void initState() {
@@ -128,10 +128,10 @@ class _MusicListState extends State<MusicList> {
                         },
                       );
                     },
-                    child: Container(
+                    child: SizedBox(
                       height: 60,
                       width: 40,
-
+                      // color: Colors.green,
                       // padding: const EdgeInsets.all(8.0),
                       child: Padding(
                         padding: const EdgeInsets.only(left: 10),

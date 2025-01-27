@@ -8,6 +8,10 @@ import 'package:daiv/module/game/domain/game_repo_impl.dart';
 import 'package:daiv/module/game/presentation/bloc/game_bloc.dart';
 import 'package:daiv/module/game/presentation/widgets/card_button.dart';
 import 'package:daiv/module/game/presentation/widgets/card_gradient_border.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -157,23 +161,36 @@ class _GameLandingPageState extends State<GameLandingPage> {
               height: 36,
               width: 140,
               decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
-              child: Row(
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.only(left: 8.0),
-                    child: Text(
-                      "Mudras: 224",
-                      style: TextStyle(
-                        color: Color(0xff020101),
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: Image.asset(AssetsPath.mudrasIcon)),
-                ],
+              child: BlocProvider(
+                create: (context) =>
+                    ProfileBloc(profileRepository: ProfileRepository())
+                      ..add(GetAllCoinsEvent()),
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    int mudras = 0;
+                    if (state is AllCoinsFetchedState) {
+                      mudras = state.coins.totalPointsEarned?.toInt() ?? 0;
+                    }
+                    return Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8.0),
+                          child: Text(
+                            "Mudras: $mudras",
+                            style: const TextStyle(
+                              color: Color(0xff020101),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                            padding: const EdgeInsets.only(left: 8.0),
+                            child: Image.asset(AssetsPath.mudrasIcon)),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

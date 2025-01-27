@@ -22,10 +22,18 @@ class GetFavTemples extends FavEvent {
 
 class LikeUnLikeMusics extends FavEvent {
   final int id;
+
   LikeUnLikeMusics({required this.id});
 }
 
 class LikeUnLikeBook extends FavEvent {
   final int id;
+
   LikeUnLikeBook({required this.id});
+}
+
+class LikeUnLikeVideo extends FavEvent {
+  final int id;
+
+  LikeUnLikeVideo({required this.id});
 }

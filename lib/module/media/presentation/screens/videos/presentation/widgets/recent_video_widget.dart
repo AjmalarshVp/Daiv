@@ -17,6 +17,7 @@ class RecentVideoWidget extends StatelessWidget {
       required this.data,
       required this.onPressedThreeDot,
       required this.onPop});
+
   final String categoryName;
   final bool showMore;
   final List<RecentlyPlayedContent> data;

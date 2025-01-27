@@ -27,6 +27,7 @@ class VideoCategory extends StatelessWidget {
   final String categoryName;
   final bool showMore;
   final int id;
+
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
     int remainingSeconds = seconds % 60;
