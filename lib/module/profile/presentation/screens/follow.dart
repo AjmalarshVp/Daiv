@@ -146,16 +146,21 @@ class _FollowReportState extends State<FollowReport> {
             }
             if (state.isFollowing) {
               print("ajmal");
-              filteredFollowingList = filteredFollowingList.map((user) {
-                if (user.followingId == state.userId) {
-                  followerList.remove(user);
-                }
-                return user;
+              print(filteredFollowingList.length);
+              filteredFollowingList = filteredFollowingList.where((user) {
+                return user.followingId != state.userId;
               }).toList();
+              // filteredFollowingList = filteredFollowingList.map((user) {
+              //   if (user.followingId == state.userId) {
+              //     filteredFollowingList.remove(user);
+              //   }
+              //   return user;
+              // }).toList();
               if (_searchController.text.isNotEmpty) {
                 _searchController.clear();
               }
-              buttonLoading = false;
+              filteredFollowingList.length;
+              // print(filteredFollowingList[0].followingName);
             }
           }
         },
@@ -233,6 +238,7 @@ class _FollowReportState extends State<FollowReport> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
+                                  print(".........followers");
                                   setState(() {
                                     selectedType = 'Followers';
                                   });
@@ -258,6 +264,8 @@ class _FollowReportState extends State<FollowReport> {
                                     ),
                                   ),
                                   onPressed: () {
+                                    profileBloc.add(GetAllFollowersEvent());
+
                                     setState(() {
                                       selectedType =
                                           'Followers'; // Select Followers
@@ -279,6 +287,8 @@ class _FollowReportState extends State<FollowReport> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
+                                  print(".........folling");
+
                                   setState(() {
                                     selectedType =
                                         'Following'; // Select Following
@@ -307,6 +317,7 @@ class _FollowReportState extends State<FollowReport> {
                                     ),
                                   ),
                                   onPressed: () {
+                                    profileBloc.add(GetAllFollowingEvent());
                                     setState(() {
                                       selectedType =
                                           'Following'; // Select Following

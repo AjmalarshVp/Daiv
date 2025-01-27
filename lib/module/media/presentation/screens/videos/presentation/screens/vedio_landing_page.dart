@@ -68,11 +68,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         categoryName: 'Continue Watching',
                         data: state.model,
                         onPressedThreeDot: (index) => _showCustomBottomSheet(
-                          context,
-                          context,
-                          false,
-                          index.videoId,
-                        ),
+                            context, context, index.favourite, index.videoId,
+                            isRecentlyPlayed: true),
                         onPop: () => _bloc.add(GetAllRecentVideo()),
                       );
                     } else {
@@ -95,11 +92,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         categoryName: 'Trending Videos',
                         data: state.model,
                         onPressedThreeDot: (index) => _showCustomBottomSheet(
-                          context,
-                          context,
-                          index.favourite,
-                          index.id,
-                        ),
+                            context, context, index.favourite, index.id,
+                            isTrending: true),
                         onPop: () => _bloc.add(GetAllRecentVideo()),
                       );
                     } else {
@@ -123,13 +117,10 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                             categoryName: state.categoryModel[index].name,
                             id: state.categoryModel[index].id,
                             onPop: () => _bloc.add(GetAllRecentVideo()),
-                            onPressedThreeDot: (index) =>
+                            onPressedThreeDot: (index, blocCtx, categoryId) =>
                                 _showCustomBottomSheet(
-                              context,
-                              context,
-                              index.favourite,
-                              index.id,
-                            ),
+                                    context, blocCtx, index.favourite, index.id,
+                                    isAll: true, categoryId: categoryId),
                           );
                         }),
                       );
@@ -150,8 +141,12 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
     BuildContext ctx,
     BuildContext blocCtx,
     bool isFav,
-    int id,
-  ) {
+    int id, {
+    bool isTrending = false,
+    bool isRecentlyPlayed = false,
+    bool isAll = false,
+    int categoryId = -1,
+  }) {
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -162,89 +157,89 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       builder: (BuildContext context) {
         final appLocalizations = AppLocalizations.of(context)!;
 
-        return CustomBottomSheetContent(
-          outerPadding: EdgeInsets.zero,
-          height: 120.h,
-          widget: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: [
-                GestureDetector(
-                  onTap: () => _bloc.add(DoFavEvent(id: id.toString())),
-                  child: Row(
-                    children: [
-                      BlocProvider.value(
-                        value: blocCtx.read<VideoBloc>(),
-                        child: BlocBuilder<VideoBloc, VideoState>(
-                          buildWhen: (pre, cur) {
-                            return (cur is FavState);
-                          },
-                          builder: (context, state) {
-                            if (state is FavState) {
-                              return CustomSvgIcons(
-                                icon: state.result
-                                    ? SvgIcons.favIcon
-                                    : SvgIcons.heartIcon,
-                                color: theme
-                                    .extension<CustomColors>()!
-                                    .grayColors
-                                    .secondColor,
-                              );
-                            } else {
-                              return CustomSvgIcons(
-                                icon: isFav
-                                    ? SvgIcons.favIcon
-                                    : SvgIcons.heartIcon,
-                                color: theme
-                                    .extension<CustomColors>()!
-                                    .grayColors
-                                    .secondColor,
-                              );
-                            }
-                          },
-                        ),
+        return BlocProvider.value(
+          value: _bloc,
+          child: BlocListener<VideoBloc, VideoState>(
+            listener: (context, state) {
+              if (state is FavState) {
+                if (isAll) {
+                  BlocProvider.of<VideoBloc>(blocCtx)
+                      .add(GetCategoryVideo(id: categoryId.toString()));
+                  _bloc.add(GetAllCategory());
+                }
+                if (isRecentlyPlayed) {
+                  _bloc.add(GetAllRecentVideo());
+                }
+                if (isTrending) {
+                  _bloc.add(GetAllTrendingVideo());
+                }
+              } else {
+                context.pop();
+              }
+            },
+            child: CustomBottomSheetContent(
+              outerPadding: EdgeInsets.zero,
+              height: 120.h,
+              widget: SizedBox(
+                width: MediaQuery.of(context).size.width,
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        _bloc.add(DoFavEvent(id: id.toString()));
+                      },
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: isFav
+                                ? SvgIcons.favFilledIcon
+                                : SvgIcons.favIcon,
+                          ),
+                          10.wGap,
+                          TextWidget(
+                            textContent: isFav
+                                ? 'Remove favourite'
+                                : 'Add to favourites',
+                            tStyle: theme
+                                .extension<TextStyleThemeExtension>()!
+                                .bold16!
+                                .copyWith(
+                                  color: const Color(0xff2C2C39),
+                                ),
+                          )
+                        ],
                       ),
-                      10.wGap,
-                      TextWidget(
-                        textContent: 'Add to favourites',
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .bold16!
-                            .copyWith(
-                              color: const Color(0xff2C2C39),
-                            ),
-                      )
-                    ],
-                  ),
-                ),
-                15.hGap,
-                GestureDetector(
-                  onTap: () async {
-                    Share.share(appLocalizations.videoShareTemplates);
-                  },
-                  child: Row(
-                    children: [
-                      CustomSvgIcons(
-                        icon: SvgIcons.shareIcon,
-                        color: theme
-                            .extension<CustomColors>()!
-                            .grayColors
-                            .secondColor,
+                    ),
+                    15.hGap,
+                    GestureDetector(
+                      onTap: () async {
+                        Share.share(appLocalizations.videoShareTemplates);
+                      },
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: SvgIcons.shareIcon,
+                            color: theme
+                                .extension<CustomColors>()!
+                                .grayColors
+                                .secondColor,
+                          ),
+                          10.wGap,
+                          TextWidget(
+                            textContent: 'Share',
+                            tStyle: theme
+                                .extension<TextStyleThemeExtension>()!
+                                .bold16!
+                                .copyWith(
+                                  color: const Color(0xff2C2C39),
+                                ),
+                          )
+                        ],
                       ),
-                      10.wGap,
-                      TextWidget(
-                        textContent: 'Share',
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .bold16!
-                            .copyWith(
-                              color: const Color(0xff2C2C39),
-                            ),
-                      )
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         );

@@ -7,12 +7,12 @@ class Routes {
   static const registrationScreen = '/registrationScreen';
   static const homeScreen = '/homeScreen';
   static const mainTab = '/mainTab';
+  static const reelsLandingPage = '/reelsLandingPage';
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const languageSelectionScreen = '/languageSelectionScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
-
   static const quizScreen = '/quizScreen';
   static const gameLandingPage = '/gameLandingPage';
   static const jumbleLandingScreen = '/jumbleLandingScreen';

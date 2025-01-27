@@ -47,6 +47,10 @@ class AddressRepoImpl extends AddressRepo {
     if (response.error) {
       throw response;
     }
+    print("ajmllllllllll");
+    AddressModel addressModel = AddressModel.fromJson(response.body);
+    print("ajmllllllllll");
+    print(addressModel);
 
     return AddressModel.fromJson(response.body);
   }

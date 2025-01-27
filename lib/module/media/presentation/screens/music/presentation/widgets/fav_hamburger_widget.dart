@@ -1,4 +1,8 @@
+import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../../common_import.dart';
@@ -72,7 +76,6 @@ class FavouritesHamburger {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           TextButton.icon(
                             icon: CustomSvgIcons(
                               icon: SvgIcons.heart,
@@ -104,7 +107,10 @@ class FavouritesHamburger {
                               style:
                                   style.bold18!.copyWith(color: Colors.black),
                             ),
-                            onPressed: () => print("Add to playlist clicked"),
+                            onPressed: () {
+                              context.push(Routes.createPlayList,
+                                  extra: PlayListArgs(songId: id));
+                            },
                           ),
                           TextButton.icon(
                             icon: CustomSvgIcons(

@@ -13,6 +13,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'music_event.dart';
+
 part 'music_state.dart';
 
 class MusicBloc extends Bloc<MusicEvent, MusicState> {
@@ -30,8 +31,6 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<AddSongToPlayList>(_addSongToPlayList);
     on<FetchPlayListSongById>(_getPlayList);
     on<LikeUnlikeMusic>(_likeUnLikeMusics);
-
-
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -160,8 +159,11 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       bool response =
           await repository.addSongToPlaylist(event.songId, event.playListId);
       if (response) {
+        emit(MusicAddedToPlayListSuccess(added: response));
         emit(DailyMixHideLoadingIndicator());
       } else {
+        emit(MusicAddedToPlayListSuccess(added: false));
+
         emit(DailyMixHideLoadingIndicator());
       }
     } on NetworkResponseModel {
@@ -187,19 +189,8 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     }
   }
 
-
-
   _likeUnLikeMusics(LikeUnlikeMusic event, Emitter<MusicState> emit) async {
     bool res = await repository.likeMusic(event.songId);
     // emit(LikeUnlikeMusic(data: res));
   }
-
-
- }
-
-
-
-
-
-
-
+}

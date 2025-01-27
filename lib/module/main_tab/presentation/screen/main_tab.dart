@@ -18,9 +18,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainTab extends StatefulWidget {
-  const MainTab({super.key, this.title});
+  const MainTab({super.key, this.index = 0});
 
-  final String? title;
+  final int index;
 
   @override
   MainTabState createState() => MainTabState();
@@ -51,11 +51,10 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
 
     _motionTabBarController = MotionTabBarController(
-      initialIndex: 0,
+      initialIndex: widget.index,
       length: 6,
       vsync: this,
     );
-
     checkFcmToken();
 
     notification.permissionRequest();

@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget({super.key, required this.triggerEvent});
+
   final void Function(AuthEvent event) triggerEvent;
 
   @override
@@ -43,7 +44,7 @@ class _AuthWidgetState extends State<AuthWidget> {
     return Column(
       children: [
         Text(
-          'Signup',
+          'Signup / Login',
           style: theme.extension<TextStyleThemeExtension>()!.bold22?.copyWith(
                 color: Colors.black,
               ),

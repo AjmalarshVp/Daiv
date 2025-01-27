@@ -104,3 +104,9 @@ class SongLikeErrorState extends MusicState {
   @override
   List<Object> get props => [errorMessage];
 }
+
+final class MusicAddedToPlayListSuccess extends MusicState {
+  final bool added;
+
+  MusicAddedToPlayListSuccess({required this.added});
+}

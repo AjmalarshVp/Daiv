@@ -1,5 +1,4 @@
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-import 'package:daiv/module/account_settings/presentation/screens/add_new_address_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
@@ -29,9 +28,7 @@ import 'package:daiv/module/community_screen/presentation/screen/community_scree
 import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
 import 'package:daiv/module/favourites/data/book_model.dart';
-import 'package:daiv/module/favourites/data/music_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
-import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/product_seemore_screen.dart';
@@ -172,6 +169,9 @@ import '../../module/astro/domain/astro_repository_impl.dart';
 import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/store/address/data/model/address_model.dart';
+import '../../module/store/address/presentation/screens/address.dart';
+// import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
@@ -222,11 +222,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.homeScreen,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => HomeScreen(
+        needBack: state.extra as bool? ?? false,
+      ),
     ),
     GoRoute(
       path: Routes.mainTab,
-      builder: (context, state) => const MainTab(),
+      builder: (context, state) => MainTab(
+        index: state.extra as int? ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.reelsLandingPage,
+      builder: (context, state) => const ReelsLandingPage(),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -247,7 +255,9 @@ final router = GoRouter(
             astroRepository: AstroRepositoryImpl(
                 NetworkService()), // Pass the required argument
           ),
-          child: const AstroLandingScreen(),
+          child: AstroLandingScreen(
+            needBack: state.extra as bool? ?? false,
+          ),
         );
       },
     ),
@@ -523,7 +533,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.addAddressScreen,
-      builder: (context, state) => const AddNewAddressScreen(),
+      builder: (context, state) => AddAddressScreen(
+        address: state.extra != null && state.extra is Address
+            ? state.extra as Address
+            : null,
+      ),
     ),
 
     GoRoute(
@@ -661,15 +675,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.musicShowMore,
-      builder: (context, state) => MusicSeeMoreScreen(
-        musicItems: state.extra as List<MusicContent>,
-      ),
+      builder: (context, state) => const MusicSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.videoShowMore,
-      builder: (context, state) => VideoSeeMoreScreen(
-        videoItems: state.extra as List<FavVideo>,
-      ),
+      builder: (context, state) => const VideoSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.templeShowMore,
