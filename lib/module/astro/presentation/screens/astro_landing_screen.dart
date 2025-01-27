@@ -90,7 +90,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
         ],
         child: CustomScaffold(
           appBar: CustomAppBar(
-            title: '',
+            title: widget.needBack ? 'Astro' : '',
             leadingWidth: widget.needBack ? null : 190.w,
             leadingWidget: widget.needBack
                 ? null

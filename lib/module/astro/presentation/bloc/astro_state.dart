@@ -25,8 +25,23 @@ class AstroPredictionLoadedState extends AstroState {
 
 class AstroCalendarLoadedState extends AstroState {
   final AstroCalendar calendar;
-  AstroCalendarLoadedState({required this.calendar});
+  final List<DateTime> markedDates;
+
+  AstroCalendarLoadedState({required this.calendar, required this.markedDates});
 }
+
+
+class AstroCalendarDatesLoadedState extends AstroState {
+  final AstroCalendar calendar;
+  final List<DateTime> markedDates;
+
+  AstroCalendarDatesLoadedState({required this.calendar, required this.markedDates});
+}
+
+
+
+
+
 
 class AstroErrorState extends AstroState {
   final String message;
