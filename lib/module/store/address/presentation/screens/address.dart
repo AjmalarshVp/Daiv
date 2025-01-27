@@ -1,9 +1,12 @@
 import 'package:daiv/module/store_module/presentation/widget/phone_number_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../../utils/common_widgets/custom_snack_bar.dart';
@@ -355,7 +358,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   String id = '';
   final TextEditingController pinCode = TextEditingController();
   final TextEditingController city = TextEditingController();
-  final TextEditingController state = TextEditingController();
+  final TextEditingController stateValue = TextEditingController();
   final TextEditingController flatNumber = TextEditingController();
   final TextEditingController locality = TextEditingController();
   final TextEditingController contactName = TextEditingController();
@@ -364,6 +367,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final ValueNotifier<bool> isButtonEnabled = ValueNotifier<bool>(false);
 
   late AddressBloc _addressBloc;
+  bool locationLoadingIndicator = false;
 
   @override
   void initState() {
@@ -374,7 +378,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       id = widget.address!.addressId.toString();
       pinCode.text = widget.address?.pinCode ?? '';
       city.text = widget.address?.city ?? '';
-      state.text = widget.address?.state ?? '';
+      stateValue.text = widget.address?.state ?? '';
       flatNumber.text = widget.address?.addressLine1 ?? '';
       locality.text = widget.address?.addressLine2 ?? '';
       contactName.text = widget.address?.name ?? '';
@@ -385,7 +389,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     // Add listeners to text controllers
     pinCode.addListener(_validateFields);
     city.addListener(_validateFields);
-    state.addListener(_validateFields);
+    stateValue.addListener(_validateFields);
     flatNumber.addListener(_validateFields);
     locality.addListener(_validateFields);
     contactName.addListener(_validateFields);
@@ -396,7 +400,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     // Check if all required fields are not empty
     isButtonEnabled.value = pinCode.text.isNotEmpty &&
         city.text.isNotEmpty &&
-        state.text.isNotEmpty &&
+        stateValue.text.isNotEmpty &&
         flatNumber.text.isNotEmpty &&
         locality.text.isNotEmpty &&
         contactName.text.isNotEmpty &&
@@ -405,6 +409,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final size = MediaQuery.sizeOf(context);
     return BlocProvider.value(
       value: _addressBloc,
       child: BlocListener<AddressBloc, AddressState>(
@@ -428,6 +435,16 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               message: "Something went wrong.",
             ).showError();
           }
+          if (state is LocationLoadingIndicator) {
+            locationLoadingIndicator = true;
+          }
+          if (state is UserCurrentLocation) {
+            pinCode.text = state.pinCode;
+            flatNumber.text = state.hNo;
+            locality.text = state.address;
+
+            locationLoadingIndicator = false;
+          }
         },
         child: CustomScaffold(
           appBar: CustomAppBar(title: 'Add Address'),
@@ -435,87 +452,125 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Pin Code Field
-                    AddAddressWidget(
-                      text: 'Pin Code*',
-                      controller: pinCode,
-                      keyboardType: TextInputType.number,
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
+                child: BlocBuilder<AddressBloc, AddressState>(
+                  builder: (context, state) {
+                    print("....................");
+                    print(".............$state.......");
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: AddAddressWidget(
-                            text: 'City*',
-                            controller: city,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: AddAddressWidget(
-                            text: 'State*',
-                            controller: state,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    AddAddressWidget(
-                      text: 'Flat no/Builder name*',
-                      controller: flatNumber,
-                    ),
-                    const SizedBox(height: 16),
-                    AddAddressWidget(
-                      text: 'Locality / Street / Area*',
-                      controller: locality,
-                    ),
-                    const SizedBox(height: 16),
-                    AddAddressWidget(
-                      text: 'Contact Name*',
-                      controller: contactName,
-                    ),
-                    const SizedBox(height: 16),
-                    PhoneNumberField(
-                      label: 'Phone number',
-                      isRequired: true,
-                      keyboardType: TextInputType.phone,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter a phone number';
-                        }
-                        return null;
-                      },
-                      controller: phnNumber,
-                    ),
-                    const SizedBox(height: 16),
-                    ValueListenableBuilder<bool>(
-                      valueListenable: isDefaultAddress,
-                      builder: (context, value, _) {
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Use as Default Address',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                        GestureDetector(
+                          onTap: () {
+                            _addressBloc.add(FetchCurrentLocation());
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(13),
+                              border: Border.all(
+                                color: theme.disabledColor,
                               ),
                             ),
-                            Switch(
-                              value: value,
-                              onChanged: (newValue) {
-                                isDefaultAddress.value = newValue;
-                              },
-                              activeColor: const Color(0xFFCD9738),
+                            padding: EdgeInsets.all(8),
+                            child: Row(
+                              children: [
+                                locationLoadingIndicator
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator())
+                                    : Icon(
+                                        Icons.my_location,
+                                        color: theme.primaryColor,
+                                      ),
+                                5.wGap,
+                                Text(
+                                  'Use my current location',
+                                  style: style.bold14,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        15.hGap,
+                        AddAddressWidget(
+                          text: 'Pin Code*',
+                          controller: pinCode,
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: AddAddressWidget(
+                                text: 'City*',
+                                controller: city,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: AddAddressWidget(
+                                text: 'State*',
+                                controller: stateValue,
+                              ),
                             ),
                           ],
-                        );
-                      },
-                    ),
-                  ],
+                        ),
+                        const SizedBox(height: 16),
+                        AddAddressWidget(
+                          text: 'Flat no/Builder name*',
+                          controller: flatNumber,
+                        ),
+                        const SizedBox(height: 16),
+                        AddAddressWidget(
+                          text: 'Locality / Street / Area*',
+                          controller: locality,
+                        ),
+                        const SizedBox(height: 16),
+                        AddAddressWidget(
+                          text: 'Contact Name*',
+                          controller: contactName,
+                        ),
+                        const SizedBox(height: 16),
+                        PhoneNumberField(
+                          label: 'Phone number',
+                          isRequired: true,
+                          keyboardType: TextInputType.phone,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter a phone number';
+                            }
+                            return null;
+                          },
+                          controller: phnNumber,
+                        ),
+                        const SizedBox(height: 16),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isDefaultAddress,
+                          builder: (context, value, _) {
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'Use as Default Address',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Switch(
+                                  value: value,
+                                  onChanged: (newValue) {
+                                    isDefaultAddress.value = newValue;
+                                  },
+                                  activeColor: const Color(0xFFCD9738),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -541,7 +596,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   addressLine1: flatNumber.text,
                                   addressLine2: locality.text,
                                   city: city.text,
-                                  state: state.text,
+                                  state: stateValue.text,
                                   country: 'India',
                                   pinCode: pinCode.text,
                                   isDefault: isDefaultAddress.value,
@@ -557,7 +612,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   addressLine1: flatNumber.text,
                                   addressLine2: locality.text,
                                   city: city.text,
-                                  state: state.text,
+                                  state: stateValue.text,
                                   country: 'India',
                                   pinCode: pinCode.text,
                                   isDefault: isDefaultAddress.value,
@@ -580,14 +635,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   void dispose() {
     pinCode.removeListener(_validateFields);
     city.removeListener(_validateFields);
-    state.removeListener(_validateFields);
+    stateValue.removeListener(_validateFields);
     flatNumber.removeListener(_validateFields);
     locality.removeListener(_validateFields);
     contactName.removeListener(_validateFields);
     phnNumber.removeListener(_validateFields);
     pinCode.dispose();
     city.dispose();
-    state.dispose();
+    stateValue.dispose();
     flatNumber.dispose();
     locality.dispose();
     contactName.dispose();

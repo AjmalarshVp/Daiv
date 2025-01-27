@@ -178,7 +178,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => SplashScreen(),
+      builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -222,13 +222,19 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.homeScreen,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => HomeScreen(
+        needBack: state.extra as bool? ?? false,
+      ),
     ),
     GoRoute(
       path: Routes.mainTab,
       builder: (context, state) => MainTab(
         index: state.extra as int? ?? 0,
       ),
+    ),
+    GoRoute(
+      path: Routes.reelsLandingPage,
+      builder: (context, state) => const ReelsLandingPage(),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -249,7 +255,9 @@ final router = GoRouter(
             astroRepository: AstroRepositoryImpl(
                 NetworkService()), // Pass the required argument
           ),
-          child: const AstroLandingScreen(),
+          child: AstroLandingScreen(
+            needBack: state.extra as bool? ?? false,
+          ),
         );
       },
     ),

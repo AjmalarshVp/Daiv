@@ -1,11 +1,13 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class NotificationCardS extends StatelessWidget {
   const NotificationCardS({
     super.key,
-    required this.onPressed,
+    required this.path,
     required this.title,
     required this.timestamp,
     required this.description,
@@ -15,7 +17,7 @@ class NotificationCardS extends StatelessWidget {
     this.iconText,
   });
 
-  final VoidCallback onPressed;
+  final String path;
   final String title;
   final String timestamp;
   final String description;
@@ -30,7 +32,17 @@ class NotificationCardS extends StatelessWidget {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return GestureDetector(
-      onTap: onPressed,
+      onTap: () {
+        if (path == Routes.astroLandingScreen) {
+          context.push(Routes.astroLandingScreen, extra: true);
+        } else if (path == '/reelsLandingPage') {
+          context.go(Routes.mainTab, extra: 2);
+        } else if (path == Routes.homeScreen) {
+          context.go(Routes.homeScreen, extra: true);
+        } else {
+          context.push(path);
+        }
+      },
       // child: DecoratedBox(
       //   decoration: BoxDecoration(
       //     // boxShadow: [
@@ -149,7 +161,18 @@ class NotificationCardS extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       TextButton(
-                        onPressed: onPressed,
+                        onPressed: () {
+                          if (path == Routes.astroLandingScreen) {
+                            context.push(Routes.astroLandingScreen,
+                                extra: true);
+                          } else if (path == '/reelsLandingPage') {
+                            context.go(Routes.mainTab, extra: 2);
+                          } else if (path == Routes.homeScreen) {
+                            context.go(Routes.homeScreen, extra: true);
+                          } else {
+                            context.push(path);
+                          }
+                        },
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
                           alignment: Alignment.centerLeft,
@@ -167,7 +190,7 @@ class NotificationCardS extends StatelessWidget {
                           child: TextWidget(
                             textContent: buttonText,
                             tStyle: style.regular14!.copyWith(
-                              color: Color(0xffAE6F29),
+                              color: const Color(0xffAE6F29),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
