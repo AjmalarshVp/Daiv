@@ -10,6 +10,8 @@ class VideoInitial extends VideoState {}
 class AllCategoryState extends VideoState {
   final List<VideoCategoryModel> categoryModel;
   AllCategoryState({required this.categoryModel});
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class CategoryVideos extends VideoState {
@@ -22,18 +24,20 @@ class CategoryVideos extends VideoState {
 class TrendingVideosState extends VideoState {
   final List<VideoContent> model;
   TrendingVideosState({required this.model});
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class RecentVideosState extends VideoState {
   final List<RecentlyPlayedContent> model;
   RecentVideosState({required this.model});
   @override
-  List<Object> get props => [model];
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class FavState extends VideoState {
   final bool result;
   FavState({required this.result});
   @override
-  List<Object> get props => [result];
+  List<Object> get props => [Random().nextDouble()];
 }

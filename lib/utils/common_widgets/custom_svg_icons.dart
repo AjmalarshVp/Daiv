@@ -55,8 +55,7 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 
   Widget buildTouchableIcons(BuildContext context) {
     if (widget.expandTouchable) {
-      return Container(
-        color: Colors.greenAccent,
+      return SizedBox(
         height: widget.touchableHeight ?? 40,
         width: widget.touchableWidth ?? 40,
         child: buildStack(context),

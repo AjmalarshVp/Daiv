@@ -9,7 +9,6 @@ import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_mo
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/create_playlist.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 import 'package:dio/dio.dart';
 
@@ -28,7 +27,7 @@ class MusicRepositoryImpl extends MusicRepository {
     }
 
     MusicCategoryModel categoryModel =
-    MusicCategoryModel.fromJson(response.body);
+        MusicCategoryModel.fromJson(response.body);
 
     List<MusicCategory>? category = categoryModel.musicCategory;
 
@@ -54,7 +53,7 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<List<PlayListData>> getPlayList() async {
     NetworkResponseModel response =
-    await networkService.get(endpoint: ApiEndPoints.getAllPlayList);
+        await networkService.get(endpoint: ApiEndPoints.getAllPlayList);
 
     if (response.error) {
       return [];
@@ -80,7 +79,7 @@ class MusicRepositoryImpl extends MusicRepository {
     }
 
     CreatePlaylistModel categoryModel =
-    CreatePlaylistModel.fromJson(response.body);
+        CreatePlaylistModel.fromJson(response.body);
 
     return categoryModel;
   }
@@ -88,7 +87,7 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<List<SongResponseList>> getDailyMix() async {
     NetworkResponseModel response =
-    await networkService.get(endpoint: ApiEndPoints.dailyMixMusic);
+        await networkService.get(endpoint: ApiEndPoints.dailyMixMusic);
     // queryParameters: {"page": 0, "size": 10});
 
     if (response.error) {
@@ -106,7 +105,7 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<album.AlbumModel> getAllAlbumSongs() async {
     NetworkResponseModel response =
-    await networkService.get(endpoint: ApiEndPoints.getAllAlbum);
+        await networkService.get(endpoint: ApiEndPoints.getAllAlbum);
 
     return album.AlbumModel.fromJson(response.body);
   }
@@ -114,7 +113,7 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<artist.ArtistModel> getArtist() async {
     NetworkResponseModel response =
-    await networkService.get(endpoint: ApiEndPoints.getAllArtist);
+        await networkService.get(endpoint: ApiEndPoints.getAllArtist);
     return artist.ArtistModel.fromJson(response.body);
   }
 
@@ -127,6 +126,7 @@ class MusicRepositoryImpl extends MusicRepository {
     }
     // SongModel songModel = SongModel.fromJson(response.body);
     // List<SongResponseList> songs = songModel.songResponseList ?? [];
+    print('object------${response.body}--------1');
 
     return response.body ?? false;
   }
@@ -144,7 +144,6 @@ class MusicRepositoryImpl extends MusicRepository {
     return songs;
   }
 
-
   Future<bool> likeMusic(int songId) async {
     try {
       final response = await networkService.post(
@@ -158,18 +157,4 @@ class MusicRepositoryImpl extends MusicRepository {
       return false;
     }
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

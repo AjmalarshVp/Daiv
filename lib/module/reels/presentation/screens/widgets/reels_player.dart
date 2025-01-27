@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -8,8 +9,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
-
-import '../../../../../utils/common_widgets/custom_bottom_sheet.dart';
 
 class ReelsPlayer extends StatefulWidget {
   const ReelsPlayer(
@@ -537,7 +536,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             ),
                             const SizedBox(height: 2),
                             GestureDetector(
-
                               onTap: () {
                                 print('Tapped');
                                 if (!isFollow) {
@@ -574,7 +572,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                           10.hGap,
                                           CircleAvatar(
                                             backgroundImage: NetworkImage(
-                                              widget.reelContent.reels.profilePicturePath,
+                                              widget.reelContent.reels
+                                                  .profilePicturePath,
                                             ),
                                             radius: 28,
                                           ),
@@ -621,7 +620,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                   );
                                 }
                               },
-
                               child: Container(
                                 height: 30.h,
                                 width: 90.w,
