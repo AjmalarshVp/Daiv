@@ -34,3 +34,19 @@ class AddressDeletedState extends AddressState {
 class ErrorState extends AddressState {
   ErrorState();
 }
+
+class UserCurrentLocation extends AddressState {
+  final String address;
+  final String pinCode;
+  final String hNo;
+
+  UserCurrentLocation({
+    required this.address,
+    required this.pinCode,
+    required this.hNo,
+  });
+}
+
+class LocationLoadingIndicator extends AddressState {}
+
+class HideLocationLoading extends AddressState {}
