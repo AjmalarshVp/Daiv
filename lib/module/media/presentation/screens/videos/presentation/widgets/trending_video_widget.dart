@@ -171,6 +171,9 @@ class TrendingVideoWidget extends StatelessWidget {
                             ),
                             CustomSvgIcons(
                               height: 20.h,
+                              expandTouchable: true,
+                              touchableHeight: 20.h,
+                              touchableWidth: 30.w,
                               icon: SvgIcons.menuThreeDot,
                               onTap: () => onPressedThreeDot(data[index]),
                             ),

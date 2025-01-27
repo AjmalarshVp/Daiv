@@ -215,6 +215,20 @@ class NotificationAllState extends State<NotificationAll> {
                                               .data.today[index].buttonContent,
                                           imagePath: '',
                                           onPressed: () {
+                                            if (state.data.today[index].path ==
+                                                Routes.astroLandingScreen) {
+                                              context.go(Routes.mainTab,
+                                                  extra: 1);
+                                            } else if (state
+                                                    .data.today[index].path ==
+                                                '/reelsLandingPage') {
+                                              context.go(Routes.mainTab,
+                                                  extra: 2);
+                                            } else if (state
+                                                    .data.today[index].path ==
+                                                '/homeScreen') {
+                                              context.go(Routes.mainTab);
+                                            }
                                             context.push(
                                                 state.data.today[index].path);
                                           },

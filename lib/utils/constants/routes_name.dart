@@ -12,7 +12,6 @@ class Routes {
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
-
   static const quizScreen = '/quizScreen';
   static const gameLandingPage = '/gameLandingPage';
   static const jumbleLandingScreen = '/jumbleLandingScreen';
