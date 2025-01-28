@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 ThemeData themeData = ThemeData(
   disabledColor: const Color(0xffACAEC3),
   bottomAppBarTheme: const BottomAppBarTheme(
-    color: Color(0xffFFFFFF),
+    color: Colors.transparent,
   ),
   fontFamily: GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
