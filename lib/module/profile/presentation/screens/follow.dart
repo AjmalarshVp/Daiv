@@ -4,7 +4,6 @@ import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
-import 'package:daiv/module/profile/presentation/widgets/follower_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -18,30 +17,6 @@ import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../data/model/follower_model.dart';
 import '../widgets/following_card.dart';
 
-class FollowingData {
-  final String imagePath;
-  final String name;
-  final String status;
-
-  FollowingData({
-    required this.imagePath,
-    required this.name,
-    required this.status,
-  });
-}
-
-class FollowerData {
-  final String imagePath;
-  final String name;
-  final String status;
-
-  FollowerData({
-    required this.imagePath,
-    required this.name,
-    required this.status,
-  });
-}
-
 class FollowReport extends StatefulWidget {
   final String type; // Accept either 'Followers' or 'Following'
 
@@ -54,10 +29,7 @@ class FollowReport extends StatefulWidget {
 class _FollowReportState extends State<FollowReport> {
   late String selectedType;
 
-  int Following = 272;
   final TextEditingController _searchController = TextEditingController();
-
-  int Follower = 356;
 
   late ProfileBloc profileBloc;
 
@@ -132,7 +104,6 @@ class _FollowReportState extends State<FollowReport> {
             userId = state.userId;
             if (state.isFollower) {
               followerList = followerList.map((user) {
-                print(state.userId);
                 if (user.followerId == state.userId) {
                   return user.copyWith(following: state.toggle);
                 }
@@ -145,8 +116,6 @@ class _FollowReportState extends State<FollowReport> {
               }
             }
             if (state.isFollowing) {
-              print("ajmal");
-              print(filteredFollowingList.length);
               filteredFollowingList = filteredFollowingList.where((user) {
                 return user.followingId != state.userId;
               }).toList();
@@ -238,7 +207,6 @@ class _FollowReportState extends State<FollowReport> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
-                                  print(".........followers");
                                   setState(() {
                                     selectedType = 'Followers';
                                   });
@@ -287,8 +255,6 @@ class _FollowReportState extends State<FollowReport> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
-                                  print(".........folling");
-
                                   setState(() {
                                     selectedType =
                                         'Following'; // Select Following
@@ -341,7 +307,7 @@ class _FollowReportState extends State<FollowReport> {
                       ),
                       10.hGap,
                       isLoading
-                          ? CircularProgressIndicator()
+                          ? const CircularProgressIndicator()
                           : Expanded(
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.vertical,
@@ -364,7 +330,6 @@ class _FollowReportState extends State<FollowReport> {
                                               status:
                                                   follower.following ?? false,
                                               onButtonPressed: () {
-                                                print(follower.id);
                                                 profileBloc.add(ToggleFollow(
                                                     userId:
                                                         follower.followerId ??

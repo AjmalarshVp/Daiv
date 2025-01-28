@@ -60,6 +60,8 @@ class ReelContent {
 class Reel {
   final int id;
   final int likeCount;
+  final int createdBy;
+  final bool following;
   final String description;
   final ReelsVideo reelsVideo;
   final String duration;
@@ -70,7 +72,9 @@ class Reel {
 
   Reel({
     required this.id,
+    required this.createdBy,
     required this.likeCount,
+    required this.following,
     required this.description,
     required this.reelsVideo,
     required this.duration,
@@ -82,13 +86,15 @@ class Reel {
 
   factory Reel.fromJson(Map<String, dynamic> json) => Reel(
         id: json["id"],
+        createdBy: json["createdBy"],
         likeCount: json["likeCount"],
+        following: json["following"],
         description: json["description"],
         reelsVideo: ReelsVideo.fromJson(json["reelsVideo"]),
         duration: json["duration"],
         createdAt: DateTime.parse(json["createdAt"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
-        fullName: json["fullName"]??'',
+        fullName: json["fullName"] ?? '',
         profilePicturePath: json["profilePicturePath"] ??
             'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
       );
