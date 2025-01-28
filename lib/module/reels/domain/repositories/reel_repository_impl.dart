@@ -56,4 +56,27 @@ class ReelApiImpl extends ReelApi {
     }
     return true;
   }
+
+  @override
+  Future<bool> follow(int id) async {
+    try {
+      NetworkResponseModel response = await networkService.put(
+        endpoint: ApiEndPoints.followUnFollow,
+        queryParameters: {
+          'followingId': id,
+        },
+      );
+
+      if (response.error) {
+        throw response;
+      }
+      if (response.code == 200) {
+        return response.body;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:camera/camera.dart';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/reels/data/model/add_reel_model.dart';
@@ -18,6 +20,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     on<GetMyReels>(_getMyReels);
     on<GetReels>(_getReels);
     on<DeleteReel>(_deleteReels);
+    on<FollowUnFollow>(_followUnFollow);
   }
 
   _addReel(AddReel addReel, Emitter<ReelState> emit) async {
@@ -79,5 +82,10 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
     }
+  }
+
+  _followUnFollow(FollowUnFollow reels, Emitter<ReelState> emit) async {
+    bool data = await reelApi.follow(reels.id);
+    emit(FollowState(res: data));
   }
 }
