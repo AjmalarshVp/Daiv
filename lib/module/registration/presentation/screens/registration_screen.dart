@@ -47,7 +47,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final TextEditingController _emailController = TextEditingController();
   final FocusNode emailFocus = FocusNode();
 
-  List<String> gender = ['Male', 'Female', 'Other'];
+  List<String> gender = ['Male', 'Female', 'Others'];
 
   @override
   void initState() {
@@ -127,7 +127,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   AssetsPath.daivLogo,
                                   width: 100.w,
                                   height: 100.h,
-                                  fit: BoxFit.fill,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               16.hGap,
