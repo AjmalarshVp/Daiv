@@ -77,12 +77,14 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                             child: Image.network(
                               temple.templeThumbnailUrl ?? '',
                               errorBuilder: (_, __, ___) {
-                                return const Center(
-                                  child: CircularProgressIndicator(),
+                                return const SizedBox(
+                                  height: 190,
+                                  width: double.maxFinite,
                                 );
                               },
-                              fit: BoxFit.fill,
+                              fit: BoxFit.cover,
                               height: 190,
+                              width: double.maxFinite,
                             ),
                           ),
                         ),
@@ -91,14 +93,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           right: 15,
                           child: GestureDetector(
                             onTap: () {
-                              // Trigger event to add/remove temple to/from favorites
                               context.read<SevaBloc>().add(
-                                AddTempleToFavEvent(
-                                  temple.templeId.toString(),
-                                ),
-                              );
+                                    AddTempleToFavEvent(
+                                      temple.templeId.toString(),
+                                    ),
+                                  );
 
-                              // Update the liked status
                               setState(() {
                                 likedList[index] = !likedList[index];
                               });
@@ -113,13 +113,14 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
 
                               showModalBottomSheet(
                                 context: context,
+                                isDismissible: false,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(20),
                                   ),
                                 ),
                                 builder: (context) {
-                                  Future.delayed(Duration(seconds: 3), () {
+                                  Future.delayed(Duration(seconds: 2), () {
                                     Navigator.of(context).pop();
                                   });
 
@@ -127,7 +128,8 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                     height: 110.h,
                                     alignment: Alignment.center,
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         CustomSvgIcons(
                                           icon: bottomSheetIcon,
@@ -138,7 +140,8 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                         Text(
                                           bottomSheetText,
                                           style: Theme.of(context)
-                                              .extension<TextStyleThemeExtension>()
+                                              .extension<
+                                                  TextStyleThemeExtension>()
                                               ?.bold18!,
                                         ),
                                       ],
@@ -153,8 +156,6 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   : SvgIcons.favIcon,
                             ),
                           ),
-
-
                         ),
                       ],
                     ),
@@ -182,7 +183,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           ),
                         ),
                         5.wGap,
-                       /* CustomSvgIcons(
+                        /* CustomSvgIcons(
                           icon: SvgIcons.starIcon,
                           height: 15,
                         ),

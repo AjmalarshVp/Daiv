@@ -213,6 +213,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                   followers: followersCount,
                                   following: followingCount,
                                   coinsCount: totalCoins,
+                                  onBackUpdate: () {
+                                    editProfileBloc
+                                        .add(GetFollowersAndFollowingEvent());
+                                  },
                                 ),
                               ),
                               20.hGap,

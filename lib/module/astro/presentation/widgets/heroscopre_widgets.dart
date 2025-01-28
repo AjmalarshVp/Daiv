@@ -365,6 +365,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
               children: [
                 Expanded(
                   child: Container(
+                    height: size.height * 0.35,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -373,27 +374,33 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Image.asset(
-                              GifPath.chakraImage,
-                              height: 40,
-                              fit: BoxFit.fitHeight,
-                              width: 35,
-                            ),
-                            8.wGap,
-                            Expanded(
-                              child: Text(
-                                'Spin the Bhagya chakra',
-                                style: style.bold16,
+                        SizedBox(
+                          height: size.height * 0.1,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                GifPath.chakraImage,
+                                height: 40,
+                                fit: BoxFit.fitHeight,
+                                width: 35,
                               ),
-                            ),
-                          ],
+                              8.wGap,
+                              Expanded(
+                                child: Text(
+                                  'Spin the Bhagya chakra',
+                                  style: style.bold16,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         8.hGap,
-                        Text(
-                          '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
-                          style: style.regular12Grey?.copyWith(),
+                        SizedBox(
+                          height: size.height * 0.12,
+                          child: Text(
+                            '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
+                            style: style.regular12Grey?.copyWith(),
+                          ),
                         ),
                         12.hGap,
                         CommonElevatedButton(
@@ -415,6 +422,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 10.wGap,
                 Expanded(
                   child: Container(
+                    height: size.height * 0.35,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -423,27 +431,33 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Image.asset(
-                              GifPath.tarotCard,
-                              height: 40,
-                              fit: BoxFit.cover,
-                              width: 25,
-                            ),
-                            8.wGap,
-                            Expanded(
-                              child: Text(
-                                'Get a Divine Message',
-                                style: style.bold16,
+                        SizedBox(
+                          height: size.height * 0.1,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                GifPath.tarotCard,
+                                height: 40,
+                                fit: BoxFit.cover,
+                                width: 25,
                               ),
-                            ),
-                          ],
+                              8.wGap,
+                              Expanded(
+                                child: Text(
+                                  'Get a Divine Message',
+                                  style: style.bold16,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         8.hGap,
-                        Text(
-                          '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
-                          style: style.regular12Grey?.copyWith(),
+                        SizedBox(
+                          height: size.height * 0.12,
+                          child: Text(
+                            '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
+                            style: style.regular12Grey?.copyWith(),
+                          ),
                         ),
                         12.hGap,
                         CommonElevatedButton(

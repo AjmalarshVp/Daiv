@@ -102,7 +102,7 @@ class _QuizLpState extends State<QuizLp> {
               Image.asset(AssetsPath.quizLp),
               36.hGap,
               Text(
-                'Brain Battle',
+                'Quiz: The Brain Battle',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,

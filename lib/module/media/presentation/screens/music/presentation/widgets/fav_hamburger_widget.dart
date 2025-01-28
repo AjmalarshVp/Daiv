@@ -1,4 +1,3 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,34 +11,24 @@ import '../../domain/gallery_repo_impl.dart';
 import '../bloc/music_bloc.dart';
 
 class FavouritesHamburger {
-  static void show(BuildContext context, int id, bool fav, String songName) {
+  Future<bool?> show(BuildContext context, int id, bool fav, String songName) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final _musicBloc = MusicBloc(repository: MusicRepositoryImpl());
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (context) {
-        return BlocProvider(
-          create: (context) => _musicBloc,
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              bool isFavourite = fav; // Initialize within StatefulBuilder
-
-              return BlocListener<MusicBloc, MusicState>(
+    return showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+        builder: (context) {
+          return BlocProvider(
+              create: (context) => _musicBloc,
+              child: BlocListener<MusicBloc, MusicState>(
                 listener: (context, state) {
                   if (state is SongLikedState) {
-                    // Toggle the favourite state for the given song ID
-                    if (state.songId == id) {
-                      setState(() {
-                        isFavourite =
-                            !isFavourite; // Toggle the favourite state
-                      });
-                    }
+                    context.pop(state.data);
                   } else if (state is SongLikeErrorState) {
                     // Show error message
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -78,12 +67,13 @@ class FavouritesHamburger {
                         children: [
                           TextButton.icon(
                             icon: CustomSvgIcons(
-                              icon: SvgIcons.heart,
+                              icon:
+                                  fav ? SvgIcons.favFilledIcon : SvgIcons.heart,
                               height: 25,
                               width: 25,
                             ),
                             label: Text(
-                              isFavourite
+                              fav
                                   ? 'Remove from favourites'
                                   : 'Add to favourites',
                               style:
@@ -132,11 +122,7 @@ class FavouritesHamburger {
                     ],
                   ),
                 ),
-              );
-            },
-          ),
-        );
-      },
-    );
+              ));
+        });
   }
 }

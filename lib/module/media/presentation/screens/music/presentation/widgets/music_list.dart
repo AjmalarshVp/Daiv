@@ -16,12 +16,14 @@ import 'bottom_sheet.dart';
 class MusicList extends StatefulWidget {
   final String categoryName;
   final List<dynamic> musicData;
+  final bool showArtistName;
 
   const MusicList({
-    Key? key,
+    super.key,
     required this.categoryName,
     required this.musicData,
-  }) : super(key: key);
+    this.showArtistName = true,
+  });
 
   @override
   State<MusicList> createState() => _MusicListState();
@@ -51,12 +53,13 @@ class _MusicListState extends State<MusicList> {
         itemCount: widget.musicData.length,
         itemBuilder: (context, index) {
           final music = widget.musicData[index];
+          bool isFav = music.favourite;
           return GestureDetector(
             onTap: () {
               context.push(
                 Routes.songPlayerScreen,
                 extra: SongPLayerArguments(
-                  index: 0,
+                  index: index,
                   songs: widget.musicData,
                 ),
               );
@@ -84,61 +87,68 @@ class _MusicListState extends State<MusicList> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          'Artist: ${music.singerName}',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey,
+                        if (widget.showArtistName)
+                          Text(
+                            'Artist: ${music.singerName}',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    onTap: () {
-                      showOptions(
-                        context: context,
-                        showAddToQueue: true,
-                        isFav: music.favourite,
-                        onAddToQueueTap: () {
-                          print('Add to Queue tapped');
-                        },
-                        onAddToFavouritesTap: () {
-                          musicBloc.add(LikeUnlikeMusic(songId: music.id));
-                        },
-                        onShareTap: () async {
-                          if (!_isSharing) {
-                            setState(() {
-                              _isSharing = true;
-                            });
-                            await Share.share(
-                                appLocalizations.songShareTemplates);
-                            setState(() {
-                              _isSharing = false;
-                            });
-                          }
-                        },
-                        onAddToPlayListTap: () {
-                          context.push(
-                            Routes.createPlayList,
-                            extra: PlayListArgs(
-                              songId: music.id ?? 0,
-                            ),
-                          );
-                        },
-                      );
+                  BlocListener<MusicBloc, MusicState>(
+                    listenWhen: (pre, cur) {
+                      return (cur is SongLikedState);
                     },
-                    child: SizedBox(
-                      height: 60,
-                      width: 40,
-                      // color: Colors.green,
-                      // padding: const EdgeInsets.all(8.0),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 10),
-                        child: CustomSvgIcons(
-                            touchableWidth: 80.w,
-                            touchableHeight: 80.h,
-                            icon: SvgIcons.menuThreeDot),
+                    listener: (context, state) {
+                      if (state is SongLikedState) {
+                        isFav = state.data;
+                      }
+                    },
+                    child: GestureDetector(
+                      onTap: () {
+                        showOptions(
+                          context: context,
+                          showAddToQueue: true,
+                          isFav: isFav,
+                          onAddToQueueTap: () {},
+                          onAddToFavouritesTap: () {
+                            musicBloc.add(LikeUnlikeMusic(songId: music.id));
+                          },
+                          onShareTap: () async {
+                            if (!_isSharing) {
+                              setState(() {
+                                _isSharing = true;
+                              });
+                              await Share.share(
+                                  appLocalizations.songShareTemplates);
+                              setState(() {
+                                _isSharing = false;
+                              });
+                            }
+                          },
+                          onAddToPlayListTap: () {
+                            context.push(
+                              Routes.createPlayList,
+                              extra: PlayListArgs(
+                                songId: music.id ?? 0,
+                              ),
+                            );
+                          },
+                        );
+                      },
+                      child: SizedBox(
+                        height: 60,
+                        width: 40,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: CustomSvgIcons(
+                              touchableWidth: 80.w,
+                              touchableHeight: 80.h,
+                              icon: SvgIcons.menuThreeDot),
+                        ),
                       ),
                     ),
                   )

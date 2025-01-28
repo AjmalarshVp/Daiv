@@ -24,6 +24,7 @@ class _MusicListScreenState extends State<MusicListScreen> {
       body: MusicList(
         categoryName: "",
         musicData: widget.args.songs,
+        showArtistName: widget.args.showArtistName,
       ),
     );
   }

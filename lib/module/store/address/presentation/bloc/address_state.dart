@@ -50,3 +50,5 @@ class UserCurrentLocation extends AddressState {
 class LocationLoadingIndicator extends AddressState {}
 
 class HideLocationLoading extends AddressState {}
+
+final class AddressLoadingState extends AddressState{}

@@ -68,6 +68,12 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
               width: 40,
               height: 40,
               fit: BoxFit.cover,
+              errorBuilder: (ctx, _, __) {
+                return const SizedBox(
+                  width: 40,
+                  height: 40,
+                );
+              },
             ),
             const SizedBox(width: 12),
             Column(
