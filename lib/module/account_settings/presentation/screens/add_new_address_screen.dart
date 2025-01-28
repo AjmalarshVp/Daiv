@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 
-
 class AddNewAddressScreen extends StatefulWidget {
   const AddNewAddressScreen({super.key});
 
@@ -33,7 +32,6 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
   bool _isSwitchOn = false;
   final ValueNotifier<String> selectDate = ValueNotifier<String>('');
   final _formKey = GlobalKey<FormState>();
-
 
   @override
   void dispose() {
@@ -54,7 +52,8 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
         permission == LocationPermission.deniedForever) {
       LocationPermission ask = await Geolocator.requestPermission();
 
-      if (ask == LocationPermission.whileInUse || ask == LocationPermission.always) {
+      if (ask == LocationPermission.whileInUse ||
+          ask == LocationPermission.always) {
         Position currentPosition = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.best,
         );
@@ -97,9 +96,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        getCurrentLocation();
-                      },
+                      onTap: getCurrentLocation,
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -124,7 +121,6 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         ),
                       ),
                     ),
-
                     20.hGap,
                     Text(
                       'Pincode*',
@@ -209,7 +205,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Expanded(
                           child: CustomTextFormField(
                             textEditingController:
-                            _localityStreetAreaController,
+                                _localityStreetAreaController,
                           ),
                         ),
                       ],
@@ -221,7 +217,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Text('Use as default address'),
                         Align(
                           alignment: Alignment.center,
-                          child:CupertinoSwitch(
+                          child: CupertinoSwitch(
                             thumbColor: Colors.white,
                             focusColor: theme.primaryColor,
                             value: _isSwitchOn, // Use the state variable
@@ -229,7 +225,8 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             trackColor: const Color(0xFFFFEAAE),
                             onChanged: (bool value) {
                               setState(() {
-                                _isSwitchOn = value; // Update the state when toggled
+                                _isSwitchOn =
+                                    value; // Update the state when toggled
                               });
                             },
                           ),
@@ -350,7 +347,6 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     10.hGap,
                     10.hGap,
-
                     Padding(
                       padding: const EdgeInsets.all(8),
                       child: ValueListenableBuilder(
@@ -361,19 +357,15 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                               if (val == '') {
                                 selectDate.value = 'null';
                               } else {
-                                if (_formKey.currentState!.validate()) {
-
-                                }
+                                if (_formKey.currentState!.validate()) {}
                               }
                             },
                             label: 'Save Address',
-                            isDisable: (
-                                _pinCodeController.text.isEmpty ||
-                                    _localityStreetAreaController.text.isEmpty ||
-                                    _stateController.text.isEmpty ||
-                                    _numberController.text.isEmpty ||
-                                    _nameController.text.isEmpty
-                            ),
+                            isDisable: (_pinCodeController.text.isEmpty ||
+                                _localityStreetAreaController.text.isEmpty ||
+                                _stateController.text.isEmpty ||
+                                _numberController.text.isEmpty ||
+                                _nameController.text.isEmpty),
                           );
                         },
                       ),

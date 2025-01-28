@@ -25,6 +25,7 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
   }
 
   _getAllAddress(GetAllAddress event, Emitter<AddressState> emit) async {
+    emit(AddressLoadingState());
     try {
       AddressModel addresses = await addressRepo.getAllAddress();
       emit(ShippingAddressState(addresses: addresses));

@@ -156,41 +156,40 @@ class _HomeScreenState extends State<HomeScreen> {
               //   15.wGap,
               // ],
             ),
-            body: Stack(
-              children: [
-                Container(
-                  height: size.height,
-                  width: size.width,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage(AssetsPath.bg),
-                        fit: BoxFit.fitHeight),
-                  ),
-                ),
-                SingleChildScrollView(
-                  child: BlocProvider(
-                    create: (BuildContext context) =>
-                        CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-                    child: BlocBuilder<CartBloc, CartState>(
-                      builder: (context, state) {
-                        return Column(
-                          children: [
-                            SizedBox(
-                              height: 97.h,
-                            ),
-                            const HomeScreenBannerWidget(),
-                            HomeCategoryWidgets(),
-                            const SpinnerWidget(),
-                            const HomeProductView(),
-                            const DivineWidget(),
-                            const CreateTempleWidget(),
-                          ],
-                        );
-                      },
+            body: SafeArea(
+              child: Stack(
+                children: [
+                  Container(
+                    height: size.height,
+                    width: size.width,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                          image: AssetImage(AssetsPath.bg),
+                          fit: BoxFit.fitHeight),
                     ),
                   ),
-                ),
-              ],
+                  SingleChildScrollView(
+                    child: BlocProvider(
+                      create: (BuildContext context) =>
+                          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                      child: BlocBuilder<CartBloc, CartState>(
+                        builder: (context, state) {
+                          return Column(
+                            children: [
+                              const HomeScreenBannerWidget(),
+                              HomeCategoryWidgets(),
+                              const SpinnerWidget(),
+                              const HomeProductView(),
+                              const DivineWidget(),
+                              const CreateTempleWidget(),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },

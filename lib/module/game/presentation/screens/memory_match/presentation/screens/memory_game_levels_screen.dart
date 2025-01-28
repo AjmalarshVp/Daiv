@@ -74,8 +74,7 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                               children: List.generate(
                                 state.allImage.length,
                                 (index) => LevelWidget(
-                                  isDisabled: (state.allImage[index].locked ||
-                                      state.allImage[index].completed),
+                                  isDisabled: state.allImage[index].completed,
                                   theme: theme,
                                   style: style,
                                   level: state.allImage[index].sequenceLevel

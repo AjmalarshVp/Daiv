@@ -496,6 +496,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         AddAddressWidget(
                           text: 'Pin Code*',
                           controller: pinCode,
+                          keyboardType: TextInputType.number,
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -525,25 +526,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           text: 'Locality / Street / Area*',
                           controller: locality,
                         ),
-                        const SizedBox(height: 16),
-                        AddAddressWidget(
-                          text: 'Contact Name*',
-                          controller: contactName,
-                        ),
-                        const SizedBox(height: 16),
-                        PhoneNumberField(
-                          label: 'Phone number',
-                          isRequired: true,
-                          keyboardType: TextInputType.phone,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a phone number';
-                            }
-                            return null;
-                          },
-                          controller: phnNumber,
-                        ),
-                        const SizedBox(height: 16),
                         ValueListenableBuilder<bool>(
                           valueListenable: isDefaultAddress,
                           builder: (context, value, _) {
@@ -563,10 +545,30 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     isDefaultAddress.value = newValue;
                                   },
                                   activeColor: const Color(0xFFCD9738),
+                                  inactiveThumbColor: Colors.grey,
+                                  inactiveTrackColor: theme.disabledColor,
                                 ),
                               ],
                             );
                           },
+                        ),
+                        const SizedBox(height: 16),
+                        AddAddressWidget(
+                          text: 'Contact Name*',
+                          controller: contactName,
+                        ),
+                        const SizedBox(height: 16),
+                        PhoneNumberField(
+                          label: 'Phone number',
+                          isRequired: true,
+                          keyboardType: TextInputType.phone,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter a phone number';
+                            }
+                            return null;
+                          },
+                          controller: phnNumber,
                         ),
                       ],
                     );
