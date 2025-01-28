@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:go_router/go_router.dart';
 
 void showOptions(
     {required BuildContext context,
@@ -89,39 +90,12 @@ void showOptions(
               height: 24.0,
               icon: !isFav ? SvgIcons.heart : SvgIcons.filledFav,
             ),
-            title: const Text('Add to Favourites'),
+            title: isFav
+                ? const Text('Remove from Favourites')
+                : const Text('Add to Favourites'),
             onTap: () {
-              Navigator.pop(context);
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: Colors.white,
-                  content: Container(
-                    height: 70,
-                    padding: const EdgeInsets.all(10),
-                    color: Colors.white,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomSvgIcons(
-                          width: 24.0,
-                          height: 24.0,
-                          icon: SvgIcons.checkicon,
-                        ),
-                        const SizedBox(width: 10),
-                        const Text(
-                          'Added to Favourites',
-                          style: TextStyle(
-                            fontSize: 16.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
+              context.pop();
             },
           ),
           ListTile(

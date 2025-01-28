@@ -47,7 +47,7 @@ class ApiEndPoints {
   static const putTarotData = "tarot/update/card/index";
 
   static String addSongToPlayList(int songId, int playListId) {
-    return 'song/playlist/toggle/$songId/$playListId';
+    return 'song/playlist/add/$songId/$playListId';
   }
 
   static String fetchPlayListSongById(int playListId) {

@@ -38,8 +38,8 @@ class AlbumsArtistsListScreen extends StatelessWidget {
                 context.push(
                   Routes.musicListPage,
                   extra: MusicListArgs(
-                    appBarName: args.title ?? '',
-                    songs: args.albums?.content ?? [],
+                    appBarName: args.albums?.content[idx].albumName ?? '',
+                    songs: args.albums?.content[idx].songResponseList ?? [],
                   ),
                 );
               },
@@ -66,7 +66,6 @@ class AlbumsArtistsListScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Icon(Icons.more_vert),
                   ],
                 ),
               ),
@@ -94,7 +93,6 @@ class AlbumsArtistsListScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Icon(Icons.more_vert),
                 ],
               ),
             );
