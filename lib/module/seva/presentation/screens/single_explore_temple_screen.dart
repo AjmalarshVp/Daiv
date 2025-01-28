@@ -131,10 +131,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           ),
                           8.wGap,
                           GestureDetector(
-                            onTap: () =>
-                                _openApp(mail: 'lorem.ipsum@example.com'),
+                            onTap: () => _openApp(mail: 'support@daiv.co.in'),
                             child: TextWidget(
-                              textContent: 'lorem.ipsum@example.com',
+                              textContent: 'support@daiv.co.in',
                               tStyle: style.bold12!.copyWith(
                                 color: Color(0xFFA06329),
                                 decoration: TextDecoration.underline,
@@ -145,8 +144,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
-                              Clipboard.setData(ClipboardData(
-                                  text: 'lorem.ipsum@example.com'));
+                              Clipboard.setData(
+                                  ClipboardData(text: 'support@daiv.co.in'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content:
@@ -174,9 +173,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           ),
                           8.wGap,
                           GestureDetector(
-                            onTap: () => _openApp(number: '+9185907626'),
+                            onTap: () => _openApp(number: '9739797246'),
                             child: TextWidget(
-                              textContent: '(900) 555-0120',
+                              textContent: '+91 9739797246',
                               tStyle: style.bold12!.copyWith(
                                 color: Color(0xFFA06329),
                                 decoration: TextDecoration.underline,
@@ -188,7 +187,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           GestureDetector(
                             onTap: () {
                               Clipboard.setData(
-                                  ClipboardData(text: '+91 977382787'));
+                                  ClipboardData(text: '+91 9739797246'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text('Text copied to clipboard!')),
