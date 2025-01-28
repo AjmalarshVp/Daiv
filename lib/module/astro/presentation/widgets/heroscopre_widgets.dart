@@ -506,7 +506,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                   children: [
                                     Text(
                                       'Panchang',
-                                      style: style.bold16,
+                                      style: style.bold18,
                                     ),
                                     // GestureDetector(
                                     //   onTap: () {
@@ -523,12 +523,17 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                   ],
                                 ),
                                 10.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) =>
-                                      state.panchang.date,
+
+                                Text(
+                                  "Today",
                                   style: style.bold14,
-                                  defaultMessage: "",
                                 ),
+                                // PanchangText(
+                                //   textExtractor: (panchang) =>
+                                //       state.panchang.date,
+                                //   style: style.bold14,
+                                //   defaultMessage: "",
+                                // ),
                                 5.hGap,
                                 PanchangText(
                                   textExtractor: (panchang) =>

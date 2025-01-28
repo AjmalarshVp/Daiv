@@ -7,12 +7,10 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
@@ -20,9 +18,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../widgets/circle_avatar_widget.dart';
-import '../widgets/seva_comingsoon.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_comingsoon.dart';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key});

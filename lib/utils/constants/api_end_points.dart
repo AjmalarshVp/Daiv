@@ -19,7 +19,12 @@ class ApiEndPoints {
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
-  static const getCalendarEvents = "calendar/get/all";
+
+  // static const getCalendarEvents = "calendar/get/all";
+  // static const getCalendarEventsdates = "calendar/get/by-month";
+
+  static const getCalendarEvents = "calendar/get/by/date";
+  static const getCalendarEventsdates = "calendar/get/all";
 
   static const postUpdateUserProfile = "/user/profiles/update";
   static const postSendOtp = "/user/profiles/send/otp";
@@ -65,6 +70,7 @@ class ApiEndPoints {
   static String getMemoryGameLevel = "memory/match/all/level";
 
   static String deleteReels(int id) => "reels/delete/$id";
+  static const followUnFollow = "follower/toggle";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";

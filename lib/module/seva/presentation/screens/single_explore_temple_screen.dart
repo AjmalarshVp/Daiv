@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -38,6 +39,7 @@ class SingleExploreTempleScreen extends StatefulWidget {
 
 class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   int allTotalAmount = 0;
+  bool isLoading = false;
 
   void calculateTotalAmount() {
     for (var i in AllData.sevas) {
@@ -60,7 +62,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   @override
   void initState() {
     super.initState();
-    isJoined = widget.temple.favourite ?? false;
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(
         GetAllTempleItemsByTempleIdEvent(
@@ -129,12 +130,16 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             width: 24.w,
                           ),
                           8.wGap,
-                          TextWidget(
-                            textContent: 'lorem.ipsum@example.com',
-                            tStyle: style.bold12!.copyWith(
-                              color: Color(0xFFA06329),
-                              decoration: TextDecoration.underline,
-                              decorationColor: Color(0xFFA06329),
+                          GestureDetector(
+                            onTap: () =>
+                                _openApp(mail: 'lorem.ipsum@example.com'),
+                            child: TextWidget(
+                              textContent: 'lorem.ipsum@example.com',
+                              tStyle: style.bold12!.copyWith(
+                                color: Color(0xFFA06329),
+                                decoration: TextDecoration.underline,
+                                decorationColor: Color(0xFFA06329),
+                              ),
                             ),
                           ),
                           const Spacer(),
@@ -168,12 +173,15 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             width: 24.w,
                           ),
                           8.wGap,
-                          TextWidget(
-                            textContent: '(900) 555-0120',
-                            tStyle: style.bold12!.copyWith(
-                              color: Color(0xFFA06329),
-                              decoration: TextDecoration.underline,
-                              decorationColor: Color(0xFFA06329),
+                          GestureDetector(
+                            onTap: () => _openApp(number: '+9185907626'),
+                            child: TextWidget(
+                              textContent: '(900) 555-0120',
+                              tStyle: style.bold12!.copyWith(
+                                color: Color(0xFFA06329),
+                                decoration: TextDecoration.underline,
+                                decorationColor: Color(0xFFA06329),
+                              ),
                             ),
                           ),
                           const Spacer(),
@@ -206,6 +214,21 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     );
   }
 
+  _openApp({String? mail, String? number}) async {
+    // Android and iOS
+    String uri = '';
+    if (mail != null) {
+      uri = 'mailto:$mail?subject=Request For Seva';
+    } else if (number != null) {
+      uri = 'tel:$number';
+    }
+    if (await canLaunchUrl(Uri.parse(uri))) {
+      await launchUrl(Uri.parse(uri));
+    } else {
+      throw 'Could not launch $uri';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
@@ -221,8 +244,13 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
         body: SafeArea(
           child: BlocConsumer<SevaBloc, SevaState>(
             listener: (context, state) {
+              if (state is SevaLoadingState) {
+                isLoading = true;
+              }
               if (state is TempleWithAllItemsFetchedState) {
                 templeData = state.data;
+                isJoined = templeData?.joined ?? false;
+                isLoading = false;
               }
             },
             builder: (context, state) {
@@ -260,6 +288,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                 child:
                                     BlocBuilder<CommunityBloc, CommunityState>(
                                   builder: (context, state) {
+                                    if (isLoading) {
+                                      return const Center(
+                                        child: CircularProgressIndicator(),
+                                      );
+                                    }
                                     return CustomButton(
                                       label: isJoined ? 'Leave' : 'Join',
                                       textColor: Colors.black,
@@ -273,6 +306,17 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                             );
                                         setState(() {
                                           isJoined = !isJoined;
+                                          if (isJoined) {
+                                            CustomSnackBar(
+                                              message: 'Channel Joined',
+                                              context: context,
+                                            ).showSuccess();
+                                          } else {
+                                            CustomSnackBar(
+                                              message: 'Channel Left',
+                                              context: context,
+                                            ).showSuccess();
+                                          }
                                         });
                                       },
                                     );
@@ -320,7 +364,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           //   ),
                           // ),
                           const SizedBox(height: 8),
-                          Row(
+                          /*Row(
                             children: [
                               ..._buildRatingStars(
                                   widget.temple.rating!.toDouble()),
@@ -334,18 +378,18 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                 ),
                               ),
                             ],
-                          ),
+                          ),*/
                           const SizedBox(height: 4),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Text(
+                              /*Text(
                                 formatReviewCount(0),
                                 style: const TextStyle(
                                   fontSize: 12,
                                   color: Colors.black54,
                                 ),
-                              ),
+                              ),*/
                               GestureDetector(
                                 onTap: () async {
                                   ShareResult result;
@@ -543,10 +587,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       bgColor: null,
                       onPressed: () {
                         showBottomSheet(context);
-                        CustomSnackBar(
-                          context: context,
-                          message: 'Not available',
-                        ).showWarning();
                         // context.push(
                         //   Routes.newDetailsScreen,
                         //   extra: NewDetailsScreenArgs(
@@ -712,7 +752,7 @@ class _DonationItemState extends State<DonationItem> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
@@ -735,7 +775,7 @@ class _DonationItemState extends State<DonationItem> {
                 ),
               ),
               30.wGap,
-              GestureDetector(
+              /*GestureDetector(
                 onTap: () {
                   setState(() {
                     isTextFieldVisible = !isTextFieldVisible;
@@ -755,7 +795,7 @@ class _DonationItemState extends State<DonationItem> {
                   padding: EdgeInsets.zero,
                   child: Text(isTextFieldVisible ? 'Remove' : 'Add'),
                 ),
-              ),
+              ),*/
             ],
           ),
           Text(
@@ -862,8 +902,7 @@ class PrasadhamWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Delivery Section
-                  const Text(
+                  /*const Text(
                     'Check delivery',
                     style: TextStyle(
                       fontSize: 18,
@@ -900,8 +939,7 @@ class PrasadhamWidget extends StatelessWidget {
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 10),
+                  ),*/
                   Row(
                     children: [
                       CustomSvgIcons(
@@ -1043,7 +1081,7 @@ class _ProductItemState extends State<ProductItem> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 10),
+              /*  const SizedBox(height: 10),
               if (isAdded)
                 Row(
                   children: [
@@ -1117,7 +1155,7 @@ class _ProductItemState extends State<ProductItem> {
                     padding: EdgeInsets.all(3),
                     child: Text('Add'),
                   ),
-                ),
+                ),*/
             ],
           ),
         ],
@@ -1296,7 +1334,7 @@ class _SevaItemState extends State<SevaItem> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        GestureDetector(
+                        /*GestureDetector(
                           onTap: () {
                             if (!isAdded) {
                               widget.onAddItem(widget.price);
@@ -1321,7 +1359,7 @@ class _SevaItemState extends State<SevaItem> {
                             padding: EdgeInsets.zero,
                             child: Text(isAdded ? 'Remove' : 'Add'),
                           ),
-                        ),
+                        ),*/
                       ],
                     ),
                   ],

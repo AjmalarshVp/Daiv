@@ -127,7 +127,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                 GameDialogBox.showWohDialog(context,
                     desc: 'Congratulations Levelled Up',
                     buttonName:
-                        'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
+                        'Go to levels',
                     onTap: () {
                   context.pop();
                   context.pop();
