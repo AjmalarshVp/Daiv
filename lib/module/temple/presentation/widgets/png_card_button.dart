@@ -4,8 +4,10 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 class PngCardButton extends StatelessWidget {
   const PngCardButton(
       {super.key, required this.buttonIcon, required this.onPressed});
+
   final String buttonIcon;
   final VoidCallback onPressed;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -15,7 +17,7 @@ class PngCardButton extends StatelessWidget {
         width: 56.w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: Colors.white,
+          color: const Color(0xffECBBB2),
           boxShadow: [
             BoxShadow(
               color: Colors.grey.withOpacity(0.5),
