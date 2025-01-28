@@ -1,7 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
@@ -54,18 +53,9 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
           ),
           body: BlocBuilder<MusicBloc, MusicState>(
             builder: (context, state) {
-              return
-                  // isLoading
-                  //   ? const Center(
-                  //       child: CircularProgressIndicator(),
-                  //     )
-                  //   :
-                  ListView.builder(
-                itemCount: widget.args.songResponseList.length,
-                itemBuilder: (context, index) => MusicList(
-                  categoryName: "",
-                  musicData: widget.args.songResponseList,
-                ),
+              return MusicList(
+                categoryName: "",
+                musicData: widget.args.songResponseList,
               );
             },
           ),

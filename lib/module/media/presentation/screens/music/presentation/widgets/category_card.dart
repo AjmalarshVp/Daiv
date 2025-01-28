@@ -40,11 +40,6 @@ class _CategoryGridState extends State<CategoryGrid> {
             final category = widget.categories[index];
             final isSelected = widget.selectedId == widget.categories[index].id;
 
-            print("selectedCategoryIndex");
-            print(category);
-            print(selectedCategoryIndex);
-            print(index);
-
             return GestureDetector(
               onTap: () {
                 setState(() {
@@ -104,8 +99,14 @@ class CategoryCard extends StatelessWidget {
               width: 35,
               height: 35,
               fit: BoxFit.cover,
+              errorBuilder: (ctx, _, __) {
+                return const SizedBox(
+                  width: 35,
+                  height: 35,
+                );
+              },
             ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             Text(
               category.name ?? "",
               style: const TextStyle(

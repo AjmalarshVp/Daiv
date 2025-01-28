@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
+import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -11,6 +12,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -160,7 +162,22 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                           widget.args.songId ??
                                                               0));
                                                 }
-                                              : null,
+                                              : () {
+                                                  context.push(
+                                                      Routes.playListSongs,
+                                                      extra: PlaySongsListArgs(
+                                                          id: playlist[index]
+                                                                  .id ??
+                                                              0,
+                                                          appBar: playlist[
+                                                                      index]
+                                                                  .playlistName ??
+                                                              "",
+                                                          songResponseList:
+                                                              playlist[index]
+                                                                      .songs ??
+                                                                  []));
+                                                },
                                           child: Padding(
                                             padding: const EdgeInsets.all(0.0),
                                             child: Container(
