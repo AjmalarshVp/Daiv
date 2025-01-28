@@ -4,7 +4,12 @@ import 'package:daiv/module/reels/data/model/reels_model.dart';
 
 abstract class ReelApi {
   Future<bool> addReel(AddReelModel data);
+
   Future<MyReelsModel> getMyReels();
+
   Future<ReelsModel> getReels();
+
   Future<bool> deleteReel(int id);
+
+  Future<bool> follow(int id);
 }

@@ -439,7 +439,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.notificationAllPage,
-      builder: (context, state) => NotificationAll(),
+      builder: (context, state) => const NotificationAll(),
     ),
     GoRoute(
       path: Routes.musicLandingPage,
@@ -529,7 +529,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.followReport,
-      builder: (context, state) => const FollowReport(type: 'Followers'),
+      builder: (context, state) => FollowReport(type: state.extra as String),
     ),
     GoRoute(
       path: Routes.addAddressScreen,
