@@ -226,7 +226,6 @@ class _SongPlayerState extends State<SongPlayer>
                                     width: 20.w,
                                     icon: SvgIcons.backWardIcon,
                                     onTap: () {
-                                      print('index val ${index.value}');
                                       if (index.value > 0) {
                                         index.value = index.value - 1;
 
