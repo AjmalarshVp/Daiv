@@ -35,6 +35,7 @@ class ReportAnIssuesListWidget extends StatelessWidget {
 
           return ListView.separated(
             separatorBuilder: (context, index) => const SizedBox(height: 10),
+            physics: NeverScrollableScrollPhysics(),
             itemCount: issues.length,
             itemBuilder: (context, i) {
               final issue = issues[i]; // Access issue object
