@@ -357,21 +357,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           .showError();
                       return;
                     }
-                    // if (selectedGender.value.isEmpty) {
-                    //   CustomSnackBar(context: context, message: 'Select gender')
-                    //       .showError();
-                    // } else {
-                    //   if (isValid) {
-                    //     _bloc.add(CreateAccount(
-                    //         name: _nameController.text,
-                    //         email: _emailController.text,
-                    //         gender: selectedGender.value.toUpperCase(),
-                    //         phoneNumber: widget.args.phoneNumber,
-                    //         dob: backendFormat.format(
-                    //             frontendFormat.parse(_dateController.text)),
-                    //         languageCode: "en_US"));
-                    //   }
-                    // }
+                    if (selectedGender.value.isEmpty) {
+                      CustomSnackBar(context: context, message: 'Select gender')
+                          .showError();
+                    } else {
+                      if (isValid) {
+                        _bloc.add(CreateAccount(
+                            name: _nameController.text,
+                            email: _emailController.text,
+                            gender: selectedGender.value.toUpperCase(),
+                            phoneNumber: widget.args.phoneNumber,
+                            dob: backendFormat.format(
+                                frontendFormat.parse(_dateController.text)),
+                            languageCode: "en_US"));
+                      }
+                    }
                   },
                   label: 'Continue',
                 ),
