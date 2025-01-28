@@ -66,23 +66,22 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
               return CustomAppBar(
                 title: '',
                 leading: false,
-                leadingWidget: Padding(
-                  padding: const EdgeInsets.only(left: 25.0),
-                  child: Row(
-                    children: [
-                      CustomSvgIcons(
-                        onTap: () {
-                          if (state is AuthLogInState) {
-                            context.pop();
-                            context.pop();
-                          } else {
-                            _triggerNewEvent(InitiateAuthEvent());
-                          }
-                        },
-                        icon: SvgIcons.auth_backarrow,
-                      ),
-                    ],
-                  ),
+                leadingWidth: 35,
+                leadingWidget: Row(
+                  children: [
+                    20.wGap,
+                    CustomSvgIcons(
+                      onTap: () {
+                        if (state is AuthLogInState) {
+                          context.pop();
+                          context.pop();
+                        } else {
+                          _triggerNewEvent(InitiateAuthEvent());
+                        }
+                      },
+                      icon: SvgIcons.auth_backarrow,
+                    ),
+                  ],
                 ),
               );
             },
