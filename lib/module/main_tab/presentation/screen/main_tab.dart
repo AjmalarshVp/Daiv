@@ -55,6 +55,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       length: 6,
       vsync: this,
     );
+
     checkFcmToken();
 
     notification.permissionRequest();
