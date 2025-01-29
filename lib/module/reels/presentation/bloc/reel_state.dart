@@ -41,3 +41,13 @@ class FollowState extends ReelState {
   @override
   List<Object> get props => [Random().nextDouble()];
 }
+
+final class ReelInteractionState extends ReelState {
+  final bool isSuccess;
+
+  ReelInteractionState(this.isSuccess);
+}
+
+final class ReelsLoadingState extends ReelState{
+
+}

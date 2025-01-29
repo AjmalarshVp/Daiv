@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -39,9 +40,22 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         print(otpSent);
         emit(PhOtpSentSuccessState(otpSent: otpSent));
       } catch (e) {
-        print('Error while sending OTP: $e');
+        // print('Error while sending OTP: $e');
+        //
+        // emit(PhOtpSentErrorState(message: e.toString()));
+        String exceptionMessage = e.toString();
 
-        emit(PhOtpSentErrorState(message: e.toString()));
+        RegExp regex = RegExp(r'message:\s(.*?),\serrorCode');
+        Match? match = regex.firstMatch(exceptionMessage);
+
+        if (match != null) {
+          String extractedMessage = match.group(1)!;
+          print(extractedMessage);
+          emit(PhOtpSentErrorState(message: extractedMessage));
+        } else {
+          print("Message not found");
+          emit(PhOtpSentErrorState(message: exceptionMessage));
+        }
       }
     } else if (event is VerifyPhoneEvent) {
       emit(PhoneVerificationLoadingState());
@@ -50,6 +64,14 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         emit(PhoneVerificationSuccessState(number: event.request.phoneNumber));
       } catch (e) {
         emit(PhoneVerificationErrorState(e.toString()));
+      }
+    } else if (event is FetchUserProfileEvent) {
+      emit(UserProfileLoadingState());
+      try {
+        final userProfile = await profileRepository.fetchUserProfile();
+        emit(UserProfileLoadedState(userProfile: userProfile));
+      } catch (e) {
+        emit(UserProfileErrorState(message: e.toString()));
       }
     } else if (event is UpdateUserProfileEvent) {
       emit(UserProfilePostLoading());
@@ -101,7 +123,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         phoneNumber: res.phoneNumber ?? '',
         currLanguage: '',
       );
-      return emit(UserProfileLoadedState(userProfile: res));
+      return emit(UserProfileFetchedState(res));
     } catch (e) {
       return emit(ErrorLoadingUserProfileState(e.toString()));
     }

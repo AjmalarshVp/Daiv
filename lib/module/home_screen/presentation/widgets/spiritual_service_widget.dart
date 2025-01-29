@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SpiritualServiceWidget extends StatelessWidget {
   const SpiritualServiceWidget({super.key});
@@ -37,7 +38,13 @@ class SpiritualServiceWidget extends StatelessWidget {
             tStyle: style.medium10!,
           ),
           CommonElevatedButton(
-            onPressed: () {},
+            onPressed: () async {
+              final Uri url = Uri.parse('https://daiv.co.in/welcome');
+
+              if (!await launchUrl(url)) {
+                throw Exception('Could not launch $url');
+              }
+            },
             shadow: true,
             label: 'Register Now!',
             width: 140.w,
