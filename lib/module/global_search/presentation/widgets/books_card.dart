@@ -44,7 +44,9 @@ class BooksCard extends StatelessWidget {
           height: 100.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: booksResponse[0].booksResponses?.length,
+            itemCount: booksResponse.isNotEmpty
+                ? booksResponse[0].booksResponses?.length
+                : 0,
             itemBuilder: (context, index) {
               final book = booksResponse[0].booksResponses?[index];
               return GestureDetector(

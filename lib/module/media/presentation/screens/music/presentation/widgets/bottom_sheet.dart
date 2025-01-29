@@ -3,7 +3,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:go_router/go_router.dart';
 
 void showOptions(
-    {required BuildContext context,
+    {required BuildContext musicListCtx,
     VoidCallback? onAddToQueueTap,
     VoidCallback? onAddToFavouritesTap,
     VoidCallback? onAddToPlayListTap,
@@ -12,7 +12,7 @@ void showOptions(
     bool isSharing = false,
     bool isFav = false}) {
   showModalBottomSheet(
-    context: context,
+    context: musicListCtx,
     builder: (context) => Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(

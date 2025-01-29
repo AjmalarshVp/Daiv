@@ -1,4 +1,5 @@
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -11,26 +12,32 @@ import '../../domain/gallery_repo_impl.dart';
 import '../bloc/music_bloc.dart';
 
 class FavouritesHamburger {
-  Future<bool?> show(BuildContext context, int id, bool fav, String songName) {
-    final theme = Theme.of(context);
+  Future<bool?> show(
+      BuildContext playerCtx, int id, bool fav, String songName) {
+    final theme = Theme.of(playerCtx);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final _musicBloc = MusicBloc(repository: MusicRepositoryImpl());
+    final musicBloc = MusicBloc(repository: MusicRepositoryImpl());
 
     return showModalBottomSheet<bool>(
-        context: context,
+        context: playerCtx,
         isScrollControlled: true,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
         builder: (context) {
           return BlocProvider(
-              create: (context) => _musicBloc,
+              create: (context) => musicBloc,
               child: BlocListener<MusicBloc, MusicState>(
-                listener: (context, state) {
+                listener: (ctx, state) {
                   if (state is SongLikedState) {
-                    context.pop(state.data);
+                    ctx.pop(state.data);
+                    if (state.data) {
+                      CustomSnackBar(
+                              context: playerCtx,
+                              message: 'Added to favourites')
+                          .showSuccess();
+                    }
                   } else if (state is SongLikeErrorState) {
-                    // Show error message
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                           content: Text(
@@ -81,7 +88,7 @@ class FavouritesHamburger {
                             ),
                             onPressed: () {
                               // Trigger the API call
-                              _musicBloc.add(LikeUnlikeMusic(songId: id));
+                              musicBloc.add(LikeUnlikeMusic(songId: id));
                             },
                             style: TextButton.styleFrom(
                                 alignment: Alignment.centerLeft),

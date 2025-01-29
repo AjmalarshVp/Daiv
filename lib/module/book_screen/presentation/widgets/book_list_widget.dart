@@ -96,12 +96,12 @@ class BookListWidgetState extends State<BookListWidget> {
 
                             showModalBottomSheet(
                               context: context,
-                              shape: RoundedRectangleBorder(
+                              shape: const RoundedRectangleBorder(
                                 borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(20)),
                               ),
                               builder: (context) {
-                                Future.delayed(Duration(seconds: 3), () {
+                                Future.delayed(const Duration(seconds: 3), () {
                                   Navigator.of(context).pop();
                                 });
                                 return Container(
@@ -110,14 +110,10 @@ class BookListWidgetState extends State<BookListWidget> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      // CustomSvgIcons(
-                                      //   icon: SvgIcons.searchIcon,
-                                      //   height: 15.h,
-                                      // ),
-                                      SizedBox(width: 8),
+                                      const SizedBox(width: 8),
                                       Text(
                                         bottomSheetText,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),

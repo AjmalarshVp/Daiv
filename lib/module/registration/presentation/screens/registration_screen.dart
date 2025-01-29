@@ -47,7 +47,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final TextEditingController _emailController = TextEditingController();
   final FocusNode emailFocus = FocusNode();
 
-  List<String> gender = ['Male', 'Female', 'Other'];
+  List<String> gender = ['Male', 'Female', 'Others'];
 
   @override
   void initState() {
@@ -127,7 +127,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   AssetsPath.daivLogo,
                                   width: 100.w,
                                   height: 100.h,
-                                  fit: BoxFit.fill,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               16.hGap,
@@ -330,48 +330,24 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               bottomNavigationBar: Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: CommonElevatedButton(
-                  isDisable: !(_formKey.currentState?.validate() ?? false) ||
-                      selectedGender.value.isEmpty,
                   onPressed: () {
                     bool isValid = _formKey.currentState!.validate();
-                    print('date ${_dateController.text}');
-                    final dob = _dateController.text;
-                    final day = dob.split('/')[0];
-                    final month = dob.split('/')[1];
-                    final year = dob.split('/')[2];
-                    if (int.parse(day) > 31) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid day')
+
+                    if (selectedGender.value.isEmpty) {
+                      CustomSnackBar(context: context, message: 'Select gender')
                           .showError();
-                      return;
+                    } else {
+                      if (isValid) {
+                        _bloc.add(CreateAccount(
+                            name: _nameController.text,
+                            email: _emailController.text,
+                            gender: selectedGender.value.toUpperCase(),
+                            phoneNumber: widget.args.phoneNumber,
+                            dob: backendFormat.format(
+                                frontendFormat.parse(_dateController.text)),
+                            languageCode: "en_US"));
+                      }
                     }
-                    if (int.parse(month) > 12) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid month')
-                          .showError();
-                      return;
-                    }
-                    if (int.parse(year) >= DateTime.now().year) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid year')
-                          .showError();
-                      return;
-                    }
-                    // if (selectedGender.value.isEmpty) {
-                    //   CustomSnackBar(context: context, message: 'Select gender')
-                    //       .showError();
-                    // } else {
-                    //   if (isValid) {
-                    //     _bloc.add(CreateAccount(
-                    //         name: _nameController.text,
-                    //         email: _emailController.text,
-                    //         gender: selectedGender.value.toUpperCase(),
-                    //         phoneNumber: widget.args.phoneNumber,
-                    //         dob: backendFormat.format(
-                    //             frontendFormat.parse(_dateController.text)),
-                    //         languageCode: "en_US"));
-                    //   }
-                    // }
                   },
                   label: 'Continue',
                 ),

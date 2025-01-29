@@ -40,7 +40,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       );
     } on NetworkResponseModel catch (e) {
-      emit(TryAgainState(errorMessage: e.message));
+      String message;
+      if (e.code == 417) {
+        message = 'User has been registered already as: Temple Agent';
+      } else {
+        message = e.message;
+      }
+      emit(GetOtpErrorState(errorMessage: message));
     }
   }
 

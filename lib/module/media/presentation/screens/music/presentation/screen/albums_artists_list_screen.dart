@@ -71,29 +71,41 @@ class AlbumsArtistsListScreen extends StatelessWidget {
               ),
             );
           } else {
-            return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            args.artists?.content[idx].singerImage?.filePath ??
-                                '',
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.cover,
-                          )),
-                      5.wGap,
-                      Text(
-                        args.artists?.content[idx].singerName ?? '',
-                      ),
-                    ],
-                  ),
-                ],
+            return GestureDetector(
+              onTap: () {
+                context.push(
+                  Routes.musicListPage,
+                  extra: MusicListArgs(
+                      appBarName: args.artists?.content[idx].singerName ?? '',
+                      songs: args.artists?.content[idx].songResponseList ?? [],
+                      showArtistName: false),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              args.artists?.content[idx].singerImage
+                                      ?.filePath ??
+                                  '',
+                              width: 50,
+                              height: 50,
+                              fit: BoxFit.cover,
+                            )),
+                        5.wGap,
+                        Text(
+                          args.artists?.content[idx].singerName ?? '',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             );
           }
