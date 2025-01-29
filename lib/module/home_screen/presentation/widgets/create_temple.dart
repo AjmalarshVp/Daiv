@@ -33,9 +33,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: const Color(0xffAE6F29),
         ),
@@ -53,7 +52,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
               builder: (context, state) {
                 if (state is TempleGodState) {
                   return Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18.0, vertical: 8),
                     child: Column(
                       children: [
                         10.hGap,

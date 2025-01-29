@@ -1,5 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/community_screen/data/community_posts_model.dart'
+    as comm;
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/global_search/data/search_book_model.dart';
 import 'package:daiv/module/global_search/data/search_music_model.dart';
@@ -8,10 +10,7 @@ import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
 import 'package:daiv/module/global_search/presentation/widgets/community_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
 import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/prasadam_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/purohit_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/store_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -19,8 +18,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:daiv/module/community_screen/data/community_posts_model.dart'
-    as comm;
 import '../widgets/books_card.dart';
 import '../widgets/coming_soon.dart';
 
@@ -83,11 +80,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               ],
             ),
             child: TextField(
-              onChanged: (text) {
-                //
-              },
               onSubmitted: (val) {
-                print(".......$val");
                 _bloc.add(SearchDataEvent(searchText: val));
               },
               controller: _editingController,
@@ -105,6 +98,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 hintText: 'Search',
+                contentPadding: const EdgeInsets.only(top: 15),
                 hintStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .regular12!

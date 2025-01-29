@@ -69,8 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                     child: BlocBuilder<ProfileBloc, ProfileState>(
                       builder: (context, state) {
-                        print("object.................");
-                        print(state);
                         if (state is UserProfileLoadedState) {
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.start,
