@@ -29,3 +29,9 @@ class DeleteReel extends ReelEvent {
 
   final int id;
 }
+
+class FollowUnFollow extends ReelEvent {
+  final int id;
+
+  FollowUnFollow({required this.id});
+}

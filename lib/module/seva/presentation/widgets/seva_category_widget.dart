@@ -205,12 +205,15 @@ class CommonSeeMoreListTile extends StatelessWidget {
   final String txt;
   final bool? isSeeMore;
   final void Function()? onTap;
+  final String? seeMoreText;
 
-  const CommonSeeMoreListTile(
-      {super.key,
-      required this.txt,
-      this.isSeeMore = false,
-      required this.onTap});
+  const CommonSeeMoreListTile({
+    super.key,
+    required this.txt,
+    this.isSeeMore = false,
+    required this.onTap,
+    this.seeMoreText,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +234,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             txt,
             style: theme
                 .extension<TextStyleThemeExtension>()
-                ?.medium18!
+                ?.bold18!
                 .copyWith(color: Colors.black),
           ),
         ),
@@ -240,7 +243,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
           GestureDetector(
             onTap: onTap,
             child: Text(
-              "See More",
+              seeMoreText ?? "See More",
               style: theme
                   .extension<TextStyleThemeExtension>()
                   ?.medium13!

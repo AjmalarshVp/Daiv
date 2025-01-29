@@ -68,37 +68,32 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   }).toList();
                 }
 
-                return
-
-
-
-                  Center(
-                    child: Container(
-                    height: size.height * 0.45,
-                    width: double.maxFinite,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF000000).withOpacity(0.14),
-                          blurRadius: 3,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: TableCalendar(
-                      firstDay: DateTime(2020),
-                      lastDay: DateTime(2030),
-                      focusedDay: _focusedDay,
-                      selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                      onDaySelected: (selectedDay, focusedDay) {
-                        setState(() {
-                          _selectedDay = selectedDay;
-                          _focusedDay = focusedDay;
-                        });
+                return Container(
+                  height: size.height * 0.45,
+                  width: double.maxFinite,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withOpacity(0.14),
+                        blurRadius: 3,
+                        spreadRadius: 1,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: TableCalendar(
+                    firstDay: DateTime(2020),
+                    lastDay: DateTime(2030),
+                    focusedDay: _focusedDay,
+                    selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                    onDaySelected: (selectedDay, focusedDay) {
+                      setState(() {
+                        _selectedDay = selectedDay;
+                        _focusedDay = focusedDay;
+                      });
 
                         String formattedDate =
                             DateFormat('yyyy-MM-dd').format(selectedDay);
@@ -454,9 +449,10 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   }
 
                   return SizedBox(
-                    height: 500.0, // Set a fixed height for the content
+                    height: upcomingEvents.length * 110,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
                             itemCount: upcomingEvents.length,
                             itemBuilder: (context, index) {
                               final event = upcomingEvents[index];

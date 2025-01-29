@@ -7,7 +7,6 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -93,14 +92,14 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   Icons.check_circle_outline_sharp,
                   color: Colors.green,
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 4,
                 ),
                 Text(
                   message,
                   style: TextStyle(
-                    color: isError ? Colors.red : Colors.black,fontWeight: FontWeight.bold
-                  ),
+                      color: isError ? Colors.red : Colors.black,
+                      fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -108,15 +107,11 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
         ),
       ),
     );
-    Future.delayed(Duration(seconds: 3), () {
-      Navigator.of(context).pop(); // Close the bottom sheet
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -133,12 +128,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   _cropImage(state.imagePath);
                 }
                 if (state is TempleConfigured) {
-                  // print(
-                  //     '|-------------------------------------------------------|');
-                  // print(
-                  //     '|-------------            Done           ------------------|');
-                  // print(
-                  //     '|-------------------------------------------------------|');
+                  selectedIndex.clear();
+                  selectedDev.value = selectedIndex.length;
+                  if (state.isConfigured) {
+                    showSuccess(context, 'Uploaded Successfully');
+                  } else {
+                    showError(context, 'Error');
+                  }
                 }
                 if (state is DeityUploadState) {
                   context.pop();
@@ -146,8 +142,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     showError(context, 'Error');
                   } else {
                     showSuccess(
-                        context, 'Uploaded Successfully',); // Success message
+                      context,
+                      'Uploaded Successfully',
+                    ); // Success message
                   }
+                  context.pop();
+                  _nameController.clear();
                   _bloc.add(GetAllDeity());
                 }
               },
@@ -181,6 +181,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                           ),
                       textAlignVertical: TextAlignVertical.top,
                       decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(top: 8),
+                        isDense: true,
                         border: InputBorder.none,
                         focusedErrorBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -195,7 +197,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ),
                         prefixIcon: CustomSvgIcons(
                           icon: SvgIcons.searchIcon,
-                          height: 15.h,
+                          height: 20.h,
                         ),
                       ),
                     ),
@@ -333,16 +335,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     ],
                   ),
                   24.hGap,
-                  BlocConsumer<CreateTempleBloc, CreateTempleState>(
-                    listener: (context, state) {
-                      if (state is TempleConfigured) {
-                        if (state.isConfigured) {
-                          showSuccess(context, 'Uploaded Successfully');
-                        } else {
-                          showError(context, 'Error');
-                        }
-                      }
-                    },
+                  BlocBuilder<CreateTempleBloc, CreateTempleState>(
                     buildWhen: (pre, cur) {
                       return (cur is GetDeityState);
                     },
@@ -462,7 +455,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                           );
                         } else {
                           return Padding(
-                            padding: EdgeInsets.all(10.0),
+                            padding: const EdgeInsets.all(10.0),
                             child: SizedBox(
                               child: Text(_searchController.text.isNotEmpty
                                   ? 'No results found'
@@ -495,7 +488,6 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     if (selectedIndex.isNotEmpty) {
                       _bloc.add(ConfigTemple(ids: selectedIndex));
                     }
-                    // context.push(Routes.templeScreen);
                   },
                   label: 'Done',
                   isDisable: selectedIndex.isEmpty,

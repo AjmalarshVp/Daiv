@@ -37,7 +37,7 @@ class MusicSearchModel {
         content: json["content"] == null
             ? []
             : List<SearchMusicModel>.from(
-                json["content"]!.map((x) => SearchMusicModel.fromJson(x))),
+                json["content"].map((x) => SearchMusicModel.fromJson(x))),
         pageable: json["pageable"] == null
             ? null
             : Pageable.fromJson(json["pageable"]),
@@ -146,10 +146,10 @@ class Song {
 
   factory Song.fromJson(Map<String, dynamic> json) => Song(
         fileName: json["fileName"],
-        fileType: fileTypeValues.map[json["fileType"]]!,
+        fileType: fileTypeValues.map[json["fileType"]],
         filePath: json["filePath"],
         fileSizeInBytes: json["fileSizeInBytes"],
-        etag: etagValues.map[json["etag"]]!,
+        etag: etagValues.map[json["etag"]],
       );
 
   Map<String, dynamic> toJson() => {

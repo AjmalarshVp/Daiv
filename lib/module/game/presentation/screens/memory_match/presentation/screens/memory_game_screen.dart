@@ -14,10 +14,12 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MemoryGameScreen extends StatefulWidget {
   const MemoryGameScreen({super.key, required this.images});
+
   final MemoryGameArgument images;
 
   @override
@@ -56,7 +58,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
   }
 
   void _startTimer() {
-    _remainingTime = 30;
+    _remainingTime = 200;
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         _remainingTime--;
@@ -68,6 +70,9 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         GameDialogBox.showFailureDialog(context,
             buttonName: 'Try again!',
             desc: 'Try again, make it count!', onTap: () {
+          widget.images.context
+              .read<MemoryGameBloc>()
+              .add(GetMemoryGameEvent());
           context.pushReplacement(
             Routes.memoryGameScreen,
             extra: MemoryGameArgument(
@@ -75,6 +80,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
               id: widget.images.id,
               currentLevel: widget.images.currentLevel,
               allLevels: widget.images.allLevels,
+              context: widget.images.context,
             ),
           );
         });
@@ -121,10 +127,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         });
       });
     }
-
     _firstSelectedIndex = null;
     _secondSelectedIndex = null;
-
     isGameComplete();
   }
 
@@ -275,27 +279,32 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
           id: widget.images.id, duration: _remainingTime));
       GameDialogBox.showWohDialog(context,
           desc: 'Congratulations Levelled Up',
-          buttonName: 'Level ${widget.images.nextId}', onTap: () {
+          buttonName: 'Go to levels', onTap: () {
+        context.pop();
+        context.pop();
         if (widget.images.currentLevel - 1 < widget.images.allLevels.length) {
-          context.pushReplacement(
-            Routes.memoryGameScreen,
-            extra: MemoryGameArgument(
-              image:
-                  widget.images.allLevels[widget.images.currentLevel].allImages,
-              id: widget.images.allLevels[widget.images.currentLevel].id,
-              nextId: (widget.images.currentLevel <
-                      widget.images.allLevels.length - 1)
-                  ? widget.images.allLevels[widget.images.currentLevel]
-                      .sequenceLevel
-                  : null,
-              currentLevel: widget
-                  .images.allLevels[widget.images.currentLevel].sequenceLevel,
-              allLevels: widget.images.allLevels,
-            ),
-          );
+          // BlocProvider.of<MemoryGameBloc>(widget.images.context)
+          //     .add(GetMemoryGameEvent());
+          // context.pushReplacement(
+          //   Routes.memoryGameScreen,
+          //   extra: MemoryGameArgument(
+          //     image:
+          //         widget.images.allLevels[widget.images.currentLevel].allImages,
+          //     id: widget.images.allLevels[widget.images.currentLevel].id,
+          //     nextId:
+          //         (widget.images.currentLevel < widget.images.allLevels.length)
+          //             ? widget.images.allLevels[widget.images.currentLevel]
+          //                 .sequenceLevel
+          //             : null,
+          //     currentLevel: widget
+          //         .images.allLevels[widget.images.currentLevel].sequenceLevel,
+          //     allLevels: widget.images.allLevels,
+          //     context: widget.images.context,
+          //   ),
+          // );
         } else {
-          context.pop();
-          context.pop();
+          // context.pop();
+          // context.pop();
         }
       });
     }

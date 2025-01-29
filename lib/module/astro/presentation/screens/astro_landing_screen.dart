@@ -6,7 +6,6 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +23,9 @@ import '../widgets/heroscopre_widgets.dart';
 import '../widgets/panchan_widget.dart';
 
 class AstroLandingScreen extends StatefulWidget {
-  const AstroLandingScreen({super.key});
+  const AstroLandingScreen({super.key, this.needBack = false});
+
+  final bool needBack;
 
   @override
   State<AstroLandingScreen> createState() => _AstroLandingScreenState();
@@ -87,82 +88,81 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           ),
         ],
         child: CustomScaffold(
-
-
-
-
           appBar: CustomAppBar(
-            title: '',
-
-            leadingWidth: 190.w,
-            leadingWidget: GestureDetector(
-              onTap: () {
-                context.push(Routes.profileLandingPage);
-              },
-              child: Row(
-                children: [
-                  BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            10.wGap,
-                            if (state.userProfile.profilePicturePath != null)
-                              CircleAvatar(
-                                radius: 23,
-                                backgroundImage: NetworkImage(
-                                    state.userProfile.profilePicturePath),
-                              )
-                            else
-                              const CircleAvatar(
-                                radius: 23,
-                                backgroundImage: AssetImage(AssetsPath.daivLogo),
-                              ),
-                          ],
-                        );
-                      }
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          10.wGap,
-                          const CircleAvatar(
-                            radius: 23,
-                            backgroundImage: AssetImage(AssetsPath.daivLogo),
-                          ),
-                        ],
-                      );
+            title: widget.needBack ? 'Astro' : '',
+            leadingWidth: widget.needBack ? null : 190.w,
+            leadingWidget: widget.needBack
+                ? null
+                : GestureDetector(
+                    onTap: () {
+                      context.push(Routes.profileLandingPage);
                     },
-                  ),
-                  10.wGap,
-
-                  BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
-                        return Text(
-                          "Hi, ${state.userProfile.fullName ?? ''}",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                            color: Colors.black,
-                          ),
-                        );
-                      }
-                      return Text(
-                        "Hi, ",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                          color: Colors.black,
+                    child: Row(
+                      children: [
+                        BlocBuilder<ProfileBloc, ProfileState>(
+                          builder: (context, state) {
+                            if (state is UserProfileFetchedState) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  10.wGap,
+                                  if (state.userProfile.profilePicturePath !=
+                                      null)
+                                    CircleAvatar(
+                                      radius: 23,
+                                      backgroundImage: NetworkImage(
+                                          state.userProfile.profilePicturePath),
+                                    )
+                                  else
+                                    const CircleAvatar(
+                                      radius: 23,
+                                      backgroundImage:
+                                          AssetImage(AssetsPath.daivLogo),
+                                    ),
+                                ],
+                              );
+                            }
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                10.wGap,
+                                const CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage:
+                                      AssetImage(AssetsPath.daivLogo),
+                                ),
+                              ],
+                            );
+                          },
                         ),
-                      );
-                    },
+                        10.wGap,
+                        BlocBuilder<ProfileBloc, ProfileState>(
+                          builder: (context, state) {
+                            if (state is UserProfileFetchedState) {
+                              return Text(
+                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                      color: Colors.black,
+                                    ),
+                              );
+                            }
+                            return Text(
+                              "Hi, ",
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.medium16!
+                                  .copyWith(
+                                    color: Colors.black,
+                                  ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
             notificationIcon: true,
             searchIcon: true,
             cartIcon: false,

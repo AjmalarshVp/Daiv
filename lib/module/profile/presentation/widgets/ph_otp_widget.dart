@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../config/ui_themes/theme.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/common_widgets/otp_field/otp_field_state.dart';
@@ -12,25 +14,25 @@ import '../screens/bloc/edit_profile_bloc.dart';
 import '../screens/bloc/edit_profile_event.dart';
 import '../screens/bloc/edit_profile_state.dart';
 
-
 import '../../../../utils/common_widgets/otp_field/otp_field.dart';
 import '../../../../utils/common_widgets/otp_field/otp_field_style.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 
 class VerifyOtpWidget extends StatefulWidget {
-  const VerifyOtpWidget({
-    super.key,
-    required this.phoneNumber,
-    required this.countryCode,
-    this.isInvalid = '',
-    required this.remainingTime,
-  });
+  const VerifyOtpWidget(
+      {super.key,
+      required this.phoneNumber,
+      required this.countryCode,
+      this.isInvalid = '',
+      required this.remainingTime,
+      required this.profileBloc});
 
   final String phoneNumber;
   final String isInvalid;
   final String countryCode;
   final ValueNotifier<int> remainingTime;
+  final ProfileBloc profileBloc;
 
   @override
   State<VerifyOtpWidget> createState() => _VerifyOtpWidgetState();
@@ -71,6 +73,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
     ),
   );
 
+  bool invalidOtp = false;
+
   @override
   void initState() {
     super.initState();
@@ -94,9 +98,9 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
 
     // Send OTP event through ProfileBloc
     context.read<ProfileBloc>().add(SendOtpEvent(
-      countryCode: widget.countryCode,
-      phoneNumber: widget.phoneNumber,
-    ));
+          countryCode: widget.countryCode,
+          phoneNumber: widget.phoneNumber,
+        ));
   }
 
   Future<void> _verifyOtp(BuildContext context) async {
@@ -123,33 +127,38 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ProfileBloc>(
-          create: (context) =>
-              ProfileBloc(
-                profileRepository: ProfileRepository(),
-              ),
+        BlocProvider.value(
+          value: widget.profileBloc,
         ),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
           // Handle OTP verification success state
-          if (state is PhoneVerificationSuccessState) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              Navigator.pop(context); // Close the widget on success
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('OTP Verified!')),
-              );
-            });
-          }
+          // if (state is PhoneVerificationSuccessState) {
+          //
+          //   // ScaffoldMessenger.of(context).showSnackBar(
+          //   //   const SnackBar(content: Text('OTP Verified!')),
+          //   // );
+          //   WidgetsBinding.instance.addPostFrameCallback((_) {
+          //     ScaffoldMessenger.of(context).showSnackBar(
+          //       const SnackBar(content: Text('OTP Verified!')),
+          //     );
+          //   });
+          //   Navigator.pop(context);
+          // }
 
           // Handle OTP verification error state
           if (state is PhoneVerificationErrorState) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                    content: Text(state.message)), // Show the error message
-              );
-            });
+            invalidOtp = true;
+
+            otpFieldStyle = errorStyle;
+
+            // WidgetsBinding.instance.addPostFrameCallback((_) {
+            //   ScaffoldMessenger.of(context).showSnackBar(
+            //     SnackBar(
+            //         content: Text(state.message)), // Show the error message
+            //   );
+            // });
           }
 
           // Return the main UI
@@ -157,7 +166,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
             children: [
               TextWidget(
                 textContent: 'OTP Verification',
-                tStyle: theme.extension<TextStyleThemeExtension>()!
+                tStyle: theme
+                    .extension<TextStyleThemeExtension>()!
                     .bold22!
                     .copyWith(color: Colors.black),
               ),
@@ -166,9 +176,9 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                 alignment: Alignment.centerLeft,
                 child: TextWidget(
                   textContent:
-                  'Enter OTP received on ${widget.countryCode} ${widget
-                      .phoneNumber}',
-                  tStyle: theme.extension<TextStyleThemeExtension>()!
+                      'Enter OTP received on ${widget.countryCode} ${widget.phoneNumber}',
+                  tStyle: theme
+                      .extension<TextStyleThemeExtension>()!
                       .regular16Gray!
                       .copyWith(color: const Color(0xff2C2C39)),
                 ),
@@ -177,7 +187,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: SizedBox(
-                  height: (widget.isInvalid.isNotEmpty) ? 85 : 70,
+                  height: invalidOtp ? 85 : 70,
                   child: Column(
                     children: [
                       OtpField(
@@ -198,20 +208,22 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                         showCursor: true,
                         cursorColor: Colors.black,
                         otpFieldDecoration:
-                        OtpFieldDecoration.defaultPinBoxDecoration,
+                            OtpFieldDecoration.defaultPinBoxDecoration,
                         focusNode: focusNode,
                       ),
-                      if (widget.isInvalid.isNotEmpty) ...[
-                        const SizedBox(height: 8),
+                      // if (widget.isInvalid.isNotEmpty) ...[
+                      //   const SizedBox(height: 8),
+                      if (invalidOtp)
                         Align(
                           alignment: Alignment.centerLeft,
                           child: TextWidget(
                             textContent: 'Invalid OTP. Please try again.',
-                            tStyle: theme.extension<TextStyleThemeExtension>()!
+                            tStyle: theme
+                                .extension<TextStyleThemeExtension>()!
                                 .regular14Red!,
                           ),
                         ),
-                      ],
+                      // ],
                     ],
                   ),
                 ),
@@ -223,7 +235,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                   String zero = value < 10 ? '0' : '';
                   if (value != 0) {
                     return Text.rich(
-                      style: theme.extension<TextStyleThemeExtension>()!
+                      style: theme
+                          .extension<TextStyleThemeExtension>()!
                           .regular12Grey!,
                       TextSpan(
                         children: <TextSpan>[
@@ -241,11 +254,12 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                       },
                       child: TextWidget(
                         textContent: 'Resend OTP',
-                        tStyle: theme.extension<TextStyleThemeExtension>()!
+                        tStyle: theme
+                            .extension<TextStyleThemeExtension>()!
                             .semiBold12!
                             .copyWith(
-                          color: const Color(0xffCD9738),
-                        ),
+                              color: const Color(0xffCD9738),
+                            ),
                       ),
                     );
                   }

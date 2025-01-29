@@ -55,8 +55,7 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
 
   Widget buildTouchableIcons(BuildContext context) {
     if (widget.expandTouchable) {
-      return Container(
-        color: Colors.greenAccent,
+      return SizedBox(
         height: widget.touchableHeight ?? 40,
         width: widget.touchableWidth ?? 40,
         child: buildStack(context),
@@ -257,6 +256,8 @@ class SvgIcons {
   static String call_icon = "assets/svg/call.svg";
   static String copy_icon = "assets/svg/copy.svg";
   static String mail_icon = "assets/svg/mail.svg";
+  static String refreshIcon = "assets/svg/refresh.svg";
+  static String cross_icon = "assets/svg/cross_icon.svg";
 
-
+  static String levelsDisabledIcon = "assets/svg/level_disabled_icon.svg";
 }

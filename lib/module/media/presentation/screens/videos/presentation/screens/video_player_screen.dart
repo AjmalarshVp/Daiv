@@ -20,9 +20,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
-  const VideoPlayerScreen({super.key, required this.videoArguments});
+  VideoPlayerScreen({super.key, required this.videoArguments});
 
-  final VideoArguments videoArguments;
+  VideoArguments videoArguments;
 
   @override
   State<VideoPlayerScreen> createState() => _VideoPlayerScreenState();
@@ -459,10 +459,31 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                       return const SizedBox.shrink();
                                     }
                                     return TrendingVideoWidget(
+                                      isFromLanding: false,
                                       padding: EdgeInsets.zero,
                                       showMore: false,
                                       categoryName: 'Trending Videos',
                                       data: state.model,
+                                      onPlay: (VideoArguments argument) async {
+                                        widget.videoArguments = argument;
+                                        if (isPlaying.value) {
+                                          await _playerController.pause();
+                                          isPlaying.value = false;
+                                        }
+                                        _playerController =
+                                            VideoPlayerController.networkUrl(
+                                                Uri.parse(
+                                                    widget.videoArguments.url));
+
+                                        futureController =
+                                            _playerController.initialize();
+                                        _playerController
+                                            .play()
+                                            .whenComplete(() {
+                                          isPlaying.value = true;
+                                        });
+                                        setState(() {});
+                                      },
                                       onPressedThreeDot: (index) {
                                         _showCustomBottomSheet(
                                           context,
@@ -621,26 +642,43 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
             child: Column(
               children: [
                 GestureDetector(
-                  onTap: () => _bloc.add(DoFavEvent(id: id.toString())),
+                  onTap: () {
+                    Navigator.pop(context);
+                    // Add the item to favorites
+                    _bloc.add(DoFavEvent(id: id.toString()));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Row(
+                          children: [
+                            Icon(
+                              Icons.check_circle_outline,
+                              color: Colors.green,
+                              size: 24,
+                            ),
+                            SizedBox(width: 8),
+                            Text('Added to favorites'),
+                          ],
+                        ),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  },
                   child: Row(
                     children: [
                       BlocProvider.value(
                         value: blocCtx.read<VideoBloc>(),
                         child: BlocBuilder<VideoBloc, VideoState>(
                           buildWhen: (pre, cur) {
-                            return (cur is FavState);
+                            return cur is FavState;
                           },
                           builder: (context, state) {
                             if (state is FavState) {
                               return CustomSvgIcons(
-                                icon: state.result
-                                    ? SvgIcons.filledFav
-                                    : SvgIcons.heart,
+                                icon: state.result ? SvgIcons.filledFav : SvgIcons.heart,
                               );
                             } else {
                               return CustomSvgIcons(
-                                icon:
-                                    isFav ? SvgIcons.filledFav : SvgIcons.heart,
+                                icon: isFav ? SvgIcons.filledFav : SvgIcons.heart,
                               );
                             }
                           },
@@ -649,16 +687,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       10.wGap,
                       TextWidget(
                         textContent: 'Add to favourites',
-                        tStyle: theme
-                            .extension<TextStyleThemeExtension>()!
+                        tStyle: theme.extension<TextStyleThemeExtension>()!
                             .bold16!
-                            .copyWith(
-                              color: const Color(0xff2C2C39),
-                            ),
-                      )
+                            .copyWith(color: const Color(0xff2C2C39)),
+                      ),
                     ],
                   ),
                 ),
+
                 15.hGap,
                 GestureDetector(
                   onTap: () async {

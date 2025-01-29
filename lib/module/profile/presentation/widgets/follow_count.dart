@@ -1,5 +1,3 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -7,18 +5,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../screens/follow.dart';
 
 class FollowersContainer extends StatelessWidget {
   final int followers;
   final int following;
   final int coinsCount;
+  final VoidCallback onBackUpdate;
 
   const FollowersContainer({
     super.key,
     required this.followers,
     required this.following,
     required this.coinsCount,
+    required this.onBackUpdate,
   });
 
   @override
@@ -88,7 +87,9 @@ class FollowersContainer extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.followReport);
+                  context.push(Routes.followReport, extra: 'Followers').then(
+                        (onValue) => onBackUpdate.call(),
+                      );
                 },
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -117,11 +118,9 @@ class FollowersContainer extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => FollowReport(type: 'Following')),
-                  );
+                  context.push(Routes.followReport, extra: 'Following').then(
+                        (onValue) => onBackUpdate.call(),
+                      );
                 },
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

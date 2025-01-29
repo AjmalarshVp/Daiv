@@ -20,4 +20,26 @@ final class TarotRepositoryImpl implements ITarotRepository {
     );
     return TarotModel.fromJson(res.body);
   }
+
+  @override
+  Future<bool> postTarotCard(int cardNumber, String date, bool isText) async {
+    try {
+      final res = await _networkService.put(
+        endpoint: ApiEndPoints.putTarotData,
+        queryParameters: {
+          'currentDate': date,
+          'tarotType': isText ? 'TEXT' : 'NUMBER',
+          'cardIndex': cardNumber
+        },
+      );
+
+      if (res.code == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
 }

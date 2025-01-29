@@ -19,11 +19,12 @@ class SpinnerWidget extends StatelessWidget {
       padding: const EdgeInsets.all(12.0),
       child: Container(
         decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            border: Border.all(
-              color: const Color(0xffAE6F29).withOpacity(0.5),
-            )),
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          border: Border.all(
+            color: const Color(0xffAE6F29).withOpacity(0.5),
+          ),
+        ),
         height: 130,
         child: Stack(
           children: [
@@ -91,7 +92,7 @@ class SpinnerWidget extends StatelessWidget {
                   ),
                   CommonElevatedButton(
                     onPressed: () {
-                      context.push(Routes.spinningScreen);
+                      context.push(Routes.bhagyaChakraLandingPage);
                     },
                     shadow: true,
                     label: "Spin Now",

@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
@@ -17,15 +18,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainTab extends StatefulWidget {
-  const MainTab({super.key, this.title});
+  const MainTab({super.key, this.index = 0});
 
-  final String? title;
+  final int index;
 
   @override
   MainTabState createState() => MainTabState();
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
+  final AppLinks appLinks = AppLinks();
+
   late MotionTabBarController _motionTabBarController;
   late MainTabBloc _bloc;
 
@@ -42,13 +45,16 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _bloc = MainTabBloc()..add(InitiateDeepLink());
+    _bloc = MainTabBloc();
+
+    appLinks.uriLinkStream
+        .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
+
     _motionTabBarController = MotionTabBarController(
-      initialIndex: 0,
+      initialIndex: widget.index,
       length: 6,
       vsync: this,
     );
-
     checkFcmToken();
 
     notification.permissionRequest();

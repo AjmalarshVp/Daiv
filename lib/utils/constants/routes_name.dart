@@ -7,19 +7,19 @@ class Routes {
   static const registrationScreen = '/registrationScreen';
   static const homeScreen = '/homeScreen';
   static const mainTab = '/mainTab';
+  static const reelsLandingPage = '/reelsLandingPage';
   static const splashLanguageScreen = '/splashLanguageScreen';
   static const languageSelectionScreen = '/languageSelectionScreen';
   static const showCaseCreateTempleScreen = '/showCaseCreateTempleScreen';
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
-  static const quizLp = '/quizLp';
-
   static const quizScreen = '/quizScreen';
   static const gameLandingPage = '/gameLandingPage';
   static const jumbleLandingScreen = '/jumbleLandingScreen';
   static const jumbleLevelScreen = '/jumbleLevelScreen';
   static const jumbleGameScreen = '/jumbleGameScreen';
-  static const spinningScreen = '/spinningScreen';
+  static const bhagyaChakraLandingPage = '/bhagyaChakraLandingPage';
+
   // static const mudraHistoryScreen = '/mudraHistoryScreen';
   static const videoLandingPage = '/videoLandingPage';
   static const songPlayerScreen = '/songPlayerScreen';
@@ -71,7 +71,6 @@ class Routes {
   static const communityLandingPage = '/communityLandingPage';
   static const communityDetailsScreen = '/communityDetailsScreen';
   static const communityInfo = '/communityInfo';
-  static const profileScreen = '/profileScreen';
   static const globalSearchScreen = '/globalSearchScreen';
   static const notificationAllPage = '/NotificationAll';
   static const accountSettingsScreen = '/accountSettingsScreen';

@@ -1,6 +1,8 @@
+import 'dart:math';
+
 import 'package:daiv/module/profile/data/model/follower_model.dart';
-import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
@@ -34,7 +36,11 @@ class PhoneVerificationInitialState extends ProfileState {}
 
 class PhoneVerificationLoadingState extends ProfileState {}
 
-class PhoneVerificationSuccessState extends ProfileState {}
+class PhoneVerificationSuccessState extends ProfileState {
+  final String number;
+
+  PhoneVerificationSuccessState({required this.number});
+}
 
 class PhoneVerificationErrorState extends ProfileState {
   final String message;
@@ -103,6 +109,9 @@ final class FollowersAndFollowingCountFetchedState extends ProfileState {
   final FollowersFollowingModel followersFollowingModel;
 
   FollowersAndFollowingCountFetchedState(this.followersFollowingModel);
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 final class AllGeneralUsersFetchedState extends ProfileState {

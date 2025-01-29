@@ -20,10 +20,6 @@ class AuthApiImpl extends AuthApi {
     if (response.error) {
       throw response;
     }
-    print('|-------------------------------------------------------|');
-    print(
-        '|-------------           ${response.body}           ------------------|');
-    print('|-------------------------------------------------------|');
     return SignInResModel.fromJson(response.body);
   }
 

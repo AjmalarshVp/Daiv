@@ -33,20 +33,20 @@ class AccountSettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
-                  SettingWidget(
-                    theme: theme,
-                    style: style,
-                    onTap: () {
-                      context.push(Routes.notificationSettingsScreen);
-                    },
-                    title: 'Notifications',
-                  ),
+                  // SettingWidget(
+                  //   theme: theme,
+                  //   style: style,
+                  //   onTap: () {
+                  //     context.push(Routes.notificationSettingsScreen);
+                  //   },
+                  //   title: 'Notifications',
+                  // ),
                   20.hGap,
                   SettingWidget(
                     theme: theme,
                     style: style,
                     onTap: () {
-                      context.push(Routes.addressSettingsScreen);
+                      context.push(Routes.ecommAddressLandingScreen);
                     },
                     title: 'Address Settings',
                   ),

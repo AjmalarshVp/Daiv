@@ -66,18 +66,14 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
             appBar: PreferredSize(
               preferredSize: const Size.fromHeight(50), // Adjust height here
               child: AppBar(
+                leadingWidth: 20,
                 automaticallyImplyLeading: true,
-                leading: Row(
-                  // mainAxisSize: MainAxisSize.min, // Ensures the row only takes up necessary space
-                  children: [
-                    IconButton(
-                      onPressed: () => context.pop(),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 15,
-                      ),
-                    ),
-                  ],
+                leading: IconButton(
+                  onPressed: () => context.pop(),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 15,
+                  ),
                 ),
                 title: GestureDetector(
                   onTap: () {
@@ -113,22 +109,23 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                   CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   20.wGap,
                   CustomSvgIcons(
-                      onTap: () async {
-                        ShareResult result;
-                        if (canShare) {
-                          canShare = false;
+                    onTap: () async {
+                      ShareResult result;
+                      if (canShare) {
+                        canShare = false;
 
-                          result = await Share.share(
-                              appLocalizations.communityChannelShare);
+                        result = await Share.share(
+                            appLocalizations.communityChannelShare);
 
-                          if (result.status == ShareResultStatus.dismissed ||
-                              result.status == ShareResultStatus.success) {
-                            canShare = true;
-                          }
+                        if (result.status == ShareResultStatus.dismissed ||
+                            result.status == ShareResultStatus.success) {
+                          canShare = true;
                         }
-                      },
-                      icon: SvgIcons.shareIcon,
-                      height: 16),
+                      }
+                    },
+                    icon: SvgIcons.shareIcon,
+                    height: 16,
+                  ),
                   20.wGap,
                 ],
               ),
@@ -285,7 +282,7 @@ class _CommunityCardState extends State<CommunityCard> {
                           child: Padding(
                             padding: const EdgeInsets.all(8),
                             child: Text(
-                              "Uploaded on ${widget.post.eventDate?.day}-${widget.post.eventDate?.month}-${widget.post.eventDate?.year}",
+                              "Uploaded on ${DateFormat('dd/MM/yyyy').format(widget.post.updatedAt ?? DateTime.now())}",
                               style: style.regular14lightGrey,
                             ),
                           ),
@@ -362,18 +359,21 @@ class _CommunityCardState extends State<CommunityCard> {
                             width: 320.w,
                             child: Row(
                               children: [
-                                Text(
-                                  '${widget.post.eventName}',
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
+                                SizedBox(
+                                  width: 150.w,
+                                  child: Text(
+                                    '${widget.post.eventName}',
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black87,
+                                    ),
                                   ),
                                 ),
                                 // 100.wGap,
                                 const Spacer(),
                                 Text(
-                                  'Event date:${DateFormat('yyyy-MM-dd').format(widget.post.eventDate ?? DateTime.now())}',
+                                  'Event date:${DateFormat('dd/MM/yyyy').format(widget.post.eventDate ?? DateTime.now())}',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,

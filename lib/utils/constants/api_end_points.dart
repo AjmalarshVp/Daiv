@@ -1,11 +1,12 @@
 class ApiEndPoints {
   static const refreshToken = 'auth/refreshToken';
-  static const logIn = 'auth/check-phone-number';
+  static const logIn = '/auth/check-phone-number/user';
   static const verifyOtp = 'auth/verifyotp';
   static const otpLogin = 'auth/otp/login';
   static const registerUser = 'auth/register/user';
   static const profile = 'user/profiles';
   static const addFCMToken = "fcm/notification/mapping";
+  static const getNotification = "fcm/messaging/notifications";
   static const getAllDeity = "worship/dieties";
   static const userTempleConfig = "worship/user/config";
   static const getTempleConfig = "worship/temple/config";
@@ -18,6 +19,7 @@ class ApiEndPoints {
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
+
   // static const getCalendarEvents = "calendar/get/all";
   // static const getCalendarEventsdates = "calendar/get/by-month";
 
@@ -42,9 +44,10 @@ class ApiEndPoints {
   static const getAllAlbum = "album/all/songs";
   static const getdeleteAccReason = "user/profiles/all/delete/reason";
   static const getTarotData = "tarot/get/tarot/data";
+  static const putTarotData = "tarot/update/card/index";
 
   static String addSongToPlayList(int songId, int playListId) {
-    return 'song/playlist/toggle/$songId/$playListId';
+    return 'song/playlist/add/$songId/$playListId';
   }
 
   static String fetchPlayListSongById(int playListId) {
@@ -67,6 +70,7 @@ class ApiEndPoints {
   static String getMemoryGameLevel = "memory/match/all/level";
 
   static String deleteReels(int id) => "reels/delete/$id";
+  static const followUnFollow = "follower/toggle";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
@@ -119,6 +123,7 @@ class ApiEndPoints {
   static const getSevaByTemple = 'temple/user/order/items-list';
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
+  static const searchBook = 'books/search';
 
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';

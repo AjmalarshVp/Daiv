@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 class CategoryVideo extends StatefulWidget {
   const CategoryVideo({super.key, required this.argument});
+
   final CategoryVideoArgument argument;
 
   @override
@@ -45,22 +46,9 @@ class _CategoryVideoState extends State<CategoryVideo> {
           context.pop();
         },
         title: widget.argument.name,
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-            onTap: () => context.push(Routes.globalSearchScreen),
-          ),
-          25.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.notificationIcon,
-          ),
-          25.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.heartIcon,
-            color: const Color(0xff67687C),
-          ),
-          15.wGap,
-        ],
+        searchIcon: true,
+        notificationIcon: true,
+        favIcon: true,
       ),
       body: SafeArea(
         child: Padding(
@@ -162,6 +150,9 @@ class _CategoryVideoState extends State<CategoryVideo> {
                               ],
                             ),
                             CustomSvgIcons(
+                              expandTouchable: true,
+                              touchableHeight: 40.h,
+                              touchableWidth: 30.w,
                               onTap: () => _showCustomBottomSheet(context,
                                   false, widget.argument.model[index].id),
                               icon: SvgIcons.menuThreeDot,

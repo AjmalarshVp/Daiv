@@ -1,13 +1,11 @@
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
-import 'package:daiv/module/book_screen/presentation/screen/arguments/about_book_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class BookListWidget extends StatefulWidget {
@@ -92,16 +90,18 @@ class BookListWidgetState extends State<BookListWidget> {
                           icon: isLiked ? SvgIcons.filledFav : SvgIcons.favIcon,
                           color: Theme.of(context).primaryColor,
                           onTap: () {
-                            String bottomSheetText = isLiked ? "Removed from Favorites" : "Added to Favorites";
-
+                            String bottomSheetText = isLiked
+                                ? "Removed from Favorites"
+                                : "Added to Favorites";
 
                             showModalBottomSheet(
                               context: context,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(20)),
                               ),
                               builder: (context) {
-                                Future.delayed(Duration(seconds: 3), () {
+                                Future.delayed(const Duration(seconds: 3), () {
                                   Navigator.of(context).pop();
                                 });
                                 return Container(
@@ -110,14 +110,10 @@ class BookListWidgetState extends State<BookListWidget> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      // CustomSvgIcons(
-                                      //   icon: SvgIcons.searchIcon,
-                                      //   height: 15.h,
-                                      // ),
-                                      SizedBox(width: 8),
+                                      const SizedBox(width: 8),
                                       Text(
                                         bottomSheetText,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -125,7 +121,6 @@ class BookListWidgetState extends State<BookListWidget> {
                                     ],
                                   ),
                                 );
-
                               },
                             );
                             setState(() {
@@ -133,7 +128,6 @@ class BookListWidgetState extends State<BookListWidget> {
                             });
                           },
                         ),
-
                       ],
                     ),
                   );

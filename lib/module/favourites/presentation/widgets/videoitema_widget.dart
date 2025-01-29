@@ -1,6 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -144,10 +143,6 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
                               ),
                             ),
                             const Spacer(),
-                            CustomSvgIcons(
-                              icon: SvgIcons.menuThreeDot,
-                            ),
-                            10.wGap,
                           ],
                         ),
                       ),

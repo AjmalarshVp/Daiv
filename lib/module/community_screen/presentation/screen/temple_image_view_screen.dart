@@ -1,8 +1,5 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +24,7 @@ class TempleImageViewScreen extends StatelessWidget {
             fit: BoxFit.cover,
           ),
           SizedBox(
-            height: 100,
+            height: 100.h,
             width: double.maxFinite,
             child: GlassAppBar(
               blur: 50,
@@ -48,32 +45,18 @@ class TempleImageViewScreen extends StatelessWidget {
                     backgroundImage: NetworkImage(args.templeThumbImage),
                   ),
                   5.wGap,
-
-                     Flexible(
-                       child: Text(
-                        args.templeName,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
-                       ),
-                     ),
-
+                  Flexible(
+                    child: Text(
+                      args.templeName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
                 ],
               ),
-              actions: [
-                CustomSvgIcons(
-                  icon: SvgIcons.downloadicon,
-                  color: Colors.white,
-                ),
-                15.wGap,
-                CustomSvgIcons(
-                  icon: SvgIcons.shareIcon,
-                  color: Colors.white,
-                ),
-                15.wGap,
-              ],
             ),
           ),
         ],

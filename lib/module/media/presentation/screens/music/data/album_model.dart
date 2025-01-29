@@ -53,10 +53,14 @@ class AlbumModel {
     );
   }
 
-  factory AlbumModel.fromJson(Map<String, dynamic> json){
+  factory AlbumModel.fromJson(Map<String, dynamic> json) {
     return AlbumModel(
-      content: json["content"] == null ? [] : List<Content>.from(json["content"]!.map((x) => Content.fromJson(x))),
-      pageable: json["pageable"] == null ? null : Pageable.fromJson(json["pageable"]),
+      content: json["content"] == null
+          ? []
+          : List<Content>.from(
+              json["content"]!.map((x) => Content.fromJson(x))),
+      pageable:
+          json["pageable"] == null ? null : Pageable.fromJson(json["pageable"]),
       totalElements: json["totalElements"],
       totalPages: json["totalPages"],
       last: json["last"],
@@ -70,19 +74,18 @@ class AlbumModel {
   }
 
   Map<String, dynamic> toJson() => {
-    "content": content.map((x) => x?.toJson()).toList(),
-    "pageable": pageable?.toJson(),
-    "totalElements": totalElements,
-    "totalPages": totalPages,
-    "last": last,
-    "size": size,
-    "number": number,
-    "sort": sort?.toJson(),
-    "numberOfElements": numberOfElements,
-    "first": first,
-    "empty": empty,
-  };
-
+        "content": content.map((x) => x?.toJson()).toList(),
+        "pageable": pageable?.toJson(),
+        "totalElements": totalElements,
+        "totalPages": totalPages,
+        "last": last,
+        "size": size,
+        "number": number,
+        "sort": sort?.toJson(),
+        "numberOfElements": numberOfElements,
+        "first": first,
+        "empty": empty,
+      };
 }
 
 class Content {
@@ -124,28 +127,32 @@ class Content {
     );
   }
 
-  factory Content.fromJson(Map<String, dynamic> json){
+  factory Content.fromJson(Map<String, dynamic> json) {
     return Content(
       id: json["id"],
       albumName: json["albumName"],
-      albumImage: json["albumImage"] == null ? null : AlbumImage.fromJson(json["albumImage"]),
+      albumImage: json["albumImage"] == null
+          ? null
+          : AlbumImage.fromJson(json["albumImage"]),
       languageCode: json["languageCode"],
       createdAt: DateTime.tryParse(json["createdAt"] ?? ""),
       updatedAt: DateTime.tryParse(json["updatedAt"] ?? ""),
-      songResponseList: json["songResponseList"] == null ? [] : List<SongResponseList>.from(json["songResponseList"]!.map((x) => SongResponseList.fromJson(x))),
+      songResponseList: json["songResponseList"] == null
+          ? []
+          : List<SongResponseList>.from(json["songResponseList"]!
+              .map((x) => SongResponseList.fromJson(x))),
     );
   }
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "albumName": albumName,
-    "albumImage": albumImage?.toJson(),
-    "languageCode": languageCode,
-    "createdAt": createdAt?.toIso8601String(),
-    "updatedAt": updatedAt?.toIso8601String(),
-    "songResponseList": songResponseList.map((x) => x?.toJson()).toList(),
-  };
-
+        "id": id,
+        "albumName": albumName,
+        "albumImage": albumImage?.toJson(),
+        "languageCode": languageCode,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "songResponseList": songResponseList.map((x) => x?.toJson()).toList(),
+      };
 }
 
 class AlbumImage {
@@ -179,7 +186,7 @@ class AlbumImage {
     );
   }
 
-  factory AlbumImage.fromJson(Map<String, dynamic> json){
+  factory AlbumImage.fromJson(Map<String, dynamic> json) {
     return AlbumImage(
       fileName: json["fileName"],
       fileType: json["fileType"],
@@ -190,13 +197,12 @@ class AlbumImage {
   }
 
   Map<String, dynamic> toJson() => {
-    "fileName": fileName,
-    "fileType": fileType,
-    "filePath": filePath,
-    "fileSizeInBytes": fileSizeInBytes,
-    "etag": etag,
-  };
-
+        "fileName": fileName,
+        "fileType": fileType,
+        "filePath": filePath,
+        "fileSizeInBytes": fileSizeInBytes,
+        "etag": etag,
+      };
 }
 
 class SongResponseList {
@@ -242,13 +248,17 @@ class SongResponseList {
     );
   }
 
-  factory SongResponseList.fromJson(Map<String, dynamic> json){
+  factory SongResponseList.fromJson(Map<String, dynamic> json) {
     return SongResponseList(
       id: json["id"],
-      songName: json["songName"],
-      songImage: json["songImage"] == null ? null : AlbumImage.fromJson(json["songImage"]),
-      songAudio: json["songAudio"] == null ? null : AlbumImage.fromJson(json["songAudio"]),
-      singerName: json["singerName"],
+      songName: json["songName"] ?? '',
+      songImage: json["songImage"] == null
+          ? null
+          : AlbumImage.fromJson(json["songImage"]),
+      songAudio: json["songAudio"] == null
+          ? null
+          : AlbumImage.fromJson(json["songAudio"]),
+      singerName: json["singerName"] ?? '',
       createdAt: DateTime.tryParse(json["createdAt"] ?? ""),
       updatedAt: DateTime.tryParse(json["updatedAt"] ?? ""),
       favourite: json["favourite"],
@@ -256,16 +266,15 @@ class SongResponseList {
   }
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "songName": songName,
-    "songImage": songImage?.toJson(),
-    "songAudio": songAudio?.toJson(),
-    "singerName": singerName,
-    "createdAt": createdAt?.toIso8601String(),
-    "updatedAt": updatedAt?.toIso8601String(),
-    "favourite": favourite,
-  };
-
+        "id": id,
+        "songName": songName,
+        "songImage": songImage?.toJson(),
+        "songAudio": songAudio?.toJson(),
+        "singerName": singerName,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "favourite": favourite,
+      };
 }
 
 class Pageable {
@@ -303,7 +312,7 @@ class Pageable {
     );
   }
 
-  factory Pageable.fromJson(Map<String, dynamic> json){
+  factory Pageable.fromJson(Map<String, dynamic> json) {
     return Pageable(
       pageNumber: json["pageNumber"],
       pageSize: json["pageSize"],
@@ -315,14 +324,13 @@ class Pageable {
   }
 
   Map<String, dynamic> toJson() => {
-    "pageNumber": pageNumber,
-    "pageSize": pageSize,
-    "sort": sort?.toJson(),
-    "offset": offset,
-    "unpaged": unpaged,
-    "paged": paged,
-  };
-
+        "pageNumber": pageNumber,
+        "pageSize": pageSize,
+        "sort": sort?.toJson(),
+        "offset": offset,
+        "unpaged": unpaged,
+        "paged": paged,
+      };
 }
 
 class Sort {
@@ -348,7 +356,7 @@ class Sort {
     );
   }
 
-  factory Sort.fromJson(Map<String, dynamic> json){
+  factory Sort.fromJson(Map<String, dynamic> json) {
     return Sort(
       empty: json["empty"],
       sorted: json["sorted"],
@@ -357,9 +365,8 @@ class Sort {
   }
 
   Map<String, dynamic> toJson() => {
-    "empty": empty,
-    "sorted": sorted,
-    "unsorted": unsorted,
-  };
-
+        "empty": empty,
+        "sorted": sorted,
+        "unsorted": unsorted,
+      };
 }

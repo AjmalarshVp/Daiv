@@ -4,19 +4,20 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/assets_path.dart';
 
-      class PhoneNumberField extends StatefulWidget {
+class PhoneNumberField extends StatefulWidget {
   final String label;
   final bool isRequired;
   final TextInputType keyboardType;
   final String? Function(String?) validator;
+  final TextEditingController controller;
 
-  const PhoneNumberField({
-    Key? key,
-    required this.label,
-    required this.isRequired,
-    required this.keyboardType,
-    required this.validator,
-  }) : super(key: key);
+  const PhoneNumberField(
+      {super.key,
+      required this.label,
+      required this.isRequired,
+      required this.keyboardType,
+      required this.validator,
+      required this.controller});
 
   @override
   State<PhoneNumberField> createState() => _PhoneNumberFieldState();
@@ -52,6 +53,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         ),
         const SizedBox(height: 8),
         TextFormField(
+          controller: widget.controller,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
             border: OutlineInputBorder(
@@ -66,7 +68,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
               borderRadius: BorderRadius.circular(8),
             ),
             contentPadding:
-            const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
             prefixIcon: Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 4.0),
               child: Row(
@@ -77,14 +79,15 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                     width: 24, // Set appropriate width
                     height: 24, // Set appropriate height
                     fit: BoxFit.cover,
-                  ),                  const SizedBox(width: 8),
+                  ),
+                  const SizedBox(width: 8),
                   DropdownButton<String>(
                     value: selectedCountryCode,
                     items: ['+1', '+91', '+44', '+61', '+81']
                         .map((code) => DropdownMenuItem<String>(
-                      value: code,
-                      child: Text(code),
-                    ))
+                              value: code,
+                              child: Text(code),
+                            ))
                         .toList(),
                     onChanged: (value) {
                       if (value != null) {

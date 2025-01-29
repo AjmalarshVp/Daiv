@@ -16,7 +16,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
     return Stack(
       children: [
         SizedBox(
-          height: 195,
+          height: 195.h,
           child: Row(
             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -44,10 +44,10 @@ class HomeScreenBannerWidget extends StatelessWidget {
                     ),
                     CommonElevatedButton(
                       onPressed: () {
-                        context.push(Routes.sevaListScreen);
+                        context.push(Routes.sevaLandingScreen);
                       },
                       shadow: true,
-                      label: "Explore seva booking",
+                      label: "Explore Seva Booking",
                       width: 185.w,
                       height: 40.h,
                       labelTStyle:

@@ -65,12 +65,9 @@ class HamburgerMenu {
           break;
         case 'Logout':
           context.pop();
-
-          LogoutDailogWidget.show(context);
-
-          SecureStorage().deleteAll();
-          context.go(Routes.authenticationScreen);
+          LogoutDailogWidget.show(context); // Show the logout confirmation dialog
           break;
+
         default:
           print("No action defined for $label");
       }
@@ -111,8 +108,8 @@ class HamburgerMenu {
                   return TextButton.icon(
                     icon: CustomSvgIcons(
                       icon: button['icon'] as String,
-                      height: 30,
-                      width: 30,
+                      height: 20,
+                      width: 20,
                     ),
                     label: Text(
                       button['label'] ?? '',
@@ -161,3 +158,6 @@ class HamburgerMenu {
     );
   }
 }
+
+
+

@@ -150,6 +150,9 @@ class _BooksState extends State<Books> {
                                             .continueReadingResponses[idx]
                                             .book
                                             ?.favourite,
+                                        continueChapter: continueReadBooks!
+                                            .continueReadingResponses[idx]
+                                            .chapterId,
                                       );
                                       context.push(
                                         Routes.aboutBookScreen,
@@ -201,6 +204,7 @@ class _BooksState extends State<Books> {
                                 }
                               });
                             },
+                            bookBlocContext: context,
                           );
                         } else {
                           return BookBannerHoriWidget(
@@ -275,12 +279,19 @@ class BookBannerHoriWidget extends StatelessWidget {
                     ),
                   );
                 },
-                child: Text(
-                  'Show All',
-                  style: style.regular14?.copyWith(
+                child: Container(
+                  decoration: BoxDecoration(
+                      border: Border(
+                          bottom: BorderSide(
                     color: theme.primaryColor,
-                    decoration: TextDecoration.underline,
-                    decorationColor: theme.primaryColor,
+                    width: 1.2,
+                  ))),
+                  child: Text(
+                    'Show All',
+                    style: style.regular14?.copyWith(
+                      color: theme.primaryColor,
+                      height: 1.2,
+                    ),
                   ),
                 ),
               ),

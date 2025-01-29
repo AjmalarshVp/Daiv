@@ -148,240 +148,255 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: "Community Info"),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Profile Section
-            Center(
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundImage: NetworkImage(
-                      widget.community.templeThumbnail?.filePath ?? '',
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (va, av) {
+        context.pop(isJoined);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: CustomAppBar(
+          title: "Community Info",
+          onBackPressed: () {
+            context.pop(isJoined);
+          },
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Profile Section
+              Center(
+                child: Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: NetworkImage(
+                        widget.community.templeThumbnail?.filePath ?? '',
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.community.templeName ?? '',
-                    style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${widget.community.followerCount} Members',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            // Description Section
-            Visibility(
-              visible: widget.community.mythology?.isNotEmpty ?? false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Description',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.community.mythology ?? '',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      fontFamily: 'Manrope',
+                    const SizedBox(height: 8),
+                    Text(
+                      widget.community.templeName ?? '',
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '${widget.community.followerCount} Members',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            // History Section
-            Visibility(
-              visible: widget.community.templeHistory?.isNotEmpty ?? false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'History of the temple',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${widget.community.templeHistory}',
-                    style: TextStyle(fontSize: 16, height: 1.5),
-                  ),
-                  const SizedBox(height: 16),
-                ],
+              const SizedBox(height: 16),
+              // Description Section
+              Visibility(
+                visible: widget.community.mythology?.isNotEmpty ?? false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Description',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      widget.community.mythology ?? '',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Manrope',
+                      ),
+                      textAlign: TextAlign.justify,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
               ),
-            ),
+              // History Section
+              Visibility(
+                visible: widget.community.templeHistory?.isNotEmpty ?? false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'History of the temple',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${widget.community.templeHistory}',
+                      style: TextStyle(fontSize: 16, height: 1.5),
+                      textAlign: TextAlign.justify,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ),
 
-            // Media Section
-            const Text(
-              'Media',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                fontFamily: 'Manrope',
+              // Media Section
+              const Text(
+                'Media',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Manrope',
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-              ),
-              itemCount: templeImages.length,
-              // Number of images
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                  onTap: () {
-                    context.push(
-                      Routes.viewTempleImageScreen,
-                      extra: TempleImageViewScreenArgs(
-                        image: templeImages[index],
-                        templeThumbImage:
-                            widget.community.templeThumbnail?.filePath ?? '',
-                        templeName: widget.community.templeName ?? '',
-                      ),
-                    );
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          templeImages[index],
+              const SizedBox(height: 8),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
+                itemCount: templeImages.length,
+                // Number of images
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {
+                      context.push(
+                        Routes.viewTempleImageScreen,
+                        extra: TempleImageViewScreenArgs(
+                          image: templeImages[index],
+                          templeThumbImage:
+                              widget.community.templeThumbnail?.filePath ?? '',
+                          templeName: widget.community.templeName ?? '',
                         ),
-                        fit: BoxFit.cover,
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        image: DecorationImage(
+                          image: NetworkImage(
+                            templeImages[index],
+                          ),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 16),
-
-            // Mute Notification Toggle
-            BlocProvider(
-              create: (context) => CommunityBloc(CommunityRepositoryImpl()),
-              child: BlocConsumer<CommunityBloc, CommunityState>(
-                listener: (context, state) {
-                  if (state is CommunityJoinedState) {
-                    isJoined = state.isJoin;
-                  } else {
-                    isJoined = false;
-                  }
-                },
-                builder: (context, state) {
-                  return Column(
-                    children: [
-                      Visibility(
-                        visible: isJoined,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CustomPaint(
-                              painter: GradientBorderPainter(),
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    border: Border(
-                                      top: BorderSide.none,
-                                      right: BorderSide(
-                                          color: Colors.black, width: 0.5),
-                                      left: BorderSide(
-                                          color: Colors.black, width: 0.5),
-                                      bottom: BorderSide(
-                                          color: Colors.black, width: 0.2),
-                                    ),
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10))),
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: 3, left: 6, bottom: 3),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      const Text(
-                                        'Mute Notification',
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                      Switch(
-                                        activeTrackColor:
-                                            const Color(0xff8C5E26),
-                                        activeColor: Colors.white,
-                                        inactiveThumbColor: Colors.white,
-                                        inactiveTrackColor: Color(0xff8C5E26),
-                                        value: isMute,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            isMute = !isMute;
-                                          });
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            // Leave Button
-                            Center(
-                              child: CommonElevatedButton(
-                                bgColor: Colors.white,
-                                textColor: Colors.black,
-                                shadow:true ,
-                                label: "Leave Channel",
-                                onPressed: () {
-                                  _showLeaveBottomSheet(
-                                    context,
-                                    () {
-                                      context.read<CommunityBloc>().add(
-                                            JoinCommunityEvent(
-                                              widget.community.id.toString(),
-                                            ),
-                                          );
-                                      Navigator.pop(context);
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Visibility(
-                        visible: !isJoined,
-                        child: CommonElevatedButton(
-                          label: 'Join',
-                          onPressed: () {
-                            context.read<CommunityBloc>().add(
-                                JoinCommunityEvent(
-                                    widget.community.id.toString()));
-                          },
-                        ),
-                      ),
-                    ],
                   );
                 },
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+
+              // Mute Notification Toggle
+              BlocProvider(
+                create: (context) => CommunityBloc(CommunityRepositoryImpl()),
+                child: BlocConsumer<CommunityBloc, CommunityState>(
+                  listener: (context, state) {
+                    if (state is CommunityJoinedState) {
+                      isJoined = state.isJoin;
+                    } else {
+                      isJoined = false;
+                    }
+                  },
+                  builder: (context, state) {
+                    return Column(
+                      children: [
+                        Visibility(
+                          visible: isJoined,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              /*CustomPaint(
+                                painter: GradientBorderPainter(),
+                                child: Container(
+                                  decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      border: Border(
+                                        top: BorderSide.none,
+                                        right: BorderSide(
+                                            color: Colors.black, width: 0.5),
+                                        left: BorderSide(
+                                            color: Colors.black, width: 0.5),
+                                        bottom: BorderSide(
+                                            color: Colors.black, width: 0.2),
+                                      ),
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(10))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 3, left: 6, bottom: 3),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'Mute Notification',
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                        Switch(
+                                          activeTrackColor:
+                                              const Color(0xff8C5E26),
+                                          activeColor: Colors.white,
+                                          inactiveThumbColor: Colors.white,
+                                          inactiveTrackColor: Color(0xff8C5E26),
+                                          value: isMute,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              isMute = !isMute;
+                                            });
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 16),*/
+                              // Leave Button
+                              Center(
+                                child: CommonElevatedButton(
+                                  bgColor: Colors.white,
+                                  textColor: Colors.black,
+                                  shadow: true,
+                                  label: "Leave Channel",
+                                  onPressed: () {
+                                    _showLeaveBottomSheet(
+                                      context,
+                                      () {
+                                        context.read<CommunityBloc>().add(
+                                              JoinCommunityEvent(
+                                                widget.community.id.toString(),
+                                              ),
+                                            );
+                                        Navigator.pop(context);
+                                      },
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Visibility(
+                          visible: !isJoined,
+                          child: CommonElevatedButton(
+                            label: 'Join',
+                            onPressed: () {
+                              context.read<CommunityBloc>().add(
+                                  JoinCommunityEvent(
+                                      widget.community.id.toString()));
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

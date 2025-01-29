@@ -63,6 +63,7 @@ class RecentlyPlayedContent {
   String s3ThumbPath;
   DateTime lastPlayedAt;
   int playedDurationInSecs;
+  bool favourite;
 
   RecentlyPlayedContent({
     required this.videoId,
@@ -71,17 +72,18 @@ class RecentlyPlayedContent {
     required this.s3ThumbPath,
     required this.lastPlayedAt,
     required this.playedDurationInSecs,
+    required this.favourite,
   });
 
   factory RecentlyPlayedContent.fromJson(Map<String, dynamic> json) =>
       RecentlyPlayedContent(
-        videoId: json["videoId"],
-        title: json["title"],
-        s3VideoPath: json["s3VideoPath"],
-        s3ThumbPath: json["s3ThumbPath"],
-        lastPlayedAt: DateTime.parse(json["lastPlayedAt"]),
-        playedDurationInSecs: json["playedDurationInSecs"],
-      );
+          videoId: json["videoId"],
+          title: json["title"],
+          s3VideoPath: json["s3VideoPath"],
+          s3ThumbPath: json["s3ThumbPath"],
+          lastPlayedAt: DateTime.parse(json["lastPlayedAt"]),
+          playedDurationInSecs: json["playedDurationInSecs"],
+          favourite: json['favourite']);
 
   Map<String, dynamic> toJson() => {
         "videoId": videoId,
@@ -90,6 +92,7 @@ class RecentlyPlayedContent {
         "s3ThumbPath": s3ThumbPath,
         "lastPlayedAt": lastPlayedAt.toIso8601String(),
         "playedDurationInSecs": playedDurationInSecs,
+        "favourite": favourite,
       };
 }
 

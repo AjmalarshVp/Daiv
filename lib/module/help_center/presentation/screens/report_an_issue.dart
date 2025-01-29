@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/model/save_report_issue_model.dart';
@@ -16,6 +17,8 @@ import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
 import '../bloc/help_center_state.dart';
 import '../widgets/repoprt_an_issuess_widget.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 
 class ReportAnIssueScreen extends StatefulWidget {
   const ReportAnIssueScreen({super.key});
@@ -128,9 +131,53 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
               ),
             ),
           ),
-
         ],
       ),
+    );
+  }
+
+  void _showSuccessBottomSheet(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomSvgIcons(
+                    icon: SvgIcons.checkicon,
+                  ),
+                  6.wGap,
+                  TextWidget(
+                    tStyle: style.bold18!.copyWith(
+                      color: Colors.black,
+                    ),
+                    textContent: 'Thank you',
+                  ),
+                ],
+              ),
+              8.hGap,
+              TextWidget(
+                textContent:
+                    'Your issue has been noted and will be\n resolved within 48 hours',
+                tStyle: style.semiBold14!.copyWith(
+                  color: Colors.grey,
+                ),
+                tAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -144,8 +191,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
       child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
         listener: (context, state) {
           if (state is SaveReportIssueSuccessState) {
-            _showDialog(context, 'Report Saved',
-                'Your issue report has been successfully saved.');
+            _showSuccessBottomSheet(context);
             _otherReasonController.clear(); // Clear the input fields
             _otherReasonController.clear();
           }
@@ -157,98 +203,117 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
         },
         builder: (context, state) {
           return CustomScaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(title: 'Report an issue'),
-            body: Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
-              ),
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      10.hGap,
-                      TextWidget(
-                        textContent: 'Please select a issue',
-                        tStyle: style.bold16!
-                            .copyWith(color: const Color(0xff363B4B)),
-                      ),
-                      24.hGap,
-                      SizedBox(
-                        height: 400,
-                        child: ReportAnIssuesListWidget(
-                          selectedReasonId: _selectReporAnIssueID,
-                          onReasonSelected: (int? value) {
-                            setState(() {
-                              _selectReporAnIssueID = value;
-                              _otherReasonController.clear();
-                            });
-                          },
-                        ),
-                      ),
-                      if (_selectReporAnIssueID != null &&
-                          _selectReporAnIssueID == 10)
-                        TextWidget(
-                          textContent: 'write problem *',
-                          tStyle: style.medium16!
-                              .copyWith(color: const Color(0xff363B4B)),
-                        ),
-                      if (_selectReporAnIssueID != null &&
-                          _selectReporAnIssueID == 10)
-                        Padding(
-                          padding: const EdgeInsets.all(1.0),
-                          child: Container(
-                            height: 105.h,
-                            width: MediaQuery.sizeOf(context).width,
-                            child: TextField(
-                              controller: _otherReasonController,
-                              style:
-                                  style.medium14!.copyWith(color: Colors.black),
-                              maxLines: 8,
-                              decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
-                                    color: Colors.transparent,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xffEC9F4F),
-                                  ),
-                                ),
-                                disabledBorder: InputBorder.none,
-                                hintText: 'Item Missing',
+            appBar: CustomAppBar(title: 'Raise an issue'),
+            body: SafeArea(
+              child: Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                      image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+                ),
+                child: SingleChildScrollView(
+                  child: SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(15),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          10.hGap,
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 34.w),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: TextWidget(
+                                textContent: 'Please select an issue',
+                                tStyle: style.bold16!
+                                    .copyWith(color: const Color(0xff363B4B)),
                               ),
                             ),
                           ),
-                        ),
-                      const Spacer(),
-                      CommonElevatedButton(
-                        onPressed: (_selectReporAnIssueID != null &&
-                                (_selectReporAnIssueID != 10 ||
-                                    _otherReasonController.text
-                                        .trim()
-                                        .isNotEmpty))
-                            ? () => _handleSaveReportIssue(context)
-                            : null,
-                        label: 'Submit',
-                        isDisable: _selectReporAnIssueID == null ||
-                            (_selectReporAnIssueID == 10 &&
-                                _otherReasonController.text.trim().isEmpty),
+                          24.hGap,
+                          SizedBox(
+                            height: 400,
+                            child: ReportAnIssuesListWidget(
+                              selectedReasonId: _selectReporAnIssueID,
+                              onReasonSelected: (int? value) {
+                                setState(() {
+                                  _selectReporAnIssueID = value;
+                                  _otherReasonController.clear();
+                                });
+                              },
+                            ),
+                          ),
+                          if (_selectReporAnIssueID != null &&
+                              _selectReporAnIssueID == 10)
+                            TextWidget(
+                              textContent: 'Reason*',
+                              tStyle: style.medium16!
+                                  .copyWith(color: const Color(0xff363B4B)),
+                            ),
+                          if (_selectReporAnIssueID != null &&
+                              _selectReporAnIssueID == 10)
+                            Padding(
+                              padding: const EdgeInsets.all(1.0),
+                              child: SizedBox(
+                                height: 105.h,
+                                width: MediaQuery.sizeOf(context).width,
+                                child: TextField(
+                                  controller: _otherReasonController,
+                                  style: style.medium14!
+                                      .copyWith(color: Colors.black),
+                                  maxLines: 8,
+                                  decoration: InputDecoration(
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: Colors.transparent,
+                                      ),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: Color(0xffEC9F4F),
+                                      ),
+                                    ),
+                                    disabledBorder: InputBorder.none,
+                                    hintText: 'Item Detected',
+                                  ),
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(
+                                        RegExp(r'[a-zA-Z0-9]')),
+                                    FilteringTextInputFormatter.deny(
+                                        RegExp(r'^\d+$')),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          if (_selectReporAnIssueID != null &&
+                              _selectReporAnIssueID == 10)
+                            15.hGap
+                          else
+                            150.hGap,
+                          CommonElevatedButton(
+                            onPressed: (_selectReporAnIssueID != null &&
+                                    (_selectReporAnIssueID != 10 ||
+                                        _otherReasonController.text
+                                            .trim()
+                                            .isNotEmpty))
+                                ? () => _handleSaveReportIssue(context)
+                                : null,
+                            label: 'Submit',
+                            isDisable: _selectReporAnIssueID == null ||
+                                (_selectReporAnIssueID == 10 &&
+                                    _otherReasonController.text.trim().isEmpty),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

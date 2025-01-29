@@ -35,10 +35,7 @@ class PrizeHistory {
 class MudrasReport extends StatefulWidget {
   const MudrasReport({
     super.key,
-    required this.totalCoins,
   });
-
-  final int totalCoins;
 
   @override
   State<MudrasReport> createState() => MudrasReporteState();

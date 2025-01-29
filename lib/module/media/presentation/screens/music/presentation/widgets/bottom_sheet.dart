@@ -1,17 +1,18 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:go_router/go_router.dart';
 
-void showOptions({
-  required BuildContext context,
-  VoidCallback? onAddToQueueTap,
-  VoidCallback? onAddToFavouritesTap,
-  VoidCallback? onAddToPlayListTap,
-  VoidCallback? onShareTap,
-  bool showAddToQueue = false,
-  bool isSharing = false,
-}) {
+void showOptions(
+    {required BuildContext musicListCtx,
+    VoidCallback? onAddToQueueTap,
+    VoidCallback? onAddToFavouritesTap,
+    VoidCallback? onAddToPlayListTap,
+    VoidCallback? onShareTap,
+    bool showAddToQueue = false,
+    bool isSharing = false,
+    bool isFav = false}) {
   showModalBottomSheet(
-    context: context,
+    context: musicListCtx,
     builder: (context) => Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -87,12 +88,14 @@ void showOptions({
             leading: CustomSvgIcons(
               width: 24.0,
               height: 24.0,
-              icon: SvgIcons.heart,
+              icon: !isFav ? SvgIcons.heart : SvgIcons.filledFav,
             ),
-            title: const Text('Add to Favourites'),
+            title: isFav
+                ? const Text('Remove from Favourites')
+                : const Text('Add to Favourites'),
             onTap: () {
-              Navigator.pop(context);
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
+              context.pop();
             },
           ),
           ListTile(

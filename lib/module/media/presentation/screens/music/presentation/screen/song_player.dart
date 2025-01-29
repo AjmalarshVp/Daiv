@@ -9,9 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../../../../utils/constants/routes_name.dart';
 import '../widgets/fav_hamburger_widget.dart';
 
 class SongPlayer extends StatefulWidget {
@@ -32,9 +30,12 @@ class _SongPlayerState extends State<SongPlayer>
   late ValueNotifier<int> index;
   late AnimationController _controller;
 
+  List<String> songUrls = [];
+
   @override
   void initState() {
     super.initState();
+
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
@@ -47,7 +48,6 @@ class _SongPlayerState extends State<SongPlayer>
         widget.songs.index ?? 0); // Ensure default value if index is null
 
     // Wait for asynchronous tasks like playing the song
-    List<String> songUrls = [];
     for (var song in widget.songs.songs) {
       songUrls.add(song.songAudio?.filePath ?? "");
     }
@@ -62,13 +62,7 @@ class _SongPlayerState extends State<SongPlayer>
         .then((val) {
       // Update the state that the song is playing
       isPlaying.value = true;
-
-      // Print the favourite status after the async operation
-      print("Favourite status: ${widget.songs.songs[index.value].favourite}");
-    }).catchError((error) {
-      // Handle error if any while playing audio
-      print("Error playing audio: $error");
-    });
+    }).catchError((error) {});
   }
 
   @override
@@ -90,30 +84,13 @@ class _SongPlayerState extends State<SongPlayer>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.of(context).size;
+
     return CustomScaffold(
       appBar: CustomAppBar(
         title: "Now Playing",
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.searchIcon,
-          ),
-          const SizedBox(width: 25), // Gap between icons
-          CustomSvgIcons(icon: SvgIcons.notificationIcon),
-          const SizedBox(width: 25), // Gap between icons
-
-          CustomSvgIcons(
-            icon: widget.songs.songs[index.value].favourite
-                ? SvgIcons.favFilledIcon
-                : SvgIcons.heart,
-            onTap: () {
-              context.push(Routes.savedItemsScreen);
-              // Print the status of 'favourite' when tapped
-              print(" status ${widget.songs.songs[index.value].favourite}");
-            },
-          ),
-
-          const SizedBox(width: 15), // Gap between icons\
-        ],
+        favIcon: true,
+        notificationIcon: true,
+        searchIcon: true,
       ),
       body: Container(
         height: MediaQuery.of(context).size.height,
@@ -203,15 +180,24 @@ class _SongPlayerState extends State<SongPlayer>
                                   ),
                                   CustomSvgIcons(
                                     height: 15.h,
+                                    expandTouchable: true,
+                                    touchableHeight: 40.h,
+                                    touchableWidth: 30.w,
                                     icon: SvgIcons.menuThreeDot,
-                                    onTap: () {
-                                      FavouritesHamburger.show(
-                                          context,
-                                          widget.songs.songs[index.value].id,
-                                          widget.songs.songs[index.value]
-                                              .favourite,
-                                          widget.songs.songs[index.value]
-                                              .songName);
+                                    onTap: () async {
+                                      bool? value = await FavouritesHamburger()
+                                          .show(
+                                              context,
+                                              widget
+                                                  .songs.songs[index.value].id,
+                                              widget.songs.songs[index.value]
+                                                  .favourite,
+                                              widget.songs.songs[index.value]
+                                                  .songName);
+                                      if (value != null) {
+                                        widget.songs.songs[index.value]
+                                            .favourite = value;
+                                      }
                                     },
                                   ),
                                 ],
@@ -246,6 +232,20 @@ class _SongPlayerState extends State<SongPlayer>
                                         _service.prevSong().then((val) {
                                           isPlaying.value = true;
                                         });
+                                      } else {
+                                        _service
+                                            .playAudio(
+                                              AudioArguments(
+                                                songsUrl: songUrls,
+                                                index: index.value,
+                                                onEnd: (int num) {
+                                                  index.value = num;
+                                                },
+                                              ),
+                                            )
+                                            .then(
+                                              (v) => isPlaying.value = true,
+                                            );
                                       }
                                     },
                                   ),
@@ -298,7 +298,20 @@ class _SongPlayerState extends State<SongPlayer>
                                       icon: SvgIcons.forwardIcon,
                                       onTap: index.value + 1 ==
                                               widget.songs.songs.length
-                                          ? () {}
+                                          ? () {
+                                              _service
+                                                  .playAudio(
+                                                    AudioArguments(
+                                                      songsUrl: songUrls,
+                                                      index: index.value,
+                                                      onEnd: (int num) {
+                                                        index.value = num;
+                                                      },
+                                                    ),
+                                                  )
+                                                  .then((v) =>
+                                                      isPlaying.value = true);
+                                            }
                                           : () {
                                               if (index.value <
                                                   widget.songs.songs.length) {

@@ -1,14 +1,11 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
-import '../../data/album_model.dart';
+
 import '../arguments/play_songs_list.dart';
 
 class PlayListWidget extends StatefulWidget {
@@ -34,7 +31,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
             },
             child: Container(
                 margin: const EdgeInsets.only(right: 12.0),
-                width: 110,
+                width: 115,
                 height: 110,
                 decoration: BoxDecoration(
                     color: Colors.white,
@@ -54,7 +51,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
                     const Icon(Icons.add),
                     5.hGap,
                     const Text(
-                      "CreatePlayList",
+                      "Create Playlist",
                       style: TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -67,11 +64,14 @@ class _PlayListWidgetState extends State<PlayListWidget> {
           Expanded(
             child: SizedBox(
               height: 110,
-              child: ListView.builder(
+              child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: widget.playlist.length,
+                separatorBuilder: (context, index) {
+                  return 12.wGap;
+                },
                 itemBuilder: (context, index) {
-                  return _buildAratiContainer(widget.playlist[index]);
+                  return _buildPlaylistContainer(widget.playlist[index]);
                 },
               ),
             ),
@@ -81,19 +81,18 @@ class _PlayListWidgetState extends State<PlayListWidget> {
     );
   }
 
-  Widget _buildAratiContainer(PlayListData arati) {
+  Widget _buildPlaylistContainer(PlayListData playlist) {
     return GestureDetector(
       onTap: () {
         context.push(Routes.playListSongs,
             extra: PlaySongsListArgs(
-                id: arati.id ?? 0,
-                appBar: arati.playlistName ?? "0",
-                songResponseList: arati.songs ?? []));
+                id: playlist.id ?? 0,
+                appBar: playlist.playlistName ?? "0",
+                songResponseList: playlist.songs ?? []));
       },
       child: Container(
-        margin: const EdgeInsets.only(right: 12.0),
-        width: 110,
-        height: 100,
+        width: 115,
+        height: 110,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
@@ -116,7 +115,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
               bottom: 8,
               left: 8,
               child: Text(
-                arati.playlistName ?? "",
+                playlist.playlistName ?? "",
                 style: const TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.bold,

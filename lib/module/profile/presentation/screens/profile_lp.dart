@@ -213,6 +213,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                   followers: followersCount,
                                   following: followingCount,
                                   coinsCount: totalCoins,
+                                  onBackUpdate: () {
+                                    editProfileBloc
+                                        .add(GetFollowersAndFollowingEvent());
+                                  },
                                 ),
                               ),
                               20.hGap,
@@ -261,7 +265,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                   const Icon(Icons
                                                       .camera_alt_outlined),
                                                   5.hGap,
-                                                  const Text('Add Clip'),
+                                                  const Text('Add Clips'),
                                                 ],
                                               ),
                                             ),
@@ -309,7 +313,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                       const Icon(Icons
                                                           .camera_alt_outlined),
                                                       5.hGap,
-                                                      const Text('Add Clip'),
+                                                      const Text('Add Clips'),
                                                     ],
                                                   ),
                                                 ),

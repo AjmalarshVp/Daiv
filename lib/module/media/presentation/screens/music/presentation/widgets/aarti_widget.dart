@@ -65,6 +65,7 @@ class _PopularAlbumsWidgetState extends State<PopularAlbumsWidget> {
         height: 120,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
+          color: Colors.grey.shade100,
           image: DecorationImage(
             image: NetworkImage(album.albumImage?.filePath ?? ''),
             fit: BoxFit.cover,

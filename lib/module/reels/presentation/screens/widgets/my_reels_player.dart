@@ -26,6 +26,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   bool _isSharing = false;
   bool isLiked = false;
   bool isFollow = false;
+  bool isExpanded = false;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -163,9 +164,15 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                           ],
                         ),
                         const SizedBox(height: 10),
-                        Text(
-                          widget.reelContent.description,
-                          style: const TextStyle(color: Colors.white),
+                        GestureDetector(
+                          onTap: () => setState(
+                            () => isExpanded = !isExpanded,
+                          ),
+                          child: Text(
+                            widget.reelContent.description,
+                            maxLines: isExpanded ? null : 1,
+                            style: const TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),
@@ -182,16 +189,23 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                         },
                         child: Column(
                           children: [
-                            if (isLiked) CustomSvgIcons(icon: SvgIcons.heart),
                             if (!isLiked)
+                              const Icon(
+                                Icons.favorite_border,
+                                color: Colors.white,
+                              ),
+                            if (isLiked)
                               const Icon(
                                 Icons.favorite,
                                 color: Colors.red,
                               ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              isLiked ? '0' : '1',
-                              style: TextStyle(color: Colors.white),
+                              '${widget.reelContent.likeCount + (isLiked ? 1 : 0)}',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -294,7 +308,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                       shadow: true,
                                                       // isBorderEnable: true,
                                                       label: 'Cancel',
-                                                      bgColor: Color(0xffFFFFFF),
+                                                      bgColor:
+                                                          Color(0xffFFFFFF),
                                                       textColor: Colors.black,
                                                     ),
                                                   ),

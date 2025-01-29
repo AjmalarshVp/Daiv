@@ -2,6 +2,8 @@
 
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
+import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
@@ -24,9 +26,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   void Function()? onBackPressed;
   final Color? backGroundColor;
   final Widget? leadingWidget;
-  final bool isSearchVisible;
-  final bool isFavVisible;
-  final bool isNotificationVisible;
   final double? leadingWidth;
   final PreferredSizeWidget? bottom;
   final TextStyle? titleStyle;
@@ -53,9 +52,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = false,
     this.leadingWidget,
     this.backGroundColor,
-    this.isFavVisible = true,
-    this.isNotificationVisible = true,
-    this.isSearchVisible = true,
     this.leadingWidth,
     this.bottom,
     this.titleStyle,
@@ -72,15 +68,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       leading: leadingWidget ??
           (leading
-              ? IconButton(
-                  onPressed: onBackPressed ??
-                      () {
-                        context.pop();
-                      },
-                  icon: const Icon(
-                    CupertinoIcons.back,
-                    size: 25,
-                    color: Colors.black,
+              ? Padding(
+                  padding: const EdgeInsets.only(left: 5),
+                  child: IconButton(
+                    onPressed: onBackPressed ??
+                        () {
+                          context.pop();
+                        },
+                    icon: const Icon(
+                      CupertinoIcons.back,
+                      size: 25,
+                      color: Colors.black,
+                    ),
                   ),
                 )
               : null),
@@ -88,7 +87,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: leadingWidth,
+      leadingWidth: leadingWidth ?? 27,
       title: titleWidget ??
           TextWidget(
             textContent: title,
@@ -120,9 +119,29 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               Row(
                 children: [
                   15.wGap,
-                  CustomSvgIcons(
-                    icon: SvgIcons.notificationdot,
-                    onTap: () => context.push(Routes.notificationAllPage),
+                  BlocProvider(
+                    create: (context) =>
+                        NotificationBloc(NotificationRepoImpl())
+                          ..add(GetNotification(type: '')),
+                    child: BlocBuilder<NotificationBloc, NotificationState>(
+                      builder: (context, state) {
+                        if (state is AllNotificationState) {
+                          return CustomSvgIcons(
+                            icon: (state.data.today.isEmpty)
+                                ? SvgIcons.notificationIcon
+                                : SvgIcons.notificationdot,
+                            onTap: () =>
+                                context.push(Routes.notificationAllPage),
+                          );
+                        } else {
+                          return CustomSvgIcons(
+                            icon: SvgIcons.notificationIcon,
+                            onTap: () =>
+                                context.push(Routes.notificationAllPage),
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ],
               ),
@@ -149,7 +168,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ...?addNewAction,
             15.wGap,
-          ], // Corrected here
+          ],
+      // Corrected here
       systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: statusBarColor ?? Colors.transparent,
           statusBarBrightness: statusBarBrightness ?? Brightness.light,
