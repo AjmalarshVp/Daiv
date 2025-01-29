@@ -145,7 +145,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     Emitter<ProfileState> emit,
   ) async {
     try {
+      print(".........1.......");
       final res = await profileRepository.getAllGeneralUsers();
+
       return emit(AllGeneralUsersFetchedState(res));
     } catch (e) {
       return;
