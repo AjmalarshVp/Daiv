@@ -283,7 +283,9 @@ class _CommunityCardState extends State<CommunityCard> {
                             padding: const EdgeInsets.all(8),
                             child: Text(
                               "Uploaded on ${DateFormat('dd/MM/yyyy').format(widget.post.updatedAt ?? DateTime.now())}",
-                              style: style.regular14lightGrey,
+                              style: style.regular14lightGrey?.copyWith(
+                                color: const Color(0xFF67687C),
+                              ),
                             ),
                           ),
                         ),

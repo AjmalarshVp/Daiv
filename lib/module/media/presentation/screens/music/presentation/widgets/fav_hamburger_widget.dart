@@ -36,6 +36,11 @@ class FavouritesHamburger {
                               context: playerCtx,
                               message: 'Added to favourites')
                           .showSuccess();
+                    } else {
+                      CustomSnackBar(
+                              context: playerCtx,
+                              message: 'Removed from favourites')
+                          .showSuccess();
                     }
                   } else if (state is SongLikeErrorState) {
                     ScaffoldMessenger.of(context).showSnackBar(

@@ -96,6 +96,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   .regular12!
                   .copyWith(
                     color: const Color(0xff67687C),
+                    fontSize: 13,
                   ),
               textAlignVertical: TextAlignVertical.top,
               decoration: InputDecoration(
@@ -110,10 +111,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                     .regular12!
                     .copyWith(
                       color: const Color(0xff67687C),
+                      fontSize: 13,
                     ),
+                isDense: true,
+                contentPadding: EdgeInsets.only(top: 10),
                 prefixIcon: CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
-                  height: 15.h,
+                  height: 20.h,
                 ),
               ),
             ),
