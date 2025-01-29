@@ -3,7 +3,9 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/flower_widgets.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
@@ -21,7 +23,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../store/cart/presentation/bloc/cart_bloc.dart';
 import '../widgets/home_category_widgets.dart';
-import '../widgets/product_view.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.needBack = false});
@@ -164,8 +165,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: size.width,
                     decoration: const BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(AssetsPath.bg),
-                          fit: BoxFit.fitHeight),
+                          image: AssetImage(
+                            AssetsPath.homeBg,
+                          ),
+                          fit: BoxFit.fill),
                     ),
                   ),
                   SingleChildScrollView(
@@ -176,12 +179,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         builder: (context, state) {
                           return Column(
                             children: [
+                              const FlowerWidgets(),
                               const HomeScreenBannerWidget(),
-                              HomeCategoryWidgets(),
-                              const SpinnerWidget(),
-                              const HomeProductView(),
-                              const DivineWidget(),
                               const CreateTempleWidget(),
+                              const SpinnerWidget(),
+                              HomeCategoryWidgets(),
+                              const DivineWidget(),
+                              const SpiritualServiceWidget()
+                              // const HomeProductView(),
                             ],
                           );
                         },
