@@ -64,9 +64,12 @@ class _PlayListWidgetState extends State<PlayListWidget> {
           Expanded(
             child: SizedBox(
               height: 110,
-              child: ListView.builder(
+              child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: widget.playlist.length,
+                separatorBuilder: (context, index) {
+                  return 12.wGap;
+                },
                 itemBuilder: (context, index) {
                   return _buildPlaylistContainer(widget.playlist[index]);
                 },
@@ -88,9 +91,8 @@ class _PlayListWidgetState extends State<PlayListWidget> {
                 songResponseList: playlist.songs ?? []));
       },
       child: Container(
-        margin: const EdgeInsets.only(right: 12.0),
         width: 115,
-        height: 100,
+        height: 110,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),

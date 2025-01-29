@@ -330,33 +330,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               bottomNavigationBar: Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: CommonElevatedButton(
-                  isDisable: !(_formKey.currentState?.validate() ?? false) ||
-                      selectedGender.value.isEmpty,
                   onPressed: () {
                     bool isValid = _formKey.currentState!.validate();
-                    print('date ${_dateController.text}');
-                    final dob = _dateController.text;
-                    final day = dob.split('/')[0];
-                    final month = dob.split('/')[1];
-                    final year = dob.split('/')[2];
-                    if (int.parse(day) > 31) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid day')
-                          .showError();
-                      return;
-                    }
-                    if (int.parse(month) > 12) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid month')
-                          .showError();
-                      return;
-                    }
-                    if (int.parse(year) >= DateTime.now().year) {
-                      CustomSnackBar(
-                              context: context, message: 'Enter valid year')
-                          .showError();
-                      return;
-                    }
+
                     if (selectedGender.value.isEmpty) {
                       CustomSnackBar(context: context, message: 'Select gender')
                           .showError();
