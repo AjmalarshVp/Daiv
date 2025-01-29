@@ -52,7 +52,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     _motionTabBarController = MotionTabBarController(
       initialIndex: widget.index,
-      length: 6,
+      length: 5,
       vsync: this,
     );
 
@@ -75,14 +75,20 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         initialSelectedTab: "Home",
         useSafeArea: true,
-        labels: const ["Home", "Astro", "Clips", "Media", "Seva", "Store"],
+        labels: const [
+          "Home",
+          "Astro",
+          "Clips",
+          "Media",
+          "Seva",
+        ],
         icons: [
           SvgIcons.homeIcon,
           SvgIcons.astroIcon,
           SvgIcons.shanIocn,
           SvgIcons.samajIocn,
           SvgIcons.sevaIcon,
-          SvgIcons.storeIcon,
+          // SvgIcons.storeIcon,
         ],
         badges: const [],
         tabSize: 60,
@@ -129,7 +135,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               ReelsLandingPage(),
               MediaLandingPage(),
               SevaLandingScreen(),
-              StoreLandingScreen(),
+              // StoreLandingScreen(),
             ],
           ),
         ),
