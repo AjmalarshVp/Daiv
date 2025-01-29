@@ -34,7 +34,12 @@ final class GetUserProfileEvent extends ProfileEvent {}
 
 final class GetFollowersAndFollowingEvent extends ProfileEvent {}
 
-final class GetAllGeneralUsersEvent extends ProfileEvent {}
+final class GetAllGeneralUsersEvent extends ProfileEvent {
+  final int page;
+  final int size;
+
+  GetAllGeneralUsersEvent({required this.size,required this.page});
+}
 
 final class GetAllMudrasHistoryEvent extends ProfileEvent {}
 

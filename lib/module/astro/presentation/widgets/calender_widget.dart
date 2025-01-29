@@ -13,11 +13,8 @@ import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../core/network/network_service.dart';
-import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
-import 'calender_text_widget.dart';
 
 class CalenderWidget extends StatefulWidget {
   const CalenderWidget({super.key});
@@ -34,18 +31,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
   DateTime today = DateTime.now();
   String selectCalenderDate = '';
   String todayCalenderDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
-
-  // @override
-  // void initState() {
-  //   _astroBloc =
-  //       AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
-  //         ..add(FetchAstroCalendarEvent(selectCalenderDate));
-  //
-  //
-  //   _astroBlocCalander = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
-  //     ..add(FetchAstroCalendarDatesEvent(todayCalenderDate));
-  //   super.initState();
-  // }
 
   @override
   void initState() {
@@ -69,130 +54,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // BlocProvider(
-          //   create: (context) => _astroBloc,
-          //   child: BlocBuilder<AstroBloc, AstroState>(
-          //     builder: (context, state) {
-          //       // Initialize markedDays as an empty list until data is loaded
-          //       List<DateTime> markedDays = [];
-          //
-          //       if (state is AstroCalendarLoadedState) {
-          //         // Map events to markedDays only when the data is loaded
-          //         markedDays = state.calendar.content.map((event) {
-          //           return DateTime.parse(event.date);
-          //         }).toList();
-          //       }
-          //
-          //       return Container(
-          //         height: size.height * 0.45,
-          //         width: double.maxFinite,
-          //         padding: const EdgeInsets.all(10),
-          //         decoration: BoxDecoration(
-          //           borderRadius: BorderRadius.circular(14),
-          //           color: Colors.white,
-          //           boxShadow: [
-          //             BoxShadow(
-          //               color: const Color(0xFF000000).withOpacity(0.14),
-          //               blurRadius: 3,
-          //               spreadRadius: 1,
-          //               offset: const Offset(0, 5),
-          //             ),
-          //           ],
-          //         ),
-          //         child: TableCalendar(
-          //           firstDay: DateTime(2020),
-          //           lastDay: DateTime(2030),
-          //           focusedDay: _focusedDay,
-          //           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-          //           onDaySelected: (selectedDay, focusedDay) {
-          //             setState(() {
-          //               _selectedDay = selectedDay;
-          //               _focusedDay = focusedDay;
-          //             });
-          //
-          //             String formattedDate =
-          //                 DateFormat('yyyy-MM-dd').format(selectedDay);
-          //             print("Fetching calendar date: $formattedDate");
-          //
-          //             _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
-          //           },
-          //                              calendarStyle: CalendarStyle(
-          //             defaultTextStyle: const TextStyle(
-          //               color: Colors.black,
-          //               fontSize: 16,
-          //             ),
-          //             weekendTextStyle: const TextStyle(
-          //               color: Colors.black,
-          //               fontSize: 16,
-          //             ),
-          //             todayDecoration: const BoxDecoration(
-          //               shape: BoxShape.circle,
-          //               color: Colors.transparent,
-          //               image: DecorationImage(
-          //                 fit: BoxFit.cover,
-          //                 image: AssetImage(AssetsPath.currentDate), // Image path
-          //               ),
-          //             ),
-          //             selectedDecoration: BoxDecoration(
-          //               color: Colors.brown.shade100,
-          //               shape: BoxShape.circle,
-          //             ),
-          //             markersAlignment: Alignment.bottomCenter,
-          //             markerDecoration: const BoxDecoration(
-          //               color: Colors.red,
-          //               shape: BoxShape.circle,
-          //             ),
-          //           ),
-          //
-          //           daysOfWeekStyle: const DaysOfWeekStyle(
-          //             weekendStyle: TextStyle(color: Colors.black),
-          //             weekdayStyle: TextStyle(color: Colors.black),
-          //           ),
-          //           headerStyle: const HeaderStyle(
-          //             formatButtonVisible: false,
-          //             titleCentered: true,
-          //             titleTextStyle: TextStyle(
-          //               color: Colors.black,
-          //               fontWeight: FontWeight.bold,
-          //               fontSize: 20,
-          //             ),
-          //             leftChevronIcon:
-          //                 Icon(Icons.chevron_left, color: Colors.black),
-          //             rightChevronIcon:
-          //                 Icon(Icons.chevron_right, color: Colors.black),
-          //           ),
-          //           calendarBuilders: CalendarBuilders(
-          //             markerBuilder: (context, day, events) {
-          //               DateTime normalizedDay =
-          //                   DateTime(day.year, day.month, day.day);
-          //               bool isMarked = markedDays.any((markedDay) => DateTime(
-          //                       markedDay.year, markedDay.month, markedDay.day)
-          //                   .isAtSameMomentAs(normalizedDay));
-          //
-          //               if (isMarked) {
-          //                 // Print statement when a marked date is found
-          //                 print("Marked date: ${normalizedDay.toLocal()}");
-          //
-          //                 return Positioned(
-          //                   bottom: 5,
-          //                   child: Container(
-          //                     width: 6,
-          //                     height: 6,
-          //                     decoration: const BoxDecoration(
-          //                       color: Colors.red,
-          //                       shape: BoxShape.circle,
-          //                     ),
-          //                   ),
-          //                 );
-          //               }
-          //               return null;
-          //             },
-          //           ),
-          //         ),
-          //       );
-          //     },
-          //   ),
-          // ),
           BlocProvider(
             create: (context) => _astroBlocCalander,
             child: BlocBuilder<AstroBloc, AstroState>(
@@ -208,7 +69,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
 
                 return Container(
-                  height: size.height * 0.45,
+                  height: size.height * 0.47,
                   width: double.maxFinite,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -234,93 +95,92 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         _focusedDay = focusedDay;
                       });
 
-                      String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(selectedDay);
-                      print("Fetching calendar date: $formattedDate");
+                        String formattedDate =
+                            DateFormat('yyyy-MM-dd').format(selectedDay);
 
-                      _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
-                    },
-                    calendarStyle: CalendarStyle(
-                      defaultTextStyle: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                      ),
-                      weekendTextStyle: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                      ),
-                      todayTextStyle: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                      ),
-                      todayDecoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.transparent,
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: AssetImage(AssetsPath.currentDate),
-                          // Image path
+                        _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
+                      },
+                      calendarStyle: CalendarStyle(
+                        defaultTextStyle: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                        ),
+                        weekendTextStyle: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                        ),
+                        todayTextStyle: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                        ),
+                        todayDecoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.transparent,
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: AssetImage(AssetsPath.currentDate),
+                            // Image path
+                          ),
+                        ),
+                        selectedDecoration: BoxDecoration(
+                          color: Colors.brown.shade100,
+                          shape: BoxShape.circle,
+                        ),
+                        markersAlignment: Alignment.bottomCenter,
+                        markerDecoration: const BoxDecoration(
+                          color: Colors.red,
+                          shape: BoxShape.circle,
                         ),
                       ),
-                      selectedDecoration: BoxDecoration(
-                        color: Colors.brown.shade100,
-                        shape: BoxShape.circle,
+                      daysOfWeekStyle: const DaysOfWeekStyle(
+                        weekendStyle: TextStyle(color: Colors.black),
+                        weekdayStyle: TextStyle(color: Colors.black),
                       ),
-                      markersAlignment: Alignment.bottomCenter,
-                      markerDecoration: const BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
+                      headerStyle: const HeaderStyle(
+                        formatButtonVisible: false,
+                        titleCentered: true,
+                        titleTextStyle: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                        ),
+                        leftChevronIcon:
+                            Icon(Icons.chevron_left, color: Colors.black),
+                        rightChevronIcon:
+                            Icon(Icons.chevron_right, color: Colors.black),
                       ),
-                    ),
-                    daysOfWeekStyle: const DaysOfWeekStyle(
-                      weekendStyle: TextStyle(color: Colors.black),
-                      weekdayStyle: TextStyle(color: Colors.black),
-                    ),
-                    headerStyle: const HeaderStyle(
-                      formatButtonVisible: false,
-                      titleCentered: true,
-                      titleTextStyle: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
-                      leftChevronIcon:
-                          Icon(Icons.chevron_left, color: Colors.black),
-                      rightChevronIcon:
-                          Icon(Icons.chevron_right, color: Colors.black),
-                    ),
-                    calendarBuilders: CalendarBuilders(
-                      markerBuilder: (context, day, events) {
-                        DateTime normalizedDay =
-                            DateTime(day.year, day.month, day.day);
-                        bool isMarked = markedDays.any((markedDay) => DateTime(
-                                markedDay.year, markedDay.month, markedDay.day)
-                            .isAtSameMomentAs(normalizedDay));
+                      calendarBuilders: CalendarBuilders(
+                        markerBuilder: (context, day, events) {
+                          DateTime normalizedDay =
+                              DateTime(day.year, day.month, day.day);
+                          bool isMarked = markedDays.any((markedDay) => DateTime(
+                                  markedDay.year, markedDay.month, markedDay.day)
+                              .isAtSameMomentAs(normalizedDay));
 
-                        if (isMarked) {
-                          // Print statement when a marked date is found
-                          print("Marked date: ${normalizedDay.toLocal()}");
+                          if (isMarked) {
+                            // Print statement when a marked date is found
 
-                          return Positioned(
-                            bottom: 5,
-                            child: Container(
-                              width: 6,
-                              height: 6,
-                              decoration: const BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
+                            return Positioned(
+                              bottom: 5,
+                              child: Container(
+                                width: 6,
+                                height: 6,
+                                decoration: const BoxDecoration(
+                                  color: Colors.red,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
-                            ),
-                          );
-                        }
-                        return null;
-                      },
-                    ),
-                  ),
-                );
+                            );
+                          }
+                          return null;
+                        },
+                      ),
+                    ),);
+
               },
             ),
           ),
+
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -527,6 +387,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
               ),
             ],
           ),
+
           BlocProvider(
             create: (context) => _astroBloc,
             child: BlocBuilder<AstroBloc, AstroState>(
@@ -587,7 +448,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   }
 
                   return SizedBox(
-                    height: upcomingEvents.length * 110,
+                    height: upcomingEvents.isEmpty ?80 : upcomingEvents.length * 110,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
