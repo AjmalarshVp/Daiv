@@ -93,7 +93,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
             if (state is AllCoinsFetchedState) {
               totalCoins = state.coins.totalPointsEarned?.toInt() ?? 0;
             }
-            if (state is UserProfileFetchedState) {
+            if (state is UserProfileLoadedState) {
               profileData = state.userProfile;
             }
             if (state is FollowersAndFollowingCountFetchedState) {

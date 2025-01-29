@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -123,7 +122,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         phoneNumber: res.phoneNumber ?? '',
         currLanguage: '',
       );
-      return emit(UserProfileFetchedState(res));
+      return emit(UserProfileLoadedState(userProfile: res));
     } catch (e) {
       return emit(ErrorLoadingUserProfileState(e.toString()));
     }
