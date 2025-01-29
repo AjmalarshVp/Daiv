@@ -93,12 +93,6 @@ final class AllCoinsFetchedState extends ProfileState {
   AllCoinsFetchedState(this.coins);
 }
 
-final class UserProfileFetchedState extends ProfileState {
-  final UserProfileModel userProfile;
-
-  UserProfileFetchedState(this.userProfile);
-}
-
 final class ErrorLoadingUserProfileState extends ProfileState {
   final String error;
 

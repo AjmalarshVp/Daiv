@@ -15,7 +15,6 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_field.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -173,9 +172,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           ),
                           8.wGap,
                           GestureDetector(
-                            onTap: () => _openApp(number: '9739797246'),
+                            onTap: () => _openApp(number: '8951264763'),
                             child: TextWidget(
-                              textContent: '+91 9739797246',
+                              textContent: '+91 8951264763',
                               tStyle: style.bold12!.copyWith(
                                 color: Color(0xFFA06329),
                                 decoration: TextDecoration.underline,
@@ -187,7 +186,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           GestureDetector(
                             onTap: () {
                               Clipboard.setData(
-                                  ClipboardData(text: '+91 9739797246'));
+                                  ClipboardData(text: '+91 8951264763'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text('Text copied to clipboard!')),

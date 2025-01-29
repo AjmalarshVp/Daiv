@@ -6,7 +6,6 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/argum
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/options.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
-
 // import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/vertical_options.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -344,7 +343,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       return BlocProvider(
                         create: (context) => _bloc,
                         child: Container(
-                          height: 600.h,
+                          height: 500.h,
                           padding: EdgeInsets.symmetric(vertical: 15.h),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

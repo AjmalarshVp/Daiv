@@ -22,7 +22,8 @@ class AuthenticationScreen extends StatefulWidget {
 }
 
 class _AuthenticationScreenState extends State<AuthenticationScreen> {
-  late AuthBloc _bloc;
+  final AuthBloc _bloc = AuthBloc(signInApi: AuthApiImpl())
+    ..add(InitiateAuthEvent());
   ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
   late Widget loadingChild;
 
@@ -31,7 +32,11 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   void initState() {
     super.initState();
-    _bloc = AuthBloc(signInApi: AuthApiImpl())..add(InitiateAuthEvent());
+
+    loadingChild = AuthWidget(
+      triggerEvent: _triggerNewEvent,
+      authBloc: _bloc,
+    );
   }
 
   @override
@@ -127,10 +132,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             remainingTime: otpTimeRemaining,
                           );
                         } else {
-                          return loadingChild = AuthWidget(
-                            triggerEvent: _triggerNewEvent,
-                            authBloc: _bloc,
-                          );
+                          return loadingChild;
                         }
                       },
                       listener: (BuildContext context, AuthState state) {

@@ -32,7 +32,6 @@ class FaqListWidget extends StatelessWidget {
                       false)
                   .toList();
 
-          print("Filtered FAQs: $filteredFaqs"); // Debugging print
 
           return ListView.separated(
             separatorBuilder: (context, index) => 10.hGap,
