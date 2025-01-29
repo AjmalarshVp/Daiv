@@ -82,7 +82,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
               if (state is UserProfileFetchedState) {
                 userName = state.userProfile.fullName ?? '';
                 profileImage = state.userProfile.profilePicturePath ?? '';
-                print('profile picture path $profileImage');
               }
             },
           ),
@@ -240,9 +239,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                               // Check if the second tab is selected
                               final date =
                                   selectedDate; // Ensure this is available in the scope
-                              print("Fetching Panchang data for date: $date");
 
-                              // Dispatch event to AstroBloc for fetching Panchang data
                               _bloc.add(FetchAstroPanchangEvent(date));
                             }
                           },
