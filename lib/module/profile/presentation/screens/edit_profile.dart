@@ -262,15 +262,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               style: style.bold14!,
                             ),
                             20.hGap,
-
-                                CustomTextFormField(
-                                  textEditingController: _bioController,
-                                  labelText: 'Bio',
-                                  labelStyle: style.bold14!,
-                                  focusNode: bioFocus,
-                                  style: style.bold14!,
-                                ),
-
+                            CustomTextFormField(
+                              textEditingController: _bioController,
+                              labelText: 'Bio',
+                              labelStyle: style.bold14!,
+                              focusNode: bioFocus,
+                              style: style.bold14!,
+                            ),
                             20.hGap,
                             Align(
                               alignment: Alignment.centerLeft,
@@ -424,20 +422,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                               Navigator.of(context,
                                                       rootNavigator: true)
                                                   .pop(); // Close the loading dialog
-                                              // _showOtpDialog(
-                                              //     context,
-                                              //     _phoneController.text,
-                                              //     countryCode
-                                              //         .value,true); // Show OTP dialog for user input
-                                              // Display error message
+
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
                                                 SnackBar(
                                                     content:
                                                         Text(state.message)),
                                               );
-                                              print(
-                                                  "Error while sending OTP: ${state.message}");
                                             }
                                           },
                                           child: GestureDetector(
@@ -761,8 +752,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     label: 'Update',
                     isDisable: (_nameController.text.isEmpty ||
                         _emailController.text.isEmpty ||
-                        _phoneController.text.isEmpty
-                        ),
+                        _phoneController.text.isEmpty),
                   );
                 },
               ),

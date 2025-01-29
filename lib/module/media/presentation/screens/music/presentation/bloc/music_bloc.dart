@@ -28,6 +28,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<GetAlbumSongs>(_getAllAlbumSongs);
     on<GetArtist>(_getAllArtist);
     on<AddSongToPlayList>(_addSongToPlayList);
+    on<RemoveSongFromPlayList>(_removeSongFromPlayList);
     on<FetchPlayListSongById>(_getPlayList);
     on<LikeUnlikeMusic>(_likeUnLikeMusics);
   }
@@ -167,6 +168,21 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       }
     } on NetworkResponseModel {
       emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _removeSongFromPlayList(
+      RemoveSongFromPlayList event, emit) async {
+    try {
+      bool response = await repository.removeSongFromPlayList(
+          event.songId, event.playListId);
+      if (response) {
+        emit(MusicRemoveFromPlayList(removed: response));
+      } else {
+        emit(MusicRemoveFromPlayList(removed: false));
+      }
+    } on NetworkResponseModel {
+      emit(MusicRemoveFromPlayList(removed: false));
     }
   }
 

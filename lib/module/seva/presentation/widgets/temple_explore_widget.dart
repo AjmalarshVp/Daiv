@@ -114,7 +114,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                               showModalBottomSheet(
                                 context: context,
                                 isDismissible: false,
-                                shape: RoundedRectangleBorder(
+                                shape: const RoundedRectangleBorder(
                                   borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(20),
                                   ),
