@@ -153,8 +153,9 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<GeneralUserModel> getAllGeneralUsers() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getGeneralUsers,
-    );
+        endpoint: ApiEndPoints.getGeneralUsers,
+        queryParameters: {"size": 30, "page": 0});
+
     return GeneralUserModel.fromJson(res.body);
   }
 
@@ -179,6 +180,7 @@ class ProfileRepository implements IProfileRepository {
   Future<List<FollowerDataModel>> getAllFollowers() async {
     final res = await _networkService.get(
       endpoint: ApiEndPoints.getFollowers,
+        queryParameters: {"size": 30, "page": 0}
     );
     FollowerDetails followerDetails = FollowerDetails.fromJson(res.body);
     List<FollowerDataModel>? followingList = followerDetails.content;
@@ -190,8 +192,8 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<List<FollowingDataModel>> getAllFollowing() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getFollowing,
-    );
+        endpoint: ApiEndPoints.getFollowing,
+        queryParameters: {"size": 30, "page": 0});
     FollowingDetails followerDetails = FollowingDetails.fromJson(res.body);
 
     List<FollowingDataModel>? followingList = followerDetails.content;

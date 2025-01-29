@@ -8,6 +8,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,7 +36,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
     super.initState();
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(
-        GetAllGeneralUsersEvent(),
+        GetAllGeneralUsersEvent(size: 0, page: 20),
       );
     _searchController.addListener(_filterUsers);
   }
@@ -59,10 +60,10 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
         listener: (context, state) {
           if (state is AllGeneralUsersFetchedState) {
             // usersList.addAll(state.generalUsers.content);
+            print(state.generalUsers.content[0].fullName);
             usersList = state.generalUsers.content
                 .where((user) => !(user.following ?? false))
                 .toList();
-
             filteredUsersList = usersList;
           }
           if (state is ToggleFollowState) {
@@ -156,17 +157,24 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
                                 children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(100),
-                                    child: Image.network(
-                                      user.profilePicturePath ?? '',
-                                      width: 40,
-                                      height: 40,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (_, __, ___) {
-                                        return const Center(
-                                          child: CircularProgressIndicator(),
-                                        );
-                                      },
-                                    ),
+                                    child: user.profilePicturePath == null
+                                        ? const CircleAvatar(
+                                            radius: 23,
+                                            backgroundImage:
+                                                AssetImage(AssetsPath.daivLogo),
+                                          )
+                                        : Image.network(
+                                            user.profilePicturePath ?? '',
+                                            width: 40,
+                                            height: 40,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, __, ___) {
+                                              return const Center(
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              );
+                                            },
+                                          ),
                                   ),
                                   20.wGap,
                                   Text(
