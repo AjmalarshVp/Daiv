@@ -58,12 +58,13 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
             }
 
             return PageView.builder(
-                itemCount: state.data.content.length,
-                controller: PageController(initialPage: initialPage),
-                scrollDirection: Axis.vertical,
-                itemBuilder: (ctx, idx) {
-                  return MyReelsPlayer(reelContent: state.data.content[idx]);
-                });
+              itemCount: state.data.content.length,
+              controller: PageController(initialPage: initialPage),
+              scrollDirection: Axis.vertical,
+              itemBuilder: (ctx, idx) {
+                return MyReelsPlayer(reelContent: state.data.content[idx]);
+              },
+            );
           } else {
             return Container(
               color: Colors.black,

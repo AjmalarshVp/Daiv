@@ -79,4 +79,24 @@ class ReelApiImpl extends ReelApi {
       return false;
     }
   }
+
+  @override
+  Future<bool> interactWithReel({
+    required int reelsId,
+    bool isLiked = false,
+    bool isShared = false,
+  }) async {
+    final res = await networkService.post(
+      endpoint: ApiEndPoints.interactWithReel,
+      data: {
+        "reelsId": reelsId,
+        "isLiked": isLiked,
+        "isShared": isShared,
+        "shareFrequency": 0,
+        "watchFrequency": 0,
+        "watchDuration": 0
+      },
+    );
+    return res.code == 200 || res.code == 201;
+  }
 }

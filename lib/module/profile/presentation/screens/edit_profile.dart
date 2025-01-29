@@ -262,15 +262,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               style: style.bold14!,
                             ),
                             20.hGap,
-
-                                CustomTextFormField(
-                                  textEditingController: _bioController,
-                                  labelText: 'Bio',
-                                  labelStyle: style.bold14!,
-                                  focusNode: bioFocus,
-                                  style: style.bold14!,
-                                ),
-
+                            CustomTextFormField(
+                              textEditingController: _bioController,
+                              labelText: 'Bio',
+                              labelStyle: style.bold14!,
+                              focusNode: bioFocus,
+                              style: style.bold14!,
+                            ),
                             20.hGap,
                             Align(
                               alignment: Alignment.centerLeft,
@@ -300,13 +298,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         CrossAxisAlignment.center,
                                     children: [
                                       SizedBox(
-                                        width: size.width * 0.30,
+                                        width: size.width * 0.35,
                                         child: CountryCodePicker(
-                                          padding: EdgeInsets.only(right: 0.w),
+                                          padding: EdgeInsets.zero,
                                           textStyle: theme
                                               .extension<
                                                   TextStyleThemeExtension>()!
-                                              .bold16,
+                                              .bold14,
                                           onChanged: (code) {
                                             countryCode.value =
                                                 code.dialCode ?? '';
@@ -340,6 +338,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             MediaQuery.of(context).size.height *
                                                 0.4,
                                           ),
+                                          margin: EdgeInsets.only(right: 10),
                                         ),
                                       ),
                                       // Vertical Divider
@@ -350,7 +349,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       ),
                                       // Mobile Number TextField
                                       SizedBox(
-                                        width: 170.w,
+                                        width: 155.w,
                                         child: TextField(
                                           onChanged: (number) {
                                             // Validate phone number
@@ -423,7 +422,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                 is PhOtpSentErrorState) {
                                               Navigator.of(context,
                                                       rootNavigator: true)
-                                                  .pop(); // Close the loading dialog
+                                                  .pop();
                                               // _showOtpDialog(
                                               //     context,
                                               //     _phoneController.text,
@@ -761,8 +760,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     label: 'Update',
                     isDisable: (_nameController.text.isEmpty ||
                         _emailController.text.isEmpty ||
-                        _phoneController.text.isEmpty
-                        ),
+                        _phoneController.text.isEmpty),
                   );
                 },
               ),
