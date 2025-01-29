@@ -11,6 +11,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'reel_event.dart';
+
 part 'reel_state.dart';
 
 class ReelBloc extends Bloc<ReelEvent, ReelState> {
@@ -88,7 +89,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
 
   _followUnFollow(FollowUnFollow reels, Emitter<ReelState> emit) async {
     bool data = await reelApi.follow(reels.id);
-    emit(FollowState(res: data));
+    emit(FollowState(res: data, isPopUp: reels.isPopUp));
   }
 
   void _interactWithReelEvent(

@@ -15,13 +15,16 @@ class TempleImageViewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
+      backgroundColor: Colors.white,
       body: Stack(
         children: [
-          Image.network(
-            args.image,
-            width: size.width,
-            height: size.height,
-            fit: BoxFit.cover,
+          Center(
+            child: Image.network(
+              args.image,
+              // width: size.width,
+              // height: size.height,
+              fit: BoxFit.fill,
+            ),
           ),
           SizedBox(
             height: 100.h,
@@ -49,7 +52,7 @@ class TempleImageViewScreen extends StatelessWidget {
                     child: Text(
                       args.templeName,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: Colors.black,
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
                       ),

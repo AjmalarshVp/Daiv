@@ -6,12 +6,14 @@ class AssetsPath {
   static const onBoardingImage4 = "assets/png/splash_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+  static const homeBg = "assets/png/home_bg.png";
+  static const spiritualImage = "assets/png/spritual_service.png";
+  static const flowerMala = "assets/png/flower_mala.png";
   static const booksicon = "assets/png/books.png";
   static const communityicon = "assets/png/community.png";
   static const homeCate = "assets/png/Puja.png";
   static const spin = "assets/png/spin.png";
   static const divine = "assets/png/divine_grey.png";
-  static const temple = "assets/svg/temple.png";
 
   static const currentDate = "assets/png/CalanderDate.png";
   static const selectedDate = "assets/svg/selected_date.svg";
@@ -201,6 +203,7 @@ class AssetsPath {
   static const female_icon = "assets/png/female_icon.png";
   static const male_icon = "assets/png/male_icon.png";
   static const other_icon = "assets/png/other_icon.png";
+  static const templeFrame = "assets/png/temple_frame.png";
 }
 
 class GifPath {

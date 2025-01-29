@@ -73,6 +73,8 @@ class PlayListSongs extends MusicState {
   final List<SongResponseList> songs;
 
   PlayListSongs({required this.songs});
+  @override
+  List<Object> get props => [songs.length];
 }
 
 final class FetchPopularAlbumsState extends MusicState {
@@ -109,4 +111,10 @@ final class MusicAddedToPlayListSuccess extends MusicState {
   final bool added;
 
   MusicAddedToPlayListSuccess({required this.added});
+}
+
+final class MusicRemoveFromPlayList extends MusicState {
+  final bool removed;
+
+  MusicRemoveFromPlayList({required this.removed});
 }

@@ -50,6 +50,10 @@ class ApiEndPoints {
     return 'song/playlist/add/$songId/$playListId';
   }
 
+  static String removeSongFromPlayList(int songId, int playListId) {
+    return 'song/playlist/remove/$songId/$playListId';
+  }
+
   static String fetchPlayListSongById(int playListId) {
     return 'song/playlist/$playListId';
   }

@@ -23,7 +23,7 @@ class AuthenticationScreen extends StatefulWidget {
 
 class _AuthenticationScreenState extends State<AuthenticationScreen> {
   late AuthBloc _bloc;
-  final ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
+  ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
   late Widget loadingChild;
 
   final ValueNotifier<bool> backArrow = ValueNotifier<bool>(true);
@@ -58,16 +58,17 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
             builder: (context, state) {
               return CustomAppBar(
                 title: '',
-                leading: false,
+                leading: true,
                 leadingWidth: 35,
                 leadingWidget: Row(
                   children: [
                     20.wGap,
                     CustomSvgIcons(
                       onTap: () {
+                        otpTimeRemaining = ValueNotifier<int>(30);
                         if (state is AuthLogInState) {
                           context.pop();
-                          context.pop();
+                          // context.pop();
                         } else {
                           _triggerNewEvent(InitiateAuthEvent());
                         }

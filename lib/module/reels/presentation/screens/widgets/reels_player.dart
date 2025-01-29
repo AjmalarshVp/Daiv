@@ -217,7 +217,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     valueListenable: isFollow,
                                                     builder: (context, val, _) {
                                                       return GestureDetector(
-                                                        onTap: _follow,
+                                                        onTap: () =>
+                                                            _follow(true),
                                                         child: Text(
                                                           val
                                                               ? 'Unfollow'
@@ -473,6 +474,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
 
                                     isFollow.value = state.res;
                                     if (state.res) {
+                                      if (state.isPopUp) {
+                                        context.pop();
+                                      }
+
                                       showCustomBottomSheet(
                                         context: context,
                                         message:
@@ -482,13 +487,16 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                         iconColor: Colors.green,
                                       );
                                     }
+                                    if (state.isPopUp && !state.res) {
+                                      context.pop();
+                                    }
                                   }
                                 },
                                 child: ValueListenableBuilder(
                                     valueListenable: isFollow,
                                     builder: (context, val, _) {
                                       return GestureDetector(
-                                        onTap: _follow,
+                                        onTap: () => _follow(false),
                                         child: Container(
                                           height: 30.h,
                                           width: 90.w,
@@ -589,7 +597,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
     );
   }
 
-  _follow() {
+  _follow(bool isPop) {
+    print(".........isPop");
+    print(".........isPop");
+    print("....$isPop.....isPop");
     if (isFollow.value) {
       showModalBottomSheet(
           context: context,
@@ -630,8 +641,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                           label: 'Unfollow',
                           onPressed: () {
                             context.pop();
+                            // context.pop();
                             _bloc.add(FollowUnFollow(
-                                id: widget.reelContent.reels.createdBy));
+                                id: widget.reelContent.reels.createdBy,
+                                isPopUp: isPop));
                           },
                         ),
                       ),
@@ -656,7 +669,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
             );
           });
     } else {
-      _bloc.add(FollowUnFollow(id: widget.reelContent.reels.createdBy));
+      _bloc.add(FollowUnFollow(
+          id: widget.reelContent.reels.createdBy, isPopUp: isPop));
     }
   }
 }

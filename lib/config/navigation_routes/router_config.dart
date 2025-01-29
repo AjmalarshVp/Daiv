@@ -222,19 +222,13 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.homeScreen,
-      builder: (context, state) => HomeScreen(
-        needBack: state.extra as bool? ?? false,
-      ),
+      builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
       path: Routes.mainTab,
       builder: (context, state) => MainTab(
         index: state.extra as int? ?? 0,
       ),
-    ),
-    GoRoute(
-      path: Routes.reelsLandingPage,
-      builder: (context, state) => const ReelsLandingPage(),
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -255,9 +249,7 @@ final router = GoRouter(
             astroRepository: AstroRepositoryImpl(
                 NetworkService()), // Pass the required argument
           ),
-          child: AstroLandingScreen(
-            needBack: state.extra as bool? ?? false,
-          ),
+          child: const AstroLandingScreen(),
         );
       },
     ),
@@ -439,7 +431,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.notificationAllPage,
-      builder: (context, state) => const NotificationAll(),
+      builder: (context, state) => NotificationAll(),
     ),
     GoRoute(
       path: Routes.musicLandingPage,
@@ -529,7 +521,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.followReport,
-      builder: (context, state) => FollowReport(type: state.extra as String),
+      builder: (context, state) => const FollowReport(type: 'Followers'),
     ),
     GoRoute(
       path: Routes.addAddressScreen,

@@ -83,49 +83,135 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
             builder: (context, state) {
               return CustomScaffold(
                 appBar: CustomAppBar(
-                  backGroundColor: Colors.white,
+                  title: '',
                   leadingWidth: 190.w,
                   leadingWidget: GestureDetector(
                     onTap: () {
-                      context.push(Routes.profileLandingPage).then((v) {
-                        _profileBloc.add(FetchUserProfileEvent());
-                      });
+                      context.push(Routes.profileLandingPage);
                     },
                     child: Row(
                       children: [
+                        BlocBuilder<ProfileBloc, ProfileState>(
+                          builder: (context, state) {
+                            if (state is UserProfileFetchedState) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  10.wGap,
+                                  if (state.userProfile.profilePicturePath != null)
+                                    CircleAvatar(
+                                      radius: 23,
+                                      backgroundImage: NetworkImage(
+                                          state.userProfile.profilePicturePath),
+                                    )
+                                  else
+                                    const CircleAvatar(
+                                      radius: 23,
+                                      backgroundImage:
+                                      AssetImage(AssetsPath.daivLogo),
+                                    ),
+                                ],
+                              );
+                            }
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                10.wGap,
+                                const CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage: AssetImage(AssetsPath.daivLogo),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                         10.wGap,
-                        if (UserDetails.instance?.image?.isNotEmpty ?? false)
-                          CircleAvatar(
-                            radius: 23,
-                            backgroundImage:
-                                NetworkImage(UserDetails.instance?.image ?? ''),
-                          )
-                        else
-                          const CircleAvatar(
-                            radius: 23,
-                            backgroundImage: AssetImage(AssetsPath.daivLogo),
-                          ),
-                        10.wGap,
-                        SizedBox(
-                          width: 120.w,
-                          child: Text(
-                            "Hi, ${(UserDetails.instance?.name ?? '')}",
-                            style: Theme.of(context)
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium16!
-                                .copyWith(
-                                    color: Colors.black,
-                                    overflow: TextOverflow.ellipsis),
-                          ),
+                        BlocBuilder<ProfileBloc, ProfileState>(
+                          builder: (context, state) {
+                            if (state is UserProfileFetchedState) {
+                              return Text(
+                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                  color: Colors.black,
+                                ),
+                              );
+                            }
+                            return Text(
+                              "Hi, ",
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.medium16!
+                                  .copyWith(
+                                color: Colors.black,
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),
                   ),
-                  title: '',
                   notificationIcon: true,
                   searchIcon: true,
-                  cartIcon: true,
+                  cartIcon: false,
+                  // action: [
+                  //   GestureDetector(
+                  //       onTap: () {
+                  //         context.push(Routes.globalSearchScreen);
+                  //       },
+                  //       child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
+                  //   15.wGap,
+                  //   CustomSvgIcons(icon: SvgIcons.notificationIcon),
+                  //   15.wGap,
+                  // ],
                 ),
+
+                // CustomAppBar(
+                //   backGroundColor: Colors.white,
+                //   leadingWidth: 190.w,
+                //   leadingWidget: GestureDetector(
+                //     onTap: () {
+                //       context.push(Routes.profileLandingPage).then((v) {
+                //         _profileBloc.add(FetchUserProfileEvent());
+                //       });
+                //     },
+                //     child: Row(
+                //       children: [
+                //         10.wGap,
+                //         if (UserDetails.instance?.image?.isNotEmpty ?? false)
+                //           CircleAvatar(
+                //             radius: 23,
+                //             backgroundImage:
+                //                 NetworkImage(UserDetails.instance?.image ?? ''),
+                //           )
+                //         else
+                //           const CircleAvatar(
+                //             radius: 23,
+                //             backgroundImage: AssetImage(AssetsPath.daivLogo),
+                //           ),
+                //         10.wGap,
+                //         SizedBox(
+                //           width: 120.w,
+                //           child: Text(
+                //             "Hi, ${(UserDetails.instance?.name ?? '')}",
+                //             style: Theme.of(context)
+                //                 .extension<TextStyleThemeExtension>()
+                //                 ?.medium16!
+                //                 .copyWith(
+                //                     color: Colors.black,
+                //                     overflow: TextOverflow.ellipsis),
+                //           ),
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                //   title: '',
+                //   notificationIcon: true,
+                //   searchIcon: true,
+                //   cartIcon: true,
+                // ),
                 body: SafeArea(
                   child: Stack(
                     children: [

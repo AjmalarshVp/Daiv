@@ -422,21 +422,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                 is PhOtpSentErrorState) {
                                               Navigator.of(context,
                                                       rootNavigator: true)
-                                                  .pop();
-                                              // _showOtpDialog(
-                                              //     context,
-                                              //     _phoneController.text,
-                                              //     countryCode
-                                              //         .value,true); // Show OTP dialog for user input
-                                              // Display error message
+                                                  .pop(); // Close the loading dialog
+
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
                                                 SnackBar(
                                                     content:
                                                         Text(state.message)),
                                               );
-                                              print(
-                                                  "Error while sending OTP: ${state.message}");
                                             }
                                           },
                                           child: GestureDetector(
