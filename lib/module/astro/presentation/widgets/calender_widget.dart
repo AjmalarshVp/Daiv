@@ -69,7 +69,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
 
                 return Container(
-                  height: size.height * 0.45,
+                  height: size.height * 0.47,
                   width: double.maxFinite,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -175,9 +175,8 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                           return null;
                         },
                       ),
-                    ),
-                                    ),
-                  );
+                    ),);
+
               },
             ),
           ),
@@ -449,7 +448,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   }
 
                   return SizedBox(
-                    height: upcomingEvents.length * 110,
+                    height: upcomingEvents.isEmpty ?80 : upcomingEvents.length * 110,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
