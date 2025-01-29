@@ -35,6 +35,7 @@ class _SongPlayerState extends State<SongPlayer>
   @override
   void initState() {
     super.initState();
+
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
@@ -83,6 +84,7 @@ class _SongPlayerState extends State<SongPlayer>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.of(context).size;
+
     return CustomScaffold(
       appBar: CustomAppBar(
         title: "Now Playing",
@@ -182,8 +184,8 @@ class _SongPlayerState extends State<SongPlayer>
                                     touchableHeight: 40.h,
                                     touchableWidth: 30.w,
                                     icon: SvgIcons.menuThreeDot,
-                                    onTap: () {
-                                      FavouritesHamburger()
+                                    onTap: () async {
+                                      bool? value = await FavouritesHamburger()
                                           .show(
                                               context,
                                               widget
@@ -191,13 +193,11 @@ class _SongPlayerState extends State<SongPlayer>
                                               widget.songs.songs[index.value]
                                                   .favourite,
                                               widget.songs.songs[index.value]
-                                                  .songName)
-                                          .then((value) {
-                                        if (value != null) {
-                                          widget.songs.songs[index.value]
-                                              .favourite = value;
-                                        }
-                                      });
+                                                  .songName);
+                                      if (value != null) {
+                                        widget.songs.songs[index.value]
+                                            .favourite = value;
+                                      }
                                     },
                                   ),
                                 ],

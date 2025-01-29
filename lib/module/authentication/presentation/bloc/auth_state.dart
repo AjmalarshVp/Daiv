@@ -24,6 +24,11 @@ class TryAgainState extends AuthState {
   TryAgainState({required this.errorMessage});
 }
 
+class GetOtpErrorState extends AuthState {
+  final String errorMessage;
+  GetOtpErrorState({required this.errorMessage});
+}
+
 class VerificationSuccessState extends AuthState {
   final bool isOldUser;
   final int phoneNumber;
