@@ -521,7 +521,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.followReport,
-      builder: (context, state) => const FollowReport(type: 'Followers'),
+      builder: (context, state) => FollowReport(type: state.extra as String),
     ),
     GoRoute(
       path: Routes.addAddressScreen,

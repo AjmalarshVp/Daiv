@@ -9,6 +9,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/widge
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -70,7 +71,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         onPressedThreeDot: (index) => _showCustomBottomSheet(
                             context, context, index.favourite, index.videoId,
                             isRecentlyPlayed: true),
-                        onPop: () => _bloc.add(GetAllRecentVideo()),
+                        onPop: () {
+                          _bloc.add(GetAllCategory());
+                          _bloc.add(GetAllTrendingVideo());
+                          _bloc.add(GetAllRecentVideo());
+                        },
                       );
                     } else {
                       return const SizedBox.shrink();
@@ -94,7 +99,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         onPressedThreeDot: (index) => _showCustomBottomSheet(
                             context, context, index.favourite, index.id,
                             isTrending: true),
-                        onPop: () => _bloc.add(GetAllRecentVideo()),
+                        onPop: () {
+                          _bloc.add(GetAllCategory());
+                          _bloc.add(GetAllTrendingVideo());
+                          _bloc.add(GetAllRecentVideo());
+                        },
                       );
                     } else {
                       return const SizedBox.shrink();
@@ -116,7 +125,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                             showMore: true,
                             categoryName: state.categoryModel[index].name,
                             id: state.categoryModel[index].id,
-                            onPop: () => _bloc.add(GetAllRecentVideo()),
+                            onPop: () {
+                              _bloc.add(GetAllCategory());
+                              _bloc.add(GetAllTrendingVideo());
+                              _bloc.add(GetAllRecentVideo());
+                            },
                             onPressedThreeDot: (index, blocCtx, categoryId) =>
                                 _showCustomBottomSheet(
                                     context, blocCtx, index.favourite, index.id,
@@ -162,6 +175,14 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
           child: BlocListener<VideoBloc, VideoState>(
             listener: (context, state) {
               if (state is FavState) {
+                if (state.result) {
+                  CustomSnackBar(context: context, message: 'Added to favorite')
+                      .showSuccess();
+                } else {
+                  CustomSnackBar(
+                          context: context, message: 'Removed from favorite')
+                      .showSuccess();
+                }
                 if (isAll) {
                   BlocProvider.of<VideoBloc>(blocCtx)
                       .add(GetCategoryVideo(id: categoryId.toString()));

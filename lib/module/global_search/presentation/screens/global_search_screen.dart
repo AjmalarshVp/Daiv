@@ -99,7 +99,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 hintText: 'Search',
-                contentPadding: const EdgeInsets.only(top: 15),
+                // contentPadding: const EdgeInsets.only(top: 15),
                 hintStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .regular12!
