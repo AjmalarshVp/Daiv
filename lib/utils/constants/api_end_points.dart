@@ -50,6 +50,10 @@ class ApiEndPoints {
     return 'song/playlist/add/$songId/$playListId';
   }
 
+  static String removeSongFromPlayList(int songId, int playListId) {
+    return 'song/playlist/remove/$songId/$playListId';
+  }
+
   static String fetchPlayListSongById(int playListId) {
     return 'song/playlist/$playListId';
   }
@@ -153,4 +157,5 @@ class ApiEndPoints {
   static const toggleFollow = 'follower/toggle';
   static const getFollowers = 'follower/followers';
   static const getFollowing = 'follower/by-following-id';
+  static const interactWithReel = 'reels/interact';
 }

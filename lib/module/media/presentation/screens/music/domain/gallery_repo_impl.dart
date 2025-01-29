@@ -129,6 +129,17 @@ class MusicRepositoryImpl extends MusicRepository {
   }
 
   @override
+  Future<bool> removeSongFromPlayList(int songId, int playListId) async {
+    NetworkResponseModel response = await networkService.delete(
+        endpoint: ApiEndPoints.removeSongFromPlayList(songId, playListId));
+    if (response.error) {
+      return false;
+    }
+
+    return true;
+  }
+
+  @override
   Future<List<SongResponseList>> getPlayListById(int playListId) async {
     NetworkResponseModel response = await networkService.get(
         endpoint: ApiEndPoints.fetchPlayListSongById(playListId));
@@ -141,6 +152,7 @@ class MusicRepositoryImpl extends MusicRepository {
     return songs;
   }
 
+  @override
   Future<bool> likeMusic(int songId) async {
     try {
       final response = await networkService.post(

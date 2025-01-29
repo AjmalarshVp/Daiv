@@ -18,12 +18,18 @@ class MusicList extends StatefulWidget {
   final String categoryName;
   final List<dynamic> musicData;
   final bool showArtistName;
+  final bool addToPlaylist;
+  final int? playListId;
+  final MusicBloc? musicBloc;
 
   const MusicList({
     super.key,
     required this.categoryName,
     required this.musicData,
+    this.musicBloc,
     this.showArtistName = true,
+    this.addToPlaylist = true,
+    this.playListId,
   });
 
   @override
@@ -37,8 +43,8 @@ class _MusicListState extends State<MusicList> {
 
   @override
   void initState() {
-    musicBloc = MusicBloc(repository: MusicRepositoryImpl());
-
+    musicBloc =
+        widget.musicBloc ?? MusicBloc(repository: MusicRepositoryImpl());
     super.initState();
   }
 
@@ -117,34 +123,39 @@ class _MusicListState extends State<MusicList> {
                     child: GestureDetector(
                       onTap: () {
                         showOptions(
-                          musicListCtx: context,
-                          showAddToQueue: true,
-                          isFav: isFav,
-                          onAddToQueueTap: () {},
-                          onAddToFavouritesTap: () {
-                            musicBloc.add(LikeUnlikeMusic(songId: music.id));
-                          },
-                          onShareTap: () async {
-                            if (!_isSharing) {
-                              setState(() {
-                                _isSharing = true;
-                              });
-                              await Share.share(
-                                  appLocalizations.songShareTemplates);
-                              setState(() {
-                                _isSharing = false;
-                              });
-                            }
-                          },
-                          onAddToPlayListTap: () {
-                            context.push(
-                              Routes.createPlayList,
-                              extra: PlayListArgs(
-                                songId: music.id ?? 0,
-                              ),
-                            );
-                          },
-                        );
+                            musicListCtx: context,
+                            showAddToQueue: true,
+                            isFav: isFav,
+                            onAddToQueueTap: () {},
+                            onAddToFavouritesTap: () {
+                              musicBloc.add(LikeUnlikeMusic(songId: music.id));
+                            },
+                            onShareTap: () async {
+                              if (!_isSharing) {
+                                setState(() {
+                                  _isSharing = true;
+                                });
+                                await Share.share(
+                                    appLocalizations.songShareTemplates);
+                                setState(() {
+                                  _isSharing = false;
+                                });
+                              }
+                            },
+                            onAddToPlayListTap: () {
+                              context.push(
+                                Routes.createPlayList,
+                                extra: PlayListArgs(
+                                  songId: music.id ?? 0,
+                                ),
+                              );
+                            },
+                            onRemoveFromPlayListTap: () {
+                              musicBloc.add(RemoveSongFromPlayList(
+                                  playListId: widget.playListId!,
+                                  songId: music.id));
+                            },
+                            addToPlaylist: widget.addToPlaylist);
                       },
                       child: SizedBox(
                         height: 60,

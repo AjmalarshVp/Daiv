@@ -514,68 +514,71 @@ class _EditReelScreenState extends State<EditReelScreen> {
       isScrollControlled: true,
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 30,
           left: 10,
           right: 10,
           top: 10,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('New Reel', style: style.bold14),
-                  GestureDetector(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: const Icon(Icons.close)),
-                ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('New Reel', style: style.bold14),
+                    GestureDetector(
+                        onTap: () {
+                          context.pop();
+                        },
+                        child: const Icon(Icons.close)),
+                  ],
+                ),
               ),
-            ),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 55, vertical: 10),
-              width: double.maxFinite,
-              height: size.height * 0.5,
-              child: buildReelEditWidget(style),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Form(
-                      key: _formKey,
-                      child: CustomTextFormField(
-                        textEditingController: captionController,
-                        hintText: 'Write a Caption',
-                        validator: (value) =>
-                            (value ?? '').isEmpty ? "Write a caption" : null,
+              Container(
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 55, vertical: 10),
+                width: double.maxFinite,
+                height: size.height * 0.5,
+                child: buildReelEditWidget(style),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Form(
+                        key: _formKey,
+                        child: CustomTextFormField(
+                          textEditingController: captionController,
+                          hintText: 'Write a Caption',
+                          validator: (value) =>
+                              (value ?? '').isEmpty ? "Write a caption" : null,
+                        ),
                       ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
-            ),
-            7.hGap,
-            CommonElevatedButton(
-              label: 'Upload',
-              shadow: true,
-              onPressed: () {
-                if (_formKey.currentState!.validate()) {
-                  _bloc.add(AddReel(
-                      description: captionController.text,
-                      reelsVideo: widget.args.recordedFile,
-                      duration: widget.args.videoPlayerController.value.duration
-                          .inSeconds));
-                }
-              },
-            ),
-            7.hGap,
-          ],
+              7.hGap,
+              CommonElevatedButton(
+                label: 'Upload',
+                shadow: true,
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    _bloc.add(AddReel(
+                        description: captionController.text,
+                        reelsVideo: widget.args.recordedFile,
+                        duration: widget.args.videoPlayerController.value
+                            .duration.inSeconds));
+                  }
+                },
+              ),
+              7.hGap,
+            ],
+          ),
         ),
       ),
     );

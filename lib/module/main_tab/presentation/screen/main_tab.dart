@@ -8,6 +8,9 @@ import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
@@ -52,7 +55,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     _motionTabBarController = MotionTabBarController(
       initialIndex: widget.index,
-      length: 6,
+      length: 5,
       vsync: this,
     );
 
@@ -75,14 +78,20 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         initialSelectedTab: "Home",
         useSafeArea: true,
-        labels: const ["Home", "Astro", "Clips", "Media", "Seva", "Store"],
+        labels: const [
+          "Home",
+          "Astro",
+          "Clips",
+          "Media",
+          "Seva",
+        ],
         icons: [
           SvgIcons.homeIcon,
           SvgIcons.astroIcon,
           SvgIcons.shanIocn,
           SvgIcons.samajIocn,
           SvgIcons.sevaIcon,
-          SvgIcons.storeIcon,
+          // SvgIcons.storeIcon,
         ],
         badges: const [],
         tabSize: 60,
@@ -104,8 +113,14 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           });
         },
       ),
-      body: BlocProvider(
-        create: (context) => _bloc,
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider<MainTabBloc>(create: (BuildContext context) => _bloc),
+          BlocProvider<ProfileBloc>(
+              create: (BuildContext context) => ProfileBloc(
+                    profileRepository: ProfileRepository(),
+                  )..add(FetchUserProfileEvent())),
+        ],
         child: BlocListener<MainTabBloc, MainBlocState>(
           listener: (context, state) {
             if (state is RouteByDeepLinkState) {
@@ -129,7 +144,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               ReelsLandingPage(),
               MediaLandingPage(),
               SevaLandingScreen(),
-              StoreLandingScreen(),
+              // StoreLandingScreen(),
             ],
           ),
         ),

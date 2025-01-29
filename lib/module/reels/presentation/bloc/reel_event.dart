@@ -32,6 +32,19 @@ class DeleteReel extends ReelEvent {
 
 class FollowUnFollow extends ReelEvent {
   final int id;
+  final bool isPopUp;
 
-  FollowUnFollow({required this.id});
+  FollowUnFollow({required this.id, required this.isPopUp});
+}
+
+final class InteractWithReelEvent extends ReelEvent {
+  final int reelId;
+  final bool isLiked;
+  final bool isShared;
+
+  InteractWithReelEvent({
+    required this.reelId,
+    this.isLiked = false,
+    this.isShared = false,
+  });
 }

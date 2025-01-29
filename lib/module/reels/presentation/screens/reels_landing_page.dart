@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/widgets/reels_player.dart';
@@ -22,6 +23,8 @@ class ReelsLandingPage extends StatefulWidget {
 class _ReelsLandingPageState extends State<ReelsLandingPage> {
   final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())..add(GetReels());
   late VideoPlayerController playerController;
+  bool isLoading = false;
+  ReelsModel? response;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +54,8 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 context.push(
                   Routes.addReelScreen,
                   extra: AddReelScreenArgs(reelBlocCtx: context),
-                );              },
+                );
+              },
               child: const Icon(
                 Icons.camera_alt_outlined,
                 color: Colors.white,
@@ -63,25 +67,44 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
       ),
       body: BlocProvider(
         create: (_) => reelBloc,
-        child: BlocBuilder<ReelBloc, ReelState>(builder: (context, state) {
-          if (state is Reels) {
-            return PageView.builder(
-              itemCount: 5,
-              scrollDirection: Axis.vertical,
-              itemBuilder: (ctx, idx) => ReelsPlayer(
-                reelContent: state.data.content[idx],
-                player: (VideoPlayerController controller) {
-                  playerController = controller;
-                },
-                onLike: (int id) {},
-              ),
-            );
-          } else {
-            return Container(
-              color: Colors.black,
-            );
-          }
-        }),
+        child: BlocConsumer<ReelBloc, ReelState>(
+          listener: (context, state) {
+            if (state is ReelsLoadingState) {
+              isLoading = true;
+            }
+            if (state is Reels) {
+              response = state.data;
+              isLoading = false;
+            }
+          },
+          builder: (context, state) {
+            if (!isLoading && response != null) {
+              return PageView.builder(
+                itemCount: 5,
+                scrollDirection: Axis.vertical,
+                itemBuilder: (ctx, idx) => ReelsPlayer(
+                  reelContent: response!.content[idx],
+                  player: (VideoPlayerController controller) {
+                    playerController = controller;
+                  },
+                  onLike: (int id) {
+                    context.read<ReelBloc>().add(
+                          InteractWithReelEvent(
+                            reelId: id,
+                            isLiked: response!
+                                .content[idx].userReelInteraction.liked,
+                          ),
+                        );
+                  },
+                ),
+              );
+            } else {
+              return Container(
+                color: Colors.black,
+              );
+            }
+          },
+        ),
       ),
     );
   }

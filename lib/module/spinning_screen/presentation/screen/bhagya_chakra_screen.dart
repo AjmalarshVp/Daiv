@@ -214,14 +214,14 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           // Start and stop the wheel
                           child: Image.asset(
                             'assets/images/wit_ce.png',
-                            height: 400,
+                            height: 390.w,
                           ),
                         ),
 
                         ...[
                           Positioned(
-                            top: 65.h,
-                            left: 137.w,
+                            top: 70.h,
+                            left: 130.w,
                             child: SizedBox(
                               width: 90.w,
                               height: 50.h,
@@ -230,14 +230,14 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
                             ),
                           ),
                           Positioned(
-                            top: 135.h,
+                            top: 137.h,
                             right: 25.w,
                             child: Transform.rotate(
                               angle: 45,
@@ -249,7 +249,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -269,7 +269,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -286,7 +286,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
@@ -305,7 +305,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -325,7 +325,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),

@@ -34,9 +34,20 @@ class Error extends ReelState {
 
 class FollowState extends ReelState {
   final bool res;
+  final bool isPopUp;
 
-  FollowState({required this.res});
+  FollowState({required this.res, required this.isPopUp});
 
   @override
   List<Object> get props => [Random().nextDouble()];
+}
+
+final class ReelInteractionState extends ReelState {
+  final bool isSuccess;
+
+  ReelInteractionState(this.isSuccess);
+}
+
+final class ReelsLoadingState extends ReelState{
+
 }
