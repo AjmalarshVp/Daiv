@@ -131,6 +131,9 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    print(size.width);
+    print("size.width");
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
@@ -214,24 +217,28 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           // Start and stop the wheel
                           child: Image.asset(
                             'assets/images/wit_ce.png',
-                            height: 400,
+                            height: 390.w,
+
                           ),
                         ),
 
                         ...[
                           Positioned(
                             top: 65.h,
-                            left: 137.w,
+                            left: 130.w,
                             child: SizedBox(
                               width: 90.w,
                               height: 50.h,
-                              child: TextWidget(
-                                textContent: petalTexts[0],
-                                maxLines: 3,
-                                tAlign: TextAlign.center,
-                                overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
-                                  color: Colors.black,
+                              child: Center(
+                                child: TextWidget(
+                                  textContent: petalTexts[0],
+                                  maxLines: 3,
+                                  tAlign: TextAlign.center,
+                                  overFlow: TextOverflow.ellipsis,
+                                  tStyle: style.regular13!.copyWith(
+                                    color: Colors.black,
+
+                                  ),
                                 ),
                               ),
                             ),
@@ -249,7 +256,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -269,7 +276,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -286,7 +293,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
@@ -305,7 +312,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -325,7 +332,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),

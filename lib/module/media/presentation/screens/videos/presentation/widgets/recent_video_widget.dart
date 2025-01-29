@@ -63,7 +63,7 @@ class RecentVideoWidget extends StatelessWidget {
                           extra: VideoArguments(
                             url: data[index].s3VideoPath,
                             title: data[index].title,
-                            isFav: false,
+                            isFav: data[index].favourite,
                             id: data[index].videoId,
                             desc: data[index].title,
                           ),

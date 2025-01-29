@@ -42,6 +42,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       } catch (e) {
         print('Error while sending OTP: $e');
 
+
         emit(PhOtpSentErrorState(message: e.toString()));
       }
     } else if (event is VerifyPhoneEvent) {
