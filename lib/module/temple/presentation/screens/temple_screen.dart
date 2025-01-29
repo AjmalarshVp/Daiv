@@ -461,9 +461,11 @@ class _TempleScreenState extends State<TempleScreen>
                       border: InputBorder.none,
                       focusedErrorBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
+                      contentPadding: EdgeInsets.only(top: 8),
                       enabledBorder: InputBorder.none,
                       errorBorder: InputBorder.none,
                       hintText: 'Search',
+                      isDense: true,
                       hintStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .regular12!

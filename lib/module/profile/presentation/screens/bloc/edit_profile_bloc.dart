@@ -40,10 +40,22 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         print(otpSent);
         emit(PhOtpSentSuccessState(otpSent: otpSent));
       } catch (e) {
-        print('Error while sending OTP: $e');
+        // print('Error while sending OTP: $e');
+        //
+        // emit(PhOtpSentErrorState(message: e.toString()));
+        String exceptionMessage = e.toString();
 
+        RegExp regex = RegExp(r'message:\s(.*?),\serrorCode');
+        Match? match = regex.firstMatch(exceptionMessage);
 
-        emit(PhOtpSentErrorState(message: e.toString()));
+        if (match != null) {
+          String extractedMessage = match.group(1)!;
+          print(extractedMessage);
+          emit(PhOtpSentErrorState(message: extractedMessage));
+        } else {
+          print("Message not found");
+          emit(PhOtpSentErrorState(message: exceptionMessage));
+        }
       }
     } else if (event is VerifyPhoneEvent) {
       emit(PhoneVerificationLoadingState());

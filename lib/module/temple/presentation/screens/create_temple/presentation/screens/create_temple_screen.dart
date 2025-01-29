@@ -181,6 +181,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                           ),
                       textAlignVertical: TextAlignVertical.top,
                       decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(top: 8),
+                        isDense: true,
                         border: InputBorder.none,
                         focusedErrorBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -195,7 +197,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                             ),
                         prefixIcon: CustomSvgIcons(
                           icon: SvgIcons.searchIcon,
-                          height: 15.h,
+                          height: 20.h,
                         ),
                       ),
                     ),

@@ -78,7 +78,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
         }
       }
     });
-
+    isLiked = widget.reelContent.userReelInteraction.liked;
+    currLikeCount = widget.reelContent.reels.likeCount;
     _bloc = ReelBloc(reelApi: ReelApiImpl());
   }
 
@@ -90,6 +91,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
     isInitialised.dispose();
     super.dispose();
   }
+
+  int currLikeCount = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +132,17 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                           onTap: () {
                             setState(() {
                               isLiked = !isLiked;
+                              if (isLiked) {
+                                int actualCount =
+                                    widget.reelContent.reels.likeCount;
+                                currLikeCount = ++actualCount;
+                              } else {
+                                int actualCount =
+                                    widget.reelContent.reels.likeCount;
+                                currLikeCount = --actualCount;
+                              }
                             });
+                            print('like');
                             widget.onLike.call(widget.reelContent.reels.id);
                           },
                           child: Column(

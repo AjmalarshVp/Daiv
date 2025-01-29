@@ -157,4 +157,5 @@ class ApiEndPoints {
   static const toggleFollow = 'follower/toggle';
   static const getFollowers = 'follower/followers';
   static const getFollowing = 'follower/by-following-id';
+  static const interactWithReel = 'reels/interact';
 }

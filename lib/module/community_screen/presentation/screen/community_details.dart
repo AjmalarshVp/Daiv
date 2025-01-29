@@ -282,7 +282,7 @@ class _CommunityCardState extends State<CommunityCard> {
                           child: Padding(
                             padding: const EdgeInsets.all(8),
                             child: Text(
-                              "Uploaded on ${widget.post.updatedAt?.day}/${widget.post.updatedAt?.month}/${widget.post.updatedAt?.year}",
+                              "Uploaded on ${DateFormat('dd/MM/yyyy').format(widget.post.updatedAt ?? DateTime.now())}",
                               style: style.regular14lightGrey,
                             ),
                           ),
@@ -359,18 +359,21 @@ class _CommunityCardState extends State<CommunityCard> {
                             width: 320.w,
                             child: Row(
                               children: [
-                                Text(
-                                  '${widget.post.eventName}',
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
+                                SizedBox(
+                                  width: 150.w,
+                                  child: Text(
+                                    '${widget.post.eventName}',
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black87,
+                                    ),
                                   ),
                                 ),
                                 // 100.wGap,
                                 const Spacer(),
                                 Text(
-                                  'Event date:${DateFormat('yyyy/MM/dd').format(widget.post.eventDate ?? DateTime.now())}',
+                                  'Event date:${DateFormat('dd/MM/yyyy').format(widget.post.eventDate ?? DateTime.now())}',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,

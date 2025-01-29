@@ -298,13 +298,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         CrossAxisAlignment.center,
                                     children: [
                                       SizedBox(
-                                        width: size.width * 0.30,
+                                        width: size.width * 0.35,
                                         child: CountryCodePicker(
-                                          padding: EdgeInsets.only(right: 0.w),
+                                          padding: EdgeInsets.zero,
                                           textStyle: theme
                                               .extension<
                                                   TextStyleThemeExtension>()!
-                                              .bold16,
+                                              .bold14,
                                           onChanged: (code) {
                                             countryCode.value =
                                                 code.dialCode ?? '';
@@ -338,6 +338,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             MediaQuery.of(context).size.height *
                                                 0.4,
                                           ),
+                                          margin: EdgeInsets.only(right: 10),
                                         ),
                                       ),
                                       // Vertical Divider
@@ -348,7 +349,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       ),
                                       // Mobile Number TextField
                                       SizedBox(
-                                        width: 170.w,
+                                        width: 155.w,
                                         child: TextField(
                                           onChanged: (number) {
                                             // Validate phone number

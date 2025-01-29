@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:camera/camera.dart';
@@ -22,6 +23,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     on<GetReels>(_getReels);
     on<DeleteReel>(_deleteReels);
     on<FollowUnFollow>(_followUnFollow);
+    on<InteractWithReelEvent>(_interactWithReelEvent);
   }
 
   _addReel(AddReel addReel, Emitter<ReelState> emit) async {
@@ -68,9 +70,9 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
   }
 
   _getReels(GetReels reels, Emitter<ReelState> emit) async {
+    emit(ReelsLoadingState());
     try {
       ReelsModel data = await reelApi.getReels();
-
       emit(Reels(data: data));
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
@@ -88,5 +90,21 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
   _followUnFollow(FollowUnFollow reels, Emitter<ReelState> emit) async {
     bool data = await reelApi.follow(reels.id);
     emit(FollowState(res: data, isPopUp: reels.isPopUp));
+  }
+
+  void _interactWithReelEvent(
+    InteractWithReelEvent event,
+    Emitter<ReelState> emit,
+  ) async {
+    try {
+      final res = await reelApi.interactWithReel(
+        reelsId: event.reelId,
+        isLiked: event.isLiked,
+        isShared: event.isShared,
+      );
+      emit(ReelInteractionState(res));
+    } catch (e) {
+      emit(ReelInteractionState(false));
+    }
   }
 }
