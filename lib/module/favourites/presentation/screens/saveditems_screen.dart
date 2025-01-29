@@ -101,35 +101,35 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
               create: (context) => _bloc,
               child: Column(
                 children: [
-                  ValueListenableBuilder(
-                    valueListenable: isFavoriteSelected,
-                    builder: (context, val, _) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildButton(
-                            label: "Favorites",
-                            isSelected: val,
-                            onTap: () {
-                              isFavoriteSelected.value = true;
-                              _bloc.add(GetFavVideos());
-                              _bloc.add(GetFavMusics());
-                              _bloc.add(GetFavBooks());
-                              _bloc.add(GetFavTemples());
-                            },
-                          ),
-                          const SizedBox(width: 16),
-                          _buildButton(
-                            label: "Wishlist",
-                            isSelected: !val,
-                            onTap: () {
-                              isFavoriteSelected.value = false;
-                            },
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                  // ValueListenableBuilder(
+                  //   valueListenable: isFavoriteSelected,
+                  //   builder: (context, val, _) {
+                  //     return Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         _buildButton(
+                  //           label: "Favorites",
+                  //           isSelected: val,
+                  //           onTap: () {
+                  //             isFavoriteSelected.value = true;
+                  //             _bloc.add(GetFavVideos());
+                  //             _bloc.add(GetFavMusics());
+                  //             _bloc.add(GetFavBooks());
+                  //             _bloc.add(GetFavTemples());
+                  //           },
+                  //         ),
+                  //         const SizedBox(width: 16),
+                  //         _buildButton(
+                  //           label: "Wishlist",
+                  //           isSelected: !val,
+                  //           onTap: () {
+                  //             isFavoriteSelected.value = false;
+                  //           },
+                  //         ),
+                  //       ],
+                  //     );
+                  //   },
+                  // ),
                   ValueListenableBuilder(
                     valueListenable: isFavoriteSelected,
                     builder: (context, val, _) {
