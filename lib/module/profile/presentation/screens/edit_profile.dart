@@ -84,7 +84,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() {
         _cropImage(pickedFile.path);
       });
-      print("Image picked: ${pickedFile.path}");
     }
   }
 
@@ -394,8 +393,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             }
                                             if (state
                                                 is PhOtpSentLoadingState) {
-                                              // Show loading indicator while OTP is being sent
-                                              print("Sending OTP...");
                                               showDialog(
                                                 context: context,
                                                 barrierDismissible: false,
