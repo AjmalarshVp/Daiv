@@ -1,7 +1,8 @@
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -222,29 +223,36 @@ class _MyOrdersState extends State<MyOrders> {
                   ),
                 ),
                 10.hGap,
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(30),
-                          topRight: Radius.circular(30),
-                        ),
-                      ),
-                      child: Column(
-                        children: _getFilteredOrders().map((order) {
-                          return Column(
-                            children: [
-                              MyOrderCard(data: order),
-                              SizedBox(height: 5),
-                            ],
-                          );
-                        }).toList(),
-                      ),
-                    ),
+                SizedBox(
+                  height: 600.h,
+                  child: const Center(
+                    child: Text('No Orders found'),
                   ),
                 ),
+                // const Expanded(
+                //   child: SingleChildScrollView(
+                //     scrollDirection: Axis.vertical,
+                // child: Container(
+                //   decoration: BoxDecoration(
+                //     borderRadius: BorderRadius.only(
+                //       topLeft: Radius.circular(30),
+                //       topRight: Radius.circular(30),
+                //     ),
+                //   ),
+                //   child: Column(
+                //     children: _getFilteredOrders().map((order) {
+                //       return Column(
+                //         children: [
+                //           MyOrderCard(data: order),
+                //           SizedBox(height: 5),
+                //         ],
+                //       );
+                //     }).toList(),
+                //   ),
+                // ),
+
+                //   ),
+                // ),
               ],
             ),
           ),
