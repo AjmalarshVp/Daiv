@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 
-version: 1.0.19+20
+version: 1.0.21+22
 
 environment:
   sdk: ^3.5.3
@@ -71,7 +71,6 @@ dependencies:
   firebase_core: ^3.9.0
   flutter_local_notifications: ^18.0.1
   android_id: ^0.4.0
-  #  chewie: 1.8.7
   fvp: ^0.29.0
   app_links: ^6.3.3
   permission_handler: ^11.3.1

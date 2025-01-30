@@ -58,7 +58,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
   }
 
   void _startTimer() {
-    _remainingTime = 200;
+    _remainingTime =
+        memoryGamePlayDurationMap[widget.images.currentLevel] ?? 30;
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         _remainingTime--;
@@ -276,10 +277,14 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
       _timer.cancel(); // Stop the timer
       // _showWinDialog();
       _bloc.add(PostCompleteGameEvent(
-          id: widget.images.id, duration: _remainingTime));
+          id: widget.images.id,
+          duration: _remainingTime,
+          level: widget.images.currentLevel));
+
       GameDialogBox.showWohDialog(context,
           desc: 'Congratulations Levelled Up',
-          buttonName: 'Go to levels', onTap: () {
+          buttonName: 'Go to levels',
+          coins: memoryGameCoinMap[widget.images.currentLevel] ?? 0, onTap: () {
         context.pop();
         context.pop();
         if (widget.images.currentLevel - 1 < widget.images.allLevels.length) {

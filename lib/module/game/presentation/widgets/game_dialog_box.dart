@@ -234,7 +234,7 @@ class GameDialogBox {
   }
 
   static showWohDialog(BuildContext context,
-      {String? buttonName, String? desc, VoidCallback? onTap}) {
+      {String? buttonName, String? desc, VoidCallback? onTap, int coins = 50}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
@@ -268,7 +268,7 @@ class GameDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Earned 50 Mudras !!',
+                  textContent: 'Earned $coins Coins !!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!

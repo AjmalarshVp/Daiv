@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:camera/camera.dart';
@@ -11,7 +10,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'reel_event.dart';
-
 part 'reel_state.dart';
 
 class ReelBloc extends Bloc<ReelEvent, ReelState> {
