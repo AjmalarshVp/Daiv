@@ -59,7 +59,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
           return CustomScaffold(
             appBar: CustomAppBar(
               title: '',
-              leadingWidth: 190.w,
+              leadingWidth: 200.w,
               leadingWidget: GestureDetector(
                 onTap: () {
                   context.push(Routes.profileLandingPage).then((v) {
@@ -87,14 +87,18 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               backgroundImage: AssetImage(AssetsPath.daivLogo),
                             ),
                           10.wGap,
-                          Text(
-                            "Hi, ${state.userProfile.fullName ?? ''}",
-                            style: Theme.of(context)
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium16!
-                                .copyWith(
-                                  color: Colors.black,
-                                ),
+                          SizedBox(
+                            width: 150,
+                            child: Text(
+                              "Hi, ${state.userProfile.fullName ?? ''}",
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.medium16!
+                                  .copyWith(
+                                    color: Colors.black,
+                                  ),
+                            ),
                           )
                         ],
                       );

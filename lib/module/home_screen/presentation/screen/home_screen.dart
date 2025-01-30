@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.needBack ? 'Home' : '',
-        leadingWidth: widget.needBack ? null : 190.w,
+        leadingWidth: widget.needBack ? null : 200.w,
         leadingWidget: widget.needBack
             ? null
             : GestureDetector(
@@ -75,14 +75,18 @@ class _HomeScreenState extends State<HomeScreen> {
                               backgroundImage: AssetImage(AssetsPath.daivLogo),
                             ),
                           10.wGap,
-                          Text(
-                            "Hi, ${state.userProfile.fullName ?? ''}",
-                            style: Theme.of(context)
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium16!
-                                .copyWith(
-                                  color: Colors.black,
-                                ),
+                          SizedBox(
+                            width: 150,
+                            child: Text(
+                              "Hi, ${state.userProfile.fullName ?? ''}",
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.medium16!
+                                  .copyWith(
+                                    color: Colors.black,
+                                  ),
+                            ),
                           )
                         ],
                       );

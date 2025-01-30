@@ -66,7 +66,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: widget.needBack ? 'Astro' : '',
-          leadingWidth: widget.needBack ? null : 190.w,
+          leadingWidth: widget.needBack ? null : 200.w,
           leadingWidget: widget.needBack
               ? null
               : GestureDetector(
@@ -99,14 +99,18 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                     AssetImage(AssetsPath.daivLogo),
                               ),
                             10.wGap,
-                            Text(
-                              "Hi, ${state.userProfile.fullName ?? ''}",
-                              style: Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()
-                                  ?.medium16!
-                                  .copyWith(
-                                    color: Colors.black,
-                                  ),
+                            SizedBox(
+                              width: 150,
+                              child: Text(
+                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                      color: Colors.black,
+                                    ),
+                              ),
                             )
                           ],
                         );
