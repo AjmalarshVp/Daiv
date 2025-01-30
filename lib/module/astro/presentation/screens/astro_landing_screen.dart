@@ -1,6 +1,8 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -69,64 +71,75 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           leadingWidth: widget.needBack ? null : 190.w,
           leadingWidget: widget.needBack
               ? null
-              : GestureDetector(
-                  onTap: () {
-                    context.push(Routes.profileLandingPage);
-                  },
-                  child: BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileLoadedState ||
-                          state is UserProfileLoadedState) {
+              : BlocProvider(
+                  create: (context) =>
+                      ProfileBloc(profileRepository: ProfileRepository())
+                        ..add(FetchUserProfileEvent()),
+                  child: GestureDetector(
+                    onTap: () {
+                      context.push(Routes.profileLandingPage).then((v) {
+                        print('came back');
+                        if (context.mounted) {
+                          context
+                              .read<ProfileBloc>()
+                              .add(FetchUserProfileEvent());
+                        }
+                      });
+                    },
+                    child: BlocBuilder<ProfileBloc, ProfileState>(
+                      builder: (context, state) {
+                        if (state is UserProfileLoadedState) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              10.wGap,
+                              if (state.userProfile.profilePicturePath != null)
+                                CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage: NetworkImage(
+                                      state.userProfile.profilePicturePath),
+                                )
+                              else
+                                const CircleAvatar(
+                                  radius: 23,
+                                  backgroundImage:
+                                  AssetImage(AssetsPath.daivLogo),
+                                ),
+                              10.wGap,
+                              Text(
+                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                  color: Colors.black,
+                                ),
+                              )
+                            ],
+                          );
+                        }
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             10.wGap,
-                            if (state.userProfile.profilePicturePath != null)
-                              CircleAvatar(
-                                radius: 23,
-                                backgroundImage: NetworkImage(
-                                    state.userProfile.profilePicturePath),
-                              )
-                            else
-                              const CircleAvatar(
-                                radius: 23,
-                                backgroundImage:
-                                    AssetImage(AssetsPath.daivLogo),
-                              ),
+                            const CircleAvatar(
+                              radius: 23,
+                              backgroundImage: AssetImage(AssetsPath.daivLogo),
+                            ),
                             10.wGap,
                             Text(
-                              "Hi, ${state.userProfile.fullName ?? ''}",
+                              "Hi, ",
                               style: Theme.of(context)
                                   .extension<TextStyleThemeExtension>()
                                   ?.medium16!
                                   .copyWith(
-                                    color: Colors.black,
-                                  ),
+                                color: Colors.black,
+                              ),
                             )
                           ],
                         );
-                      }
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          10.wGap,
-                          const CircleAvatar(
-                            radius: 23,
-                            backgroundImage: AssetImage(AssetsPath.daivLogo),
-                          ),
-                          10.wGap,
-                          Text(
-                            "Hi, ",
-                            style: Theme.of(context)
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium16!
-                                .copyWith(
-                                  color: Colors.black,
-                                ),
-                          )
-                        ],
-                      );
-                    },
+                      },
+                    ),
                   ),
                 ),
           notificationIcon: true,

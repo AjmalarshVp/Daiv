@@ -93,7 +93,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(left: 10),
                               child: SizedBox(
-                                height: 48.h,
+                                height: 52.h,
                                 width: 80,
                                 child: Text(
                                   category[index],

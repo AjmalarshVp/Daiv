@@ -45,12 +45,13 @@ class _FollowReportState extends State<FollowReport> {
   @override
   void initState() {
     super.initState();
+    selectedType = widget.type;
+    print('selected type is $selectedType');
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(
         GetAllFollowersEvent(),
       )
       ..add(GetAllFollowingEvent());
-    selectedType = widget.type;
     _searchController.addListener(_filterSearchResults);
   }
 

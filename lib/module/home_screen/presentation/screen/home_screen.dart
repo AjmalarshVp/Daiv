@@ -7,6 +7,7 @@ import 'package:daiv/module/home_screen/presentation/widgets/flower_widgets.dart
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -65,7 +66,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? null
                 : GestureDetector(
                     onTap: () {
-                      context.push(Routes.profileLandingPage);
+                      context.push(Routes.profileLandingPage).then((v) {
+                        if (context.mounted) {
+                          context
+                              .read<ProfileBloc>()
+                              .add(FetchUserProfileEvent());
+                        }
+                      });
                     },
                     child: BlocBuilder<ProfileBloc, ProfileState>(
                       builder: (context, state) {
