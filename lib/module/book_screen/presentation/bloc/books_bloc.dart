@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:math';
 
 import 'package:daiv/module/book_screen/data/about_book_model.dart';
 import 'package:daiv/module/book_screen/data/book_category_model.dart';
@@ -7,6 +7,7 @@ import 'package:daiv/module/book_screen/data/book_content_model.dart';
 import 'package:daiv/module/book_screen/data/book_continue_read_model.dart';
 import 'package:daiv/module/book_screen/data/book_preview_model.dart';
 import 'package:daiv/module/book_screen/domain/i_book_repository.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'books_event.dart';
@@ -14,6 +15,7 @@ part 'books_state.dart';
 
 class BooksBloc extends Bloc<BooksEvent, BooksState> {
   final IBookRepository _bookRepository;
+
   BooksBloc(this._bookRepository) : super(BooksInitialState()) {
     on<GetAllBooksCategoriesEvent>(_getAllBooksCategories);
     on<GetBookPreviewByIdEvent>(_getBookPreviewByIdEvent);

@@ -201,7 +201,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
                         ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: exploreCommList.length,
+                          itemCount: (exploreCommList.length < 10)
+                              ? exploreCommList.length
+                              : 10,
                           itemBuilder: (context, index) {
                             return ExploreChannelWidget(
                               channel: exploreCommList[index],
