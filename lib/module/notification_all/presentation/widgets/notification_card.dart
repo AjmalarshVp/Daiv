@@ -38,30 +38,13 @@ class NotificationCardS extends StatelessWidget {
         } else if (path == '/reelsLandingPage') {
           context.go(Routes.mainTab, extra: 2);
         } else if (path == Routes.homeScreen) {
-          context.go(Routes.homeScreen, extra: true);
+          context.go(Routes.mainTab);
         } else {
           context.push(path);
         }
       },
-      // child: DecoratedBox(
-      //   decoration: BoxDecoration(
-      //     // boxShadow: [
-      //     //   BoxShadow(
-      //     //     color: Colors.grey.withOpacity(0.5),
-      //     //     spreadRadius: 0,
-      //     //     blurRadius: 10,
-      //     //     offset: const Offset(0, 5),
-      //     //   ),
-      //     // ],
-      //     // gradient: LinearGradient(
-      //     //   colors: [Colors.blue.shade300, Colors.blue.shade700],
-      //     //   begin: Alignment.topLeft,
-      //     //   end: Alignment.bottomRight,
-      //     // ),
-      //     borderRadius: BorderRadius.circular(20),
-      //   ),
+
       child: CustomPaint(
-        // painter: GradientBorderPainter(),
         child: Stack(children: [
           Container(
             margin: const EdgeInsets.all(1),
@@ -168,7 +151,7 @@ class NotificationCardS extends StatelessWidget {
                           } else if (path == '/reelsLandingPage') {
                             context.go(Routes.mainTab, extra: 2);
                           } else if (path == Routes.homeScreen) {
-                            context.go(Routes.homeScreen, extra: true);
+                            context.go(Routes.mainTab);
                           } else {
                             context.push(path);
                           }

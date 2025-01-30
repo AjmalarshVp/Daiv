@@ -1,7 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
-import 'package:daiv/module/notification_all/presentation/widgets/coming_soon.dart';
 import 'package:daiv/module/notification_all/presentation/widgets/notification_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -50,15 +49,9 @@ class NotificationAllState extends State<NotificationAll>
   late NotificationBloc _bloc;
   String selectedType = 'All';
 
-  final List<String> categories = [
-    'All',
-    'Orders',
-    'General',
-  ];
-
   @override
   void initState() {
-    _controller = TabController(length: 3, vsync: this);
+    _controller = TabController(length: 2, vsync: this);
     _bloc = NotificationBloc(NotificationRepoImpl())
       ..add(GetNotification(type: ''));
     super.initState();
@@ -125,9 +118,6 @@ class NotificationAllState extends State<NotificationAll>
                     tabs: const [
                       Tab(
                         text: 'All',
-                      ),
-                      Tab(
-                        text: 'Orders',
                       ),
                       Tab(
                         text: 'General',
@@ -219,11 +209,6 @@ class NotificationAllState extends State<NotificationAll>
                             );
                           }
                         }),
-                        const Column(
-                          children: [
-                            ComingSoon(),
-                          ],
-                        ),
                         BlocBuilder<NotificationBloc, NotificationState>(
                             builder: (context, state) {
                           if (state is AllNotificationState) {

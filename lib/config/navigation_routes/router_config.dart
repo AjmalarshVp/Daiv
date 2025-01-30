@@ -164,9 +164,6 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/network/network_service.dart';
-import '../../module/astro/domain/astro_repository_impl.dart';
-import '../../module/astro/presentation/bloc/astro_bloc.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/store/address/data/model/address_model.dart';
@@ -222,7 +219,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.homeScreen,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => HomeScreen(
+        needBack: state.extra as bool? ?? false,
+      ),
     ),
     GoRoute(
       path: Routes.mainTab,
@@ -243,21 +242,10 @@ final router = GoRouter(
 
     GoRoute(
       path: Routes.astroLandingScreen,
-      builder: (context, state) {
-        return BlocProvider(
-          create: (_) => AstroBloc(
-            astroRepository: AstroRepositoryImpl(
-                NetworkService()), // Pass the required argument
-          ),
-          child: const AstroLandingScreen(),
-        );
-      },
+      builder: (context, state) =>
+          AstroLandingScreen(needBack: state.extra as bool? ?? false),
     ),
 
-    // GoRoute(
-    //   path: Routes.astroLandingScreen,
-    //   builder: (context, state) => const AstroLandingScreen(),
-    // ),
     GoRoute(
       path: Routes.astroDetailsScreen,
       builder: (context, state) {
@@ -413,11 +401,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.termsAndCondition,
-      builder: (context, state) => const TermsAndConditions(),
+      builder: (context, state) => TermsAndConditions(),
     ),
     GoRoute(
       path: Routes.privacyPolicy,
-      builder: (context, state) => const PrivacyPolicy(),
+      builder: (context, state) => PrivacyPolicy(),
     ),
     GoRoute(
       path: Routes.templeExploreLandingScreen,

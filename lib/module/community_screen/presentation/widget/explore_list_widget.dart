@@ -1,46 +1,29 @@
+import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../home_screen/presentation/widgets/create_temple.dart';
 import '../bloc/community_bloc.dart';
-import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 
-class Community {
-  final String title;
-  final String description;
-  final String imageUrl;
-  final String date;
-  final int notificationCount;
-  final String id;
-
-  Community({
-    required this.title,
-    required this.description,
-    required this.imageUrl,
-    required this.date,
-    required this.notificationCount,
-    required this.id,
-  });
-}
-
-class ExploreChannelsListwidget extends StatefulWidget {
+class ExploreChannelsListWidget extends StatefulWidget {
   final VoidCallback? onJoinTap;
   final List<Content> data;
 
-  const ExploreChannelsListwidget({
+  const ExploreChannelsListWidget({
     super.key,
     this.onJoinTap,
     required this.data,
   });
 
   @override
-  _ExploreChannelsListwidgetState createState() =>
-      _ExploreChannelsListwidgetState();
+  ExploreChannelsListWidgetState createState() =>
+      ExploreChannelsListWidgetState();
 }
 
-class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
+class ExploreChannelsListWidgetState extends State<ExploreChannelsListWidget> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -55,7 +38,6 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
             return GestureDetector(
               onTap: () {
                 context.push(Routes.communityInfo, extra: community).then((v) {
-                  print('value after pop $v');
                   bool result = v as bool;
                   if (result) {
                     setState(() {
@@ -79,7 +61,8 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
                       ),
                 ),
                 subtitle: Text(
-                  '${community.followerCount.toString()} Followers', // Replace with dynamic data
+                  '${community.followerCount.toString()} Followers',
+                  // Replace with dynamic data
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: 12,
                         color: Colors.black,

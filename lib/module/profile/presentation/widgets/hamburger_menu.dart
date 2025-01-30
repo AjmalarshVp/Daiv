@@ -1,4 +1,3 @@
-import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +64,8 @@ class HamburgerMenu {
           break;
         case 'Logout':
           context.pop();
-          LogoutDailogWidget.show(context); // Show the logout confirmation dialog
+          LogoutDailogWidget.show(
+              context); // Show the logout confirmation dialog
           break;
 
         default:
@@ -89,7 +89,7 @@ class HamburgerMenu {
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 15,top: 15),
+                  padding: const EdgeInsets.only(right: 15, top: 15),
                   child: CustomSvgIcons(
                     onTap: () {
                       context.pop();
@@ -158,6 +158,3 @@ class HamburgerMenu {
     );
   }
 }
-
-
-
