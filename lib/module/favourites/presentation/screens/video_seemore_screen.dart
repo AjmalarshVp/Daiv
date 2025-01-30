@@ -94,10 +94,9 @@ class _VideoSeeMoreScreenState extends State<VideoSeeMoreScreen> {
                                                       BorderRadius.circular(4),
                                                   color: Colors.black,
                                                 ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 8,
-                                                        vertical: 4),
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 8.w,
+                                                    vertical: 4.h),
                                                 child: Text(
                                                   SecToTime.formatSecondsToTime(
                                                       video.durationInSecs),

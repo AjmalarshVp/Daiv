@@ -6,10 +6,14 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 
 final class CommunityRepositoryImpl implements ICommunityRepository {
   final _networkService = NetworkService();
+
   @override
   Future<CommunityTempleModel> getCommunities() async {
-    final res =
-        await _networkService.get(endpoint: ApiEndPoints.getCommunities);
+    final res = await _networkService
+        .get(endpoint: ApiEndPoints.getCommunities, queryParameters: {
+      'page': 0,
+      'size': 10000,
+    });
     return CommunityTempleModel.fromJson(res.body);
   }
 

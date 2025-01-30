@@ -271,13 +271,24 @@ class BookBannerHoriWidget extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.push(
+                  context
+                      .push(
                     Routes.booksListScreen,
                     extra: BooksListScreenArgs(
                       categoryName: categoryName,
                       bookPreview: bookPreview,
                     ),
-                  );
+                  )
+                      .then((val) {
+                    if (context.mounted) {
+                      context
+                          .read<BooksBloc>()
+                          .add(GetAllBooksCategoriesEvent());
+                      context
+                          .read<BooksBloc>()
+                          .add(GetContinueReadBooksEvent());
+                    }
+                  });
                 },
                 child: Container(
                   decoration: BoxDecoration(

@@ -1,6 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,16 +21,6 @@ class VideosItemWidget extends StatefulWidget {
 }
 
 class _VideosItemWidgetState extends State<VideosItemWidget> {
-  String formatSecondsToTime(int seconds) {
-    int minutes = seconds ~/ 60;
-    int remainingSeconds = seconds % 60;
-
-    String formattedMinutes = minutes.toString().padLeft(2, '0');
-    String formattedSeconds = remainingSeconds.toString().padLeft(2, '0');
-
-    return "$formattedMinutes:$formattedSeconds";
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -89,11 +80,11 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
                         width: 193.w,
                         height: 120.h,
                         decoration: BoxDecoration(
-                          color: Colors.green,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(8),
                           image: DecorationImage(
                             image: NetworkImage(video.thumbNailUrl),
-                            fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                           ),
                         ),
                         child: Align(
@@ -107,10 +98,11 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
                                 borderRadius: BorderRadius.circular(4),
                                 color: Colors.black,
                               ),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w, vertical: 4.h),
                               child: Text(
-                                formatSecondsToTime(video.durationInSecs),
+                                SecToTime.formatSecondsToTime(
+                                    video.durationInSecs),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
