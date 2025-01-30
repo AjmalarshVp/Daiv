@@ -401,11 +401,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.termsAndCondition,
-      builder: (context, state) => const TermsAndConditions(),
+      builder: (context, state) => TermsAndConditions(),
     ),
     GoRoute(
       path: Routes.privacyPolicy,
-      builder: (context, state) => const PrivacyPolicy(),
+      builder: (context, state) => PrivacyPolicy(),
     ),
     GoRoute(
       path: Routes.templeExploreLandingScreen,
