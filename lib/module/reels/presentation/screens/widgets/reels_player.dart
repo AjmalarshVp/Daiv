@@ -18,11 +18,19 @@ class ReelsPlayer extends StatefulWidget {
       {super.key,
       required this.reelContent,
       required this.player,
-      required this.onLike});
+      required this.index,
+      required this.onLike,
+      required this.favData,
+      required this.isLiked,
+      required this.reelsCount});
 
   final Function(VideoPlayerController contro) player;
-  final Function(int id) onLike;
+  final Function(int id, bool isLike, int count) onLike;
   final ReelContent reelContent;
+  final int index;
+  final List<Map<int, bool>> favData;
+  final int reelsCount;
+  final bool isLiked;
 
   @override
   State<ReelsPlayer> createState() => _ReelsPlayerState();
@@ -36,6 +44,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   final ValueNotifier<bool> isFollow = ValueNotifier(false);
   bool isExpanded = false;
   int? selectedIndex;
+  int currLikeCount = 0;
 
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
@@ -78,9 +87,17 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
         }
       }
     });
-    isLiked = widget.reelContent.userReelInteraction.liked;
-    currLikeCount = widget.reelContent.reels.likeCount;
+
+    // isLiked = widget.reelContent.userReelInteraction.liked;
+    // currLikeCount = widget.reelContent.reels.likeCount;
+    isLiked = widget.isLiked;
+    currLikeCount = widget.reelsCount;
     _bloc = ReelBloc(reelApi: ReelApiImpl());
+    print(".........ajmal");
+    print(widget.reelsCount);
+    print(widget.isLiked);
+    print(isLiked);
+    print(currLikeCount);
   }
 
   @override
@@ -91,8 +108,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
     isInitialised.dispose();
     super.dispose();
   }
-
-  int currLikeCount = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -133,17 +148,20 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             setState(() {
                               isLiked = !isLiked;
                               if (isLiked) {
-                                int actualCount =
-                                    widget.reelContent.reels.likeCount;
-                                currLikeCount = ++actualCount;
+                                currLikeCount++;
+                                // int actualCount =
+                                //     widget.reelContent.reels.likeCount;
+                                // currLikeCount = ++actualCount;
                               } else {
-                                int actualCount =
-                                    widget.reelContent.reels.likeCount;
-                                currLikeCount = --actualCount;
+                                currLikeCount--;
+                                // int actualCount =
+                                //     widget.reelContent.reels.likeCount;
+                                // currLikeCount = --actualCount;
                               }
                             });
                             print('like');
-                            widget.onLike.call(widget.reelContent.reels.id);
+                            widget.onLike.call(widget.reelContent.reels.id,
+                                !widget.isLiked, currLikeCount);
                           },
                           child: Column(
                             children: [
@@ -160,7 +178,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                               //   style: const TextStyle(color: Colors.white),
                               // ),
                               Text(
-                                isLiked ? '1' : '0',
+                                currLikeCount.toString(),
                                 style: const TextStyle(color: Colors.white),
                               ),
                             ],
