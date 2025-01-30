@@ -88,23 +88,23 @@ class RecentVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].s3ThumbPath,
                             ),
-                            fit: BoxFit.fill,
+                            fit: BoxFit.contain,
                           ),
                         ),
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: TextWidget(
-                            textContent: SecToTime.formatSecondsToTime(
-                                data[index].playedDurationInSecs),
-                            tStyle: style.medium14!.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
+                        // child: Container(
+                        //   alignment: Alignment.center,
+                        //   decoration: BoxDecoration(
+                        //     color: Colors.black,
+                        //     borderRadius: BorderRadius.circular(4),
+                        //   ),
+                        //   child: TextWidget(
+                        //     textContent: SecToTime.formatSecondsToTime(
+                        //         data[index].playedDurationInSecs),
+                        //     tStyle: style.medium14!.copyWith(
+                        //       color: Colors.white,
+                        //     ),
+                        //   ),
+                        // ),
                       ),
                       12.hGap,
                       SizedBox(

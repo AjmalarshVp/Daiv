@@ -136,7 +136,7 @@ class VideoCategory extends StatelessWidget {
                                     image: NetworkImage(
                                       state.model[index].thumbNailUrl,
                                     ),
-                                    fit: BoxFit.fill,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                                 child: Container(
