@@ -35,7 +35,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   @override
   void initState() {
     super.initState();
-
+    // isLiked = widget.reelContent.
     controller = VideoPlayerController.networkUrl(
         Uri.parse(widget.reelContent.reelsVideo.filePath))
       ..initialize();
@@ -183,6 +183,14 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                     children: [
                       GestureDetector(
                         onTap: () {
+                          final bloc = ReelBloc(reelApi: ReelApiImpl());
+                          if (isLiked) {
+                            bloc.add(InteractWithReelEvent(
+                                reelId: widget.reelContent.id, isLiked: false));
+                          } else {
+                            bloc.add(InteractWithReelEvent(
+                                reelId: widget.reelContent.id, isLiked: true));
+                          }
                           setState(() {
                             isLiked = !isLiked;
                           });
