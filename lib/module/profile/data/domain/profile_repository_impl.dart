@@ -1,6 +1,6 @@
 import 'package:daiv/module/profile/data/model/follower_model.dart';
-import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
@@ -179,9 +179,8 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<List<FollowerDataModel>> getAllFollowers() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getFollowers,
-        queryParameters: {"size": 30, "page": 0}
-    );
+        endpoint: ApiEndPoints.getFollowers,
+        queryParameters: {"size": 10000, "page": 0});
     FollowerDetails followerDetails = FollowerDetails.fromJson(res.body);
     List<FollowerDataModel>? followingList = followerDetails.content;
     print("........$followerDetails");
@@ -193,7 +192,7 @@ class ProfileRepository implements IProfileRepository {
   Future<List<FollowingDataModel>> getAllFollowing() async {
     final res = await _networkService.get(
         endpoint: ApiEndPoints.getFollowing,
-        queryParameters: {"size": 30, "page": 0});
+        queryParameters: {"size": 10000, "page": 0});
     FollowingDetails followerDetails = FollowingDetails.fromJson(res.body);
 
     List<FollowingDataModel>? followingList = followerDetails.content;

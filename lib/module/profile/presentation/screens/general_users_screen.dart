@@ -36,7 +36,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
     super.initState();
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(
-        GetAllGeneralUsersEvent(size: 0, page: 20),
+        GetAllGeneralUsersEvent(size: 0, page: 10000),
       );
     _searchController.addListener(_filterUsers);
   }

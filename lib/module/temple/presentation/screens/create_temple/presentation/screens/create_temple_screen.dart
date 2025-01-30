@@ -62,6 +62,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       message: message,
       isError: true,
     );
+    Future.delayed(const Duration(seconds: 2))
+        .whenComplete(() => context.pop());
   }
 
   void showSuccess(BuildContext context, String message) {
@@ -70,6 +72,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       message: message,
       isError: false,
     );
+    Future.delayed(const Duration(seconds: 2))
+        .whenComplete(() => context.pop());
   }
 
   void showCustomBottomSheet({
