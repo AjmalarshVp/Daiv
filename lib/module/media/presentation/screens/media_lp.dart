@@ -11,6 +11,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/m
 import 'package:daiv/module/media/presentation/widgets/bookscard.dart';
 import 'package:daiv/module/media/presentation/widgets/dailymixcard.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -42,12 +43,15 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
             leadingWidth: 190.w,
             leadingWidget: GestureDetector(
               onTap: () {
-                context.push(Routes.profileLandingPage);
+                context.push(Routes.profileLandingPage).then((v) {
+                  if (context.mounted) {
+                    context.read<ProfileBloc>().add(FetchUserProfileEvent());
+                  }
+                });
               },
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
-                  if (state is UserProfileLoadedState ||
-                      state is UserProfileLoadedState) {
+                  if (state is UserProfileLoadedState) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [

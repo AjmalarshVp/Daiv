@@ -44,7 +44,9 @@ class _AuthWidgetState extends State<AuthWidget> {
       value: widget.authBloc,
       child: BlocListener<AuthBloc, AuthState>(
         listener: (BuildContext context, AuthState state) {
-          effect.value = 1;
+          if (state is GetOtpErrorState) {
+            effect.value = 1;
+          }
         },
         child: Column(
           children: [
