@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
@@ -61,7 +62,11 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
               leadingWidth: 190.w,
               leadingWidget: GestureDetector(
                 onTap: () {
-                  context.push(Routes.profileLandingPage);
+                  context.push(Routes.profileLandingPage).then((v) {
+                    if (context.mounted) {
+                      context.read<ProfileBloc>().add(FetchUserProfileEvent());
+                    }
+                  });
                 },
                 child: BlocBuilder<ProfileBloc, ProfileState>(
                   builder: (context, state) {
