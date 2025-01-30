@@ -70,6 +70,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/screen
 import 'package:daiv/module/media/presentation/screens/music/presentation/screen/song_player.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_music_screen.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/trending_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/category_vedio.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/screens/vedio_landing_page.dart';
@@ -164,6 +165,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/store/address/data/model/address_model.dart';
@@ -321,6 +323,11 @@ final router = GoRouter(
       path: Routes.categoryVideo,
       builder: (context, state) => CategoryVideo(
         argument: state.extra as CategoryVideoArgument,
+      ),
+    ),GoRoute(
+      path: Routes.trendingVideo,
+      builder: (context, state) => TrendingVideo(
+        argument: state.extra as TrendingVideoArgument,
       ),
     ),
     GoRoute(

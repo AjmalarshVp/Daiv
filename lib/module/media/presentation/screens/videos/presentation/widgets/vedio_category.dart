@@ -72,8 +72,7 @@ class VideoCategory extends StatelessWidget {
                           onTap: () => context
                               .push(
                                 Routes.categoryVideo,
-                                extra: CategoryVideoArgument(
-                                    model: state.model, name: categoryName),
+                                extra: CategoryVideoArgument(id: id, name: categoryName),
                               )
                               .whenComplete(onPop),
                           child: Container(

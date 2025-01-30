@@ -32,6 +32,7 @@ class Routes {
   static const memoryGameLevelsPage = '/memoryGameLevelsPage';
   static const memoryGameScreen = '/memoryGameScreen';
   static const categoryVideo = '/categoryVideo';
+  static const trendingVideo = '/trendingVideo';
   static const mediaLandingPage = '/mediaLandingPage';
   static const profileLandingPage = '/profileLandingPage';
   static const musicLandingPage = '/musicLandingPage';

@@ -95,88 +95,88 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         _focusedDay = focusedDay;
                       });
 
-                        String formattedDate =
-                            DateFormat('yyyy-MM-dd').format(selectedDay);
+                      String formattedDate =
+                          DateFormat('yyyy-MM-dd').format(selectedDay);
 
-                        _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
-                      },
-                      calendarStyle: CalendarStyle(
-                        defaultTextStyle: TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                        ),
-                        weekendTextStyle: TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                        ),
-                        todayTextStyle: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                        ),
-                        todayDecoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.transparent,
-                          image: DecorationImage(
-                            fit: BoxFit.cover,
-                            image: AssetImage(AssetsPath.currentDate),
-                            // Image path
-                          ),
-                        ),
-                        selectedDecoration: BoxDecoration(
-                          color: Colors.brown.shade100,
-                          shape: BoxShape.circle,
-                        ),
-                        markersAlignment: Alignment.bottomCenter,
-                        markerDecoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
+                      _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
+                    },
+                    calendarStyle: CalendarStyle(
+                      defaultTextStyle: TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                      ),
+                      weekendTextStyle: TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                      ),
+                      todayTextStyle: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                      ),
+                      todayDecoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.transparent,
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: AssetImage(AssetsPath.currentDate),
+                          // Image path
                         ),
                       ),
-                      daysOfWeekStyle: const DaysOfWeekStyle(
-                        weekendStyle: TextStyle(color: Colors.black),
-                        weekdayStyle: TextStyle(color: Colors.black),
+                      selectedDecoration: BoxDecoration(
+                        color: Colors.brown.shade100,
+                        shape: BoxShape.circle,
                       ),
-                      headerStyle: const HeaderStyle(
-                        formatButtonVisible: false,
-                        titleCentered: true,
-                        titleTextStyle: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                        ),
-                        leftChevronIcon:
-                            Icon(Icons.chevron_left, color: Colors.black),
-                        rightChevronIcon:
-                            Icon(Icons.chevron_right, color: Colors.black),
+                      markersAlignment: Alignment.bottomCenter,
+                      markerDecoration: const BoxDecoration(
+                        color: Colors.red,
+                        shape: BoxShape.circle,
                       ),
-                      calendarBuilders: CalendarBuilders(
-                        markerBuilder: (context, day, events) {
-                          DateTime normalizedDay =
-                              DateTime(day.year, day.month, day.day);
-                          bool isMarked = markedDays.any((markedDay) => DateTime(
-                                  markedDay.year, markedDay.month, markedDay.day)
-                              .isAtSameMomentAs(normalizedDay));
+                    ),
+                    daysOfWeekStyle: const DaysOfWeekStyle(
+                      weekendStyle: TextStyle(color: Colors.black),
+                      weekdayStyle: TextStyle(color: Colors.black),
+                    ),
+                    headerStyle: const HeaderStyle(
+                      formatButtonVisible: false,
+                      titleCentered: true,
+                      titleTextStyle: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                      leftChevronIcon:
+                          Icon(Icons.chevron_left, color: Colors.black),
+                      rightChevronIcon:
+                          Icon(Icons.chevron_right, color: Colors.black),
+                    ),
+                    calendarBuilders: CalendarBuilders(
+                      markerBuilder: (context, day, events) {
+                        DateTime normalizedDay =
+                            DateTime(day.year, day.month, day.day);
+                        bool isMarked = markedDays.any((markedDay) => DateTime(
+                                markedDay.year, markedDay.month, markedDay.day)
+                            .isAtSameMomentAs(normalizedDay));
 
-                          if (isMarked) {
-                            // Print statement when a marked date is found
+                        if (isMarked) {
+                          // Print statement when a marked date is found
 
-                            return Positioned(
-                              bottom: 5,
-                              child: Container(
-                                width: 6,
-                                height: 6,
-                                decoration: const BoxDecoration(
-                                  color: Colors.red,
-                                  shape: BoxShape.circle,
-                                ),
+                          return Positioned(
+                            bottom: 5,
+                            child: Container(
+                              width: 6,
+                              height: 6,
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
                               ),
-                            );
-                          }
-                          return null;
-                        },
-                      ),
-                    ),);
-
+                            ),
+                          );
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                );
               },
             ),
           ),
@@ -235,113 +235,112 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                       ),
                       10.hGap,
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Expanded(
-                            child: Container(
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                color: Colors.white,
-                                border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
-                                ),
-                                gradient: LinearGradient(
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.center,
-                                  colors: [
-                                    const Color(0xFF63FF14).withOpacity(0.1),
-                                    Colors.white.withOpacity(0.1),
-                                  ],
-                                ),
+                          Container(
+                            height: 75.h,
+                            padding:  EdgeInsets.symmetric(horizontal: 7.w,vertical: 5.h),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              color: Colors.white,
+                              border: Border.all(
+                                color: theme.disabledColor.withOpacity(0.3),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Shubh Muhurat',
-                                    style: style.bold14?.copyWith(
-                                      color: const Color(0xFF009945),
-                                    ),
-                                  ),
-                                  7.hGap,
-                                  PanchangText(
-                                    textExtractor: (panchang) {
-                                      final start =
-                                          panchang.amritKaal?.start ?? "";
-                                      final end = panchang.amritKaal?.end ?? "";
-
-                                      // Helper function to format time without seconds
-                                      String formatTime(String time) {
-                                        if (time.isEmpty) return "";
-                                        try {
-                                          final parsedTime =
-                                              DateFormat("hh:mm:ss a").parse(
-                                                  time); // Parse time with seconds
-                                          return DateFormat("hh:mm a").format(
-                                              parsedTime); // Format without seconds
-                                        } catch (e) {
-                                          return time; // Return the original if parsing fails
-                                        }
-                                      }
-
-                                      final formattedStart = formatTime(start);
-                                      final formattedEnd = formatTime(end);
-
-                                      return (formattedStart.isNotEmpty &&
-                                              formattedEnd.isNotEmpty)
-                                          ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                          : formattedStart.isNotEmpty
-                                              ? formattedStart
-                                              : formattedEnd;
-                                    },
-                                    style: style.regularGrey14,
-                                    defaultMessage: "",
-                                  )
+                              gradient: LinearGradient(
+                                begin: Alignment.centerLeft,
+                                end: Alignment.center,
+                                colors: [
+                                  const Color(0xFF63FF14).withOpacity(0.1),
+                                  Colors.white.withOpacity(0.1),
                                 ],
                               ),
                             ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Shubh Muhurat',
+                                  style: style.bold14?.copyWith(
+                                    color: const Color(0xFF009945),
+                                  ),
+                                ),
+                                7.hGap,
+                                PanchangText(
+                                  textExtractor: (panchang) {
+                                    final start =
+                                        panchang.amritKaal?.start ?? "";
+                                    final end = panchang.amritKaal?.end ?? "";
+
+                                    // Helper function to format time without seconds
+                                    String formatTime(String time) {
+                                      if (time.isEmpty) return "";
+                                      try {
+                                        final parsedTime =
+                                            DateFormat("hh:mm:ss a").parse(
+                                                time); // Parse time with seconds
+                                        return DateFormat("hh:mm a").format(
+                                            parsedTime); // Format without seconds
+                                      } catch (e) {
+                                        return time; // Return the original if parsing fails
+                                      }
+                                    }
+
+                                    final formattedStart = formatTime(start);
+                                    final formattedEnd = formatTime(end);
+
+                                    return (formattedStart.isNotEmpty &&
+                                            formattedEnd.isNotEmpty)
+                                        ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                        : formattedStart.isNotEmpty
+                                            ? formattedStart
+                                            : formattedEnd;
+                                  },
+                                  style: style.regularGrey14,
+                                  defaultMessage: "",
+                                )
+                              ],
+                            ),
                           ),
                           10.wGap,
-                          Expanded(
-                            child: Container(
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                color: Colors.white,
-                                border: Border.all(
-                                  color: theme.disabledColor.withOpacity(0.3),
-                                ),
-                                gradient: LinearGradient(
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.center,
-                                  colors: [
-                                    Colors.red.withOpacity(0.1),
-                                    Colors.white.withOpacity(0.1),
-                                  ],
-                                ),
+                          Container(
+                            height: 75.h,
+                            padding: const EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              color: Colors.white,
+                              border: Border.all(
+                                color: theme.disabledColor.withOpacity(0.3),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Rahu Kaal',
-                                    style: style.bold14?.copyWith(
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                  7.hGap,
-                                  PanchangText(
-                                    textExtractor: (panchang) {
-                                      final rahuKaal = panchang.rahuKaal ?? "";
-                                      return rahuKaal
-                                          .replaceAll("to", "-")
-                                          .trim();
-                                    },
-                                    style: style.regularGrey14,
-                                    defaultMessage: "",
-                                  )
+                              gradient: LinearGradient(
+                                begin: Alignment.centerLeft,
+                                end: Alignment.center,
+                                colors: [
+                                  Colors.red.withOpacity(0.1),
+                                  Colors.white.withOpacity(0.1),
                                 ],
                               ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Rahu Kaal',
+                                  style: style.bold14?.copyWith(
+                                    color: Colors.red,
+                                  ),
+                                ),
+                                7.hGap,
+                                PanchangText(
+                                  textExtractor: (panchang) {
+                                    final rahuKaal = panchang.rahuKaal ?? "";
+                                    return rahuKaal
+                                        .replaceAll("to", "-")
+                                        .trim();
+                                  },
+                                  style: style.regularGrey14,
+                                  defaultMessage: "",
+                                )
+                              ],
                             ),
                           ),
                         ],
@@ -448,7 +447,9 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   }
 
                   return SizedBox(
-                    height: upcomingEvents.isEmpty ?80 : upcomingEvents.length * 110,
+                    height: upcomingEvents.isEmpty
+                        ? 80
+                        : upcomingEvents.length * 110,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
                             physics: NeverScrollableScrollPhysics(),

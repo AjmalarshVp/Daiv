@@ -8,10 +8,12 @@ import 'package:go_router/go_router.dart';
 
 class TempleItemWidget extends StatefulWidget {
   final List<FavTemple> templeItem;
+  final Function(int id) onLike;
 
   const TempleItemWidget({
     super.key,
     required this.templeItem,
+    required this.onLike,
   });
 
   @override
@@ -102,7 +104,7 @@ class _TempleItemWidgetState extends State<TempleItemWidget> {
                                 child: IconButton(
                                   icon: CustomSvgIcons(
                                       icon: SvgIcons.favoriteheart),
-                                  onPressed: () {},
+                                  onPressed: ()=>widget.onLike.call(templeItem.id),
                                 ),
                               ),
                             ],

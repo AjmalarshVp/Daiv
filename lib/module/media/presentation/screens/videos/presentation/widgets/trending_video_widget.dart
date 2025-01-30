@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/model/video_by_category_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/trending_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -55,8 +56,8 @@ class TrendingVideoWidget extends StatelessWidget {
                 GestureDetector(
                   onTap: () => context
                       .push(
-                        Routes.categoryVideo,
-                        extra: CategoryVideoArgument(
+                        Routes.trendingVideo,
+                        extra: TrendingVideoArgument(
                             model: data, name: categoryName),
                       )
                       .whenComplete(onPop),
