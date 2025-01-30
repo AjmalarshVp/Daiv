@@ -14,7 +14,7 @@ abstract class ReelApi {
   Future<bool> follow(int id);
   Future<bool> interactWithReel({
     required int reelsId,
-    bool isLiked = false,
-    bool isShared = false,
+    bool isLiked,
+    bool isShared,
   });
 }

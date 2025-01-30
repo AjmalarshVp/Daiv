@@ -97,6 +97,10 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     Emitter<ReelState> emit,
   ) async {
     try {
+
+      print(".................");
+      print(".................");
+      print(".........${event.isLiked}........");
       final res = await reelApi.interactWithReel(
         reelsId: event.reelId,
         isLiked: event.isLiked,
