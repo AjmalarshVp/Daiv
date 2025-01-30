@@ -193,12 +193,8 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       List<SongResponseList> response =
           await repository.getPlayListById(event.playListId);
 
-      if (response.isNotEmpty) {
-        emit(HideLoadingIndicator());
-        emit(PlayListSongs(songs: response));
-      } else {
-        emit(HideLoadingIndicator());
-      }
+      emit(HideLoadingIndicator());
+      emit(PlayListSongs(songs: response));
     } on NetworkResponseModel {
       emit(HideLoadingIndicator());
     }

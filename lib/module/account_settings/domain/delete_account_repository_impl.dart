@@ -66,9 +66,6 @@
 //   }
 // }
 
-
-
-import 'dart:convert';
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
 import '../data/delete_acc_model.dart';
@@ -86,26 +83,12 @@ class DeleteAccountRepository implements IDeleteAccountRepository {
         data: deleteAccount.toJson(),
       );
 
-      print(
-          '<=============================================================================================================>');
-      print('Request Body: ${jsonEncode(deleteAccount.toJson())}');
-      print('Response Body: ${response.body}');
-      print('Response Message: ${response.message}');
-
-      if (response.code == 200 && response.body != null) {
-        final Map<String, dynamic> responseData = response.body;
-        if (responseData.containsKey('success') &&
-            responseData['success'] == true) {
-          return true;
-        } else {
-          throw Exception(
-              'Failed to delete account: ${responseData['errorMessage'] ?? 'Unknown error'}');
-        }
-      } else {
+      if(response.error){
         throw Exception('Failed to delete account: ${response.message}');
+
       }
+      return true;
     } catch (e) {
-      print('Error during account deletion: $e');
       throw Exception('Error deleting account: $e');
     }
   }
@@ -117,16 +100,9 @@ class DeleteAccountRepository implements IDeleteAccountRepository {
         endpoint: ApiEndPoints.getdeleteAccReason,
       );
 
-      print(
-          '<=============================================================================================================>');
-      print('Response Body: ${ApiEndPoints.getdeleteAccReason}');
-      print('Response Body: ${response.body}');
-      print('Response Message: ${response.message}');
-
       final List<dynamic> data = response.body;
       return data.map((e) => DeleteReason.fromJson(e)).toList();
     } catch (e) {
-      print('Error in network call: $e');
       rethrow;
     }
   }
