@@ -134,4 +134,24 @@ class FavRepoImpl extends FavRepo {
       return false;
     }
   }
+
+  @override
+  Future<bool> likeTemple(int id) async {
+    try {
+      NetworkResponseModel responseModel = await _service.post(
+          endpoint: ApiEndPoints.addTempleFav, queryParameters: {
+        'templeId': id.toString(),
+      },);
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      if (responseModel.code == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
 }

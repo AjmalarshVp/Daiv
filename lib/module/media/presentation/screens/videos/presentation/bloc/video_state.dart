@@ -22,7 +22,7 @@ class CategoryVideos extends VideoState {
   CategoryVideos({required this.model});
 
   @override
-  List<Object> get props => [model];
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class TrendingVideosState extends VideoState {

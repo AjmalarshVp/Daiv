@@ -188,19 +188,19 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 10),
-                                    Row(
-                                      children: [
-                                        CustomSvgIcons(icon: SvgIcons.starIcon),
-                                        const SizedBox(width: 5),
-                                        Text(
-                                          "${temple?.rating} Ratings",
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            color: Colors.grey[500],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                    // Row(
+                                    //   children: [
+                                    //     CustomSvgIcons(icon: SvgIcons.starIcon),
+                                    //     const SizedBox(width: 5),
+                                    //     Text(
+                                    //       "${temple?.rating} Ratings",
+                                    //       style: TextStyle(
+                                    //         fontSize: 14,
+                                    //         color: Colors.grey[500],
+                                    //       ),
+                                    //     ),
+                                    //   ],
+                                    // ),
                                   ],
                                 ),
                                 const SizedBox(height: 5),

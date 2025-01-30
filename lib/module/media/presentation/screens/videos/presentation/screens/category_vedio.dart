@@ -8,12 +8,15 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
 
 class CategoryVideo extends StatefulWidget {
   const CategoryVideo({super.key, required this.argument});
@@ -25,6 +28,16 @@ class CategoryVideo extends StatefulWidget {
 }
 
 class _CategoryVideoState extends State<CategoryVideo> {
+  late VideoBloc _bloc;
+  bool canShare = true;
+
+  @override
+  void initState() {
+    _bloc = VideoBloc(VideoRepoImpl())
+      ..add(GetCategoryVideo(id: widget.argument.id.toString()));
+    super.initState();
+  }
+
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
     int remainingSeconds = seconds % 60;
@@ -53,118 +66,136 @@ class _CategoryVideoState extends State<CategoryVideo> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
-          child: Column(
-            children: [
-              10.hGap,
-              SizedBox(
-                height: 690.h,
-                child: ListView.separated(
-                  separatorBuilder: (context, i) {
-                    return 12.hGap;
-                  },
-                  itemCount: widget.argument.model.length,
-                  itemBuilder: (_, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        context.push(
-                          Routes.videoPlayerScreen,
-                          extra: VideoArguments(
-                            url: widget.argument.model[index].videoUrl,
-                            title: widget.argument.model[index].title,
-                            isFav: false,
-                            id: widget.argument.model[index].id,
-                            desc: widget.argument.model[index].description,
-                          ),
-                        );
-                      },
-                      child: Container(
-                        padding: EdgeInsets.only(right: 10.w),
-                        height: 120.h,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                              height: 120.h,
-                              width: 164.w,
-                              padding: EdgeInsets.only(
-                                  top: 82.h,
-                                  bottom: 12.h,
-                                  right: 12.w,
-                                  left: 98),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                image: DecorationImage(
-                                  image: NetworkImage(
-                                    widget.argument.model[index].thumbNailUrl,
+          child: BlocProvider(
+            create: (context) => _bloc,
+            child: BlocBuilder<VideoBloc, VideoState>(
+              builder: (context, state) {
+                if (state is CategoryVideos) {
+                  if (state.model.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  return Column(
+                    children: [
+                      10.hGap,
+                      SizedBox(
+                        height: 690.h,
+                        child: ListView.separated(
+                          separatorBuilder: (context, i) {
+                            return 12.hGap;
+                          },
+                          itemCount: state.model.length,
+                          itemBuilder: (_, index) {
+                            return GestureDetector(
+                              onTap: () {
+                                context.push(
+                                  Routes.videoPlayerScreen,
+                                  extra: VideoArguments(
+                                    url: state.model[index].videoUrl,
+                                    title: state.model[index].title,
+                                    isFav: state.model[index].favourite,
+                                    id: state.model[index].id,
+                                    desc: state.model[index].description,
                                   ),
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
+                                );
+                              },
                               child: Container(
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: Colors.black,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: TextWidget(
-                                  textContent: formatSecondsToTime(widget
-                                      .argument.model[index].durationInSecs),
-                                  tStyle: style.medium14!.copyWith(
-                                    color: Colors.white,
-                                  ),
+                                padding: EdgeInsets.only(right: 10.w),
+                                height: 120.h,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      height: 120.h,
+                                      width: 164.w,
+                                      padding: EdgeInsets.only(
+                                          top: 82.h,
+                                          bottom: 12.h,
+                                          right: 12.w,
+                                          left: 98),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        image: DecorationImage(
+                                          image: NetworkImage(
+                                            state.model[index].thumbNailUrl,
+                                          ),
+                                          fit: BoxFit.fill,
+                                        ),
+                                      ),
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: Colors.black,
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        child: TextWidget(
+                                          textContent: formatSecondsToTime(state
+                                              .model[index].durationInSecs),
+                                          tStyle: style.medium14!.copyWith(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Column(
+                                      children: [
+                                        2.hGap,
+                                        SizedBox(
+                                          height: 36.h,
+                                          width: 126.w,
+                                          child: TextWidget(
+                                            textContent:
+                                                state.model[index].title,
+                                            tAlign: TextAlign.left,
+                                            overFlow: TextOverflow.ellipsis,
+                                            maxLines: 2,
+                                            tStyle: style.semiBold12!.copyWith(
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                        5.hGap,
+                                        SizedBox(
+                                          width: 126.w,
+                                          child: TextWidget(
+                                            textContent:
+                                                state.model[index].description,
+                                            tAlign: TextAlign.left,
+                                            overFlow: TextOverflow.ellipsis,
+                                            maxLines: 4,
+                                            tStyle: style.regular11!.copyWith(
+                                              color: const Color(0xff67687C),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    CustomSvgIcons(
+                                      expandTouchable: true,
+                                      touchableHeight: 40.h,
+                                      touchableWidth: 30.w,
+                                      onTap: () => _showCustomBottomSheet(
+                                          context,
+                                          state.model[index].favourite,
+                                          state.model[index].id),
+                                      icon: SvgIcons.menuThreeDot,
+                                    ),
+                                  ],
                                 ),
                               ),
-                            ),
-                            Column(
-                              children: [
-                                2.hGap,
-                                SizedBox(
-                                  height: 36.h,
-                                  width: 126.w,
-                                  child: TextWidget(
-                                    textContent:
-                                        widget.argument.model[index].title,
-                                    tAlign: TextAlign.left,
-                                    overFlow: TextOverflow.ellipsis,
-                                    maxLines: 2,
-                                    tStyle: style.semiBold12!.copyWith(
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ),
-                                5.hGap,
-                                SizedBox(
-                                  width: 126.w,
-                                  child: TextWidget(
-                                    textContent: widget
-                                        .argument.model[index].description,
-                                    tAlign: TextAlign.left,
-                                    overFlow: TextOverflow.ellipsis,
-                                    maxLines: 4,
-                                    tStyle: style.regular11!.copyWith(
-                                      color: const Color(0xff67687C),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            CustomSvgIcons(
-                              expandTouchable: true,
-                              touchableHeight: 40.h,
-                              touchableWidth: 30.w,
-                              onTap: () => _showCustomBottomSheet(context,
-                                  false, widget.argument.model[index].id),
-                              icon: SvgIcons.menuThreeDot,
-                            ),
-                          ],
+                            );
+                          },
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                    ],
+                  );
+                } else {
+                  return const SizedBox.shrink();
+                }
+              },
+            ),
           ),
         ),
       ),
@@ -184,6 +215,8 @@ class _CategoryVideoState extends State<CategoryVideo> {
       context: ctx,
       isScrollControlled: true,
       builder: (BuildContext context) {
+        final appLocalizations = AppLocalizations.of(context)!;
+
         final VideoBloc _videoBloc = VideoBloc(VideoRepoImpl());
         return CustomBottomSheetContent(
           outerPadding: EdgeInsets.zero,
@@ -198,18 +231,34 @@ class _CategoryVideoState extends State<CategoryVideo> {
                     children: [
                       BlocProvider(
                         create: (context) => _videoBloc,
-                        child: BlocBuilder<VideoBloc, VideoState>(
+                        child: BlocConsumer<VideoBloc, VideoState>(
+                          listenWhen: (pre, cur) {
+                            return (cur is FavState);
+                          },
+                          listener: (context, state) {
+                            if (state is FavState) {
+                              context.pop();
+
+                              if (state.result) {
+                                CustomSnackBar(
+                                        context: context,
+                                        message: 'Added to favorite')
+                                    .showSuccess();
+                              } else {
+                                CustomSnackBar(
+                                        context: context,
+                                        message: 'Removed from favorite')
+                                    .showSuccess();
+                              }
+                              _bloc.add(GetCategoryVideo(
+                                  id: widget.argument.id.toString()));
+                            }
+                          },
                           buildWhen: (pre, cur) {
                             return (cur is FavState);
                           },
                           builder: (context, state) {
                             if (state is FavState) {
-                              print(
-                                  '|-------------------------------------------------------|');
-                              print(
-                                  '|-------------            ${state.result}           ------------------|');
-                              print(
-                                  '|-------------------------------------------------------|');
                               return CustomSvgIcons(
                                 icon: state.result
                                     ? SvgIcons.favIcon
@@ -219,17 +268,12 @@ class _CategoryVideoState extends State<CategoryVideo> {
                                     .grayColors
                                     .secondColor,
                               );
-                            } else {
-                              return CustomSvgIcons(
-                                icon: isFav
-                                    ? SvgIcons.favIcon
-                                    : SvgIcons.heartIcon,
-                                color: theme
-                                    .extension<CustomColors>()!
-                                    .grayColors
-                                    .secondColor,
-                              );
                             }
+                            return CustomSvgIcons(
+                              icon: isFav
+                                  ? SvgIcons.favFilledIcon
+                                  : SvgIcons.favIcon,
+                            );
                           },
                         ),
                       ),
@@ -250,6 +294,20 @@ class _CategoryVideoState extends State<CategoryVideo> {
                 Row(
                   children: [
                     CustomSvgIcons(
+                      onTap: ()async{
+                        ShareResult result;
+                        if (canShare) {
+                          canShare = false;
+
+                          result = await Share.share(
+                              appLocalizations.videoShareTemplates);
+
+                          if (result.status == ShareResultStatus.dismissed ||
+                              result.status == ShareResultStatus.success) {
+                            canShare = true;
+                          }
+                        }
+                      },
                       icon: SvgIcons.shareIcon,
                       color: theme
                           .extension<CustomColors>()!
