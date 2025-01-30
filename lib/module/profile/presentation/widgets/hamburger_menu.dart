@@ -12,12 +12,12 @@ class HamburgerMenu {
     final buttonData1 = [
       {'label': 'Saved', 'icon': SvgIcons.heart},
 
-      {'label': 'My Orders', 'icon': SvgIcons.myorders},
+      // {'label': 'My Orders', 'icon': SvgIcons.myorders},
       {'label': 'Community Channel', 'icon': SvgIcons.languages},
       // {'label': 'Coupons', 'icon': SvgIcons.coupons},
       {'label': 'Languages', 'icon': SvgIcons.languageIcon},
       {'label': 'Account Setting', 'icon': SvgIcons.setting},
-      {'label': 'My Donations', 'icon': SvgIcons.donations},
+      // {'label': 'My Donations', 'icon': SvgIcons.donations},
       {'label': 'Help Centre', 'icon': SvgIcons.help},
     ];
 
