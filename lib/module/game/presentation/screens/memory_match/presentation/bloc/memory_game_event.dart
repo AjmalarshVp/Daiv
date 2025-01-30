@@ -11,8 +11,10 @@ class GetMemoryGameEvent extends MemoryGameEvent {
 class PostCompleteGameEvent extends MemoryGameEvent {
   int id;
   int duration;
+  int level;
   PostCompleteGameEvent({
     required this.id,
     required this.duration,
+    required this.level,
   });
 }

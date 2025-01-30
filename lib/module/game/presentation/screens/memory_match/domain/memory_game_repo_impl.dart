@@ -43,7 +43,6 @@ class MemoryGameRepoImpl extends MemoryGameRepo {
     try {
       NetworkResponseModel responseModel = await _service
           .post(endpoint: ApiEndPoints.postGameCompleted(id), queryParameters: {
-        'noOfPoints': 10,
         'timeDuration': sec,
       });
       if (responseModel.error) {

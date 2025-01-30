@@ -37,7 +37,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     {'icon': SvgIcons.songIcon, 'name': 'Music'},
     {'icon': SvgIcons.videoIcon, 'name': 'Videos'},
     {'icon': SvgIcons.bookIcon, 'name': 'Books'},
-    {'icon': SvgIcons.communityIcon, 'name': 'Community'},
   ];
 
   List<SearchVideoModel> videoResponseList = [];
