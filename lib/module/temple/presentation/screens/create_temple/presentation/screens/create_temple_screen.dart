@@ -207,138 +207,138 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     ),
                   ),
                   24.hGap,
-                  Row(
-                    children: [
-                      Showcase(
-                        key: galleryKey,
-                        description:
-                            'You can upload your own deity’s image from your gallery',
-                        child: GestureDetector(
-                          onTap: () {
-                            _bloc.add(PickImageEvent());
-                          },
-                          child: Column(
-                            children: [
-                              Container(
-                                height: 50.h,
-                                width: 50.w,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xffE6E6E6),
-                                ),
-                                child: CustomSvgIcons(
-                                  icon: SvgIcons.galleryIcon,
-                                ),
-                              ),
-                              8.hGap,
-                              TextWidget(
-                                textContent: 'Gallery',
-                                tStyle: theme
-                                    .extension<TextStyleThemeExtension>()!
-                                    .medium16!
-                                    .copyWith(
-                                      color: Colors.black,
-                                    ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      10.wGap,
-                      BlocBuilder<CreateTempleBloc, CreateTempleState>(
-                        buildWhen: (pre, cur) {
-                          return cur is GetUserDeityState;
-                        },
-                        builder: (context, state) {
-                          if (state is GetUserDeityState) {
-                            return SizedBox(
-                              height: 80.h,
-                              width: 280.w,
-                              child: ValueListenableBuilder(
-                                  valueListenable: selectedDev,
-                                  builder: (context, val, _) {
-                                    return ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: state.allDeity.length,
-                                      itemBuilder: (context, index) {
-                                        return GestureDetector(
-                                          onTap: () {
-                                            if (selectedIndex.contains(state
-                                                .allDeity[index].id
-                                                .toString())) {
-                                              selectedIndex.remove(state
-                                                  .allDeity[index].id
-                                                  .toString());
-                                            } else {
-                                              if (selectedIndex.length < 5) {
-                                                selectedIndex.add(state
-                                                    .allDeity[index].id
-                                                    .toString());
-                                              } else {
-                                                _showCustomBottomSheet(context);
-                                              }
-                                            }
-                                            selectedDev.value =
-                                                selectedIndex.length;
-                                          },
-                                          child: Padding(
-                                            padding:
-                                                EdgeInsets.only(right: 10.w),
-                                            child: DecoratedBox(
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                                gradient: selectedIndex
-                                                        .contains(state
-                                                            .allDeity[index].id
-                                                            .toString())
-                                                    ? theme
-                                                        .extension<
-                                                            CustomCardTheme>()!
-                                                        .outLineBorderGradient
-                                                    : theme
-                                                        .extension<
-                                                            CustomCardTheme>()!
-                                                        .outLineDisableBorderGradient,
-                                              ),
-                                              child: Container(
-                                                margin: const EdgeInsets.all(2),
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(12),
-                                                  color: Colors.white,
-                                                ),
-                                                width: 80.w,
-                                                height: 80.h,
-                                                child: Container(
-                                                  width: 60.w,
-                                                  height: 60.h,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    image: DecorationImage(
-                                                      image: NetworkImage(
-                                                        state.allDeity[index]
-                                                            .dietyFileUrl,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  }),
-                            );
-                          } else {
-                            return const SizedBox.shrink();
-                          }
-                        },
-                      )
-                    ],
-                  ),
-                  24.hGap,
+                  // Row(
+                  //   children: [
+                  //     Showcase(
+                  //       key: galleryKey,
+                  //       description:
+                  //           'You can upload your own deity’s image from your gallery',
+                  //       child: GestureDetector(
+                  //         onTap: () {
+                  //           _bloc.add(PickImageEvent());
+                  //         },
+                  //         child: Column(
+                  //           children: [
+                  //             Container(
+                  //               height: 50.h,
+                  //               width: 50.w,
+                  //               decoration: const BoxDecoration(
+                  //                 shape: BoxShape.circle,
+                  //                 color: Color(0xffE6E6E6),
+                  //               ),
+                  //               child: CustomSvgIcons(
+                  //                 icon: SvgIcons.galleryIcon,
+                  //               ),
+                  //             ),
+                  //             8.hGap,
+                  //             TextWidget(
+                  //               textContent: 'Gallery',
+                  //               tStyle: theme
+                  //                   .extension<TextStyleThemeExtension>()!
+                  //                   .medium16!
+                  //                   .copyWith(
+                  //                     color: Colors.black,
+                  //                   ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     10.wGap,
+                  //     BlocBuilder<CreateTempleBloc, CreateTempleState>(
+                  //       buildWhen: (pre, cur) {
+                  //         return cur is GetUserDeityState;
+                  //       },
+                  //       builder: (context, state) {
+                  //         if (state is GetUserDeityState) {
+                  //           return SizedBox(
+                  //             height: 80.h,
+                  //             width: 280.w,
+                  //             child: ValueListenableBuilder(
+                  //                 valueListenable: selectedDev,
+                  //                 builder: (context, val, _) {
+                  //                   return ListView.builder(
+                  //                     scrollDirection: Axis.horizontal,
+                  //                     itemCount: state.allDeity.length,
+                  //                     itemBuilder: (context, index) {
+                  //                       return GestureDetector(
+                  //                         onTap: () {
+                  //                           if (selectedIndex.contains(state
+                  //                               .allDeity[index].id
+                  //                               .toString())) {
+                  //                             selectedIndex.remove(state
+                  //                                 .allDeity[index].id
+                  //                                 .toString());
+                  //                           } else {
+                  //                             if (selectedIndex.length < 5) {
+                  //                               selectedIndex.add(state
+                  //                                   .allDeity[index].id
+                  //                                   .toString());
+                  //                             } else {
+                  //                               _showCustomBottomSheet(context);
+                  //                             }
+                  //                           }
+                  //                           selectedDev.value =
+                  //                               selectedIndex.length;
+                  //                         },
+                  //                         child: Padding(
+                  //                           padding:
+                  //                               EdgeInsets.only(right: 10.w),
+                  //                           child: DecoratedBox(
+                  //                             decoration: BoxDecoration(
+                  //                               borderRadius:
+                  //                                   BorderRadius.circular(12),
+                  //                               gradient: selectedIndex
+                  //                                       .contains(state
+                  //                                           .allDeity[index].id
+                  //                                           .toString())
+                  //                                   ? theme
+                  //                                       .extension<
+                  //                                           CustomCardTheme>()!
+                  //                                       .outLineBorderGradient
+                  //                                   : theme
+                  //                                       .extension<
+                  //                                           CustomCardTheme>()!
+                  //                                       .outLineDisableBorderGradient,
+                  //                             ),
+                  //                             child: Container(
+                  //                               margin: const EdgeInsets.all(2),
+                  //                               decoration: BoxDecoration(
+                  //                                 borderRadius:
+                  //                                     BorderRadius.circular(12),
+                  //                                 color: Colors.white,
+                  //                               ),
+                  //                               width: 80.w,
+                  //                               height: 80.h,
+                  //                               child: Container(
+                  //                                 width: 60.w,
+                  //                                 height: 60.h,
+                  //                                 decoration: BoxDecoration(
+                  //                                   shape: BoxShape.circle,
+                  //                                   image: DecorationImage(
+                  //                                     image: NetworkImage(
+                  //                                       state.allDeity[index]
+                  //                                           .dietyFileUrl,
+                  //                                     ),
+                  //                                   ),
+                  //                                 ),
+                  //                               ),
+                  //                             ),
+                  //                           ),
+                  //                         ),
+                  //                       );
+                  //                     },
+                  //                   );
+                  //                 }),
+                  //           );
+                  //         } else {
+                  //           return const SizedBox.shrink();
+                  //         }
+                  //       },
+                  //     )
+                  //   ],
+                  // ),
+                  // 24.hGap,
                   BlocBuilder<CreateTempleBloc, CreateTempleState>(
                     buildWhen: (pre, cur) {
                       return (cur is GetDeityState);
@@ -347,7 +347,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       if (state is GetDeityState) {
                         if (state.allDeity.isNotEmpty) {
                           return SizedBox(
-                            height: 430.h,
+                            height: 600.h,
                             child: ValueListenableBuilder(
                               valueListenable: selectedDev,
                               builder: (context, val, _) {

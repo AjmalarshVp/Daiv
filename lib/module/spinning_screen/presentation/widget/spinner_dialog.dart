@@ -195,7 +195,7 @@ class SpinnerDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Mudra History',
+                  label: 'Coins History',
                   bgColor: Colors.black,
                 ),
               ],
@@ -266,7 +266,7 @@ class SpinnerDialogBox {
                 CommonElevatedButton(
                   height: 40,
                   width: 135.w,
-                  label: 'Mudra History',
+                  label: 'Coins History',
                   onPressed: () {
                     context.pop();
                     context.push(Routes.mudrasReportScreen);

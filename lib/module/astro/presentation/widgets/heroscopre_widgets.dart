@@ -398,7 +398,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         SizedBox(
                           height: size.height * 0.12,
                           child: Text(
-                            '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
+                            '"Unlock Coins & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
                             style: style.regular12Grey?.copyWith(),
                           ),
                         ),
