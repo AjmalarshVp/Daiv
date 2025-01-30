@@ -25,6 +25,8 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
   late VideoPlayerController playerController;
   bool isLoading = false;
   ReelsModel? response;
+  List<Map<int, bool>> favDatas = [];
+  List<FavData> favData = [];
 
   @override
   Widget build(BuildContext context) {
@@ -75,29 +77,61 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             if (state is Reels) {
               response = state.data;
               isLoading = false;
+
+              // Creating a list of FavData objects
+
+              for (int idx = 0; idx < response!.content.length; idx++) {
+                final reel = response!.content[idx];
+                final likeCount = reel.reels.likeCount;
+                final isLiked = reel.userReelInteraction.liked;
+
+                // Ensure the list has enough entries
+                while (favData.length <= idx) {
+                  favData.add(FavData(
+                      isLiked: false, reelsCount: 0)); // Add a default entry
+                }
+
+                // Update the favData list with new FavData at the current index
+                favData[idx] = FavData(isLiked: isLiked, reelsCount: likeCount);
+              }
+
+              print(
+                  "Updated Fav Data: ${favData[0].isLiked},${favData[0].reelsCount}");
             }
           },
           builder: (context, state) {
             if (!isLoading && response != null) {
               return PageView.builder(
-                itemCount: 5,
-                scrollDirection: Axis.vertical,
-                itemBuilder: (ctx, idx) => ReelsPlayer(
-                  reelContent: response!.content[idx],
-                  player: (VideoPlayerController controller) {
-                    playerController = controller;
-                  },
-                  onLike: (int id) {
-                    context.read<ReelBloc>().add(
-                          InteractWithReelEvent(
-                            reelId: id,
-                            isLiked: response!
-                                .content[idx].userReelInteraction.liked,
-                          ),
-                        );
-                  },
-                ),
-              );
+                  itemCount: 5,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (ctx, idx) {
+                    return ReelsPlayer(
+                      index: idx,
+                      reelContent: response!.content[idx],
+                      player: (VideoPlayerController controller) {
+                        playerController = controller;
+                      },
+                      onLike: (int id, bool isLiked, int count) {
+                        context.read<ReelBloc>().add(
+                              InteractWithReelEvent(
+                                reelId: id,
+                                isLiked: !response!
+                                    .content[idx].userReelInteraction.liked,
+                              ),
+                            );
+                        if (isLiked) {
+                          favData[idx] =
+                              FavData(isLiked: true, reelsCount: count);
+                        } else {
+                          favData[idx] =
+                              FavData(isLiked: false, reelsCount: count);
+                        }
+                      },
+                      favData: favDatas,
+                      isLiked: favData[idx].isLiked,
+                      reelsCount: favData[idx].reelsCount,
+                    );
+                  });
             } else {
               return Container(
                 color: Colors.black,
@@ -106,6 +140,33 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           },
         ),
       ),
+    );
+  }
+}
+
+class FavData {
+  bool isLiked;
+  int reelsCount;
+
+  // Constructor to initialize the values
+  FavData({
+    required this.isLiked,
+    required this.reelsCount,
+  });
+
+  // A method to convert the object to a map
+  Map<String, dynamic> toMap() {
+    return {
+      'isLiked': isLiked,
+      'reelsCount': reelsCount,
+    };
+  }
+
+  // A method to create an object from a map
+  factory FavData.fromMap(Map<String, dynamic> map) {
+    return FavData(
+      isLiked: map['isLiked'] ?? false,
+      reelsCount: map['reelsCount'] ?? 0,
     );
   }
 }
