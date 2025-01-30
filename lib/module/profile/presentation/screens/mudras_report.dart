@@ -51,7 +51,7 @@ class MudrasReporteState extends State<MudrasReport> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Mudras',
+        title: 'Coins',
         favIcon: false,
         notificationIcon: false,
         cartIcon: false,

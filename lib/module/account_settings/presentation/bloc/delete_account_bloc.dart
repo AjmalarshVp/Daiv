@@ -67,16 +67,11 @@
 //
 //
 
-
-
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/delete_account_repository_impl.dart';
-
 import 'delete_account_event.dart';
 import 'delete_account_state.dart';
-
 
 class DeleteBloc extends Bloc<DeleteEvent, DeleteState> {
   final DeleteAccountRepository repository;
@@ -99,7 +94,6 @@ class DeleteBloc extends Bloc<DeleteEvent, DeleteState> {
         emit(DeleteErrorState('Failed to delete account'));
       }
     } catch (e) {
-      print('Error during account deletion: $e');
       emit(DeleteErrorState(e.toString()));
     }
   }
@@ -111,7 +105,6 @@ class DeleteBloc extends Bloc<DeleteEvent, DeleteState> {
       final reasons = await repository.fetchDeleteReasons();
       emit(DeleteReasonLoadedState(reasons: reasons, selectedReasonIds: {}));
     } catch (e) {
-      print('Error fetching delete reasons: $e');
       emit(DeleteErrorState('Failed to fetch delete reasons: ${e.toString()}'));
     }
   }
@@ -120,8 +113,8 @@ class DeleteBloc extends Bloc<DeleteEvent, DeleteState> {
       SelectDeleteReason event, Emitter<DeleteState> emit) {
     if (state is DeleteReasonLoadedState) {
       final currentState = state as DeleteReasonLoadedState;
-      final updatedSelectedIds =
-      Set<int>.from(currentState.selectedReasonIds)..add(event.reasonId);
+      final updatedSelectedIds = Set<int>.from(currentState.selectedReasonIds)
+        ..add(event.reasonId);
       emit(DeleteReasonLoadedState(
         reasons: currentState.reasons,
         selectedReasonIds: updatedSelectedIds,
@@ -133,8 +126,8 @@ class DeleteBloc extends Bloc<DeleteEvent, DeleteState> {
       DeselectDeleteReason event, Emitter<DeleteState> emit) {
     if (state is DeleteReasonLoadedState) {
       final currentState = state as DeleteReasonLoadedState;
-      final updatedSelectedIds =
-      Set<int>.from(currentState.selectedReasonIds)..remove(event.reasonId);
+      final updatedSelectedIds = Set<int>.from(currentState.selectedReasonIds)
+        ..remove(event.reasonId);
       emit(DeleteReasonLoadedState(
         reasons: currentState.reasons,
         selectedReasonIds: updatedSelectedIds,

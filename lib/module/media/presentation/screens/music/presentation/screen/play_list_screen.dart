@@ -43,7 +43,6 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
     return BlocProvider.value(
