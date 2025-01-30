@@ -17,4 +17,6 @@ abstract class FavRepo {
   Future<bool> likeBook(int id);
 
   Future<bool> likeVideo(int id);
+
+  Future<bool> likeTemple(int id);
 }

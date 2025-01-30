@@ -37,13 +37,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     {'icon': SvgIcons.songIcon, 'name': 'Music'},
     {'icon': SvgIcons.videoIcon, 'name': 'Videos'},
     {'icon': SvgIcons.bookIcon, 'name': 'Books'},
-    {'icon': SvgIcons.pujariIcon, 'name': 'Pujari'},
-    {'icon': SvgIcons.samagriIcon, 'name': 'Samagri'},
-    {'icon': SvgIcons.poojaIcon, 'name': 'Puja Kit'},
-    {'icon': SvgIcons.communityIcon, 'name': 'Community'},
-    {'icon': SvgIcons.sevaaIcon, 'name': 'Seva'},
-    {'icon': SvgIcons.prasadamIcon, 'name': 'Prasadam'},
-    {'icon': SvgIcons.donationIcon, 'name': 'Donation'},
   ];
 
   List<SearchVideoModel> videoResponseList = [];
@@ -101,7 +94,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 hintText: 'Search',
-                // contentPadding: const EdgeInsets.only(top: 15),
+                contentPadding: const EdgeInsets.only(top: 13),
                 hintStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .regular12!
@@ -110,7 +103,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                       fontSize: 13,
                     ),
                 isDense: true,
-                contentPadding: EdgeInsets.only(top: 10),
                 prefixIcon: CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
                   height: 20.h,
@@ -135,8 +127,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             create: (context) => _bloc,
             child: BlocConsumer<SearchBloc, SearchState>(
               listener: (context, state) {
-                // Add your listener logic if required
-                print('curr state $state');
                 if (state is SearchingState) {
                   isLoading = true;
                 }

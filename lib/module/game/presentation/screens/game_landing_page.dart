@@ -176,7 +176,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         Padding(
                           padding: const EdgeInsets.only(left: 8.0),
                           child: Text(
-                            "Mudras: $mudras",
+                            "Coins: $mudras",
                             style: const TextStyle(
                               color: Color(0xff020101),
                               fontSize: 14,
@@ -540,7 +540,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                           ),
                                         ),
                                         TextWidget(
-                                          textContent: 'Earned $val Mudras !!',
+                                          textContent: 'Earned $val Coins !!',
                                           tStyle: style.regular14!.copyWith(
                                             color: Colors.black,
                                           ),

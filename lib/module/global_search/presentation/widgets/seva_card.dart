@@ -1,11 +1,9 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
@@ -21,23 +19,6 @@ class SevaCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            TextWidget(
-              textContent: 'Ganesha Temples (Seva, Donation & Prasadam)',
-              tStyle: style.bold14!,
-            ),
-            // TextWidget(
-            //   textContent: 'See More',
-            //   tStyle: style.medium14!.copyWith(
-            //     color: const Color(0xff8C5E26),
-            //     decoration: TextDecoration.underline,
-            //     decorationColor: const Color(0xff8C5E26),
-            //   ),
-            // ),
-          ],
-        ),
         12.hGap,
         SizedBox(
           height: 298.h,

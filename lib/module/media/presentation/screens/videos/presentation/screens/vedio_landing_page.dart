@@ -27,6 +27,7 @@ class VideoLandingPage extends StatefulWidget {
 
 class _VideoLandingPageState extends State<VideoLandingPage> {
   late VideoBloc _bloc;
+  bool canShare = true;
 
   @override
   void initState() {
@@ -68,7 +69,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       return RecentVideoWidget(
                         categoryName: 'Continue Watching',
                         data: state.model,
-                        onPressedThreeDot: (index) => _showCustomBottomSheet(
+                        onPressedThreeDot: (index) => videoBottomSheet(
                             context, context, index.favourite, index.videoId,
                             isRecentlyPlayed: true),
                         onPop: () {
@@ -96,7 +97,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         showMore: true,
                         categoryName: 'Trending Videos',
                         data: state.model,
-                        onPressedThreeDot: (index) => _showCustomBottomSheet(
+                        onPressedThreeDot: (index) => videoBottomSheet(
                             context, context, index.favourite, index.id,
                             isTrending: true),
                         onPop: () {
@@ -131,7 +132,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                               _bloc.add(GetAllRecentVideo());
                             },
                             onPressedThreeDot: (index, blocCtx, categoryId) =>
-                                _showCustomBottomSheet(
+                                videoBottomSheet(
                                     context, blocCtx, index.favourite, index.id,
                                     isAll: true, categoryId: categoryId),
                           );
@@ -150,7 +151,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
     );
   }
 
-  void _showCustomBottomSheet(
+  void videoBottomSheet(
     BuildContext ctx,
     BuildContext blocCtx,
     bool isFav,
@@ -234,7 +235,18 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                     15.hGap,
                     GestureDetector(
                       onTap: () async {
-                        Share.share(appLocalizations.videoShareTemplates);
+                        ShareResult result;
+                        if (canShare) {
+                          canShare = false;
+
+                          result = await Share.share(
+                              appLocalizations.videoShareTemplates);
+
+                          if (result.status == ShareResultStatus.dismissed ||
+                              result.status == ShareResultStatus.success) {
+                            canShare = true;
+                          }
+                        }
                       },
                       child: Row(
                         children: [

@@ -51,7 +51,7 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      Text('My Mudras : $coinsCount', style: style.bold14),
+                      Text('My Coins : $coinsCount', style: style.bold14),
                     ],
                   ),
                 ),

@@ -179,9 +179,11 @@ final class SevaRepositoryImpl implements ISevaRepository {
 
   @override
   Future<TempleExploreModel> getExploreTemples() async {
-    final res = await _networkService.get(
-      endpoint: ApiEndPoints.getExploreTemple,
-    );
+    final res = await _networkService
+        .get(endpoint: ApiEndPoints.getExploreTemple, queryParameters: {
+      'page': 0,
+      'size': 1000,
+    });
     return TempleExploreModel.fromJson(res.body);
   }
 

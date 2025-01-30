@@ -190,7 +190,10 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     return 0.hGap;
                                   }
                                   return TempleItemWidget(
-                                    templeItem: state.data,
+                                    templeItem: state.data, onLike: (int id) {
+                                    _bloc.add(LikeUnLikeTemple(id: id));
+                                    _bloc.add(GetFavTemples());
+                                  },
                                   );
                                 } else {
                                   return 0.hGap;

@@ -398,7 +398,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         SizedBox(
                           height: size.height * 0.12,
                           child: Text(
-                            '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
+                            '"Unlock Coins & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
                             style: style.regular12Grey?.copyWith(),
                           ),
                         ),
@@ -559,153 +559,152 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 ),
                                 10.hGap,
                                 Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(5),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          color: Colors.white,
-                                          border: Border.all(
-                                            color: theme.disabledColor
-                                                .withOpacity(0.3),
-                                          ),
-                                          gradient: LinearGradient(
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.center,
-                                            colors: [
-                                              const Color(0xFF63FF14)
-                                                  .withOpacity(0.1),
-                                              Colors.white.withOpacity(0.1),
-                                            ],
-                                          ),
+                                    Container(
+                                      height:75.h,
+                                      padding: const EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(14),
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor
+                                              .withOpacity(0.3),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Shubh Muhurat',
-                                              style: style.bold14?.copyWith(
-                                                color: const Color(0xFF009945),
-                                              ),
-                                            ),
-                                            7.hGap,
-                                            // PanchangText(
-                                            //   textExtractor: (panchang) {
-                                            //     final start =
-                                            //         panchang.amritKaal?.start ??
-                                            //             "";
-                                            //     final end =
-                                            //         panchang.amritKaal?.end ?? "";
-                                            //     return (start.isNotEmpty &&
-                                            //             end.isNotEmpty)
-                                            //         ? "$start $end"
-                                            //         : start.isNotEmpty
-                                            //             ? start
-                                            //             : end;
-                                            //   },
-                                            //   style: style.regular14lightGrey,
-                                            //   defaultMessage: "",
-                                            // ),
-
-                                            PanchangText(
-                                              textExtractor: (panchang) {
-                                                final start =
-                                                    panchang.amritKaal?.start ??
-                                                        "";
-                                                final end =
-                                                    panchang.amritKaal?.end ??
-                                                        "";
-
-                                                // Helper function to format time without seconds
-                                                String formatTime(String time) {
-                                                  if (time.isEmpty) return "";
-                                                  try {
-                                                    final parsedTime = DateFormat(
-                                                            "hh:mm:ss a")
-                                                        .parse(
-                                                            time); // Parse time with seconds
-                                                    return DateFormat("hh:mm a")
-                                                        .format(
-                                                            parsedTime); // Format without seconds
-                                                  } catch (e) {
-                                                    return time; // Return the original if parsing fails
-                                                  }
-                                                }
-
-                                                final formattedStart =
-                                                    formatTime(start);
-                                                final formattedEnd =
-                                                    formatTime(end);
-
-                                                return (formattedStart
-                                                            .isNotEmpty &&
-                                                        formattedEnd.isNotEmpty)
-                                                    ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                                    : formattedStart.isNotEmpty
-                                                        ? formattedStart
-                                                        : formattedEnd;
-                                              },
-                                              style: style.regularGrey14,
-                                              defaultMessage: "",
-                                            )
+                                        gradient: LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.center,
+                                          colors: [
+                                            const Color(0xFF63FF14)
+                                                .withOpacity(0.1),
+                                            Colors.white.withOpacity(0.1),
                                           ],
                                         ),
                                       ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Shubh Muhurat',
+                                            style: style.bold14?.copyWith(
+                                              color: const Color(0xFF009945),
+                                            ),
+                                          ),
+                                          7.hGap,
+                                          // PanchangText(
+                                          //   textExtractor: (panchang) {
+                                          //     final start =
+                                          //         panchang.amritKaal?.start ??
+                                          //             "";
+                                          //     final end =
+                                          //         panchang.amritKaal?.end ?? "";
+                                          //     return (start.isNotEmpty &&
+                                          //             end.isNotEmpty)
+                                          //         ? "$start $end"
+                                          //         : start.isNotEmpty
+                                          //             ? start
+                                          //             : end;
+                                          //   },
+                                          //   style: style.regular14lightGrey,
+                                          //   defaultMessage: "",
+                                          // ),
+
+                                          PanchangText(
+                                            textExtractor: (panchang) {
+                                              final start =
+                                                  panchang.amritKaal?.start ??
+                                                      "";
+                                              final end =
+                                                  panchang.amritKaal?.end ??
+                                                      "";
+
+                                              // Helper function to format time without seconds
+                                              String formatTime(String time) {
+                                                if (time.isEmpty) return "";
+                                                try {
+                                                  final parsedTime = DateFormat(
+                                                          "hh:mm:ss a")
+                                                      .parse(
+                                                          time); // Parse time with seconds
+                                                  return DateFormat("hh:mm a")
+                                                      .format(
+                                                          parsedTime); // Format without seconds
+                                                } catch (e) {
+                                                  return time; // Return the original if parsing fails
+                                                }
+                                              }
+
+                                              final formattedStart =
+                                                  formatTime(start);
+                                              final formattedEnd =
+                                                  formatTime(end);
+
+                                              return (formattedStart
+                                                          .isNotEmpty &&
+                                                      formattedEnd.isNotEmpty)
+                                                  ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                                  : formattedStart.isNotEmpty
+                                                      ? formattedStart
+                                                      : formattedEnd;
+                                            },
+                                            style: style.regularGrey14,
+                                            defaultMessage: "",
+                                          )
+                                        ],
+                                      ),
                                     ),
                                     10.wGap,
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(5),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          color: Colors.white,
-                                          border: Border.all(
-                                            color: theme.disabledColor
-                                                .withOpacity(0.3),
-                                          ),
-                                          gradient: LinearGradient(
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.center,
-                                            colors: [
-                                              Colors.red.withOpacity(0.1),
-                                              Colors.white.withOpacity(0.1),
-                                            ],
-                                          ),
+                                    Container(
+                                      height:75.h,
+                                      padding: const EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(14),
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor
+                                              .withOpacity(0.3),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Rahu Kaal',
-                                              style: style.bold14?.copyWith(
-                                                color: Colors.red,
-                                              ),
-                                            ),
-                                            7.hGap,
-                                            // PanchangText(
-                                            //   textExtractor: (panchang) =>
-                                            //       panchang.rahuKaal,
-                                            //   style: style.regularGrey14,
-                                            //   defaultMessage: "",
-                                            // ),
-                                            PanchangText(
-                                              textExtractor: (panchang) {
-                                                final rahuKaal =
-                                                    panchang.rahuKaal ?? "";
-                                                return rahuKaal
-                                                    .replaceAll("to", "-")
-                                                    .trim();
-                                              },
-                                              style: style.regularGrey14,
-                                              defaultMessage: "",
-                                            )
+                                        gradient: LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.center,
+                                          colors: [
+                                            Colors.red.withOpacity(0.1),
+                                            Colors.white.withOpacity(0.1),
                                           ],
                                         ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Rahu Kaal',
+                                            style: style.bold14?.copyWith(
+                                              color: Colors.red,
+                                            ),
+                                          ),
+                                          7.hGap,
+                                          // PanchangText(
+                                          //   textExtractor: (panchang) =>
+                                          //       panchang.rahuKaal,
+                                          //   style: style.regularGrey14,
+                                          //   defaultMessage: "",
+                                          // ),
+                                          PanchangText(
+                                            textExtractor: (panchang) {
+                                              final rahuKaal =
+                                                  panchang.rahuKaal ?? "";
+                                              return rahuKaal
+                                                  .replaceAll("to", "-")
+                                                  .trim();
+                                            },
+                                            style: style.regularGrey14,
+                                            defaultMessage: "",
+                                          )
+                                        ],
                                       ),
                                     ),
                                   ],
