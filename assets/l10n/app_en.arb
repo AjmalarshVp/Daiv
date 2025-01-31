@@ -270,7 +270,7 @@
       "total": "Total",
       "downloadReceipt": "Download Receipt.",
       "addClips": "Add Clips",
-      "myMudras": "My Mudras {coinsCount}",
+      "myCoins": "My Coins {coinsCount}",
       "myFollowers": "Followers",
       "myFollowing": "Following",
       "myDonations": "My Donations",

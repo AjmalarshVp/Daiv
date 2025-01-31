@@ -238,6 +238,7 @@ class GameDialogBox {
     final theme = Theme.of(context);
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -250,14 +251,6 @@ class GameDialogBox {
             width: 250.w,
             child: Column(
               children: [
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: CustomSvgIcons(
-                    height: 30.h,
-                    onTap: () => context.pop(),
-                    icon: SvgIcons.closeCircleIcon,
-                  ),
-                ),
                 TextWidget(
                   textContent: 'Wohooo!',
                   tStyle: theme
