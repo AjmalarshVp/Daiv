@@ -1,8 +1,6 @@
 import 'dart:developer';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -13,6 +11,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddNewAddressScreen extends StatefulWidget {
   const AddNewAddressScreen({super.key});
@@ -76,9 +75,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Add Address',
+        title: appLocalization.addAddress,
       ),
       body: SafeArea(
         child: Stack(
@@ -114,7 +114,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             ),
                             5.wGap,
                             Text(
-                              'Use my current location',
+                              appLocalization.useMyCurrentlocation,
                               style: style.bold14,
                             ),
                           ],
@@ -123,7 +123,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     20.hGap,
                     Text(
-                      'Pincode*',
+                      appLocalization.pincode,
                       style: style.bold14,
                     ),
                     Row(
@@ -143,7 +143,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'City*',
+                                '${appLocalization.city}*',
                                 style: style.bold14,
                               ),
                               Row(
@@ -164,7 +164,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'State*',
+                                '${appLocalization.state}*',
                                 style: style.bold14,
                               ),
                               Row(
@@ -183,7 +183,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     20.hGap,
                     Text(
-                      'Flat no / Building name*',
+                      appLocalization.flatNoBuildingName,
                       style: style.bold14,
                     ),
                     Row(
@@ -197,7 +197,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     20.hGap,
                     Text(
-                      'Locality / Street / Area*',
+                      appLocalization.localityStreetArea,
                       style: style.bold14,
                     ),
                     Row(
@@ -214,7 +214,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Use as default address'),
+                        Text('${appLocalization.useasDefaultAddress}*'),
                         Align(
                           alignment: Alignment.center,
                           child: CupertinoSwitch(
@@ -235,7 +235,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     40.hGap,
                     Text(
-                      'Contact Name*',
+                      appLocalization.contactName,
                       style: style.bold14,
                     ),
                     Row(
@@ -249,7 +249,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     ),
                     20.hGap,
                     Text(
-                      'Phone number*',
+                      appLocalization.phoneNumber,
                       style: style.bold14,
                     ),
                     Container(
@@ -360,7 +360,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                                 if (_formKey.currentState!.validate()) {}
                               }
                             },
-                            label: 'Save Address',
+                            label: appLocalization.saveAddress,
                             isDisable: (_pinCodeController.text.isEmpty ||
                                 _localityStreetAreaController.text.isEmpty ||
                                 _stateController.text.isEmpty ||

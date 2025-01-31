@@ -13,7 +13,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../core/network/network_service.dart';
 import '../../domain/astro_repository_impl.dart';
 
@@ -28,23 +28,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
   late AstroBloc heroBloc;
   bool isRashiSelected = false;
   RashiModel? currSelectedRashi;
-  late String zodiac = 'Aries';
+  String zodiac = 'Aries';
 
   String selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  List<RashiModel> rashiList = [
-    RashiModel(rashiName: 'Aries', icon: AssetsPath.ariesIcon),
-    RashiModel(rashiName: 'Taurus', icon: AssetsPath.taurusIcon),
-    RashiModel(rashiName: 'Gemini', icon: AssetsPath.geminiIcon),
-    RashiModel(rashiName: 'Cancer', icon: AssetsPath.cancerIcon),
-    RashiModel(rashiName: 'Leo', icon: AssetsPath.leoIcon),
-    RashiModel(rashiName: 'Virgo', icon: AssetsPath.virgoIcon),
-    RashiModel(rashiName: 'Libra', icon: AssetsPath.libraIcon),
-    RashiModel(rashiName: 'Scorpio', icon: AssetsPath.scorpioIcon),
-    RashiModel(rashiName: 'Sagittarius', icon: AssetsPath.sagittariusIcon),
-    RashiModel(rashiName: 'Capricorn', icon: AssetsPath.capricornIcon),
-    RashiModel(rashiName: 'Aquarius', icon: AssetsPath.aquariusIcon),
-    RashiModel(rashiName: 'Pisces', icon: AssetsPath.piscesIcon),
-  ];
 
 // Assuming you have a method that selects a rashi
   void selectRashi(RashiModel rashi) {
@@ -67,6 +53,21 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
+    List<RashiModel> rashiList = [
+      RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
+      RashiModel(rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
+      RashiModel(rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
+      RashiModel(rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
+      RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
+      RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
+      RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
+      RashiModel(rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
+      RashiModel(rashiName: appLocalization.sagittarius, icon: AssetsPath.sagittariusIcon),
+      RashiModel(rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
+      RashiModel(rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
+      RashiModel(rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
+    ];
 
     return SingleChildScrollView(
       child: BlocProvider(
@@ -95,7 +96,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     ),
                   ),
                   Text(
-                    'Select your Rashi',
+                    appLocalization.selectYourRashi,
                     style: style.bold16,
                   ),
                 ],
@@ -159,7 +160,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                             });
                           },
                           child: Text(
-                            'Want to change rashi?',
+                            appLocalization.wantToChangeRashi,
                             style: style.medium14?.copyWith(
                               color: theme.primaryColor,
                               decoration: TextDecoration.underline,
@@ -255,7 +256,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                         padding: const EdgeInsets.all(15),
                         child: Text(
-                          'View Details',
+                          appLocalization.viewDetails,
                           style: style.bold14,
                         ),
                       ),
@@ -283,8 +284,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                             setState(() {
                               currSelectedRashi = rashiList[idx];
                               isRashiSelected = true;
-                              print(
-                                  "____________________________________________");
                               selectRashi(rashiList[idx]);
                               print(rashiList[idx]
                                   .icon); // Debugging the icon path
@@ -356,7 +355,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                   ),
                 ),
                 Text(
-                  'Explore Sacred Signs',
+                  appLocalization.exploreSacredSigns,
                   style: style.bold16,
                 ),
               ],
@@ -387,7 +386,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                               8.wGap,
                               Expanded(
                                 child: Text(
-                                  'Spin the Bhagya chakra',
+                                  appLocalization.spinBhagyaChakra,
                                   style: style.bold16,
                                 ),
                               ),
@@ -398,7 +397,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         SizedBox(
                           height: size.height * 0.12,
                           child: Text(
-                            '"Unlock Coins & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
+                            appLocalization.unlockRewards,
                             style: style.regular12Grey?.copyWith(),
                           ),
                         ),
@@ -406,7 +405,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         CommonElevatedButton(
                           onPressed: () =>
                               context.push(Routes.bhagyaChakraLandingPage),
-                          label: 'Try your luck!',
+                          label: appLocalization.tryYourLuck,
                           // width: 90,
                           height: 40,
                           width: 120,
@@ -444,7 +443,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                               8.wGap,
                               Expanded(
                                 child: Text(
-                                  'Get a Divine Message',
+                                  appLocalization.getDivineMessage,
                                   style: style.bold16,
                                 ),
                               ),
@@ -455,14 +454,14 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         SizedBox(
                           height: size.height * 0.12,
                           child: Text(
-                            '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
+                            '"${appLocalization.chooseCardOrNumber}"',
                             style: style.regular12Grey?.copyWith(),
                           ),
                         ),
                         12.hGap,
                         CommonElevatedButton(
                           onPressed: () => context.push(Routes.tarotCardScreen),
-                          label: 'Try your luck!',
+                          label: appLocalization.tryYourLuck,
                           // width: 90,
                           height: 40,
                           width: 120,
@@ -519,7 +518,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Panchang',
+                                      appLocalization.panchang,
                                       style: style.bold18,
                                     ),
                                     // GestureDetector(
@@ -539,7 +538,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 10.hGap,
 
                                 Text(
-                                  "Today",
+                                  appLocalization.today,
                                   style: style.bold14,
                                 ),
                                 // PanchangText(
@@ -587,7 +586,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'Shubh Muhurat',
+                                            appLocalization.shubhMuhurat,
                                             style: style.bold14?.copyWith(
                                               color: const Color(0xFF009945),
                                             ),
@@ -681,7 +680,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'Rahu Kaal',
+                                            appLocalization.rahuKaal,
                                             style: style.bold14?.copyWith(
                                               color: Colors.red,
                                             ),

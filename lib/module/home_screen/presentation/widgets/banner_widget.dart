@@ -8,12 +8,14 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreenBannerWidget extends StatelessWidget {
   const HomeScreenBannerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
@@ -39,7 +41,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '"Looking for blessings?',
+                      '"${appLocalization.lookingForBlessings}',
                       style: theme
                           .extension<TextStyleThemeExtension>()
                           ?.bold18!
@@ -48,7 +50,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                           ),
                     ),
                     Text(
-                      'Book a Seva at the temple of your choice, anytime and anywhere.”',
+                      '${appLocalization.bookASeva}"',
                       style: theme
                           .extension<TextStyleThemeExtension>()
                           ?.medium12!
@@ -72,7 +74,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
                         }
                       },
                       shadow: true,
-                      label: "Explore Seva Booking",
+                      label: appLocalization.exploreSevaBooking,
                       width: 185.w,
                       height: 40.h,
                       labelTStyle:

@@ -17,6 +17,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key});
@@ -44,6 +45,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider<SevaBloc>(
       create: (context) => _sevaBloc,
 
@@ -90,7 +92,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           SizedBox(
                             width: 150,
                             child: Text(
-                              "Hi, ${state.userProfile.fullName ?? ''}",
+                              "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context)
                                   .extension<TextStyleThemeExtension>()
@@ -113,7 +115,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                         ),
                         10.wGap,
                         Text(
-                          "Hi, ",
+                          "${appLocalization.hi}, ",
                           style: Theme.of(context)
                               .extension<TextStyleThemeExtension>()
                               ?.medium16!
@@ -260,8 +262,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   right: 10,
                                 ),
                                 child: CommonSeeMoreListTile(
-                                  txt: 'Explore Temples',
-                                  seeMoreText: 'Show More',
+                                  txt: appLocalization.exploreTemple,
+                                  seeMoreText: appLocalization.showMore,
                                   isSeeMore: true,
                                   onTap: () {
                                     context.push(

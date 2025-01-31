@@ -11,7 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../core/network/network_service.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
@@ -50,7 +50,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -210,14 +210,14 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Panchang',
+                            appLocalization.panchang,
                             style: style.bold18,
                           ),
                         ],
                       ),
                       10.hGap,
                       Text(
-                        "Today",
+                        appLocalization.today,
                         style: style.bold14,
                       ),
                       // PanchangText(
@@ -239,7 +239,8 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         children: [
                           Container(
                             height: 75.h,
-                            padding:  EdgeInsets.symmetric(horizontal: 7.w,vertical: 5.h),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 7.w, vertical: 5.h),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
                               color: Colors.white,
@@ -259,7 +260,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Shubh Muhurat',
+                                  appLocalization.shubhMuhurat,
                                   style: style.bold14?.copyWith(
                                     color: const Color(0xFF009945),
                                   ),
@@ -324,7 +325,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Rahu Kaal',
+                                  appLocalization.rahuKaal,
                                   style: style.bold14?.copyWith(
                                     color: Colors.red,
                                   ),
@@ -377,11 +378,11 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                     ? (_selectedDay!.year == today.year &&
                             _selectedDay!.month == today.month &&
                             _selectedDay!.day == today.day
-                        ? 'Today\'s Events'
+                        ? appLocalization.todaysEvents
                         : _selectedDay!.isBefore(today)
-                            ? 'Past Events'
-                            : 'Upcoming Events')
-                    : 'Upcoming Events',
+                            ? appLocalization.pastEvents
+                            : appLocalization.upcomingEvents)
+                    : appLocalization.upcomingEvents,
                 style: style.bold18,
               ),
             ],
@@ -547,7 +548,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                             },
                           )
                         : Text(
-                            "No events for this date",
+                            appLocalization.noEvents,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
