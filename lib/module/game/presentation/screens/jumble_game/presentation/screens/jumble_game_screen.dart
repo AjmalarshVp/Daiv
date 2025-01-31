@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -6,6 +7,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_re
 import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_word_game_model.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/domain/jumble_game_repository_impl.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/bloc/jumble_bloc.dart';
+import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -14,7 +16,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 
 class JumbleGameScreen extends StatefulWidget {
   const JumbleGameScreen({super.key});
@@ -122,14 +123,13 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             isResultsChecking = false;
             if (jumbleGameResult != null) {
               timer?.cancel();
-              print('res ${jumbleGameResult!.currentAttemptSuccessful}');
               if (jumbleGameResult!.currentAttemptSuccessful!) {
                 GameDialogBox.showWohDialog(context,
                     desc: 'Congratulations Levelled Up',
                     buttonName: 'Go to levels', onTap: () {
                   context.pop();
                   context.pop();
-                });
+                }, coins: jumbleGameResult!.pointsEarned?.toInt() ?? 0);
               } else {
                 GameDialogBox.showFailureDialog(context,
                     buttonName: 'Try again!',
