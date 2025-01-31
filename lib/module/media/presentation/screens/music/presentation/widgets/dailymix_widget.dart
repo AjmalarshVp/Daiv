@@ -34,17 +34,18 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
         ),
         const SizedBox(height: 12),
         Column(
-          children: widget.mixes.map((mix) => _buildMixContainer(mix)).toList(),
-        ),
+            children: List.generate(widget.mixes.length, (index) {
+          return _buildMixContainer(widget.mixes[index], index);
+        })),
       ],
     );
   }
 
-  Widget _buildMixContainer(SongResponseList mix) {
+  Widget _buildMixContainer(SongResponseList mix, int index) {
     return GestureDetector(
       onTap: () {
         context.push(Routes.songPlayerScreen,
-            extra: SongPLayerArguments(index: 0, songs: widget.mixes));
+            extra: SongPLayerArguments(index: index, songs: widget.mixes));
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -68,6 +69,12 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
               width: 40,
               height: 40,
               fit: BoxFit.cover,
+              errorBuilder: (ctx, _, __) {
+                return const SizedBox(
+                  width: 40,
+                  height: 40,
+                );
+              },
             ),
             const SizedBox(width: 12),
             Column(

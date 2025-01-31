@@ -55,15 +55,6 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalizations = AppLocalizations.of(context)!;
 
-    // Variables for user data
-    String? userImage;
-    String userGender = 'male';
-    String userName = 'Rohan Kunath';
-    String userBio = 'Parmashiva is the almighty 🙏';
-    List<String> imageList = [
-      AssetsPath.mudraTopCoin,
-      AssetsPath.mudraTopCoin,
-    ];
     int totalCoins = 0;
     int followersCount = 0;
     int followingCount = 0;
@@ -93,7 +84,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
             if (state is AllCoinsFetchedState) {
               totalCoins = state.coins.totalPointsEarned?.toInt() ?? 0;
             }
-            if (state is UserProfileFetchedState) {
+            if (state is UserProfileLoadedState) {
               profileData = state.userProfile;
             }
             if (state is FollowersAndFollowingCountFetchedState) {
@@ -213,6 +204,10 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                   followers: followersCount,
                                   following: followingCount,
                                   coinsCount: totalCoins,
+                                  onBackUpdate: () {
+                                    editProfileBloc
+                                        .add(GetFollowersAndFollowingEvent());
+                                  },
                                 ),
                               ),
                               20.hGap,
@@ -261,7 +256,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                   const Icon(Icons
                                                       .camera_alt_outlined),
                                                   5.hGap,
-                                                  const Text('Add Clip'),
+                                                  const Text('Add Clips'),
                                                 ],
                                               ),
                                             ),
@@ -309,13 +304,14 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                       const Icon(Icons
                                                           .camera_alt_outlined),
                                                       5.hGap,
-                                                      const Text('Add Clip'),
+                                                      const Text('Add Clips'),
                                                     ],
                                                   ),
                                                 ),
                                               )
                                             : MyPost(
                                                 onPressed: () {
+                                                  print('on tap');
                                                   context
                                                       .push(
                                                           Routes.myReelsScreen,

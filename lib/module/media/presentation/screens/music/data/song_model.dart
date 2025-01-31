@@ -35,7 +35,10 @@ class SongModel {
             ? null
             : DateTime.parse(json["updatedAt"]),
         songResponseList: json["songResponseList"] == null
-            ? []
+            ? json["songs"] == null
+                ? []
+                : List<SongResponseList>.from(
+                    json["songs"]!.map((x) => SongResponseList.fromJson(x)))
             : List<SongResponseList>.from(json["songResponseList"]!
                 .map((x) => SongResponseList.fromJson(x))),
       );

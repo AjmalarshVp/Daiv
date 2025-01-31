@@ -9,6 +9,7 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 
 class FavRepoImpl extends FavRepo {
   final NetworkService _service = NetworkService();
+
   @override
   Future<List<FavVideo>> getAllFavVideo() async {
     try {
@@ -113,6 +114,44 @@ class FavRepoImpl extends FavRepo {
       return model.content;
     } catch (e) {
       return [];
+    }
+  }
+
+  @override
+  Future<bool> likeVideo(int id) async {
+    try {
+      NetworkResponseModel responseModel = await _service.put(
+          endpoint: ApiEndPoints.putFavVideo, queryParameters: {'videoId': id});
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      if (responseModel.code == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> likeTemple(int id) async {
+    try {
+      NetworkResponseModel responseModel = await _service.post(
+          endpoint: ApiEndPoints.addTempleFav, queryParameters: {
+        'templeId': id.toString(),
+      },);
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      if (responseModel.code == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      return false;
     }
   }
 }

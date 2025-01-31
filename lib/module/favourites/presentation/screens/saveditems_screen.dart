@@ -33,7 +33,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
     _bloc = FavBloc(FavRepoImpl())..add(GetFavVideos());
     _bloc.add(GetFavMusics());
     _bloc.add(GetFavBooks());
-    _bloc.add(GetFavTemples());
+    // _bloc.add(GetFavTemples());
 
     super.initState();
   }
@@ -101,35 +101,35 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
               create: (context) => _bloc,
               child: Column(
                 children: [
-                  ValueListenableBuilder(
-                    valueListenable: isFavoriteSelected,
-                    builder: (context, val, _) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildButton(
-                            label: "Favorites",
-                            isSelected: val,
-                            onTap: () {
-                              isFavoriteSelected.value = true;
-                              _bloc.add(GetFavVideos());
-                              _bloc.add(GetFavMusics());
-                              _bloc.add(GetFavBooks());
-                              _bloc.add(GetFavTemples());
-                            },
-                          ),
-                          const SizedBox(width: 16),
-                          _buildButton(
-                            label: "Wishlist",
-                            isSelected: !val,
-                            onTap: () {
-                              isFavoriteSelected.value = false;
-                            },
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                  // ValueListenableBuilder(
+                  //   valueListenable: isFavoriteSelected,
+                  //   builder: (context, val, _) {
+                  //     return Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         _buildButton(
+                  //           label: "Favorites",
+                  //           isSelected: val,
+                  //           onTap: () {
+                  //             isFavoriteSelected.value = true;
+                  //             _bloc.add(GetFavVideos());
+                  //             _bloc.add(GetFavMusics());
+                  //             _bloc.add(GetFavBooks());
+                  //             _bloc.add(GetFavTemples());
+                  //           },
+                  //         ),
+                  //         const SizedBox(width: 16),
+                  //         _buildButton(
+                  //           label: "Wishlist",
+                  //           isSelected: !val,
+                  //           onTap: () {
+                  //             isFavoriteSelected.value = false;
+                  //           },
+                  //         ),
+                  //       ],
+                  //     );
+                  //   },
+                  // ),
                   ValueListenableBuilder(
                     valueListenable: isFavoriteSelected,
                     builder: (context, val, _) {
@@ -172,34 +172,44 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     return 0.hGap;
                                   }
                                   return VideosItemWidget(
-                                    videoItems: state.data,
+                                    videoItems: state.data, onBack: () {_bloc.add(GetFavVideos());  },
                                   );
                                 } else {
                                   return 0.hGap;
                                 }
                               },
                             ),
+                            // 24.hGap,
+                            // BlocBuilder<FavBloc, FavState>(
+                            //   buildWhen: (pre, cur) {
+                            //     return (cur is FavTempleState);
+                            //   },
+                            //   builder: (context, state) {
+                            //     if (state is FavTempleState) {
+                            //       if (state.data.isEmpty) {
+                            //         return 0.hGap;
+                            //       }
+                            //       return TempleItemWidget(
+                            //         templeItem: state.data, onLike: (int id) {
+                            //         _bloc.add(LikeUnLikeTemple(id: id));
+                            //         _bloc.add(GetFavTemples());
+                            //       },
+                            //       );
+                            //     } else {
+                            //       return 0.hGap;
+                            //     }
+                            //   },
+                            // ),
                             24.hGap,
-                            BlocBuilder<FavBloc, FavState>(
-                              buildWhen: (pre, cur) {
-                                return (cur is FavTempleState);
-                              },
-                              builder: (context, state) {
-                                if (state is FavTempleState) {
-                                  if (state.data.isEmpty) {
-                                    return 0.hGap;
-                                  }
-                                  return TempleItemWidget(
-                                    templeItem: state.data,
-                                  );
-                                } else {
-                                  return 0.hGap;
+                            BlocConsumer<FavBloc, FavState>(
+                              listener: (context, state) {
+                                if (state is BookLikeState) {
+                                  _bloc.add(GetFavBooks());
                                 }
                               },
-                            ),
-                            24.hGap,
-                            BlocBuilder<FavBloc, FavState>(
-                              buildWhen: (pre, cur) {
+                              listenWhen: (pre, cur) {
+                                return (cur is FavBooksState);
+                              }, buildWhen: (pre, cur) {
                                 return (cur is FavBooksState);
                               },
                               builder: (context, state) {
@@ -211,8 +221,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     bookItem: state.data,
                                     onLike: (int id) {
                                       _bloc.add(LikeUnLikeBook(id: id));
-                                      _bloc.add(GetFavBooks());
-                                    },
+                                    }, onBack: () { _bloc.add(GetFavBooks()); },
                                   );
                                 } else {
                                   return 0.hGap;
@@ -273,9 +282,8 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
+                color: isSelected ? const Color(0xFFAE6F29) : Colors.grey,
+                fontWeight: FontWeight.w700),
           ),
         ),
       ),

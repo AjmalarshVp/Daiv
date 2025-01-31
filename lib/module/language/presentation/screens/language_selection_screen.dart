@@ -6,7 +6,6 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -16,7 +15,8 @@ class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
 
   @override
-  State<LanguageSelectionScreen> createState() => _LanguageSelectionScreenState();
+  State<LanguageSelectionScreen> createState() =>
+      _LanguageSelectionScreenState();
 }
 
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
@@ -49,9 +49,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     'English',
     'ಕನ್ನಡ',
     'हिन्दी',
-    'తెలుగు',
-    'தமிழ்',
-
   ];
 
   String currSelectedLang = '';
@@ -59,9 +56,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   var getLocale = <String, String>{
     'english': 'en_US',
     'ಕನ್ನಡ': 'kn_IN',
-    'हिन्दी':'hi_IN',
-    'తెలుగు':'te_IN',
-    'தமிழ்':'tn_IN',
+    'हिन्दी': 'hi_IN',
   };
 
   @override
@@ -74,14 +69,15 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
         builder: (context, state) {
           return CustomScaffold(
             backgroundColor: Colors.white,
-            appBar: CustomAppBar(title: 'Language',),
+            appBar: CustomAppBar(
+              title: 'Language',
+            ),
             body: SafeArea(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w),
                 child: Column(
                   children: [
                     50.hGap,
-
                     ValueListenableBuilder(
                       valueListenable: selectedLanguage,
                       builder: (context, value, child) {
@@ -106,23 +102,23 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                                         border: Border.all(
                                           color: value == item
                                               ? themeData
-                                              .extension<CustomColors>()!
-                                              .orangeColors
-                                              .primary!
+                                                  .extension<CustomColors>()!
+                                                  .orangeColors
+                                                  .primary!
                                               : const Color(0xff1D1D27),
                                         ),
                                       ),
                                       child: value == item
                                           ? Container(
-                                        margin: const EdgeInsets.all(2),
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: themeData
-                                              .extension<CustomColors>()!
-                                              .orangeColors
-                                              .primary!,
-                                        ),
-                                      )
+                                              margin: const EdgeInsets.all(2),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: themeData
+                                                    .extension<CustomColors>()!
+                                                    .orangeColors
+                                                    .primary!,
+                                              ),
+                                            )
                                           : null,
                                     ),
                                     8.wGap,

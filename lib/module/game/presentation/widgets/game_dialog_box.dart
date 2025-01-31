@@ -9,7 +9,10 @@ import 'package:go_router/go_router.dart';
 
 class GameDialogBox {
   static showFailureDialog(BuildContext context,
-      {String? desc, String? buttonName, VoidCallback? onTap}) {
+      {String? desc,
+      String? buttonName,
+      VoidCallback? onTap,
+      VoidCallback? onBackButton}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
@@ -29,7 +32,10 @@ class GameDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: onBackButton ??
+                        () {
+                          context.pop();
+                        },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
@@ -183,7 +189,7 @@ class GameDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Well Played',
+                  textContent: 'Good try!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -234,10 +240,11 @@ class GameDialogBox {
   }
 
   static showWohDialog(BuildContext context,
-      {String? buttonName, String? desc, VoidCallback? onTap}) {
+      {String? buttonName, String? desc, VoidCallback? onTap, int coins = 50}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -250,14 +257,6 @@ class GameDialogBox {
             width: 250.w,
             child: Column(
               children: [
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: CustomSvgIcons(
-                    height: 30.h,
-                    onTap: () => context.pop(),
-                    icon: SvgIcons.closeCircleIcon,
-                  ),
-                ),
                 TextWidget(
                   textContent: 'Wohooo!',
                   tStyle: theme
@@ -268,7 +267,7 @@ class GameDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Earned 50 Mudras !!',
+                  textContent: 'Earned $coins Coins !!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!

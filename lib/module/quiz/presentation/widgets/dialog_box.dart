@@ -3,12 +3,11 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 
 import '../../../../utils/constants/assets_path.dart';
-import '../../../astro/presentation/screens/talk_to_astrologer_screen.dart';
 
 class QuizDialogBox {
   static showFailureDialog(BuildContext context) {
@@ -54,11 +53,11 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
-                SizedBox(height: 10),
+                10.hGap,
                 Image.asset(
-                  GifPath.sad, // Path to your GIF file
-                  height: 100, // Adjust the height if needed
-                  width: 100, // Adjust the width if needed
+                  GifPath.sad,
+                  height: 100.h,
+                  width: 100.w,
                 ),
                 Spacer(),
                 CommonElevatedButton(
@@ -136,6 +135,9 @@ class QuizDialogBox {
                   label: 'Read Astro',
                   bgColor: Colors.white,
                   textColor: Colors.black,
+                  onPressed: () {
+                    context.push(Routes.astroLandingScreen);
+                  },
                 ),
               ],
             ),
@@ -187,6 +189,12 @@ class QuizDialogBox {
                         color: Colors.white,
                       ),
                 ),
+                10.hGap,
+                Image.asset(
+                  GifPath.sad,
+                  height: 100.h,
+                  width: 100.w,
+                ),
                 const Spacer(),
                 TextWidget(
                   textContent:
@@ -202,6 +210,7 @@ class QuizDialogBox {
                   width: 135.w,
                   label: 'Play Games',
                   bgColor: Colors.white,
+                  textColor: Colors.black,
                   onPressed: () {
                     context.push(Routes.gameLandingPage);
                   },
@@ -248,7 +257,7 @@ class QuizDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Earned 50 Mudras !!',
+                  textContent: 'Earned 50 Coins !!',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!

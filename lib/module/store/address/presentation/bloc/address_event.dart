@@ -14,6 +14,7 @@ class GetDefaultAddress extends AddressEvent {
 
 class AddNewAddress extends AddressEvent {
   final AddAddress address;
+
   AddNewAddress({required this.address});
 }
 
@@ -29,3 +30,6 @@ class DeleteAddress extends AddressEvent {
 
   DeleteAddress({required this.id});
 }
+
+class FetchCurrentLocation extends AddressEvent {}
+

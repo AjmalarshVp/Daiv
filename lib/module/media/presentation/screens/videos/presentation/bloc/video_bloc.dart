@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo.dart';
 import 'package:daiv/module/media/presentation/screens/videos/model/get_category_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/model/recently_played_model.dart';
@@ -6,10 +8,12 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'video_event.dart';
+
 part 'video_state.dart';
 
 class VideoBloc extends Bloc<VideoEvent, VideoState> {
   late VideoRepo repository;
+
   VideoBloc(this.repository) : super(VideoInitial()) {
     on<GetAllCategory>(_getAllCategory);
     on<GetCategoryVideo>(_getCategoryVideo);
@@ -18,6 +22,7 @@ class VideoBloc extends Bloc<VideoEvent, VideoState> {
     on<GetAllRecentVideo>(_getAllRecentVideo);
     on<DoFavEvent>(_doFavEvent);
   }
+
   _getAllCategory(GetAllCategory event, Emitter<VideoState> emit) async {
     List<VideoCategoryModel> categoryModel = await repository.getAllCategory();
 
@@ -46,6 +51,6 @@ class VideoBloc extends Bloc<VideoEvent, VideoState> {
 
   _doFavEvent(DoFavEvent event, Emitter<VideoState> emit) async {
     bool result = await repository.putForFavVideo(event.id);
-    emit(FavState(result: result));
+    emit(FavState(result: result, id: int.parse(event.id)));
   }
 }

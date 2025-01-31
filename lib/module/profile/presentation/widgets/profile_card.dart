@@ -3,6 +3,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../../../../utils/constants/assets_path.dart';
 
 class ProfileImageWidget extends StatefulWidget {
   final String gender;
@@ -26,10 +27,11 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
     }
 
     Widget getImage() {
-      print("Gender: ${widget.gender}");
+      print("ProfilePic: '${widget.profilepic}', Gender: '${widget.gender}'");
+
       // If profile picture is available and it's not empty
       if (widget.profilepic != null && widget.profilepic!.isNotEmpty) {
-        // If it's a network image, return Image.network
+        print("Profile picture exists, checking if it's a network image...");
         if (isNetworkImage(widget.profilepic!)) {
           print("Using network profile image: ${widget.profilepic}");
           return Image.network(
@@ -48,29 +50,39 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           );
         }
       } else {
-        print("Using default image based on gender");
-        switch (widget.gender.toLowerCase()) {
-          case 'Male':
+        print("No profile picture provided. Using default image based on gender...");
+        print("Gender (lowercased): '${widget.gender.toLowerCase()}'");
+
+        switch (widget.gender.trim().toLowerCase()) {
+          case 'male':
             return CustomSvgIcons(
               icon: SvgIcons.maleIcon,
               height: 67.h,
               width: 67.w,
             );
-          case 'Female':
+            case 'female':
+            return Image.asset(
+              AssetsPath.female_icon,
+              height: 67.h,
+              width: 67.w,
+            );
+          case 'other':
             return CustomSvgIcons(
-              icon: SvgIcons.femaleIcon,
+              icon: SvgIcons.othersIcon,
               height: 67.h,
               width: 67.w,
             );
           default:
             return CustomSvgIcons(
               icon: SvgIcons.othersIcon,
-              height: 67,
-              width: 67,
+              height: 67.h,
+              width: 67.w,
             );
         }
+
       }
     }
+
 
     return Container(
       // height: 100.h,

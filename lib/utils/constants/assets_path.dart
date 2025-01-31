@@ -6,16 +6,17 @@ class AssetsPath {
   static const onBoardingImage4 = "assets/png/splash_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+  static const homeBg = "assets/png/home_bg.png";
+  static const spiritualImage = "assets/png/spritual_service.png";
+  static const flowerMala = "assets/png/flower_mala.png";
   static const booksicon = "assets/png/books.png";
   static const communityicon = "assets/png/community.png";
   static const homeCate = "assets/png/Puja.png";
   static const spin = "assets/png/spin.png";
   static const divine = "assets/png/divine_grey.png";
-  static const temple = "assets/svg/temple.png";
 
   static const currentDate = "assets/png/CalanderDate.png";
   static const selectedDate = "assets/svg/selected_date.svg";
-
 
   static const signUpCover = "assets/png/signup_cover.png";
   static const daivLogo = "assets/png/daiv_logo.png";
@@ -51,6 +52,7 @@ class AssetsPath {
   static const musicicon = "assets/png/music.png";
   static const spinningCoin = "assets/png/spinn_coin.png";
   static const aarti = "assets/png/image.png";
+  static const ramaImage = "assets/images/rama_img.png";
   static const sevaBanner = "assets/png/seva_baaner.png";
   static const quizLp = "assets/png/quiz_lp.png";
 
@@ -186,6 +188,7 @@ class AssetsPath {
   static const purohit = "assets/png/purohit_man.png";
   static const bg_new = "assets/png/bg_new.png";
   static const flower_wall = "assets/png/flower_wall.png";
+
   // static const selectedDate = "assets/svg/selected_date.svg";
 
   static const store_image1 = "assets/png/store_image.png";
@@ -197,10 +200,10 @@ class AssetsPath {
   static const image_1 = "assets/png/imge_1.png";
   static const music_image = "assets/png/music_image.png";
 
-
-
-
-
+  static const female_icon = "assets/png/female_icon.png";
+  static const male_icon = "assets/png/male_icon.png";
+  static const other_icon = "assets/png/other_icon.png";
+  static const templeFrame = "assets/png/temple_frame.png";
 }
 
 class GifPath {
@@ -216,5 +219,5 @@ class GifPath {
   static const moneyIcon = "assets/png/money_icon.png";
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
-  // static const meditationGif = "assets/gif/meditation.gif";
+// static const meditationGif = "assets/gif/meditation.gif";
 }

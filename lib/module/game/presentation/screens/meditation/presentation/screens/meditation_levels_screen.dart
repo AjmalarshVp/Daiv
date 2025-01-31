@@ -31,6 +31,8 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
     super.initState();
   }
 
+  int currentLevel = 0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -60,7 +62,14 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
               60.hGap,
               BlocProvider(
                 create: (context) => _bloc,
-                child: BlocBuilder<MeditationBloc, MeditationState>(
+                child: BlocConsumer<MeditationBloc, MeditationState>(
+                  listener: (context, state) {
+                    if (state is ShowLevelState) {
+                      if (state.data.currentLevel != 0) {
+                        currentLevel = state.data.currentLevel;
+                      }
+                    }
+                  },
                   builder: (context, state) {
                     if (state is ShowLevelState) {
                       return Expanded(
@@ -80,10 +89,11 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
                                     ? false
                                     : true,
                                 images: [],
+                                isDisabled: index < currentLevel,
                                 id: index,
                                 nextId: index,
                                 onTap: () async {
-                                  if ((state.data.currentLevel + 1 >=
+                                  if ((currentLevel + 1 ==
                                       state.data.meditations[index].level)) {
                                     final SecureStorage storage =
                                         SecureStorage();
@@ -99,7 +109,7 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
                                                 .meditationShowCase.name,
                                             value: 'true');
                                       }
-                                      if (mounted) {
+                                      if (context.mounted) {
                                         context
                                             .push(
                                           Routes.showCaseMeditationScreen,

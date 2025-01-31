@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:daiv/module/temple/model/arti_search_model.dart';
@@ -12,12 +14,14 @@ part 'temple_state.dart';
 
 class TempleBloc extends Bloc<TempleEvent, TempleState> {
   late TempleRepo repository;
+
   TempleBloc(this.repository) : super(TempleInitial()) {
     on<FlowerShowerEvent>(_flowerShowerEvent);
     on<GetTempleGodEvent>(_getTempleGod);
     on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
     on<SearchArtiEvent>(_searchArtiEvent);
   }
+
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
     String flowerLeftAnimation = '';
     String flowerRightAnimation = '';

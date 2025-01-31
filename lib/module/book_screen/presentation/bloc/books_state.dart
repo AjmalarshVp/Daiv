@@ -1,6 +1,9 @@
 part of 'books_bloc.dart';
 
-sealed class BooksState {}
+sealed class BooksState extends Equatable {
+  @override
+  List<Object> get props => [];
+}
 
 final class BooksInitialState extends BooksState {}
 
@@ -16,6 +19,9 @@ final class BookCategoriesLoadedState extends BooksState {
   final BookCategoryModel categories;
 
   BookCategoriesLoadedState(this.categories);
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 final class BookPreviewByIdLoadedState extends BooksState {
@@ -66,7 +72,7 @@ final class ErrorLoadingBookContentState extends BooksState {
   ErrorLoadingBookContentState(this.error);
 }
 
-final class ContinueReadBooksFetchedState extends BooksState{
+final class ContinueReadBooksFetchedState extends BooksState {
   final BookContinueReadModel continueReadBooks;
 
   ContinueReadBooksFetchedState(this.continueReadBooks);

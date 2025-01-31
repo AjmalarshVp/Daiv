@@ -23,22 +23,22 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     {
       "image": AssetsPath.onBoardingImage,
       "headtext":"Explore Temple Seva",
-      "title": '"Experience the power of archana and\n pooja, done in your name."',
+      "title": '"Experience the power of archana and pooja, done in your name."',
     },
     {
       "image": AssetsPath.onBoardingImage2,
       "headtext":"Find Purohit with Ease",
-      "title": '"Share your details, and we’ll arrange a\n Purohit for spiritual experience."',
+      "title": '"Share your details, and we’ll arrange a Purohit for spiritual experience."',
     },
     {
       "image": AssetsPath.onBoardingImage3,
       "headtext":"Create your Daiv Mandir",
-      "title": '"Craft a space of devotion that reflects\n your unique spiritual journey."',
+      "title": '"Craft a space of devotion that reflects your unique spiritual journey."',
     },
     {
       "image": AssetsPath.onBoardingImage4,
       "headtext":"Get your Puja Samagri",
-      "title": '"Find everything you need for pooja,\n from samagri to sacred decor."',
+      "title": '"Find everything you need for pooja, from samagri to sacred decor."',
     },
   ];
 
@@ -71,59 +71,64 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          PageView.builder(
-            controller: _pageController,
-            itemCount: onboardingData.length,
-            onPageChanged: _onPageChanged,
-            itemBuilder: (context, index) {
-              return OnboardingPage(
-                image: onboardingData[index]['image']!,
-                title: onboardingData[index]['title']!,
-              );
-            },
-          ),
-          Positioned(
-            top: 90,
-            right: 0,
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              child: _currentIndex == onboardingData.length - 1
-                  ? Container()
-                  : Container(
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  border: const Border(
-                    top: BorderSide.none,
-                    right: BorderSide(color: Colors.white, width: 1),
-                    bottom: BorderSide(color: Colors.white, width: 1),
-                  ),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(20), // Top left rounded
-                    bottomLeft:
-                    Radius.circular(20), // Bottom left rounded
-                  ),
-                ),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 8),
-                child: GestureDetector(
-                  onTap: () {
-                    _pageController.jumpToPage(onboardingData.length - 1);
+          Expanded(
+            child: Stack(
+              children: [
+                PageView.builder(
+                  controller: _pageController,
+                  itemCount: onboardingData.length,
+                  onPageChanged: _onPageChanged,
+                  itemBuilder: (context, index) {
+                    return OnboardingPage(
+                      image: onboardingData[index]['image']!,
+                      title: onboardingData[index]['title']!,
+                    );
                   },
-                  child: const Text(
-                    "Skip",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                ),
+                Positioned(
+                  top: 90.h,
+                  right: 0,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    child: _currentIndex == onboardingData.length - 1
+                        ? Container()
+                        : GestureDetector(
+                      onTap: () {
+                        _pageController.jumpToPage(onboardingData.length - 1);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.2),
+                          border: const Border(
+                            top: BorderSide.none,
+                            right: BorderSide(color: Colors.white, width: 1),
+                            bottom: BorderSide(color: Colors.white, width: 1),
+                          ),
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(20),
+                            bottomLeft: Radius.circular(20),
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        child: const Text(
+                          "Skip",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
-          Align(
+      Align(
             alignment: Alignment.bottomCenter,
             child: ClipRRect(
                 child: BackdropFilter(
@@ -149,26 +154,30 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                       children: [
                         Text(
                           onboardingData[_currentIndex]["headtext"]!,
-                          style: style.bold22?.copyWith(color: Color(0xFFF2CF66),),
+                          style: style.bold18?.copyWith(color: Color(0xFFF2CF66),),
                         ),
                          10.hGap,
-                        Text(
-                          onboardingData[_currentIndex]["title"]!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            shadows: [
-                              Shadow(
-                                offset: Offset(0, 1),
-                                blurRadius: 6.0,
-                                color: Colors.black45,
-                              ),
-                            ],
+                        SizedBox(
+                          width:343.w,
+                          height: 70.h,
+                          child: Text(
+                            onboardingData[_currentIndex]["title"]!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  offset: Offset(0, 1),
+                                  blurRadius: 6.0,
+                                  color: Colors.black45,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        60.hGap,
+                        40.hGap,
                         if (_currentIndex != onboardingData.length - 1)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -189,7 +198,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                             color: Colors.white, width: 0.5),
                                         // White border on left
                                         bottom:
-                                        BorderSide.none, // No border on bottom
+                                        BorderSide.none,
                                       ),
                                       shape: BoxShape.circle // Rounded corners
                                   ),
@@ -265,7 +274,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 backgroundColor: Colors.transparent,
                                 shadowColor: Colors.transparent,
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 90, vertical: 17),
+                                    horizontal: 70, vertical: 17),
                               ),
                               child: const Text(
                                 'Get Started',

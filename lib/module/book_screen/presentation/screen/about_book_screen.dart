@@ -29,6 +29,14 @@ class _BookreadState extends State<AboutBookScreen> {
   bool _isSharing = false;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.book.continueChapter != null) {
+      hasStartedReading = true;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 
@@ -100,9 +108,9 @@ class _BookreadState extends State<AboutBookScreen> {
                       .push(
                     Routes.chapterListScreen,
                     extra: ChapterScreenArgs(
-                      bookName: widget.book.bookName ?? '',
-                      bookId: widget.book.bookId.toString(),
-                    ),
+                        bookName: widget.book.bookName ?? '',
+                        bookId: widget.book.bookId.toString(),
+                        continueChapter: widget.book.continueChapter),
                   )
                       .then((_) {
                     if (mounted) {

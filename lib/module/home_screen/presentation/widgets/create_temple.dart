@@ -3,9 +3,11 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,143 +30,86 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        Image.asset(
-          AssetsPath.temple,
-          height: 200,
-          width: 200,
-          fit: BoxFit.fill,
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xffAE6F29),
         ),
-        Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Container(
-            height: 150,
-            width: size.width - 20,
-            decoration: BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 6,
-                    blurRadius: 10,
-                    offset: const Offset(0, 3), // changes position of shadow
-                  ),
-                ],
-                color: Colors.white,
-                borderRadius: const BorderRadius.all(Radius.circular(10))),
-            child: BlocProvider(
-              create: (context) => _bloc,
-              child: BlocBuilder<TempleBloc, TempleState>(
-                builder: (context, state) {
-                  if (state is TempleGodState) {
-                    return Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        children: [
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Text(
-                            "Never miss your pooja again!",
-                            style: theme
-                                .extension<TextStyleThemeExtension>()
-                                ?.bold16!
-                                .copyWith(color: const Color(0xff904D1E)),
-                          ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          Text(
-                            state.gods.isNotEmpty
-                                ? 'View your temple with your daiva established.'
-                                : "Create your temple with your daiva established.",
-                            style: theme
-                                .extension<TextStyleThemeExtension>()
-                                ?.regular13!
-                                .copyWith(color: Colors.black),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Container(
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(12)),
-                                color: Colors.white,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.transparent.withOpacity(0.3),
-                                    spreadRadius: 4,
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 3),
-                                  )
-                                ]),
-                            child: SizedBox(
-                              height: 40,
-                              child: UnicornOutlineButton(
-                                strokeWidth: 2,
-                                radius: 10,
-                                gradient: const LinearGradient(colors: [
-                                  //
-                                  Color(0xffF2CF66),
-                                  Color(0xffFFEAAE),
-                                  Color(0xffCD9738)
-                                ]),
-                                child: Text(
-                                    state.gods.isNotEmpty
-                                        ? 'View Temple'
-                                        : 'Create Temple',
-                                    style: const TextStyle(fontSize: 16)),
-                                onPressed: () async {
-                                  if (state.gods.isEmpty) {
-                                    final SecureStorage storage =
-                                        SecureStorage();
-                                    bool val = await storage
-                                        .read(
-                                            key: SecureStorageEnum
-                                                .templeShowCase.name)
-                                        .toBool();
-                                    if (!val) {
-                                      storage.write(
-                                          key: SecureStorageEnum
-                                              .templeShowCase.name,
-                                          value: 'true');
-                                    }
-                                    if (mounted) {
-                                      context
-                                          .push(
-                                              Routes.showCaseCreateTempleScreen,
-                                              extra: !val)
-                                          .then((index) =>
-                                              _bloc.add(GetTempleGodEvent()));
-                                    }
-                                  } else {
-                                    context.push(Routes.templeScreen);
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                        ],
-                      ),
-                    );
-                  } else {
-                    return const SizedBox.shrink();
-                  }
-                },
-              ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Image.asset(
+            AssetsPath.templeFrame,
+            fit: BoxFit.fill,
+          ),
+          BlocProvider(
+            create: (context) => _bloc,
+            child: BlocBuilder<TempleBloc, TempleState>(
+              builder: (context, state) {
+                if (state is TempleGodState) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18.0, vertical: 8),
+                    child: Column(
+                      children: [
+                        10.hGap,
+                        Text(
+                          '"Don’t let distance stop your devotion – Start each day with puja and blessings."',
+                          style: theme
+                              .extension<TextStyleThemeExtension>()
+                              ?.bold16!
+                              .copyWith(color: const Color(0xff904D1E)),
+                        ),
+                        20.hGap,
+                        CommonElevatedButton(
+                          onPressed: () async {
+                            if (state.gods.isEmpty) {
+                              final SecureStorage storage = SecureStorage();
+                              bool val = await storage
+                                  .read(
+                                      key:
+                                          SecureStorageEnum.templeShowCase.name)
+                                  .toBool();
+                              if (!val) {
+                                storage.write(
+                                    key: SecureStorageEnum.templeShowCase.name,
+                                    value: 'true');
+                              }
+                              if (mounted) {
+                                context
+                                    .push(Routes.showCaseCreateTempleScreen,
+                                        extra: !val)
+                                    .then((index) =>
+                                        _bloc.add(GetTempleGodEvent()));
+                              }
+                            } else {
+                              context.push(Routes.templeScreen);
+                            }
+                          },
+                          shadow: true,
+                          label: state.gods.isNotEmpty
+                              ? 'View Your Daiv Mandir'
+                              : 'Create Your Daiv Mandir',
+                          width: 200.w,
+                          height: 45.h,
+                          labelTStyle: const TextStyle(
+                              color: Colors.white, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  );
+                } else {
+                  return const SizedBox.shrink();
+                }
+              },
             ),
           ),
-        ),
-        const SizedBox(
-          height: 30,
-        )
-      ],
+        ],
+      ),
     );
   }
 }

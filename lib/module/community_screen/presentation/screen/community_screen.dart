@@ -201,7 +201,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
                         ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: exploreCommList.length,
+                          itemCount: (exploreCommList.length < 10)
+                              ? exploreCommList.length
+                              : 10,
                           itemBuilder: (context, index) {
                             return ExploreChannelWidget(
                               channel: exploreCommList[index],
@@ -281,7 +283,9 @@ class CommunityChannelWidget extends StatelessWidget {
               .bold16!
               .copyWith(color: Colors.black)),
       subtitle: Text(
-        community.mythology ?? 'Murga the almighty',
+        community.mythology ?? '',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style:
             themeData.extension<TextStyleThemeExtension>()!.regular14lightGrey,
       ),

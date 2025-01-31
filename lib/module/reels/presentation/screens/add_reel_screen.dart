@@ -48,7 +48,14 @@ class AddReelScreenState extends State<AddReelScreen> {
       currentCamera!,
       ResolutionPreset.medium,
     );
-    await _controller.initialize();
+    try {
+      await _controller.initialize();
+    } catch (e) {
+      if (context.mounted) {
+        context.pop();
+      }
+      return;
+    }
     initialised.value = true;
   }
 

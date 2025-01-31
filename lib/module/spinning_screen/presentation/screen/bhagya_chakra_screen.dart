@@ -31,6 +31,42 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late SpinnerBloc _spinnerBloc;
   bool isPlayed = false;
 
+  final ValueNotifier<String> leftTime = ValueNotifier<String>('00:00:00');
+
+  Timer? timer;
+
+  void startCountdown() {
+    String decrementTime(String time) {
+      List<String> parts = time.split(':');
+      int hours = int.parse(parts[0].replaceAll('h', ''));
+      int minutes = int.parse(parts[1].replaceAll('m', ''));
+      int seconds = int.parse(parts[2].replaceAll('s', ''));
+
+      if (seconds > 0) {
+        seconds--;
+      } else {
+        if (minutes > 0) {
+          minutes--;
+          seconds = 59;
+        } else {
+          if (hours > 0) {
+            hours--;
+            minutes = 59;
+            seconds = 59;
+          } else {
+            timer?.cancel();
+            return "00h:00m:00s";
+          }
+        }
+      }
+      return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+    }
+
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      leftTime.value = decrementTime(leftTime.value);
+    });
+  }
+
   final List<String> petalTexts = [
     "",
     '',
@@ -110,6 +146,11 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                   petalTexts.add(action.name);
                 }
                 isPlayed = state.played;
+                leftTime.value = state.timeLeft.replaceAllMapped(
+                  RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
+                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+                );
+                startCountdown();
                 setState(() {});
               }
             }
@@ -173,14 +214,14 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           // Start and stop the wheel
                           child: Image.asset(
                             'assets/images/wit_ce.png',
-                            height: 400,
+                            height: 390.w,
                           ),
                         ),
 
                         ...[
                           Positioned(
-                            top: 65.h,
-                            left: 137.w,
+                            top: 70.h,
+                            left: 130.w,
                             child: SizedBox(
                               width: 90.w,
                               height: 50.h,
@@ -189,14 +230,14 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
                             ),
                           ),
                           Positioned(
-                            top: 135.h,
+                            top: 137.h,
                             right: 25.w,
                             child: Transform.rotate(
                               angle: 45,
@@ -208,7 +249,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -228,7 +269,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -245,7 +286,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular14!.copyWith(
+                                tStyle: style.regular13!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
@@ -264,7 +305,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -284,7 +325,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular14!.copyWith(
+                                  tStyle: style.regular13!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -335,11 +376,16 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                     20.hGap,
                     // Start button
                     GestureDetector(
-                        onTap: isPlayed ? () {} : _startAndStopWheel,
-                        child: CommonElevatedButton(
-                          label: isPlayed ? "23h:59m:59s" : "Lucky Spin",
-                          width: size.width - 50,
-                        )),
+                      onTap: isPlayed ? () {} : _startAndStopWheel,
+                      child: ValueListenableBuilder<String>(
+                          valueListenable: leftTime,
+                          builder: (context, time, _) {
+                            return CommonElevatedButton(
+                              label: isPlayed ? time : "Lucky Spin",
+                              width: size.width - 50,
+                            );
+                          }),
+                    ),
                     const SizedBox(height: 20),
                   ],
                 ),

@@ -1,11 +1,12 @@
 class ApiEndPoints {
   static const refreshToken = 'auth/refreshToken';
-  static const logIn = 'auth/check-phone-number';
+  static const logIn = 'auth/check-phone-number/user';
   static const verifyOtp = 'auth/verifyotp';
   static const otpLogin = 'auth/otp/login';
   static const registerUser = 'auth/register/user';
   static const profile = 'user/profiles';
   static const addFCMToken = "fcm/notification/mapping";
+  static const getNotification = "fcm/messaging/notifications";
   static const getAllDeity = "worship/dieties";
   static const userTempleConfig = "worship/user/config";
   static const getTempleConfig = "worship/temple/config";
@@ -18,16 +19,17 @@ class ApiEndPoints {
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
+
   // static const getCalendarEvents = "calendar/get/all";
   // static const getCalendarEventsdates = "calendar/get/by-month";
 
   static const getCalendarEvents = "calendar/get/by/date";
   static const getCalendarEventsdates = "calendar/get/all";
 
-  static const postUpdateUserProfile = "/user/profiles/update";
-  static const postSendOtp = "/user/profiles/send/otp";
-  static const postVerifyOtp = "/user/profiles/update/phone";
-  static const postVerifyEmail = "/user/profiles/verify/send-email";
+  static const postUpdateUserProfile = "user/profiles/update";
+  static const postSendOtp = "user/profiles/send/otp";
+  static const postVerifyOtp = "user/profiles/update/phone";
+  static const postVerifyEmail = "user/profiles/verify/send-email";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
@@ -42,9 +44,14 @@ class ApiEndPoints {
   static const getAllAlbum = "album/all/songs";
   static const getdeleteAccReason = "user/profiles/all/delete/reason";
   static const getTarotData = "tarot/get/tarot/data";
+  static const putTarotData = "tarot/update/card/index";
 
   static String addSongToPlayList(int songId, int playListId) {
-    return 'song/playlist/toggle/$songId/$playListId';
+    return 'song/playlist/add/$songId/$playListId';
+  }
+
+  static String removeSongFromPlayList(int songId, int playListId) {
+    return 'song/playlist/remove/$songId/$playListId';
   }
 
   static String fetchPlayListSongById(int playListId) {
@@ -67,6 +74,7 @@ class ApiEndPoints {
   static String getMemoryGameLevel = "memory/match/all/level";
 
   static String deleteReels(int id) => "reels/delete/$id";
+  static const followUnFollow = "follower/toggle";
   static const getReels = "reels/personalized/reels";
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
@@ -75,8 +83,8 @@ class ApiEndPoints {
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
-  static const getMeditationLevels = "/meditation";
-  static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const getMeditationLevels = "meditation";
+  static const meditationLevelCompleted = "meditation/add-user-level";
   static const addNewAddress = "e-commerce/user/address/add";
   static const deleteAddress = "e-commerce/user/address/delete";
   static const getAllAddress = "e-commerce/user/address/all";
@@ -114,11 +122,12 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
-  static const eCommerceBanner = '/e-commerce/banner';
+  static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
+  static const searchBook = 'books/search';
 
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';
@@ -148,4 +157,6 @@ class ApiEndPoints {
   static const toggleFollow = 'follower/toggle';
   static const getFollowers = 'follower/followers';
   static const getFollowing = 'follower/by-following-id';
+  static const interactWithReel = 'reels/interact';
+  static const communityPostSearch = 'community/post/search';
 }

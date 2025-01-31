@@ -5,6 +5,8 @@ import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 
+import '../../../../utils/constants/assets_path.dart';
+
 class FollowingCards extends StatelessWidget {
   final String imagePath;
   final String name;
@@ -33,12 +35,17 @@ class FollowingCards extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundImage: NetworkImage(imagePath),
-                onBackgroundImageError: (_, __) =>
-                    const Icon(Icons.error), // Fallback for image errors
-              ),
+              imagePath.isEmpty
+                  ? const CircleAvatar(
+                      radius: 23,
+                      backgroundImage: AssetImage(AssetsPath.daivLogo),
+                    )
+                  : CircleAvatar(
+                      radius: 20,
+                      backgroundImage: NetworkImage(imagePath),
+                      onBackgroundImageError: (_, __) =>
+                          const Icon(Icons.error), // Fallback for image errors
+                    ),
               20.wGap,
               TextWidget(
                 textContent: name,

@@ -38,8 +38,8 @@ class AlbumsArtistsListScreen extends StatelessWidget {
                 context.push(
                   Routes.musicListPage,
                   extra: MusicListArgs(
-                    appBarName: args.title ?? '',
-                    songs: args.albums?.content ?? [],
+                    appBarName: args.albums?.content[idx].albumName ?? '',
+                    songs: args.albums?.content[idx].songResponseList ?? [],
                   ),
                 );
               },
@@ -66,36 +66,46 @@ class AlbumsArtistsListScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Icon(Icons.more_vert),
                   ],
                 ),
               ),
             );
           } else {
-            return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            args.artists?.content[idx].singerImage?.filePath ??
-                                '',
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.cover,
-                          )),
-                      5.wGap,
-                      Text(
-                        args.artists?.content[idx].singerName ?? '',
-                      ),
-                    ],
-                  ),
-                  Icon(Icons.more_vert),
-                ],
+            return GestureDetector(
+              onTap: () {
+                context.push(
+                  Routes.musicListPage,
+                  extra: MusicListArgs(
+                      appBarName: args.artists?.content[idx].singerName ?? '',
+                      songs: args.artists?.content[idx].songResponseList ?? [],
+                      showArtistName: false),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              args.artists?.content[idx].singerImage
+                                      ?.filePath ??
+                                  '',
+                              width: 50,
+                              height: 50,
+                              fit: BoxFit.cover,
+                            )),
+                        5.wGap,
+                        Text(
+                          args.artists?.content[idx].singerName ?? '',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             );
           }

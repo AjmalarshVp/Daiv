@@ -74,6 +74,7 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                               children: List.generate(
                                 state.allImage.length,
                                 (index) => LevelWidget(
+                                  isDisabled: state.allImage[index].completed,
                                   theme: theme,
                                   style: style,
                                   level: state.allImage[index].sequenceLevel
@@ -85,7 +86,8 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                       ? state.allImage[index + 1].id
                                       : null,
                                   onTap: () {
-                                    if (!state.allImage[index].locked) {
+                                    if (!state.allImage[index].locked &&
+                                        !state.allImage[index].completed) {
                                       context
                                           .push(
                                         Routes.memoryGameScreen,
@@ -101,6 +103,7 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
                                           currentLevel: state
                                               .allImage[index].sequenceLevel,
                                           allLevels: state.allImage,
+                                          context: context,
                                         ),
                                       )
                                           .whenComplete(() {

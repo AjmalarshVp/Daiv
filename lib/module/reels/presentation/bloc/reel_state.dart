@@ -13,6 +13,7 @@ class ReelAdded extends ReelState {}
 
 class MyReels extends ReelState {
   MyReels({required this.data});
+
   final MyReelsModel data;
 
   @override
@@ -21,10 +22,32 @@ class MyReels extends ReelState {
 
 class Reels extends ReelState {
   Reels({required this.data});
+
   final ReelsModel data;
 }
 
 class Error extends ReelState {
   Error({required this.errorMessage});
+
   final String errorMessage;
+}
+
+class FollowState extends ReelState {
+  final bool res;
+  final bool isPopUp;
+
+  FollowState({required this.res, required this.isPopUp});
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
+}
+
+final class ReelInteractionState extends ReelState {
+  final bool isSuccess;
+
+  ReelInteractionState(this.isSuccess);
+}
+
+final class ReelsLoadingState extends ReelState{
+
 }

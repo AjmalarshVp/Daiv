@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class TextFieldValidators {
   TextFieldValidators({required this.context});
@@ -21,7 +22,7 @@ class TextFieldValidators {
   }
 
   String? validateDob(String? value) {
-    if (value == null || value.trim().isEmpty || value.trim().length < 10) {
+    if (value == null || !_isValidDate(value)) {
       return 'Enter valid Date of Birth';
     }
     return null;
@@ -56,6 +57,16 @@ class TextFieldValidators {
       return AppLocalizations.of(context)!.enterValidPincode;
     }
     return null;
+  }
+
+  bool _isValidDate(String date) {
+    try {
+      DateFormat format = DateFormat("dd/MM/yyyy");
+      format.parseStrict(date);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 }
 

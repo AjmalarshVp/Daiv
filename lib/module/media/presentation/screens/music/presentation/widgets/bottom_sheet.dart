@@ -1,17 +1,21 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:go_router/go_router.dart';
 
-void showOptions({
-  required BuildContext context,
-  VoidCallback? onAddToQueueTap,
-  VoidCallback? onAddToFavouritesTap,
-  VoidCallback? onAddToPlayListTap,
-  VoidCallback? onShareTap,
-  bool showAddToQueue = false,
-  bool isSharing = false,
-}) {
+void showOptions(
+    {required BuildContext musicListCtx,
+    VoidCallback? onAddToQueueTap,
+    VoidCallback? onAddToFavouritesTap,
+    VoidCallback? onAddToPlayListTap,
+    VoidCallback? onRemoveFromPlayListTap,
+    VoidCallback? onShareTap,
+    bool showAddToQueue = false,
+    bool isSharing = false,
+    bool isFav = false,
+    bool addToPlaylist = true}) {
   showModalBottomSheet(
-    context: context,
+    context: musicListCtx,
     builder: (context) => Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -38,61 +42,50 @@ void showOptions({
               ),
               onTap: () {
                 Navigator.pop(context);
-                // Show "Added to Queue" text with an SVG icon
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: Colors.white,
-                    content: Container(
-                      height: 70,
-                      padding: const EdgeInsets.all(10),
-                      color: Colors.white,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomSvgIcons(
-                            width: 24.0,
-                            height: 24.0,
-                            icon: SvgIcons.checkicon,
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            'Added to Queue',
-                            style: TextStyle(
-                              fontSize: 16.0,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    duration: const Duration(seconds: 2),
-                  ),
-                );
+                CustomSnackBar(context: context, message: 'Added to Queue')
+                    .showSuccess();
+
                 if (onAddToQueueTap != null) onAddToQueueTap();
+              },
+            ),
+          if (addToPlaylist)
+            ListTile(
+              leading: CustomSvgIcons(
+                width: 24.0,
+                height: 24.0,
+                icon: SvgIcons.plusIcon,
+              ),
+              title: const Text('Add to Playlist'),
+              onTap: () {
+                Navigator.pop(context);
+                if (onAddToPlayListTap != null) onAddToPlayListTap();
+              },
+            ),
+          if (!addToPlaylist)
+            ListTile(
+              leading: CustomSvgIcons(
+                width: 24.0,
+                height: 24.0,
+                icon: SvgIcons.deleteIcon,
+              ),
+              title: const Text('Remove from Playlist'),
+              onTap: () {
+                Navigator.pop(context);
+                if (onRemoveFromPlayListTap != null) onRemoveFromPlayListTap();
               },
             ),
           ListTile(
             leading: CustomSvgIcons(
               width: 24.0,
               height: 24.0,
-              icon: SvgIcons.plusIcon,
+              icon: !isFav ? SvgIcons.heart : SvgIcons.filledFav,
             ),
-            title: const Text('Add to Playlist'),
+            title: isFav
+                ? const Text('Remove from Favourites')
+                : const Text('Add to Favourites'),
             onTap: () {
-              Navigator.pop(context);
-              if (onAddToPlayListTap != null) onAddToPlayListTap();
-            },
-          ),
-          ListTile(
-            leading: CustomSvgIcons(
-              width: 24.0,
-              height: 24.0,
-              icon: SvgIcons.heart,
-            ),
-            title: const Text('Add to Favourites'),
-            onTap: () {
-              Navigator.pop(context);
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
+              context.pop();
             },
           ),
           ListTile(

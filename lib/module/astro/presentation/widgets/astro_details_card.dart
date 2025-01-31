@@ -300,7 +300,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                             },
                             child: Column(
                               children: [
-
                                 Container(
                                   padding: const EdgeInsets.all(
                                       1.5), // Space for the border
@@ -321,7 +320,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                               Color(0xFFCD9738),
                                               Color(0xFFFFEAAE),
                                               Color(0xFFCD9738),
-
                                               Color(0xFFFFEAAE),
                                               Color(0xFFFFEAAE),
                                               Color(0xFFCD9738),
@@ -331,12 +329,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                           )
                                         : null, // No gradient if not selected
                                   ),
-                                  child:
-
-                                  Container(
+                                  child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(20),
-                                      color: Colors.white, // Inner content background color
+                                      color: Colors
+                                          .white, // Inner content background color
                                     ),
                                     padding: const EdgeInsets.all(10),
                                     child: Stack(
@@ -346,22 +343,32 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                         Padding(
                                           padding: const EdgeInsets.all(8),
                                           child: SizedBox(
-                                            width: 50, // Increase width for larger circle
-                                            height: 50, // Increase height for larger circle
+                                            width:
+                                                50, // Increase width for larger circle
+                                            height:
+                                                50, // Increase height for larger circle
                                             child: CircularProgressIndicator(
-                                              value: astroDetails[idx].value / 100.0,
-                                              strokeWidth: 6, // Increase stroke width for thicker border
-                                              color: astroDetails[idx].value < 25
+                                              value: astroDetails[idx].value /
+                                                  100.0,
+                                              strokeWidth:
+                                                  6, // Increase stroke width for thicker border
+                                              color: astroDetails[idx].value <
+                                                      25
                                                   ? Color(0xFFEB3434)
-                                                  : (astroDetails[idx].value >= 25 && astroDetails[idx].value < 60
-                                                  ? Color(0xFFF2CF66)
-                                                  : Color(0xFF06CC34)),
+                                                  : (astroDetails[idx].value >=
+                                                              25 &&
+                                                          astroDetails[idx]
+                                                                  .value <
+                                                              60
+                                                      ? Color(0xFFF2CF66)
+                                                      : Color(0xFF06CC34)),
                                               strokeCap: StrokeCap.round,
                                             ),
                                           ),
                                         ),
                                         Positioned(
-                                          top: 15,  // Adjust this to ensure the text stays properly positioned
+                                          top:
+                                              15, // Adjust this to ensure the text stays properly positioned
                                           child: Padding(
                                             padding: const EdgeInsets.all(10.0),
                                             child: Text(
@@ -373,7 +380,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                       ],
                                     ),
                                   ),
-
 
                                   // Container(
                                   //
@@ -462,7 +468,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   ),
                   10.wGap,
                   SizedBox(
-                    height: 115.h,
                     width: 245.w,
                     child: PredictionText(
                       textExtractor: (prediction) {

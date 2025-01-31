@@ -1,10 +1,10 @@
-import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/routes_name.dart';
 import 'hamburger_menu.dart';
@@ -39,10 +39,13 @@ class LogoutDailogWidget {
               20.hGap,
               CommonElevatedButton(
                 label: 'Log Out',
-                onPressed: () {
+                onPressed: () async {
+                  final SecureStorage prefs = SecureStorage();
+
                   context.pop();
 
-                  context.go(Routes.authenticationScreen);
+                  context.go(Routes.splashLanguageScreen);
+                  await prefs.deleteAll();
                 },
                 labelTStyle: style.bold16?.copyWith(
                   color: Colors.white,
@@ -57,9 +60,9 @@ class LogoutDailogWidget {
                   HamburgerMenu.show(context);
                 },
                 label: 'Cancel',
+                shadow: true,
                 textColor: Colors.black,
-                labelTStyle: style.bold16?.copyWith(
-                ),
+                labelTStyle: style.bold16?.copyWith(),
               ),
             ],
           ),

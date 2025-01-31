@@ -56,7 +56,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                   Padding(
                     padding: const EdgeInsets.only(left: 19),
                     child: Text(
-                      "Mudra History",
+                      "Coins History",
                       style:
                           theme.extension<TextStyleThemeExtension>()?.medium16,
                     ),

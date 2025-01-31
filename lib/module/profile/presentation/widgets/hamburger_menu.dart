@@ -1,4 +1,3 @@
-import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,12 +12,12 @@ class HamburgerMenu {
     final buttonData1 = [
       {'label': 'Saved', 'icon': SvgIcons.heart},
 
-      {'label': 'My Orders', 'icon': SvgIcons.myorders},
+      // {'label': 'My Orders', 'icon': SvgIcons.myorders},
       {'label': 'Community Channel', 'icon': SvgIcons.languages},
       // {'label': 'Coupons', 'icon': SvgIcons.coupons},
       {'label': 'Languages', 'icon': SvgIcons.languageIcon},
       {'label': 'Account Setting', 'icon': SvgIcons.setting},
-      {'label': 'My Donations', 'icon': SvgIcons.donations},
+      // {'label': 'My Donations', 'icon': SvgIcons.donations},
       {'label': 'Help Centre', 'icon': SvgIcons.help},
     ];
 
@@ -65,7 +64,8 @@ class HamburgerMenu {
           break;
         case 'Logout':
           context.pop();
-          LogoutDailogWidget.show(context); // Show the logout confirmation dialog
+          LogoutDailogWidget.show(
+              context); // Show the logout confirmation dialog
           break;
 
         default:
@@ -89,7 +89,7 @@ class HamburgerMenu {
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 15,top: 15),
+                  padding: const EdgeInsets.only(right: 15, top: 15),
                   child: CustomSvgIcons(
                     onTap: () {
                       context.pop();
@@ -108,8 +108,8 @@ class HamburgerMenu {
                   return TextButton.icon(
                     icon: CustomSvgIcons(
                       icon: button['icon'] as String,
-                      height: 30,
-                      width: 30,
+                      height: 20,
+                      width: 20,
                     ),
                     label: Text(
                       button['label'] ?? '',
@@ -158,6 +158,3 @@ class HamburgerMenu {
     );
   }
 }
-
-
-

@@ -9,6 +9,7 @@ part 'spinner_state.dart';
 class SpinnerBloc extends Bloc<SpinnerEvent, SpinnerState> {
   late BhagyaChakraRepo repo;
   List<BhagyaChakraResponse> data = [];
+
   SpinnerBloc(this.repo) : super(SpinnerInitial()) {
     on<SpinnerStartEvent>(spinner);
     on<GetBhagyaEvent>(_getBhagyaEvent);
@@ -25,7 +26,8 @@ class SpinnerBloc extends Bloc<SpinnerEvent, SpinnerState> {
     data.clear();
     BhagyaChakraModel res = await repo.getYourBhagya();
     data.addAll(res.bhagyaChakraResponses);
-    emit(ShowBhagyaState(data: data, played: res.played));
+    emit(ShowBhagyaState(
+        data: data, played: res.played, timeLeft: res.timeLeft));
   }
 
   _postBhagyaPoints(PostBhagyaPoints event, emit) async {

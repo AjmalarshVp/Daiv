@@ -11,8 +11,6 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../config/ui_themes/theme.dart';
 
 import '../widgets/mudra_card.dart';
 import '../widgets/mudra_historyCard.dart';
@@ -35,10 +33,7 @@ class PrizeHistory {
 class MudrasReport extends StatefulWidget {
   const MudrasReport({
     super.key,
-    required this.totalCoins,
   });
-
-  final int totalCoins;
 
   @override
   State<MudrasReport> createState() => MudrasReporteState();
@@ -56,7 +51,7 @@ class MudrasReporteState extends State<MudrasReport> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Mudras',
+        title: 'Coins',
         favIcon: false,
         notificationIcon: false,
         cartIcon: false,
@@ -120,7 +115,7 @@ class MudrasReporteState extends State<MudrasReport> {
                             ),
                             20.wGap,
                             TextWidget(
-                              textContent: 'Mudra History',
+                              textContent: 'Coins History',
                               tStyle: style.bold16!.copyWith(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold,

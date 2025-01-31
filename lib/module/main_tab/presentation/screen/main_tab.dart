@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
@@ -7,6 +8,9 @@ import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
@@ -17,15 +21,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class MainTab extends StatefulWidget {
-  const MainTab({super.key, this.title});
+  const MainTab({super.key, this.index = 0});
 
-  final String? title;
+  final int index;
 
   @override
   MainTabState createState() => MainTabState();
 }
 
 class MainTabState extends State<MainTab> with TickerProviderStateMixin {
+  final AppLinks appLinks = AppLinks();
+
   late MotionTabBarController _motionTabBarController;
   late MainTabBloc _bloc;
 
@@ -42,10 +48,14 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _bloc = MainTabBloc()..add(InitiateDeepLink());
+    _bloc = MainTabBloc();
+
+    appLinks.uriLinkStream
+        .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
+
     _motionTabBarController = MotionTabBarController(
-      initialIndex: 0,
-      length: 6,
+      initialIndex: widget.index,
+      length: 5,
       vsync: this,
     );
 
@@ -68,14 +78,20 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         controller: _motionTabBarController,
         initialSelectedTab: "Home",
         useSafeArea: true,
-        labels: const ["Home", "Astro", "Clips", "Media", "Seva", "Store"],
+        labels: const [
+          "Home",
+          "Astro",
+          "Clips",
+          "Media",
+          "Seva",
+        ],
         icons: [
           SvgIcons.homeIcon,
           SvgIcons.astroIcon,
           SvgIcons.shanIocn,
           SvgIcons.samajIocn,
           SvgIcons.sevaIcon,
-          SvgIcons.storeIcon,
+          // SvgIcons.storeIcon,
         ],
         badges: const [],
         tabSize: 60,
@@ -97,8 +113,14 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           });
         },
       ),
-      body: BlocProvider(
-        create: (context) => _bloc,
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider<MainTabBloc>(create: (BuildContext context) => _bloc),
+          BlocProvider<ProfileBloc>(
+              create: (BuildContext context) => ProfileBloc(
+                    profileRepository: ProfileRepository(),
+                  )..add(FetchUserProfileEvent())),
+        ],
         child: BlocListener<MainTabBloc, MainBlocState>(
           listener: (context, state) {
             if (state is RouteByDeepLinkState) {
@@ -122,7 +144,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               ReelsLandingPage(),
               MediaLandingPage(),
               SevaLandingScreen(),
-              StoreLandingScreen(),
+              // StoreLandingScreen(),
             ],
           ),
         ),

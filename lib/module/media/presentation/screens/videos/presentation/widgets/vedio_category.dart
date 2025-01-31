@@ -20,12 +20,14 @@ class VideoCategory extends StatelessWidget {
       required this.id,
       required this.onPressedThreeDot,
       required this.onPop});
-  final Function(VideoContent index) onPressedThreeDot;
+  final Function(VideoContent index, BuildContext blocContext, int categoryId)
+      onPressedThreeDot;
   final VoidCallback onPop;
 
   final String categoryName;
   final bool showMore;
   final int id;
+
   String formatSecondsToTime(int seconds) {
     int minutes = seconds ~/ 60;
     int remainingSeconds = seconds % 60;
@@ -70,16 +72,22 @@ class VideoCategory extends StatelessWidget {
                           onTap: () => context
                               .push(
                                 Routes.categoryVideo,
-                                extra: CategoryVideoArgument(
-                                    model: state.model, name: categoryName),
+                                extra: CategoryVideoArgument(id: id, name: categoryName),
                               )
                               .whenComplete(onPop),
-                          child: TextWidget(
-                            textContent: 'Show More',
-                            tStyle: style.medium14!.copyWith(
-                              color: const Color(0xff8C5E26),
-                              decoration: TextDecoration.underline,
-                              decorationColor: const Color(0xff8C5E26),
+                          child: Container(
+                            decoration: const BoxDecoration(
+                                border: Border(
+                                    bottom: BorderSide(
+                              color: Color(0xff8C5E26),
+                              width: 1.2,
+                            ))),
+                            child: TextWidget(
+                              textContent: 'Show More',
+                              tStyle: style.medium14!.copyWith(
+                                height: 1.2,
+                                color: const Color(0xff8C5E26),
+                              ),
                             ),
                           ),
                         ),
@@ -88,7 +96,7 @@ class VideoCategory extends StatelessWidget {
                   ),
                   12.hGap,
                   SizedBox(
-                    height: 168.h,
+                    height: 185.h,
                     width: MediaQuery.sizeOf(context).width,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
@@ -127,7 +135,7 @@ class VideoCategory extends StatelessWidget {
                                     image: NetworkImage(
                                       state.model[index].thumbNailUrl,
                                     ),
-                                    fit: BoxFit.fill,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                                 child: Container(
@@ -167,9 +175,12 @@ class VideoCategory extends StatelessWidget {
                                     ),
                                     CustomSvgIcons(
                                       height: 20.h,
+                                      expandTouchable: true,
+                                      touchableHeight: 22.h,
+                                      touchableWidth: 20.w,
                                       icon: SvgIcons.menuThreeDot,
-                                      onTap: () =>
-                                          onPressedThreeDot(state.model[index]),
+                                      onTap: () => onPressedThreeDot(
+                                          state.model[index], context, id),
                                     ),
                                     0.wGap,
                                   ],

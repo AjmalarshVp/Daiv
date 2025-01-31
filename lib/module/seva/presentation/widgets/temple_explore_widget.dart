@@ -77,41 +77,89 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                             child: Image.network(
                               temple.templeThumbnailUrl ?? '',
                               errorBuilder: (_, __, ___) {
-                                return const Center(
-                                  child: CircularProgressIndicator(),
+                                return const SizedBox(
+                                  height: 190,
+                                  width: double.maxFinite,
                                 );
                               },
-                              fit: BoxFit.fill,
+                              fit: BoxFit.cover,
                               height: 190,
+                              width: double.maxFinite,
                             ),
                           ),
                         ),
-                        Positioned(
-                          top: 15,
-                          right: 15,
-                          child: GestureDetector(
-                            onTap: () {
-                              context.read<SevaBloc>().add(
-                                    AddTempleToFavEvent(
-                                      temple.templeId.toString(),
-                                    ),
-                                  );
-                              setState(() {
-                                likedList[index] = !likedList[index];
-                              });
-                            },
-                            child: CustomSvgIcons(
-                              icon: likedList[index]
-                                  ? SvgIcons.favFilledIcon
-                                  : SvgIcons.favIcon,
-                            ),
-                          ),
-                        ),
+                        // Positioned(
+                        //   top: 15,
+                        //   right: 15,
+                        //   child: GestureDetector(
+                        //     onTap: () {
+                        //       context.read<SevaBloc>().add(
+                        //             AddTempleToFavEvent(
+                        //               temple.templeId.toString(),
+                        //             ),
+                        //           );
+                        //
+                        //       setState(() {
+                        //         likedList[index] = !likedList[index];
+                        //       });
+                        //
+                        //       String bottomSheetText = likedList[index]
+                        //           ? "Added to Favorites"
+                        //           : "Removed from Favorites";
+                        //
+                        //       String bottomSheetIcon = likedList[index]
+                        //           ? SvgIcons.checkicon
+                        //           : SvgIcons.cross_icon;
+                        //
+                        //       showModalBottomSheet(
+                        //         context: context,
+                        //         isDismissible: false,
+                        //         shape: const RoundedRectangleBorder(
+                        //           borderRadius: BorderRadius.vertical(
+                        //             top: Radius.circular(20),
+                        //           ),
+                        //         ),
+                        //         builder: (context) {
+                        //           Future.delayed(Duration(seconds: 2), () {
+                        //             Navigator.of(context).pop();
+                        //           });
+                        //
+                        //           return Container(
+                        //             height: 110.h,
+                        //             alignment: Alignment.center,
+                        //             child: Row(
+                        //               mainAxisAlignment:
+                        //                   MainAxisAlignment.center,
+                        //               children: [
+                        //                 CustomSvgIcons(
+                        //                   icon: bottomSheetIcon,
+                        //                   height: 25.h,
+                        //                   width: 25.w,
+                        //                 ),
+                        //                 10.wGap,
+                        //                 Text(
+                        //                   bottomSheetText,
+                        //                   style: Theme.of(context)
+                        //                       .extension<
+                        //                           TextStyleThemeExtension>()
+                        //                       ?.bold18!,
+                        //                 ),
+                        //               ],
+                        //             ),
+                        //           );
+                        //         },
+                        //       );
+                        //     },
+                        //     child: CustomSvgIcons(
+                        //       icon: likedList[index]
+                        //           ? SvgIcons.favFilledIcon
+                        //           : SvgIcons.favIcon,
+                        //     ),
+                        //   ),
+                        // ),
                       ],
                     ),
-                    const SizedBox(
-                      height: 5,
-                    ),
+                    5.hGap,
                     Padding(
                       padding: const EdgeInsets.only(left: 0),
                       child: Text(
@@ -135,7 +183,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           ),
                         ),
                         5.wGap,
-                        CustomSvgIcons(
+                        /* CustomSvgIcons(
                           icon: SvgIcons.starIcon,
                           height: 15,
                         ),
@@ -157,7 +205,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                               .extension<TextStyleThemeExtension>()
                               ?.greyRegular10!
                               .copyWith(fontSize: 14),
-                        ),
+                        ),*/
                       ],
                     ),
                     5.hGap,

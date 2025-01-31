@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:camera/camera.dart';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/reels/data/model/add_reel_model.dart';
@@ -18,6 +20,8 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     on<GetMyReels>(_getMyReels);
     on<GetReels>(_getReels);
     on<DeleteReel>(_deleteReels);
+    on<FollowUnFollow>(_followUnFollow);
+    on<InteractWithReelEvent>(_interactWithReelEvent);
   }
 
   _addReel(AddReel addReel, Emitter<ReelState> emit) async {
@@ -49,12 +53,13 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
         data.content.insert(
             0,
             MyReelContent(
-                id: 0,
-                description: '',
-                reelsVideo: MyReelsVideo(filePath: ''),
-                fullName: '',
-                profilePicturePath:
-                    '')); // Adding dummy content to show Add Clip Widget at first index
+              id: 0,
+              description: '',
+              reelsVideo: MyReelsVideo(filePath: ''),
+              fullName: '',
+              profilePicturePath: '',
+              likeCount: 0, isLiked: false,
+            )); // Adding dummy content to show Add Clip Widget at first index
       }
       emit(MyReels(data: data));
     } on NetworkResponseModel catch (e) {
@@ -63,9 +68,9 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
   }
 
   _getReels(GetReels reels, Emitter<ReelState> emit) async {
+    emit(ReelsLoadingState());
     try {
       ReelsModel data = await reelApi.getReels();
-
       emit(Reels(data: data));
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
@@ -77,6 +82,27 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
       bool data = await reelApi.deleteReel(reels.id);
     } on NetworkResponseModel catch (e) {
       emit(Error(errorMessage: e.message));
+    }
+  }
+
+  _followUnFollow(FollowUnFollow reels, Emitter<ReelState> emit) async {
+    bool data = await reelApi.follow(reels.id);
+    emit(FollowState(res: data, isPopUp: reels.isPopUp));
+  }
+
+  void _interactWithReelEvent(
+    InteractWithReelEvent event,
+    Emitter<ReelState> emit,
+  ) async {
+    try {
+      final res = await reelApi.interactWithReel(
+        reelsId: event.reelId,
+        isLiked: event.isLiked,
+        isShared: event.isShared,
+      );
+      emit(ReelInteractionState(res));
+    } catch (e) {
+      emit(ReelInteractionState(false));
     }
   }
 }

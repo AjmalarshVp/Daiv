@@ -2,8 +2,15 @@ import 'package:flutter/material.dart';
 
 class AddAddressWidget extends StatefulWidget {
   final String text;
-  const AddAddressWidget({Key? key,
-    required this.text}) : super(key: key);
+  final TextEditingController controller;
+  final TextInputType? keyboardType;
+
+  const AddAddressWidget(
+      {Key? key,
+      required this.controller,
+      required this.text,
+      this.keyboardType})
+      : super(key: key);
 
   @override
   _AddAddressWidgetState createState() => _AddAddressWidgetState();
@@ -18,7 +25,7 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-         Text(
+        Text(
           widget.text,
           style: const TextStyle(
             fontSize: 16,
@@ -28,11 +35,11 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
         ),
         const SizedBox(height: 8),
         SizedBox(
-          width: 343,
+          // width: MediaQuery,
           height: 50,
           child: TextField(
-            controller: _pincodeController,
-            keyboardType: TextInputType.number,
+            controller: widget.controller,
+            keyboardType: widget.keyboardType,
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 borderSide: const BorderSide(

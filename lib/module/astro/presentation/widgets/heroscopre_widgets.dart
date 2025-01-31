@@ -10,7 +10,6 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -366,6 +365,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
               children: [
                 Expanded(
                   child: Container(
+                    height: size.height * 0.35,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -374,31 +374,38 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Image.asset(
-                              GifPath.chakraImage,
-                              height: 40,
-                              fit: BoxFit.fitHeight,
-                              width: 35,
-                            ),
-                            8.wGap,
-                            Expanded(
-                              child: Text(
-                                'Spin the Bhagya chakra',
-                                style: style.bold16,
+                        SizedBox(
+                          height: size.height * 0.1,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                GifPath.chakraImage,
+                                height: 40,
+                                fit: BoxFit.fitHeight,
+                                width: 35,
                               ),
-                            ),
-                          ],
+                              8.wGap,
+                              Expanded(
+                                child: Text(
+                                  'Spin the Bhagya chakra',
+                                  style: style.bold16,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         8.hGap,
-                        Text(
-                          '"Unlock Mudras & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
-                          style: style.regular12Grey?.copyWith(),
+                        SizedBox(
+                          height: size.height * 0.12,
+                          child: Text(
+                            '"Unlock Coins & Coupons or reveal what the day holds for you with divine guidance & blessigns."',
+                            style: style.regular12Grey?.copyWith(),
+                          ),
                         ),
                         12.hGap,
                         CommonElevatedButton(
-                          onPressed: () => context.push(Routes.spinningScreen),
+                          onPressed: () =>
+                              context.push(Routes.bhagyaChakraLandingPage),
                           label: 'Try your luck!',
                           // width: 90,
                           height: 40,
@@ -415,6 +422,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 10.wGap,
                 Expanded(
                   child: Container(
+                    height: size.height * 0.35,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -423,27 +431,33 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Image.asset(
-                              GifPath.tarotCard,
-                              height: 40,
-                              fit: BoxFit.cover,
-                              width: 25,
-                            ),
-                            8.wGap,
-                            Expanded(
-                              child: Text(
-                                'Get a Divine Message',
-                                style: style.bold16,
+                        SizedBox(
+                          height: size.height * 0.1,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                GifPath.tarotCard,
+                                height: 40,
+                                fit: BoxFit.cover,
+                                width: 25,
                               ),
-                            ),
-                          ],
+                              8.wGap,
+                              Expanded(
+                                child: Text(
+                                  'Get a Divine Message',
+                                  style: style.bold16,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         8.hGap,
-                        Text(
-                          '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
-                          style: style.regular12Grey?.copyWith(),
+                        SizedBox(
+                          height: size.height * 0.12,
+                          child: Text(
+                            '"Choose a card or number to uncover the guidance, blessings, or insights the universe has for you"',
+                            style: style.regular12Grey?.copyWith(),
+                          ),
                         ),
                         12.hGap,
                         CommonElevatedButton(
@@ -545,153 +559,152 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 ),
                                 10.hGap,
                                 Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(5),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          color: Colors.white,
-                                          border: Border.all(
-                                            color: theme.disabledColor
-                                                .withOpacity(0.3),
-                                          ),
-                                          gradient: LinearGradient(
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.center,
-                                            colors: [
-                                              const Color(0xFF63FF14)
-                                                  .withOpacity(0.1),
-                                              Colors.white.withOpacity(0.1),
-                                            ],
-                                          ),
+                                    Container(
+                                      height:75.h,
+                                      padding: const EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(14),
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor
+                                              .withOpacity(0.3),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Shubh Muhurat',
-                                              style: style.bold14?.copyWith(
-                                                color: const Color(0xFF009945),
-                                              ),
-                                            ),
-                                            7.hGap,
-                                            // PanchangText(
-                                            //   textExtractor: (panchang) {
-                                            //     final start =
-                                            //         panchang.amritKaal?.start ??
-                                            //             "";
-                                            //     final end =
-                                            //         panchang.amritKaal?.end ?? "";
-                                            //     return (start.isNotEmpty &&
-                                            //             end.isNotEmpty)
-                                            //         ? "$start $end"
-                                            //         : start.isNotEmpty
-                                            //             ? start
-                                            //             : end;
-                                            //   },
-                                            //   style: style.regular14lightGrey,
-                                            //   defaultMessage: "",
-                                            // ),
-
-                                            PanchangText(
-                                              textExtractor: (panchang) {
-                                                final start =
-                                                    panchang.amritKaal?.start ??
-                                                        "";
-                                                final end =
-                                                    panchang.amritKaal?.end ??
-                                                        "";
-
-                                                // Helper function to format time without seconds
-                                                String formatTime(String time) {
-                                                  if (time.isEmpty) return "";
-                                                  try {
-                                                    final parsedTime = DateFormat(
-                                                            "hh:mm:ss a")
-                                                        .parse(
-                                                            time); // Parse time with seconds
-                                                    return DateFormat("hh:mm a")
-                                                        .format(
-                                                            parsedTime); // Format without seconds
-                                                  } catch (e) {
-                                                    return time; // Return the original if parsing fails
-                                                  }
-                                                }
-
-                                                final formattedStart =
-                                                    formatTime(start);
-                                                final formattedEnd =
-                                                    formatTime(end);
-
-                                                return (formattedStart
-                                                            .isNotEmpty &&
-                                                        formattedEnd.isNotEmpty)
-                                                    ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                                    : formattedStart.isNotEmpty
-                                                        ? formattedStart
-                                                        : formattedEnd;
-                                              },
-                                              style: style.regularGrey14,
-                                              defaultMessage: "",
-                                            )
+                                        gradient: LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.center,
+                                          colors: [
+                                            const Color(0xFF63FF14)
+                                                .withOpacity(0.1),
+                                            Colors.white.withOpacity(0.1),
                                           ],
                                         ),
                                       ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Shubh Muhurat',
+                                            style: style.bold14?.copyWith(
+                                              color: const Color(0xFF009945),
+                                            ),
+                                          ),
+                                          7.hGap,
+                                          // PanchangText(
+                                          //   textExtractor: (panchang) {
+                                          //     final start =
+                                          //         panchang.amritKaal?.start ??
+                                          //             "";
+                                          //     final end =
+                                          //         panchang.amritKaal?.end ?? "";
+                                          //     return (start.isNotEmpty &&
+                                          //             end.isNotEmpty)
+                                          //         ? "$start $end"
+                                          //         : start.isNotEmpty
+                                          //             ? start
+                                          //             : end;
+                                          //   },
+                                          //   style: style.regular14lightGrey,
+                                          //   defaultMessage: "",
+                                          // ),
+
+                                          PanchangText(
+                                            textExtractor: (panchang) {
+                                              final start =
+                                                  panchang.amritKaal?.start ??
+                                                      "";
+                                              final end =
+                                                  panchang.amritKaal?.end ??
+                                                      "";
+
+                                              // Helper function to format time without seconds
+                                              String formatTime(String time) {
+                                                if (time.isEmpty) return "";
+                                                try {
+                                                  final parsedTime = DateFormat(
+                                                          "hh:mm:ss a")
+                                                      .parse(
+                                                          time); // Parse time with seconds
+                                                  return DateFormat("hh:mm a")
+                                                      .format(
+                                                          parsedTime); // Format without seconds
+                                                } catch (e) {
+                                                  return time; // Return the original if parsing fails
+                                                }
+                                              }
+
+                                              final formattedStart =
+                                                  formatTime(start);
+                                              final formattedEnd =
+                                                  formatTime(end);
+
+                                              return (formattedStart
+                                                          .isNotEmpty &&
+                                                      formattedEnd.isNotEmpty)
+                                                  ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                                  : formattedStart.isNotEmpty
+                                                      ? formattedStart
+                                                      : formattedEnd;
+                                            },
+                                            style: style.regularGrey14,
+                                            defaultMessage: "",
+                                          )
+                                        ],
+                                      ),
                                     ),
                                     10.wGap,
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(5),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          color: Colors.white,
-                                          border: Border.all(
-                                            color: theme.disabledColor
-                                                .withOpacity(0.3),
-                                          ),
-                                          gradient: LinearGradient(
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.center,
-                                            colors: [
-                                              Colors.red.withOpacity(0.1),
-                                              Colors.white.withOpacity(0.1),
-                                            ],
-                                          ),
+                                    Container(
+                                      height:75.h,
+                                      padding: const EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(14),
+                                        color: Colors.white,
+                                        border: Border.all(
+                                          color: theme.disabledColor
+                                              .withOpacity(0.3),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Rahu Kaal',
-                                              style: style.bold14?.copyWith(
-                                                color: Colors.red,
-                                              ),
-                                            ),
-                                            7.hGap,
-                                            // PanchangText(
-                                            //   textExtractor: (panchang) =>
-                                            //       panchang.rahuKaal,
-                                            //   style: style.regularGrey14,
-                                            //   defaultMessage: "",
-                                            // ),
-                                            PanchangText(
-                                              textExtractor: (panchang) {
-                                                final rahuKaal =
-                                                    panchang.rahuKaal ?? "";
-                                                return rahuKaal
-                                                    .replaceAll("to", "-")
-                                                    .trim();
-                                              },
-                                              style: style.regularGrey14,
-                                              defaultMessage: "",
-                                            )
+                                        gradient: LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.center,
+                                          colors: [
+                                            Colors.red.withOpacity(0.1),
+                                            Colors.white.withOpacity(0.1),
                                           ],
                                         ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Rahu Kaal',
+                                            style: style.bold14?.copyWith(
+                                              color: Colors.red,
+                                            ),
+                                          ),
+                                          7.hGap,
+                                          // PanchangText(
+                                          //   textExtractor: (panchang) =>
+                                          //       panchang.rahuKaal,
+                                          //   style: style.regularGrey14,
+                                          //   defaultMessage: "",
+                                          // ),
+                                          PanchangText(
+                                            textExtractor: (panchang) {
+                                              final rahuKaal =
+                                                  panchang.rahuKaal ?? "";
+                                              return rahuKaal
+                                                  .replaceAll("to", "-")
+                                                  .trim();
+                                            },
+                                            style: style.regularGrey14,
+                                            defaultMessage: "",
+                                          )
+                                        ],
                                       ),
                                     ),
                                   ],

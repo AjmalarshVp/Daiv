@@ -17,6 +17,7 @@ class RecentVideoWidget extends StatelessWidget {
       required this.data,
       required this.onPressedThreeDot,
       required this.onPop});
+
   final String categoryName;
   final bool showMore;
   final List<RecentlyPlayedContent> data;
@@ -62,7 +63,7 @@ class RecentVideoWidget extends StatelessWidget {
                           extra: VideoArguments(
                             url: data[index].s3VideoPath,
                             title: data[index].title,
-                            isFav: false,
+                            isFav: data[index].favourite,
                             id: data[index].videoId,
                             desc: data[index].title,
                           ),
@@ -87,23 +88,23 @@ class RecentVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].s3ThumbPath,
                             ),
-                            fit: BoxFit.fill,
+                            fit: BoxFit.contain,
                           ),
                         ),
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: TextWidget(
-                            textContent: SecToTime.formatSecondsToTime(
-                                data[index].playedDurationInSecs),
-                            tStyle: style.medium14!.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
+                        // child: Container(
+                        //   alignment: Alignment.center,
+                        //   decoration: BoxDecoration(
+                        //     color: Colors.black,
+                        //     borderRadius: BorderRadius.circular(4),
+                        //   ),
+                        //   child: TextWidget(
+                        //     textContent: SecToTime.formatSecondsToTime(
+                        //         data[index].playedDurationInSecs),
+                        //     tStyle: style.medium14!.copyWith(
+                        //       color: Colors.white,
+                        //     ),
+                        //   ),
+                        // ),
                       ),
                       12.hGap,
                       SizedBox(
@@ -126,6 +127,9 @@ class RecentVideoWidget extends StatelessWidget {
                             ),
                             CustomSvgIcons(
                               height: 20.h,
+                              expandTouchable: true,
+                              touchableHeight: 22.h,
+                              touchableWidth: 20.w,
                               icon: SvgIcons.menuThreeDot,
                               onTap: () => onPressedThreeDot(data[index]),
                             ),

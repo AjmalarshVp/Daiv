@@ -33,8 +33,10 @@ class TempleScreen extends StatefulWidget {
 
 class _TempleScreenState extends State<TempleScreen>
     with TickerProviderStateMixin {
+  final ScrollController _scrollController = ScrollController();
   final AudioPlayerService _playerService = AudioPlayerService();
   final ValueNotifier<bool> isPlaying = ValueNotifier<bool>(false);
+  final ValueNotifier<int> indexController = ValueNotifier<int>(0);
 
   late TempleBloc _bloc;
   final TextEditingController _searchMusic = TextEditingController();
@@ -44,7 +46,6 @@ class _TempleScreenState extends State<TempleScreen>
   late AnimationController _bellController;
   late AnimationController _artiController;
   late AnimationController _flowerController;
-  late BuildContext blocContext;
 
   @override
   void initState() {
@@ -52,7 +53,9 @@ class _TempleScreenState extends State<TempleScreen>
     _artiController = AnimationController(vsync: this);
     _flowerController = AnimationController(vsync: this);
     _bloc = TempleBloc(TempleRepoImpl())..add(GetTempleGodEvent());
-
+    _scrollController.addListener(
+      () => indexController.value = (_scrollController.offset / 345.w).round(),
+    );
     super.initState();
   }
 
@@ -73,7 +76,7 @@ class _TempleScreenState extends State<TempleScreen>
   Widget build(BuildContext context) {
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       appBar: CustomAppBar(
         title: 'Daiv Mandir',
         action: [
@@ -124,9 +127,9 @@ class _TempleScreenState extends State<TempleScreen>
                     },
                   ),
                 ),
-                210.hGap,
+                10.hGap,
                 SizedBox(
-                  height: 300.h,
+                  height: 500.h,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
@@ -135,351 +138,30 @@ class _TempleScreenState extends State<TempleScreen>
                           return (cur is TempleGodState);
                         },
                         builder: (context, state) {
-                          blocContext = context;
                           if (state is TempleGodState) {
-                            if (state.len == 1) {
-                              return Stack(
-                                children: [
-                                  Positioned(
-                                    top: 20.h,
-                                    left: 100.w,
-                                    child: Container(
-                                      height: 182.h,
-                                      width: 145.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
+                            return Positioned(
+                              top: 0,
+                              child: SizedBox(
+                                height: 420.h,
+                                width: 345.w,
+                                child: ListView.builder(
+                                  physics: const PageScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  controller: _scrollController,
+                                  itemCount: state.gods.length,
+                                  itemBuilder: (context, index) {
+                                    return SizedBox(
+                                      width: 345.w,
                                       child: Image.network(
-                                        state.gods.first.dietyUrl,
-                                        fit: BoxFit.cover,
+                                        alignment: Alignment.center,
+                                        state.gods[index].dietyUrl,
+                                        fit: BoxFit.contain,
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else if (state.len == 2) {
-                              return Stack(
-                                children: [
-                                  Positioned(
-                                    top: 80.h,
-                                    left: 76.w,
-                                    child: Container(
-                                      height: 121.h,
-                                      width: 96.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.first.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 80.h,
-                                    right: 72.w,
-                                    child: Container(
-                                      height: 121.h,
-                                      width: 96.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.last.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else if (state.len == 3) {
-                              return Stack(
-                                children: [
-                                  Positioned(
-                                    top: 0.h,
-                                    left: 94.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.first.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 0.h,
-                                    right: 94.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[1].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 105.h,
-                                    left: 135.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.asset(
-                                        state.gods.last.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else if (state.len == 4) {
-                              return Stack(
-                                children: [
-                                  Positioned(
-                                    top: 0.h,
-                                    left: 94.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.first.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 0.h,
-                                    right: 94.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[1].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 105.h,
-                                    left: 98.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[2].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 105.h,
-                                    right: 98.w,
-                                    child: Container(
-                                      height: 93.h,
-                                      width: 74.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.last.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else if (state.len == 5) {
-                              return Stack(
-                                children: [
-                                  Positioned(
-                                    top: 15.h,
-                                    left: 94.w,
-                                    child: Container(
-                                      height: 77.h,
-                                      width: 62.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.first.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 15.h,
-                                    right: 94.w,
-                                    child: Container(
-                                      height: 77.h,
-                                      width: 62.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[1].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 120.h,
-                                    left: 71.w,
-                                    child: Container(
-                                      height: 77.h,
-                                      width: 62.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[2].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 120.h,
-                                    right: 142.5.w,
-                                    child: Container(
-                                      height: 77.h,
-                                      width: 62.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods[3].dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: 120.h,
-                                    right: 70.w,
-                                    child: Container(
-                                      height: 77.h,
-                                      width: 62.w,
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: const BoxDecoration(
-                                        image: DecorationImage(
-                                          image: AssetImage(
-                                            AssetsPath.imageFrame,
-                                          ),
-                                          fit: BoxFit.fill,
-                                        ),
-                                      ),
-                                      child: Image.network(
-                                        state.gods.last.dietyUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            } else {
-                              return const SizedBox.shrink();
-                            }
+                                    );
+                                  },
+                                ),
+                              ),
+                            );
                           } else {
                             return const SizedBox.shrink();
                           }
@@ -492,7 +174,7 @@ class _TempleScreenState extends State<TempleScreen>
                         builder: (context, state) {
                           if (state is FlowerShowerState) {
                             return Positioned(
-                              top: 70.h,
+                              top: 260.h,
                               left: 0.w,
                               child: Row(
                                 mainAxisAlignment:
@@ -566,22 +248,22 @@ class _TempleScreenState extends State<TempleScreen>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Material(
-                            color: Colors.transparent,
-                            child: ValueListenableBuilder(
-                              valueListenable: isMute,
-                              builder: (context, val, _) {
-                                return GestureDetector(
-                                  onTap: () {
-                                    if (val) {
-                                      _playerService.unMuteAudio();
-                                    } else {
-                                      _playerService.muteAudio();
-                                    }
-                                    isMute.value = !isMute.value;
-                                  },
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(15),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(15),
+                            child: Material(
+                              color: Colors.white60,
+                              child: ValueListenableBuilder(
+                                valueListenable: isMute,
+                                builder: (context, val, _) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      if (val) {
+                                        _playerService.unMuteAudio();
+                                      } else {
+                                        _playerService.muteAudio();
+                                      }
+                                      isMute.value = !isMute.value;
+                                    },
                                     child: BackdropFilter(
                                       filter: ImageFilter.blur(
                                           sigmaX: 10, sigmaY: 10),
@@ -595,9 +277,9 @@ class _TempleScreenState extends State<TempleScreen>
                                         ),
                                       ),
                                     ),
-                                  ),
-                                );
-                              },
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         ],
@@ -605,54 +287,107 @@ class _TempleScreenState extends State<TempleScreen>
                     ],
                   ),
                 ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 20.h,
+                      child: BlocBuilder<TempleBloc, TempleState>(
+                          buildWhen: (pre, cur) {
+                        return (cur is TempleGodState);
+                      }, builder: (context, state) {
+                        if (state is TempleGodState) {
+                          return ValueListenableBuilder(
+                            valueListenable: indexController,
+                            builder: (context, val, _) {
+                              return Row(
+                                children: List.generate(
+                                  state.gods.length,
+                                  (index) {
+                                    return Container(
+                                      margin:
+                                          EdgeInsets.symmetric(horizontal: 2.w),
+                                      height: 8.h,
+                                      width: 8.w,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: val == index
+                                            ? const Color(0xff5E3516)
+                                            : Colors.white,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          );
+                        } else {
+                          return const SizedBox.shrink();
+                        }
+                      }),
+                    ),
+                  ],
+                )
               ],
             ),
           ),
         ),
       ),
       bottomSheet: Container(
-        height: 90.h,
+        height: 100.h,
         decoration: BoxDecoration(
-          color: Colors.white,
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFFFF8A65),
+              Color(0xFFFA9D83),
+            ],
+          ),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            PngCardButton(
-              buttonIcon: AssetsPath.shankIcon,
-              onPressed: () {
-                _playerService.playTune(TunePath.shankSound);
-              },
+        child: ClipRRect(
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 1),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                PngCardButton(
+                  buttonIcon: AssetsPath.shankIcon,
+                  onPressed: () {
+                    _playerService.playTune(TunePath.shankSound);
+                  },
+                ),
+                PngCardButton(
+                  buttonIcon: AssetsPath.diyaIcon,
+                  onPressed: () {
+                    _artiController.reset();
+                    _artiController.forward();
+                  },
+                ),
+                PngCardButton(
+                  buttonIcon: AssetsPath.yMari,
+                  onPressed: () {
+                    _showFlowerBottomSheet(context);
+                  },
+                ),
+                PngCardButton(
+                  buttonIcon: AssetsPath.bellIcon,
+                  onPressed: () {
+                    _bellController.reset();
+                    _bellController.forward();
+                    _playerService.playTune(TunePath.bellSound);
+                  },
+                ),
+                CardButton(
+                  buttonIcon: SvgIcons.musicIcon,
+                  onPressed: () {
+                    _showMusicBottomSheet(context);
+                  },
+                )
+              ],
             ),
-            PngCardButton(
-              buttonIcon: AssetsPath.diyaIcon,
-              onPressed: () {
-                _artiController.reset();
-                _artiController.forward();
-              },
-            ),
-            PngCardButton(
-              buttonIcon: AssetsPath.yMari,
-              onPressed: () {
-                _showFlowerBottomSheet(context);
-              },
-            ),
-            PngCardButton(
-              buttonIcon: AssetsPath.bellIcon,
-              onPressed: () {
-                _bellController.reset();
-                _bellController.forward();
-                _playerService.playTune(TunePath.bellSound);
-              },
-            ),
-            CardButton(
-              buttonIcon: SvgIcons.musicIcon,
-              onPressed: () {
-                _showMusicBottomSheet(context);
-              },
-            )
-          ],
+          ),
         ),
       ),
     );
@@ -678,7 +413,7 @@ class _TempleScreenState extends State<TempleScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     TextWidget(
-                      textContent: 'Choose Aarti Song',
+                      textContent: 'Choose',
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .semiBold16!
@@ -726,9 +461,11 @@ class _TempleScreenState extends State<TempleScreen>
                       border: InputBorder.none,
                       focusedErrorBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
+                      contentPadding: EdgeInsets.only(top: 8),
                       enabledBorder: InputBorder.none,
                       errorBorder: InputBorder.none,
                       hintText: 'Search',
+                      isDense: true,
                       hintStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .regular12!
@@ -782,7 +519,8 @@ class _TempleScreenState extends State<TempleScreen>
                                 return ListView.builder(
                                   itemCount: state.songs.length,
                                   itemBuilder: (context, index) {
-                                    return SizedBox(
+                                    return Container(
+                                      margin: EdgeInsets.only(bottom: 3.h),
                                       height: 40.h,
                                       child: Row(
                                         children: [

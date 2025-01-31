@@ -28,10 +28,9 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<GetAlbumSongs>(_getAllAlbumSongs);
     on<GetArtist>(_getAllArtist);
     on<AddSongToPlayList>(_addSongToPlayList);
+    on<RemoveSongFromPlayList>(_removeSongFromPlayList);
     on<FetchPlayListSongById>(_getPlayList);
     on<LikeUnlikeMusic>(_likeUnLikeMusics);
-
-
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -160,12 +159,30 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       bool response =
           await repository.addSongToPlaylist(event.songId, event.playListId);
       if (response) {
+        emit(MusicAddedToPlayListSuccess(added: response));
         emit(DailyMixHideLoadingIndicator());
       } else {
+        emit(MusicAddedToPlayListSuccess(added: false));
+
         emit(DailyMixHideLoadingIndicator());
       }
     } on NetworkResponseModel {
       emit(DailyMixHideLoadingIndicator());
+    }
+  }
+
+  Future<void> _removeSongFromPlayList(
+      RemoveSongFromPlayList event, emit) async {
+    try {
+      bool response = await repository.removeSongFromPlayList(
+          event.songId, event.playListId);
+      if (response) {
+        emit(MusicRemoveFromPlayList(removed: response));
+      } else {
+        emit(MusicRemoveFromPlayList(removed: false));
+      }
+    } on NetworkResponseModel {
+      emit(MusicRemoveFromPlayList(removed: false));
     }
   }
 
@@ -176,30 +193,15 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
       List<SongResponseList> response =
           await repository.getPlayListById(event.playListId);
 
-      if (response.isNotEmpty) {
-        emit(HideLoadingIndicator());
-        emit(PlayListSongs(songs: response));
-      } else {
-        emit(HideLoadingIndicator());
-      }
+      emit(HideLoadingIndicator());
+      emit(PlayListSongs(songs: response));
     } on NetworkResponseModel {
       emit(HideLoadingIndicator());
     }
   }
 
-
-
   _likeUnLikeMusics(LikeUnlikeMusic event, Emitter<MusicState> emit) async {
     bool res = await repository.likeMusic(event.songId);
-    // emit(LikeUnlikeMusic(data: res));
+    emit(SongLikedState(data: res));
   }
-
-
- }
-
-
-
-
-
-
-
+}

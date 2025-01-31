@@ -7,6 +7,7 @@ import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_re
 import 'package:daiv/module/game/presentation/screens/jumble_game/data/jumble_word_game_model.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/domain/jumble_game_repository_impl.dart';
 import 'package:daiv/module/game/presentation/screens/jumble_game/presentation/bloc/jumble_bloc.dart';
+import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -15,8 +16,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../widgets/game_dialog_box.dart';
 
 class JumbleGameScreen extends StatefulWidget {
   const JumbleGameScreen({super.key});
@@ -99,69 +98,15 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   timeVal.value--;
                 } else {
                   isTimesUp = true;
-                  // showDialog(
-                  //   context: context,
-                  //   builder: (BuildContext ctx) {
-                  //     return Dialog(
-                  //       child: Container(
-                  //         padding: EdgeInsets.symmetric(
-                  //             horizontal: 15.w, vertical: 15.h),
-                  //         decoration: BoxDecoration(
-                  //             color: const Color(0xff878585),
-                  //             borderRadius: BorderRadius.circular(12)),
-                  //         height: 370.h,
-                  //         width: 250.w,
-                  //         child: Column(
-                  //           children: [
-                  //             Align(
-                  //               alignment: Alignment.centerRight,
-                  //               child: CustomSvgIcons(
-                  //                 height: 30.h,
-                  //                 onTap: () => context.pop(),
-                  //                 icon: SvgIcons.closeCircleIcon,
-                  //               ),
-                  //             ),
-                  //             TextWidget(
-                  //               textContent: 'Oh no!',
-                  //               tStyle: theme
-                  //                   .extension<TextStyleThemeExtension>()!
-                  //                   .bold28PrimaryColor!
-                  //                   .copyWith(
-                  //                     color: Colors.white,
-                  //                   ),
-                  //             ),
-                  //             TextWidget(
-                  //               textContent: 'Time is up!',
-                  //               tStyle: theme
-                  //                   .extension<TextStyleThemeExtension>()!
-                  //                   .regular14!
-                  //                   .copyWith(
-                  //                     color: Colors.white,
-                  //                   ),
-                  //             ),
-                  //             const Spacer(),
-                  //             Image.asset(GifPath.sad),
-                  //             const Spacer(),
-                  //             CommonElevatedButton(
-                  //               width: 135.w,
-                  //               label: 'Try again',
-                  //               bgColor: Colors.white,
-                  //               onPressed: () {
-                  //                 ctx.pop();
-                  //                 ctx.pushReplacement(Routes.jumbleGameScreen);
-                  //               },
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //     );
-                  //   },
-                  // );
-                  GameDialogBox.showFailureDialog(context,
-                      buttonName: 'Try again!', desc: 'Time is up!', onTap: () {
-                    context.pop();
-                    context.pop();
-                  });
+                  GameDialogBox.showFailureDialog(
+                    context,
+                    buttonName: 'Try again!',
+                    desc: 'Time is up!',
+                    onTap: () {
+                      context.pop();
+                      context.pop();
+                    },
+                  );
                   return timer?.cancel();
                 }
               });
@@ -178,158 +123,20 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             isResultsChecking = false;
             if (jumbleGameResult != null) {
               timer?.cancel();
-              if (jumbleGameResult!.currentAttemptSuccessful! &&
-                  jumbleGameResult!.gameCompleted!) {
-                // showDialog(
-                //   context: context,
-                //   builder: (BuildContext context) {
-                //     return Dialog(
-                //       backgroundColor: Colors.transparent,
-                //       child: Container(
-                //         padding: EdgeInsets.symmetric(
-                //             horizontal: 15.w, vertical: 15.h),
-                //         decoration: BoxDecoration(
-                //             color: const Color(0xff878585),
-                //             borderRadius: BorderRadius.circular(12)),
-                //         height: 370.h,
-                //         width: 250.w,
-                //         child: Column(
-                //           children: [
-                //             Align(
-                //               alignment: Alignment.centerRight,
-                //               child: CustomSvgIcons(
-                //                 height: 30.h,
-                //                 onTap: () => context.pop(),
-                //                 icon: SvgIcons.closeCircleIcon,
-                //               ),
-                //             ),
-                //             TextWidget(
-                //               textContent: 'Wohooo!',
-                //               tStyle: theme
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .bold28PrimaryColor!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //             TextWidget(
-                //               textContent: 'Earned 50 Mudras !!',
-                //               tStyle: theme
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .regular14!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //             const Spacer(),
-                //             TextWidget(
-                //               textContent: 'Congratulations! Levelled up',
-                //               tStyle: theme
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .regular14!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //             CommonElevatedButton(
-                //               width: 135.w,
-                //               label:
-                //                   'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
-                //               bgColor: Colors.white,
-                //               labelTStyle: const TextStyle(
-                //                 color: Colors.black,
-                //               ),
-                //               onPressed: () {
-                //                 context.pop();
-                //                 context.pop();
-                //               },
-                //             ),
-                //           ],
-                //         ),
-                //       ),
-                //     );
-                //   },
-                // );
+              if (jumbleGameResult!.currentAttemptSuccessful!) {
+                GameDialogBox.showWohDialog(context,
+                    desc: 'Congratulations Levelled Up',
+                    buttonName: 'Go to levels', onTap: () {
+                  context.pop();
+                  context.pop();
+                }, coins: jumbleGameResult!.pointsEarned?.toInt() ?? 0);
+              } else {
                 GameDialogBox.showFailureDialog(context,
                     buttonName: 'Try again!',
                     desc: 'Try again, make it count!', onTap: () {
                   context.pop();
                   context.pop();
                 });
-              } else {
-                GameDialogBox.showWohDialog(context,
-                    desc: 'Congratulations Levelled Up',
-                    buttonName:
-                        'Level ${jumbleGameResult!.levelCompleted!.toInt() + 1}',
-                    onTap: () {
-                  context.pop();
-                  context.pop();
-                });
-                // showDialog(
-                //   context: context,
-                //   builder: (BuildContext ctx) {
-                //     return Dialog(
-                //       child: Container(
-                //         padding: EdgeInsets.symmetric(
-                //             horizontal: 15.w, vertical: 15.h),
-                //         decoration: BoxDecoration(
-                //             color: const Color(0xff878585),
-                //             borderRadius: BorderRadius.circular(12)),
-                //         height: 370.h,
-                //         width: 250.w,
-                //         child: Column(
-                //           children: [
-                //             Align(
-                //               alignment: Alignment.centerRight,
-                //               child: CustomSvgIcons(
-                //                 height: 30.h,
-                //                 onTap: () => context.pop(),
-                //                 icon: SvgIcons.closeCircleIcon,
-                //               ),
-                //             ),
-                //             TextWidget(
-                //               textContent: 'Oh no!',
-                //               tStyle: theme
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .bold28PrimaryColor!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //             TextWidget(
-                //               textContent: 'Try again, make it count!',
-                //               tStyle: theme
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .regular14!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //             const Spacer(),
-                //             CommonElevatedButton(
-                //               width: 135.w,
-                //               label: 'Try again',
-                //               bgColor: Colors.white,
-                //               buttonWidget: Center(
-                //                 child: TextWidget(
-                //                   tStyle: Theme.of(context)
-                //                       .extension<TextStyleThemeExtension>()!
-                //                       .bold16!
-                //                       .copyWith(color: Colors.black),
-                //                   textContent: 'Try again',
-                //                 ),
-                //               ),
-                //               onPressed: () {
-                //                 ctx.pop();
-                //                 ctx.pushReplacement(Routes.jumbleGameScreen);
-                //               },
-                //             ),
-                //           ],
-                //         ),
-                //       ),
-                //     );
-                //   },
-                // );
               }
               return timer?.cancel();
             }
@@ -545,7 +352,10 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                           child: CommonElevatedButton(
                             label: 'Check',
                             bgColor: Colors.white,
-                            textColor: Colors.black,
+                            textColor:
+                                availableWords.length == selectedWords.length
+                                    ? Colors.black
+                                    : const Color(0xffACAEC3),
                             isDisable: isResultsChecking,
                             labelTStyle:
                                 availableWords.length == selectedWords.length

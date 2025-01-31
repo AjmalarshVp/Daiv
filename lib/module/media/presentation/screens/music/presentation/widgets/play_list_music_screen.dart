@@ -1,12 +1,11 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
-import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_songs_list.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PlayListMusicScreen extends StatefulWidget {
@@ -20,8 +19,6 @@ class PlayListMusicScreen extends StatefulWidget {
 
 class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
   late MusicBloc musicBloc;
-  List<SongResponseList> songs = [];
-  bool isLoading = true;
 
   @override
   void initState() {
@@ -36,15 +33,10 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
       create: (context) => musicBloc,
       child: BlocListener<MusicBloc, MusicState>(
         listener: (context, state) {
-          if (state is ShowLoadingIndicator) {
-            isLoading = true;
-          }
-          if (state is HideLoadingIndicator) {
-            isLoading = false;
-          }
-          if (state is PlayListSongs) {
-            isLoading = false;
-            songs = state.songs;
+          if (state is MusicRemoveFromPlayList) {
+            musicBloc.add(FetchPlayListSongById(playListId: widget.args.id));
+            CustomSnackBar(context: context, message: "Removed from playlist")
+                .showSuccess();
           }
         },
         child: CustomScaffold(
@@ -53,20 +45,20 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
             backGroundColor: Colors.white,
           ),
           body: BlocBuilder<MusicBloc, MusicState>(
+            buildWhen: (pre, cur) {
+              return (cur is PlayListSongs);
+            },
             builder: (context, state) {
-              return
-                  // isLoading
-                  //   ? const Center(
-                  //       child: CircularProgressIndicator(),
-                  //     )
-                  //   :
-                  ListView.builder(
-                itemCount: widget.args.songResponseList.length,
-                itemBuilder: (context, index) => MusicList(
+              if (state is PlayListSongs) {
+                return MusicList(
                   categoryName: "",
-                  musicData: widget.args.songResponseList,
-                ),
-              );
+                  musicData: state.songs,
+                  addToPlaylist: false,
+                  playListId: widget.args.id,
+                  musicBloc: musicBloc,
+                );
+              }
+              return const SizedBox();
             },
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/model/video_by_category_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
+import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/trending_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -55,17 +56,24 @@ class TrendingVideoWidget extends StatelessWidget {
                 GestureDetector(
                   onTap: () => context
                       .push(
-                        Routes.categoryVideo,
-                        extra: CategoryVideoArgument(
+                        Routes.trendingVideo,
+                        extra: TrendingVideoArgument(
                             model: data, name: categoryName),
                       )
                       .whenComplete(onPop),
-                  child: TextWidget(
-                    textContent: 'Show More',
-                    tStyle: style.medium14!.copyWith(
-                      color: const Color(0xff8C5E26),
-                      decoration: TextDecoration.underline,
-                      decorationColor: const Color(0xff8C5E26),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                        border: Border(
+                            bottom: BorderSide(
+                      color: Color(0xff8C5E26),
+                      width: 1.2,
+                    ))),
+                    child: TextWidget(
+                      textContent: 'Show More',
+                      tStyle: style.medium14!.copyWith(
+                        height: 1.2,
+                        color: const Color(0xff8C5E26),
+                      ),
                     ),
                   ),
                 ),
@@ -125,7 +133,7 @@ class TrendingVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].thumbNailUrl,
                             ),
-                            fit: BoxFit.fill,
+                            fit: BoxFit.contain,
                           ),
                         ),
                         child: Container(
@@ -164,6 +172,9 @@ class TrendingVideoWidget extends StatelessWidget {
                             ),
                             CustomSvgIcons(
                               height: 20.h,
+                              expandTouchable: true,
+                              touchableHeight: 22.h,
+                              touchableWidth: 20.w,
                               icon: SvgIcons.menuThreeDot,
                               onTap: () => onPressedThreeDot(data[index]),
                             ),

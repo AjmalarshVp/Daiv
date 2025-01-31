@@ -32,27 +32,41 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   bool isLoading = false;
   bool isTarotPlayed = false;
   late TarotBloc bloc;
+  DateTime now = DateTime.now();
 
-  late Timer _timer;
-  String _timeLeft = "";
+  final ValueNotifier<String> leftTime = ValueNotifier<String>('00:00:00');
 
-  void _countDownTillTomorrow() {
-    DateTime now = DateTime.now();
-    DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
+  Timer? timer;
 
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      Duration difference = tomorrow.difference(DateTime.now());
-      if (difference.isNegative) {
-        timer.cancel();
-        setState(() {
-          _timeLeft = "Countdown Complete!";
-        });
+  void startCountdown() {
+    String decrementTime(String time) {
+      List<String> parts = time.split(':');
+      int hours = int.parse(parts[0].replaceAll('h', ''));
+      int minutes = int.parse(parts[1].replaceAll('m', ''));
+      int seconds = int.parse(parts[2].replaceAll('s', ''));
+
+      if (seconds > 0) {
+        seconds--;
       } else {
-        setState(() {
-          _timeLeft =
-              '${difference.inHours.toString().padLeft(2, '0')}h:${(difference.inMinutes % 60).toString().padLeft(2, '0')}m:${(difference.inSeconds % 60).toString().padLeft(2, '0')}s';
-        });
+        if (minutes > 0) {
+          minutes--;
+          seconds = 59;
+        } else {
+          if (hours > 0) {
+            hours--;
+            minutes = 59;
+            seconds = 59;
+          } else {
+            timer?.cancel();
+            return "00h:00m:00s";
+          }
+        }
       }
+      return '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
+    }
+
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      leftTime.value = decrementTime(leftTime.value);
     });
   }
 
@@ -60,7 +74,6 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   void initState() {
     super.initState();
     date = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    _countDownTillTomorrow();
 
     bloc = TarotBloc(TarotRepositoryImpl())
       ..add(
@@ -73,8 +86,8 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
 
   @override
   void dispose() {
+    timer?.cancel();
     super.dispose();
-    _timer.cancel();
   }
 
   @override
@@ -92,7 +105,15 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
           if (state is TarotFetchState) {
             isLoading = false;
             tarotContent = state.tarot.tarotContents ?? '';
-            isTarotPlayed = tarotContent.isEmpty;
+            isTarotPlayed = !state.tarot.firstTimePlayed;
+            leftTime.value = state.tarot.timeLeft.replaceAllMapped(
+              RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
+              (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+            );
+            startCountdown();
+            selectedCard.value = state.tarot.cardIndex == null
+                ? ''
+                : state.tarot.cardIndex.toString() ?? '';
           }
           if (state is TarotErrorState) {
             isLoading = false;
@@ -228,11 +249,13 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                             ),
                           ),
                           const Spacer(),
-                          _timeLeft.isNotEmpty
-                              ? CommonElevatedButton(
-                                  label: _timeLeft,
-                                )
-                              : const SizedBox(),
+                          ValueListenableBuilder<String>(
+                              valueListenable: leftTime,
+                              builder: (context, time, _) {
+                                return CommonElevatedButton(
+                                  label: time,
+                                );
+                              }),
                           10.hGap,
                         ],
                       ),
@@ -252,6 +275,10 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        bloc.add(PostCardEvent(
+            cardIndex: int.parse(index),
+            date: DateFormat('yyyy-MM-dd').format(now),
+            isText: false));
         return Dialog(
           insetPadding: const EdgeInsets.all(0),
           backgroundColor: Colors.transparent,
@@ -301,8 +328,8 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     height: 238,
                     child: TextWidget(
                       textContent: tarotContent,
-                          // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                          // 'Om Shreem Maha Lakshmiyai Namaha."',
+                      // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                      // 'Om Shreem Maha Lakshmiyai Namaha."',
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,
                       ),

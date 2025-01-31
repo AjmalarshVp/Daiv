@@ -39,3 +39,8 @@ class MusicsLikeState extends FavState {
   final bool data;
   MusicsLikeState({required this.data});
 }
+
+class BookLikeState extends FavState {
+  final bool data;
+  BookLikeState({required this.data});
+}

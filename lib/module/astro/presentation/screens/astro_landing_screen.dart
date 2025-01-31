@@ -1,12 +1,10 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
-import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +22,9 @@ import '../widgets/heroscopre_widgets.dart';
 import '../widgets/panchan_widget.dart';
 
 class AstroLandingScreen extends StatefulWidget {
-  const AstroLandingScreen({super.key});
+  const AstroLandingScreen({super.key, this.needBack = false});
+
+  final bool needBack;
 
   @override
   State<AstroLandingScreen> createState() => _AstroLandingScreenState();
@@ -41,8 +41,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   late AstroBloc _bloc;
 
   String selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
-  String userName = '';
-  String profileImage = '';
 
   @override
   void initState() {
@@ -63,48 +61,27 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
-
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<AstroBloc>(
-          create: (_) => _bloc,
-        ),
-        BlocProvider<ProfileBloc>(
-          create: (_) => ProfileBloc(
-            profileRepository: ProfileRepository(),
-          )..add(FetchUserProfileEvent()),
-        ),
-      ],
-      child: MultiBlocListener(
-        listeners: [
-          BlocListener<ProfileBloc, ProfileState>(
-            listener: (context, state) {
-              if (state is UserProfileFetchedState) {
-                userName = state.userProfile.fullName ?? '';
-                profileImage = state.userProfile.profilePicturePath ?? '';
-                print('profile picture path $profileImage');
-              }
-            },
-          ),
-        ],
-        child: CustomScaffold(
-
-
-
-
-          appBar: CustomAppBar(
-            title: '',
-
-            leadingWidth: 190.w,
-            leadingWidget: GestureDetector(
-              onTap: () {
-                context.push(Routes.profileLandingPage);
-              },
-              child: Row(
-                children: [
-                  BlocBuilder<ProfileBloc, ProfileState>(
+    return BlocProvider<AstroBloc>(
+      create: (_) => _bloc,
+      child: CustomScaffold(
+        appBar: CustomAppBar(
+          title: widget.needBack ? 'Astro' : '',
+          leadingWidth: widget.needBack ? null : 200.w,
+          leadingWidget: widget.needBack
+              ? null
+              : GestureDetector(
+                  onTap: () {
+                    context.push(Routes.profileLandingPage).then((v) {
+                      if (context.mounted) {
+                        context
+                            .read<ProfileBloc>()
+                            .add(FetchUserProfileEvent());
+                      }
+                    });
+                  },
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
                     builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
+                      if (state is UserProfileLoadedState) {
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -118,8 +95,23 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                             else
                               const CircleAvatar(
                                 radius: 23,
-                                backgroundImage: AssetImage(AssetsPath.daivLogo),
+                                backgroundImage:
+                                    AssetImage(AssetsPath.daivLogo),
                               ),
+                            10.wGap,
+                            SizedBox(
+                              width: 125,
+                              child: Text(
+                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                      color: Colors.black,
+                                    ),
+                              ),
+                            )
                           ],
                         );
                       }
@@ -131,150 +123,118 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                             radius: 23,
                             backgroundImage: AssetImage(AssetsPath.daivLogo),
                           ),
+                          10.wGap,
+                          Text(
+                            "Hi, ",
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(
+                                  color: Colors.black,
+                                ),
+                          )
                         ],
                       );
                     },
                   ),
-                  10.wGap,
-
-                  BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state is UserProfileFetchedState) {
-                        return Text(
-                          "Hi, ${state.userProfile.fullName ?? ''}",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                            color: Colors.black,
-                          ),
-                        );
-                      }
-                      return Text(
-                        "Hi, ",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                          color: Colors.black,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+                ),
+          notificationIcon: true,
+          searchIcon: true,
+          cartIcon: false,
+        ),
+        backgroundColor: Colors.white,
+        body: Stack(
+          children: [
+            Image.asset(
+              AssetsPath.signUpCover,
+              fit: BoxFit.cover,
+              width: double.maxFinite,
+              height: size.height,
             ),
-            notificationIcon: true,
-            searchIcon: true,
-            cartIcon: false,
-            // action: [
-            //   GestureDetector(
-            //       onTap: () {
-            //         context.push(Routes.globalSearchScreen);
-            //       },
-            //       child: CustomSvgIcons(icon: SvgIcons.searchIcon)),
-            //   15.wGap,
-            //   CustomSvgIcons(icon: SvgIcons.notificationIcon),
-            //   15.wGap,
-            // ],
-          ),
-          backgroundColor: Colors.white,
-          body: Stack(
-            children: [
-              Image.asset(
-                AssetsPath.signUpCover,
-                fit: BoxFit.cover,
-                width: double.maxFinite,
-                height: size.height,
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    children: [
-                      Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.white54,
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  children: [
+                    Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white54,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.all(3),
+                      child: TabBar(
+                        tabAlignment: TabAlignment.fill,
+                        controller: _tabController,
+                        dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
+                        labelColor: theme.primaryColor,
+                        labelStyle:
+                            theme.extension<TextStyleThemeExtension>()!.bold14,
+                        unselectedLabelStyle: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold14
+                            ?.copyWith(color: const Color(0xFF8D8E9F)),
+                        unselectedLabelColor: theme
+                            .extension<BottomNavigationBarThemeData>()
+                            ?.unselectedItemColor,
+                        indicatorWeight: 0,
+                        indicator: BoxDecoration(
+                          border: Border.all(color: const Color(0xffF7F7F7)),
                           borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.all(3),
-                        child: TabBar(
-                          tabAlignment: TabAlignment.fill,
-                          controller: _tabController,
-                          dividerColor:
-                              const Color(0xffF7F7F7).withOpacity(0.02),
-                          labelColor: theme.primaryColor,
-                          labelStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14,
-                          unselectedLabelStyle: theme
-                              .extension<TextStyleThemeExtension>()!
-                              .bold14
-                              ?.copyWith(color: const Color(0xFF8D8E9F)),
-                          unselectedLabelColor: theme
-                              .extension<BottomNavigationBarThemeData>()
-                              ?.unselectedItemColor,
-                          indicatorWeight: 0,
-                          indicator: BoxDecoration(
-                            border: Border.all(color: const Color(0xffF7F7F7)),
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color:
-                                    const Color(0xFF000000).withOpacity(0.14),
-                                blurRadius: 3,
-                                spreadRadius: 1,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicatorColor: Colors.grey,
-                          indicatorPadding: EdgeInsets.zero,
-                          padding: EdgeInsets.zero,
-                          labelPadding: EdgeInsets.zero,
-                          onTap: (index) {
-                            if (index == 1) {
-                              // Check if the second tab is selected
-                              final date =
-                                  selectedDate; // Ensure this is available in the scope
-                              print("Fetching Panchang data for date: $date");
-
-                              // Dispatch event to AstroBloc for fetching Panchang data
-                              _bloc.add(FetchAstroPanchangEvent(date));
-                            }
-                          },
-                          tabs: List.generate(
-                            tabs.length,
-                            (index) => Tab(
-                              text: tabs[index],
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF000000).withOpacity(0.14),
+                              blurRadius: 3,
+                              spreadRadius: 1,
+                              offset: const Offset(0, 5),
                             ),
+                          ],
+                        ),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicatorColor: Colors.grey,
+                        indicatorPadding: EdgeInsets.zero,
+                        padding: EdgeInsets.zero,
+                        labelPadding: EdgeInsets.zero,
+                        onTap: (index) {
+                          if (index == 1) {
+                            // Check if the second tab is selected
+                            final date =
+                                selectedDate; // Ensure this is available in the scope
+                            print("Fetching Panchang data for date: $date");
+
+                            // Dispatch event to AstroBloc for fetching Panchang data
+                            _bloc.add(FetchAstroPanchangEvent(date));
+                          }
+                        },
+                        tabs: List.generate(
+                          tabs.length,
+                          (index) => Tab(
+                            text: tabs[index],
                           ),
                         ),
                       ),
-                      10.hGap,
-                      // if (state is AstroPanchangLoadedState ||
-                      //     state is AstroPredictionLoadedState)
-                      Expanded(
-                        child: TabBarView(
-                          controller: _tabController,
-                          children: const [
-                            HeroScopeWidgets(),
-                            PanchangWidget(),
-                            CalenderWidget()
-                          ],
-                        ),
-                      )
-                      // else
-                      //   const CircularProgressIndicator(),
-                    ],
-                  ),
+                    ),
+                    10.hGap,
+                    // if (state is AstroPanchangLoadedState ||
+                    //     state is AstroPredictionLoadedState)
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabController,
+                        children: const [
+                          HeroScopeWidgets(),
+                          PanchangWidget(),
+                          CalenderWidget()
+                        ],
+                      ),
+                    )
+                    // else
+                    //   const CircularProgressIndicator(),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
