@@ -41,13 +41,10 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
 
     return BlocProvider(
       create: (context) => SevaBloc(SevaRepositoryImpl()),
-
       child: CustomScaffold(
         appBar: CustomAppBar(
-            title: appLocalization.exploreTemple,
-
-
-           ),
+          title: appLocalization.exploreTemple,
+        ),
         body: SafeArea(
           child: Stack(
             children: [
@@ -117,10 +114,9 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                       });
 
                                       String bottomSheetText = likedList[index]
-
-                                      ? appLocalization.addedToFavorites
-                                          : appLocalization.removedFromFavorites;
-
+                                          ? appLocalization.addedToFavorites
+                                          : appLocalization
+                                              .removedFromFavorites;
 
                                       String bottomSheetIcon = likedList[index]
                                           ? SvgIcons.checkicon
