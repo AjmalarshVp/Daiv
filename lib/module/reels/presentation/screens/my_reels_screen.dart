@@ -82,9 +82,6 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
                   isLiked: favData[idx].isLiked,
                   likedCount: favData[idx].reelsCount,
                   onLike: (int id, bool isLiked, int count) {
-                    print("...........ajmal");
-                    print(count);
-                    print(isLiked);
                     if (isLiked) {
                       favData[idx] = FavData(isLiked: true, reelsCount: count);
                     } else {
