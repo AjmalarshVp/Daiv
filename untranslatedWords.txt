@@ -2,6 +2,9 @@
   "hi": [
     "profileShare",
     "loremIpsumDolor",
+    "sendOtp",
+    "updated",
+    "unFollow",
     "textCopiedToClipboard",
     "expectedDeliveryIn7to8Days",
     "addedToFavorites",
@@ -9,7 +12,10 @@
     "sunRise",
     "sunSet",
     "moonRise",
-    "moonSet"
+    "moonSet",
+    "coinsHistory",
+    "credit",
+    "debit"
   ],
 
   "kn": [
@@ -108,6 +114,7 @@
     "enterOtp",
     "invalidOtp",
     "resendOtpIn",
+    "sendOtp",
     "sec",
     "resendOtp",
     "exploreTempleSeva",
@@ -235,6 +242,7 @@
     "changeNumber",
     "emailId",
     "verify",
+    "updated",
     "profileUpdatedSuccessfully",
     "failedToUpdateProfile",
     "successfully",
@@ -244,6 +252,7 @@
     "unavailable",
     "remove",
     "follow",
+    "unFollow",
     "experience",
     "mudrasHistory",
     "noHistoryAvailable",
@@ -598,6 +607,9 @@
     "levels",
     "sharpenMemoryWinAwards",
     "coins",
+    "coinsHistory",
+    "credit",
+    "debit",
     "comeBackForYourNextSpin",
     "pairTheDeities",
     "congratsLevelledUp",

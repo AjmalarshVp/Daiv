@@ -6,25 +6,41 @@ import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
 import 'logout_dailog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HamburgerMenu {
   static void show(BuildContext context) {
-    final buttonData1 = [
-      {'label': 'Saved', 'icon': SvgIcons.heart},
+    final appLocalization = AppLocalizations.of(context)!;
 
-      // {'label': 'My Orders', 'icon': SvgIcons.myorders},
-      {'label': 'Community Channel', 'icon': SvgIcons.languages},
-      // {'label': 'Coupons', 'icon': SvgIcons.coupons},
-      {'label': 'Languages', 'icon': SvgIcons.languageIcon},
-      {'label': 'Account Setting', 'icon': SvgIcons.setting},
-      // {'label': 'My Donations', 'icon': SvgIcons.donations},
-      {'label': 'Help Centre', 'icon': SvgIcons.help},
+    // final buttonData1 = [
+    //   {'label': 'Saved', 'icon': SvgIcons.heart},
+    //
+    //   // {'label': 'My Orders', 'icon': SvgIcons.myorders},
+    //   {'label': 'Community Channel', 'icon': SvgIcons.languages},
+    //   // {'label': 'Coupons', 'icon': SvgIcons.coupons},
+    //   {'label': 'Languages', 'icon': SvgIcons.languageIcon},
+    //   {'label': 'Account Setting', 'icon': SvgIcons.setting},
+    //   // {'label': 'My Donations', 'icon': SvgIcons.donations},
+    //   {'label': 'Help Centre', 'icon': SvgIcons.help},
+    // ];
+    //
+    // final buttonData2 = [
+    //   {'label': 'Terms & Conditions'},
+    //   {'label': 'Privacy Policy'},
+    //   {'label': 'Logout'},
+    // ];
+    final buttonData1 = [
+      {'label': appLocalization.saved, 'icon': SvgIcons.heart},
+      {'label': appLocalization.communityChannels, 'icon': SvgIcons.languages},
+      {'label': appLocalization.languages, 'icon': SvgIcons.languageIcon},
+      {'label': appLocalization.accountSettings, 'icon': SvgIcons.setting},
+      {'label': appLocalization.helpCentre, 'icon': SvgIcons.help},
     ];
 
     final buttonData2 = [
-      {'label': 'Terms & Conditions'},
-      {'label': 'Privacy Policy'},
-      {'label': 'Logout'},
+      {'label': appLocalization.termsAndConditionsData},
+      {'label': appLocalization.privacyPolicy},
+      {'label': appLocalization.logout},
     ];
 
     final theme = Theme.of(context);

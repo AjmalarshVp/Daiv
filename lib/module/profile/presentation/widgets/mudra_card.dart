@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 
 import '../../../../utils/constants/assets_path.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CoinsCard extends StatelessWidget {
   const CoinsCard({
@@ -19,6 +20,7 @@ class CoinsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return GestureDetector(
       onTap: onPressed,
@@ -53,7 +55,7 @@ class CoinsCard extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             TextWidget(
-              textContent: "My Coins : $mudras",
+              textContent:    appLocalization.myMudras(mudras) ,
               tStyle: style.extraMediumGrey12!.copyWith(
                 color: Colors.black,
                 fontWeight: FontWeight.bold,

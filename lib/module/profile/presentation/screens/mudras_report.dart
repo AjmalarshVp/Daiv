@@ -11,6 +11,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/mudra_card.dart';
 import '../widgets/mudra_historyCard.dart';
@@ -45,13 +46,15 @@ class MudrasReporteState extends State<MudrasReport> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Coins',
+        title: appLocalization.coins,
         favIcon: false,
         notificationIcon: false,
         cartIcon: false,
@@ -115,7 +118,7 @@ class MudrasReporteState extends State<MudrasReport> {
                             ),
                             20.wGap,
                             TextWidget(
-                              textContent: 'Coins History',
+                              textContent: appLocalization.coinsHistory,
                               tStyle: style.bold16!.copyWith(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold,
@@ -134,19 +137,19 @@ class MudrasReporteState extends State<MudrasReport> {
                               final prize = historyData!.content[index];
                               return PrizeHistoryContainer(
                                 prizeName: prize.pointAwardedFor ?? '',
-                                creditDebit: 'Credit',
+                                creditDebit:  appLocalization.credit ,
                                 amount: prize.points?.toDouble() ?? 0,
                               );
                             },
                           )
                         else if (historyData != null &&
                             historyData!.content.isEmpty)
-                          const Align(
+                          Align(
                             alignment: Alignment.topCenter,
                             child: Padding(
-                              padding: EdgeInsets.all(8.0),
+                              padding: const EdgeInsets.all(8.0),
                               child: Text(
-                                'No history available',
+                                appLocalization.noHistoryAvailable ,
                               ),
                             ),
                           )

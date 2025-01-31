@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/constants/routes_name.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FollowersContainer extends StatelessWidget {
   final int followers;
@@ -24,6 +25,8 @@ class FollowersContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
     final size = MediaQuery.sizeOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
@@ -51,7 +54,8 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      Text('My Coins : $coinsCount', style: style.bold14),
+                      // Text('My Coins : $coinsCount', style: style.bold14),
+                      Text(appLocalization.myMudras(coinsCount), style: style.bold14),
                     ],
                   ),
                 ),
@@ -74,7 +78,9 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      Text('General Users', style: style.bold14),
+                      Text( appLocalization.generalUsers, style: style.bold14),
+                      
+
                     ],
                   ),
                 ),
@@ -102,7 +108,7 @@ class FollowersContainer extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      "Followers",
+                      appLocalization.followers,
                       style: style.regular14!.copyWith(
                         color: const Color(0xFFAE6F29),
                       ),
@@ -133,7 +139,7 @@ class FollowersContainer extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      "Following",
+                      appLocalization.following,
                       style: style.regular14!.copyWith(
                         color: const Color(0xFFAE6F29),
                       ),
