@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           10.wGap,
                           SizedBox(
-                            width: 150,
+                            width: 125,
                             child: Text(
                               "Hi, ${state.userProfile.fullName ?? ''}",
                               overflow: TextOverflow.ellipsis,
