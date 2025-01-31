@@ -50,6 +50,8 @@ class FavBloc extends Bloc<FavEvent, FavState> {
 
   _likeUnLikeBook(LikeUnLikeBook event, Emitter<FavState> emit) async {
     bool res = await repository.likeBook(event.id);
+    add(GetFavBooks());
+    emit(BookLikeState(data: res));
   }
 
   _likeUnLikeVideo(LikeUnLikeVideo event, Emitter<FavState> emit) async {
