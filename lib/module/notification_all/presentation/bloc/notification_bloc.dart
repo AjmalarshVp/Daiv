@@ -17,9 +17,12 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   _getNotification(
       GetNotification event, Emitter<NotificationState> emit) async {
-    print('object-------${event.type}');
-    NotificationModel data = await repository.getAllNotifications(event.type);
+    try {
+      NotificationModel data = await repository.getAllNotifications(event.type);
 
-    emit(AllNotificationState(data: data));
+      emit(AllNotificationState(data: data));
+    } catch (e) {
+      //
+    }
   }
 }

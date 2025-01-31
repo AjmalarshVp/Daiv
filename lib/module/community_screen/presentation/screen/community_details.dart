@@ -107,7 +107,6 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                 backgroundColor: Colors.white,
                 elevation: 0,
                 actions: [
-                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   20.wGap,
                   CustomSvgIcons(
                     onTap: () async {
