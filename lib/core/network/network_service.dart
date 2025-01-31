@@ -20,8 +20,7 @@ class NetworkService {
   final int outOfScopeErrorCode = 998;
 
   final _dio = Dio(BaseOptions(
-    baseUrl: "http://13.127.82.162:9095/",
-   // baseUrl: "http://65.0.255.154:9090/",
+    baseUrl: "https://daiv.co.in/api/",
     connectTimeout: const Duration(seconds: 60),
     receiveTimeout: const Duration(seconds: 60),
     sendTimeout: const Duration(seconds: 60),

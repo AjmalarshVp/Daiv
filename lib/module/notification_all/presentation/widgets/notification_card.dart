@@ -36,7 +36,7 @@ class NotificationCardS extends StatelessWidget {
         if (path == Routes.astroLandingScreen) {
           context.push(Routes.astroLandingScreen, extra: true);
         } else if (path == '/reelsLandingPage') {
-          context.go(Routes.profileLandingPage);
+          context.push(Routes.profileLandingPage);
         } else if (path == Routes.homeScreen) {
           context.go(Routes.mainTab);
         } else {
@@ -149,7 +149,7 @@ class NotificationCardS extends StatelessWidget {
                             context.push(Routes.astroLandingScreen,
                                 extra: true);
                           } else if (path == '/reelsLandingPage') {
-                            context.go(Routes.profileLandingPage);
+                            context.push(Routes.profileLandingPage);
                           } else if (path == Routes.homeScreen) {
                             context.go(Routes.mainTab);
                           } else {
