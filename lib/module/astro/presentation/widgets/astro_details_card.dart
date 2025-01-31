@@ -4,7 +4,6 @@ import 'package:daiv/module/astro/data/models/astro_details_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/module/astro/presentation/widgets/prediction_text_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -12,7 +11,7 @@ import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../utils/constants/routes_name.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AstroDetailsCard extends StatefulWidget {
   const AstroDetailsCard(
@@ -45,6 +44,9 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Column(
       children: [
         10.hGap,
@@ -98,7 +100,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   GestureDetector(
                     onTap: () => context.pop(),
                     child: Text(
-                      'Want to change rashi?',
+                      appLocalization.wantToChangeRashi,
                       style: style.medium14?.copyWith(
                         color: theme.primaryColor,
                         decoration: TextDecoration.underline,
@@ -156,7 +158,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Lucky Color',
+                          appLocalization.luckyColor,
                           maxLines: 1,
                           style: style.regular14,
                         ),
@@ -192,7 +194,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Lucky Number',
+                          appLocalization.luckyNumber,
+
                           maxLines: 1,
                           style: style.regular14,
                         ),
@@ -225,7 +228,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Lucky Gem',
+                          appLocalization.luckyGem,
                           maxLines: 1,
                           style: style.regular14,
                         ),
@@ -269,19 +272,19 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     // Dynamically create astroDetails based on prediction
                     final astroDetails = [
                       AstroDetailsModel(
-                          name: 'Health',
+                          name:  appLocalization.health,
                           value: prediction.health.score.toDouble(),
                           image: GifPath.health),
                       AstroDetailsModel(
-                          name: 'Money',
+                          name: appLocalization.money,
                           value: prediction.money.score.toDouble(),
                           image: GifPath.moneyIcon),
                       AstroDetailsModel(
-                          name: 'Love',
+                          name: appLocalization.love,
                           value: prediction.love.score.toDouble(),
                           image: GifPath.loveIcon),
                       AstroDetailsModel(
-                          name: 'Career',
+                          name: appLocalization.career,
                           value: prediction.career.score.toDouble(),
                           image: GifPath.careerIcon),
                     ];
@@ -434,11 +437,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is AstroErrorState) {
                     return Center(
-                        child: Text('Error: ${state.message}',
+                        child: Text('${ appLocalization.error}: ${state.message}',
                             style: style.medium14));
                   } else {
                     return Center(
-                        child: Text('Select a Rashi to view predictions.',
+                        child: Text( appLocalization.selectRashi,
                             style: style.medium14));
                   }
                 },
@@ -469,7 +472,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   10.wGap,
                   SizedBox(
                     width: 245.w,
-                    child: PredictionText(
+                    child:PredictionText(
                       textExtractor: (prediction) {
                         // Dynamically select the field based on the `name` value
                         switch (currAstroDetail?.name.toLowerCase()) {
@@ -482,11 +485,13 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                           case 'career':
                             return prediction.career.splitResponse;
                           default:
-                            return 'No prediction available for ${currAstroDetail?.name}.';
+                          // Fetch the localized fallback message for 'no prediction available'
+                            return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
                         }
                       },
                       style: style.medium14,
                     ),
+
                   ),
                 ],
               ),

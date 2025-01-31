@@ -56,17 +56,26 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     final appLocalization = AppLocalizations.of(context)!;
     List<RashiModel> rashiList = [
       RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
-      RashiModel(rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
-      RashiModel(rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
-      RashiModel(rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
+      RashiModel(
+          rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
+      RashiModel(
+          rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
+      RashiModel(
+          rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
       RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
       RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
       RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
-      RashiModel(rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
-      RashiModel(rashiName: appLocalization.sagittarius, icon: AssetsPath.sagittariusIcon),
-      RashiModel(rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
-      RashiModel(rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
-      RashiModel(rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
+      RashiModel(
+          rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
+      RashiModel(
+          rashiName: appLocalization.sagittarius,
+          icon: AssetsPath.sagittariusIcon),
+      RashiModel(
+          rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
+      RashiModel(
+          rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
+      RashiModel(
+          rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
     ];
 
     return SingleChildScrollView(
@@ -146,7 +155,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         GestureDetector(
                           onTap: () {
                             setState(() {
-                              print('Want to change rashi?');
+                              // print('Want to change rashi?');
                               currSelectedRashi = null;
                               isRashiSelected = false;
                               heroBloc.add(
@@ -521,18 +530,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                       appLocalization.panchang,
                                       style: style.bold18,
                                     ),
-                                    // GestureDetector(
-                                    //   onTap: () {
-                                    //
-                                    //     context.push(Routes.sacredSolutionsScreen);
-                                    //   },
-                                    //   child: CustomSvgIcons(
-                                    //     icon: SvgIcons.forward_arow,
-                                    //     height: 20,
-                                    //   ),
-                                    //
-                                    //
-                                    // ),
                                   ],
                                 ),
                                 10.hGap,
@@ -558,14 +555,14 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 ),
                                 10.hGap,
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Container(
-                                      height:75.h,
+                                      height: 75.h,
                                       padding: const EdgeInsets.all(5),
                                       decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(14),
+                                        borderRadius: BorderRadius.circular(14),
                                         color: Colors.white,
                                         border: Border.all(
                                           color: theme.disabledColor
@@ -616,8 +613,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                   panchang.amritKaal?.start ??
                                                       "";
                                               final end =
-                                                  panchang.amritKaal?.end ??
-                                                      "";
+                                                  panchang.amritKaal?.end ?? "";
 
                                               // Helper function to format time without seconds
                                               String formatTime(String time) {
@@ -656,11 +652,10 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                     ),
                                     10.wGap,
                                     Container(
-                                      height:75.h,
+                                      height: 75.h,
                                       padding: const EdgeInsets.all(5),
                                       decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(14),
+                                        borderRadius: BorderRadius.circular(14),
                                         color: Colors.white,
                                         border: Border.all(
                                           color: theme.disabledColor

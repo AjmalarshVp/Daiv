@@ -11,6 +11,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
@@ -36,10 +37,17 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => SevaBloc(SevaRepositoryImpl()),
+
       child: CustomScaffold(
-        appBar: CustomAppBar(title: 'Explore Temple'),
+        appBar: CustomAppBar(
+            title: appLocalization.exploreTemple,
+
+
+           ),
         body: SafeArea(
           child: Stack(
             children: [
@@ -109,8 +117,10 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                       });
 
                                       String bottomSheetText = likedList[index]
-                                          ? "Added to Favorites"
-                                          : "Removed from Favorites";
+
+                                      ? appLocalization.addedToFavorites
+                                          : appLocalization.removedFromFavorites;
+
 
                                       String bottomSheetIcon = likedList[index]
                                           ? SvgIcons.checkicon
