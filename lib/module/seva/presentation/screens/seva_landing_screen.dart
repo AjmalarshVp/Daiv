@@ -88,7 +88,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                             ),
                           10.wGap,
                           SizedBox(
-                            width: 150,
+                            width: 125,
                             child: Text(
                               "Hi, ${state.userProfile.fullName ?? ''}",
                               overflow: TextOverflow.ellipsis,

@@ -11,9 +11,7 @@ final class CommunityRepositoryImpl implements ICommunityRepository {
   Future<CommunityTempleModel> getCommunities({int? currPage}) async {
     final res = await _networkService.get(
       endpoint: ApiEndPoints.getCommunities,
-      queryParameters: {
-        'page': currPage ?? 0,
-      },
+      queryParameters: {'page': 0, 'size': 500},
     );
     return CommunityTempleModel.fromJson(res.body);
   }
