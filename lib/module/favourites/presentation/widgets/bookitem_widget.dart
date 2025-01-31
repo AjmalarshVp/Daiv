@@ -1,3 +1,4 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -19,47 +20,42 @@ class BookItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Books',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: 'Manrope',
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Books',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Manrope',
               ),
-              GestureDetector(
-                onTap: () {
-                  context.push(
-                    Routes.bookShowMore,
-                    extra: bookItem,
-                  );
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(4.0),
-                  child: const Text(
-                    "Show More",
-                    style: TextStyle(
-                      color: Color(0xFF8C5E26),
-                      fontFamily: 'var(--fontFamilyHeadings)',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      decoration: TextDecoration.underline,
-                      decorationStyle: TextDecorationStyle.solid,
-                      decorationColor: Color(0xFF8C5E26),
-                    ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.push(
+                  Routes.bookShowMore,
+                  extra: bookItem,
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(4.0),
+                child:  Text(
+                  "Show More",
+                  style: style.medium14!.copyWith(
+                    color: const Color(0xFF8C5E26),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xFF8C5E26),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         16.hGap,
         SingleChildScrollView(
