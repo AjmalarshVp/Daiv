@@ -9,7 +9,10 @@ import 'package:go_router/go_router.dart';
 
 class GameDialogBox {
   static showFailureDialog(BuildContext context,
-      {String? desc, String? buttonName, VoidCallback? onTap}) {
+      {String? desc,
+      String? buttonName,
+      VoidCallback? onTap,
+      VoidCallback? onBackButton}) {
     final theme = Theme.of(context);
     showDialog(
       context: context,
@@ -29,7 +32,10 @@ class GameDialogBox {
                   alignment: Alignment.centerRight,
                   child: CustomSvgIcons(
                     height: 30.h,
-                    onTap: () => context.pop(),
+                    onTap: onBackButton ??
+                        () {
+                          context.pop();
+                        },
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
