@@ -33,28 +33,24 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
     FetchAstroPredictionEvent event,
     Emitter<AstroState> emit,
   ) async {
-    print('Event Received: $event');
-    emit(AstroLoadingState()); // This will emit loading state initially
+    // print('Event Received: $event');
+    emit(AstroLoadingState());
     try {
       final prediction = await astroRepository.fetchAstroPrediction(
         event.zodiac,
         event.date,
       );
       print('Prediction Fetched: $prediction');
-      emit(AstroPredictionLoadedState(
-          prediction)); // Emitting loaded state when data is fetched
+      emit(AstroPredictionLoadedState(prediction));
     } catch (e) {
       print('Error: $e');
-      emit(AstroErrorState(
-          message:
-              e.toString())); // Emitting error state if something goes wrong
+      emit(AstroErrorState(message: e.toString()));
     }
   }
 
   Future<void> _onFetchAstroCalendar(
     FetchAstroCalendarEvent event,
     Emitter<AstroState> emit,
-
   ) async {
     emit(AstroLoadingState());
     try {
@@ -65,23 +61,23 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
           .map((item) => DateTime.parse(item.date))
           .map((date) => dateFormat.format(date))
           .toList();
-      emit(AstroCalendarLoadedState(calendar: calendar, markedDates: _markedDays));
+      emit(AstroCalendarLoadedState(
+          calendar: calendar, markedDates: _markedDays));
     } catch (e) {
       emit(AstroErrorState(message: e.toString()));
     }
   }
 
-
-
   Future<void> _onFetchAstroCalendarDates(
-      FetchAstroCalendarDatesEvent event,
-      Emitter<AstroState> emit,
-      ) async {
-    print('Fetching Calendar Dates for date: ${event.date}');
+    FetchAstroCalendarDatesEvent event,
+    Emitter<AstroState> emit,
+  ) async {
+    // print('Fetching Calendar Dates for date: ${event.date}');
     emit(AstroLoadingState());
     try {
-      final calendar = await astroRepository.fetchAstroCalendarDates(event.date);
-      print('Calendar Dates Fetched: $calendar');
+      final calendar =
+          await astroRepository.fetchAstroCalendarDates(event.date);
+      // print('Calendar Dates Fetched: $calendar');
 
       final DateFormat dateFormat = DateFormat('yyyy-MM-dd');
       final markedDates = calendar.content
@@ -89,19 +85,11 @@ class AstroBloc extends Bloc<AstroEvent, AstroState> {
           .map((date) => dateFormat.format(date))
           .toList();
       print('Marked Dates: $markedDates');
-      emit(AstroCalendarDatesLoadedState(calendar: calendar, markedDates: _markedDays));
+      emit(AstroCalendarDatesLoadedState(
+          calendar: calendar, markedDates: _markedDays));
     } catch (e) {
       print('Error fetching Calendar Dates: $e');
       emit(AstroErrorState(message: e.toString()));
     }
   }
-
-
-
-
-
-
-
-
-
 }

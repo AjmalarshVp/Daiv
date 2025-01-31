@@ -17,12 +17,12 @@ import '../bloc/astro_state.dart';
 
 class AstroDetailsScreen extends StatefulWidget {
   final String zodiac;
-  final String icon; // Add icon parameter
+  final String icon;
 
   const AstroDetailsScreen({
     super.key,
     required this.zodiac,
-    required this.icon, // Ensure it's required or optional as needed
+    required this.icon,
   });
 
   @override
@@ -34,7 +34,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   late final TabController _tabController;
   late AstroBloc _astroBloc;
 
-  int currentTabIndex = 1; // Default to "Today"
+  int currentTabIndex = 1;
 
   AstroPrediction? currentPrediction;
 

@@ -36,6 +36,7 @@ class OtpWidget extends StatefulWidget {
 class _OtpWidgetState extends State<OtpWidget> {
   late Timer timer;
 
+
   late OtpFieldStyle otpFieldStyle;
   String _otp = '';
 

@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
@@ -189,12 +188,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                         labelPadding: EdgeInsets.zero,
                         onTap: (index) {
                           if (index == 1) {
-                            // Check if the second tab is selected
-                            final date =
-                                selectedDate; // Ensure this is available in the scope
-                            print("Fetching Panchang data for date: $date");
+                            final date = selectedDate;
+                            // print("Fetching Panchang data for date: $date");
 
-                            // Dispatch event to AstroBloc for fetching Panchang data
                             _bloc.add(FetchAstroPanchangEvent(date));
                           }
                         },
@@ -207,8 +203,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                       ),
                     ),
                     10.hGap,
-                    // if (state is AstroPanchangLoadedState ||
-                    //     state is AstroPredictionLoadedState)
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,
