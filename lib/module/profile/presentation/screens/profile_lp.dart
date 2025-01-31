@@ -311,6 +311,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                               )
                                             : MyPost(
                                                 onPressed: () {
+                                                  print('on tap');
                                                   context
                                                       .push(
                                                           Routes.myReelsScreen,

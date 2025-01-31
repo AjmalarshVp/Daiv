@@ -1,6 +1,7 @@
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/global_search/data/search_book_model.dart';
+import 'package:daiv/module/global_search/data/search_community_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,6 +18,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   List<SearchVideoModel>? videoList = [];
   List<BookSearch>? bookList = [];
   List<SearchMusicModel>? musicList = [];
+  List<CommunityPost>? commPostsList = [];
   String filterIndex = '';
 
   SearchBloc(this.searchRepository) : super(SearchInitial()) {
@@ -43,16 +45,19 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       final results = await Future.wait([
         _fetchVideo(event.searchText),
         _fetchBook(event.searchText),
-        _fetchMusic(event.searchText)
+        _fetchMusic(event.searchText),
+        _fetchCommPosts(event.searchText),
       ]);
 
       videoList = results[0] as List<SearchVideoModel>?;
       bookList = results[1] as List<BookSearch>?;
       musicList = results[2] as List<SearchMusicModel>?;
+      commPostsList = results[3] as List<CommunityPost>?;
 
       emit(VideoListState(video: videoList ?? []));
       emit(BookListState(book: bookList ?? []));
       emit(MusicListState(music: musicList ?? []));
+      emit(CommunityPostsListState(communityPosts: commPostsList ?? []));
     } catch (e) {
       print('An unexpected error occurred: $e');
     }
@@ -81,6 +86,14 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       return await searchRepository.getMusic(searchText);
     } catch (e) {
       print('Error fetching songs: $e');
+      return null;
+    }
+  }
+
+  Future<List<CommunityPost>?> _fetchCommPosts(String searchText) async {
+    try {
+      return await searchRepository.getCommunityPosts(searchText);
+    } catch (e) {
       return null;
     }
   }

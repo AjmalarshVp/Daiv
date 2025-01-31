@@ -8,12 +8,13 @@ final class CommunityRepositoryImpl implements ICommunityRepository {
   final _networkService = NetworkService();
 
   @override
-  Future<CommunityTempleModel> getCommunities() async {
-    final res = await _networkService
-        .get(endpoint: ApiEndPoints.getCommunities, queryParameters: {
-      'page': 0,
-      'size': 10000,
-    });
+  Future<CommunityTempleModel> getCommunities({int? currPage}) async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getCommunities,
+      queryParameters: {
+        'page': currPage ?? 0,
+      },
+    );
     return CommunityTempleModel.fromJson(res.body);
   }
 
