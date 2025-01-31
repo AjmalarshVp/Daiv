@@ -21,6 +21,7 @@ class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(title: 'Mindful Arcade'),
       body: Stack(
+        alignment: Alignment.center,
         children: [
           Container(
             decoration: const BoxDecoration(
@@ -30,10 +31,10 @@ class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
               ),
             ),
           ),
-          Positioned(
-            top: 160,
-            left: 80,
-            child: Image.asset(AssetsPath.meditation),
+          Image.asset(
+            AssetsPath.mindfulArcadeIcon,
+            width: 200,
+            height: 200,
           ),
           Align(
             alignment: Alignment.bottomCenter,
