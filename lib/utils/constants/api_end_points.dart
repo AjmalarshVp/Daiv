@@ -1,6 +1,6 @@
 class ApiEndPoints {
   static const refreshToken = 'auth/refreshToken';
-  static const logIn = '/auth/check-phone-number/user';
+  static const logIn = 'auth/check-phone-number/user';
   static const verifyOtp = 'auth/verifyotp';
   static const otpLogin = 'auth/otp/login';
   static const registerUser = 'auth/register/user';
@@ -26,10 +26,10 @@ class ApiEndPoints {
   static const getCalendarEvents = "calendar/get/by/date";
   static const getCalendarEventsdates = "calendar/get/all";
 
-  static const postUpdateUserProfile = "/user/profiles/update";
-  static const postSendOtp = "/user/profiles/send/otp";
-  static const postVerifyOtp = "/user/profiles/update/phone";
-  static const postVerifyEmail = "/user/profiles/verify/send-email";
+  static const postUpdateUserProfile = "user/profiles/update";
+  static const postSendOtp = "user/profiles/send/otp";
+  static const postVerifyOtp = "user/profiles/update/phone";
+  static const postVerifyEmail = "user/profiles/verify/send-email";
 
   static const getQuiz = "quiz/question/quizzes";
   static const postQuizAnswer = "quiz/question/answer";
@@ -83,8 +83,8 @@ class ApiEndPoints {
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
-  static const getMeditationLevels = "/meditation";
-  static const meditationLevelCompleted = "/meditation/add-user-level";
+  static const getMeditationLevels = "meditation";
+  static const meditationLevelCompleted = "meditation/add-user-level";
   static const addNewAddress = "e-commerce/user/address/add";
   static const deleteAddress = "e-commerce/user/address/delete";
   static const getAllAddress = "e-commerce/user/address/all";
@@ -122,7 +122,7 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
-  static const eCommerceBanner = '/e-commerce/banner';
+  static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
   static const searchVideo = 'video/search';
