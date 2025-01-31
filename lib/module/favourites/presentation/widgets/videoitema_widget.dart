@@ -1,3 +1,4 @@
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -10,10 +11,12 @@ import '../../data/video_model.dart';
 
 class VideosItemWidget extends StatefulWidget {
   final List<FavVideo> videoItems;
+  final VoidCallback onBack;
+
 
   const VideosItemWidget({
     super.key,
-    required this.videoItems,
+    required this.videoItems, required this.onBack,
   });
 
   @override
@@ -40,7 +43,9 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
                 context.push(
                   Routes.videoShowMore,
                   extra: widget.videoItems,
-                );
+                ).whenComplete((){
+                  widget.onBack.call();
+                });
               },
               child: Text(
                 "Show More",
