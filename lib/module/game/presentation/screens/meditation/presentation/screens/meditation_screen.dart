@@ -17,6 +17,7 @@ import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseMeditationScreen extends StatelessWidget {
   const ShowCaseMeditationScreen({super.key, required this.argument});
+
   final MeditationArgument argument;
 
   @override
@@ -36,6 +37,7 @@ class ShowCaseMeditationScreen extends StatelessWidget {
 class MeditationScreen extends StatefulWidget {
   const MeditationScreen(
       {super.key, required this.meditation, required this.nextLevel});
+
   final Meditation meditation;
   final int? nextLevel;
 
@@ -49,6 +51,7 @@ class _MeditationScreenState extends State<MeditationScreen>
     with WidgetsBindingObserver {
   final AudioPlayerService _player = AudioPlayerService();
   late MeditationBloc _meditationBloc;
+
   String formatDuration(Duration d) {
     String twoDigits(int n) => n.toString().padLeft(2, '0');
     String minutes = twoDigits(d.inMinutes.remainder(60));
@@ -113,10 +116,14 @@ class _MeditationScreenState extends State<MeditationScreen>
     return CustomScaffold(
       appBar: CustomAppBar(
           title: 'Level ${widget.meditation.level}',
-          onBackPressed: () {
+          onBackPressed: () async {
+            await _player.pauseAudio();
             GameDialogBox.showFailureDialog(context,
                 buttonName: 'Try again!',
-                desc: 'Try again, make it count!', onTap: () {
+                desc: 'Try again, make it count!', onBackButton: () async {
+              _player.resumeAudio();
+              context.pop();
+            }, onTap: () {
               context.pop();
               context.pop();
             });
