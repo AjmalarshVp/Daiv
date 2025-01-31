@@ -5,6 +5,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/m
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PlayListMusicScreen extends StatefulWidget {
@@ -34,6 +35,8 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
         listener: (context, state) {
           if (state is MusicRemoveFromPlayList) {
             musicBloc.add(FetchPlayListSongById(playListId: widget.args.id));
+            CustomSnackBar(context: context, message: "Removed from playlist")
+                .showSuccess();
           }
         },
         child: CustomScaffold(

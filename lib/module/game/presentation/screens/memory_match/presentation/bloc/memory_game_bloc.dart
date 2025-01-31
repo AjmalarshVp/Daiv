@@ -25,7 +25,21 @@ class MemoryGameBloc extends Bloc<MemoryGameEvent, MemoryGameState> {
 
   _postCompleteGameEvent(
       PostCompleteGameEvent event, Emitter<MemoryGameState> emit) async {
-    bool res = await repository.postGameCompletion(
-        event.id.toString(), event.duration);
+    await repository.postGameCompletion(event.id.toString(), event.duration);
   }
 }
+
+final memoryGameCoinMap = {
+  1: 10,
+  2: 20,
+  3: 30,
+  4: 40,
+  5: 50,
+};
+final memoryGamePlayDurationMap = {
+  1: 30,
+  2: 60,
+  3: 90,
+  4: 120,
+  5: 150,
+};

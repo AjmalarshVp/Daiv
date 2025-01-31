@@ -1,6 +1,7 @@
 import 'package:daiv/module/favourites/data/video_model.dart';
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/global_search/data/search_book_model.dart';
+import 'package:daiv/module/global_search/data/search_community_model.dart';
 import 'package:daiv/module/global_search/data/search_music_model.dart';
 
 import '../../../core/network/network_service.dart';
@@ -50,5 +51,19 @@ class SearchRepository implements ISearchRepository {
     MusicSearchModel search = MusicSearchModel.fromJson(response.body);
     List<SearchMusicModel>? searchData = search.content;
     return searchData;
+  }
+
+  @override
+  Future<List<CommunityPost>?> getCommunityPosts(String text) async {
+    final res = await networkService.get(
+      endpoint: ApiEndPoints.communityPostSearch,
+      queryParameters: {
+        'searchTerm': text,
+      },
+    );
+    if (res.error) {
+      return [];
+    }
+    return SearchCommunityModel.fromJson(res.body).content;
   }
 }

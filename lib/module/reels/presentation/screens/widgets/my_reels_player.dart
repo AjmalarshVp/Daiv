@@ -13,9 +13,18 @@ import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class MyReelsPlayer extends StatefulWidget {
-  const MyReelsPlayer({super.key, required this.reelContent});
+  const MyReelsPlayer({
+    super.key,
+    required this.reelContent,
+    required this.isLiked,
+    required this.likedCount,
+    required this.onLike,
+  });
 
   final MyReelContent reelContent;
+  final bool isLiked;
+  final int likedCount;
+  final Function(int id, bool isLike, int count) onLike;
 
   @override
   State<MyReelsPlayer> createState() => _MyReelsPlayerState();
@@ -31,17 +40,19 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
   final ValueNotifier<double> updateDateDuration = ValueNotifier<double>(0.1);
 
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
+  int reelsLikeCount = 0;
 
   @override
   void initState() {
     super.initState();
+    isLiked = widget.isLiked;
 
     controller = VideoPlayerController.networkUrl(
         Uri.parse(widget.reelContent.reelsVideo.filePath))
       ..initialize();
 
     controller.play();
-
+    reelsLikeCount = widget.likedCount;
     controller.addListener(() {
       if (controller.value.isInitialized) {
         isInitialised.value = true;
@@ -183,6 +194,19 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                     children: [
                       GestureDetector(
                         onTap: () {
+                          final bloc = ReelBloc(reelApi: ReelApiImpl());
+                          if (isLiked) {
+                            bloc.add(InteractWithReelEvent(
+                                reelId: widget.reelContent.id, isLiked: false));
+                            reelsLikeCount--;
+                          } else {
+                            bloc.add(InteractWithReelEvent(
+                                reelId: widget.reelContent.id, isLiked: true));
+                            reelsLikeCount++;
+                          }
+
+                          widget.onLike.call(widget.reelContent.id,
+                              !widget.isLiked, reelsLikeCount);
                           setState(() {
                             isLiked = !isLiked;
                           });
@@ -201,7 +225,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                               ),
                             const SizedBox(height: 4),
                             Text(
-                              '${widget.reelContent.likeCount + (isLiked ? 1 : 0)}',
+                              reelsLikeCount.toString(),
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 17,

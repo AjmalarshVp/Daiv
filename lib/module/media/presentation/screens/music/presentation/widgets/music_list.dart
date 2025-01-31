@@ -117,6 +117,11 @@ class _MusicListState extends State<MusicList> {
                                   context: context,
                                   message: 'Added to favourites')
                               .showSuccess();
+                        } else {
+                          CustomSnackBar(
+                                  context: context,
+                                  message: 'Removed from favourites')
+                              .showSuccess();
                         }
                       }
                     },

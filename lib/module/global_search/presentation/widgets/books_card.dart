@@ -39,7 +39,6 @@ class BooksCard extends StatelessWidget {
             // ),
           ],
         ),
-        10.wGap,
         SizedBox(
           height: 100.h,
           child: ListView.builder(

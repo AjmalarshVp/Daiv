@@ -10,6 +10,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -106,7 +107,6 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                 backgroundColor: Colors.white,
                 elevation: 0,
                 actions: [
-                  CustomSvgIcons(icon: SvgIcons.notificationIcon),
                   20.wGap,
                   CustomSvgIcons(
                     onTap: () async {
@@ -283,7 +283,9 @@ class _CommunityCardState extends State<CommunityCard> {
                             padding: const EdgeInsets.all(8),
                             child: Text(
                               "Uploaded on ${DateFormat('dd/MM/yyyy').format(widget.post.updatedAt ?? DateTime.now())}",
-                              style: style.regular14lightGrey,
+                              style: style.regular14lightGrey?.copyWith(
+                                color: const Color(0xFF67687C),
+                              ),
                             ),
                           ),
                         ),
@@ -325,8 +327,9 @@ class _CommunityCardState extends State<CommunityCard> {
                               ),
                               5.wGap,
                               Text('$currPostLike', style: style.bold12),
-                              15.wGap,
-                              CustomSvgIcons(
+                              10.wGap,
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
                                 onTap: () async {
                                   ShareResult result;
                                   if (canShare) {
@@ -341,9 +344,29 @@ class _CommunityCardState extends State<CommunityCard> {
                                     }
                                   }
                                 },
-                                icon: SvgIcons.shareIcon,
-                                height: 17,
+                                child: SvgPicture.asset(
+                                  SvgIcons.shareIcon,
+                                ),
                               ),
+                              10.wGap,
+                              // CustomSvgIcons(
+                              //   onTap: () async {
+                              //     ShareResult result;
+                              //     if (canShare) {
+                              //       canShare = false;
+                              //       result = await Share.share(
+                              //           appLocalizations.communityPostShare);
+                              //       if (result.status ==
+                              //               ShareResultStatus.dismissed ||
+                              //           result.status ==
+                              //               ShareResultStatus.success) {
+                              //         canShare = true;
+                              //       }
+                              //     }
+                              //   },
+                              //   icon: SvgIcons.shareIcon,
+                              //   height: 17,
+                              // ),
                             ],
                           ),
                         ),

@@ -64,14 +64,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       } catch (e) {
         emit(PhoneVerificationErrorState(e.toString()));
       }
-    } else if (event is FetchUserProfileEvent) {
-      emit(UserProfileLoadingState());
-      try {
-        final userProfile = await profileRepository.fetchUserProfile();
-        emit(UserProfileLoadedState(userProfile: userProfile));
-      } catch (e) {
-        emit(UserProfileErrorState(message: e.toString()));
-      }
     } else if (event is UpdateUserProfileEvent) {
       emit(UserProfilePostLoading());
       try {
@@ -85,7 +77,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         );
         emit(UserProfilePostSuccess("Profile updated successfully!"));
       } catch (e) {
-        print("finalcath");
         emit(UserProfilePostError("Failed to update profile: $e"));
       }
     }
@@ -146,6 +137,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ) async {
     try {
       final res = await profileRepository.getAllGeneralUsers();
+
       return emit(AllGeneralUsersFetchedState(res));
     } catch (e) {
       return;

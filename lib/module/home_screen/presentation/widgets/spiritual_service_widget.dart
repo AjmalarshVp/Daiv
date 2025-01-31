@@ -5,6 +5,7 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SpiritualServiceWidget extends StatelessWidget {
   const SpiritualServiceWidget({super.key});
@@ -12,7 +13,7 @@ class SpiritualServiceWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Container(
       height: 280.h,
@@ -29,12 +30,12 @@ class SpiritualServiceWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           TextWidget(
-            textContent: '"Ready to Be a Pillar of Spiritual Service?"',
+            textContent: '"${appLocalization.readyToBePillar}"',
             tStyle: style.bold18!,
           ),
           TextWidget(
             textContent:
-                '"Bring your temple closer to devotees with DAIV,  join our divine platform as a Purohit or Seva Karyakarta to make a meaningful difference."',
+                '"${appLocalization.bringTempleCloser}"',
             tStyle: style.medium10!,
           ),
           CommonElevatedButton(
@@ -46,7 +47,7 @@ class SpiritualServiceWidget extends StatelessWidget {
               }
             },
             shadow: true,
-            label: 'Register Now!',
+            label: appLocalization.registerNow,
             width: 140.w,
             height: 45.h,
           ),

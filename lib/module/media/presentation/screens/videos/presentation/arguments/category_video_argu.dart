@@ -2,9 +2,9 @@ import 'package:daiv/module/media/presentation/screens/videos/model/video_by_cat
 
 class CategoryVideoArgument {
   final String name;
-  final List<VideoContent> model;
+  final int id;
   CategoryVideoArgument({
-    required this.model,
+    required this.id,
     required this.name,
   });
 }

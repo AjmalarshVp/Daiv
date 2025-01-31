@@ -83,8 +83,8 @@ class ReelApiImpl extends ReelApi {
   @override
   Future<bool> interactWithReel({
     required int reelsId,
-    bool isLiked = false,
-    bool isShared = false,
+    bool? isLiked,
+    bool? isShared,
   }) async {
     final res = await networkService.post(
       endpoint: ApiEndPoints.interactWithReel,

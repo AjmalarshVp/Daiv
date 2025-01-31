@@ -1,17 +1,17 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/community_screen/data/community_posts_model.dart'
+    as comm;
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/global_search/data/search_book_model.dart';
+import 'package:daiv/module/global_search/data/search_community_model.dart';
 import 'package:daiv/module/global_search/data/search_music_model.dart';
 import 'package:daiv/module/global_search/domain/search_repository.dart';
 import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
 import 'package:daiv/module/global_search/presentation/widgets/community_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
 import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/prasadam_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/purohit_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
-import 'package:daiv/module/global_search/presentation/widgets/store_card.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -19,8 +19,6 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:daiv/module/community_screen/data/community_posts_model.dart'
-    as comm;
 import '../widgets/books_card.dart';
 import '../widgets/coming_soon.dart';
 
@@ -34,28 +32,22 @@ class GlobalSearchScreen extends StatefulWidget {
 class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   final TextEditingController _editingController = TextEditingController();
   final SearchBloc _bloc = SearchBloc(SearchRepository());
-  comm.CommunityPostsModel? communityPosts;
 
   final List<Map<String, String>> categories = [
     {'icon': SvgIcons.songIcon, 'name': 'Music'},
     {'icon': SvgIcons.videoIcon, 'name': 'Videos'},
     {'icon': SvgIcons.bookIcon, 'name': 'Books'},
-    {'icon': SvgIcons.pujariIcon, 'name': 'Pujari'},
-    {'icon': SvgIcons.samagriIcon, 'name': 'Samagri'},
-    {'icon': SvgIcons.poojaIcon, 'name': 'Puja Kit'},
-    {'icon': SvgIcons.communityIcon, 'name': 'Community'},
-    {'icon': SvgIcons.sevaaIcon, 'name': 'Seva'},
-    {'icon': SvgIcons.prasadamIcon, 'name': 'Prasadam'},
-    {'icon': SvgIcons.donationIcon, 'name': 'Donation'},
   ];
 
   List<SearchVideoModel> videoResponseList = [];
   List<BookSearch> bookResponseList = [];
   List<SearchMusicModel> music = [];
+  List<CommunityPost> communityPosts = [];
   bool isLoading = false;
   bool isMusicEmpty = false;
   bool isVideosEmpty = false;
   bool isBooksEmpty = false;
+  bool isCommunityPostsEmpty = false;
 
   @override
   Widget build(BuildContext context) {
@@ -83,11 +75,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
               ],
             ),
             child: TextField(
-              onChanged: (text) {
-                //
-              },
               onSubmitted: (val) {
-                print(".......$val");
                 _bloc.add(SearchDataEvent(searchText: val));
               },
               controller: _editingController,
@@ -96,6 +84,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   .regular12!
                   .copyWith(
                     color: const Color(0xff67687C),
+                    fontSize: 13,
                   ),
               textAlignVertical: TextAlignVertical.top,
               decoration: InputDecoration(
@@ -105,15 +94,18 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
                 hintText: 'Search',
+                contentPadding: const EdgeInsets.only(top: 13),
                 hintStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .regular12!
                     .copyWith(
                       color: const Color(0xff67687C),
+                      fontSize: 13,
                     ),
+                isDense: true,
                 prefixIcon: CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
-                  height: 15.h,
+                  height: 20.h,
                 ),
               ),
             ),
@@ -135,8 +127,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             create: (context) => _bloc,
             child: BlocConsumer<SearchBloc, SearchState>(
               listener: (context, state) {
-                // Add your listener logic if required
-                print('curr state $state');
                 if (state is SearchingState) {
                   isLoading = true;
                 }
@@ -153,6 +143,11 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 if (state is MusicListState) {
                   music = state.music;
                   isMusicEmpty = music.isEmpty;
+                  isLoading = false;
+                }
+                if (state is CommunityPostsListState) {
+                  communityPosts = state.communityPosts;
+                  isCommunityPostsEmpty = communityPosts.isEmpty;
                   isLoading = false;
                 }
               },
@@ -221,7 +216,10 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                   },
                                 ),
                               24.hGap,
-                              if (isMusicEmpty && isBooksEmpty && isVideosEmpty)
+                              if (isMusicEmpty &&
+                                  isBooksEmpty &&
+                                  isVideosEmpty &&
+                                  isCommunityPostsEmpty)
                                 const Center(
                                   child: Text('No Results found'),
                                 )
@@ -235,21 +233,18 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                             SevaCard(
                                                 response: videoResponseList),
                                           24.hGap,
-                                          // PurohitCard(),
-                                          // 24.hGap,
                                           if (music.isNotEmpty)
                                             MusicCard(musicModel: music),
-                                          // 24.hGap,
-                                          // PrasadmCard(),
                                           24.hGap,
                                           if (bookResponseList.isNotEmpty)
                                             BooksCard(
                                               booksResponse: bookResponseList,
                                             ),
-                                          // 24.hGap,
-                                          // CommunitySearchCard(),
                                           24.hGap,
-                                          // StoreCard(),
+                                          if (communityPosts.isNotEmpty)
+                                            CommunitySearchCard(
+                                              posts: communityPosts,
+                                            ),
                                         ],
                                       );
                                     }
@@ -278,7 +273,9 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                           booksResponse: bookResponseList,
                                         );
                                       case 'Community':
-                                        return const CommunitySearchCard();
+                                        return CommunitySearchCard(
+                                          posts: communityPosts,
+                                        );
                                       case 'Videos':
                                         return SevaCard(
                                           response: videoResponseList,

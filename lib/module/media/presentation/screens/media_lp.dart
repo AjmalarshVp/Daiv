@@ -11,14 +11,17 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/m
 import 'package:daiv/module/media/presentation/widgets/bookscard.dart';
 import 'package:daiv/module/media/presentation/widgets/dailymixcard.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MediaLandingPage extends StatefulWidget {
   const MediaLandingPage({super.key});
@@ -32,6 +35,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
     final size = MediaQuery.sizeOf(context);
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
@@ -39,15 +44,18 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: '',
-            leadingWidth: 190.w,
+            leadingWidth: 200.w,
             leadingWidget: GestureDetector(
               onTap: () {
-                context.push(Routes.profileLandingPage);
+                context.push(Routes.profileLandingPage).then((v) {
+                  if (context.mounted) {
+                    context.read<ProfileBloc>().add(FetchUserProfileEvent());
+                  }
+                });
               },
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
-                  if (state is UserProfileLoadedState ||
-                      state is UserProfileLoadedState) {
+                  if (state is UserProfileLoadedState) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -64,14 +72,18 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                             backgroundImage: AssetImage(AssetsPath.daivLogo),
                           ),
                         10.wGap,
-                        Text(
-                          "Hi, ${state.userProfile.fullName ?? ''}",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                                color: Colors.black,
-                              ),
+                        SizedBox(
+                          width: 150,
+                          child: Text(
+                            "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.medium16!
+                                .copyWith(
+                                  color: Colors.black,
+                                ),
+                          ),
                         )
                       ],
                     );
@@ -86,7 +98,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       ),
                       10.wGap,
                       Text(
-                        "Hi, ",
+                        "${appLocalization.hi}, ",
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.medium16!
@@ -125,7 +137,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.videoLandingPage);
                                 },
-                                buttonName: 'Videos',
+                                buttonName: appLocalization.videos,
                                 buttonIcon: AssetsPath.videosicon,
                               ),
                             ),
@@ -139,7 +151,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                     );
                                   });
                                 },
-                                buttonName: 'Books',
+                                buttonName: appLocalization.books,
                                 buttonIcon: AssetsPath.booksicon,
                               ),
                             ),
@@ -149,7 +161,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.communityLandingPage);
                                 },
-                                buttonName: 'Community',
+                                buttonName: appLocalization.community,
                                 buttonIcon: AssetsPath.communityicon,
                               ),
                             ),
@@ -159,7 +171,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.musicLandingPage);
                                 },
-                                buttonName: 'Music',
+                                buttonName: appLocalization.music,
                                 buttonIcon: AssetsPath.musicicon,
                               ),
                             ),
@@ -188,7 +200,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ),
                                         10.wGap,
                                         Text(
-                                          "Continue reading",
+                                          appLocalization.continueReading,
                                           style: themeData
                                               .extension<
                                                   TextStyleThemeExtension>()
@@ -196,43 +208,95 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ),
                                       ],
                                     ),
-                                    10.hGap,
-                                    SizedBox(
-                                      height: 120.h,
-                                      child: ListView.separated(
-                                        shrinkWrap: true,
-                                        itemCount: state.continueReadBooks
-                                            .continueReadingResponses.length,
-                                        scrollDirection: Axis.horizontal,
-                                        itemBuilder: (ctx, idx) {
-                                          final item = state.continueReadBooks
-                                              .continueReadingResponses[idx];
-                                          return BookButtonCard(
-                                            onPressed: () {
-                                              context.push(
-                                                Routes.chapterListScreen,
-                                                extra: ChapterScreenArgs(
-                                                  bookName:
-                                                      item.book?.bookName ?? '',
-                                                  bookId: item.book?.bookId
-                                                          .toString() ??
-                                                      '',
-                                                  continueChapter:
-                                                      item.chapterId,
-                                                ),
-                                              );
-                                            },
-                                            thumbnail:
-                                                item.book?.thumbnailUrl ?? '',
-                                            bookname: item.book?.bookName ?? '',
-                                            author: item.book?.authorName ?? '',
-                                            chapters:
-                                                'Chapter ${item.chapterNumber.toString()}',
-                                          );
-                                        },
-                                        separatorBuilder: (ctx, idx) => 20.wGap,
+                                    15.hGap,
+                                    if (state.continueReadBooks
+                                        .continueReadingResponses.isEmpty)
+                                      Container(
+                                          padding: const EdgeInsets.all(10),
+                                          height: 145.h,
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color: const Color(0xffCD9738),
+                                                width: 1.4),
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceAround,
+                                            children: [
+                                              Text(
+                                                "Let the words of the sages guide you—start reading and awaken your inner self!",
+                                                textAlign: TextAlign.center,
+                                                style: themeData
+                                                    .extension<
+                                                        TextStyleThemeExtension>()
+                                                    ?.bold16,
+                                              ),
+                                              CommonElevatedButton(
+                                                width: 135,
+                                                height: 35,
+                                                label: 'Explore Books',
+                                                onPressed: () {
+                                                  context
+                                                      .push(Routes.booksScreen)
+                                                      .then((_) {
+                                                    booksBloc.add(
+                                                      GetContinueReadBooksEvent(),
+                                                    );
+                                                  });
+                                                },
+                                                labelTStyle: theme
+                                                    .extension<
+                                                        TextStyleThemeExtension>()!
+                                                    .bold12!
+                                                    .copyWith(
+                                                        color: Colors.white,
+                                                        fontSize: 13),
+                                              )
+                                            ],
+                                          ))
+                                    else
+                                      SizedBox(
+                                        height: 120.h,
+                                        child: ListView.separated(
+                                          shrinkWrap: true,
+                                          itemCount: state.continueReadBooks
+                                              .continueReadingResponses.length,
+                                          scrollDirection: Axis.horizontal,
+                                          itemBuilder: (ctx, idx) {
+                                            final item = state.continueReadBooks
+                                                .continueReadingResponses[idx];
+                                            return BookButtonCard(
+                                              onPressed: () {
+                                                context.push(
+                                                  Routes.chapterListScreen,
+                                                  extra: ChapterScreenArgs(
+                                                    bookName:
+                                                        item.book?.bookName ??
+                                                            '',
+                                                    bookId: item.book?.bookId
+                                                            .toString() ??
+                                                        '',
+                                                    continueChapter:
+                                                        item.chapterId,
+                                                  ),
+                                                );
+                                              },
+                                              thumbnail:
+                                                  item.book?.thumbnailUrl ?? '',
+                                              bookname:
+                                                  item.book?.bookName ?? '',
+                                              author:
+                                                  item.book?.authorName ?? '',
+                                              chapters:
+                                                  'Chapter ${item.chapterNumber.toString()}',
+                                            );
+                                          },
+                                          separatorBuilder: (ctx, idx) =>
+                                              20.wGap,
+                                        ),
                                       ),
-                                    ),
                                   ],
                                 );
                               }
@@ -267,7 +331,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ),
                                         10.wGap,
                                         Text(
-                                          "Daily mix",
+                                          appLocalization.dailyMix,
                                           style: themeData
                                               .extension<
                                                   TextStyleThemeExtension>()
@@ -296,7 +360,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                           thumbnail:
                                               song.songImage?.filePath ?? '',
                                           songname: song.songName ?? '',
-                                          artist: "Artist: ${song.singerName}",
+                                          artist: appLocalization
+                                              .artist(song.singerName ?? ''),
                                         );
                                       },
                                       separatorBuilder: (ctx, idx) => 10.hGap,

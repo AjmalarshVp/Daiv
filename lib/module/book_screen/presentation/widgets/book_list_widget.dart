@@ -15,6 +15,7 @@ class BookListWidget extends StatefulWidget {
     super.key,
     required this.book,
   });
+
   @override
   BookListWidgetState createState() => BookListWidgetState();
 }
@@ -57,79 +58,72 @@ class BookListWidgetState extends State<BookListWidget> {
               child: BlocConsumer<BooksBloc, BooksState>(
                 listener: (context, state) {},
                 builder: (context, state) {
-                  return GestureDetector(
-                    onTap: () {
-                      if (isLiked) {
-                        context.read<BooksBloc>().add(
-                              RemoveBookFromFavoritesEvent(
-                                widget.book.bookId.toString(),
-                              ),
-                            );
-                        isLiked = false;
-                      } else {
-                        context.read<BooksBloc>().add(
-                              AddBookToFavoriteEvent(
-                                widget.book.bookId.toString(),
-                              ),
-                            );
-                        isLiked = true;
-                      }
-                      setState(() {});
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          widget.book.bookName ?? '',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        widget.book.bookName ?? '',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                         ),
-                        CustomSvgIcons(
-                          icon: isLiked ? SvgIcons.filledFav : SvgIcons.favIcon,
-                          color: Theme.of(context).primaryColor,
-                          onTap: () {
-                            String bottomSheetText = isLiked
-                                ? "Removed from Favorites"
-                                : "Added to Favorites";
-
-                            showModalBottomSheet(
-                              context: context,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(20)),
-                              ),
-                              builder: (context) {
-                                Future.delayed(const Duration(seconds: 3), () {
-                                  Navigator.of(context).pop();
-                                });
-                                return Container(
-                                  height: 127,
-                                  alignment: Alignment.center,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        bottomSheetText,
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
+                      ),
+                      CustomSvgIcons(
+                        icon: isLiked ? SvgIcons.filledFav : SvgIcons.favIcon,
+                        color: Theme.of(context).primaryColor,
+                        onTap: () {
+                          if (isLiked) {
+                            context.read<BooksBloc>().add(
+                                  RemoveBookFromFavoritesEvent(
+                                    widget.book.bookId.toString(),
                                   ),
                                 );
-                              },
-                            );
-                            setState(() {
-                              isLiked = !isLiked;
-                            });
-                          },
-                        ),
-                      ],
-                    ),
+                          } else {
+                            context.read<BooksBloc>().add(
+                                  AddBookToFavoriteEvent(
+                                    widget.book.bookId.toString(),
+                                  ),
+                                );
+                          }
+                          String bottomSheetText = isLiked
+                              ? "Removed from Favorites"
+                              : "Added to Favorites";
+
+                          showModalBottomSheet(
+                            context: context,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(20)),
+                            ),
+                            builder: (context) {
+                              Future.delayed(const Duration(seconds: 3), () {
+                                Navigator.of(context).pop();
+                              });
+                              return Container(
+                                height: 127,
+                                alignment: Alignment.center,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      bottomSheetText,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                          setState(() {
+                            isLiked = !isLiked;
+                          });
+                        },
+                      ),
+                    ],
                   );
                 },
               ),

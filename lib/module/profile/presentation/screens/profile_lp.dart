@@ -55,15 +55,6 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalizations = AppLocalizations.of(context)!;
 
-    // Variables for user data
-    String? userImage;
-    String userGender = 'male';
-    String userName = 'Rohan Kunath';
-    String userBio = 'Parmashiva is the almighty 🙏';
-    List<String> imageList = [
-      AssetsPath.mudraTopCoin,
-      AssetsPath.mudraTopCoin,
-    ];
     int totalCoins = 0;
     int followersCount = 0;
     int followingCount = 0;
@@ -320,6 +311,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                               )
                                             : MyPost(
                                                 onPressed: () {
+                                                  print('on tap');
                                                   context
                                                       .push(
                                                           Routes.myReelsScreen,

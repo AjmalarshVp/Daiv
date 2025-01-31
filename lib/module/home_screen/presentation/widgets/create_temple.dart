@@ -11,6 +11,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CreateTempleWidget extends StatefulWidget {
   const CreateTempleWidget({super.key});
@@ -31,11 +32,11 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: const Color(0xffAE6F29),
         ),
@@ -53,12 +54,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
               builder: (context, state) {
                 if (state is TempleGodState) {
                   return Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18.0, vertical: 8),
                     child: Column(
                       children: [
                         10.hGap,
                         Text(
-                          '"Don’t let distance stop your devotion – Start each day with puja and blessings."',
+                          '"${appLocalization.dontLetDistanceStopDevotion}"',
                           style: theme
                               .extension<TextStyleThemeExtension>()
                               ?.bold16!
@@ -79,7 +81,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                     key: SecureStorageEnum.templeShowCase.name,
                                     value: 'true');
                               }
-                              if (mounted) {
+                              if (context.mounted) {
                                 context
                                     .push(Routes.showCaseCreateTempleScreen,
                                         extra: !val)
@@ -92,8 +94,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                           },
                           shadow: true,
                           label: state.gods.isNotEmpty
-                              ? 'View Your Daiv Mandir'
-                              : 'Create Your Daiv Mandir',
+                              ? appLocalization.viewYourDaivMandir
+                              : appLocalization.createDaivMandir,
                           width: 200.w,
                           height: 45.h,
                           labelTStyle: const TextStyle(

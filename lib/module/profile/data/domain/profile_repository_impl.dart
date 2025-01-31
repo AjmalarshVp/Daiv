@@ -1,6 +1,6 @@
 import 'package:daiv/module/profile/data/model/follower_model.dart';
-import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
+import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
@@ -29,17 +29,12 @@ class ProfileRepository implements IProfileRepository {
         },
       );
 
-      print('Response status code: ${response.code}');
-      print('Response Body: ${response.body}');
-      print('Response Message: ${response.message}');
-
       if (response.code == 200) {
         return PhOtpSent.fromJson(response.body);
       } else {
         throw Exception('Failed to send OTP: ${response.message}');
       }
     } catch (e) {
-      print('Error when making network call: $e');
       rethrow;
     }
   }
@@ -52,14 +47,10 @@ class ProfileRepository implements IProfileRepository {
         data: request.toJson(),
       );
 
-      print('Response Body: ${response.body}');
-      print('Response Message: ${response.message}');
-
       if (response.code != 200) {
         throw Exception('Failed to verify phone');
       }
     } catch (e) {
-      print('Error when making network call: $e');
       rethrow;
     }
   }
@@ -67,7 +58,6 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<UserProfileModel> fetchUserProfile() async {
     try {
-      print('Fetching User Profile...');
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getUserProfile,
       );
@@ -78,7 +68,6 @@ class ProfileRepository implements IProfileRepository {
         throw Exception('Unexpected response format: ${response.body}');
       }
     } catch (e) {
-      print('Error fetching User Profile: $e');
       rethrow;
     }
   }
@@ -153,8 +142,9 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<GeneralUserModel> getAllGeneralUsers() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getGeneralUsers,
-    );
+        endpoint: ApiEndPoints.getGeneralUsers,
+        queryParameters: {"size": 30, "page": 0});
+
     return GeneralUserModel.fromJson(res.body);
   }
 
@@ -178,11 +168,10 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<List<FollowerDataModel>> getAllFollowers() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getFollowers,
-    );
+        endpoint: ApiEndPoints.getFollowers,
+        queryParameters: {"size": 10000, "page": 0});
     FollowerDetails followerDetails = FollowerDetails.fromJson(res.body);
     List<FollowerDataModel>? followingList = followerDetails.content;
-    print("........$followerDetails");
 
     return followingList ?? [];
   }
@@ -190,8 +179,8 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<List<FollowingDataModel>> getAllFollowing() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getFollowing,
-    );
+        endpoint: ApiEndPoints.getFollowing,
+        queryParameters: {"size": 10000, "page": 0});
     FollowingDetails followerDetails = FollowingDetails.fromJson(res.body);
 
     List<FollowingDataModel>? followingList = followerDetails.content;

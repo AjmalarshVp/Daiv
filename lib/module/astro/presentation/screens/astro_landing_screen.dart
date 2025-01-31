@@ -1,6 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
@@ -32,7 +34,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _selectedTabIndex = 0;
-  final tabs = ['Horoscope', 'Panchang', 'Calendar'];
 
   RashiModel? currSelectedRashi;
   late String zodiac;
@@ -43,8 +44,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   @override
   void initState() {
     super.initState();
-
-    _tabController = TabController(length: tabs.length, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _bloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
       ..add(FetchAstroPanchangEvent(selectedDate));
   }
@@ -59,23 +59,29 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
+    final tabs = [appLocalization.horoscope, appLocalization.panchang, appLocalization.calendar];
     return BlocProvider<AstroBloc>(
       create: (_) => _bloc,
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: widget.needBack ? 'Astro' : '',
-          leadingWidth: widget.needBack ? null : 190.w,
+          title: widget.needBack ? appLocalization.astro : '',
+          leadingWidth: widget.needBack ? null : 200.w,
           leadingWidget: widget.needBack
               ? null
               : GestureDetector(
                   onTap: () {
-                    context.push(Routes.profileLandingPage);
+                    context.push(Routes.profileLandingPage).then((v) {
+                      if (context.mounted) {
+                        context
+                            .read<ProfileBloc>()
+                            .add(FetchUserProfileEvent());
+                      }
+                    });
                   },
                   child: BlocBuilder<ProfileBloc, ProfileState>(
                     builder: (context, state) {
-                      if (state is UserProfileLoadedState ||
-                          state is UserProfileLoadedState) {
+                      if (state is UserProfileLoadedState) {
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -93,14 +99,18 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                                     AssetImage(AssetsPath.daivLogo),
                               ),
                             10.wGap,
-                            Text(
-                              "Hi, ${state.userProfile.fullName ?? ''}",
-                              style: Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()
-                                  ?.medium16!
-                                  .copyWith(
-                                    color: Colors.black,
-                                  ),
+                            SizedBox(
+                              width: 150,
+                              child: Text(
+                                "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.medium16!
+                                    .copyWith(
+                                      color: Colors.black,
+                                    ),
+                              ),
                             )
                           ],
                         );
@@ -115,7 +125,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                           ),
                           10.wGap,
                           Text(
-                            "Hi, ",
+                            "${appLocalization.hi}, ",
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
                                 ?.medium16!
@@ -188,9 +198,12 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                         labelPadding: EdgeInsets.zero,
                         onTap: (index) {
                           if (index == 1) {
-                            final date = selectedDate;
-                            // print("Fetching Panchang data for date: $date");
+                            // Check if the second tab is selected
+                            final date =
+                                selectedDate; // Ensure this is available in the scope
+                            print("Fetching Panchang data for date: $date");
 
+                            // Dispatch event to AstroBloc for fetching Panchang data
                             _bloc.add(FetchAstroPanchangEvent(date));
                           }
                         },
@@ -203,6 +216,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                       ),
                     ),
                     10.hGap,
+                    // if (state is AstroPanchangLoadedState ||
+                    //     state is AstroPredictionLoadedState)
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,

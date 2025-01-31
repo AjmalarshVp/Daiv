@@ -13,12 +13,12 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MainTab extends StatefulWidget {
   const MainTab({super.key, this.index = 0});
@@ -73,17 +73,18 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Scaffold(
       bottomNavigationBar: MotionTabBar(
         controller: _motionTabBarController,
-        initialSelectedTab: "Home",
+        initialSelectedTab: appLocalization.home,
         useSafeArea: true,
-        labels: const [
-          "Home",
-          "Astro",
-          "Clips",
-          "Media",
-          "Seva",
+        labels: [
+          appLocalization.home,
+          appLocalization.astro,
+          appLocalization.clips,
+          appLocalization.mesevadia,
+          appLocalization.seva,
         ],
         icons: [
           SvgIcons.homeIcon,

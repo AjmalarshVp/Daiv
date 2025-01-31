@@ -23,7 +23,7 @@ class CommunityBloc extends Bloc<CommunityEvent, CommunityState> {
   ) async {
     emit(CommunitiesLoadingState());
     try {
-      final res = await _repository.getCommunities();
+      final res = await _repository.getCommunities(currPage: event.currPage);
       return emit(CommunityFetchedState(res));
     } catch (e) {
       return emit(ErrorFetchingCommunityState(e.toString()));

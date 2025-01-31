@@ -37,3 +37,10 @@ class LikeUnLikeVideo extends FavEvent {
 
   LikeUnLikeVideo({required this.id});
 }
+class LikeUnLikeTemple extends FavEvent {
+  final int id;
+
+  LikeUnLikeTemple({required this.id});
+}
+
+
