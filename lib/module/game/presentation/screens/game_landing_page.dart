@@ -382,8 +382,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                       children: [
                                         Center(
                                           child: Text(
-                                            appLocalization
-                                                .comeBackForYourNextSpin,
+                                            appLocalization.comeBackForYourNextSpin,
                                             style: const TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,

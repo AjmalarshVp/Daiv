@@ -119,6 +119,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
 
     return CustomScaffold(
       appBar: CustomAppBar(
+        // title: "Astro Details",
         title: appLocalization.astroDetails,
         searchIcon: true,
         notificationIcon: true,
