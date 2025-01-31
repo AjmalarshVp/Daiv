@@ -58,7 +58,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
               reelsVideo: MyReelsVideo(filePath: ''),
               fullName: '',
               profilePicturePath: '',
-              likeCount: 0,
+              likeCount: 0, isLiked: false,
             )); // Adding dummy content to show Add Clip Widget at first index
       }
       emit(MyReels(data: data));

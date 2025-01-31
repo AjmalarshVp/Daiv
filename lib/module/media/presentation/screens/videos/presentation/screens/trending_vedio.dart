@@ -89,6 +89,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                           },
                           itemCount: widget.argument.model.length,
                           itemBuilder: (_, index) {
+
                             return GestureDetector(
                               onTap: () {
                                 context.push(
@@ -96,7 +97,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                                   extra: VideoArguments(
                                     url: widget.argument.model[index].videoUrl,
                                     title: widget.argument.model[index].title,
-                                    isFav: false,
+                                    isFav: widget.argument.model[index].favourite,
                                     id: widget.argument.model[index].id,
                                     desc: widget
                                         .argument.model[index].description,
@@ -286,7 +287,8 @@ class _TrendingVidState extends State<TrendingVideo> {
                       ),
                       10.wGap,
                       TextWidget(
-                        textContent: 'Add to favourites',
+                        textContent:
+                            isFav ? 'Remove favourite' : 'Add to favourites',
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
