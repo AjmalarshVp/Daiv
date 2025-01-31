@@ -279,7 +279,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                       ),
                       10.wGap,
                       TextWidget(
-                        textContent: 'Add to favourites',
+                        textContent:  isFav ? 'Remove favourite' : 'Add to favourites',
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
