@@ -5,6 +5,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_chat_bubble/chat_bubble.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TalkToAstrologerScreen extends StatelessWidget {
   const TalkToAstrologerScreen({super.key});
@@ -14,9 +15,11 @@ class TalkToAstrologerScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Talk to Astrologer',
+        title: appLocalization.talkToAstrologer,
         searchIcon: true,
         notificationIcon: true,
       ),
@@ -54,9 +57,8 @@ class TalkToAstrologerScreen extends StatelessWidget {
                                 ),
                                 child: Column(
                                   children: [
-                                    const Text(
-                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                                    ),
+                                    Text(
+                                      appLocalization.loremIpsumDolor, ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
@@ -106,9 +108,8 @@ class TalkToAstrologerScreen extends StatelessWidget {
                                 ),
                                 child: Column(
                                   children: [
-                                    const Text(
-                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                                    ),
+                                    Text(
+                                      appLocalization.loremIpsumDolor,   ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
@@ -128,7 +129,7 @@ class TalkToAstrologerScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                _buildInputField(),
+                _buildInputField(context),
               ],
             ),
           ),
@@ -137,7 +138,8 @@ class TalkToAstrologerScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInputField() {
+  Widget _buildInputField(BuildContext context) {
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -150,7 +152,9 @@ class TalkToAstrologerScreen extends StatelessWidget {
           Expanded(
             child: TextField(
               decoration: InputDecoration(
-                hintText: "Type to talk",
+                hintText: AppLocalizations.of(context)!.loremIpsumDolor,
+
+
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
                   borderSide: BorderSide.none,

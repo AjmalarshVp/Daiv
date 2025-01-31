@@ -25,6 +25,7 @@ import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ProfileLandingPage extends StatefulWidget {
   const ProfileLandingPage({super.key});
@@ -53,7 +54,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final appLocalizations = AppLocalizations.of(context)!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     int totalCoins = 0;
     int followersCount = 0;
@@ -62,7 +63,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Profile',
+        title: appLocalization.profile,
         searchIcon: true,
         notificationIcon: true,
         addNewAction: [
@@ -166,7 +167,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                     canShare = false;
 
                                     result = await Share.share(
-                                        appLocalizations.profileShare);
+                                        appLocalization.profileShare);
 
                                     if (result.status ==
                                             ShareResultStatus.dismissed ||
@@ -256,7 +257,8 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                   const Icon(Icons
                                                       .camera_alt_outlined),
                                                   5.hGap,
-                                                  const Text('Add Clips'),
+                                                  Text(
+                                                      appLocalization.addClips),
                                                 ],
                                               ),
                                             ),
@@ -304,7 +306,8 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                       const Icon(Icons
                                                           .camera_alt_outlined),
                                                       5.hGap,
-                                                      const Text('Add Clips'),
+                                                      Text(appLocalization
+                                                          .addClips),
                                                     ],
                                                   ),
                                                 ),

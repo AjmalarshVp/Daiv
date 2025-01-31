@@ -12,6 +12,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class GeneralUsersScreen extends StatefulWidget {
   const GeneralUsersScreen({super.key});
@@ -271,6 +272,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return BlocProvider(
       create: (context) => profileBloc,
@@ -311,7 +313,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
         builder: (context, state) {
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'General Users',
+              title:  appLocalization.generalUsers,
               leading: true,
             ),
             body: SafeArea(
@@ -351,6 +353,8 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
   }
 
   Widget _buildSearchBar(ThemeData theme, TextStyleThemeExtension style) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       height: 50.h,
       decoration: BoxDecoration(
@@ -370,7 +374,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
         style: style.regular19!.copyWith(color: const Color(0xff67687C)),
         decoration: InputDecoration(
           border: InputBorder.none,
-          hintText: 'Search',
+          hintText:  appLocalization.search,
           hintStyle: style.regular18!.copyWith(color: const Color(0xff67687C)),
           prefixIcon: CustomSvgIcons(
             icon: SvgIcons.searchIcon,
@@ -382,6 +386,8 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
   }
 
   Widget _buildUserRow(Content user, TextStyleThemeExtension style) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -407,7 +413,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
               ),
             ),
             20.wGap,
-            Text(user.fullName ?? 'Unavailable', style: style.bold14),
+            Text(user.fullName ??  appLocalization.unavailable, style: style.bold14),
           ],
         ),
         followLoading && userId == user.userId
@@ -422,7 +428,7 @@ class _GeneralUsersScreenState extends State<GeneralUsersScreen> {
             height: 35,
             borderRadius: 8,
             gradientColors: const [Color(0xFFFFEAAE), Color(0xFFCD9738)],
-            child: Text(user.following! ? 'Remove' : "Follow"),
+            child: Text(user.following! ?   appLocalization.remove  :appLocalization.follow),
           ),
         ),
       ],
