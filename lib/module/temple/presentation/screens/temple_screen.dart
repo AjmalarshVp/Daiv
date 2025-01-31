@@ -413,7 +413,7 @@ class _TempleScreenState extends State<TempleScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     TextWidget(
-                      textContent: 'Choose Aarti Song',
+                      textContent: 'Choose',
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .semiBold16!
@@ -519,7 +519,8 @@ class _TempleScreenState extends State<TempleScreen>
                                 return ListView.builder(
                                   itemCount: state.songs.length,
                                   itemBuilder: (context, index) {
-                                    return SizedBox(
+                                    return Container(
+                                      margin: EdgeInsets.only(bottom: 3.h),
                                       height: 40.h,
                                       child: Row(
                                         children: [

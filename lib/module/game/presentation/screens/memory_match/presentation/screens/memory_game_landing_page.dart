@@ -8,6 +8,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:gif/gif.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MemoryGameLandingPage extends StatefulWidget {
   const MemoryGameLandingPage({super.key});
@@ -19,12 +20,13 @@ class MemoryGameLandingPage extends StatefulWidget {
 class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Memory Match',
+        title: appLocalization.memoryMatch,
       ),
       body: Stack(
         children: [
@@ -48,7 +50,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                     autostart: Autostart.loop,
                   ),
                   Text(
-                    'Memory Match',
+                    appLocalization.memoryMatch,
                     style: style.medium20?.copyWith(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
@@ -56,7 +58,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                   ),
                   20.hGap,
                   Text(
-                    '"Sharpen your memory, win\n exciting awards!"',
+                    '"${appLocalization.sharpenMemoryWinAwards}"',
                     style: style.medium14,
                     textAlign: TextAlign.center,
                   ),
@@ -65,7 +67,7 @@ class _MemoryGameLandingPageState extends State<MemoryGameLandingPage> {
                     children: [
                       Expanded(
                         child: CommonElevatedButton(
-                          label: 'Play now!',
+                          label: appLocalization.playNow,
                           labelTStyle: style.bold18?.copyWith(
                             color: Colors.white,
                           ),

@@ -581,7 +581,18 @@
     "moonSet",
     "gulikaKaal",
     "exploreBooks",
-    "letTheWordsOfSages"
+    "letTheWordsOfSages",
+    "levels",
+    "sharpenMemoryWinAwards",
+    "coins",
+    "comeBackForYourNextSpin",
+    "pairTheDeities",
+    "congratsLevelledUp",
+    "goToLevels",
+    "reArrangeTheVerse",
+    "noLevelsFound",
+    "timeIsUp",
+    "tryAgainMakeItCount"
   ],
 
   "kn": [
@@ -1166,6 +1177,17 @@
     "moonSet",
     "gulikaKaal",
     "exploreBooks",
-    "letTheWordsOfSages"
+    "letTheWordsOfSages",
+    "levels",
+    "sharpenMemoryWinAwards",
+    "coins",
+    "comeBackForYourNextSpin",
+    "pairTheDeities",
+    "congratsLevelledUp",
+    "goToLevels",
+    "reArrangeTheVerse",
+    "noLevelsFound",
+    "timeIsUp",
+    "tryAgainMakeItCount"
   ]
 }

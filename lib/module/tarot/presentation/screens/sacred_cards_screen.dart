@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -91,6 +91,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => bloc,
       child: BlocConsumer<TarotBloc, TarotState>(
@@ -125,7 +126,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
         builder: (context, state) {
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Sacred Cards',
+              title: appLocalization.sacredCards,
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
@@ -161,7 +162,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                       TextWidget(
                         maxLines: 2,
                         textContent:
-                            '"Unfold the message that destiny holds for you."',
+                            '"${appLocalization.unfoldDestinyMessage}"',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),
@@ -239,7 +240,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                       children: [
                         10.hGap,
                         TextWidget(
-                          textContent: 'Come again to try your luck after :',
+                          textContent: appLocalization.comeAgainToTryLuckAfter,
                           tStyle: style.bold16!.copyWith(
                             color: Colors.black,
                           ),

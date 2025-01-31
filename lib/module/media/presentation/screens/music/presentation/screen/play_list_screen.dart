@@ -226,9 +226,6 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                       ],
                                                     ),
                                                     const Spacer(),
-                                                    CustomSvgIcons(
-                                                        icon: SvgIcons
-                                                            .menuThreeDot),
                                                     10.wGap
                                                   ],
                                                 ),

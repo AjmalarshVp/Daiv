@@ -13,6 +13,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JumbleLevelScreen extends StatefulWidget {
   const JumbleLevelScreen({super.key});
@@ -34,6 +35,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => JumbleBloc(JumbleGameRepositoryImpl())
         ..add(GetJumbleWordsLevelsEvent()),
@@ -69,7 +71,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
         builder: (context, state) {
           return CustomScaffold(
             backgroundColor: Colors.white,
-            appBar: CustomAppBar(title: 'Jumble verse'),
+            appBar: CustomAppBar(title: appLocalization.jumbleWords),
             body: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
@@ -86,7 +88,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TextWidget(
-                        textContent: 'Levels',
+                        textContent: appLocalization.level,
                         tStyle: style.bold28PrimaryColor!.copyWith(
                           color: Colors.black,
                         ),
@@ -170,7 +172,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                                                 ),
                                                 TextWidget(
                                                   textContent:
-                                                      'Level ${levelData[index].level}',
+                                                      '${appLocalization.level} ${levelData[index].level}',
                                                   tStyle:
                                                       style.regular16!.copyWith(
                                                     color: Colors.black,
