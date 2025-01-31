@@ -6,6 +6,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/argum
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/options.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
+
 // import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/trending_video_widget.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/vertical_options.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -334,15 +335,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                       ),
                     );
                   }),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                child: ValueListenableBuilder(
-                  valueListenable: isHorizontal,
-                  builder: (context, horizon, _) {
-                    if (!horizon) {
-                      return BlocProvider(
-                        create: (context) => _bloc,
-                        child: Container(
+              BlocProvider(
+                create: (context) => _bloc,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: ValueListenableBuilder(
+                    valueListenable: isHorizontal,
+                    builder: (context, horizon, _) {
+                      if (!horizon) {
+                        return Container(
                           height: 500.h,
                           padding: EdgeInsets.symmetric(vertical: 15.h),
                           child: Column(
@@ -365,8 +366,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                     },
                                     builder: (context, state) {
                                       if (state is FavState) {
-                                        print("...widget.videoArguments.id.....${widget.videoArguments.id}");
-                                        print("...widget.videoArguments.id.....${state.id}");
                                         return CustomSvgIcons(
                                           onTap: () => _bloc.add(DoFavEvent(
                                               id: widget.videoArguments.id
@@ -605,12 +604,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                               // ),
                             ],
                           ),
-                        ),
-                      );
-                    } else {
-                      return const SizedBox.shrink();
-                    }
-                  },
+                        );
+                      } else {
+                        return const SizedBox.shrink();
+                      }
+                    },
+                  ),
                 ),
               ),
             ],
