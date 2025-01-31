@@ -14,6 +14,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ShowCaseMeditationScreen extends StatelessWidget {
   const ShowCaseMeditationScreen({super.key, required this.argument});
@@ -109,14 +110,15 @@ class _MeditationScreenState extends State<MeditationScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return CustomScaffold(
       appBar: CustomAppBar(
-          title: 'Level ${widget.meditation.level}',
+          title: '${appLocalization.level} ${widget.meditation.level}',
           onBackPressed: () {
             GameDialogBox.showFailureDialog(context,
-                buttonName: 'Try again!',
-                desc: 'Try again, make it count!', onTap: () {
+                buttonName: appLocalization.tryAgain,
+                desc: appLocalization.tryAgainMakeItCount, onTap: () {
               context.pop();
               context.pop();
             });

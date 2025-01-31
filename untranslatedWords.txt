@@ -256,7 +256,7 @@
     "total",
     "downloadReceipt",
     "addClips",
-    "myCoins",
+    "myMudras",
     "myFollowers",
     "myFollowing",
     "myDonations",
@@ -577,7 +577,18 @@
     "moonSet",
     "gulikaKaal",
     "exploreBooks",
-    "letTheWordsOfSages"
+    "letTheWordsOfSages",
+    "levels",
+    "sharpenMemoryWinAwards",
+    "coins",
+    "comeBackForYourNextSpin",
+    "pairTheDeities",
+    "congratsLevelledUp",
+    "goToLevels",
+    "reArrangeTheVerse",
+    "noLevelsFound",
+    "timeIsUp",
+    "tryAgainMakeItCount"
   ],
 
   "kn": [
@@ -837,7 +848,7 @@
     "total",
     "downloadReceipt",
     "addClips",
-    "myCoins",
+    "myMudras",
     "myFollowers",
     "myFollowing",
     "myDonations",
@@ -1158,6 +1169,17 @@
     "moonSet",
     "gulikaKaal",
     "exploreBooks",
-    "letTheWordsOfSages"
+    "letTheWordsOfSages",
+    "levels",
+    "sharpenMemoryWinAwards",
+    "coins",
+    "comeBackForYourNextSpin",
+    "pairTheDeities",
+    "congratsLevelledUp",
+    "goToLevels",
+    "reArrangeTheVerse",
+    "noLevelsFound",
+    "timeIsUp",
+    "tryAgainMakeItCount"
   ]
 }

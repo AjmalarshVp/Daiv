@@ -159,7 +159,7 @@
     "onwards": "Onwards",
     "temples": "Temples",
     "ratingsWITH": "{Ratings}Ratings",
-    "funZone": "Fun Zone",
+    "funZone": "Fun \nZone",
     "memoryMatch": "Memory Match",
     "jumbleWords": "Jumble Words",
     "mindfulArcade": "Mindful Arcade",
@@ -591,5 +591,16 @@
     "moonSet": "Moonset",
     "gulikaKaal": "Gulika Kaal",
     "exploreBooks": "Explore Books",
-    "letTheWordsOfSages": "Let the words of the sages guide you—start reading and awaken your inner self!"
+    "letTheWordsOfSages": "Let the words of the sages guide you—start reading and awaken your inner self!",
+    "levels": "Levels",
+    "sharpenMemoryWinAwards": "Sharpen your memory, win\n exciting awards!",
+    "coins": "Coins",
+    "comeBackForYourNextSpin": "Come back for your next spin in:",
+    "pairTheDeities": "Pair the deities with their vahanas!",
+    "congratsLevelledUp": "Congratulations Levelled Up",
+    "goToLevels": "Go to levels",
+    "reArrangeTheVerse": "Rearrange the verse, earn divine rewards!",
+    "noLevelsFound": "No levels found",
+    "timeIsUp": "Time is up!",
+    "tryAgainMakeItCount": "Try again make it count!"
 }
