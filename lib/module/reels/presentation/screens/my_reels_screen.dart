@@ -1,6 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
+import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/reels/presentation/screens/widgets/my_reels_player.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -19,6 +20,8 @@ class MyReelsScreen extends StatefulWidget {
   @override
   State<MyReelsScreen> createState() => _MyReelsScreenState();
 }
+
+List<FavData> favData = [];
 
 class _MyReelsScreenState extends State<MyReelsScreen> {
   final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())..add(GetMyReels());
@@ -55,6 +58,18 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
             if (state.data.content.isNotEmpty) {
               initialPage = state.data.content
                   .indexWhere((c) => c.id == widget.args.reelId);
+
+              for (int idx = 0; idx < state.data.content.length; idx++) {
+                final reel = state.data.content[idx];
+                final likeCount = reel.likeCount;
+                final isLiked = reel.isLiked;
+
+                while (favData.length <= idx) {
+                  favData.add(FavData(
+                      isLiked: false, reelsCount: 0)); // Add a default entry
+                }
+                favData[idx] = FavData(isLiked: isLiked, reelsCount: likeCount);
+              }
             }
 
             return PageView.builder(
@@ -62,7 +77,21 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
               controller: PageController(initialPage: initialPage),
               scrollDirection: Axis.vertical,
               itemBuilder: (ctx, idx) {
-                return MyReelsPlayer(reelContent: state.data.content[idx]);
+                return MyReelsPlayer(
+                  reelContent: state.data.content[idx],
+                  isLiked: favData[idx].isLiked,
+                  likedCount: favData[idx].reelsCount,
+                  onLike: (int id, bool isLiked, int count) {
+                    print("...........ajmal");
+                    print(count);
+                    print(isLiked);
+                    if (isLiked) {
+                      favData[idx] = FavData(isLiked: true, reelsCount: count);
+                    } else {
+                      favData[idx] = FavData(isLiked: false, reelsCount: count);
+                    }
+                  },
+                );
               },
             );
           } else {
