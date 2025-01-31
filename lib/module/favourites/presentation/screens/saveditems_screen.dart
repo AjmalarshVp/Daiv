@@ -33,7 +33,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
     _bloc = FavBloc(FavRepoImpl())..add(GetFavVideos());
     _bloc.add(GetFavMusics());
     _bloc.add(GetFavBooks());
-    _bloc.add(GetFavTemples());
+    // _bloc.add(GetFavTemples());
 
     super.initState();
   }
@@ -179,27 +179,27 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                 }
                               },
                             ),
-                            24.hGap,
-                            BlocBuilder<FavBloc, FavState>(
-                              buildWhen: (pre, cur) {
-                                return (cur is FavTempleState);
-                              },
-                              builder: (context, state) {
-                                if (state is FavTempleState) {
-                                  if (state.data.isEmpty) {
-                                    return 0.hGap;
-                                  }
-                                  return TempleItemWidget(
-                                    templeItem: state.data, onLike: (int id) {
-                                    _bloc.add(LikeUnLikeTemple(id: id));
-                                    _bloc.add(GetFavTemples());
-                                  },
-                                  );
-                                } else {
-                                  return 0.hGap;
-                                }
-                              },
-                            ),
+                            // 24.hGap,
+                            // BlocBuilder<FavBloc, FavState>(
+                            //   buildWhen: (pre, cur) {
+                            //     return (cur is FavTempleState);
+                            //   },
+                            //   builder: (context, state) {
+                            //     if (state is FavTempleState) {
+                            //       if (state.data.isEmpty) {
+                            //         return 0.hGap;
+                            //       }
+                            //       return TempleItemWidget(
+                            //         templeItem: state.data, onLike: (int id) {
+                            //         _bloc.add(LikeUnLikeTemple(id: id));
+                            //         _bloc.add(GetFavTemples());
+                            //       },
+                            //       );
+                            //     } else {
+                            //       return 0.hGap;
+                            //     }
+                            //   },
+                            // ),
                             24.hGap,
                             BlocBuilder<FavBloc, FavState>(
                               buildWhen: (pre, cur) {
