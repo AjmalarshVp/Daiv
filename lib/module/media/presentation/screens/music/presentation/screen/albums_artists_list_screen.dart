@@ -6,6 +6,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../arguments/music_list_args.dart';
 
@@ -25,6 +26,7 @@ class AlbumsArtistsListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return CustomScaffold(
       appBar: CustomAppBar(title: args.title),
       body: ListView.builder(

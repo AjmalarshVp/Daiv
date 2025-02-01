@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CreatePlaylistWidget extends StatefulWidget {
   const CreatePlaylistWidget({Key? key}) : super(key: key);
@@ -10,6 +11,8 @@ class CreatePlaylistWidget extends StatefulWidget {
 class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8.0),
       padding: const EdgeInsets.all(12.0),
@@ -26,16 +29,16 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
           ),
         ],
       ),
-      child: const Row(
+      child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              Icon(Icons.add, color: Colors.grey, size: 24),
-              SizedBox(width: 8),
+              const Icon(Icons.add, color: Colors.grey, size: 24),
+              const SizedBox(width: 8),
               Text(
-                "Create Playlist",
-                style: TextStyle(
+                appLocalizations.createPlayList,
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: Colors.black87,
@@ -43,7 +46,7 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
               ),
             ],
           ),
-          Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
+          const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16),
         ],
       ),
     );

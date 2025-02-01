@@ -17,6 +17,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class CategoryVideo extends StatefulWidget {
   const CategoryVideo({super.key, required this.argument});
@@ -50,6 +52,8 @@ class _CategoryVideoState extends State<CategoryVideo> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
@@ -242,12 +246,12 @@ class _CategoryVideoState extends State<CategoryVideo> {
                               if (state.result) {
                                 CustomSnackBar(
                                         context: context,
-                                        message: 'Added to favorite')
+                                        message: appLocalizations.addedToFavorites)
                                     .showSuccess();
                               } else {
                                 CustomSnackBar(
                                         context: context,
-                                        message: 'Removed from favorite')
+                                        message: appLocalizations.removedFromFavorites)
                                     .showSuccess();
                               }
                               _bloc.add(GetCategoryVideo(
@@ -279,7 +283,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                       ),
                       10.wGap,
                       TextWidget(
-                        textContent:  isFav ? 'Remove favourite' : 'Add to favourites',
+                        textContent:  isFav ? appLocalizations.removedFromFavorites : appLocalizations.addedToFavorites,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
@@ -316,7 +320,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                     ),
                     10.wGap,
                     TextWidget(
-                      textContent: 'Share',
+                      textContent: appLocalizations.share,
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .bold16!

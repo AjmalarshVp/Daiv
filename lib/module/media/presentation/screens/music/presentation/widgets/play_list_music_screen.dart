@@ -7,6 +7,8 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class PlayListMusicScreen extends StatefulWidget {
   final PlaySongsListArgs args;
@@ -29,13 +31,14 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => musicBloc,
       child: BlocListener<MusicBloc, MusicState>(
         listener: (context, state) {
           if (state is MusicRemoveFromPlayList) {
             musicBloc.add(FetchPlayListSongById(playListId: widget.args.id));
-            CustomSnackBar(context: context, message: "Removed from playlist")
+            CustomSnackBar(context: context, message: appLocalizations.removedFromFavorites)
                 .showSuccess();
           }
         },

@@ -226,7 +226,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 MainAxisAlignment.spaceAround,
                                             children: [
                                               Text(
-                                                "Let the words of the sages guide you—start reading and awaken your inner self!",
+                                                appLocalization.letTheWordsOfSages,
                                                 textAlign: TextAlign.center,
                                                 style: themeData
                                                     .extension<
@@ -236,7 +236,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                               CommonElevatedButton(
                                                 width: 135,
                                                 height: 35,
-                                                label: 'Explore Books',
+                                                label:appLocalization.exploreBooks,
                                                 onPressed: () {
                                                   context
                                                       .push(Routes.booksScreen)
