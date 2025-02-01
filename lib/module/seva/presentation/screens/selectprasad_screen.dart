@@ -12,6 +12,8 @@ import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class PrasadaListScreen extends StatefulWidget {
   const PrasadaListScreen({super.key});
@@ -54,6 +56,8 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _bloc,
       child: BlocConsumer<SevaBloc, SevaState>(
@@ -66,7 +70,7 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: 'Select Prasadham',
+              title: appLocalization.selectPrasadham,
             ),
             body: SafeArea(
               child: Column(
@@ -106,7 +110,7 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
-                      label: 'Apply',
+                      label:appLocalization.apply,
                       isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(

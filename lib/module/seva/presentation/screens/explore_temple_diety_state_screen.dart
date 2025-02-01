@@ -11,6 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as model;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
 
 class ExploreTempleDietyStateScreen extends StatefulWidget {
   const ExploreTempleDietyStateScreen({
@@ -41,12 +44,14 @@ class _ExploreTempleDietyStateScreenState
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _bloc,
       child: CustomScaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: 'Filtered Temples',
+          title: appLocalization.filteredTemples,
           action: [
             IconButton(
               icon: CustomSvgIcons(icon: SvgIcons.searchIcon),

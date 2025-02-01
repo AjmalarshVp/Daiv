@@ -2,6 +2,8 @@ import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'dottedline_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class CustomDonationWidget extends StatelessWidget {
   final Seva seva;
@@ -15,6 +17,8 @@ class CustomDonationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
       padding: const EdgeInsets.all(16.0),
@@ -36,8 +40,8 @@ class CustomDonationWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Seva',
+               Text(
+               appLocalization.seva,
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,

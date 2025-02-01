@@ -1,6 +1,8 @@
 import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class HundiWidget extends StatefulWidget {
   final TextEditingController amountController;
@@ -19,6 +21,8 @@ class HundiWidget extends StatefulWidget {
 class _HundiWidgetState extends State<HundiWidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
@@ -44,7 +48,7 @@ class _HundiWidgetState extends State<HundiWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Hundi/Petti',
+             appLocalization.hundiPetti,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -58,7 +62,7 @@ class _HundiWidgetState extends State<HundiWidget> {
                   child: TextField(
                     controller: widget.amountController,
                     decoration: InputDecoration(
-                      hintText: 'Amount',
+                      hintText: appLocalization.amount,
                       hintStyle: const TextStyle(color: Color(0xFF8D8E9F)),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -76,14 +80,15 @@ class _HundiWidgetState extends State<HundiWidget> {
                 ),
                 10.wGap,
                 BorderGradientButton(
-                  txt: 'Add',
+                  txt: appLocalization.add,
                   onTap: widget.onAddClick,
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Your Kindness Fuels Devotion',
+             Text(
+              // 'Your Kindness Fuels Devotion',
+              appLocalization.yourKindnessFuelsDevotion,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,

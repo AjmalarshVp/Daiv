@@ -5,6 +5,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DonationScreen extends StatefulWidget {
   @override
@@ -18,25 +19,26 @@ class _DonationScreenState extends State<DonationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     return Scaffold(
       body: Stack(
         children: [
-          SingleChildScrollView(
+          const SingleChildScrollView(
             scrollDirection: Axis.vertical,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: EdgeInsets.all(16.0),
                 ),
               ],
             ),
           ),
 
-          // Bottom sheet that expands and collapses when arrow is tapped
           if (isExpanded)
             Align(
               alignment: Alignment.bottomCenter,
@@ -49,13 +51,13 @@ class _DonationScreenState extends State<DonationScreen> {
                 child: ListView(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding:  EdgeInsets.all(8.0),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           TextWidget(
-                            textContent: "Review",
+                            textContent: appLocalization.review,
                             tStyle: style.bold16!.copyWith(
                               color: Colors.black,
                             ),
@@ -80,7 +82,7 @@ class _DonationScreenState extends State<DonationScreen> {
 
                     Center(
                       child: DonationItemCard(
-                        title: 'Donation',
+                        title: appLocalization.donation,
                         itemName: 'Anna Danam',
                         amount: '₹ 2000',
                         onAddMorePressed: () {},
@@ -89,7 +91,7 @@ class _DonationScreenState extends State<DonationScreen> {
 
                     Center(
                       child: DonationItemCard(
-                        title: 'Prasadam',
+                        title: appLocalization.prasadam,
                         itemName: 'Ladoo 1 kg',
                         amount: '₹ 800',
                         onAddMorePressed: () {},
@@ -98,7 +100,7 @@ class _DonationScreenState extends State<DonationScreen> {
 
                     Center(
                       child: DonationItemCard(
-                        title: 'Seva',
+                        title: appLocalization.seva,
                         itemName: 'Archana Seva',
                         amount: '₹ 800',
                         onAddMorePressed: () {},
@@ -111,7 +113,6 @@ class _DonationScreenState extends State<DonationScreen> {
               ),
             ),
 
-          // Bottom navigation bar with arrow icons
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -159,7 +160,7 @@ class _DonationScreenState extends State<DonationScreen> {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: CommonElevatedButton(
-                        label: 'Proceed',
+                        label: appLocalization.proceed,
                         color: Colors.white,
                         width: 250,
                         height: 55,

@@ -3,6 +3,8 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class StateListScreen extends StatefulWidget {
   const StateListScreen({super.key});
@@ -99,10 +101,12 @@ class StateListScreenState extends State<StateListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Select State',
+        title: appLocalization.selectState,
       ),
       body: Column(
         children: [
@@ -171,7 +175,7 @@ class StateListScreenState extends State<StateListScreen> {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: CommonElevatedButton(
-              label: 'Apply',
+              label: appLocalization.apply,
               isDisable: true,
             ),
           ),

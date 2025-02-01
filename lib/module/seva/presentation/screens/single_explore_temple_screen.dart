@@ -673,6 +673,8 @@ class DonationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -681,8 +683,8 @@ class DonationWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
-            'Donation',
+          title:  Text(
+            appLocalizations.donation,
             style: TextStyle(
               fontSize: 16,
               color: Color(0xFF8D8E9F),
@@ -815,6 +817,16 @@ class _DonationItemState extends State<DonationItem> {
           ),
 
 
+          // Text(
+          //
+          //
+          //
+          //
+          //   'Minimum amount - ₹$minimumAmount',
+          //   style: const TextStyle(
+          //     color: Color(0xFF67687C),
+          //   ),
+          // ),
           Visibility(
             visible: isTextFieldVisible,
             child: Row(
@@ -1204,7 +1216,7 @@ class SevaWidget extends StatelessWidget {
         ),
         child: ExpansionTile(
           title: Text(
-            'Seva',
+            appLocalization.seva,
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
