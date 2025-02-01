@@ -17,6 +17,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
 
 class VideoLandingPage extends StatefulWidget {
   const VideoLandingPage({super.key});
@@ -41,11 +44,13 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalizations = AppLocalizations.of(context)!;
+
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Videos',
+        title: appLocalizations.vedios,
         searchIcon: true,
         notificationIcon: true,
         favIcon: true,
@@ -67,7 +72,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         return const SizedBox.shrink();
                       }
                       return RecentVideoWidget(
-                        categoryName: 'Continue Watching',
+                        categoryName: appLocalizations.continueWatching,
                         data: state.model,
                         onPressedThreeDot: (index) => videoBottomSheet(
                             context, context, index.favourite, index.videoId,
@@ -95,7 +100,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       }
                       return TrendingVideoWidget(
                         showMore: true,
-                        categoryName: 'Trending Videos',
+                        categoryName: appLocalizations.trendingVideos,
                         data: state.model,
                         onPressedThreeDot: (index) => videoBottomSheet(
                             context, context, index.favourite, index.id,
@@ -177,11 +182,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
             listener: (context, state) {
               if (state is FavState) {
                 if (state.result) {
-                  CustomSnackBar(context: context, message: 'Added to favorite')
+                  CustomSnackBar(context: context, message: appLocalizations.addedToFavorites)
                       .showSuccess();
                 } else {
                   CustomSnackBar(
-                          context: context, message: 'Removed from favorite')
+                          context: context, message:appLocalizations.removedFromFavorites)
                       .showSuccess();
                 }
                 if (isAll) {
@@ -220,8 +225,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           10.wGap,
                           TextWidget(
                             textContent: isFav
-                                ? 'Remove favourite'
-                                : 'Add to favourites',
+                                ? appLocalizations.removeFavourite
+                                : appLocalizations.addedToFavorites,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
@@ -259,7 +264,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           ),
                           10.wGap,
                           TextWidget(
-                            textContent: 'Share',
+                            textContent: appLocalizations.share,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!

@@ -5,6 +5,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../arguments/play_songs_list.dart';
 
@@ -20,6 +21,8 @@ class PlayListWidget extends StatefulWidget {
 class _PlayListWidgetState extends State<PlayListWidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: Row(
@@ -50,8 +53,8 @@ class _PlayListWidgetState extends State<PlayListWidget> {
                     10.hGap,
                     const Icon(Icons.add),
                     5.hGap,
-                    const Text(
-                      "Create Playlist",
+                     Text(
+                      appLocalizations.createPlayList,
                       style: TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.bold,

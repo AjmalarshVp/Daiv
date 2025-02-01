@@ -4,6 +4,8 @@ import 'package:daiv/module/authentication/presentation/screens/authentication_s
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class MiniPlayerWidget extends StatefulWidget {
   const MiniPlayerWidget({super.key});
@@ -13,8 +15,11 @@ class MiniPlayerWidget extends StatefulWidget {
 }
 
 class _MiniPlayerWidgetState extends State<MiniPlayerWidget> {
+
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Container(
       height: 80,
       width: MediaQuery.of(context).size.width,
@@ -37,12 +42,12 @@ class _MiniPlayerWidgetState extends State<MiniPlayerWidget> {
             ),
           ),
           10.wGap,
-          const Column(
+          Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Shiva"),
-              Text("sub text"),
+              Text(appLocalizations.shiva),
+               Text(appLocalizations.subText),
             ],
           ),
           const Spacer(),

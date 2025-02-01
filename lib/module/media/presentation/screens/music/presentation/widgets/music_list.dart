@@ -115,12 +115,12 @@ class _MusicListState extends State<MusicList> {
                         if (isFav) {
                           CustomSnackBar(
                                   context: context,
-                                  message: 'Added to favourites')
+                                  message:appLocalizations.addedToFavorites)
                               .showSuccess();
                         } else {
                           CustomSnackBar(
                                   context: context,
-                                  message: 'Removed from favourites')
+                                  message: appLocalizations.removedFromFavorites)
                               .showSuccess();
                         }
                       }

@@ -18,6 +18,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+
 class ListOfPlaylistScreen extends StatefulWidget {
   final PlayListArgs args;
 
@@ -43,6 +44,8 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
     return BlocProvider.value(
@@ -63,12 +66,12 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
             if (state.added) {
               CustomSnackBar(
                 context: context,
-                message: "Song added successfully",
+                message: appLocalization.songAddedSuccessfully,
               ).showSuccess();
             } else {
               CustomSnackBar(
                 context: context,
-                message: "Song Already exist",
+                message:appLocalization.songAlreadyexist,
               ).showWarning();
             }
           }
@@ -76,7 +79,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
         child: CustomScaffold(
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
-            title: "Music",
+            title:appLocalization.music,
           ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +114,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                           10.wGap,
                           Center(
                             child: Text(
-                              "Create your PlayList",
+                              appLocalization.createYourPlayList,
                               style: theme
                                   .extension<TextStyleThemeExtension>()!
                                   .bold18,
@@ -129,7 +132,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
               Padding(
                 padding: const EdgeInsets.only(left: 10),
                 child: Text(
-                  "My playlist",
+                  appLocalization.myPlaylist,
                   style: theme.extension<TextStyleThemeExtension>()!.bold18,
                 ),
               ),
@@ -217,7 +220,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                               .bold14!,
                                                         ),
                                                         TextWidget(
-                                                          textContent: 'Songs',
+                                                          textContent: appLocalization.songs,
                                                           tStyle: theme
                                                               .extension<
                                                                   TextStyleThemeExtension>()!
@@ -269,8 +272,8 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const TextWidget(
-                    textContent: 'Give your playlist a name',
+                   TextWidget(
+                    textContent: appLocalizations.giveYourPlaylistaName,
                     tStyle: TextStyle(fontSize: 15),
                   ),
                   Container(
