@@ -50,7 +50,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: appLocalizations.vedios,
+        title: appLocalizations.videos,
         searchIcon: true,
         notificationIcon: true,
         favIcon: true,
@@ -225,7 +225,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                           10.wGap,
                           TextWidget(
                             textContent: isFav
-                                ? appLocalizations.removeFavourite
+                                ? appLocalizations.removedFromFavorites
                                 : appLocalizations.addedToFavorites,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!

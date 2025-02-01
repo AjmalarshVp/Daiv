@@ -273,7 +273,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                    TextWidget(
-                    textContent: appLocalizations.giveYourPlaylistaName,
+                    textContent: appLocalizations.giveYourPlaylistName,
                     tStyle: TextStyle(fontSize: 15),
                   ),
                   Container(

@@ -226,7 +226,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 MainAxisAlignment.spaceAround,
                                             children: [
                                               Text(
-                                                appLocalization.letTheWordsOfTheSagesGuideYouStartReadingAndAwakenYourInnerSelf,
+                                                appLocalization.letTheWordsOfSages,
                                                 textAlign: TextAlign.center,
                                                 style: themeData
                                                     .extension<

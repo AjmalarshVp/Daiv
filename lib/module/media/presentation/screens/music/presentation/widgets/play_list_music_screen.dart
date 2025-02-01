@@ -38,7 +38,7 @@ class _PlayListMusicScreenState extends State<PlayListMusicScreen> {
         listener: (context, state) {
           if (state is MusicRemoveFromPlayList) {
             musicBloc.add(FetchPlayListSongById(playListId: widget.args.id));
-            CustomSnackBar(context: context, message: appLocalizations.removedFromPlaylist)
+            CustomSnackBar(context: context, message: appLocalizations.removedFromFavorites)
                 .showSuccess();
           }
         },

@@ -680,8 +680,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                           10.wGap,
                           TextWidget(
                             textContent: isFav
-                                ? appLocalizations.removeFavourite
-                                :appLocalizations.removeFavourite,
+                                ? appLocalizations.removedFromFavorites
+                                :appLocalizations.removedFromFavorites,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!

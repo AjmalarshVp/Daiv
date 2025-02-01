@@ -288,7 +288,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                       10.wGap,
                       TextWidget(
                         textContent:
-                            isFav ? appLocalizations.removeFavourite : appLocalizations.addToFavourites,
+                            isFav ? appLocalizations.removedFromFavorites : appLocalizations.addedToFavorites,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
