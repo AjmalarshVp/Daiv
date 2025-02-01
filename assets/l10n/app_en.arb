@@ -411,8 +411,7 @@
     "minimumAmountDonation": "Minimum amount - ₹{minimumAmount}",
     "youEarnedMudras" : "You earned",
     "sevaOrderSuccess" : "Seva Order Success",
-
-    "mudrasOn" : "Mudras on ",
+    "mudrasOn" : "Mudras on",
     "description": "Description",
     "donateWithDevotion": "Donate with Devotion",
     "amount": "Amount",
@@ -624,7 +623,6 @@
     "coinsHistory": "Coins History",
     "credit": "Credit",
     "debit": "Debit",
-
     "comeBackForYourNextSpin": "Come back for your next spin in:",
     "pairTheDeities": "Pair the deities with their vahanas!",
     "congratsLevelledUp": "Congratulations Levelled Up",
