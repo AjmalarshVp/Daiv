@@ -5,6 +5,7 @@ import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,11 +37,11 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
 
-      // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
+      context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        // CustomSnackBar(context: context, message: 'The language not available')
-        //     .showError();
+        CustomSnackBar(context: context, message: 'The language not available')
+            .showError();
       }
     }
   }
@@ -63,105 +64,102 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
     final ThemeData themeData = Theme.of(context);
-    return BlocProvider(
-      create: (context) => bloc,
-      child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
-        builder: (context, state) {
-          return CustomScaffold(
-            backgroundColor: Colors.white,
-            appBar: CustomAppBar(
-              title: 'Language',
-            ),
-            body: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                child: Column(
-                  children: [
-                    50.hGap,
-                    ValueListenableBuilder(
-                      valueListenable: selectedLanguage,
-                      builder: (context, value, child) {
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          height: 385.h,
-                          child: ListView.separated(
-                            itemBuilder: (context, index) {
-                              final item = languageList1[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  _handleTap(index, context, item);
-                                  // context.push(Routes.boardingScreen);
-                                },
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      height: 16.h,
-                                      width: 16.w,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: value == item
-                                              ? themeData
+    return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
+      builder: (context, state) {
+        return CustomScaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: appLocalizations.languages,
+          ),
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Column(
+                children: [
+                  50.hGap,
+                  ValueListenableBuilder(
+                    valueListenable: selectedLanguage,
+                    builder: (context, value, child) {
+                      return SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: 385.h,
+                        child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            final item = languageList1[index];
+                            return GestureDetector(
+                              onTap: () {
+                                _handleTap(index, context, item);
+                                // context.push(Routes.boardingScreen);
+                              },
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 16.h,
+                                    width: 16.w,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: value == item
+                                            ? themeData
+                                                .extension<CustomColors>()!
+                                                .orangeColors
+                                                .primary!
+                                            : const Color(0xff1D1D27),
+                                      ),
+                                    ),
+                                    child: value == item
+                                        ? Container(
+                                            margin: const EdgeInsets.all(2),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: themeData
                                                   .extension<CustomColors>()!
                                                   .orangeColors
-                                                  .primary!
-                                              : const Color(0xff1D1D27),
-                                        ),
-                                      ),
-                                      child: value == item
-                                          ? Container(
-                                              margin: const EdgeInsets.all(2),
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: themeData
-                                                    .extension<CustomColors>()!
-                                                    .orangeColors
-                                                    .primary!,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                    8.wGap,
-                                    TextWidget(
-                                      textContent: item,
-                                      tStyle: themeData
-                                          .extension<TextStyleThemeExtension>()!
-                                          .semiBold14!
-                                          .copyWith(color: Colors.black),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                            separatorBuilder: (context, index) {
-                              return 34.hGap;
-                            },
-                            itemCount: languageList1.length,
-                          ),
-                        );
-                      },
-                    ),
-                    const Spacer(),
-                    ValueListenableBuilder(
-                        valueListenable: selectedLanguage,
-                        builder: (context, value, child) {
-                          return CommonElevatedButton(
-                              label: "Continue",
-                              isDisable: value.isEmpty,
-                              onPressed: () {
-                                if (value.isNotEmpty) {
-                                  context.pop();
-                                }
-                              });
-                        }),
-                    20.hGap,
-                  ],
-                ),
+                                                  .primary!,
+                                            ),
+                                          )
+                                        : null,
+                                  ),
+                                  8.wGap,
+                                  TextWidget(
+                                    textContent: item,
+                                    tStyle: themeData
+                                        .extension<TextStyleThemeExtension>()!
+                                        .semiBold14!
+                                        .copyWith(color: Colors.black),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return 34.hGap;
+                          },
+                          itemCount: languageList1.length,
+                        ),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  ValueListenableBuilder(
+                      valueListenable: selectedLanguage,
+                      builder: (context, value, child) {
+                        return CommonElevatedButton(
+                            label: appLocalizations.continueText,
+                            isDisable: value.isEmpty,
+                            onPressed: () {
+                              if (value.isNotEmpty) {
+                                context.pop();
+                              }
+                            });
+                      }),
+                  20.hGap,
+                ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

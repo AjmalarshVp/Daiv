@@ -47,45 +47,32 @@ class HamburgerMenu {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     void handleButtonPress(String label) {
-      switch (label) {
-        case 'Saved':
-          context.push(Routes.savedItemsScreen);
-          break;
-        case 'My Orders':
-          context.push(Routes.myOrdersScreen);
-          break;
-        case 'Community Channel':
-          context.push(Routes.communityLandingPage);
-          break;
-
-        case 'Languages':
-          context.push(Routes.languageSelectionScreen);
-          break;
-        case 'Account Setting':
-          context.push(Routes.accountSettingsScreen);
-          break;
-        case 'My Donations':
-          context.push(Routes.donationCertificateScreen);
-          break;
-        case 'Help Centre':
-          context.push(Routes.helpCenterScreen);
-
-          break;
-        case 'Terms & Conditions':
-          context.push(Routes.termsAndCondition);
-
-          break;
-        case 'Privacy Policy':
-          context.push(Routes.privacyPolicy);
-          break;
-        case 'Logout':
-          context.pop();
-          LogoutDailogWidget.show(
-              context); // Show the logout confirmation dialog
-          break;
-
-        default:
-          print("No action defined for $label");
+      if (label == appLocalization.saved) {
+        context.push(Routes.savedItemsScreen);
+      } else if (label == appLocalization.myOrder) {
+        context.push(Routes.myOrdersScreen);
+      } else if (label == appLocalization.communityChannels) {
+        context.push(Routes.communityLandingPage);
+      } else if (label == appLocalization.languages) {
+        context.push(Routes.languageSelectionScreen);
+      } else if (label == appLocalization.accountSettings) {
+        context.push(Routes.accountSettingsScreen);
+      } else if (label == appLocalization.myDonations) {
+        context.push(Routes.donationCertificateScreen);
+      } else if (label == appLocalization.helpCentre) {
+        context.push(Routes.helpCenterScreen);
+      } else if (label case 'Terms & Conditions') {
+        context.push(Routes.termsAndCondition);
+        // break;
+      } else if (label == appLocalization.privacyPolicy) {
+        context.push(Routes.privacyPolicy);
+        // break;
+      } else if (label == appLocalization.logout) {
+        context.pop();
+        LogoutDailogWidget.show(context); // Show the logout confirmation dialog
+        // break;
+      } else {
+        print("No action defined for $label");
       }
     }
 

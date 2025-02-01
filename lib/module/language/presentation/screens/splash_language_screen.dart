@@ -63,115 +63,112 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
     final ThemeData themeData = Theme.of(context);
-    return BlocProvider(
-      create: (context) => bloc,
-      child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
-        builder: (context, state) {
-          return CustomScaffold(
-            backgroundColor: Colors.white,
-            body: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                child: Column(
-                  children: [
-                    50.hGap,
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        appLocalizations.pleaseSelectLanguage,
-                        style: themeData
-                            .extension<TextStyleThemeExtension>()!
-                            .medium18!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      ),
+    return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
+      builder: (context, state) {
+        return CustomScaffold(
+          backgroundColor: Colors.white,
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Column(
+                children: [
+                  50.hGap,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      appLocalizations.pleaseSelectLanguage,
+                      style: themeData
+                          .extension<TextStyleThemeExtension>()!
+                          .medium18!
+                          .copyWith(
+                            color: Colors.black,
+                          ),
                     ),
-                    40.hGap,
-                    ValueListenableBuilder(
-                      valueListenable: selectedLanguage,
-                      builder: (context, value, child) {
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          height: 385.h,
-                          child: ListView.separated(
-                            itemBuilder: (context, index) {
-                              final item = languageList1[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  _handleTap(index, context, item);
-                                  // context.push(Routes.boardingScreen);
-                                },
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      height: 16.h,
-                                      width: 16.w,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: value == item
-                                              ? themeData
+                  ),
+                  40.hGap,
+                  ValueListenableBuilder(
+                    valueListenable: selectedLanguage,
+                    builder: (context, value, child) {
+                      return SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: 385.h,
+                        child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            final item = languageList1[index];
+                            return GestureDetector(
+                              onTap: () {
+                                _handleTap(index, context, item);
+                                // context.push(Routes.boardingScreen);
+                              },
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 16.h,
+                                    width: 16.w,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: value == item
+                                            ? themeData
+                                                .extension<CustomColors>()!
+                                                .orangeColors
+                                                .primary!
+                                            : const Color(0xff1D1D27),
+                                      ),
+                                    ),
+                                    child: value == item
+                                        ? Container(
+                                            margin: const EdgeInsets.all(2),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: themeData
                                                   .extension<CustomColors>()!
                                                   .orangeColors
-                                                  .primary!
-                                              : const Color(0xff1D1D27),
-                                        ),
-                                      ),
-                                      child: value == item
-                                          ? Container(
-                                              margin: const EdgeInsets.all(2),
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: themeData
-                                                    .extension<CustomColors>()!
-                                                    .orangeColors
-                                                    .primary!,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                    8.wGap,
-                                    TextWidget(
-                                      textContent: item,
-                                      tStyle: themeData
-                                          .extension<TextStyleThemeExtension>()!
-                                          .semiBold14!
-                                          .copyWith(color: Colors.black),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                            separatorBuilder: (context, index) {
-                              return 34.hGap;
-                            },
-                            itemCount: languageList1.length,
-                          ),
-                        );
-                      },
-                    ),
-                    const Spacer(),
-                    ValueListenableBuilder(
-                        valueListenable: selectedLanguage,
-                        builder: (context, value, child) {
-                          return CommonElevatedButton(
-                              label: appLocalizations.continueText,
-                              isDisable: value.isEmpty,
-                              onPressed: () {
-                                if (value.isNotEmpty) {
-                                  context.push(Routes.authenticationScreen);
-                                }
-                              });
-                        }),
-                    20.hGap,
-                  ],
-                ),
+                                                  .primary!,
+                                            ),
+                                          )
+                                        : null,
+                                  ),
+                                  8.wGap,
+                                  TextWidget(
+                                    textContent: item,
+                                    tStyle: themeData
+                                        .extension<TextStyleThemeExtension>()!
+                                        .semiBold14!
+                                        .copyWith(color: Colors.black),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return 34.hGap;
+                          },
+                          itemCount: languageList1.length,
+                        ),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  ValueListenableBuilder(
+                      valueListenable: selectedLanguage,
+                      builder: (context, value, child) {
+                        return CommonElevatedButton(
+                            label: appLocalizations.continueText,
+                            isDisable: value.isEmpty,
+                            onPressed: () {
+                              if (value.isNotEmpty) {
+                                context.push(Routes.authenticationScreen);
+                              }
+                            });
+                      }),
+                  20.hGap,
+                ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
