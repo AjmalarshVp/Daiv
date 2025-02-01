@@ -18,7 +18,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-
 class ListOfPlaylistScreen extends StatefulWidget {
   final PlayListArgs args;
 
@@ -71,7 +70,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
             } else {
               CustomSnackBar(
                 context: context,
-                message:appLocalization.songAlreadyexist,
+                message: appLocalization.songAlreadyexist,
               ).showWarning();
             }
           }
@@ -79,7 +78,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
         child: CustomScaffold(
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
-            title:appLocalization.music,
+            title: appLocalization.music,
           ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,7 +219,9 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                               .bold14!,
                                                         ),
                                                         TextWidget(
-                                                          textContent: appLocalization.songs,
+                                                          textContent:
+                                                              appLocalization
+                                                                  .songs,
                                                           tStyle: theme
                                                               .extension<
                                                                   TextStyleThemeExtension>()!
@@ -272,7 +273,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   TextWidget(
+                  TextWidget(
                     textContent: appLocalizations.giveYourPlaylistName,
                     tStyle: TextStyle(fontSize: 15),
                   ),

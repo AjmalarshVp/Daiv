@@ -4,6 +4,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -25,21 +26,21 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   @override
   void initState() {
     super.initState();
-    // if (context.mounted) {
-    //   context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
-    // }
+    if (context.mounted) {
+      context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
+    }
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
+    print('tap');
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
-
-      // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
+      context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        // CustomSnackBar(context: context, message: 'The language not available')
-        //     .showError();
+        CustomSnackBar(context: context, message: 'The language not available')
+            .showError();
       }
     }
   }
@@ -77,7 +78,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Please select a language',
+                        appLocalizations.pleaseSelectLanguage,
                         style: themeData
                             .extension<TextStyleThemeExtension>()!
                             .medium18!
@@ -155,7 +156,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                         valueListenable: selectedLanguage,
                         builder: (context, value, child) {
                           return CommonElevatedButton(
-                              label: "Continue",
+                              label: appLocalizations.continueText,
                               isDisable: value.isEmpty,
                               onPressed: () {
                                 if (value.isNotEmpty) {
