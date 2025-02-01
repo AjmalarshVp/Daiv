@@ -172,7 +172,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     return 0.hGap;
                                   }
                                   return VideosItemWidget(
-                                    videoItems: state.data,
+                                    videoItems: state.data, onBack: () {_bloc.add(GetFavVideos());  },
                                   );
                                 } else {
                                   return 0.hGap;
@@ -201,8 +201,15 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                             //   },
                             // ),
                             24.hGap,
-                            BlocBuilder<FavBloc, FavState>(
-                              buildWhen: (pre, cur) {
+                            BlocConsumer<FavBloc, FavState>(
+                              listener: (context, state) {
+                                if (state is BookLikeState) {
+                                  _bloc.add(GetFavBooks());
+                                }
+                              },
+                              listenWhen: (pre, cur) {
+                                return (cur is FavBooksState);
+                              }, buildWhen: (pre, cur) {
                                 return (cur is FavBooksState);
                               },
                               builder: (context, state) {
@@ -214,8 +221,7 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     bookItem: state.data,
                                     onLike: (int id) {
                                       _bloc.add(LikeUnLikeBook(id: id));
-                                      _bloc.add(GetFavBooks());
-                                    },
+                                    }, onBack: () { _bloc.add(GetFavBooks()); },
                                   );
                                 } else {
                                   return 0.hGap;

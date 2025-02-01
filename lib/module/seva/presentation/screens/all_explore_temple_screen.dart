@@ -98,77 +98,76 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-                                Positioned(
-                                  right: 10,
-                                  top: 10,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      context.read<SevaBloc>().add(
-                                            AddTempleToFavEvent(
-                                              temple?.templeId.toString() ?? "",
-                                            ),
-                                          );
-
-                                      setState(() {
-                                        likedList[index] = !likedList[index];
-                                      });
-
-                                      String bottomSheetText = likedList[index]
-                                          ? appLocalization.addedToFavorites
-                                          : appLocalization
-                                              .removedFromFavorites;
-
-                                      String bottomSheetIcon = likedList[index]
-                                          ? SvgIcons.checkicon
-                                          : SvgIcons.cross_icon;
-
-                                      showModalBottomSheet(
-                                        context: context,
-                                        isDismissible: false,
-                                        shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(20),
-                                          ),
-                                        ),
-                                        builder: (context) {
-                                          Future.delayed(Duration(seconds: 2),
-                                              () {
-                                            Navigator.of(context).pop();
-                                          });
-
-                                          return Container(
-                                            height: 110.h,
-                                            alignment: Alignment.center,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                CustomSvgIcons(
-                                                  icon: bottomSheetIcon,
-                                                  height: 25.h,
-                                                  width: 25.w,
-                                                ),
-                                                10.wGap,
-                                                Text(
-                                                  bottomSheetText,
-                                                  style: Theme.of(context)
-                                                      .extension<
-                                                          TextStyleThemeExtension>()
-                                                      ?.bold18!,
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: CustomSvgIcons(
-                                      icon: likedList[index]
-                                          ? SvgIcons.favFilledIcon
-                                          : SvgIcons.favIcon,
-                                    ),
-                                  ),
-                                ),
+                                // Positioned(
+                                //   right: 10,
+                                //   top: 10,
+                                //   child: GestureDetector(
+                                //     onTap: () {
+                                //       context.read<SevaBloc>().add(
+                                //             AddTempleToFavEvent(
+                                //               temple?.templeId.toString() ?? "",
+                                //             ),
+                                //           );
+                                //
+                                //       setState(() {
+                                //         likedList[index] = !likedList[index];
+                                //       });
+                                //
+                                //       String bottomSheetText = likedList[index]
+                                //           ? "Added to Favorites"
+                                //           : "Removed from Favorites";
+                                //
+                                //       String bottomSheetIcon = likedList[index]
+                                //           ? SvgIcons.checkicon
+                                //           : SvgIcons.cross_icon;
+                                //
+                                //       showModalBottomSheet(
+                                //         context: context,
+                                //         isDismissible: false,
+                                //         shape: const RoundedRectangleBorder(
+                                //           borderRadius: BorderRadius.vertical(
+                                //             top: Radius.circular(20),
+                                //           ),
+                                //         ),
+                                //         builder: (context) {
+                                //           Future.delayed(Duration(seconds: 2),
+                                //               () {
+                                //             Navigator.of(context).pop();
+                                //           });
+                                //
+                                //           return Container(
+                                //             height: 110.h,
+                                //             alignment: Alignment.center,
+                                //             child: Row(
+                                //               mainAxisAlignment:
+                                //                   MainAxisAlignment.center,
+                                //               children: [
+                                //                 CustomSvgIcons(
+                                //                   icon: bottomSheetIcon,
+                                //                   height: 25.h,
+                                //                   width: 25.w,
+                                //                 ),
+                                //                 10.wGap,
+                                //                 Text(
+                                //                   bottomSheetText,
+                                //                   style: Theme.of(context)
+                                //                       .extension<
+                                //                           TextStyleThemeExtension>()
+                                //                       ?.bold18!,
+                                //                 ),
+                                //               ],
+                                //             ),
+                                //           );
+                                //         },
+                                //       );
+                                //     },
+                                //     child: CustomSvgIcons(
+                                //       icon: likedList[index]
+                                //           ? SvgIcons.favFilledIcon
+                                //           : SvgIcons.favIcon,
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                             const SizedBox(height: 10),

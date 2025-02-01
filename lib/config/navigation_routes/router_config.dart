@@ -653,8 +653,8 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.bookShowMore,
-      builder: (context, state) => BookSeeMoreScreen(
-        data: state.extra as List<FavouriteBook>,
+      builder: (context, state) => const BookSeeMoreScreen(
+
       ),
     ),
     GoRoute(

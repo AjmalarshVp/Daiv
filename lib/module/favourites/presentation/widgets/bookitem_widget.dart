@@ -11,11 +11,12 @@ import '../../data/book_model.dart';
 class BookItemWidget extends StatelessWidget {
   final List<FavouriteBook> bookItem;
   final Function(int id) onLike;
+  final VoidCallback onBack;
 
   const BookItemWidget({
     super.key,
     required this.bookItem,
-    required this.onLike,
+    required this.onLike, required this.onBack,
   });
 
   @override
@@ -40,8 +41,7 @@ class BookItemWidget extends StatelessWidget {
               onTap: () {
                 context.push(
                   Routes.bookShowMore,
-                  extra: bookItem,
-                );
+                ).whenComplete(()=>onBack.call());
               },
               child: Container(
                 padding: const EdgeInsets.all(4.0),

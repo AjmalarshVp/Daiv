@@ -1,146 +1,232 @@
+import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/game/presentation/screens/meditation/domain/meditation_repo_impl.dart';
+import 'package:daiv/module/game/presentation/screens/meditation/model/meditation_level_model.dart';
 import 'package:daiv/module/game/presentation/screens/meditation/presentation/argument/meditation_argument.dart';
 import 'package:daiv/module/game/presentation/screens/meditation/presentation/bloc/meditation_bloc.dart';
-import 'package:daiv/module/game/presentation/widgets/level_widget.dart';
+import 'package:daiv/module/game/presentation/widgets/game_dialog_box.dart';
+import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
-import 'package:daiv/utils/constants/enums.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:daiv/utils/extensions/string_extensions.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:showcaseview/showcaseview.dart';
 
-class MeditationLevelScreen extends StatefulWidget {
-  const MeditationLevelScreen({super.key});
+class ShowCaseMeditationScreen extends StatelessWidget {
+  const ShowCaseMeditationScreen({super.key, required this.argument});
+
+  final MeditationArgument argument;
 
   @override
-  State<MeditationLevelScreen> createState() => _MeditationLevelScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ShowCaseWidget(
+        enableShowcase: argument.isCaseShown,
+        builder: (context) => MeditationScreen(
+          meditation: argument.modelData,
+          nextLevel: argument.nextId,
+        ),
+      ),
+    );
+  }
 }
 
-class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
-  late MeditationBloc _bloc;
+class MeditationScreen extends StatefulWidget {
+  const MeditationScreen(
+      {super.key, required this.meditation, required this.nextLevel});
+
+  final Meditation meditation;
+  final int? nextLevel;
+
+  @override
+  State<MeditationScreen> createState() => _MeditationScreenState();
+}
+
+GlobalKey imageKey = GlobalKey();
+
+class _MeditationScreenState extends State<MeditationScreen>
+    with WidgetsBindingObserver {
+  final AudioPlayerService _player = AudioPlayerService();
+  late MeditationBloc _meditationBloc;
+
+  String formatDuration(Duration d) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+    String minutes = twoDigits(d.inMinutes.remainder(60));
+    String seconds = twoDigits(d.inSeconds.remainder(60));
+    return "$minutes:$seconds";
+  }
 
   @override
   void initState() {
-    _bloc = MeditationBloc(MeditationRepoImpl())..add(GetMeditationLevel());
+    WidgetsBinding.instance.addObserver(this);
+    _meditationBloc = MeditationBloc(MeditationRepoImpl());
+    startMusic();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ShowCaseWidget.of(context).startShowCase([imageKey]));
   }
 
-  int currentLevel = 0;
+  startMusic() async {
+    await _player.playAudio(
+      AudioArguments(
+          songsUrl: [widget.meditation.music],
+          index: 0,
+          onDone: () {
+            GameDialogBox.showWohDialog(context,
+                buttonName: 'Go to levels',
+                desc: 'Congratulations Levelled Up', onTap: () {
+              context.go(Routes.meditationLevelScreen);
+            });
+          }),
+    );
+  }
+
+  stopMusic() async {
+    await _player.stopAudio();
+  }
+
+  @override
+  void dispose() {
+    stopMusic();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden) {
+      stopMusic();
+    } else if (state == AppLifecycleState.resumed) {
+      context.pop();
+    }
+    super.didChangeAppLifecycleState(state);
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: appLocalization.mindfulArcade,
-      ),
+          title: 'Level ${widget.meditation.level}',
+          onBackPressed: () async {
+            await _player.pauseAudio();
+            GameDialogBox.showFailureDialog(context,
+                buttonName: 'Try again!',
+                desc: 'Try again, make it count!', onBackButton: () async {
+              _player.resumeAudio();
+              context.pop();
+            }, onTap: () {
+              context.pop();
+              context.pop();
+            });
+          }),
       body: Container(
-        width: MediaQuery.sizeOf(context).width,
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.signUpCover),
-            fit: BoxFit.fill,
-          ),
+          color: Colors.white,
         ),
         child: SafeArea(
-          child: Column(
-            children: [
-              60.hGap,
-              Text(
-                appLocalization.levels,
-                style:
-                style.semiBold30PrimaryColor!.copyWith(color: Colors.black),
-              ),
-              60.hGap,
-              BlocProvider(
-                create: (context) => _bloc,
-                child: BlocConsumer<MeditationBloc, MeditationState>(
-                  listener: (context, state) {
-                    if (state is ShowLevelState) {
-                      if (state.data.currentLevel != 0) {
-                        currentLevel = state.data.currentLevel;
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Column(
+              children: [
+                150.hGap,
+                Showcase(
+                  key: imageKey,
+                  description: 'Meditate for the entire time and gain rewards',
+                  child: Container(
+                    height: 230.h,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: NetworkImage(
+                          widget.meditation.image,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                20.hGap,
+                Container(
+                  height: 210.h,
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: TextWidget(
+                    textContent: widget.meditation.quote,
+                    tStyle: style.medium14!.copyWith(
+                      color: Colors.black,
+                    ),
+                    overFlow: TextOverflow.ellipsis,
+                  ),
+                ),
+                StreamBuilder(
+                  stream: _player.positionStream,
+                  builder: (context, snap) {
+                    if (snap.connectionState == ConnectionState.active) {
+                      if (snap.requireData == _player.totalDuration) {
+                        _meditationBloc.add(MeditationCompletedEvent(
+                            id: widget.meditation.level));
                       }
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state is ShowLevelState) {
-                      return Expanded(
-                        child: SingleChildScrollView(
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: List.generate(
-                              state.data.meditations.length,
-                                  (index) => LevelWidget(
-                                theme: theme,
-                                style: style,
-                                level: state.data.meditations[index].level
-                                    .toString(),
-                                isLocked: (state.data.currentLevel + 1 >=
-                                    state.data.meditations[index].level)
-                                    ? false
-                                    : true,
-                                images: [],
-                                isDisabled: index < currentLevel,
-                                id: index,
-                                nextId: index,
-                                onTap: () async {
-                                  if ((currentLevel + 1 ==
-                                      state.data.meditations[index].level)) {
-                                    final SecureStorage storage =
-                                    SecureStorage();
-                                    await storage
-                                        .read(
-                                        key: SecureStorageEnum
-                                            .meditationShowCase.name)
-                                        .toBool()
-                                        .then((onValue) {
-                                      if (!onValue) {
-                                        storage.write(
-                                            key: SecureStorageEnum
-                                                .meditationShowCase.name,
-                                            value: 'true');
-                                      }
-                                      if (context.mounted) {
-                                        context
-                                            .push(
-                                          Routes.showCaseMeditationScreen,
-                                          extra: MeditationArgument(
-                                            isCaseShown: !onValue,
-                                            modelData:
-                                            state.data.meditations[index],
-                                            nextId: state.data
-                                                .meditations[index + 1].level,
-                                          ),
-                                        )
-                                            .whenComplete(() {
-                                          _bloc.add(GetMeditationLevel());
-                                        });
-                                      }
-                                    });
-                                  }
-                                },
-                              ),
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          TextWidget(
+                            textContent: formatDuration(snap.requireData),
+                            tStyle: style.medium16!.copyWith(
+                              color: Colors.black,
                             ),
                           ),
-                        ),
+                          2.wGap,
+                          CustomLottieAnimation(
+                            height: 100.h,
+                            width: 240.w,
+                            assets: LottieAnimation.meditationAnimation,
+                          ),
+                          2.wGap,
+                          TextWidget(
+                            textContent: formatDuration(_player.totalDuration ??
+                                const Duration(seconds: 0) - snap.requireData),
+                            tStyle: style.medium16!.copyWith(
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
                       );
                     } else {
-                      return const CircularProgressIndicator();
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          TextWidget(
+                            textContent: '00:00',
+                            tStyle: style.medium16!.copyWith(
+                              color: Colors.black,
+                            ),
+                          ),
+                          2.wGap,
+                          CustomLottieAnimation(
+                            height: 100.h,
+                            width: 240.w,
+                            assets: LottieAnimation.meditationAnimation,
+                          ),
+                          2.wGap,
+                          TextWidget(
+                            textContent: '00:00',
+                            tStyle: style.medium16!.copyWith(
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
+                      );
                     }
                   },
-                ),
-              ),
-            ],
+                )
+              ],
+            ),
           ),
         ),
       ),

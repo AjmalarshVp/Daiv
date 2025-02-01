@@ -95,9 +95,6 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 // Update the favData list with new FavData at the current index
                 favData[idx] = FavData(isLiked: isLiked, reelsCount: likeCount);
               }
-
-              print(
-                  "Updated Fav Data: ${favData[0].isLiked},${favData[0].reelsCount}");
             }
           },
           builder: (context, state) {

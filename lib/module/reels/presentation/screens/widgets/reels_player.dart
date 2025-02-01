@@ -472,7 +472,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                       SizedBox(
                                         width: 90.w,
                                         child: Text(
-                                          "Ganesha Mantra",
+                                          "User Audio",
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: style.regularWhite14?.copyWith(
@@ -488,8 +488,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                               BlocListener<ReelBloc, ReelState>(
                                 listener: (context, state) {
                                   if (state is FollowState) {
-                                    print('object------${state.res}--------1');
-
                                     isFollow.value = state.res;
                                     if (state.res) {
                                       if (state.isPopUp) {
