@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'border_gradient_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TempleExploreSevaWidget extends StatefulWidget {
   const TempleExploreSevaWidget({super.key});
@@ -34,6 +35,8 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final size = MediaQuery.of(context).size;
     return Container(
       padding: const EdgeInsets.only(right: 10, left: 10, bottom: 10),
@@ -91,7 +94,7 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
                     ),
                     const Spacer(),
                     BorderGradientButton(
-                      txt: isDateFieldVisible ? 'Remove' : "Add",
+                      txt: isDateFieldVisible ? appLocalization.remove :appLocalization.add,
                       onTap: () {
                         setState(() {
                           isDateFieldVisible = !isDateFieldVisible;
@@ -103,12 +106,13 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
                 const SizedBox(height: 16),
                 if (isDateFieldVisible)
                   Padding(
-                    padding: const EdgeInsets.only(top: 16),
+                    padding:  EdgeInsets.only(top: 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Select Seva Date',
+                         Text(
+                          // 'Select Seva Date',
+                          appLocalization.selectSevaDate,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -152,6 +156,8 @@ class _TempleExploreSevaWidgetState extends State<TempleExploreSevaWidget> {
   }
 
   void _showCalendarBottomSheet(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

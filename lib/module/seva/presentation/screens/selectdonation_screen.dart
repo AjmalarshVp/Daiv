@@ -12,6 +12,7 @@ import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DonationListScreen extends StatefulWidget {
   const DonationListScreen({super.key});
@@ -53,6 +54,8 @@ class DonationListScreenState extends State<DonationListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _bloc,
       child: BlocConsumer<SevaBloc, SevaState>(
@@ -65,7 +68,7 @@ class DonationListScreenState extends State<DonationListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: 'Select Donation',
+              title: appLocalization.selectDonation
             ),
             body: SafeArea(
               child: Column(
@@ -105,7 +108,7 @@ class DonationListScreenState extends State<DonationListScreen> {
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
-                      label: 'Apply',
+                      label: appLocalization.apply,
                       isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(

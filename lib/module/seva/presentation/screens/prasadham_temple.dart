@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../utils/common_widgets/custom_border_widget.dart';
 
@@ -39,6 +40,8 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
@@ -99,7 +102,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               ),
                               const SizedBox(width: 10),
                               CustomButton(
-                                label: 'Join',
+                                label: appLocalization.join,
                                 textColor: Colors.black,
                                 bgColor: Colors.white,
                                 onPressed: () {},
@@ -132,10 +135,10 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                             onTap: () {
                               // context.push(Routes.sevaSeeMoreScreen);
                             },
-                            child: const Align(
+                            child:  Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                'Show More',
+                               appLocalization.showMore,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF8C5E26),
@@ -184,13 +187,15 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                             ],
                           ),
                           15.hGap,
-                          Text('Check Delivery', style: style.regular18),
+                          Text(
+                             appLocalization.checkDelivery,
+                              style: style.regular18),
                           8.hGap,
                           Row(
                             children: [
                               Expanded(
                                 child: CustomTextFormField(
-                                  hintText: 'Enter Pincode',
+                                  hintText: appLocalization.enterPincode,
                                   height: 50,
                                   textEditingController:
                                       TextEditingController(),
@@ -198,7 +203,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               ),
                               10.wGap,
                               CustomButton(
-                                label: 'Check',
+                                label: appLocalization.check,
                                 textColor: Colors.black,
                                 bgColor: Colors.white,
                                 onPressed: () {},
@@ -211,7 +216,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                               CustomSvgIcons(icon: SvgIcons.box),
                               10.wGap,
                               Text(
-                                'Expected delivery in 7-8 days',
+                               appLocalization.expectedDeliveryIn7to8Days,
                                 style: style.regular14lightGrey?.copyWith(
                                   color: const Color(0xFF67687C),
                                 ),
@@ -236,7 +241,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Prasadham',
+                                          appLocalization.prasadham,
                                           style: style.regular14lightGrey
                                               ?.copyWith(
                                             fontWeight: FontWeight.bold,
@@ -261,7 +266,8 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                         10.hGap,
                                         Text.rich(
                                           TextSpan(
-                                            text: 'Description:',
+                                            text:
+                                          appLocalization.description,
                                             style: style.bold12,
                                             children: [
                                               TextSpan(
@@ -405,7 +411,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: CommonElevatedButton(
-                          label: 'Proceed',
+                          label: appLocalization.proceed,
                           onPressed: () {
                             context.push(
                               Routes.newDetailsScreen,
