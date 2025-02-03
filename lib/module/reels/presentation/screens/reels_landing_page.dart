@@ -100,7 +100,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           builder: (context, state) {
             if (!isLoading && response != null) {
               return PageView.builder(
-                  itemCount: 5,
+                  itemCount: response?.content.length??0,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (ctx, idx) {
                     return ReelsPlayer(
