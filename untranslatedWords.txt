@@ -1,6 +1,10 @@
 {
   "hi": [
-    "loremIpsumDolor"
+    "loremIpsumDolor",
+    "myCoins",
+    "daivMandir",
+    "shloka",
+    "beejMantra"
   ],
 
   "kn": [
@@ -25,6 +29,10 @@
     "addToPlaylist",
     "removeFromPlaylist",
     "removeFromFav",
-    "addToFav"
+    "addToFav",
+    "myCoins",
+    "daivMandir",
+    "shloka",
+    "beejMantra"
   ]
 }
