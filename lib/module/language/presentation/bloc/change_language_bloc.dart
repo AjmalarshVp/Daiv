@@ -32,7 +32,6 @@ class ChangeLanguageBloc
     await SecureStorage().write(
         key: SecureStorageEnum.selectedLocale.name, value: event.languageCode);
     String locale = _removeLocaleModifier(event.languageCode);
-    print('locale $locale');
     return emit(NewLanguageSelectedState(Locale(locale)));
   }
 

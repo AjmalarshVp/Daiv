@@ -27,12 +27,11 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   void initState() {
     super.initState();
     if (context.mounted) {
-      context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
+      // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
     }
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
-    print('tap');
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
@@ -47,8 +46,8 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
 
   static final List<String> languageList1 = [
     'English',
-    'ಕನ್ನಡ',
     'हिन्दी',
+    'ಕನ್ನಡ',
   ];
 
   String currSelectedLang = '';
@@ -96,6 +95,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
                           itemBuilder: (context, index) {
                             final item = languageList1[index];
                             return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 _handleTap(index, context, item);
                                 // context.push(Routes.boardingScreen);

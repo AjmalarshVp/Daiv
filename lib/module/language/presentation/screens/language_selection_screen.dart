@@ -48,16 +48,16 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
 
   static final List<String> languageList1 = [
     'English',
-    'ಕನ್ನಡ',
     'हिन्दी',
+    'ಕನ್ನಡ',
   ];
 
   String currSelectedLang = '';
 
   var getLocale = <String, String>{
     'english': 'en_US',
-    'ಕನ್ನಡ': 'kn_IN',
     'हिन्दी': 'hi_IN',
+    'ಕನ್ನಡ': 'kn_IN',
   };
 
   @override
@@ -87,48 +87,52 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                           itemBuilder: (context, index) {
                             final item = languageList1[index];
                             return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 _handleTap(index, context, item);
                                 // context.push(Routes.boardingScreen);
                               },
-                              child: Row(
-                                children: [
-                                  Container(
-                                    height: 16.h,
-                                    width: 16.w,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: value == item
-                                            ? themeData
-                                                .extension<CustomColors>()!
-                                                .orangeColors
-                                                .primary!
-                                            : const Color(0xff1D1D27),
-                                      ),
-                                    ),
-                                    child: value == item
-                                        ? Container(
-                                            margin: const EdgeInsets.all(2),
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: themeData
+                              child: SizedBox(
+                                width: double.maxFinite,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      height: 16.h,
+                                      width: 16.w,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: value == item
+                                              ? themeData
                                                   .extension<CustomColors>()!
                                                   .orangeColors
-                                                  .primary!,
-                                            ),
-                                          )
-                                        : null,
-                                  ),
-                                  8.wGap,
-                                  TextWidget(
-                                    textContent: item,
-                                    tStyle: themeData
-                                        .extension<TextStyleThemeExtension>()!
-                                        .semiBold14!
-                                        .copyWith(color: Colors.black),
-                                  ),
-                                ],
+                                                  .primary!
+                                              : const Color(0xff1D1D27),
+                                        ),
+                                      ),
+                                      child: value == item
+                                          ? Container(
+                                              margin: const EdgeInsets.all(2),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: themeData
+                                                    .extension<CustomColors>()!
+                                                    .orangeColors
+                                                    .primary!,
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                    8.wGap,
+                                    TextWidget(
+                                      textContent: item,
+                                      tStyle: themeData
+                                          .extension<TextStyleThemeExtension>()!
+                                          .semiBold14!
+                                          .copyWith(color: Colors.black),
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },
