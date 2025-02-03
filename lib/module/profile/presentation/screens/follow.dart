@@ -142,7 +142,9 @@ class _FollowReportState extends State<FollowReport> {
             key: widget.key,
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: selectedType,
+              title: selectedType == 'Followers'
+                  ? appLocalization.myFollowers
+                  : appLocalization.myFollowing,
               favIcon: false,
               notificationIcon: false,
               cartIcon: false,
@@ -189,8 +191,7 @@ class _FollowReportState extends State<FollowReport> {
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             errorBorder: InputBorder.none,
-                            hintText:
-                            appLocalization.search,
+                            hintText: appLocalization.search,
                             hintStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .regular18!

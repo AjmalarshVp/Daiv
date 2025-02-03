@@ -93,7 +93,7 @@ class FollowersContainer extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.followReport, extra: 'Followers').then(
+                  context.push(Routes.followReport, extra: appLocalization.myFollowers).then(
                         (onValue) => onBackUpdate.call(),
                       );
                 },
@@ -124,7 +124,7 @@ class FollowersContainer extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.followReport, extra: 'Following').then(
+                  context.push(Routes.followReport, extra:appLocalization.myFollowing ).then(
                         (onValue) => onBackUpdate.call(),
                       );
                 },
