@@ -137,7 +137,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-
     final appLocalization = AppLocalizations.of(context)!;
 
     final TextFieldValidators textFieldValidators =
@@ -157,7 +156,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
           }
           if (state is VerificationMailSent) {
             if (state.error) {
-              CustomSnackBar(context: context, message:  appLocalization.emailSent)
+              CustomSnackBar(
+                      context: context, message: appLocalization.emailSent)
                   .showSuccess();
             }
           }
@@ -181,10 +181,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content:
-
-
-              Text(   appLocalization.otpVerified)),
+              SnackBar(content: Text(appLocalization.otpVerified)),
             );
           }
         }, builder: (context, state) {
@@ -197,7 +194,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             resizeToAvoidBottomInset: true,
             extendBody: false,
             appBar: CustomAppBar(
-              title:   appLocalization.profile ,
+              title: appLocalization.profile,
               titleStyle: style.bold18!,
               favIcon: false,
               notificationIcon: false,
@@ -256,7 +253,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             24.hGap,
                             CustomTextFormField(
                               textEditingController: _nameController,
-                              labelText:  appLocalization.name,
+                              labelText: appLocalization.name,
                               labelStyle: style.bold14!,
                               focusNode: nameFocus,
                               inputFormatters: [
@@ -270,7 +267,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             20.hGap,
                             CustomTextFormField(
                               textEditingController: _bioController,
-                              labelText:  appLocalization.bio,
+                              labelText: appLocalization.bio,
                               labelStyle: style.bold14!,
                               focusNode: bioFocus,
                               style: style.bold14!,
@@ -279,7 +276,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             Align(
                               alignment: Alignment.centerLeft,
                               child: TextWidget(
-                                textContent:  appLocalization.phoneNumber ,
+                                textContent: appLocalization.phoneNumber,
                                 tStyle: style.bold14!,
                               ),
                             ),
@@ -376,7 +373,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             focusedBorder: InputBorder.none,
                                             enabledBorder: InputBorder.none,
                                             errorBorder: InputBorder.none,
-                                            hintText:  appLocalization.phoneNumber,
+                                            hintText:
+                                                appLocalization.phoneNumber,
                                           ),
                                           cursorColor: Colors.black,
                                           style: style.bold14!,
@@ -462,7 +460,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             child: isChange
                                                 ? SizedBox()
                                                 : TextWidget(
-                                                    textContent:  appLocalization.sendOtp  ,
+                                                    textContent:
+                                                        appLocalization.sendOtp,
                                                     tStyle: themeData
                                                         .extension<
                                                             TextStyleThemeExtension>()!
@@ -573,7 +572,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     _phoneController.clear();
                                   },
                                   child: TextWidget(
-                                    textContent: appLocalization.changeNumber ,
+                                    textContent: appLocalization.changeNumber,
                                     tStyle: themeData
                                         .extension<TextStyleThemeExtension>()!
                                         .semiBold12!
@@ -636,7 +635,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             focusedBorder: InputBorder.none,
                                             enabledBorder: InputBorder.none,
                                             errorBorder: InputBorder.none,
-                                            hintText:  appLocalization.emailId ,
+                                            hintText: appLocalization.emailId,
                                           ),
                                           cursorColor: Colors.black,
                                           style: const TextStyle(
@@ -668,7 +667,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                       const EdgeInsets.only(
                                                           right: 8.0),
                                                   child: TextWidget(
-                                                    textContent:  appLocalization.verify,
+                                                    textContent:
+                                                        appLocalization.verify,
                                                     tStyle: themeData
                                                         .extension<
                                                             TextStyleThemeExtension>()!
@@ -731,8 +731,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           if (message.contains("successfully")) {
                             showCustomBottomSheet(
                               context: context,
-                              message:  appLocalization.updated,
-                              description:   appLocalization.profileUpdatedSuccessfully,
+                              message: appLocalization.updated,
+                              description:
+                                  appLocalization.profileUpdatedSuccessfully,
                               icon: Icons.check_circle_outline,
                               iconColor: Colors.green,
                             );
@@ -740,8 +741,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             showCustomBottomSheet(
                               context: context,
                               // message: 'Error',
-                              message:  appLocalization.error,
-                              description:   appLocalization.failedToUpdateProfile,
+                              message: appLocalization.error,
+                              description:
+                                  appLocalization.failedToUpdateProfile,
                               // description: 'Failed to update profile.',
                               icon: Icons.error_outline,
                               iconColor: Colors.red,
@@ -756,7 +758,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         }
                       }
                     },
-                    label: 'Update',
+                    label: appLocalization.update,
                     isDisable: (_nameController.text.isEmpty ||
                         _emailController.text.isEmpty ||
                         _phoneController.text.isEmpty),

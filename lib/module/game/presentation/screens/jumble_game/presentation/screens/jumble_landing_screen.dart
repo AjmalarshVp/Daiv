@@ -48,7 +48,7 @@ class JumbleLandingScreen extends StatelessWidget {
                 ),
                 16.hGap,
                 TextWidget(
-                  textContent: '"Rearrange the verse, earn divine rewards!"',
+                  textContent: '"${appLocalization.reArrangeTheVerse}"',
                   tStyle: style.semiBold16!.copyWith(
                     color: Colors.black,
                   ),

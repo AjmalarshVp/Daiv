@@ -3,9 +3,11 @@ import 'package:daiv/utils/constants/enums.dart';
 
 class LanguageUseCase {
   Future<String> checkIfThereAnyLocale() async {
-    return await SecureStorage()
-            .read(key: SecureStorageEnum.selectedLocale.name) ??
+    final data = await SecureStorage().read(
+          key: SecureStorageEnum.selectedLocale.name,
+        ) ??
         'en_US';
+    return data;
   }
 
   static String getLanguage(String locale) {
@@ -15,10 +17,10 @@ class LanguageUseCase {
         return 'English';
       case 'hi':
       case 'hi_IN':
-        return 'Hindi';
+        return 'हिन्दी';
       case 'kn':
       case 'kn_IN':
-        return 'Kannada';
+        return 'ಕನ್ನಡ';
       default:
         return 'English';
     }

@@ -16,7 +16,6 @@
     "textCopiedToClipboard",
     "songAddedSuccessfully",
     "songAlreadyexist",
-    "check",
     "youEarnedMudras",
     "sevaOrderSuccess",
     "mudrasOn",
@@ -654,6 +653,15 @@
     "tryAgainMakeItCount",
     "meditateForTheEntireTimeAndGainRewards",
     "unlockSacredInsights",
-    "yourFutureIsHiddenInTheNumber"
+    "yourFutureIsHiddenInTheNumber",
+    "signup",
+    "login",
+    "enterYourPhoneNumber",
+    "generateOTP",
+    "byContinuingYouAgreeToOur",
+    "update",
+    "historyOfTemple",
+    "media",
+    "tuneInFocus"
   ]
 }

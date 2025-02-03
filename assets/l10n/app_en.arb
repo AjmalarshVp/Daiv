@@ -633,5 +633,14 @@
     "tryAgainMakeItCount": "Try again make it count!",
     "meditateForTheEntireTimeAndGainRewards": "Meditate for the entire time and gain rewards",
     "unlockSacredInsights": "Unlock Sacred Insight",
-    "yourFutureIsHiddenInTheNumber": "Your Future is Hidden in the Number!"
+    "yourFutureIsHiddenInTheNumber": "Your Future is Hidden in the Number!",
+    "signup": "Signup",
+    "login": "Login",
+    "enterYourPhoneNumber": "Enter your Phone Number",
+    "generateOTP": "Generate OTP",
+    "byContinuingYouAgreeToOur": "By continuing you agree to our",
+    "update": "Update",
+    "historyOfTemple": "History of the temple",
+    "media": "Media",
+    "tuneInFocus": "सुनें, ध्यान केंद्रित करें, और ध्वनि को आपको शांति की ओर ले जाने दें!"
 }

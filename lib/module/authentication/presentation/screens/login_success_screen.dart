@@ -11,6 +11,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginSuccessScreen extends StatelessWidget {
   const LoginSuccessScreen({super.key, required this.args});
@@ -19,6 +20,7 @@ class LoginSuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(title: ''),
       body: BlocProvider(
@@ -53,7 +55,7 @@ class LoginSuccessScreen extends StatelessWidget {
               children: [
                 100.hGap,
                 TextWidget(
-                  textContent: 'Congratulations Verification Successful!',
+                  textContent: appLocalizations.congratulationsVerifiySucces,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!

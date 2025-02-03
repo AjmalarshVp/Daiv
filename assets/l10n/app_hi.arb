@@ -642,5 +642,15 @@
     "tryAgainMakeItCount": "पुनः प्रयास करें, इसे गिनें!",
     "meditateForTheEntireTimeAndGainRewards": "पूरा समय ध्यान करो और पुरस्कार प्राप्त करो",
     "unlockSacredInsights": "पवित्र ज्ञान को अनलॉक करें",
-    "yourFutureIsHiddenInTheNumber": "आपका भविष्य संख्या में छुपा है!"
+    "yourFutureIsHiddenInTheNumber": "आपका भविष्य संख्या में छुपा है!",
+    "signup": "साइन अप",
+    "login": "लॉगिन",
+    "enterYourPhoneNumber": "अपना फ़ोन नंबर दर्ज करें",
+    "generateOTP": "ओटीपी उत्पन्न करें",
+    "byContinuingYouAgreeToOur": "जारी रखने पर, आप हमारी सहमति देते हैं",
+    "update": "अपडेट",
+    "historyOfTemple": "मंदिर का इतिहास",
+    "media": "मीडिया",
+    "tuneInFocus": "सुनें, ध्यान केंद्रित करें, और ध्वनि को आपको शांति की ओर ले जाने दें!",
+    "check": "जांच"
 }
