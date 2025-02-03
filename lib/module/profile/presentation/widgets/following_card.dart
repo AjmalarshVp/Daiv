@@ -73,7 +73,7 @@ class FollowingCards extends StatelessWidget {
                     ],
                     child: Text(isFollowWidget
                         ? status
-                            ?  appLocalization.follow
+                            ?  appLocalization.unFollow
                             :appLocalization.follow
                         : appLocalization.unFollow),
                   ),
