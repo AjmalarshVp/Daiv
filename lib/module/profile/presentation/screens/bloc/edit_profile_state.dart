@@ -54,6 +54,8 @@ class UserProfileLoadedState extends ProfileState {
   final UserProfileModel userProfile;
 
   UserProfileLoadedState({required this.userProfile});
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class UserProfileErrorState extends ProfileState {
