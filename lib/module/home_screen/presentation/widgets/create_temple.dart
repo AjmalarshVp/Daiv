@@ -44,9 +44,15 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-            AssetsPath.templeFrame,
-            fit: BoxFit.fill,
+          ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(20), // Adjust the radius as needed
+              topRight: Radius.circular(20),
+            ),
+            child: Image.asset(
+              AssetsPath.templeFrame,
+              fit: BoxFit.fill,
+            ),
           ),
           BlocProvider(
             create: (context) => _bloc,
