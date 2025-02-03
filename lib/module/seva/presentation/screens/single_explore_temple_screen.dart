@@ -190,8 +190,10 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: '+91 8951264763'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                 SnackBar(
-                                    content: Text(appLocalization.textCopiedToClipboard,)),
+                                SnackBar(
+                                    content: Text(
+                                  appLocalization.textCopiedToClipboard,
+                                )),
                               );
                               Navigator.pop(context);
                             },
@@ -254,9 +256,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
               }
             },
             builder: (context, state) {
-
               final appLocalization = AppLocalizations.of(context)!;
-
               return SingleChildScrollView(
                 child: Column(
                   children: [
@@ -297,7 +297,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                       );
                                     }
                                     return CustomButton(
-                                      label: isJoined ? appLocalization.leave : appLocalization.join ,
+                                      label: isJoined
+                                          ? appLocalization.leave
+                                          : appLocalization.join,
                                       textColor: Colors.black,
                                       bgColor: Colors.white,
                                       onPressed: () {
@@ -311,12 +313,14 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                           isJoined = !isJoined;
                                           if (isJoined) {
                                             CustomSnackBar(
-                                              message: appLocalization.channelJoined ,
+                                              message:
+                                                  appLocalization.channelJoined,
                                               context: context,
                                             ).showSuccess();
                                           } else {
                                             CustomSnackBar(
-                                              message: appLocalization.channelLeft,
+                                              message:
+                                                  appLocalization.channelLeft,
                                               context: context,
                                             ).showSuccess();
                                           }
@@ -423,6 +427,57 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       ),
                     ),
                     if (templeData != null)
+                      if (templeData!.sevas.isNotEmpty)
+                        SevaWidget(
+                          onSevaAdd1: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onSevaAdd2: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onSevaAdd3: (v, name) {
+                            AllData.sevas.add(
+                              Seva(
+                                itemType: '',
+                                itemId: 0,
+                                thumbnailUrl: '',
+                                price: v,
+                                description: '',
+                                itemName: name,
+                              ),
+                            );
+                            calculateTotalAmount();
+                          },
+                        ),
+                    if (templeData != null)
                       if (templeData!.donations.isNotEmpty)
                         DonationWidget(
                           onDonationAdd1: (v, title) {
@@ -510,57 +565,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             }
                           },
                         ),
-                    if (templeData != null)
-                      if (templeData!.sevas.isNotEmpty)
-                        SevaWidget(
-                          onSevaAdd1: (v, name) {
-                            for (var i in AllData.sevas) {
-                              if (i.itemName != name) {
-                                AllData.sevas.add(
-                                  Seva(
-                                    itemType: '',
-                                    itemId: 0,
-                                    thumbnailUrl: '',
-                                    price: v,
-                                    description: '',
-                                    itemName: name,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                          onSevaAdd2: (v, name) {
-                            for (var i in AllData.sevas) {
-                              if (i.itemName != name) {
-                                AllData.sevas.add(
-                                  Seva(
-                                    itemType: '',
-                                    itemId: 0,
-                                    thumbnailUrl: '',
-                                    price: v,
-                                    description: '',
-                                    itemName: name,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                          onSevaAdd3: (v, name) {
-                            AllData.sevas.add(
-                              Seva(
-                                itemType: '',
-                                itemId: 0,
-                                thumbnailUrl: '',
-                                price: v,
-                                description: '',
-                                itemName: name,
-                              ),
-                            );
-                            calculateTotalAmount();
-                          },
-                        ),
                   ],
                 ),
               );
@@ -585,9 +589,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: CommonElevatedButton(
-
                       label: AppLocalizations.of(context)!.contactUs,
-
                       isDisable: false,
                       bgColor: null,
                       onPressed: () {
@@ -683,7 +685,7 @@ class DonationWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title:  Text(
+          title: Text(
             appLocalizations.donation,
             style: TextStyle(
               fontSize: 16,
@@ -753,7 +755,6 @@ class _DonationItemState extends State<DonationItem> {
 
   @override
   Widget build(BuildContext context) {
-
     final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
@@ -810,12 +811,10 @@ class _DonationItemState extends State<DonationItem> {
 
           Text(
             appLocalization.minimumAmountDonation(minimumAmount.toString(), ''),
-
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),
           ),
-
 
           // Text(
           //
@@ -875,7 +874,9 @@ class _DonationItemState extends State<DonationItem> {
                             ],
                             borderRadius: 8,
                             padding: EdgeInsets.zero,
-                            child: Text(appLocalization.donate,),
+                            child: Text(
+                              appLocalization.donate,
+                            ),
                           ),
                         ),
                       ),
@@ -913,7 +914,7 @@ class PrasadhamWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title:  Text(
+          title: Text(
             appLocalization.prasadam,
             style: TextStyle(
               fontSize: 16,
@@ -973,7 +974,6 @@ class PrasadhamWidget extends StatelessWidget {
                       const SizedBox(width: 5),
                       Text(
                         appLocalization.expectedDeliveryIn7to8Days,
-
                         style: const TextStyle(color: Colors.grey),
                       ),
                     ],
@@ -1093,7 +1093,9 @@ class _ProductItemState extends State<ProductItem> {
                   ],
                   borderRadius: 12,
                   padding: EdgeInsets.zero,
-                  child: Text( '500 ${appLocalization.grams} ',),
+                  child: Text(
+                    '500 ${appLocalization.grams} ',
+                  ),
                 ),
               ],
             ),

@@ -39,7 +39,6 @@ class _BookreadState extends State<AboutBookScreen> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.book.bookName ?? '',
@@ -120,14 +119,16 @@ class _BookreadState extends State<AboutBookScreen> {
                     }
                   });
                 },
-                label: hasStartedReading ? 'Resume Reading' : 'Start Reading',
+                label: hasStartedReading
+                    ? appLocalizations.resumeReading
+                    : appLocalizations.startReading,
               ),
               20.hGap,
-              const Align(
+               Align(
                 alignment: Alignment.bottomLeft,
                 child: Text(
-                  'About Book',
-                  style: TextStyle(
+                  appLocalizations.aboutBook,
+                  style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 20,
                   ),

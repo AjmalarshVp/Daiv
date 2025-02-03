@@ -13,6 +13,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AuthenticationScreen extends StatefulWidget {
   const AuthenticationScreen({super.key});
@@ -32,7 +33,6 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   void initState() {
     super.initState();
-
     loadingChild = AuthWidget(
       triggerEvent: _triggerNewEvent,
       authBloc: _bloc,
@@ -52,6 +52,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => _bloc,
       child: CustomScaffold(
@@ -127,7 +128,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             triggerEvent: _triggerNewEvent,
                             model: state.data,
                             phoneNumber: state.phoneNumber,
-                            isInvalid: 'InvalidOtp',
+                            isInvalid: appLocalizations.invalidOtp,
                             countryCode: state.countryCode,
                             remainingTime: otpTimeRemaining,
                           );

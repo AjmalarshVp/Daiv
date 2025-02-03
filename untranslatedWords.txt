@@ -1,22 +1,30 @@
 {
   "hi": [
-    "priceHighToLow",
-    "sortBy",
-    "proceedToCart",
-    "similarProducts",
-    "writeAReview",
-    "rateTheProduct",
-    "writeYourReview",
-    "shopNow",
-    "noDescriptionAvailable",
-    "addQuantity",
-    "sacredCards",
-    "unfoldDestinyMessage",
-    "comeAgainToTryLuckAfter",
-    "sacredNumbers"
+    "loremIpsumDolor"
   ],
 
   "kn": [
-    "navagrahaShanti"
+    "navagrahaShanti",
+    "signup",
+    "login",
+    "enterYourPhoneNumber",
+    "generateOTP",
+    "byContinuingYouAgreeToOur",
+    "update",
+    "historyOfTemple",
+    "media",
+    "tuneInFocus",
+    "noAudio",
+    "areYouSureDelete",
+    "delete",
+    "deleteClip",
+    "showAll",
+    "popularArtist",
+    "addToQueue",
+    "addedToQueue",
+    "addToPlaylist",
+    "removeFromPlaylist",
+    "removeFromFav",
+    "addToFav"
   ]
 }

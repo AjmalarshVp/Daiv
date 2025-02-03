@@ -1,11 +1,14 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,9 +29,14 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   @override
   void initState() {
     super.initState();
-    if (context.mounted) {
-      // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
-    }
+    getDefaultSelectedLanguage();
+  }
+
+  void getDefaultSelectedLanguage() async {
+    final locale = await SecureStorage()
+            .read(key: SecureStorageEnum.selectedLocale.name) ??
+        'en_US';
+    selectedLanguage.value = LanguageUseCase.getLanguage(locale);
   }
 
   void _handleTap(int index, BuildContext context, String item) async {

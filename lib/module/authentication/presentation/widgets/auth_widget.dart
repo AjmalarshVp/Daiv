@@ -9,6 +9,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget(
@@ -39,6 +40,7 @@ class _AuthWidgetState extends State<AuthWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     return BlocProvider.value(
       value: widget.authBloc,
@@ -51,18 +53,18 @@ class _AuthWidgetState extends State<AuthWidget> {
         child: Column(
           children: [
             Text(
-              'Signup / Login',
+              '${appLocalizations.signup} / ${appLocalizations.login}',
               style:
                   theme.extension<TextStyleThemeExtension>()!.bold22?.copyWith(
                         color: Colors.black,
                       ),
             ),
             38.hGap,
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
               child: TextWidget(
-                textContent: 'Enter your Phone Number*',
-                tStyle: TextStyle(
+                textContent: "${appLocalizations.enterYourPhoneNumber}*",
+                tStyle: const TextStyle(
                     color: Color(0xff2C2C39),
                     fontSize: 14,
                     fontWeight: FontWeight.w700),
@@ -209,7 +211,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                           );
                         }
                       },
-                      label: 'Generate OTP',
+                      label: appLocalizations.generateOTP,
                       isLoading: value == 3,
                       isDisable: (value == 0 || value == 2) ? true : false,
                     )
@@ -246,7 +248,7 @@ class _AuthWidgetState extends State<AuthWidget> {
             // ),
             // (MediaQuery.of(context).size.height * 0.02).hGap,
             Text(
-              'By continuing you agree to our',
+              appLocalizations.byContinuingYouAgreeToOur,
               style: theme
                   .extension<TextStyleThemeExtension>()!
                   .regular14lightGrey
@@ -260,7 +262,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                 GestureDetector(
                   onTap: () => context.push(Routes.termsAndCondition),
                   child: Text(
-                    'Terms & conditions',
+                    appLocalizations.termsConditions,
                     style: theme
                         .extension<TextStyleThemeExtension>()!
                         .bold14
@@ -284,7 +286,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                 GestureDetector(
                   onTap: () => context.push(Routes.privacyPolicy),
                   child: Text(
-                    'Privacy policy',
+                    appLocalizations.privacyPolicy,
                     style: theme
                         .extension<TextStyleThemeExtension>()!
                         .bold14

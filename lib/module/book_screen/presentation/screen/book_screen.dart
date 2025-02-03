@@ -14,6 +14,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Books extends StatefulWidget {
   const Books({super.key});
@@ -34,13 +35,14 @@ class _BooksState extends State<Books> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => BooksBloc(BookRepositoryImpl())
         ..add(GetAllBooksCategoriesEvent())
         ..add(GetContinueReadBooksEvent()),
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: 'Books',
+          title: appLocalizations.books,
           titleStyle: style.bold18,
           searchIcon: true,
           notificationIcon: true,
@@ -95,7 +97,7 @@ class _BooksState extends State<Books> {
                                 ),
                                 const SizedBox(width: 5),
                                 Text(
-                                  'Continue reading',
+                                  appLocalizations.continueReading,
                                   style: style.bold16,
                                 ),
                               ],
@@ -165,7 +167,7 @@ class _BooksState extends State<Books> {
                               )
                             else
                               Text(
-                                'No books available',
+                                appLocalizations.noBooksAvailable,
                                 style: style.regular14lightGrey,
                               )
                           ],
@@ -247,6 +249,7 @@ class BookBannerHoriWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -298,7 +301,7 @@ class BookBannerHoriWidget extends StatelessWidget {
                     width: 1.2,
                   ))),
                   child: Text(
-                    'Show All',
+                    appLocalizations.showAll,
                     style: style.regular14?.copyWith(
                       color: theme.primaryColor,
                       height: 1.2,
@@ -333,7 +336,7 @@ class BookBannerHoriWidget extends StatelessWidget {
             )
           else
             Text(
-              'No books available',
+              appLocalizations.noBooksAvailable,
               style: style.regular14lightGrey,
             )
         ],

@@ -116,9 +116,9 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 16, vertical: 8),
-                              child: const Text(
-                                "Skip",
-                                style: TextStyle(
+                              child: Text(
+                                localization.skip,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -280,9 +280,10 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 70, vertical: 17),
                           ),
-                          child: const Text(
-                            'Get Started',
-                            style: TextStyle(color: Colors.white, fontSize: 16),
+                          child: Text(
+                            localization.getStarted,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16),
                           ),
                         ),
                       )
@@ -318,17 +319,6 @@ class OnboardingPage extends StatelessWidget {
           height: double.infinity,
         ),
       ],
-    );
-  }
-}
-
-class NextScreen extends StatelessWidget {
-  const NextScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text("Welcome to the next screen!")),
     );
   }
 }

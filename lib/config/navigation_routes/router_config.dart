@@ -325,7 +325,8 @@ final router = GoRouter(
       builder: (context, state) => CategoryVideo(
         argument: state.extra as CategoryVideoArgument,
       ),
-    ),GoRoute(
+    ),
+    GoRoute(
       path: Routes.trendingVideo,
       builder: (context, state) => TrendingVideo(
         argument: state.extra as TrendingVideoArgument,
@@ -597,16 +598,16 @@ final router = GoRouter(
       path: Routes.meditationLandingScreen,
       builder: (context, state) => const MeditationLandingScreen(),
     ),
-    // GoRoute(
-    //   path: Routes.meditationLevelScreen,
-    //   builder: (context, state) => const MeditationLevelScreen(),
-    // ),
-    // GoRoute(
-    //   path: Routes.showCaseMeditationScreen,
-    //   builder: (context, state) => ShowCaseMeditationScreen(
-    //     argument: state.extra as MeditationArgument,
-    //   ),
-    // ),
+    GoRoute(
+      path: Routes.meditationLevelScreen,
+      builder: (context, state) => const MeditationLevelScreen(),
+    ),
+    GoRoute(
+      path: Routes.showCaseMeditationScreen,
+      builder: (context, state) => ShowCaseMeditationScreen(
+        argument: state.extra as MeditationArgument,
+      ),
+    ),
     GoRoute(
         path: Routes.pujaDetailScreen,
         builder: (context, state) => PujaDetailScreen(
@@ -653,9 +654,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.bookShowMore,
-      builder: (context, state) => const BookSeeMoreScreen(
-
-      ),
+      builder: (context, state) => const BookSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.savedItemsScreen,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MeditationContainer extends StatefulWidget {
   const MeditationContainer({super.key});
@@ -10,6 +11,7 @@ class MeditationContainer extends StatefulWidget {
 class _MeditationContainerState extends State<MeditationContainer> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Container(
       width: 300,
       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -18,22 +20,22 @@ class _MeditationContainerState extends State<MeditationContainer> {
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: const Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            "Mindful Arcade",
-            style: TextStyle(
+            appLocalization.mindfulArcade,
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
-            '"Tune in, focus, and let the sound guide you to serenity!"',
+            '"${appLocalization.tuneInFocus}"',
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               color: Colors.black,
             ),

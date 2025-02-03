@@ -103,7 +103,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   GameDialogBox.showFailureDialog(
                     context,
                     buttonName: appLocalization.tryAgain,
-                    desc: 'Time is up!',
+                    desc: appLocalization.timeIsUp,
                     onTap: () {
                       context.pop();
                       context.pop();
@@ -127,15 +127,15 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
               timer?.cancel();
               if (jumbleGameResult!.currentAttemptSuccessful!) {
                 GameDialogBox.showWohDialog(context,
-                    desc: 'Congratulations Levelled Up',
-                    buttonName: 'Go to levels', onTap: () {
+                    desc: appLocalization.congratsLevelledUp,
+                    buttonName: appLocalization.goToLevels, onTap: () {
                   context.pop();
                   context.pop();
                 }, coins: jumbleGameResult!.pointsEarned?.toInt() ?? 0);
               } else {
                 GameDialogBox.showFailureDialog(context,
-                    buttonName: 'Try again!',
-                    desc: 'Try again, make it count!', onTap: () {
+                    buttonName: appLocalization.tryAgain,
+                    desc: appLocalization.tryAgainMakeItCount, onTap: () {
                   context.pop();
                   context.pop();
                 });
@@ -159,7 +159,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             return CustomScaffold(
               backgroundColor: Colors.white,
               appBar: CustomAppBar(
-                title: 'Level ${jumbleWordData?.nextLevel?.toString()}',
+                title:
+                    '${appLocalization.level} ${jumbleWordData?.nextLevel?.toString()}',
                 action: [
                   ValueListenableBuilder(
                     valueListenable: timeVal,
@@ -352,7 +353,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(1.0),
                           child: CommonElevatedButton(
-                            label: 'Check',
+                            label: appLocalization.check,
                             bgColor: Colors.white,
                             textColor:
                                 availableWords.length == selectedWords.length

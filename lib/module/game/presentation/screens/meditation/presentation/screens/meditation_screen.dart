@@ -14,6 +14,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ShowCaseMeditationScreen extends StatelessWidget {
   const ShowCaseMeditationScreen({super.key, required this.argument});
@@ -112,15 +113,16 @@ class _MeditationScreenState extends State<MeditationScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-          title: 'Level ${widget.meditation.level}',
+          title: '${appLocalization.level} ${widget.meditation.level}',
           onBackPressed: () async {
             await _player.pauseAudio();
             GameDialogBox.showFailureDialog(context,
-                buttonName: 'Try again!',
-                desc: 'Try again, make it count!', onBackButton: () async {
+                buttonName: '${appLocalization.tryAgain}!',
+                desc: appLocalization.tryAgainMakeItCount,
+                onBackButton: () async {
               _player.resumeAudio();
               context.pop();
             }, onTap: () {
@@ -140,7 +142,8 @@ class _MeditationScreenState extends State<MeditationScreen>
                 150.hGap,
                 Showcase(
                   key: imageKey,
-                  description: 'Meditate for the entire time and gain rewards',
+                  description:
+                      appLocalization.meditateForTheEntireTimeAndGainRewards,
                   child: Container(
                     height: 230.h,
                     decoration: BoxDecoration(
@@ -158,6 +161,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                   padding: EdgeInsets.symmetric(horizontal: 15.w),
                   child: TextWidget(
                     textContent: widget.meditation.quote,
+                    maxLines: 5,
                     tStyle: style.medium14!.copyWith(
                       color: Colors.black,
                     ),

@@ -92,7 +92,7 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                       10.wGap, // Space between the image and text
                       Flexible(
                         child: Text(
-                          '${widget.community.templeName}',
+                          widget.community.templeName ?? '',
                           style: const TextStyle(
                             color: Colors.black,
                             fontSize: 16,
@@ -192,8 +192,8 @@ class _CommunityDetailsScreenState extends State<CommunityDetailsScreen> {
                   )
                 : isLoading
                     ? const Center(child: CircularProgressIndicator())
-                    : const Center(
-                        child: Text('No posts found'),
+                    : Center(
+                        child: Text(appLocalizations.noPostsFound),
                       ),
           );
         },

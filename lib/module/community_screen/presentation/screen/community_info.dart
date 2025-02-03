@@ -1,4 +1,3 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
@@ -9,8 +8,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../utils/common_widgets/common_border.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
   const CommunityInfoScreen({super.key, required this.community});
@@ -148,6 +146,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (va, av) {
@@ -156,7 +155,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: "Community Info",
+          title: appLocalizations.communityInfo,
           onBackPressed: () {
             context.pop(isJoined);
           },
@@ -184,7 +183,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${widget.community.followerCount} Members',
+                      '${widget.community.followerCount} ${appLocalizations.members}',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -197,8 +196,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Description',
+                    Text(
+                      appLocalizations.description,
                       style:
                           TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
@@ -222,8 +221,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'History of the temple',
+                    Text(
+                      appLocalizations.historyOfTemple,
                       style:
                           TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
@@ -239,8 +238,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               ),
 
               // Media Section
-              const Text(
-                'Media',
+              Text(
+                appLocalizations.media,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
@@ -360,7 +359,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                                   bgColor: Colors.white,
                                   textColor: Colors.black,
                                   shadow: true,
-                                  label: "Leave Channel",
+                                  label: appLocalizations.leaveChannel,
                                   onPressed: () {
                                     _showLeaveBottomSheet(
                                       context,
@@ -382,7 +381,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                         Visibility(
                           visible: !isJoined,
                           child: CommonElevatedButton(
-                            label: 'Join',
+                            label: appLocalizations.join,
                             onPressed: () {
                               context.read<CommunityBloc>().add(
                                   JoinCommunityEvent(

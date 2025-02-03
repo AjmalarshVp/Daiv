@@ -10,7 +10,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 
 class ChapterListScreen extends StatefulWidget {
@@ -36,6 +36,7 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalizations = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.args.bookName,
@@ -46,7 +47,7 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Table of Content', style: style.bold16),
+              Text(appLocalizations.tableOfContent, style: style.bold16),
               20.hGap,
               BlocProvider(
                 create: (context) => BooksBloc(BookRepositoryImpl())
