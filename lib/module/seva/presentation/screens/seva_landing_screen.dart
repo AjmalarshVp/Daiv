@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
@@ -8,6 +10,8 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/module/seva/presentation/screens/dummy_temple/all_dexplore_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -18,6 +22,65 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import 'all_explore_temple_screen.dart';
+import 'dummy_temple/d_screen.dart';
+
+String jsonData = '''
+  { 
+    "data": { 
+      "en": [ 
+        { 
+          "name": "Meenakshi Temple", 
+          "desc": "A famous historic temple in India.", 
+          "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ], 
+          "cultural_description": "The temple has been mentioned in Durga Saptashati.", 
+          "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW", 
+          "mandir_website": "www.vindhyachalmata.com", 
+          "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight" 
+        },
+         { 
+          "name": "Meenakshi Temple", 
+          "desc": "A famous historic temple in India.", 
+          "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ], 
+          "cultural_description": "The temple has been mentioned in Durga Saptashati.", 
+          "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW", 
+          "mandir_website": "www.vindhyachalmata.com", 
+          "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight" 
+        } ,
+         { 
+          "name": "Meenakshi Temple", 
+          "desc": "A famous historic temple in India.", 
+          "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ], 
+          "cultural_description": "The temple has been mentioned in Durga Saptashati.", 
+          "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW", 
+          "mandir_website": "www.vindhyachalmata.com", 
+          "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight" 
+        } ,
+         { 
+          "name": "Meenakshi Temple", 
+          "desc": "A famous historic temple in India.", 
+          "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ], 
+          "cultural_description": "The temple has been mentioned in Durga Saptashati.", 
+          "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW", 
+          "mandir_website": "www.vindhyachalmata.com", 
+          "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight" 
+        }  
+      ],
+      "hi": [
+        { 
+          "name": "मीनाक्षी मंदिर", 
+          "desc": "भारत का एक प्रसिद्ध ऐतिहासिक मंदिर।", 
+          "images": [ "assets/images/arati.jpeg.jpg", "assets/images/arati.jpeg" ], 
+          "cultural_description": "इस मंदिर का उल्लेख दुर्गा सप्तशती में किया गया है।", 
+          "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW", 
+          "mandir_website": "www.vindhyachalmata.com", 
+          "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight" 
+        } 
+      ]
+    }
+  }
+  ''';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key});
@@ -41,6 +104,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
       ..add(GetAllExploreTempleEvent())
       ..add(GetAllDeitiesEvent());
   }
+
+  TempleData templeData = TempleData.fromJson(json.decode(jsonData));
 
   @override
   Widget build(BuildContext context) {
@@ -319,6 +384,41 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           )
                         else
                           const Center(child: CircularProgressIndicator()),
+
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 15,
+                                right: 10,
+                              ),
+                              child: CommonSeeMoreListTile(
+                                txt: appLocalization.exploreTemple,
+                                seeMoreText: appLocalization.showMore,
+                                isSeeMore: true,
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            AllDExploreTempleScreen(
+                                                templeData: templeData,
+                                                language: "en"),
+                                      ));
+                                },
+                              ),
+                            ),
+                            SizedBox(
+                              height: size.height * 0.487,
+                              child: BlocProvider<SevaBloc>.value(
+                                value: _sevaBloc,
+                                child: DTempleExploreWidget(
+                                    templeData: templeData, language: "en"),
+                              ),
+                            )
+                          ],
+                        )
                       ],
                     ),
                   ),
