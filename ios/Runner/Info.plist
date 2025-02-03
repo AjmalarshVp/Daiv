@@ -36,6 +36,8 @@
 	<string>We need location permission to get user's current address.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>We need microphone permission to record clip.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>We need permission so that user can upload clip.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
