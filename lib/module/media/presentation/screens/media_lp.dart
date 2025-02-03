@@ -21,6 +21,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MediaLandingPage extends StatefulWidget {
   const MediaLandingPage({super.key});
@@ -35,7 +36,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     final size = MediaQuery.sizeOf(context);
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
@@ -74,7 +75,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                         SizedBox(
                           width: 125,
                           child: Text(
-                            "Hi, ${state.userProfile.fullName ?? ''}",
+                            "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
@@ -97,7 +98,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       ),
                       10.wGap,
                       Text(
-                        "Hi, ",
+                        "${appLocalization.hi}, ",
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
                             ?.medium16!
@@ -136,7 +137,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.videoLandingPage);
                                 },
-                                buttonName: 'Videos',
+                                buttonName: appLocalization.videos,
                                 buttonIcon: AssetsPath.videosicon,
                               ),
                             ),
@@ -150,7 +151,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                     );
                                   });
                                 },
-                                buttonName: 'Books',
+                                buttonName: appLocalization.books,
                                 buttonIcon: AssetsPath.booksicon,
                               ),
                             ),
@@ -160,7 +161,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.communityLandingPage);
                                 },
-                                buttonName: 'Community',
+                                buttonName: appLocalization.community,
                                 buttonIcon: AssetsPath.communityicon,
                               ),
                             ),
@@ -170,7 +171,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.musicLandingPage);
                                 },
-                                buttonName: 'Music',
+                                buttonName: appLocalization.music,
                                 buttonIcon: AssetsPath.musicicon,
                               ),
                             ),
@@ -199,7 +200,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ),
                                         10.wGap,
                                         Text(
-                                          "Continue reading",
+                                          appLocalization.continueReading,
                                           style: themeData
                                               .extension<
                                                   TextStyleThemeExtension>()
@@ -225,7 +226,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 MainAxisAlignment.spaceAround,
                                             children: [
                                               Text(
-                                                "Let the words of the sages guide you—start reading and awaken your inner self!",
+                                                appLocalization.letTheWordsOfSages,
                                                 textAlign: TextAlign.center,
                                                 style: themeData
                                                     .extension<
@@ -235,7 +236,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                               CommonElevatedButton(
                                                 width: 135,
                                                 height: 35,
-                                                label: 'Explore Books',
+                                                label:appLocalization.exploreBooks,
                                                 onPressed: () {
                                                   context
                                                       .push(Routes.booksScreen)
@@ -330,7 +331,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ),
                                         10.wGap,
                                         Text(
-                                          "Daily mix",
+                                          appLocalization.dailyMix,
                                           style: themeData
                                               .extension<
                                                   TextStyleThemeExtension>()
@@ -359,7 +360,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                           thumbnail:
                                               song.songImage?.filePath ?? '',
                                           songname: song.songName ?? '',
-                                          artist: "Artist: ${song.singerName}",
+                                          artist: appLocalization
+                                              .artist(song.singerName ?? ''),
                                         );
                                       },
                                       separatorBuilder: (ctx, idx) => 10.hGap,

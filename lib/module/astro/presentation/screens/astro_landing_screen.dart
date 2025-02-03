@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
@@ -34,7 +34,6 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _selectedTabIndex = 0;
-  final tabs = ['Horoscope', 'Panchang', 'Calendar'];
 
   RashiModel? currSelectedRashi;
   late String zodiac;
@@ -45,8 +44,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   @override
   void initState() {
     super.initState();
-
-    _tabController = TabController(length: tabs.length, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _bloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
       ..add(FetchAstroPanchangEvent(selectedDate));
   }
@@ -61,11 +59,13 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
+    final tabs = [appLocalization.horoscope, appLocalization.panchang, appLocalization.calendar];
     return BlocProvider<AstroBloc>(
       create: (_) => _bloc,
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: widget.needBack ? 'Astro' : '',
+          title: widget.needBack ? appLocalization.astro : '',
           leadingWidth: widget.needBack ? null : 200.w,
           leadingWidget: widget.needBack
               ? null
@@ -102,7 +102,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                             SizedBox(
                               width: 125,
                               child: Text(
-                                "Hi, ${state.userProfile.fullName ?? ''}",
+                                "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context)
                                     .extension<TextStyleThemeExtension>()
@@ -125,7 +125,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                           ),
                           10.wGap,
                           Text(
-                            "Hi, ",
+                            "${appLocalization.hi}, ",
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
                                 ?.medium16!

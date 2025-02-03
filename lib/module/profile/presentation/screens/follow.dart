@@ -9,6 +9,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
@@ -81,6 +82,8 @@ class _FollowReportState extends State<FollowReport> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
@@ -186,7 +189,8 @@ class _FollowReportState extends State<FollowReport> {
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             errorBorder: InputBorder.none,
-                            hintText: 'Search',
+                            hintText:
+                            appLocalization.search,
                             hintStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .regular18!
@@ -242,7 +246,7 @@ class _FollowReportState extends State<FollowReport> {
                                   },
                                   child: TextWidget(
                                     textContent:
-                                        '${followerList.length} Followers ',
+                                        '${followerList.length}  ${appLocalization.followers} ',
                                     tStyle: style.bold14!.copyWith(
                                       color: selectedType == 'Followers'
                                           ? theme.primaryColor
@@ -292,7 +296,7 @@ class _FollowReportState extends State<FollowReport> {
                                   },
                                   child: TextWidget(
                                     textContent:
-                                        '${followingList.length} Following',
+                                        '${followingList.length} ${appLocalization.following}',
                                     tStyle: style.bold14!.copyWith(
                                       color: selectedType == 'Followers'
                                           ? theme.disabledColor

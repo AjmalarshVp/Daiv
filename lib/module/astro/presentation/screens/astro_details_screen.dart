@@ -14,39 +14,31 @@ import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_bloc.dart';
 import '../bloc/astro_event.dart';
 import '../bloc/astro_state.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AstroDetailsScreen extends StatefulWidget {
   final String zodiac;
-  final String icon; // Add icon parameter
+  final String icon;
 
   const AstroDetailsScreen({
     super.key,
     required this.zodiac,
-    required this.icon, // Ensure it's required or optional as needed
+    required this.icon,
   });
 
   @override
   State<AstroDetailsScreen> createState() => _AstroDetailsScreenState();
 }
 
+
+
 class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   late AstroBloc _astroBloc;
-
-  int currentTabIndex = 1; // Default to "Today"
-
+  int currentTabIndex = 1;
   AstroPrediction? currentPrediction;
-
-  final tabs = ['Yesterday', 'Today', 'Tomorrow'];
-
-  List<AstroDetailsModel> astroDetails = [
-    AstroDetailsModel(name: 'Health', value: 68, image: GifPath.health),
-    AstroDetailsModel(name: 'Money', value: 72, image: GifPath.moneyIcon),
-    AstroDetailsModel(name: 'Love', value: 32, image: GifPath.loveIcon),
-    AstroDetailsModel(name: 'Career', value: 59, image: GifPath.careerIcon),
-  ];
-
+  late List<AstroDetailsModel> astroDetails;
   AstroDetailsModel? currAstroDetail;
   int selectedAstro = 0;
 
@@ -54,16 +46,28 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
-
-    currAstroDetail = astroDetails.first;
-    _astroBloc =
-        AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
-
+    _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
     _tabController.addListener(_onTabChanged);
-
-    _fetchPredictionForTab(1);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+    astroDetails = [
+      AstroDetailsModel(name: appLocalization.health, value: 68, image: GifPath.health),
+      AstroDetailsModel(name: appLocalization.money, value: 72, image: GifPath.moneyIcon),
+      AstroDetailsModel(name: appLocalization.love, value: 32, image: GifPath.loveIcon),
+      AstroDetailsModel(name: appLocalization.career, value: 59, image: GifPath.careerIcon),
+    ];
+
+    currAstroDetail = astroDetails.first;
+
+    // Fetch prediction for today
+    _fetchPredictionForTab(1);
+  }
   void _onTabChanged() {
     if (!_tabController.indexIsChanging) {
       _fetchPredictionForTab(_tabController.index);
@@ -102,12 +106,21 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   @override
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final tabs = [
+      appLocalization.yesterday,
+      appLocalization.today,
+      appLocalization.tomorrow,
+    ];
+
 
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Astro Details',
+        // title: "Astro Details",
+        title: appLocalization.astroDetails,
         searchIcon: true,
         notificationIcon: true,
       ),
@@ -223,7 +236,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
 
                       return Center(
                         child: Text(
-                          'Please wait...',
+                          appLocalization.pleaseWait,
                           style: style.medium14,
                         ),
                       );

@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../home_screen/presentation/widgets/create_temple.dart';
 
@@ -12,6 +13,8 @@ class SevaSeeMoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(title: "Temple Details"),
@@ -77,14 +80,15 @@ class SevaSeeMoreScreen extends StatelessWidget {
               "Isha Foundation, founded in 1992 by Sadhguru Jaggi Vasudev in Coimbatore, India, began as an organization promoting yoga, meditation, and inner well-being. Initially focusing on programs like Inner Engineering, which integrates ancient yogic practices with modern needs, Isha quickly gained popularity.",
               style: TextStyle(fontSize: 16, height: 1.5),
             ),
-            const SizedBox(height: 16),
-            const Padding(
+             SizedBox(height: 16),
+             Padding(
               padding: EdgeInsets.all(8.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Media',
+                    // 'Media',
+                    appLocalization.mesevadia,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   FilterDropdown()

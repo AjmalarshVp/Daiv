@@ -120,6 +120,7 @@ import 'package:daiv/module/seva/presentation/screens/donations_certificate_scre
 import 'package:daiv/module/seva/presentation/screens/explore_temple_diety_state_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
+import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -596,16 +597,16 @@ final router = GoRouter(
       path: Routes.meditationLandingScreen,
       builder: (context, state) => const MeditationLandingScreen(),
     ),
-    GoRoute(
-      path: Routes.meditationLevelScreen,
-      builder: (context, state) => const MeditationLevelScreen(),
-    ),
-    GoRoute(
-      path: Routes.showCaseMeditationScreen,
-      builder: (context, state) => ShowCaseMeditationScreen(
-        argument: state.extra as MeditationArgument,
-      ),
-    ),
+    // GoRoute(
+    //   path: Routes.meditationLevelScreen,
+    //   builder: (context, state) => const MeditationLevelScreen(),
+    // ),
+    // GoRoute(
+    //   path: Routes.showCaseMeditationScreen,
+    //   builder: (context, state) => ShowCaseMeditationScreen(
+    //     argument: state.extra as MeditationArgument,
+    //   ),
+    // ),
     GoRoute(
         path: Routes.pujaDetailScreen,
         builder: (context, state) => PujaDetailScreen(

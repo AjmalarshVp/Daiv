@@ -18,6 +18,7 @@ import '../../../../utils/common_widgets/otp_field/otp_field.dart';
 import '../../../../utils/common_widgets/otp_field/otp_field_style.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class VerifyOtpWidget extends StatefulWidget {
   const VerifyOtpWidget(
@@ -121,6 +122,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
@@ -165,7 +168,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
           return Column(
             children: [
               TextWidget(
-                textContent: 'OTP Verification',
+                textContent: appLocalization.otpVerification,
                 tStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .bold22!
@@ -175,8 +178,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextWidget(
-                  textContent:
-                      'Enter OTP received on ${widget.countryCode} ${widget.phoneNumber}',
+                  textContent: '${appLocalization.enterOtp}${widget.countryCode} ${widget.phoneNumber}',
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular16Gray!
@@ -217,7 +219,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: TextWidget(
-                            textContent: 'Invalid OTP. Please try again.',
+                            textContent:appLocalization.invalidOtpPTA,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .regular14Red!,
@@ -240,7 +242,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                           .regular12Grey!,
                       TextSpan(
                         children: <TextSpan>[
-                          const TextSpan(text: 'Resend OTP in'),
+                          TextSpan(text: appLocalization.resendOtpIn),
                           TextSpan(text: ' $zero$value '),
                           const TextSpan(text: 'Sec'),
                         ],
@@ -253,7 +255,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                         _sendOtp(context);
                       },
                       child: TextWidget(
-                        textContent: 'Resend OTP',
+                        textContent: appLocalization.resendOtp,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .semiBold12!

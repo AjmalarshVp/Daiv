@@ -22,6 +22,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class GameLandingPage extends StatefulWidget {
   const GameLandingPage({super.key});
@@ -149,11 +150,11 @@ class _GameLandingPageState extends State<GameLandingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Fun Zone',
+        title: appLocalization.funZone,
         action: [
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -176,7 +177,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         Padding(
                           padding: const EdgeInsets.only(left: 8.0),
                           child: Text(
-                            "Coins: $mudras",
+                            "${appLocalization.coins}: $mudras",
                             style: const TextStyle(
                               color: Color(0xff020101),
                               fontSize: 14,
@@ -218,20 +219,20 @@ class _GameLandingPageState extends State<GameLandingPage> {
                       onPressed: () {
                         context.push(Routes.memoryGameLandingPage);
                       },
-                      buttonName: 'Memory Match',
+                      buttonName: appLocalization.memoryMatch,
                       buttonIcon: AssetsPath.memoryGameIcon,
                     ),
                     CardButton(
                       onPressed: () {
                         context.push(Routes.jumbleLandingScreen);
                       },
-                      buttonName: 'Jumble Words',
+                      buttonName: appLocalization.jumbleWords,
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
                     CardButton(
                       onPressed: () =>
                           context.push(Routes.meditationLandingScreen),
-                      buttonName: 'Mindful Arcade',
+                      buttonName: appLocalization.mindfulArcade,
                       buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),
                     // CardButton(
@@ -259,13 +260,14 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           TextWidget(
-                            textContent: 'Quiz',
+                            textContent: appLocalization.quiz,
                             tStyle: style.medium12!.copyWith(
                               color: Colors.black,
                             ),
                           ),
                           TextWidget(
-                            textContent: 'Test Your Spiritual Knowledge',
+                            textContent:
+                                appLocalization.testYourSpiritualKnowledge,
                             tStyle: style.medium12!.copyWith(
                               color: Colors.black,
                             ),
@@ -288,7 +290,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           TextWidget(
-                            textContent: 'TRY YOUR LUCK!',
+                            textContent: appLocalization.tryYourLuck,
                             tStyle: style.bold18!.copyWith(
                               color: Colors.black,
                             ),
@@ -315,8 +317,10 @@ class _GameLandingPageState extends State<GameLandingPage> {
                           builder: (context, state) {
                             if (state is ShowLuckState) {
                               Random random = Random();
-                              int randomIndex =
-                                  random.nextInt(state.data.tryLocks.length);
+                              int randomIndex = random.nextInt(
+                                  state.data.tryLocks.isEmpty
+                                      ? 2
+                                      : state.data.tryLocks.length);
                               return Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -376,10 +380,10 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                   if (state.data.played)
                                     Column(
                                       children: [
-                                        const Center(
+                                        Center(
                                           child: Text(
-                                            'Come back for your next spin in:',
-                                            style: TextStyle(
+                                            appLocalization.comeBackForYourNextSpin,
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -426,7 +430,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                                 );
                                               },
                                               width: 163.w,
-                                              label: "Spin Now",
+                                              label: appLocalization.spinNow,
                                               isDisable: val.isEmpty
                                                   ? state.data.played ?? false
                                                   : true,
@@ -499,7 +503,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                         //     rotations, const Duration(seconds: 1), 55, 3);
                                       },
                                       width: 163.w,
-                                      label: "Spin Now",
+                                      label: appLocalization.spinNow,
                                       isDisable: true,
                                     ),
                                   ),
@@ -534,13 +538,14 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                     child: Column(
                                       children: [
                                         TextWidget(
-                                          textContent: 'Wohooo!',
+                                          textContent: appLocalization.wohooo,
                                           tStyle: style.bold26!.copyWith(
                                             color: Colors.black,
                                           ),
                                         ),
                                         TextWidget(
-                                          textContent: 'Earned $val Coins !!',
+                                          textContent:
+                                              appLocalization.earnedMudras(val),
                                           tStyle: style.regular14!.copyWith(
                                             color: Colors.black,
                                           ),

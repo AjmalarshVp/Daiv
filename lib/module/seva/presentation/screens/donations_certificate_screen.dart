@@ -5,6 +5,8 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class DonationsCertificateScreen extends StatefulWidget {
   const DonationsCertificateScreen({super.key});
@@ -18,12 +20,14 @@ class _DonationsCertificateScreenState
     extends State<DonationsCertificateScreen> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Donation',
+        title: appLocalization.donation,
       ),
       body: SafeArea(
         child: Stack(
@@ -99,6 +103,8 @@ class DonationDetailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -141,7 +147,8 @@ class DonationDetailWidget extends StatelessWidget {
                   ),
                   70.wGap,
                   Text(
-                    'Download Certificate',
+                    // 'Download Certificate',
+                    appLocalization.downloadCertificate,
                     style: style.regular14?.copyWith(
                       color: theme.primaryColor,
                       decorationColor: theme.primaryColor,

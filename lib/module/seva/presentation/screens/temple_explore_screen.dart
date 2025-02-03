@@ -12,6 +12,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 
@@ -42,12 +43,14 @@ class _TempleExploreScreenState extends State<TempleExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _bloc,
       child: CustomScaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: 'Filtered Temples',
+          title: appLocalization.filteredTemples,
           searchIcon: true,
           notificationIcon: true,
         ),

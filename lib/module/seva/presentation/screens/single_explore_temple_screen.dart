@@ -70,6 +70,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   }
 
   void showBottomSheet(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     showModalBottomSheet(
@@ -87,7 +89,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextWidget(
-                    textContent: 'Contact Us',
+                    textContent: appLocalization.contactUs,
                     tStyle: style.bold18!.copyWith(
                       color: Colors.black,
                     ),
@@ -188,8 +190,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: '+91 8951264763'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text('Text copied to clipboard!')),
+                                 SnackBar(
+                                    content: Text(appLocalization.textCopiedToClipboard,)),
                               );
                               Navigator.pop(context);
                             },
@@ -252,6 +254,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
               }
             },
             builder: (context, state) {
+
+              final appLocalization = AppLocalizations.of(context)!;
+
               return SingleChildScrollView(
                 child: Column(
                   children: [
@@ -292,7 +297,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                       );
                                     }
                                     return CustomButton(
-                                      label: isJoined ? 'Leave' : 'Join',
+                                      label: isJoined ? appLocalization.leave : appLocalization.join ,
                                       textColor: Colors.black,
                                       bgColor: Colors.white,
                                       onPressed: () {
@@ -306,12 +311,12 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                           isJoined = !isJoined;
                                           if (isJoined) {
                                             CustomSnackBar(
-                                              message: 'Channel Joined',
+                                              message: appLocalization.channelJoined ,
                                               context: context,
                                             ).showSuccess();
                                           } else {
                                             CustomSnackBar(
-                                              message: 'Channel Left',
+                                              message: appLocalization.channelLeft,
                                               context: context,
                                             ).showSuccess();
                                           }
@@ -580,7 +585,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: CommonElevatedButton(
-                      label: 'Contact Us',
+
+                      label: AppLocalizations.of(context)!.contactUs,
+
                       isDisable: false,
                       bgColor: null,
                       onPressed: () {
@@ -612,7 +619,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     if (count >= 1000) {
       return '${(count / 1000).toStringAsFixed(1)}k Reviews';
     } else {
-      return '$count Reviews';
+      return '$count appLocalization.reviews';
     }
   }
 
@@ -666,6 +673,8 @@ class DonationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -674,8 +683,8 @@ class DonationWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
-            'Donation',
+          title:  Text(
+            appLocalizations.donation,
             style: TextStyle(
               fontSize: 16,
               color: Color(0xFF8D8E9F),
@@ -744,6 +753,8 @@ class _DonationItemState extends State<DonationItem> {
 
   @override
   Widget build(BuildContext context) {
+
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
       child: Column(
@@ -796,12 +807,26 @@ class _DonationItemState extends State<DonationItem> {
               ),*/
             ],
           ),
+
           Text(
-            'Minimum amount - ₹$minimumAmount',
+            appLocalization.minimumAmountDonation(minimumAmount.toString(), ''),
+
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),
           ),
+
+
+          // Text(
+          //
+          //
+          //
+          //
+          //   'Minimum amount - ₹$minimumAmount',
+          //   style: const TextStyle(
+          //     color: Color(0xFF67687C),
+          //   ),
+          // ),
           Visibility(
             visible: isTextFieldVisible,
             child: Row(
@@ -828,7 +853,7 @@ class _DonationItemState extends State<DonationItem> {
                             color: Theme.of(context).disabledColor,
                           ),
                         ),
-                        hintText: 'Amount',
+                        hintText: appLocalization.amount,
                         suffix: GestureDetector(
                           onTap: () {
                             if (isTextFieldVisible) {
@@ -841,16 +866,16 @@ class _DonationItemState extends State<DonationItem> {
                               widget.onDonateButtonClick(0);
                             }
                           },
-                          child: const GradientBorderContainer(
+                          child: GradientBorderContainer(
                             height: 32,
                             width: 120,
-                            gradientColors: [
+                            gradientColors: const [
                               Color(0xFFFFEAAE),
                               Color(0xFFCD9738),
                             ],
                             borderRadius: 8,
                             padding: EdgeInsets.zero,
-                            child: Text('Donate'),
+                            child: Text(appLocalization.donate,),
                           ),
                         ),
                       ),
@@ -878,6 +903,8 @@ class PrasadhamWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -886,8 +913,8 @@ class PrasadhamWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
-            'Prasadham',
+          title:  Text(
+            appLocalization.prasadam,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -944,9 +971,10 @@ class PrasadhamWidget extends StatelessWidget {
                         icon: SvgIcons.box,
                       ),
                       const SizedBox(width: 5),
-                      const Text(
-                        'Expected delivery in 7–8 days',
-                        style: TextStyle(color: Colors.grey),
+                      Text(
+                        appLocalization.expectedDeliveryIn7to8Days,
+
+                        style: const TextStyle(color: Colors.grey),
                       ),
                     ],
                   ),
@@ -1021,6 +1049,7 @@ class _ProductItemState extends State<ProductItem> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: Row(
@@ -1055,16 +1084,16 @@ class _ProductItemState extends State<ProductItem> {
                   style: const TextStyle(fontSize: 14, color: Colors.grey),
                 ),
                 const SizedBox(height: 10),
-                const GradientBorderContainer(
+                GradientBorderContainer(
                   height: 32,
                   width: 120,
-                  gradientColors: [
+                  gradientColors: const [
                     Color(0xFFFFEAAE),
                     Color(0xFFCD9738),
                   ],
                   borderRadius: 12,
                   padding: EdgeInsets.zero,
-                  child: Text('500 grams'),
+                  child: Text( '500 ${appLocalization.grams} ',),
                 ),
               ],
             ),
@@ -1176,6 +1205,8 @@ class SevaWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -1185,7 +1216,7 @@ class SevaWidget extends StatelessWidget {
         ),
         child: ExpansionTile(
           title: Text(
-            'Seva',
+            appLocalization.seva,
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,

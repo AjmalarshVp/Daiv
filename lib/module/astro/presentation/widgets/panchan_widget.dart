@@ -4,6 +4,7 @@ import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PanchangWidget extends StatefulWidget {
   const PanchangWidget({super.key});
@@ -17,27 +18,25 @@ class _PanchangWidgetState extends State<PanchangWidget> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Row(
             children: [
               TextWidget(
-                textContent: 'Today',
+                textContent: appLocalization.today,
                 tStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .bold18!
                     .copyWith(
-                  color: Colors.black,
-                ),
+                      color: Colors.black,
+                    ),
                 maxLines: 3,
                 tAlign: TextAlign.left,
                 overFlow: TextOverflow.ellipsis,
               ),
-
-
             ],
           ),
           PanchangText(
@@ -67,7 +66,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Tithi',
+                        appLocalization.tithi,
                         style: style.bold14?.copyWith(
                           color: theme.primaryColor,
                         ),
@@ -89,7 +88,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Nakshathra',
+                        appLocalization.nakshathra,
                         style: style.bold14?.copyWith(
                           color: theme.primaryColor,
                         ),
@@ -110,7 +109,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Paksha',
+                        appLocalization.paksha,
                         style: style.bold14?.copyWith(
                           color: theme.primaryColor,
                         ),
@@ -131,7 +130,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Karma',
+                        appLocalization.karma,
                         style: style.bold14?.copyWith(
                           color: theme.primaryColor,
                         ),
@@ -152,7 +151,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Yoga',
+                        appLocalization.yoga,
                         style: style.bold14?.copyWith(
                           color: theme.primaryColor,
                         ),
@@ -191,7 +190,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Sun Position',
+                  appLocalization.sunPosition,
                   style: style.bold16,
                 ),
                 10.hGap,
@@ -239,9 +238,16 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-Text(
-                                  '(Sunrise)',
-                                  style: style.bold14,),],)],),),),
+                                Text(
+                                  '(${appLocalization.sunRise})',
+                                  style: style.bold14,
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -286,8 +292,20 @@ Text(
                                   defaultMessage: "",
                                 ),
                                 Text(
-                                  '(Sunset)',
-                                  style: style.bold14,),],)],),),),],),],),),
+                                  '(${appLocalization.sunSet})',
+                                  style: style.bold14,
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -308,7 +326,7 @@ Text(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Moon Position',
+                  appLocalization.moonSet,
                   style: style.bold16,
                 ),
                 10.hGap,
@@ -356,7 +374,16 @@ Text(
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text('(Moonrise)', style: style.bold14,),],)],),),),
+                                Text(
+                                  '(${appLocalization.moonRise})',
+                                  style: style.bold14,
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -369,7 +396,10 @@ Text(
                               color: const Color(0xFF000000).withOpacity(0.14),
                               blurRadius: 3,
                               spreadRadius: 1,
-                              offset: const Offset(0, 5),),],),
+                              offset: const Offset(0, 5),
+                            ),
+                          ],
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -398,8 +428,20 @@ Text(
                                   defaultMessage: "",
                                 ),
                                 Text(
-                                  '(Moonset)',
-                                  style: style.bold14,),],)],),),),],),],),),
+                                  '(${appLocalization.moonSet})',
+                                  style: style.bold14,
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -427,7 +469,7 @@ Text(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Auspicious Timing',
+                  appLocalization.auspiciousTiming,
                   style: style.bold16,
                 ),
                 10.hGap,
@@ -443,7 +485,7 @@ Text(
                         child: Column(
                           children: [
                             Text(
-                              'Amrith Kaal',
+                              appLocalization.amrithKaal,
                               style: style.bold14,
                             ),
                             7.hGap,
@@ -455,7 +497,7 @@ Text(
                             ),
                             4.hGap,
                             Text(
-                              'To',
+                              appLocalization.to,
                               style: style.medium11,
                             ),
                             4.hGap,
@@ -463,7 +505,12 @@ Text(
                               textExtractor: (panchang) =>
                                   "${panchang.amritKaal?.end}",
                               style: style.medium11,
-                              defaultMessage: "",),],),),),
+                              defaultMessage: "",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -475,7 +522,7 @@ Text(
                         child: Column(
                           children: [
                             Text(
-                              'Bhrama Muhurat',
+                              appLocalization.bhramaMuhurat,
                               style: style.bold14,
                             ),
                             7.hGap,
@@ -487,16 +534,25 @@ Text(
                             ),
                             4.hGap,
                             Text(
-                              'To',
+                              appLocalization.to,
                               style: style.medium11,
                             ),
                             4.hGap,
-
                             PanchangText(
                               textExtractor: (panchang) =>
                                   "${panchang.brahmaMuhurta?['end']}",
                               style: style.medium11,
-                              defaultMessage: "",),],),),),],),],),),
+                              defaultMessage: "",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           10.hGap,
           Container(
             width: double.maxFinite,
@@ -524,7 +580,7 @@ Text(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Inauspicious Timing',
+                  appLocalization.inauspiciousTiming,
                   style: style.bold16,
                 ),
                 10.hGap,
@@ -540,7 +596,7 @@ Text(
                         child: Column(
                           children: [
                             Text(
-                              'Gulika Kaal',
+                              appLocalization.gulikaKaal,
                               style: style.bold14,
                             ),
                             7.hGap,
@@ -552,8 +608,14 @@ Text(
                                   return "${parts[0]}\n     To \n${parts[1]}";
                                 }
                                 return timeRange; // Fallback if the expected format is not found
-                              }, style: style.medium11,
-                              defaultMessage: "",),],),),),
+                              },
+                              style: style.medium11,
+                              defaultMessage: "",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     10.wGap,
                     Expanded(
                       child: Container(
@@ -565,7 +627,7 @@ Text(
                         child: Column(
                           children: [
                             Text(
-                              'Rahu Kaal',
+                              appLocalization.rahuKaal,
                               style: style.bold14,
                             ),
                             7.hGap,
@@ -576,6 +638,23 @@ Text(
                                   final parts = timeRange.split(" to ");
                                   return "${parts[0]}\n     To \n${parts[1]}";
                                 }
-                                return timeRange; },
+                                return timeRange;
+                              },
                               style: style.medium11,
-                              defaultMessage: "",),],),),),],),],),), 10.hGap,],),);}}
+                              defaultMessage: "",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          10.hGap,
+        ],
+      ),
+    );
+  }
+}

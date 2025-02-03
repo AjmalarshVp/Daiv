@@ -8,6 +8,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JumbleLandingScreen extends StatelessWidget {
   const JumbleLandingScreen({super.key});
@@ -16,9 +17,10 @@ class JumbleLandingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Jumble Verse'),
+      appBar: CustomAppBar(title: appLocalization.jumbleWords),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
@@ -39,7 +41,7 @@ class JumbleLandingScreen extends StatelessWidget {
                 ),
                 42.hGap,
                 TextWidget(
-                  textContent: 'Jumble Verse',
+                  textContent: appLocalization.jumbleWords,
                   tStyle: style.bold28PrimaryColor!.copyWith(
                     color: Colors.black,
                   ),
@@ -53,7 +55,7 @@ class JumbleLandingScreen extends StatelessWidget {
                 ),
                 24.hGap,
                 CommonElevatedButton(
-                  label: 'Play now !',
+                  label: appLocalization.playNow,
                   onPressed: () {
                     context.push(Routes.jumbleLevelScreen);
                   },

@@ -9,6 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/fav_hamburger_widget.dart';
 
@@ -84,10 +85,11 @@ class _SongPlayerState extends State<SongPlayer>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.of(context).size;
+    final appLocalizations = AppLocalizations.of(context)!;
 
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: "Now Playing",
+        title: appLocalizations.nowPlaying,
         favIcon: true,
         notificationIcon: true,
         searchIcon: true,

@@ -5,6 +5,7 @@ import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,62 +37,63 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
 
-      // context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
+      context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        // CustomSnackBar(context: context, message: 'The language not available')
-        //     .showError();
+        CustomSnackBar(context: context, message: 'The language not available')
+            .showError();
       }
     }
   }
 
   static final List<String> languageList1 = [
     'English',
-    'ಕನ್ನಡ',
     'हिन्दी',
+    'ಕನ್ನಡ',
   ];
 
   String currSelectedLang = '';
 
   var getLocale = <String, String>{
     'english': 'en_US',
-    'ಕನ್ನಡ': 'kn_IN',
     'हिन्दी': 'hi_IN',
+    'ಕನ್ನಡ': 'kn_IN',
   };
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
     final ThemeData themeData = Theme.of(context);
-    return BlocProvider(
-      create: (context) => bloc,
-      child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
-        builder: (context, state) {
-          return CustomScaffold(
-            backgroundColor: Colors.white,
-            appBar: CustomAppBar(
-              title: 'Language',
-            ),
-            body: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                child: Column(
-                  children: [
-                    50.hGap,
-                    ValueListenableBuilder(
-                      valueListenable: selectedLanguage,
-                      builder: (context, value, child) {
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          height: 385.h,
-                          child: ListView.separated(
-                            itemBuilder: (context, index) {
-                              final item = languageList1[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  _handleTap(index, context, item);
-                                  // context.push(Routes.boardingScreen);
-                                },
+    return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
+      builder: (context, state) {
+        return CustomScaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: appLocalizations.languages,
+          ),
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Column(
+                children: [
+                  50.hGap,
+                  ValueListenableBuilder(
+                    valueListenable: selectedLanguage,
+                    builder: (context, value, child) {
+                      return SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: 385.h,
+                        child: ListView.separated(
+                          itemBuilder: (context, index) {
+                            final item = languageList1[index];
+                            return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                _handleTap(index, context, item);
+                                // context.push(Routes.boardingScreen);
+                              },
+                              child: SizedBox(
+                                width: double.maxFinite,
                                 child: Row(
                                   children: [
                                     Container(
@@ -131,37 +133,37 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                                     ),
                                   ],
                                 ),
-                              );
-                            },
-                            separatorBuilder: (context, index) {
-                              return 34.hGap;
-                            },
-                            itemCount: languageList1.length,
-                          ),
-                        );
-                      },
-                    ),
-                    const Spacer(),
-                    ValueListenableBuilder(
-                        valueListenable: selectedLanguage,
-                        builder: (context, value, child) {
-                          return CommonElevatedButton(
-                              label: "Continue",
-                              isDisable: value.isEmpty,
-                              onPressed: () {
-                                if (value.isNotEmpty) {
-                                  context.pop();
-                                }
-                              });
-                        }),
-                    20.hGap,
-                  ],
-                ),
+                              ),
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return 34.hGap;
+                          },
+                          itemCount: languageList1.length,
+                        ),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  ValueListenableBuilder(
+                      valueListenable: selectedLanguage,
+                      builder: (context, value, child) {
+                        return CommonElevatedButton(
+                            label: appLocalizations.continueText,
+                            isDisable: value.isEmpty,
+                            onPressed: () {
+                              if (value.isNotEmpty) {
+                                context.pop();
+                              }
+                            });
+                      }),
+                  20.hGap,
+                ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

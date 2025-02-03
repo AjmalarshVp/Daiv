@@ -10,6 +10,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class TrendingVideoWidget extends StatelessWidget {
   const TrendingVideoWidget(
@@ -34,6 +36,8 @@ class TrendingVideoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Padding(
@@ -69,7 +73,7 @@ class TrendingVideoWidget extends StatelessWidget {
                       width: 1.2,
                     ))),
                     child: TextWidget(
-                      textContent: 'Show More',
+                      textContent: appLocalization.showMore,
                       tStyle: style.medium14!.copyWith(
                         height: 1.2,
                         color: const Color(0xff8C5E26),
