@@ -34,6 +34,7 @@ class _PopularAlbumsWidgetState extends State<PopularAlbumsWidget> {
                   extra: AlbumsArtistListArgs(
                       widget.albums, null, appLocalizations.popularAlbums, true));
             },
+            seeMoreText: appLocalizations.seeMore,
           ),
           const SizedBox(height: 12),
           SizedBox(

@@ -9,7 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'arguments/my_reels_screen_args.dart';
 
 class MyReelsScreen extends StatefulWidget {
@@ -30,9 +30,10 @@ class _MyReelsScreenState extends State<MyReelsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Clips',
+        title: appLocalization.clips,
         titleStyle: style.bold18?.copyWith(
           color: Colors.white,
         ),

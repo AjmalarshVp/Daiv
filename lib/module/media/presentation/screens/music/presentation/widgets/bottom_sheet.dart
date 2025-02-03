@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void showOptions(
     {required BuildContext musicListCtx,
@@ -14,6 +15,7 @@ void showOptions(
     bool isSharing = false,
     bool isFav = false,
     bool addToPlaylist = true}) {
+  final appLocalizations = AppLocalizations.of(musicListCtx)!;
   showModalBottomSheet(
     context: musicListCtx,
     builder: (context) => Padding(
@@ -37,12 +39,14 @@ void showOptions(
                 height: 24.0,
                 icon: SvgIcons.musicQueueIcon,
               ),
-              title: const Text(
-                'Add to Queue',
+              title: Text(
+                appLocalizations.addToQueue,
               ),
               onTap: () {
                 Navigator.pop(context);
-                CustomSnackBar(context: context, message: 'Added to Queue')
+                CustomSnackBar(
+                        context: context,
+                        message: appLocalizations.addedToQueue)
                     .showSuccess();
 
                 if (onAddToQueueTap != null) onAddToQueueTap();
@@ -55,7 +59,7 @@ void showOptions(
                 height: 24.0,
                 icon: SvgIcons.plusIcon,
               ),
-              title: const Text('Add to Playlist'),
+              title: Text(appLocalizations.addToPlaylist),
               onTap: () {
                 Navigator.pop(context);
                 if (onAddToPlayListTap != null) onAddToPlayListTap();
@@ -68,7 +72,7 @@ void showOptions(
                 height: 24.0,
                 icon: SvgIcons.deleteIcon,
               ),
-              title: const Text('Remove from Playlist'),
+              title: Text(appLocalizations.removeFromPlaylist),
               onTap: () {
                 Navigator.pop(context);
                 if (onRemoveFromPlayListTap != null) onRemoveFromPlayListTap();
@@ -81,8 +85,8 @@ void showOptions(
               icon: !isFav ? SvgIcons.heart : SvgIcons.filledFav,
             ),
             title: isFav
-                ? const Text('Remove from Favourites')
-                : const Text('Add to Favourites'),
+                ? Text(appLocalizations.removeFromFav)
+                : Text(appLocalizations.addToFav),
             onTap: () {
               if (onAddToFavouritesTap != null) onAddToFavouritesTap();
               context.pop();
@@ -94,7 +98,7 @@ void showOptions(
               height: 24.0,
               icon: SvgIcons.shareIcon,
             ),
-            title: const Text('Share'),
+            title: Text(appLocalizations.share),
             onTap: () => onShareTap?.call(),
           ),
         ],

@@ -642,5 +642,17 @@
     "update": "Update",
     "historyOfTemple": "History of the temple",
     "media": "Media",
-    "tuneInFocus": "सुनें, ध्यान केंद्रित करें, और ध्वनि को आपको शांति की ओर ले जाने दें!"
+    "tuneInFocus": "Tune in, focus, and let the sound guide you to serenity",
+    "noAudio": "No Audio",
+    "areYouSureDelete": "Are you sure you want to delete?",
+    "delete": "Delete",
+    "deleteClip": "Delete Clip",
+    "showAll": "Show All",
+    "popularArtist": "Popular Artist",
+    "addToQueue": "Add to Queue",
+    "addedToQueue": "Added to Queue",
+    "addToPlaylist": "Add to Playlist",
+    "removeFromPlaylist": "Remove from Playlist",
+    "removeFromFav": "Remove from Favorites",
+    "addToFav": "Add to Favorites"
 }

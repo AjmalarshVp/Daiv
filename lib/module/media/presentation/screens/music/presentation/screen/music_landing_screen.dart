@@ -110,7 +110,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
-            title: "Music",
+            title: appLocalization.music,
             notificationIcon: true,
             searchIcon: true,
             favIcon: true,
@@ -184,7 +184,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CommonSeeMoreListTile(
-                                txt: "Popular Artist",
+                                txt: appLocalization.popularArtist,
                                 isSeeMore: true,
                                 onTap: () {
                                   context.push(Routes.albumsArtistsListScreen,
@@ -195,6 +195,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                         false,
                                       ));
                                 },
+                                seeMoreText: appLocalization.seeMore,
                               ),
                               const SizedBox(height: 12),
                               SizedBox(

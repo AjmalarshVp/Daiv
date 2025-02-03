@@ -683,5 +683,17 @@
     "continueWatching": "देखना जारी रखें",
     "books": "पुस्तकें",
     "createPlayList": "प्लेलिस्ट बनाएं",
-    "tryNow": "अब कोशिश करें"
+    "tryNow": "अब कोशिश करें",
+    "noAudio": "कोई आवाज नहीं",
+    "areYouSureDelete": "क्या आप वाकई हटाना चाहते हैं?",
+    "delete": "हटाना",
+    "deleteClip": "क्लिप हटाएं",
+    "showAll": "सब दिखाएं",
+    "popularArtist": "प्रसिद्ध कलाकार",
+    "addToQueue": "कतार में जोड़ें",
+    "addedToQueue": "कतार में जोड़ दिया गया",
+    "addToPlaylist": "प्ले लिस्ट में जोड़ें",
+    "removeFromPlaylist": "प्ले लिस्ट से हटाएं",
+    "addToFav": "फ़ेवरेट्स में जोड़ें",
+    "removeFromFav": "फ़ेवरेट्स से हटा दें"
 }
