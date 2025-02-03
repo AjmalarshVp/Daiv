@@ -695,5 +695,10 @@
     "addToPlaylist": "प्ले लिस्ट में जोड़ें",
     "removeFromPlaylist": "प्ले लिस्ट से हटाएं",
     "addToFav": "फ़ेवरेट्स में जोड़ें",
-    "removeFromFav": "फ़ेवरेट्स से हटा दें"
+    "removeFromFav": "फ़ेवरेट्स से हटा दें",
+    "nakshathra": "नक्षत्र",
+    "sunRise": "सूर्योदय",
+    "sunSet": "सूर्यास्त",
+    "moonRise": "चन्द्रोदय",
+    "moonSet": "चन्द्रास्त"
 }
