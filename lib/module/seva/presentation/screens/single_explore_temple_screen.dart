@@ -429,6 +429,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                     if (templeData != null)
                       if (templeData!.sevas.isNotEmpty)
                         SevaWidget(
+                          seva: templeData!.sevas,
                           onSevaAdd1: (v, name) {
                             for (var i in AllData.sevas) {
                               if (i.itemName != name) {
@@ -480,6 +481,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                     if (templeData != null)
                       if (templeData!.donations.isNotEmpty)
                         DonationWidget(
+                          donations: templeData!.donations,
                           onDonationAdd1: (v, title) {
                             print('val is $v');
                             for (var i in AllData.donations) {
@@ -536,6 +538,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                     if (templeData != null)
                       if (templeData!.prasadhams.isNotEmpty)
                         PrasadhamWidget(
+                          prasadhams: templeData!.prasadhams,
                           onTotalAmountChange1: (v, name, q) {
                             for (var i in AllData.prasadhams) {
                               if (i.name != name) {
@@ -667,11 +670,13 @@ class DonationWidget extends StatelessWidget {
     required this.onDonationAdd1,
     required this.onDonationAdd2,
     required this.onDonationAdd3,
+    required this.donations,
   });
 
   final void Function(int, String) onDonationAdd1;
   final void Function(int, String) onDonationAdd2;
   final void Function(int, String) onDonationAdd3;
+  final List<temple.Donation> donations;
 
   @override
   Widget build(BuildContext context) {
@@ -693,37 +698,47 @@ class DonationWidget extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          children: [
-            DonationItem(
-              imageUrl:
-                  'https://static.sadhguru.org/d/46272/1653300374-annadhanam-1000x600.jpg',
-              title: 'Anna Danam',
-              description: 'Minimum Amount - ₹800',
+          children: List.generate(donations.length, (idx) {
+            return DonationItem(
+              imageUrl: donations[idx].thumbnailUrl ?? '',
+              title: donations[idx].itemName ?? "",
+              description: 'Minimum Amount - ₹${donations[idx].price}',
               onDonateButtonClick: (v) {
                 onDonationAdd1(v, 'Anna Danam');
               },
-            ),
-            10.hGap,
-            DonationItem(
-              imageUrl:
-                  'https://www.pillaicenter.com/specials/wp-content/uploads/2023/05/Individual-Vastra-Dhanam400.jpg',
-              title: 'Vastra Danam',
-              description: 'Minimum Amount - ₹800',
-              onDonateButtonClick: (v) {
-                onDonationAdd2(v, 'Vastra Danam');
-              },
-            ),
-            10.hGap,
-            DonationItem(
-              imageUrl:
-                  'https://repository.education.gov.in/wp-content/uploads/bfi_thumb/ie-1-o7efl4akagds809as1la7z2u7o2x3py6j3j8dak1nc.jpg',
-              title: 'Education Danam',
-              description: 'Minimum Amount - ₹800',
-              onDonateButtonClick: (v) {
-                onDonationAdd3(v, 'Education Danam');
-              },
-            ),
-          ],
+            );
+          }),
+          // children: [
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://static.sadhguru.org/d/46272/1653300374-annadhanam-1000x600.jpg',
+          //     title: 'Anna Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd1(v, 'Anna Danam');
+          //     },
+          //   ),
+          //   10.hGap,
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://www.pillaicenter.com/specials/wp-content/uploads/2023/05/Individual-Vastra-Dhanam400.jpg',
+          //     title: 'Vastra Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd2(v, 'Vastra Danam');
+          //     },
+          //   ),
+          //   10.hGap,
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://repository.education.gov.in/wp-content/uploads/bfi_thumb/ie-1-o7efl4akagds809as1la7z2u7o2x3py6j3j8dak1nc.jpg',
+          //     title: 'Education Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd3(v, 'Education Danam');
+          //     },
+          //   ),
+          // ],
         ),
       ),
     );
@@ -897,15 +912,16 @@ class PrasadhamWidget extends StatelessWidget {
     super.key,
     required this.onTotalAmountChange1,
     required this.onTotalAmountChange2,
+    required this.prasadhams,
   });
 
   final void Function(int, String, int) onTotalAmountChange1;
   final void Function(int, String, int) onTotalAmountChange2;
+  final List<temple.Donation> prasadhams;
 
   @override
   Widget build(BuildContext context) {
     final appLocalization = AppLocalizations.of(context)!;
-
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -966,44 +982,56 @@ class PrasadhamWidget extends StatelessWidget {
                       ),
                     ],
                   ),*/
-                  Row(
-                    children: [
-                      CustomSvgIcons(
-                        icon: SvgIcons.box,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        appLocalization.expectedDeliveryIn7to8Days,
-                        style: const TextStyle(color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
+                  // Row(
+                  //   children: [
+                  //     CustomSvgIcons(
+                  //       icon: SvgIcons.box,
+                  //     ),
+                  //     const SizedBox(width: 5),
+                  //     Text(
+                  //       appLocalization.expectedDeliveryIn7to8Days,
+                  //       style: const TextStyle(color: Colors.grey),
+                  //     ),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 10),
                   // Product List
-                  ProductItem(
-                    imageUrl:
-                        'https://www.ruchikrandhap.com/wp-content/uploads/2020/09/Coconut-Laddoos_1-1.jpg',
-                    title: 'Ladoo',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: 1600,
-                    weight: '500 grams',
-                    onTotalAmountChange: (v) {
-                      onTotalAmountChange1(v, 'Ladoo', 500);
-                    },
-                  ),
-                  ProductItem(
-                    imageUrl:
-                        'https://www.relishthebite.com/wp-content/uploads/2015/01/CurdRice-3.jpg',
-                    title: 'Curd Rice',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 800,
-                    weight: '500 grams',
-                    onTotalAmountChange: (v) {
-                      onTotalAmountChange1(v, 'Curd Rice', 500);
-                    },
-                  ),
+                  ...List.generate(prasadhams.length, (idx) {
+                    return ProductItem(
+                      imageUrl: prasadhams[idx].thumbnailUrl ?? '',
+                      title: prasadhams[idx].itemName ?? '',
+                      description: prasadhams[idx].description ?? '',
+                      price: prasadhams[idx].price?.toInt() ?? 0,
+                      weight: prasadhams[idx].quantity ?? '0 grams',
+                      onTotalAmountChange: (v) {
+                        onTotalAmountChange1(v, 'Ladoo', 500);
+                      },
+                    );
+                  })
+                  // ProductItem(
+                  //   imageUrl:
+                  //       'https://www.ruchikrandhap.com/wp-content/uploads/2020/09/Coconut-Laddoos_1-1.jpg',
+                  //   title: 'Ladoo',
+                  //   description:
+                  //       'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+                  //   price: 1600,
+                  //   weight: '500 grams',
+                  //   onTotalAmountChange: (v) {
+                  //     onTotalAmountChange1(v, 'Ladoo', 500);
+                  //   },
+                  // ),
+                  // ProductItem(
+                  //   imageUrl:
+                  //       'https://www.relishthebite.com/wp-content/uploads/2015/01/CurdRice-3.jpg',
+                  //   title: 'Curd Rice',
+                  //   description:
+                  //       'The Meenakshi Temple complex is literally a city – one of the largest...',
+                  //   price: 800,
+                  //   weight: '500 grams',
+                  //   onTotalAmountChange: (v) {
+                  //     onTotalAmountChange1(v, 'Curd Rice', 500);
+                  //   },
+                  // ),
                 ],
               ),
             ),
@@ -1094,7 +1122,7 @@ class _ProductItemState extends State<ProductItem> {
                   borderRadius: 12,
                   padding: EdgeInsets.zero,
                   child: Text(
-                    '500 ${appLocalization.grams} ',
+                    '${widget.weight} ${appLocalization.grams} ',
                   ),
                 ),
               ],
@@ -1199,11 +1227,13 @@ class SevaWidget extends StatelessWidget {
     required this.onSevaAdd1,
     required this.onSevaAdd2,
     required this.onSevaAdd3,
+    required this.seva,
   });
 
   final void Function(int, String) onSevaAdd1;
   final void Function(int, String) onSevaAdd2;
   final void Function(int, String) onSevaAdd3;
+  final List<temple.Donation> seva;
 
   @override
   Widget build(BuildContext context) {
@@ -1229,52 +1259,66 @@ class SevaWidget extends StatelessWidget {
               padding: EdgeInsets.all(7),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Seva List
-                  SevaItem(
-                    imageUrl:
-                        'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
-                    title: 'Bhajan Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: 800,
+                children: List.generate(seva.length, (idx) {
+                  return SevaItem(
+                    imageUrl: seva[idx].thumbnailUrl ?? '',
+                    title: seva[idx].itemName ?? '',
+                    description: seva[idx].description ?? '',
+                    price: seva[idx].price?.toInt() ?? 0,
                     resources: [
-                      'Prasadam will be Provided',
+                      // 'Prasadam will be Provided',
                     ],
                     onAddItem: (v) {
                       onSevaAdd1(v, 'Bhajan Seva');
                     },
-                  ),
-                  SevaItem(
-                    imageUrl:
-                        'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
-                    title: 'Archana Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 500,
-                    resources: [
-                      'Prasadam will be Provided',
-                      'Video recording is available',
-                    ],
-                    onAddItem: (v) {
-                      onSevaAdd1(v, 'Archana Seva');
-                    },
-                  ),
-                  SevaItem(
-                    imageUrl:
-                        'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
-                    title: 'Abhishekam Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 400,
-                    resources: [
-                      'Prasadam will be Provided',
-                    ],
-                    onAddItem: (v) {
-                      onSevaAdd1(v, 'Abhishekam Seva');
-                    },
-                  ),
-                ],
+                  );
+                }),
+                // children: [
+                //   // Seva List
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
+                //     title: 'Bhajan Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+                //     price: 800,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Bhajan Seva');
+                //     },
+                //   ),
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
+                //     title: 'Archana Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
+                //     price: 500,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //       'Video recording is available',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Archana Seva');
+                //     },
+                //   ),
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
+                //     title: 'Abhishekam Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
+                //     price: 400,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Abhishekam Seva');
+                //     },
+                //   ),
+                // ],
               ),
             ),
           ],
