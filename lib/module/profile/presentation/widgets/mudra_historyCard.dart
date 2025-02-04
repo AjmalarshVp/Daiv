@@ -6,7 +6,6 @@ import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class PrizeHistoryContainer extends StatelessWidget {
   final String prizeName;
   final String creditDebit; // Can be 'Credit' or 'Debit'
@@ -61,7 +60,7 @@ class PrizeHistoryContainer extends StatelessWidget {
                 ),
                 TextWidget(
                   textContent:
-                  '${appLocalization.youEarnedMudras} $amount ${appLocalization.mudrasOn } $prizeName',
+                      '${appLocalization.youEarnedMudras(amount.toInt(), '')} coins on $prizeName',
                   maxLines: 2,
                   tAlign: TextAlign.start,
                   tStyle: style.medium14!.copyWith(
