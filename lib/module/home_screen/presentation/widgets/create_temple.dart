@@ -10,8 +10,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class CreateTempleWidget extends StatefulWidget {
   const CreateTempleWidget({super.key});
@@ -59,6 +59,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
             child: BlocBuilder<TempleBloc, TempleState>(
               builder: (context, state) {
                 if (state is TempleGodState) {
+                  final img = state.gods.first.dietyUrl;
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18.0, vertical: 8),
@@ -95,7 +96,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         _bloc.add(GetTempleGodEvent()));
                               }
                             } else {
-                              context.push(Routes.templeScreen);
+                              context.push(Routes.templeScreen, extra: img);
                             }
                           },
                           shadow: true,

@@ -27,7 +27,6 @@ import 'package:daiv/module/community_screen/presentation/screen/community_info.
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
-import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
@@ -120,7 +119,6 @@ import 'package:daiv/module/seva/presentation/screens/donations_certificate_scre
 import 'package:daiv/module/seva/presentation/screens/explore_temple_diety_state_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
-import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
@@ -240,7 +238,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.templeScreen,
-      builder: (context, state) => const TempleScreen(),
+      builder: (context, state) => TempleScreen(
+        img: state.extra as String,
+      ),
     ),
 
     GoRoute(
