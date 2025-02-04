@@ -110,7 +110,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             _motionTabBarController.index == 0 ? null : Colors.black,
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
-          print('value $value');
           setState(() {
             _motionTabBarController.index = value;
           });
