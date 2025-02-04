@@ -416,7 +416,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                         builder: (context) =>
                                             AllDExploreTempleScreen(
                                                 templeData: templeData,
-                                                language: language??"en_US"),
+                                                language: language ?? "en_US"),
                                       ));
                                 },
                               ),
@@ -424,7 +424,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                             SizedBox(
                               height: size.height * 0.41,
                               child: DTempleExploreWidget(
-                                  templeData: templeData, language: language??"en_Us"),
+                                  templeData: templeData,
+                                  language: language ?? "en_Us"),
                             )
                           ],
                         )
