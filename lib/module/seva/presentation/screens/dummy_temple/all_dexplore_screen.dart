@@ -96,7 +96,11 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
                                 child: Image.asset(
-                                  temple.images[0] ?? '',
+                                  temple.images.isNotEmpty &&
+                                          temple.images[0].isNotEmpty
+                                      ? temple.images[0]
+                                      : "assets/templeimage/Goddess Dhumavati.jpg" ??
+                                          '',
                                   width: double.infinity,
                                   height: 190,
                                   fit: BoxFit.cover,
