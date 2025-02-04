@@ -3,8 +3,9 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
 class SpinnerWidget extends StatelessWidget {
@@ -96,8 +97,9 @@ class SpinnerWidget extends StatelessWidget {
                     },
                     shadow: true,
                     label: appLocalization.spinNow,
-                    width: 90,
-                    height: 42,
+
+                    // width: 90,
+                    height: 42.h,
                     labelTStyle:
                         const TextStyle(color: Colors.white, fontSize: 12),
                   )

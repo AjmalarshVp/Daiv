@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -62,6 +63,7 @@ class CommonElevatedButton extends StatelessWidget {
         child: Container(
           height: height ?? MediaQuery.of(context).size.height * 0.07,
           width: width,
+          padding: EdgeInsets.symmetric(horizontal: 10.w),
           decoration: BoxDecoration(
             boxShadow: shadow!
                 ? [
