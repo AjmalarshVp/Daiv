@@ -16,7 +16,7 @@ class SpiritualServiceWidget extends StatelessWidget {
     final appLocalization = AppLocalizations.of(context)!;
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Container(
-      height: 280.h,
+      height: 282.h,
       margin: EdgeInsets.symmetric(vertical: 20.h, horizontal: 10.w),
       padding: EdgeInsets.only(top: 90.h, left: 5.w, right: 5.w, bottom: 20.h),
       decoration: const BoxDecoration(

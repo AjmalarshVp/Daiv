@@ -34,6 +34,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
             width: 230.w,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Text(
                   '"${appLocalization.lookingForBlessings}',
