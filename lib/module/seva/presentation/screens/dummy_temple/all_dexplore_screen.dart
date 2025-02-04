@@ -1,4 +1,5 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -39,7 +40,7 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
   @override
   Widget build(BuildContext context) {
     final temples = widget.templeData.data[widget.language] ??
-        widget.templeData.data['en'] ??
+        widget.templeData.data['en_US'] ??
         [];
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -186,6 +187,14 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
                                 ),
                               ),
                               const SizedBox(height: 5),
+                              Text(
+                                temple.nameOfTheMandir ?? '',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .extension<TextStyleThemeExtension>()
+                                    ?.bold12!,
+                              )
                               // Row(
                               //   children: [
                               //     Text(
@@ -211,22 +220,6 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
                               //     // ),
                               //   ],
                               // ),
-                              const SizedBox(height: 5),
-                              Row(
-                                children: [
-                                  CustomSvgIcons(icon: SvgIcons.location_icon),
-                                  const SizedBox(width: 5),
-                                  // Expanded(
-                                  //   child: Text(
-                                  //     temple?.address ?? '',
-                                  //     style: const TextStyle(
-                                  //       fontSize: 14,
-                                  //       color: Colors.black,
-                                  //     ),
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
                             ],
                           ),
                         ],

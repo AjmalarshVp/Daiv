@@ -192,6 +192,14 @@ class _SingleDExploreTempleScreenState
     );
   }
 
+  launchURL(String url) async {
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   // void _launchURL(String url) async {
   //   // if (await canLaunchUrl(Uri.parse(url))) {
   //     await launchUrl(Uri.parse(url));
@@ -257,143 +265,48 @@ class _SingleDExploreTempleScreenState
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
-                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 10),
-                      // BlocProvider(
-                      //   create: (context) =>
-                      //       CommunityBloc(CommunityRepositoryImpl()),
-                      //   child: BlocBuilder<CommunityBloc, CommunityState>(
-                      //     builder: (context, state) {
-                      //       if (isLoading) {
-                      //         return const Center(
-                      //           child: CircularProgressIndicator(),
-                      //         );
-                      //       }
-                      //       return CustomButton(
-                      //         label: isJoined
-                      //             ? appLocalization.leave
-                      //             : appLocalization.join,
-                      //         textColor: Colors.black,
-                      //         bgColor: Colors.white,
-                      //         onPressed: () {
-                      //           context.read<CommunityBloc>().add(
-                      //                 JoinCommunityEvent(
-                      //                   widget.temple.templeId.toString(),
-                      //                 ),
-                      //               );
-                      //           setState(() {
-                      //             isJoined = !isJoined;
-                      //             if (isJoined) {
-                      //               CustomSnackBar(
-                      //                 message: appLocalization.channelJoined,
-                      //                 context: context,
-                      //               ).showSuccess();
-                      //             } else {
-                      //               CustomSnackBar(
-                      //                 message: appLocalization.channelLeft,
-                      //                 context: context,
-                      //               ).showSuccess();
-                      //             }
-                      //           });
-                      //         },
-                      //       );
-                      //     },
-                      //   ),
-                      // )
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.temple.nameOfTheMandir ?? '',
+                    style: Theme.of(context)
+                        .extension<TextStyleThemeExtension>()
+                        ?.bold18!,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     widget.temple.desc ?? '',
-                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
+                    style: Theme.of(context)
+                        .extension<TextStyleThemeExtension>()
+                        ?.bold16!,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    widget.temple.youtubeLink ?? '',
-                    maxLines: 1,
+                    widget.temple.mandirTimings ?? '',
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
+                    style: Theme.of(context)
+                        .extension<TextStyleThemeExtension>()
+                        ?.bold14!,
                   ),
                   const SizedBox(height: 3),
                   GestureDetector(
-                    // onTap: () => _launchURL(widget.temple.mandirWebsite),
+                    onTap: () => launchURL(widget.temple.mandirWebsite),
                     child: Text(
                       widget.temple.mandirWebsite ?? '',
-                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.black87,
-                      ),
+                      style: Theme.of(context)
+                          .extension<TextStyleThemeExtension>()
+                          ?.bold14!,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  // GestureDetector(
-                  //   onTap: () {
-                  //     // context.push(Routes.sevaSeeMoreScreen);
-                  //   },
-                  //   child: const Align(
-                  //     alignment: Alignment.centerRight,
-                  //     child: Text(
-                  //       'Show More',
-                  //       style: TextStyle(
-                  //         fontSize: 14,
-                  //         color: Color(0xFF8C5E26),
-                  //         decoration: TextDecoration.underline,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                   const SizedBox(height: 8),
-                  /*Row(
-                          children: [
-                            ..._buildRatingStars(
-                                widget.temple.rating!.toDouble()),
-                            const SizedBox(width: 8),
-                            Text(
-                              '${widget.temple.rating}',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
-                              ),
-                            ),
-                          ],
-                        ),*/
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      /*Text(
-                              formatReviewCount(0),
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: Colors.black54,
-                              ),
-                            ),*/
-                      // GestureDetector(
-                      //   onTap: () async {},
-                      //   child: CustomSvgIcons(
-                      //     icon: SvgIcons.shareIcon,
-                      //     height: 15,
-                      //     width: 15,
-                      //   ),
-                      // ),
-                    ],
-                  ),
                 ],
               ),
             ),

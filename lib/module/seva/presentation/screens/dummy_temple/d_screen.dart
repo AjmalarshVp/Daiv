@@ -9,6 +9,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'd_single_details_screen.dart';
 import 'd_temple_widget.dart';
 
 class DTempleExploreWidget extends StatefulWidget {
@@ -33,7 +34,7 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
   @override
   Widget build(BuildContext context) {
     final temples = widget.templeData.data[widget.language] ??
-        widget.templeData.data['en'] ??
+        widget.templeData.data['en_US'] ??
         [];
 
     final size = MediaQuery.of(context).size;
@@ -44,6 +45,12 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
       itemBuilder: (BuildContext context, int index) {
         final temple = temples[index];
         return GestureDetector(
+          onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    SingleDExploreTempleScreen(temple: temple),
+              )),
           child: Padding(
             padding: const EdgeInsets.all(10.0),
             child: Container(
@@ -172,12 +179,12 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                       children: [
                         Expanded(
                           child: Text(
-                            temple.name ?? '',
+                            temple.nameOfTheMandir ?? '',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
-                                ?.bold14!,
+                                ?.bold12!,
                           ),
                         ),
                         5.wGap,
@@ -206,26 +213,26 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                         ),*/
                       ],
                     ),
-                    5.hGap,
-                    Row(
-                      children: [
-                        CustomSvgIcons(icon: SvgIcons.locationIcon),
-                        5.wGap,
-                        // Expanded(
-                        //   child: Text(
-                        //     temple.address ?? '',
-                        //     maxLines: 2,
-                        //     overflow: TextOverflow.ellipsis,
-                        //     style: Theme.of(context)
-                        //         .extension<TextStyleThemeExtension>()
-                        //         ?.medium13!
-                        //         .copyWith(
-                        //           color: Colors.black,
-                        //         ),
-                        //   ),
-                        // ),
-                      ],
-                    )
+                    // 5.hGap,
+                    // Row(
+                    //   children: [
+                    //     CustomSvgIcons(icon: SvgIcons.locationIcon),
+                    //     5.wGap,
+                    //     // Expanded(
+                    //     //   child: Text(
+                    //     //     temple.address ?? '',
+                    //     //     maxLines: 2,
+                    //     //     overflow: TextOverflow.ellipsis,
+                    //     //     style: Theme.of(context)
+                    //     //         .extension<TextStyleThemeExtension>()
+                    //     //         ?.medium13!
+                    //     //         .copyWith(
+                    //     //           color: Colors.black,
+                    //     //         ),
+                    //     //   ),
+                    //     // ),
+                    //   ],
+                    // )
                   ],
                 ),
               ),
