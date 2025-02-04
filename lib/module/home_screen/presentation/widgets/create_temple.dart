@@ -59,7 +59,10 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
             child: BlocBuilder<TempleBloc, TempleState>(
               builder: (context, state) {
                 if (state is TempleGodState) {
-                  final img = state.gods.first.dietyUrl;
+                  String img = '';
+                  if (state.gods.isNotEmpty) {
+                    img = state.gods.first.dietyUrl;
+                  }
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18.0, vertical: 8),
