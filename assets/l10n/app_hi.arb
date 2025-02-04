@@ -700,5 +700,9 @@
     "sunRise": "सूर्योदय",
     "sunSet": "सूर्यास्त",
     "moonRise": "चन्द्रोदय",
-    "moonSet": "चन्द्रास्त"
+    "moonSet": "चन्द्रास्त",
+    "myCoins": "मेरे सिक्के",
+    "daivMandir": "देव मंदिर",
+    "shloka": "श्लोक",
+    "beejMantra":"बीज मंत्र"
 }

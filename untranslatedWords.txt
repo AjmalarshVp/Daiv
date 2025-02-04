@@ -1,10 +1,6 @@
 {
   "hi": [
-    "loremIpsumDolor",
-    "myCoins",
-    "daivMandir",
-    "shloka",
-    "beejMantra"
+    "loremIpsumDolor"
   ],
 
   "kn": [
