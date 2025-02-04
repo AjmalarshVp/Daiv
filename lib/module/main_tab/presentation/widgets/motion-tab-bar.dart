@@ -19,6 +19,7 @@ class MotionTabBar extends StatefulWidget {
   final String initialSelectedTab;
 
   final List<String?> labels;
+  final List<String?> labelsAppLocalization;
   final List<String>? icons;
   final bool useSafeArea;
   final MotionTabBarController? controller;
@@ -44,6 +45,7 @@ class MotionTabBar extends StatefulWidget {
     this.useSafeArea = true,
     this.badges,
     this.controller,
+    required this.labelsAppLocalization,
   })  : assert(labels.contains(initialSelectedTab)),
         assert(icons != null && icons.length == labels.length),
         assert((badges != null && badges.isNotEmpty)
@@ -258,10 +260,8 @@ class _MotionTabBarState extends State<MotionTabBar>
                               ],
                             ),
                             child: SizedBox(
-                              height:
-                                  selectedTab == appLocalization.home ? 70 : widget.tabSize,
-                              width:
-                                  selectedTab == appLocalization.home ? 70 : widget.tabSize,
+                              height: index == 0 ? 70 : widget.tabSize,
+                              width: index == 0 ? 70 : widget.tabSize,
                               child: Container(
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
@@ -275,17 +275,15 @@ class _MotionTabBarState extends State<MotionTabBar>
                                       Positioned(
                                         right: size * 0.001,
                                         left: 0,
-                                        top: selectedTab == appLocalization.home ? 0 : 10,
+                                        top: index == 0 ? 0 : 10,
                                         child: CustomSvgIcons(
-                                          icon: activeIcon!,
-                                          color: selectedTab != appLocalization.home
+                                          icon: activeIcon ?? SvgIcons.homeIcon,
+                                          color: index != 0
                                               ? const Color(0xffAE6F29)
                                               : null,
                                           // widget.tabIconSelectedColor,
-                                          height:
-                                              selectedTab == appLocalization.home ? 70 : 25,
-                                          width:
-                                              selectedTab == appLocalization.home ? 70 : null,
+                                          height: index == 0 ? 70 : 25,
+                                          width: index == 0 ? 70 : null,
                                         ),
                                       ),
                                       // Icon(
@@ -305,9 +303,13 @@ class _MotionTabBarState extends State<MotionTabBar>
                                         //right: 10,
                                         left: size * 0.025,
                                         child: Text(
-                                          selectedTab == appLocalization.home
-                                              ? ''
-                                              : selectedTab!,
+                                          index == 0
+                                              ? ""
+                                              : widget.labelsAppLocalization[
+                                                  index]!,
+                                          // selectedTab == appLocalization.home
+                                          //     ? ''
+                                          //     : selectedTab!,
                                           textAlign: TextAlign.center,
                                           style: const TextStyle(
                                             fontSize: 10,
@@ -345,13 +347,16 @@ class _MotionTabBarState extends State<MotionTabBar>
 
       return MotionTabItem(
         selected: selectedTab == tabLabel,
-        iconData: icon,
-        title: tabLabel,
+        iconData:
+            index != 0 && tabLabel == "Home" ? SvgIcons.homeTempIcon : icon,
+        title: widget.labelsAppLocalization[selectedIndex],
         textStyle: widget.textStyle ?? const TextStyle(color: Colors.black),
         tabIconColor: widget.tabIconColor ?? Colors.black,
         tabIconSize: widget.tabIconSize,
         badge: badge,
         callbackFunction: () {
+          print(activeIcon);
+          print("activeIcon");
           setState(() {
             activeIcon = icon;
             selectedTab = tabLabel;
@@ -366,7 +371,6 @@ class _MotionTabBarState extends State<MotionTabBar>
   _initAnimationAndStart(double from, double to) {
     _positionTween.begin = from;
     _positionTween.end = to;
-
     _animationController.reset();
     _fadeOutController.reset();
     _animationController.forward();

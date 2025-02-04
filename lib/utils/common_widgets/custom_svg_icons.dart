@@ -262,4 +262,5 @@ class SvgIcons {
   static String cross_icon = "assets/svg/cross_icon.svg";
 
   static String levelsDisabledIcon = "assets/svg/level_disabled_icon.svg";
+  static String homeTempIcon = "assets/svg/home_temp.svg";
 }
