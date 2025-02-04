@@ -1,10 +1,12 @@
 import 'dart:ui';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -164,7 +166,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                     10.hGap,
                     SizedBox(
                       width: 343.w,
-                      height: 70.h,
+                      height: 100.h,
                       child: Text(
                         onboardingData[_currentIndex]["title"]!,
                         textAlign: TextAlign.center,
@@ -182,7 +184,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                     ),
-                    40.hGap,
+                    10.hGap,
                     if (_currentIndex != onboardingData.length - 1)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
