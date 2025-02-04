@@ -252,61 +252,65 @@ class _MotionTabBarState extends State<MotionTabBar>
                                     offset: const Offset(0.0, 3.0)),
                               ],
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(5.0),
-                              child: SizedBox(
-                                height: widget.tabSize,
-                                width: widget.tabSize,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: widget.tabSelectedColor,
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(0.0),
-                                    child: Opacity(
-                                      opacity: fabIconAlpha,
-                                      child: Stack(
-                                        // alignment: Alignment.center,
-                                        children: [
-                                          Positioned(
-                                            right: size * 0.001,
-                                            left: 0,
-                                            top: 10,
-                                            child: CustomSvgIcons(
-                                              icon: activeIcon!,
-                                              color: const Color(0xffAE6F29),
-                                              // widget.tabIconSelectedColor,
-                                              height: 25,
-                                              // widget.tabIconSelectedSize,
-                                            ),
-                                          ),
-                                          // Icon(
-                                          //   activeIcon,
-                                          // color: widget.tabIconSelectedColor,
-                                          //   size: widget.tabIconSelectedSize,
-                                          // ),
-                                          // activeBadge != null
-                                          //     ? Positioned(
-                                          //   top: 0,
-                                          //   right: 0,
-                                          //   child: activeBadge!,
-                                          // )
-                                          //     : SizedBox(),
-                                          Positioned(
-                                              bottom: 10,
-                                              //right: 10,
-                                              left: size * 0.025,
-                                              child: Text(
-                                                selectedTab!,
-                                                style: const TextStyle(
-                                                  fontSize: 10,
-                                                  color: Color(0xffAE6F29),
-                                                ),
-                                              ))
-                                        ],
+                            child: SizedBox(
+                              height:
+                                  selectedTab == 'Home' ? 70 : widget.tabSize,
+                              width:
+                                  selectedTab == 'Home' ? 70 : widget.tabSize,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: widget.tabSelectedColor,
+                                ),
+                                child: Opacity(
+                                  opacity: fabIconAlpha,
+                                  child: Stack(
+                                    // alignment: Alignment.center,
+                                    children: [
+                                      Positioned(
+                                        right: size * 0.001,
+                                        left: 0,
+                                        top: selectedTab == 'Home' ? 0 : 10,
+                                        child: CustomSvgIcons(
+                                          icon: activeIcon!,
+                                          color: selectedTab != 'Home'
+                                              ? const Color(0xffAE6F29)
+                                              : null,
+                                          // widget.tabIconSelectedColor,
+                                          height:
+                                              selectedTab == 'Home' ? 70 : 25,
+                                          width:
+                                              selectedTab == 'Home' ? 70 : null,
+                                        ),
                                       ),
-                                    ),
+                                      // Icon(
+                                      //   activeIcon,
+                                      // color: widget.tabIconSelectedColor,
+                                      //   size: widget.tabIconSelectedSize,
+                                      // ),
+                                      // activeBadge != null
+                                      //     ? Positioned(
+                                      //   top: 0,
+                                      //   right: 0,
+                                      //   child: activeBadge!,
+                                      // )
+                                      //     : SizedBox(),
+                                      Positioned(
+                                        bottom: 10,
+                                        //right: 10,
+                                        left: size * 0.025,
+                                        child: Text(
+                                          selectedTab == 'Home'
+                                              ? ''
+                                              : selectedTab!,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            color: Color(0xffAE6F29),
+                                          ),
+                                        ),
+                                      )
+                                    ],
                                   ),
                                 ),
                               ),

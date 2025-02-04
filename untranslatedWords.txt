@@ -25,6 +25,10 @@
     "addToPlaylist",
     "removeFromPlaylist",
     "removeFromFav",
-    "addToFav"
+    "addToFav",
+    "myCoins",
+    "daivMandir",
+    "shloka",
+    "beejMantra"
   ]
 }

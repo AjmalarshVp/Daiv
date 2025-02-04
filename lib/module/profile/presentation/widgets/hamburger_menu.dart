@@ -38,7 +38,7 @@ class HamburgerMenu {
     ];
 
     final buttonData2 = [
-      {'label': appLocalization.termsAndConditionsData},
+      {'label': appLocalization.termsConditions},
       {'label': appLocalization.privacyPolicy},
       {'label': appLocalization.logout},
     ];

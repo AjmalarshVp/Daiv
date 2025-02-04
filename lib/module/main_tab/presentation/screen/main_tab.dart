@@ -102,11 +102,12 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           color: Colors.black,
           fontWeight: FontWeight.w500,
         ),
-        tabIconColor: Colors.black,
+        tabIconColor: _motionTabBarController.index == 0 ? null : Colors.black,
         tabIconSize: 28.0,
         tabIconSelectedSize: 26.0,
         tabSelectedColor: const Color(0xffECECEC),
-        tabIconSelectedColor: Colors.black,
+        tabIconSelectedColor:
+            _motionTabBarController.index == 0 ? null : Colors.black,
         tabBarColor: Colors.white,
         onTabItemSelected: (int value) {
           setState(() {
