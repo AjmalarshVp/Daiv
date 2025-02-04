@@ -406,7 +406,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                 right: 10,
                               ),
                               child: CommonSeeMoreListTile(
-                                txt: appLocalization.exploreTemple,
+                                txt: appLocalization.topTemples,
                                 seeMoreText: appLocalization.showMore,
                                 isSeeMore: true,
                                 onTap: () {
