@@ -408,7 +408,7 @@
   "proceed": "Proceed",
   "donation": "Donation",
   "minimumAmountDonation": "Minimum amount - ₹{minimumAmount}",
-  "youEarnedMudras": "You earned",
+  "youEarnedMudras": "You earned {coins}",
   "sevaOrderSuccess": "Seva Order Success",
   "mudrasOn": "Mudras on",
   "description": "Description",

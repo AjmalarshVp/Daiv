@@ -193,7 +193,8 @@ class _SongPlayerState extends State<SongPlayer>
                                               widget
                                                   .songs.songs[index.value].id,
                                               widget.songs.songs[index.value]
-                                                  .favourite,
+                                                      .favourite ??
+                                                  false,
                                               widget.songs.songs[index.value]
                                                   .songName);
                                       if (value != null) {

@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'motion-tab-controller.dart';
 import 'motion-tab-item.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 typedef MotionTabBuilder = Widget Function();
 
@@ -148,6 +149,9 @@ class _MotionTabBarState extends State<MotionTabBar>
                 : null;
           });
         }
+        setState(() {
+          activeIcon = icons[selectedTab];
+        });
       });
 
     _fadeFabInAnimation = Tween<double>(begin: 0, end: 1).animate(
@@ -164,6 +168,7 @@ class _MotionTabBarState extends State<MotionTabBar>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size.width;
+    final appLocalization = AppLocalizations.of(context)!;
     return Container(
       decoration: BoxDecoration(
         color: widget.tabBarColor,
@@ -254,9 +259,9 @@ class _MotionTabBarState extends State<MotionTabBar>
                             ),
                             child: SizedBox(
                               height:
-                                  selectedTab == 'Home' ? 70 : widget.tabSize,
+                                  selectedTab == appLocalization.home ? 70 : widget.tabSize,
                               width:
-                                  selectedTab == 'Home' ? 70 : widget.tabSize,
+                                  selectedTab == appLocalization.home ? 70 : widget.tabSize,
                               child: Container(
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
@@ -270,17 +275,17 @@ class _MotionTabBarState extends State<MotionTabBar>
                                       Positioned(
                                         right: size * 0.001,
                                         left: 0,
-                                        top: selectedTab == 'Home' ? 0 : 10,
+                                        top: selectedTab == appLocalization.home ? 0 : 10,
                                         child: CustomSvgIcons(
                                           icon: activeIcon!,
-                                          color: selectedTab != 'Home'
+                                          color: selectedTab != appLocalization.home
                                               ? const Color(0xffAE6F29)
                                               : null,
                                           // widget.tabIconSelectedColor,
                                           height:
-                                              selectedTab == 'Home' ? 70 : 25,
+                                              selectedTab == appLocalization.home ? 70 : 25,
                                           width:
-                                              selectedTab == 'Home' ? 70 : null,
+                                              selectedTab == appLocalization.home ? 70 : null,
                                         ),
                                       ),
                                       // Icon(
@@ -300,7 +305,7 @@ class _MotionTabBarState extends State<MotionTabBar>
                                         //right: 10,
                                         left: size * 0.025,
                                         child: Text(
-                                          selectedTab == 'Home'
+                                          selectedTab == appLocalization.home
                                               ? ''
                                               : selectedTab!,
                                           textAlign: TextAlign.center,

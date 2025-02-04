@@ -63,38 +63,6 @@ class _BookReadScreenState extends State<BookReadScreen> {
     });
   }
 
-  void _splitTextIntoPages() {
-    final renderBox = context.findRenderObject() as RenderBox;
-    final screenWidth = renderBox.size.width;
-    final screenHeight = renderBox.size.height - 410;
-    final textStyle =
-        Theme.of(context).extension<TextStyleThemeExtension>()!.regular14!;
-
-    final TextPainter textPainter = TextPainter(
-      textDirection: TextDirection.ltr,
-    );
-    final List<String> words = _chapterContent.split(' ');
-
-    String currentPage = '';
-    _pages.clear();
-
-    for (var word in words) {
-      final testPage = currentPage.isEmpty ? word : '$currentPage $word';
-      textPainter.text = TextSpan(text: testPage, style: textStyle);
-      textPainter.layout(maxWidth: screenWidth);
-      if (textPainter.height > screenHeight) {
-        _pages.add(currentPage);
-        currentPage = word;
-      } else {
-        currentPage = testPage;
-      }
-    }
-
-    if (currentPage.isNotEmpty) {
-      _pages.add(currentPage);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -351,7 +319,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value - 2; // Decrease font size
+                    if (_fontSize.value > 13) {
+                      _fontSize.value = _fontSize.value - 2;
+                    }
                   },
                   child: Column(
                     children: [
@@ -389,7 +359,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value + 2; // Decrease font size
+                    if (_fontSize.value < 19) {
+                      _fontSize.value = _fontSize.value + 2;
+                    }
                   },
                   child: Column(
                     children: [
