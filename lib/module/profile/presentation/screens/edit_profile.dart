@@ -26,6 +26,7 @@ import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
 import 'bloc/edit_profile_event.dart';
 import 'bloc/edit_profile_state.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfilePage extends StatefulWidget {
   @override
@@ -136,6 +137,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final TextFieldValidators textFieldValidators =
         TextFieldValidators(context: context);
     final theme = Theme.of(context);
@@ -153,7 +156,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
           }
           if (state is VerificationMailSent) {
             if (state.error) {
-              CustomSnackBar(context: context, message: 'Email sent.')
+              CustomSnackBar(
+                      context: context, message: appLocalization.emailSent)
                   .showSuccess();
             }
           }
@@ -177,7 +181,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('OTP Verified!')),
+              SnackBar(content: Text(appLocalization.otpVerified)),
             );
           }
         }, builder: (context, state) {
@@ -190,7 +194,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             resizeToAvoidBottomInset: true,
             extendBody: false,
             appBar: CustomAppBar(
-              title: 'Profile',
+              title: appLocalization.profile,
               titleStyle: style.bold18!,
               favIcon: false,
               notificationIcon: false,
@@ -249,7 +253,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             24.hGap,
                             CustomTextFormField(
                               textEditingController: _nameController,
-                              labelText: 'Name',
+                              labelText: appLocalization.name,
                               labelStyle: style.bold14!,
                               focusNode: nameFocus,
                               inputFormatters: [
@@ -263,7 +267,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             20.hGap,
                             CustomTextFormField(
                               textEditingController: _bioController,
-                              labelText: 'Bio',
+                              labelText: appLocalization.bio,
                               labelStyle: style.bold14!,
                               focusNode: bioFocus,
                               style: style.bold14!,
@@ -272,7 +276,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             Align(
                               alignment: Alignment.centerLeft,
                               child: TextWidget(
-                                textContent: 'Phone Number*',
+                                textContent: appLocalization.phoneNumber,
                                 tStyle: style.bold14!,
                               ),
                             ),
@@ -361,7 +365,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                   0; // Invalid or incomplete number
                                             }
                                           },
-                                          decoration: const InputDecoration(
+                                          decoration: InputDecoration(
                                             filled: true,
                                             fillColor: Colors.transparent,
                                             border: InputBorder.none,
@@ -369,7 +373,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             focusedBorder: InputBorder.none,
                                             enabledBorder: InputBorder.none,
                                             errorBorder: InputBorder.none,
-                                            hintText: "Phone Number",
+                                            hintText:
+                                                appLocalization.phoneNumber,
                                           ),
                                           cursorColor: Colors.black,
                                           style: style.bold14!,
@@ -455,7 +460,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             child: isChange
                                                 ? SizedBox()
                                                 : TextWidget(
-                                                    textContent: "Send OTP",
+                                                    textContent:
+                                                        appLocalization.sendOtp,
                                                     tStyle: themeData
                                                         .extension<
                                                             TextStyleThemeExtension>()!
@@ -566,7 +572,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     _phoneController.clear();
                                   },
                                   child: TextWidget(
-                                    textContent: 'Change Number',
+                                    textContent: appLocalization.changeNumber,
                                     tStyle: themeData
                                         .extension<TextStyleThemeExtension>()!
                                         .semiBold12!
@@ -583,7 +589,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             Align(
                               alignment: Alignment.centerLeft,
                               child: TextWidget(
-                                textContent: 'Email ID',
+                                textContent: appLocalization.emailId,
                                 tStyle: style.bold14!,
                               ),
                             ),
@@ -621,7 +627,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                   0; // Invalid email
                                             }
                                           },
-                                          decoration: const InputDecoration(
+                                          decoration: InputDecoration(
                                             filled: true,
                                             fillColor: Colors.transparent,
                                             border: InputBorder.none,
@@ -629,7 +635,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             focusedBorder: InputBorder.none,
                                             enabledBorder: InputBorder.none,
                                             errorBorder: InputBorder.none,
-                                            hintText: "Email ID",
+                                            hintText: appLocalization.emailId,
                                           ),
                                           cursorColor: Colors.black,
                                           style: const TextStyle(
@@ -661,7 +667,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                       const EdgeInsets.only(
                                                           right: 8.0),
                                                   child: TextWidget(
-                                                    textContent: 'Verify',
+                                                    textContent:
+                                                        appLocalization.verify,
                                                     tStyle: themeData
                                                         .extension<
                                                             TextStyleThemeExtension>()!
@@ -724,16 +731,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           if (message.contains("successfully")) {
                             showCustomBottomSheet(
                               context: context,
-                              message: 'Updated',
-                              description: 'Your profile updated successfully.',
+                              message: appLocalization.updated,
+                              description:
+                                  appLocalization.profileUpdatedSuccessfully,
                               icon: Icons.check_circle_outline,
                               iconColor: Colors.green,
                             );
                           } else {
                             showCustomBottomSheet(
                               context: context,
-                              message: 'Error',
-                              description: 'Failed to update profile.',
+                              // message: 'Error',
+                              message: appLocalization.error,
+                              description:
+                                  appLocalization.failedToUpdateProfile,
+                              // description: 'Failed to update profile.',
                               icon: Icons.error_outline,
                               iconColor: Colors.red,
                             );
@@ -747,7 +758,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         }
                       }
                     },
-                    label: 'Update',
+                    label: appLocalization.update,
                     isDisable: (_nameController.text.isEmpty ||
                         _emailController.text.isEmpty ||
                         _phoneController.text.isEmpty),

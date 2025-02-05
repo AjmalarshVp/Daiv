@@ -163,7 +163,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                     ),
                                     8.wGap,
                                     Text(
-                                      'No Audio',
+                                      appLocalizations.noAudio,
                                       style: style.regularWhite14?.copyWith(
                                         color: Colors.white,
                                       ),
@@ -297,7 +297,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                               ),
                                               10.hGap,
                                               Text(
-                                                'Are you sure you want to delete?',
+                                                appLocalizations
+                                                    .areYouSureDelete,
                                                 style: style.bold14,
                                               ),
                                               20.hGap,
@@ -306,7 +307,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                   Expanded(
                                                     child: CommonElevatedButton(
                                                       shadow: true,
-                                                      label: 'Delete',
+                                                      label: appLocalizations
+                                                          .delete,
                                                       onPressed: () {
                                                         final bloc = ReelBloc(
                                                             reelApi:
@@ -331,7 +333,8 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                           context.pop(),
                                                       shadow: true,
                                                       // isBorderEnable: true,
-                                                      label: 'Cancel',
+                                                      label: appLocalizations
+                                                          .cancel,
                                                       bgColor:
                                                           Color(0xffFFFFFF),
                                                       textColor: Colors.black,
@@ -349,7 +352,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                         CustomSvgIcons(
                                             icon: SvgIcons.deleteIcon),
                                         5.wGap,
-                                        Text('Delete Clip',
+                                        Text(appLocalizations.deleteClip,
                                             style: style.bold14),
                                       ],
                                     ),

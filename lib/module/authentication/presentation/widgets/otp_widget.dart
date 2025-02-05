@@ -99,13 +99,11 @@ class _OtpWidgetState extends State<OtpWidget> {
       otpFieldStyle = errorStyle;
     }
     final ThemeData themeData = Theme.of(context);
-
     final appLocalizations = AppLocalizations.of(context)!;
-
     return Column(
       children: [
         TextWidget(
-          textContent: 'OTP Verification',
+          textContent: appLocalizations.otpVerification,
           tStyle:
               themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
                     color: Colors.black,
@@ -115,8 +113,10 @@ class _OtpWidgetState extends State<OtpWidget> {
         Align(
           alignment: Alignment.centerLeft,
           child: TextWidget(
-            textContent:
-                ' Enter OTP received on  ${widget.countryCode} ${widget.phoneNumber}',
+            textContent: appLocalizations.enterOtpReceived(
+              widget.countryCode,
+              widget.phoneNumber,
+            ),
             tStyle: themeData
                 .extension<TextStyleThemeExtension>()!
                 .regular16Gray!
@@ -165,7 +165,7 @@ class _OtpWidgetState extends State<OtpWidget> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextWidget(
-                      textContent: 'Invalid OTP',
+                      textContent: appLocalizations.invalidOtp,
                       tStyle: themeData
                           .extension<TextStyleThemeExtension>()!
                           .regular14Red!
@@ -192,8 +192,8 @@ class _OtpWidgetState extends State<OtpWidget> {
                     .regular12Grey!,
                 TextSpan(
                   children: <TextSpan>[
-                    const TextSpan(
-                      text: 'Resend OTP in',
+                    TextSpan(
+                      text: appLocalizations.resendOtpIn,
                     ),
                     TextSpan(
                       text: ' $zero$value ',
@@ -216,7 +216,7 @@ class _OtpWidgetState extends State<OtpWidget> {
                   );
                 },
                 child: TextWidget(
-                  textContent: 'Resend OTP',
+                  textContent: appLocalizations.resendOtp,
                   tStyle: themeData
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!

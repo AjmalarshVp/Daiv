@@ -27,7 +27,6 @@ import 'package:daiv/module/community_screen/presentation/screen/community_info.
 import 'package:daiv/module/community_screen/presentation/screen/community_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/explore_channels_list_screen.dart';
 import 'package:daiv/module/community_screen/presentation/screen/temple_image_view_screen.dart';
-import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/module/favourites/presentation/screens/music_seemore_screen.dart';
@@ -239,7 +238,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.templeScreen,
-      builder: (context, state) => const TempleScreen(),
+      builder: (context, state) => TempleScreen(
+        img: state.extra as String,
+      ),
     ),
 
     GoRoute(
@@ -324,7 +325,8 @@ final router = GoRouter(
       builder: (context, state) => CategoryVideo(
         argument: state.extra as CategoryVideoArgument,
       ),
-    ),GoRoute(
+    ),
+    GoRoute(
       path: Routes.trendingVideo,
       builder: (context, state) => TrendingVideo(
         argument: state.extra as TrendingVideoArgument,
@@ -652,9 +654,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.bookShowMore,
-      builder: (context, state) => const BookSeeMoreScreen(
-
-      ),
+      builder: (context, state) => const BookSeeMoreScreen(),
     ),
     GoRoute(
       path: Routes.savedItemsScreen,

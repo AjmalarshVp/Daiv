@@ -16,6 +16,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JumbleGameScreen extends StatefulWidget {
   const JumbleGameScreen({super.key});
@@ -79,6 +80,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) =>
           JumbleBloc(JumbleGameRepositoryImpl())..add(GetJumbleGameDataEvent()),
@@ -100,8 +102,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                   isTimesUp = true;
                   GameDialogBox.showFailureDialog(
                     context,
-                    buttonName: 'Try again!',
-                    desc: 'Time is up!',
+                    buttonName: appLocalization.tryAgain,
+                    desc: appLocalization.timeIsUp,
                     onTap: () {
                       context.pop();
                       context.pop();
@@ -125,15 +127,15 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
               timer?.cancel();
               if (jumbleGameResult!.currentAttemptSuccessful!) {
                 GameDialogBox.showWohDialog(context,
-                    desc: 'Congratulations Levelled Up',
-                    buttonName: 'Go to levels', onTap: () {
+                    desc: appLocalization.congratsLevelledUp,
+                    buttonName: appLocalization.goToLevels, onTap: () {
                   context.pop();
                   context.pop();
                 }, coins: jumbleGameResult!.pointsEarned?.toInt() ?? 0);
               } else {
                 GameDialogBox.showFailureDialog(context,
-                    buttonName: 'Try again!',
-                    desc: 'Try again, make it count!', onTap: () {
+                    buttonName: appLocalization.tryAgain,
+                    desc: appLocalization.tryAgainMakeItCount, onTap: () {
                   context.pop();
                   context.pop();
                 });
@@ -157,7 +159,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             return CustomScaffold(
               backgroundColor: Colors.white,
               appBar: CustomAppBar(
-                title: 'Level ${jumbleWordData?.nextLevel?.toString()}',
+                title:
+                    '${appLocalization.level} ${jumbleWordData?.nextLevel?.toString()}',
                 action: [
                   ValueListenableBuilder(
                     valueListenable: timeVal,
@@ -350,7 +353,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(1.0),
                           child: CommonElevatedButton(
-                            label: 'Check',
+                            label: appLocalization.check,
                             bgColor: Colors.white,
                             textColor:
                                 availableWords.length == selectedWords.length

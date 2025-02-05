@@ -70,6 +70,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   }
 
   void showBottomSheet(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     showModalBottomSheet(
@@ -87,7 +89,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextWidget(
-                    textContent: 'Contact Us',
+                    textContent: appLocalization.contactUs,
                     tStyle: style.bold18!.copyWith(
                       color: Colors.black,
                     ),
@@ -188,8 +190,10 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: '+91 8951264763'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text('Text copied to clipboard!')),
+                                SnackBar(
+                                    content: Text(
+                                  appLocalization.textCopiedToClipboard,
+                                )),
                               );
                               Navigator.pop(context);
                             },
@@ -252,6 +256,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
               }
             },
             builder: (context, state) {
+              final appLocalization = AppLocalizations.of(context)!;
               return SingleChildScrollView(
                 child: Column(
                   children: [
@@ -292,7 +297,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                       );
                                     }
                                     return CustomButton(
-                                      label: isJoined ? 'Leave' : 'Join',
+                                      label: isJoined
+                                          ? appLocalization.leave
+                                          : appLocalization.join,
                                       textColor: Colors.black,
                                       bgColor: Colors.white,
                                       onPressed: () {
@@ -306,12 +313,14 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                           isJoined = !isJoined;
                                           if (isJoined) {
                                             CustomSnackBar(
-                                              message: 'Channel Joined',
+                                              message:
+                                                  appLocalization.channelJoined,
                                               context: context,
                                             ).showSuccess();
                                           } else {
                                             CustomSnackBar(
-                                              message: 'Channel Left',
+                                              message:
+                                                  appLocalization.channelLeft,
                                               context: context,
                                             ).showSuccess();
                                           }
@@ -418,8 +427,61 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       ),
                     ),
                     if (templeData != null)
+                      if (templeData!.sevas.isNotEmpty)
+                        SevaWidget(
+                          seva: templeData!.sevas,
+                          onSevaAdd1: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onSevaAdd2: (v, name) {
+                            for (var i in AllData.sevas) {
+                              if (i.itemName != name) {
+                                AllData.sevas.add(
+                                  Seva(
+                                    itemType: '',
+                                    itemId: 0,
+                                    thumbnailUrl: '',
+                                    price: v,
+                                    description: '',
+                                    itemName: name,
+                                  ),
+                                );
+                                calculateTotalAmount();
+                              }
+                            }
+                          },
+                          onSevaAdd3: (v, name) {
+                            AllData.sevas.add(
+                              Seva(
+                                itemType: '',
+                                itemId: 0,
+                                thumbnailUrl: '',
+                                price: v,
+                                description: '',
+                                itemName: name,
+                              ),
+                            );
+                            calculateTotalAmount();
+                          },
+                        ),
+                    if (templeData != null)
                       if (templeData!.donations.isNotEmpty)
                         DonationWidget(
+                          donations: templeData!.donations,
                           onDonationAdd1: (v, title) {
                             print('val is $v');
                             for (var i in AllData.donations) {
@@ -476,6 +538,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                     if (templeData != null)
                       if (templeData!.prasadhams.isNotEmpty)
                         PrasadhamWidget(
+                          prasadhams: templeData!.prasadhams,
                           onTotalAmountChange1: (v, name, q) {
                             for (var i in AllData.prasadhams) {
                               if (i.name != name) {
@@ -505,57 +568,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             }
                           },
                         ),
-                    if (templeData != null)
-                      if (templeData!.sevas.isNotEmpty)
-                        SevaWidget(
-                          onSevaAdd1: (v, name) {
-                            for (var i in AllData.sevas) {
-                              if (i.itemName != name) {
-                                AllData.sevas.add(
-                                  Seva(
-                                    itemType: '',
-                                    itemId: 0,
-                                    thumbnailUrl: '',
-                                    price: v,
-                                    description: '',
-                                    itemName: name,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                          onSevaAdd2: (v, name) {
-                            for (var i in AllData.sevas) {
-                              if (i.itemName != name) {
-                                AllData.sevas.add(
-                                  Seva(
-                                    itemType: '',
-                                    itemId: 0,
-                                    thumbnailUrl: '',
-                                    price: v,
-                                    description: '',
-                                    itemName: name,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                          onSevaAdd3: (v, name) {
-                            AllData.sevas.add(
-                              Seva(
-                                itemType: '',
-                                itemId: 0,
-                                thumbnailUrl: '',
-                                price: v,
-                                description: '',
-                                itemName: name,
-                              ),
-                            );
-                            calculateTotalAmount();
-                          },
-                        ),
                   ],
                 ),
               );
@@ -580,7 +592,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: CommonElevatedButton(
-                      label: 'Contact Us',
+                      label: AppLocalizations.of(context)!.contactUs,
                       isDisable: false,
                       bgColor: null,
                       onPressed: () {
@@ -612,7 +624,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
     if (count >= 1000) {
       return '${(count / 1000).toStringAsFixed(1)}k Reviews';
     } else {
-      return '$count Reviews';
+      return '$count appLocalization.reviews';
     }
   }
 
@@ -658,14 +670,18 @@ class DonationWidget extends StatelessWidget {
     required this.onDonationAdd1,
     required this.onDonationAdd2,
     required this.onDonationAdd3,
+    required this.donations,
   });
 
   final void Function(int, String) onDonationAdd1;
   final void Function(int, String) onDonationAdd2;
   final void Function(int, String) onDonationAdd3;
+  final List<temple.Donation> donations;
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -674,45 +690,55 @@ class DonationWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
-            'Donation',
+          title: Text(
+            appLocalizations.donation,
             style: TextStyle(
               fontSize: 16,
               color: Color(0xFF8D8E9F),
               fontWeight: FontWeight.w600,
             ),
           ),
-          children: [
-            DonationItem(
-              imageUrl:
-                  'https://static.sadhguru.org/d/46272/1653300374-annadhanam-1000x600.jpg',
-              title: 'Anna Danam',
-              description: 'Minimum Amount - ₹800',
+          children: List.generate(donations.length, (idx) {
+            return DonationItem(
+              imageUrl: donations[idx].thumbnailUrl ?? '',
+              title: donations[idx].itemName ?? "",
+              description: 'Minimum Amount - ₹${donations[idx].price}',
               onDonateButtonClick: (v) {
                 onDonationAdd1(v, 'Anna Danam');
               },
-            ),
-            10.hGap,
-            DonationItem(
-              imageUrl:
-                  'https://www.pillaicenter.com/specials/wp-content/uploads/2023/05/Individual-Vastra-Dhanam400.jpg',
-              title: 'Vastra Danam',
-              description: 'Minimum Amount - ₹800',
-              onDonateButtonClick: (v) {
-                onDonationAdd2(v, 'Vastra Danam');
-              },
-            ),
-            10.hGap,
-            DonationItem(
-              imageUrl:
-                  'https://repository.education.gov.in/wp-content/uploads/bfi_thumb/ie-1-o7efl4akagds809as1la7z2u7o2x3py6j3j8dak1nc.jpg',
-              title: 'Education Danam',
-              description: 'Minimum Amount - ₹800',
-              onDonateButtonClick: (v) {
-                onDonationAdd3(v, 'Education Danam');
-              },
-            ),
-          ],
+            );
+          }),
+          // children: [
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://static.sadhguru.org/d/46272/1653300374-annadhanam-1000x600.jpg',
+          //     title: 'Anna Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd1(v, 'Anna Danam');
+          //     },
+          //   ),
+          //   10.hGap,
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://www.pillaicenter.com/specials/wp-content/uploads/2023/05/Individual-Vastra-Dhanam400.jpg',
+          //     title: 'Vastra Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd2(v, 'Vastra Danam');
+          //     },
+          //   ),
+          //   10.hGap,
+          //   DonationItem(
+          //     imageUrl:
+          //         'https://repository.education.gov.in/wp-content/uploads/bfi_thumb/ie-1-o7efl4akagds809as1la7z2u7o2x3py6j3j8dak1nc.jpg',
+          //     title: 'Education Danam',
+          //     description: 'Minimum Amount - ₹800',
+          //     onDonateButtonClick: (v) {
+          //       onDonationAdd3(v, 'Education Danam');
+          //     },
+          //   ),
+          // ],
         ),
       ),
     );
@@ -744,6 +770,7 @@ class _DonationItemState extends State<DonationItem> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
       child: Column(
@@ -796,12 +823,24 @@ class _DonationItemState extends State<DonationItem> {
               ),*/
             ],
           ),
+
           Text(
-            'Minimum amount - ₹$minimumAmount',
+            appLocalization.minimumAmountDonation(minimumAmount.toString(), ''),
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),
           ),
+
+          // Text(
+          //
+          //
+          //
+          //
+          //   'Minimum amount - ₹$minimumAmount',
+          //   style: const TextStyle(
+          //     color: Color(0xFF67687C),
+          //   ),
+          // ),
           Visibility(
             visible: isTextFieldVisible,
             child: Row(
@@ -828,7 +867,7 @@ class _DonationItemState extends State<DonationItem> {
                             color: Theme.of(context).disabledColor,
                           ),
                         ),
-                        hintText: 'Amount',
+                        hintText: appLocalization.amount,
                         suffix: GestureDetector(
                           onTap: () {
                             if (isTextFieldVisible) {
@@ -841,16 +880,18 @@ class _DonationItemState extends State<DonationItem> {
                               widget.onDonateButtonClick(0);
                             }
                           },
-                          child: const GradientBorderContainer(
+                          child: GradientBorderContainer(
                             height: 32,
                             width: 120,
-                            gradientColors: [
+                            gradientColors: const [
                               Color(0xFFFFEAAE),
                               Color(0xFFCD9738),
                             ],
                             borderRadius: 8,
                             padding: EdgeInsets.zero,
-                            child: Text('Donate'),
+                            child: Text(
+                              appLocalization.donate,
+                            ),
                           ),
                         ),
                       ),
@@ -871,13 +912,16 @@ class PrasadhamWidget extends StatelessWidget {
     super.key,
     required this.onTotalAmountChange1,
     required this.onTotalAmountChange2,
+    required this.prasadhams,
   });
 
   final void Function(int, String, int) onTotalAmountChange1;
   final void Function(int, String, int) onTotalAmountChange2;
+  final List<temple.Donation> prasadhams;
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -886,8 +930,8 @@ class PrasadhamWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ExpansionTile(
-          title: const Text(
-            'Prasadham',
+          title: Text(
+            appLocalization.prasadam,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -938,44 +982,56 @@ class PrasadhamWidget extends StatelessWidget {
                       ),
                     ],
                   ),*/
-                  Row(
-                    children: [
-                      CustomSvgIcons(
-                        icon: SvgIcons.box,
-                      ),
-                      const SizedBox(width: 5),
-                      const Text(
-                        'Expected delivery in 7–8 days',
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
+                  // Row(
+                  //   children: [
+                  //     CustomSvgIcons(
+                  //       icon: SvgIcons.box,
+                  //     ),
+                  //     const SizedBox(width: 5),
+                  //     Text(
+                  //       appLocalization.expectedDeliveryIn7to8Days,
+                  //       style: const TextStyle(color: Colors.grey),
+                  //     ),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 10),
                   // Product List
-                  ProductItem(
-                    imageUrl:
-                        'https://www.ruchikrandhap.com/wp-content/uploads/2020/09/Coconut-Laddoos_1-1.jpg',
-                    title: 'Ladoo',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: 1600,
-                    weight: '500 grams',
-                    onTotalAmountChange: (v) {
-                      onTotalAmountChange1(v, 'Ladoo', 500);
-                    },
-                  ),
-                  ProductItem(
-                    imageUrl:
-                        'https://www.relishthebite.com/wp-content/uploads/2015/01/CurdRice-3.jpg',
-                    title: 'Curd Rice',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 800,
-                    weight: '500 grams',
-                    onTotalAmountChange: (v) {
-                      onTotalAmountChange1(v, 'Curd Rice', 500);
-                    },
-                  ),
+                  ...List.generate(prasadhams.length, (idx) {
+                    return ProductItem(
+                      imageUrl: prasadhams[idx].thumbnailUrl ?? '',
+                      title: prasadhams[idx].itemName ?? '',
+                      description: prasadhams[idx].description ?? '',
+                      price: prasadhams[idx].price?.toInt() ?? 0,
+                      weight: prasadhams[idx].quantity ?? '0 grams',
+                      onTotalAmountChange: (v) {
+                        onTotalAmountChange1(v, 'Ladoo', 500);
+                      },
+                    );
+                  })
+                  // ProductItem(
+                  //   imageUrl:
+                  //       'https://www.ruchikrandhap.com/wp-content/uploads/2020/09/Coconut-Laddoos_1-1.jpg',
+                  //   title: 'Ladoo',
+                  //   description:
+                  //       'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+                  //   price: 1600,
+                  //   weight: '500 grams',
+                  //   onTotalAmountChange: (v) {
+                  //     onTotalAmountChange1(v, 'Ladoo', 500);
+                  //   },
+                  // ),
+                  // ProductItem(
+                  //   imageUrl:
+                  //       'https://www.relishthebite.com/wp-content/uploads/2015/01/CurdRice-3.jpg',
+                  //   title: 'Curd Rice',
+                  //   description:
+                  //       'The Meenakshi Temple complex is literally a city – one of the largest...',
+                  //   price: 800,
+                  //   weight: '500 grams',
+                  //   onTotalAmountChange: (v) {
+                  //     onTotalAmountChange1(v, 'Curd Rice', 500);
+                  //   },
+                  // ),
                 ],
               ),
             ),
@@ -1021,6 +1077,7 @@ class _ProductItemState extends State<ProductItem> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: Row(
@@ -1055,16 +1112,18 @@ class _ProductItemState extends State<ProductItem> {
                   style: const TextStyle(fontSize: 14, color: Colors.grey),
                 ),
                 const SizedBox(height: 10),
-                const GradientBorderContainer(
+                GradientBorderContainer(
                   height: 32,
                   width: 120,
-                  gradientColors: [
+                  gradientColors: const [
                     Color(0xFFFFEAAE),
                     Color(0xFFCD9738),
                   ],
                   borderRadius: 12,
                   padding: EdgeInsets.zero,
-                  child: Text('500 grams'),
+                  child: Text(
+                    '${widget.weight} ${appLocalization.grams} ',
+                  ),
                 ),
               ],
             ),
@@ -1168,14 +1227,18 @@ class SevaWidget extends StatelessWidget {
     required this.onSevaAdd1,
     required this.onSevaAdd2,
     required this.onSevaAdd3,
+    required this.seva,
   });
 
   final void Function(int, String) onSevaAdd1;
   final void Function(int, String) onSevaAdd2;
   final void Function(int, String) onSevaAdd3;
+  final List<temple.Donation> seva;
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Card(
@@ -1185,7 +1248,7 @@ class SevaWidget extends StatelessWidget {
         ),
         child: ExpansionTile(
           title: Text(
-            'Seva',
+            appLocalization.seva,
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -1196,52 +1259,66 @@ class SevaWidget extends StatelessWidget {
               padding: EdgeInsets.all(7),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Seva List
-                  SevaItem(
-                    imageUrl:
-                        'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
-                    title: 'Bhajan Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                    price: 800,
+                children: List.generate(seva.length, (idx) {
+                  return SevaItem(
+                    imageUrl: seva[idx].thumbnailUrl ?? '',
+                    title: seva[idx].itemName ?? '',
+                    description: seva[idx].description ?? '',
+                    price: seva[idx].price?.toInt() ?? 0,
                     resources: [
-                      'Prasadam will be Provided',
+                      // 'Prasadam will be Provided',
                     ],
                     onAddItem: (v) {
                       onSevaAdd1(v, 'Bhajan Seva');
                     },
-                  ),
-                  SevaItem(
-                    imageUrl:
-                        'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
-                    title: 'Archana Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 500,
-                    resources: [
-                      'Prasadam will be Provided',
-                      'Video recording is available',
-                    ],
-                    onAddItem: (v) {
-                      onSevaAdd1(v, 'Archana Seva');
-                    },
-                  ),
-                  SevaItem(
-                    imageUrl:
-                        'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
-                    title: 'Abhishekam Seva',
-                    description:
-                        'The Meenakshi Temple complex is literally a city – one of the largest...',
-                    price: 400,
-                    resources: [
-                      'Prasadam will be Provided',
-                    ],
-                    onAddItem: (v) {
-                      onSevaAdd1(v, 'Abhishekam Seva');
-                    },
-                  ),
-                ],
+                  );
+                }),
+                // children: [
+                //   // Seva List
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
+                //     title: 'Bhajan Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
+                //     price: 800,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Bhajan Seva');
+                //     },
+                //   ),
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
+                //     title: 'Archana Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
+                //     price: 500,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //       'Video recording is available',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Archana Seva');
+                //     },
+                //   ),
+                //   SevaItem(
+                //     imageUrl:
+                //         'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
+                //     title: 'Abhishekam Seva',
+                //     description:
+                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
+                //     price: 400,
+                //     resources: [
+                //       'Prasadam will be Provided',
+                //     ],
+                //     onAddItem: (v) {
+                //       onSevaAdd1(v, 'Abhishekam Seva');
+                //     },
+                //   ),
+                // ],
               ),
             ),
           ],

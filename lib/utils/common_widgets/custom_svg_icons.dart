@@ -191,6 +191,8 @@ class SvgIcons {
   static String camSwitch = "assets/svg/cam_switch.svg";
   static String musicOutlinedIcon = "assets/svg/music.svg";
   static String boxalphabet = "assets/svg/boxalphabet.svg";
+  static String beejMantraIcon = "assets/svg/beej_mantra.svg";
+  static String shlokaIcon = "assets/svg/shloka.svg";
   static String calender = "assets/svg/calender.svg";
   static String alphabet = "assets/svg/alphabet.svg";
   static String selectedImage = "assets/svg/selected_image.svg";
@@ -260,4 +262,5 @@ class SvgIcons {
   static String cross_icon = "assets/svg/cross_icon.svg";
 
   static String levelsDisabledIcon = "assets/svg/level_disabled_icon.svg";
+  static String homeTempIcon = "assets/svg/home_temp.svg";
 }

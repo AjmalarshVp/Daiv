@@ -3,6 +3,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
@@ -14,7 +15,7 @@ class SpinnerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: Container(
@@ -67,7 +68,7 @@ class SpinnerWidget extends StatelessWidget {
                                     width: 20,
                                   ),
                                   Text(
-                                    "Bhagya Chakra",
+                                    appLocalization.bhagyaChakra,
                                     style: theme
                                         .extension<TextStyleThemeExtension>()
                                         ?.medium12,
@@ -80,7 +81,7 @@ class SpinnerWidget extends StatelessWidget {
                           SizedBox(
                             width: size.width / 1.9,
                             child: Text(
-                              '"Your lucky spin is just a click away!"',
+                              '"${appLocalization.yourLuckySpin}"',
                               style: theme
                                   .extension<TextStyleThemeExtension>()
                                   ?.medium18,
@@ -95,9 +96,10 @@ class SpinnerWidget extends StatelessWidget {
                       context.push(Routes.bhagyaChakraLandingPage);
                     },
                     shadow: true,
-                    label: "Spin Now",
-                    width: 90,
-                    height: 42,
+                    label: appLocalization.spinNow,
+
+                    // width: 90,
+                    height: 42.h,
                     labelTStyle:
                         const TextStyle(color: Colors.white, fontSize: 12),
                   )

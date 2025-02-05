@@ -1,10 +1,12 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fvp/fvp.dart' as fvp;
 import 'firebase_options.dart';
@@ -34,14 +36,39 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeUtil.init(context);
 
-    return MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaler: const TextScaler.linear(1.0)),
-      child: MaterialApp.router(
-        routerConfig: router,
-        debugShowCheckedModeBanner: false,
-        theme: themeData,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+    return BlocProvider<ChangeLanguageBloc>(
+      create: (context) =>
+          ChangeLanguageBloc()..add(CheckIfAlreadySelectedLocaleExistsEvent()),
+      child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
+        builder: (context, state) {
+          if (state is NewLanguageSelectedState) {
+            return MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.0)),
+              child: MaterialApp.router(
+                locale: state.locale,
+                themeMode: ThemeMode.light,
+                theme: themeData,
+                debugShowCheckedModeBanner: false,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                routerConfig: router,
+              ),
+            );
+          }
+          return MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.0)),
+            child: MaterialApp.router(
+              locale: const Locale('en'),
+              routerConfig: router,
+              debugShowCheckedModeBanner: false,
+              theme: themeData,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+            ),
+          );
+        },
       ),
     );
   }

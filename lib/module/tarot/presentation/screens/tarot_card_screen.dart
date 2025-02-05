@@ -8,6 +8,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TarotCardScreen extends StatefulWidget {
   const TarotCardScreen({super.key});
@@ -21,10 +22,11 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Divine Message',
+        title: appLocalization.divineMessage,
         favIcon: false,
         cartIcon: false,
       ),
@@ -45,7 +47,7 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
                 20.hGap,
                 TextWidget(
                   maxLines: 2,
-                  textContent: '"What Will You Choose ? Card or Number',
+                  textContent: '"${appLocalization.whatWillYouChoose}"',
                   tStyle: style.semiBold24!.copyWith(
                     color: Colors.black,
                   ),
@@ -63,7 +65,7 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SelectingCard(
-                      cardDsc: '“Every Card Has a Story, Waiting for You!”',
+                      cardDsc: '“${appLocalization.everyCardHasStory}”',
                       cardAssets: AssetsPath.tarotCardSelectorCard,
                       onPressed: () => context.push(Routes.sacredCardsScreen),
                     ),

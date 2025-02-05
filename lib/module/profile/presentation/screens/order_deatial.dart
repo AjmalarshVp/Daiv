@@ -7,6 +7,7 @@ import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PoojaDetailsPage extends StatefulWidget {
   final List<Map<String, String>>
@@ -95,6 +96,9 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
+
     return CustomScaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
@@ -170,7 +174,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ),
                               8.hGap,
                               TextWidget(
-                                textContent: 'Experience  ${widget.experience}',
+                                textContent:  '${appLocalization.experience}  ${widget.experience}',
                                 tStyle: style.regular13!.copyWith(
                                   color: Colors.grey.shade500,
                                 ),
@@ -179,7 +183,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               Row(
                                 children: [
                                   TextWidget(
-                                    textContent: 'Rating ${widget.rating}',
+                                    textContent: '${appLocalization.ratings}  ${widget.rating}',
                                     tStyle: style.regular13!.copyWith(
                                       color: Colors.grey.shade500,
                                     ),
@@ -192,7 +196,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               ),
                               8.hGap,
                               TextWidget(
-                                textContent: 'Order I ${widget.orderid}',
+                                textContent: '${appLocalization.orderId}  ${widget.orderid}',
                                 tStyle: style.regular13!.copyWith(
                                   color: Colors.grey.shade500,
                                 ),
@@ -204,7 +208,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     15.hGap,
                     RichText(
                       text: TextSpan(
-                        text: 'Date : ', // Heading text
+                        text:   '${appLocalization.date} :  ',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
@@ -224,7 +228,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     5.hGap,
                     RichText(
                       text: TextSpan(
-                        text: 'Time: ', // Heading text
+                        text: '${appLocalization.time} :  ', // Heading text
                         style: TextStyle(
                           fontWeight:
                               FontWeight.bold, // Bold style for the heading
@@ -245,7 +249,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     10.hGap,
                     if (widget.status == 'Cancelled')
                       TextWidget(
-                        textContent: 'Item Cancelled - Refund Successful',
+                        textContent:   appLocalization.itemCancelledRefund ,
                         tStyle: style.regular15!.copyWith(
                           color: Colors.red,
                         ),
@@ -279,7 +283,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 ),
                                 alignment: Alignment.center, // Center the text
                                 child: TextWidget(
-                                  textContent: "Rate us",
+                                  textContent:  appLocalization.rateUs  ,
                                   tStyle: style.light15!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -313,7 +317,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 ),
                                 alignment: Alignment.center, // Center the text
                                 child: TextWidget(
-                                  textContent: "Chat with us",
+                                  textContent:  appLocalization.chatWithUs,
                                   tStyle: style.light15!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -325,7 +329,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                       ),
                     if (widget.status != 'Cancelled')
                       TextWidget(
-                        textContent: 'Puja Purpose',
+                        textContent:   appLocalization.pujaPurpose,
                         tStyle: style.bold22!.copyWith(
                           color: Colors.black,
                         ),
@@ -381,7 +385,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     10.hGap,
                     if (widget.status != 'Cancelled')
                       TextWidget(
-                        textContent: 'Puja Samagri',
+                        textContent:  appLocalization.pujaSamagri,
                         tStyle: style.bold22!.copyWith(
                           color: Colors.black,
                         ),
@@ -398,7 +402,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 TextWidget(
-                                  textContent: 'Download Samagri List',
+                                  textContent:  appLocalization.downloadSamagriList,
                                   tStyle: style.light15!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -462,14 +466,14 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                       ),
                     if (widget.typeofOrder == 'Seva')
                       TextWidget(
-                        textContent: 'Seva Deatils',
+                        textContent:  appLocalization.sevaDetails ,
                         tStyle: style.bold22!.copyWith(
                           color: Colors.black,
                         ),
                       ),
                     if (widget.typeofOrder != 'Seva')
                       TextWidget(
-                        textContent: 'Location',
+                        textContent:  appLocalization.location,
                         tStyle: style.semiBold20?.copyWith(
                           color: Colors.black,
                         ) ?? const TextStyle(
@@ -525,7 +529,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 ),
                                 alignment: Alignment.center, // Center the text
                                 child: TextWidget(
-                                  textContent: "Rate us",
+                                  textContent:  appLocalization.rateUs,
                                   tStyle: style.light15!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -559,7 +563,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                 ),
                                 alignment: Alignment.center, // Center the text
                                 child: TextWidget(
-                                  textContent: "Chat with us",
+                                  textContent:  appLocalization.chatWithUs,
                                   tStyle: style.light15!.copyWith(
                                     color: Colors.black,
                                   ),
@@ -572,7 +576,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                       ),
                     20.hGap,
                     TextWidget(
-                      textContent: 'Billing ',
+                      textContent:  appLocalization.billing,
                       tStyle: style.bold22!.copyWith(
                         color: Colors.black,
                       ),
@@ -614,28 +618,28 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                                       children: [
                                         10.hGap,
                                         TextWidget(
-                                          textContent: "Pujari Price",
+                                          textContent:  appLocalization.pujariPrice,
                                           tStyle: style.light14!.copyWith(
                                             color: Colors.black,
                                           ),
                                         ),
                                         10.hGap,
                                         TextWidget(
-                                          textContent: "Pooja Items",
+                                          textContent:  appLocalization.poojaItems,
                                           tStyle: style.light14!.copyWith(
                                             color: Colors.black,
                                           ),
                                         ),
                                         10.hGap,
                                         TextWidget(
-                                          textContent: "Tax",
+                                          textContent: appLocalization.tax,
                                           tStyle: style.light14!.copyWith(
                                             color: Colors.black,
                                           ),
                                         ),
                                         10.hGap,
                                         TextWidget(
-                                          textContent: "Total",
+                                          textContent: appLocalization.total,
                                           tStyle: style.bold14!.copyWith(
                                             color: Colors.black,
                                           ),
@@ -685,7 +689,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                     ),
                     20.hGap,
                     CommonElevatedButton(
-                      label: 'Download Receipt',
+                      label: appLocalization.downloadReceipt,
                       labelTStyle: style.bold16?.copyWith(
                         color: Colors.white,
                       ),

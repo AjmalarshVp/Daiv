@@ -13,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SavedItemsScreen extends StatefulWidget {
   const SavedItemsScreen({super.key});
@@ -91,8 +92,9 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Saved'),
+      appBar: CustomAppBar(title: appLocalization.saved),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -172,7 +174,10 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     return 0.hGap;
                                   }
                                   return VideosItemWidget(
-                                    videoItems: state.data, onBack: () {_bloc.add(GetFavVideos());  },
+                                    videoItems: state.data,
+                                    onBack: () {
+                                      _bloc.add(GetFavVideos());
+                                    },
                                   );
                                 } else {
                                   return 0.hGap;
@@ -209,7 +214,8 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                               },
                               listenWhen: (pre, cur) {
                                 return (cur is FavBooksState);
-                              }, buildWhen: (pre, cur) {
+                              },
+                              buildWhen: (pre, cur) {
                                 return (cur is FavBooksState);
                               },
                               builder: (context, state) {
@@ -221,7 +227,10 @@ class _SavedItemsScreenState extends State<SavedItemsScreen>
                                     bookItem: state.data,
                                     onLike: (int id) {
                                       _bloc.add(LikeUnLikeBook(id: id));
-                                    }, onBack: () { _bloc.add(GetFavBooks()); },
+                                    },
+                                    onBack: () {
+                                      _bloc.add(GetFavBooks());
+                                    },
                                   );
                                 } else {
                                   return 0.hGap;

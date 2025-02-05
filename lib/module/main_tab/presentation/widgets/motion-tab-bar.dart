@@ -4,6 +4,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'motion-tab-controller.dart';
 import 'motion-tab-item.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 typedef MotionTabBuilder = Widget Function();
 
@@ -18,6 +19,7 @@ class MotionTabBar extends StatefulWidget {
   final String initialSelectedTab;
 
   final List<String?> labels;
+  final List<String?> labelsAppLocalization;
   final List<String>? icons;
   final bool useSafeArea;
   final MotionTabBarController? controller;
@@ -43,6 +45,7 @@ class MotionTabBar extends StatefulWidget {
     this.useSafeArea = true,
     this.badges,
     this.controller,
+    required this.labelsAppLocalization,
   })  : assert(labels.contains(initialSelectedTab)),
         assert(icons != null && icons.length == labels.length),
         assert((badges != null && badges.isNotEmpty)
@@ -148,6 +151,9 @@ class _MotionTabBarState extends State<MotionTabBar>
                 : null;
           });
         }
+        setState(() {
+          activeIcon = icons[selectedTab];
+        });
       });
 
     _fadeFabInAnimation = Tween<double>(begin: 0, end: 1).animate(
@@ -164,6 +170,7 @@ class _MotionTabBarState extends State<MotionTabBar>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size.width;
+    final appLocalization = AppLocalizations.of(context)!;
     return Container(
       decoration: BoxDecoration(
         color: widget.tabBarColor,
@@ -252,61 +259,65 @@ class _MotionTabBarState extends State<MotionTabBar>
                                     offset: const Offset(0.0, 3.0)),
                               ],
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(5.0),
-                              child: SizedBox(
-                                height: widget.tabSize,
-                                width: widget.tabSize,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: widget.tabSelectedColor,
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(0.0),
-                                    child: Opacity(
-                                      opacity: fabIconAlpha,
-                                      child: Stack(
-                                        // alignment: Alignment.center,
-                                        children: [
-                                          Positioned(
-                                            right: size * 0.001,
-                                            left: 0,
-                                            top: 10,
-                                            child: CustomSvgIcons(
-                                              icon: activeIcon!,
-                                              color: const Color(0xffAE6F29),
-                                              // widget.tabIconSelectedColor,
-                                              height: 25,
-                                              // widget.tabIconSelectedSize,
-                                            ),
-                                          ),
-                                          // Icon(
-                                          //   activeIcon,
-                                          // color: widget.tabIconSelectedColor,
-                                          //   size: widget.tabIconSelectedSize,
-                                          // ),
-                                          // activeBadge != null
-                                          //     ? Positioned(
-                                          //   top: 0,
-                                          //   right: 0,
-                                          //   child: activeBadge!,
-                                          // )
-                                          //     : SizedBox(),
-                                          Positioned(
-                                              bottom: 10,
-                                              //right: 10,
-                                              left: size * 0.025,
-                                              child: Text(
-                                                selectedTab!,
-                                                style: const TextStyle(
-                                                  fontSize: 10,
-                                                  color: Color(0xffAE6F29),
-                                                ),
-                                              ))
-                                        ],
+                            child: SizedBox(
+                              height: index == 0 ? 70 : widget.tabSize,
+                              width: index == 0 ? 70 : widget.tabSize,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: widget.tabSelectedColor,
+                                ),
+                                child: Opacity(
+                                  opacity: fabIconAlpha,
+                                  child: Stack(
+                                    // alignment: Alignment.center,
+                                    children: [
+                                      Positioned(
+                                        right: size * 0.001,
+                                        left: 0,
+                                        top: index == 0 ? 0 : 10,
+                                        child: CustomSvgIcons(
+                                          icon: activeIcon ?? SvgIcons.homeIcon,
+                                          color: index != 0
+                                              ? const Color(0xffAE6F29)
+                                              : null,
+                                          // widget.tabIconSelectedColor,
+                                          height: index == 0 ? 70 : 25,
+                                          width: index == 0 ? 70 : null,
+                                        ),
                                       ),
-                                    ),
+                                      // Icon(
+                                      //   activeIcon,
+                                      // color: widget.tabIconSelectedColor,
+                                      //   size: widget.tabIconSelectedSize,
+                                      // ),
+                                      // activeBadge != null
+                                      //     ? Positioned(
+                                      //   top: 0,
+                                      //   right: 0,
+                                      //   child: activeBadge!,
+                                      // )
+                                      //     : SizedBox(),
+                                      Positioned(
+                                        bottom: 10,
+                                        //right: 10,
+                                        left: size * 0.025,
+                                        child: Text(
+                                          index == 0
+                                              ? ""
+                                              : widget.labelsAppLocalization[
+                                                  index]!,
+                                          // selectedTab == appLocalization.home
+                                          //     ? ''
+                                          //     : selectedTab!,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            color: Color(0xffAE6F29),
+                                          ),
+                                        ),
+                                      )
+                                    ],
                                   ),
                                 ),
                               ),
@@ -336,13 +347,16 @@ class _MotionTabBarState extends State<MotionTabBar>
 
       return MotionTabItem(
         selected: selectedTab == tabLabel,
-        iconData: icon,
-        title: tabLabel,
+        iconData:
+            index != 0 && tabLabel == "Home" ? SvgIcons.homeTempIcon : icon,
+        title: widget.labelsAppLocalization[selectedIndex],
         textStyle: widget.textStyle ?? const TextStyle(color: Colors.black),
         tabIconColor: widget.tabIconColor ?? Colors.black,
         tabIconSize: widget.tabIconSize,
         badge: badge,
         callbackFunction: () {
+          print(activeIcon);
+          print("activeIcon");
           setState(() {
             activeIcon = icon;
             selectedTab = tabLabel;
@@ -357,7 +371,6 @@ class _MotionTabBarState extends State<MotionTabBar>
   _initAnimationAndStart(double from, double to) {
     _positionTween.begin = from;
     _positionTween.end = to;
-
     _animationController.reset();
     _fadeOutController.reset();
     _animationController.forward();

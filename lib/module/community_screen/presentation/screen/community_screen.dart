@@ -11,6 +11,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CommunityChannel {
   final String title;
@@ -57,11 +58,11 @@ class _CommunityScreenState extends State<CommunityScreen> {
   @override
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Community',
+        title: appLocalization.community,
         searchIcon: true,
         notificationIcon: true,
       ),
@@ -106,7 +107,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                 )),
                             10.wGap,
                             Text(
-                              "Community Channels",
+                              appLocalization.communityChannels,
                               style: themeData
                                   .extension<TextStyleThemeExtension>()
                                   ?.bold16!
@@ -160,7 +161,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                               ),
                               10.wGap,
                               Text(
-                                "Explore Channels",
+                                appLocalization.exploreChannels,
                                 style: themeData
                                     .extension<TextStyleThemeExtension>()
                                     ?.bold16!
@@ -183,7 +184,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                   });
                                 },
                                 child: Text(
-                                  "See More",
+                                  appLocalization.seeMore,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge!
@@ -270,7 +271,6 @@ class CommunityChannelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
-
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(
@@ -308,6 +308,7 @@ class ExploreChannelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
+    final localization = AppLocalizations.of(context)!;
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(
@@ -319,7 +320,7 @@ class ExploreChannelWidget extends StatelessWidget {
               .bold16!
               .copyWith(color: Colors.black)),
       subtitle: Text(
-        '${channel.followerCount?.toInt()} followers',
+        '${channel.followerCount?.toInt()} ${localization.followers}',
         style: themeData
             .extension<TextStyleThemeExtension>()!
             .medium12!
@@ -347,7 +348,7 @@ class ExploreChannelWidget extends StatelessWidget {
             colors: [Color(0xffF2CF66), Color(0xffFFEAAE), Color(0xffCD9738)],
           ),
           onPressed: onJoinTap,
-          child: const Text('Join', style: TextStyle(fontSize: 15)),
+          child: Text(localization.join, style: TextStyle(fontSize: 15)),
         ),
       ),
     );

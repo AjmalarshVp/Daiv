@@ -8,16 +8,12 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeCategoryWidgets extends StatelessWidget {
   HomeCategoryWidgets({super.key});
 
-  final List<String> category = [
-    "Fun  \nZone",
-    "Book Prasadam",
-    // "Puja Essentials",
-    // "Book Purohit",
-  ];
+
   final List<String> image = [
     AssetsPath.homeGameIcon,
     AssetsPath.homeBookPrasadam,
@@ -35,6 +31,13 @@ class HomeCategoryWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+    final List<String> category = [
+      appLocalization.funZone,
+      appLocalization.bookPrasadam,
+      // "Puja Essentials",
+      // "Book Purohit",
+    ];
 
     return Padding(
       padding: const EdgeInsets.all(8.0),

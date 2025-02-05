@@ -21,6 +21,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../utils/common_widgets/custom_border_widget.dart';
 
@@ -55,6 +56,8 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
@@ -110,7 +113,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                               ),
                               const SizedBox(width: 10),
                               CustomButton(
-                                label: 'Join',
+                                label: appLocalization.join,
                                 textColor: Colors.black,
                                 bgColor: Colors.white,
                                 onPressed: () {},
@@ -143,10 +146,10 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                             onTap: () {
                               // context.push(Routes.sevaSeeMoreScreen);
                             },
-                            child: const Align(
+                            child:  Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                'Show More',
+                                appLocalization.showMore,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF8C5E26),
@@ -216,7 +219,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Donation',
+                                      appLocalization.donation,
                                       style: style.regular14lightGrey?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -245,7 +248,8 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                                 style: style.bold18),
                                             10.hGap,
                                             Text(
-                                              'Minimum amount - ₹${donation?.price}',
+                                              // 'Minimum amount - ₹${donation?.price}',
+                                              appLocalization.minimumAmountDonation(donation?.price?.toString() ?? '', ''),
                                               style: style.bold14,
                                             ),
                                           ],
@@ -255,7 +259,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                     10.hGap,
                                     Text.rich(
                                       TextSpan(
-                                        text: 'Description:',
+                                        text: appLocalization.description,
                                         style: style.bold12,
                                         children: [
                                           TextSpan(
@@ -278,7 +282,8 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(left: 12),
-                                child: Text('Donate with Devotion',
+                                child: Text(
+                                  appLocalization.donateWithDevotion,
                                     style: style.regular18),
                               ),
                               10.hGap,
@@ -287,7 +292,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                   10.wGap,
                                   Expanded(
                                     child: CustomTextFormField(
-                                      hintText: 'Amount',
+                                      hintText:appLocalization.amount,
                                       hintStyle: style.regularGrey14,
                                       textEditingController: _amountController,
                                       textInputType: TextInputType.number,
@@ -309,8 +314,9 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                           CustomSnackBar(
                                             context: context,
                                             message:
-                                                'Minimum amount is $minAmount',
-                                          ).showError();
+                                          appLocalization.minimumAmountDonation(minAmount.toString(), ''),
+
+                                      ).showError();
                                         }
                                       }
                                     },
@@ -321,7 +327,9 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                         Color(0xFFFFEAAE),
                                         Color(0xFFCD9738),
                                       ],
-                                      child: Text('Add'),
+                                      child: Text(
+                                          appLocalization.add,
+                                      ),
                                     ),
                                   ),
                                   10.wGap,
@@ -387,7 +395,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: CommonElevatedButton(
-                          label: 'Proceed',
+                          label:appLocalization.proceed,
                           isDisable: !(totalAmount >= minAmount),
                           onPressed: () {
                             context.push(

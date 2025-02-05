@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/domain/memory_game_repo_impl.dart';
@@ -69,8 +69,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
         _timer.cancel();
         // _showLoseDialog();
         GameDialogBox.showFailureDialog(context,
-            buttonName: 'Try again!',
-            desc: 'Try again, make it count!', onTap: () {
+            buttonName: AppLocalizations.of(context)!.tryAgain,
+            desc: AppLocalizations.of(context)!.tryAgainMakeItCount, onTap: () {
           widget.images.context
               .read<MemoryGameBloc>()
               .add(GetMemoryGameEvent());
@@ -141,9 +141,10 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Level ${widget.images.currentLevel}',
+        title: '${appLocalization.level} ${widget.images.currentLevel}',
         action: [
           const Icon(Icons.access_time_outlined),
           5.wGap,
@@ -215,7 +216,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
                     color: Color(0xFFF3F1EB),
                   ),
                   child: Text(
-                    'Pair the deities with their vahanas!',
+                    appLocalization.pairTheDeities,
                     style: style.bold18,
                   ),
                 ),
@@ -282,8 +283,8 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
           level: widget.images.currentLevel));
 
       GameDialogBox.showWohDialog(context,
-          desc: 'Congratulations Levelled Up',
-          buttonName: 'Go to levels',
+          desc: AppLocalizations.of(context)!.congratsLevelledUp,
+          buttonName: AppLocalizations.of(context)!.goToLevels,
           coins: memoryGameCoinMap[widget.images.currentLevel] ?? 0, onTap: () {
         context.pop();
         context.pop();

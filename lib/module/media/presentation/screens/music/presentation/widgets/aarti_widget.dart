@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
 import '../../data/album_model.dart' as album;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class PopularAlbumsWidget extends StatefulWidget {
   final album.AlbumModel albums;
@@ -18,19 +20,21 @@ class PopularAlbumsWidget extends StatefulWidget {
 class _PopularAlbumsWidgetState extends State<PopularAlbumsWidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CommonSeeMoreListTile(
-            txt: "Popular Albums",
+            txt: appLocalizations.popularAlbums,
             isSeeMore: true,
             onTap: () {
               context.push(Routes.albumsArtistsListScreen,
                   extra: AlbumsArtistListArgs(
-                      widget.albums, null, 'Popular Albums', true));
+                      widget.albums, null, appLocalizations.popularAlbums, true));
             },
+            seeMoreText: appLocalizations.seeMore,
           ),
           const SizedBox(height: 12),
           SizedBox(

@@ -1,4 +1,6 @@
 import 'package:daiv/common_import.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class DonationItemCard extends StatelessWidget {
   final String itemName;
@@ -15,6 +17,8 @@ class DonationItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8.0),
       padding: EdgeInsets.all(16.0),
@@ -79,7 +83,7 @@ class DonationItemCard extends StatelessWidget {
               TextButton(
                 onPressed: onAddMorePressed,
                 child: Text(
-                  'Add more',
+                appLocalization.addMore,
                   style: TextStyle(
                     color: Color(0xFF8C5E26),
                     decoration: TextDecoration.underline,

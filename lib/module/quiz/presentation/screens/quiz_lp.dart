@@ -7,7 +7,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../common_import.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/constants/assets_path.dart';
@@ -82,8 +82,9 @@ class _QuizLpState extends State<QuizLp> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Quiz'),
+      appBar: CustomAppBar(title: appLocalization.quiz),
       body: SafeArea(
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -102,7 +103,7 @@ class _QuizLpState extends State<QuizLp> {
               Image.asset(AssetsPath.quizLp),
               36.hGap,
               Text(
-                'Quiz: The Brain Battle',
+                appLocalization.quizTheBrainBattle,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -114,7 +115,7 @@ class _QuizLpState extends State<QuizLp> {
                 width: 263,
                 height: 44,
                 child: Text(
-                  '"Test your knowledge and win exciting rewards!"',
+                  '"${appLocalization.testYourKnowledge}"',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -143,7 +144,7 @@ class _QuizLpState extends State<QuizLp> {
                         child: Column(
                           children: [
                             Text(
-                              'Come back for your next Quiz in:',
+                              appLocalization.comeBackForNextQuiz,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
@@ -162,7 +163,7 @@ class _QuizLpState extends State<QuizLp> {
                         child: CommonElevatedButton(
                           width: double.maxFinite,
                           height: 50,
-                          label: 'Play now !',
+                          label: appLocalization.playNow,
                           onPressed: () {
                             context.push(Routes.quizScreen);
                           },

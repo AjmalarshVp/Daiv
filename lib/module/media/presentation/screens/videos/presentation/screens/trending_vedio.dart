@@ -251,12 +251,12 @@ class _TrendingVidState extends State<TrendingVideo> {
                               if (state.result) {
                                 CustomSnackBar(
                                         context: context,
-                                        message: 'Added to favorite')
+                                        message: appLocalizations.addedToFavorites)
                                     .showSuccess();
                               } else {
                                 CustomSnackBar(
                                         context: context,
-                                        message: 'Removed from favorite')
+                                        message: appLocalizations.removedFromFavorites)
                                     .showSuccess();
                               }
                               _bloc.add(GetAllTrendingVideo());
@@ -288,7 +288,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                       10.wGap,
                       TextWidget(
                         textContent:
-                            isFav ? 'Remove favourite' : 'Add to favourites',
+                            isFav ? appLocalizations.removedFromFavorites : appLocalizations.addedToFavorites,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
@@ -325,7 +325,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                     ),
                     10.wGap,
                     TextWidget(
-                      textContent: 'Share',
+                      textContent: appLocalizations.share,
                       tStyle: theme
                           .extension<TextStyleThemeExtension>()!
                           .bold16!

@@ -6,6 +6,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MeditationLandingScreen extends StatefulWidget {
   const MeditationLandingScreen({super.key});
@@ -18,8 +19,9 @@ class MeditationLandingScreen extends StatefulWidget {
 class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Mindful Arcade'),
+      appBar: CustomAppBar(title: appLocalization.mindfulArcade),
       body: Stack(
         alignment: Alignment.center,
         children: [
@@ -48,7 +50,7 @@ class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: CommonElevatedButton(
-                      label: 'Play now !',
+                      label: appLocalization.playNow,
                       width: 370,
                       height: 50,
                       onPressed: () {

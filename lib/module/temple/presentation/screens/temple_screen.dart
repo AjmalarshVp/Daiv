@@ -7,7 +7,6 @@ import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
-import 'package:daiv/module/temple/presentation/widgets/svg_card_button.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -22,10 +21,12 @@ import 'package:daiv/utils/constants/tune_assets.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class TempleScreen extends StatefulWidget {
-  const TempleScreen({super.key});
+  const TempleScreen({super.key, required this.img});
+  final String img;
 
   @override
   State<TempleScreen> createState() => _TempleScreenState();
@@ -43,6 +44,7 @@ class _TempleScreenState extends State<TempleScreen>
   final List<String> selectedIndex = [];
   final ValueNotifier<int> selectedFlower = ValueNotifier<int>(0);
   final ValueNotifier<bool> isMute = ValueNotifier<bool>(false);
+  final ValueNotifier<String> sholokaBeej = ValueNotifier<String>('');
   late AnimationController _bellController;
   late AnimationController _artiController;
   late AnimationController _flowerController;
@@ -74,29 +76,92 @@ class _TempleScreenState extends State<TempleScreen>
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
+    final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.black,
       appBar: CustomAppBar(
-        title: 'Daiv Mandir',
+        title: appLocalizations.daivMandir,
         action: [
-          CustomSvgIcons(
-            onTap: () async {
-              final SecureStorage storage = SecureStorage();
-              bool val = await storage
-                  .read(key: SecureStorageEnum.templeShowCase.name)
-                  .toBool();
-              if (!val) {
-                storage.write(
-                    key: SecureStorageEnum.templeShowCase.name, value: 'true');
-              }
-              if (mounted) {
-                context
-                    .push(Routes.showCaseCreateTempleScreen, extra: !val)
-                    .then((index) => _bloc.add(GetTempleGodEvent()));
-              }
-            },
-            icon: SvgIcons.editIcon,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(15),
+            child: Material(
+              color: Colors.white12,
+              child: BackdropFilter(
+                filter: ImageFilter.blur(
+                  sigmaX: 10,
+                  sigmaY: 10,
+                ),
+                child: SizedBox(
+                  height: 40.h,
+                  width: 40.w,
+                  child: CustomSvgIcons(
+                    onTap: () async {
+                      final SecureStorage storage = SecureStorage();
+                      bool val = await storage
+                          .read(key: SecureStorageEnum.templeShowCase.name)
+                          .toBool();
+                      if (!val) {
+                        storage.write(
+                            key: SecureStorageEnum.templeShowCase.name,
+                            value: 'true');
+                      }
+                      if (mounted) {
+                        _playerService.stopAudio();
+                        isPlaying.value = false;
+                        sholokaBeej.value = '';
+                        context
+                            .push(Routes.showCaseCreateTempleScreen,
+                                extra: !val)
+                            .then((index) {
+                          _bloc.add(GetTempleGodEvent());
+                        });
+                      }
+                    },
+                    icon: SvgIcons.editIcon,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          15.wGap,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(15),
+            child: Material(
+              color: Colors.white12,
+              child: ValueListenableBuilder(
+                valueListenable: isMute,
+                builder: (context, val, _) {
+                  return GestureDetector(
+                    onTap: () {
+                      if (val) {
+                        _playerService.unMuteAudio();
+                      } else {
+                        _playerService.muteAudio();
+                      }
+                      isMute.value = !isMute.value;
+                    },
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(
+                        sigmaX: 10,
+                        sigmaY: 10,
+                      ),
+                      child: SizedBox(
+                        height: 40.h,
+                        width: 40.w,
+                        child: CustomSvgIcons(
+                          color: Colors.white,
+                          icon: val ? SvgIcons.muteIcon : SvgIcons.speakerIcon,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           ),
           15.wGap,
         ],
@@ -129,7 +194,7 @@ class _TempleScreenState extends State<TempleScreen>
                 ),
                 10.hGap,
                 SizedBox(
-                  height: 500.h,
+                  height: 510.h,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
@@ -163,7 +228,28 @@ class _TempleScreenState extends State<TempleScreen>
                               ),
                             );
                           } else {
-                            return const SizedBox.shrink();
+                            return Positioned(
+                              top: 0,
+                              child: SizedBox(
+                                height: 420.h,
+                                width: 345.w,
+                                child: ListView.builder(
+                                  physics: const PageScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: 1,
+                                  itemBuilder: (context, index) {
+                                    return SizedBox(
+                                      width: 345.w,
+                                      child: Image.network(
+                                        alignment: Alignment.center,
+                                        widget.img,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            );
                           }
                         },
                       ),
@@ -234,7 +320,7 @@ class _TempleScreenState extends State<TempleScreen>
                         },
                       ),
                       Positioned(
-                        bottom: -10.h,
+                        bottom: 20.h,
                         child: CustomLottieAnimation(
                           height: 180.h,
                           width: 270.w,
@@ -245,44 +331,200 @@ class _TempleScreenState extends State<TempleScreen>
                           },
                         ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(15),
-                            child: Material(
-                              color: Colors.white60,
-                              child: ValueListenableBuilder(
-                                valueListenable: isMute,
+                      BlocBuilder<TempleBloc, TempleState>(
+                        buildWhen: (pre, cur) {
+                          return (cur is TempleGodState);
+                        },
+                        builder: (context, state) {
+                          if (state is TempleGodState) {
+                            return ValueListenableBuilder(
+                                valueListenable: sholokaBeej,
                                 builder: (context, val, _) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      if (val) {
-                                        _playerService.unMuteAudio();
-                                      } else {
-                                        _playerService.muteAudio();
-                                      }
-                                      isMute.value = !isMute.value;
-                                    },
-                                    child: BackdropFilter(
-                                      filter: ImageFilter.blur(
-                                          sigmaX: 10, sigmaY: 10),
-                                      child: SizedBox(
-                                        height: 56.h,
-                                        width: 56.w,
-                                        child: CustomSvgIcons(
-                                          icon: val
-                                              ? SvgIcons.muteIcon
-                                              : SvgIcons.speakerIcon,
+                                  return Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          if (_playerService.isPlaying) {
+                                            _playerService.stopAudio();
+                                            isPlaying.value = false;
+                                            sholokaBeej.value = '';
+                                          } else {
+                                            _playerService.playAudio(
+                                              AudioArguments(
+                                                songsUrl: [
+                                                  state
+                                                      .gods[
+                                                          indexController.value]
+                                                      .stotraUrl
+                                                ],
+                                                index: 0,
+                                              ),
+                                            );
+                                            isPlaying.value = true;
+                                            sholokaBeej.value =
+                                                appLocalizations.shloka;
+                                          }
+                                        },
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            gradient: (val ==
+                                                    appLocalizations.shloka)
+                                                ? const LinearGradient(
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                    colors: [
+                                                      Color(0xffCD9738),
+                                                      Color(0xffFFEAAE),
+                                                      Color(0xffF2CF66),
+                                                      Color(0xffAE6F29),
+                                                    ],
+                                                  )
+                                                : null,
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                          ),
+                                          child: Container(
+                                            margin: const EdgeInsets.all(1.0),
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                            ),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              child: Material(
+                                                color: Colors.white12,
+                                                child: BackdropFilter(
+                                                  filter: ImageFilter.blur(
+                                                      sigmaX: 10, sigmaY: 10),
+                                                  child: SizedBox(
+                                                    height: 60.h,
+                                                    width: 90.w,
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceEvenly,
+                                                      children: [
+                                                        CustomSvgIcons(
+                                                          icon: SvgIcons
+                                                              .shlokaIcon,
+                                                        ),
+                                                        TextWidget(
+                                                          textContent:
+                                                              appLocalizations
+                                                                  .shloka,
+                                                          tStyle: style
+                                                              .medium12!
+                                                              .copyWith(
+                                                                  color: Colors
+                                                                      .white),
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       ),
-                                    ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          if (_playerService.isPlaying) {
+                                            _playerService.stopAudio();
+                                            isPlaying.value = false;
+                                            sholokaBeej.value = '';
+                                          } else {
+                                            _playerService.playAudio(
+                                              AudioArguments(
+                                                songsUrl: [
+                                                  state
+                                                      .gods[
+                                                          indexController.value]
+                                                      .beejMantraUrl
+                                                ],
+                                                index: 0,
+                                              ),
+                                            );
+                                            isPlaying.value = true;
+                                            sholokaBeej.value =
+                                                appLocalizations.beejMantra;
+                                          }
+                                        },
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            gradient: (val ==
+                                                    appLocalizations.beejMantra)
+                                                ? const LinearGradient(
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                    colors: [
+                                                      Color(0xffCD9738),
+                                                      Color(0xffFFEAAE),
+                                                      Color(0xffF2CF66),
+                                                      Color(0xffAE6F29),
+                                                    ],
+                                                  )
+                                                : null,
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                          ),
+                                          child: Container(
+                                            margin: const EdgeInsets.all(1.0),
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                            ),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              child: Material(
+                                                color: Colors.white12,
+                                                child: BackdropFilter(
+                                                  filter: ImageFilter.blur(
+                                                      sigmaX: 10, sigmaY: 10),
+                                                  child: SizedBox(
+                                                    height: 60.h,
+                                                    width: 90.w,
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceEvenly,
+                                                      children: [
+                                                        CustomSvgIcons(
+                                                          icon: SvgIcons
+                                                              .beejMantraIcon,
+                                                        ),
+                                                        TextWidget(
+                                                          textContent:
+                                                              appLocalizations
+                                                                  .beejMantra,
+                                                          tStyle: style
+                                                              .medium12!
+                                                              .copyWith(
+                                                                  color: Colors
+                                                                      .white),
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   );
-                                },
-                              ),
-                            ),
-                          ),
-                        ],
+                                });
+                          } else {
+                            return const SizedBox.shrink();
+                          }
+                        },
                       )
                     ],
                   ),
@@ -300,6 +542,7 @@ class _TempleScreenState extends State<TempleScreen>
                           return ValueListenableBuilder(
                             valueListenable: indexController,
                             builder: (context, val, _) {
+                              _playerService.stopAudio();
                               return Row(
                                 children: List.generate(
                                   state.gods.length,
@@ -337,14 +580,14 @@ class _TempleScreenState extends State<TempleScreen>
         height: 100.h,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFF8A65),
-              Color(0xFFFA9D83),
+              Colors.grey,
+              Colors.black87,
             ],
           ),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(0),
         ),
         child: ClipRRect(
           child: BackdropFilter(
@@ -379,12 +622,12 @@ class _TempleScreenState extends State<TempleScreen>
                     _playerService.playTune(TunePath.bellSound);
                   },
                 ),
-                CardButton(
-                  buttonIcon: SvgIcons.musicIcon,
-                  onPressed: () {
-                    _showMusicBottomSheet(context);
-                  },
-                )
+                // CardButton(
+                //   buttonIcon: SvgIcons.musicIcon,
+                //   onPressed: () {
+                //     _showMusicBottomSheet(context);
+                //   },
+                // )
               ],
             ),
           ),

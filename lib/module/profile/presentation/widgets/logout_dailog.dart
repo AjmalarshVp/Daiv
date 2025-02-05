@@ -2,6 +2,7 @@ import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -21,6 +22,8 @@ class LogoutDailogWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (context) {
+        final appLocalization = AppLocalizations.of(context)!;
+
         return Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -29,7 +32,7 @@ class LogoutDailogWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               TextWidget(
-                textContent: "Are you sure you want to  Logout?",
+                textContent:  appLocalization.areYouSureLogout,
                 tAlign: TextAlign.center,
                 tStyle: style.bold16!.copyWith(
                   color: Colors.black,
@@ -38,7 +41,7 @@ class LogoutDailogWidget {
               ),
               20.hGap,
               CommonElevatedButton(
-                label: 'Log Out',
+                label: appLocalization.logout,
                 onPressed: () async {
                   final SecureStorage prefs = SecureStorage();
 
@@ -59,7 +62,7 @@ class LogoutDailogWidget {
 
                   HamburgerMenu.show(context);
                 },
-                label: 'Cancel',
+                label: appLocalization.cancel,
                 shadow: true,
                 textColor: Colors.black,
                 labelTStyle: style.bold16?.copyWith(),

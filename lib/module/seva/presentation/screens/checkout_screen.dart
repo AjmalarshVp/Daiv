@@ -10,6 +10,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common_import.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -56,14 +57,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   List<Widget> hundiPayDetails = [];
 
   Widget _buildHundiPay(String amount) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text(
-            'Hundi/Petti',
-            style: TextStyle(
+          Text(
+            appLocalization.hundiPetti,
+            style: const TextStyle(
                 fontSize: 14.0,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF67687C)),
@@ -79,12 +82,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     return CustomScaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Checkout'),
+      appBar: CustomAppBar(title: appLocalization.checkOut),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -124,8 +129,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Payment Details',
+                    Text(
+                       appLocalization.paymentDetails,
                       style: const TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
@@ -162,8 +167,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Subtotal (Inclusive tax)',
+                           Text(
+                            appLocalization.subtotalInclusiveTax,
                             style: TextStyle(
                                 fontSize: 14.0,
                                 fontWeight: FontWeight.bold,
@@ -183,8 +188,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Shipping Charges',
+                           Text(
+                            // 'Shipping Charges',
+                             appLocalization.shippingCharges,
                             style: TextStyle(
                                 fontSize: 14.0,
                                 fontWeight: FontWeight.bold,
@@ -203,8 +209,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Total Amount',
+                           Text(
+                            appLocalization.totalAmount,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -303,7 +309,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         state is PrasadhamOrderSuccessState ||
                         state is DonationOrderSuccessState) {
                       CustomSnackBar(
-                              context: context, message: 'Seva Order Success')
+                              context: context, message:
+                      appLocalization.sevaOrderSuccess
+                      )
                           .showSuccess();
                     }
                   },
@@ -317,7 +325,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       return Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: CommonElevatedButton(
-                          label: 'Go to Home',
+                          label: appLocalization.goToHome,
                           color: Colors.white,
                           width: 200,
                           height: 55,
@@ -333,7 +341,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: CommonElevatedButton(
-                        label: 'Check Out',
+                        label: appLocalization.checkOut,
                         color: Colors.white,
                         width: 200,
                         height: 55,

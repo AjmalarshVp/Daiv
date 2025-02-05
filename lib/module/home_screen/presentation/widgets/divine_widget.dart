@@ -3,7 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 
 class DivineWidget extends StatefulWidget {
@@ -18,6 +18,7 @@ class _DivineWidgetState extends State<DivineWidget> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -65,7 +66,7 @@ class _DivineWidgetState extends State<DivineWidget> {
               child: CommonElevatedButton(
                 onPressed: () => context.push(Routes.tarotCardScreen),
                 shadow: true,
-                label: "Try Now",
+                label: appLocalization.tryNow,
                 width: 100,
                 height: 42,
                 labelTStyle: const TextStyle(color: Colors.white, fontSize: 12),
@@ -95,7 +96,7 @@ class _DivineWidgetState extends State<DivineWidget> {
                                 width: 20,
                               ),
                               Text(
-                                "Divine Message",
+                                appLocalization.divineMessage,
                                 style: theme
                                     .extension<TextStyleThemeExtension>()
                                     ?.medium12,
@@ -110,7 +111,7 @@ class _DivineWidgetState extends State<DivineWidget> {
                       SizedBox(
                         width: MediaQuery.of(context).size.width / 2,
                         child: Text(
-                          '"Tap to uncover your divine message"',
+                          '"${appLocalization.tapToUncoverDivineMessage}"',
                           style: theme
                               .extension<TextStyleThemeExtension>()
                               ?.medium18,

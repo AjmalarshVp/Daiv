@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'arguments/add_reel_screen_args.dart';
 
 class ReelsLandingPage extends StatefulWidget {
@@ -32,6 +32,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.black,
       extendBody: false,
@@ -42,7 +43,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           children: [
             10.wGap,
             Text(
-              'Clips',
+              appLocalization.clips,
               style: style.bold16?.copyWith(
                 color: Colors.white,
               ),
@@ -99,7 +100,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           builder: (context, state) {
             if (!isLoading && response != null) {
               return PageView.builder(
-                  itemCount: 5,
+                  itemCount: response?.content.length??0,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (ctx, idx) {
                     return ReelsPlayer(

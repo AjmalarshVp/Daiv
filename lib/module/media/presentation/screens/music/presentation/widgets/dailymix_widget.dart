@@ -5,6 +5,8 @@ import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart'
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class DailyMixWidget extends StatefulWidget {
   final List<SongResponseList> mixes;
@@ -18,16 +20,18 @@ class DailyMixWidget extends StatefulWidget {
 class _DailyMixWidgetState extends State<DailyMixWidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
           onTap: () {
             context.push(Routes.musicListPage,
-                extra: MusicListArgs(appBarName: "Daily Mix", songs: []));
+                extra: MusicListArgs(appBarName: appLocalizations.dailyMix, songs: []));
           },
           child: CommonSeeMoreListTile(
-            txt: 'Daily Mix',
+            txt:  appLocalizations.dailyMix,
             isSeeMore: false,
             onTap: () {},
           ),

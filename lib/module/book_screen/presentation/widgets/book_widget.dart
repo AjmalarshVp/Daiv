@@ -7,6 +7,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BookBannerWidget extends StatefulWidget {
   const BookBannerWidget({
@@ -32,6 +33,7 @@ class BookBannerWidgetState extends State<BookBannerWidget> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalizations = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Column(
@@ -65,7 +67,7 @@ class BookBannerWidgetState extends State<BookBannerWidget> {
                     width: 1.2,
                   ))),
                   child: Text(
-                    'Show All',
+                    appLocalizations.showAll,
                     style: style.regular14
                         ?.copyWith(color: theme.primaryColor, height: 1.2),
                   ),
@@ -106,7 +108,7 @@ class BookBannerWidgetState extends State<BookBannerWidget> {
             )
           else
             Text(
-              'No books available',
+              appLocalizations.noBooksAvailable,
               style: style.regular14lightGrey,
             ),
         ],

@@ -1,6 +1,8 @@
 import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class PincodeDeliveryWidget extends StatefulWidget {
   @override
@@ -13,12 +15,14 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Check Delivery',
+           Text(
+          appLocalization.checkDelivery,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
@@ -30,7 +34,7 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
                   child: TextField(
                     controller: _pincodeController,
                     decoration: InputDecoration(
-                      hintText: 'Enter Pincode',
+                      hintText: appLocalization.enterPincode,
                       hintStyle:TextStyle(color: Color(0xFF8D8E9F)) ,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -54,7 +58,7 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
               ),
               const SizedBox(width: 8),
               CustomButton(
-                label: 'Check',
+                label: appLocalization.check,
                 textColor: Colors.black,
                 bgColor: Colors.white,
                 height: 40,
@@ -67,8 +71,8 @@ class _PincodeDeliveryWidgetState extends State<PincodeDeliveryWidget> {
           Row(
             children: [
               CustomSvgIcons(icon: SvgIcons.box),
-              const Text(
-                'Expected delivery in 5-6 days',
+               Text(
+                appLocalization.expectedDeliveryIn5to6Days,
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
             ],

@@ -437,7 +437,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                               expansion.value = true;
                                             },
                                             child: TextWidget(
-                                              textContent: 'See More',
+                                              textContent: appLocalizations.seeMore,
                                               tStyle: style.medium14!.copyWith(
                                                 color: const Color(0xff8C5E26),
                                                 decoration:
@@ -466,7 +466,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                       isFromLanding: false,
                                       padding: EdgeInsets.zero,
                                       showMore: false,
-                                      categoryName: 'Trending Videos',
+                                      categoryName: appLocalizations.trendingVideos,
                                       data: state.model,
                                       onPlay: (VideoArguments argument) async {
                                         widget.videoArguments = argument;
@@ -680,8 +680,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                           10.wGap,
                           TextWidget(
                             textContent: isFav
-                                ? 'Remove favourite'
-                                : 'Add to favourites',
+                                ? appLocalizations.removedFromFavorites
+                                :appLocalizations.removedFromFavorites,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
@@ -708,7 +708,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                           ),
                           10.wGap,
                           TextWidget(
-                            textContent: 'Share',
+                            textContent: appLocalizations.share,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!

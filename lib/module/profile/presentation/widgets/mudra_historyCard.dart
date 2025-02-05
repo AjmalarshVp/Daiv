@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PrizeHistoryContainer extends StatelessWidget {
   final String prizeName;
@@ -21,6 +22,8 @@ class PrizeHistoryContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       margin: const EdgeInsets.only(right: 10, left: 10, top: 10),
       height: 100,
@@ -56,7 +59,8 @@ class PrizeHistoryContainer extends StatelessWidget {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'You earned $amount Mudras on $prizeName',
+                  textContent:
+                      '${appLocalization.youEarnedMudras(amount.toInt(), '')} coins on $prizeName',
                   maxLines: 2,
                   tAlign: TextAlign.start,
                   tStyle: style.medium14!.copyWith(
@@ -85,7 +89,7 @@ class PrizeHistoryContainer extends StatelessWidget {
               TextWidget(
                 textContent: '${amount.toInt()}',
                 tStyle: style.bold16!.copyWith(
-                  color: creditDebit == 'Credit'
+                  color: creditDebit == appLocalization.credit
                       ? Color(0xff9BB34E)
                       : Color(0xffDC3E3E),
                   fontWeight: FontWeight.bold,

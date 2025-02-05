@@ -14,6 +14,7 @@ import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MeditationLevelScreen extends StatefulWidget {
   const MeditationLevelScreen({super.key});
@@ -37,9 +38,10 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Mindful Arcade',
+        title: appLocalization.mindfulArcade,
       ),
       body: Container(
         width: MediaQuery.sizeOf(context).width,
@@ -51,11 +53,10 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
         ),
         child: SafeArea(
           child: Column(
-            // mainAxisAlignment: MainAxisAlignment.center,
             children: [
               60.hGap,
               Text(
-                'Levels',
+                appLocalization.levels,
                 style:
                     style.semiBold30PrimaryColor!.copyWith(color: Colors.black),
               ),

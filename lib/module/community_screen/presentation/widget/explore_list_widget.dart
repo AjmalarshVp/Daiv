@@ -191,6 +191,7 @@ import 'package:go_router/go_router.dart';
 import '../../../home_screen/presentation/widgets/create_temple.dart';
 import '../bloc/community_bloc.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Community {
   final String title;
@@ -228,6 +229,7 @@ class ExploreChannelsListwidget extends StatefulWidget {
 class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => CommunityBloc(CommunityRepositoryImpl()),
       child: Container(
@@ -258,17 +260,17 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
                 title: Text(
                   community.templeName ?? '',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: Colors.black,
-                  ),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.black,
+                      ),
                 ),
                 subtitle: Text(
-                  '${community.followerCount.toString()} Followers', // Replace with dynamic data
+                  '${community.followerCount.toString()} ${appLocalizations.followers}',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 12,
-                    color: Colors.black,
-                  ),
+                        fontSize: 12,
+                        color: Colors.black,
+                      ),
                 ),
                 trailing: Container(
                   width: 60,
@@ -297,15 +299,16 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
                     ),
                     onPressed: () {
                       context.read<CommunityBloc>().add(
-                        JoinCommunityEvent(
-                          widget.data[index].id.toString(),
-                        ),
-                      );
+                            JoinCommunityEvent(
+                              widget.data[index].id.toString(),
+                            ),
+                          );
                       setState(() {
                         widget.data.removeAt(index);
                       });
                     },
-                    child: const Text('Join', style: TextStyle(fontSize: 15)),
+                    child: Text(appLocalizations.join,
+                        style: TextStyle(fontSize: 15)),
                   ),
                 ),
               ),

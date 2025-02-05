@@ -4,6 +4,8 @@ import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
+import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
@@ -13,12 +15,12 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
-import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MainTab extends StatefulWidget {
   const MainTab({super.key, this.index = 0});
@@ -65,6 +67,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
     notification.initialize();
   }
 
+  String homeIcon = SvgIcons.homeIcon;
+  String homeIconText = '';
+
   @override
   void dispose() {
     super.dispose();
@@ -73,44 +78,59 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Scaffold(
-      bottomNavigationBar: MotionTabBar(
-        controller: _motionTabBarController,
-        initialSelectedTab: "Home",
-        useSafeArea: true,
-        labels: const [
-          "Home",
-          "Astro",
-          "Clips",
-          "Media",
-          "Seva",
-        ],
-        icons: [
-          SvgIcons.homeIcon,
-          SvgIcons.astroIcon,
-          SvgIcons.shanIocn,
-          SvgIcons.samajIocn,
-          SvgIcons.sevaIcon,
-          // SvgIcons.storeIcon,
-        ],
-        badges: const [],
-        tabSize: 60,
-        tabBarHeight: 65,
-        textStyle: const TextStyle(
-          fontSize: 12,
-          color: Colors.black,
-          fontWeight: FontWeight.w500,
-        ),
-        tabIconColor: Colors.black,
-        tabIconSize: 28.0,
-        tabIconSelectedSize: 26.0,
-        tabSelectedColor: const Color(0xffECECEC),
-        tabIconSelectedColor: Colors.black,
-        tabBarColor: Colors.white,
-        onTabItemSelected: (int value) {
-          setState(() {
-            _motionTabBarController.index = value;
-          });
+      bottomNavigationBar: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
+        builder: (context, state) {
+          if (state is NewLanguageSelectedState) {
+            homeIcon = SvgIcons.astroIcon;
+            homeIconText = appLocalization.astro;
+            print(homeIconText);
+            print(homeIconText);
+          }
+          return MotionTabBar(
+            controller: _motionTabBarController,
+            initialSelectedTab:"Home",
+            // appLocalization.home,
+            useSafeArea: true,
+            labels: const ["Home", "Astro", "Clips", "Media", "Seva"],
+            icons: [
+              SvgIcons.homeIcon,
+              SvgIcons.astroIcon,
+              SvgIcons.shanIocn,
+              SvgIcons.samajIocn,
+              SvgIcons.sevaIcon,
+              // SvgIcons.storeIcon,
+            ],
+            badges: const [],
+            tabSize: 60,
+            tabBarHeight: 65,
+            textStyle: const TextStyle(
+              fontSize: 12,
+              color: Colors.black,
+              fontWeight: FontWeight.w500,
+            ),
+            tabIconColor:
+                _motionTabBarController.index == 0 ? null : Colors.black,
+            tabIconSize: 28.0,
+            tabIconSelectedSize: 26.0,
+            tabSelectedColor: const Color(0xffECECEC),
+            tabIconSelectedColor:
+                _motionTabBarController.index == 0 ? null : Colors.black,
+            tabBarColor: Colors.white,
+            onTabItemSelected: (int value) {
+              setState(() {
+                _motionTabBarController.index = value;
+              });
+            },
+            labelsAppLocalization: [
+              appLocalization.home,
+              appLocalization.astro,
+              appLocalization.clips,
+              appLocalization.mesevadia,
+              appLocalization.seva,
+            ],
+          );
         },
       ),
       body: MultiBlocProvider(

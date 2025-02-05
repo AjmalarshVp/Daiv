@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
@@ -40,6 +41,8 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
   double totalAmount = 0;
 
   void _showDatePicker(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -62,7 +65,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Choose Date",
+                      appLocalization.chooseDate,
                       style:
                           TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),

@@ -6,6 +6,7 @@ import '../../../../utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 
 import '../../../../utils/constants/assets_path.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FollowingCards extends StatelessWidget {
   final String imagePath;
@@ -28,6 +29,8 @@ class FollowingCards extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
@@ -70,9 +73,9 @@ class FollowingCards extends StatelessWidget {
                     ],
                     child: Text(isFollowWidget
                         ? status
-                            ? 'Remove'
-                            : "Follow"
-                        : "Unfollow"),
+                            ?  appLocalization.unFollow
+                            :appLocalization.follow
+                        : appLocalization.unFollow),
                   ),
                 )
         ],

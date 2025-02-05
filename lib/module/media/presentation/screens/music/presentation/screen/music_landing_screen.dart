@@ -17,6 +17,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
@@ -64,6 +65,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => _musicBloc),
@@ -108,7 +110,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
         child: Scaffold(
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
-            title: "Music",
+            title: appLocalization.music,
             notificationIcon: true,
             searchIcon: true,
             favIcon: true,
@@ -182,7 +184,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CommonSeeMoreListTile(
-                                txt: "Popular Artists",
+                                txt: appLocalization.popularArtist,
                                 isSeeMore: true,
                                 onTap: () {
                                   context.push(Routes.albumsArtistsListScreen,
@@ -193,6 +195,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                         false,
                                       ));
                                 },
+                                seeMoreText: appLocalization.seeMore,
                               ),
                               const SizedBox(height: 12),
                               SizedBox(

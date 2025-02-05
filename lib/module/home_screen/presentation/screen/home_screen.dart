@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../store/cart/presentation/bloc/cart_bloc.dart';
 import '../widgets/home_category_widgets.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.needBack = false});
@@ -42,9 +43,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: widget.needBack ? 'Home' : '',
+        title: widget.needBack ? appLocalization.home : '',
         leadingWidth: widget.needBack ? null : 200.w,
         leadingWidget: widget.needBack
             ? null
@@ -78,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(
                             width: 125,
                             child: Text(
-                              "Hi, ${state.userProfile.fullName ?? ''}",
+                              "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context)
                                   .extension<TextStyleThemeExtension>()
@@ -101,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         10.wGap,
                         Text(
-                          "Hi, ",
+                          "${appLocalization.hi}, ",
                           style: Theme.of(context)
                               .extension<TextStyleThemeExtension>()
                               ?.medium16!

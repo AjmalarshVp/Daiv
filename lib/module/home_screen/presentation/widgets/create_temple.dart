@@ -10,6 +10,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class CreateTempleWidget extends StatefulWidget {
@@ -31,6 +32,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
@@ -42,15 +44,25 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-            AssetsPath.templeFrame,
-            fit: BoxFit.fill,
+          ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(20), // Adjust the radius as needed
+              topRight: Radius.circular(20),
+            ),
+            child: Image.asset(
+              AssetsPath.templeFrame,
+              fit: BoxFit.fill,
+            ),
           ),
           BlocProvider(
             create: (context) => _bloc,
             child: BlocBuilder<TempleBloc, TempleState>(
               builder: (context, state) {
                 if (state is TempleGodState) {
+                  String img = '';
+                  if (state.gods.isNotEmpty) {
+                    img = state.gods.first.dietyUrl;
+                  }
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18.0, vertical: 8),
@@ -58,7 +70,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                       children: [
                         10.hGap,
                         Text(
-                          '"Don’t let distance stop your devotion – Start each day with puja and blessings."',
+                          '"${appLocalization.dontLetDistanceStopDevotion}"',
                           style: theme
                               .extension<TextStyleThemeExtension>()
                               ?.bold16!
@@ -79,7 +91,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                     key: SecureStorageEnum.templeShowCase.name,
                                     value: 'true');
                               }
-                              if (mounted) {
+                              if (context.mounted) {
                                 context
                                     .push(Routes.showCaseCreateTempleScreen,
                                         extra: !val)
@@ -87,13 +99,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         _bloc.add(GetTempleGodEvent()));
                               }
                             } else {
-                              context.push(Routes.templeScreen);
+                              context.push(Routes.templeScreen, extra: img);
                             }
                           },
                           shadow: true,
                           label: state.gods.isNotEmpty
-                              ? 'View Your Daiv Mandir'
-                              : 'Create Your Daiv Mandir',
+                              ? appLocalization.viewYourDaivMandir
+                              : appLocalization.createDaivMandir,
                           width: 200.w,
                           height: 45.h,
                           labelTStyle: const TextStyle(

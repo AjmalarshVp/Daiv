@@ -13,6 +13,8 @@ import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class SevaListScreen extends StatefulWidget {
   const SevaListScreen({super.key});
@@ -43,6 +45,8 @@ class SevaListScreenState extends State<SevaListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (context) => _bloc,
       child: BlocConsumer<SevaBloc, SevaState>(
@@ -55,7 +59,7 @@ class SevaListScreenState extends State<SevaListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: 'Select Seva',
+              title: appLocalization.selectSeva,
             ),
             body: SafeArea(
               child: Column(
@@ -98,7 +102,7 @@ class SevaListScreenState extends State<SevaListScreen> {
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
-                      label: 'Apply',
+                      label: appLocalization.apply,
                       isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(

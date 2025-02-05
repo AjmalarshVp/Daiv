@@ -7,6 +7,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DeityListScreen extends StatefulWidget {
   const DeityListScreen({super.key, required this.allDeityData});
@@ -35,10 +36,12 @@ class DeityListScreenState extends State<DeityListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Select Deity',
+        title: appLocalization.selectDeity,
       ),
       body: Column(
         children: [
@@ -114,7 +117,7 @@ class DeityListScreenState extends State<DeityListScreen> {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: CommonElevatedButton(
-              label: 'Apply',
+              label: appLocalization.apply,
               isDisable: selectedId.isEmpty,
               onPressed: () {
                 context.push(

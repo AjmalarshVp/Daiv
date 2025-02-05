@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 
 class BookReadScreen extends StatefulWidget {
@@ -63,43 +63,12 @@ class _BookReadScreenState extends State<BookReadScreen> {
     });
   }
 
-  void _splitTextIntoPages() {
-    final renderBox = context.findRenderObject() as RenderBox;
-    final screenWidth = renderBox.size.width;
-    final screenHeight = renderBox.size.height - 410;
-    final textStyle =
-        Theme.of(context).extension<TextStyleThemeExtension>()!.regular14!;
-
-    final TextPainter textPainter = TextPainter(
-      textDirection: TextDirection.ltr,
-    );
-    final List<String> words = _chapterContent.split(' ');
-
-    String currentPage = '';
-    _pages.clear();
-
-    for (var word in words) {
-      final testPage = currentPage.isEmpty ? word : '$currentPage $word';
-      textPainter.text = TextSpan(text: testPage, style: textStyle);
-      textPainter.layout(maxWidth: screenWidth);
-      if (textPainter.height > screenHeight) {
-        _pages.add(currentPage);
-        currentPage = word;
-      } else {
-        currentPage = testPage;
-      }
-    }
-
-    if (currentPage.isNotEmpty) {
-      _pages.add(currentPage);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => BooksBloc(BookRepositoryImpl())
         ..add(
@@ -137,7 +106,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
               child: GestureDetector(
-                onTap: () => _showOptions(context), // Show options on tap
+                onTap: () => _showOptions(context, appLocalizations),
                 child: SvgPicture.asset(
                   SvgIcons.alphabet,
                   height: 24,
@@ -237,7 +206,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
                                   Column(
                                     children: [
                                       Text(
-                                        'Page',
+                                        appLocalizations.page,
                                         style: style.regular12?.copyWith(
                                           color: theme.disabledColor,
                                         ),
@@ -303,7 +272,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
     );
   }
 
-  void _showOptions(BuildContext context) {
+  void _showOptions(BuildContext context, AppLocalizations appLocalizations) {
     showModalBottomSheet(
       context: context,
       builder: (context) => Padding(
@@ -321,7 +290,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
               margin: const EdgeInsets.only(bottom: 16.0),
             ),
             ListTile(
-              title: const Text('Choose your desired text size'),
+              title: Text(appLocalizations.chooseTextSize),
               onTap: () {
                 Navigator.pop(context);
               },
@@ -333,12 +302,12 @@ class _BookReadScreenState extends State<BookReadScreen> {
                 thickness: 1.0,
               ),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 8.0),
               child: Align(
                 alignment: Alignment.centerLeft, // Align text to the start
                 child: Text(
-                  'Font Size:',
+                  '${appLocalizations.fontSize}:',
                   style: TextStyle(
                     fontSize: 16,
                   ),
@@ -350,7 +319,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value - 2; // Decrease font size
+                    if (_fontSize.value > 13) {
+                      _fontSize.value = _fontSize.value - 2;
+                    }
                   },
                   child: Column(
                     children: [
@@ -360,8 +331,8 @@ class _BookReadScreenState extends State<BookReadScreen> {
                         height: 40,
                       ),
                       const SizedBox(height: 8.0),
-                      const Text(
-                        'Small',
+                      Text(
+                        appLocalizations.small,
                         style: TextStyle(fontSize: 12),
                       ),
                     ],
@@ -379,8 +350,8 @@ class _BookReadScreenState extends State<BookReadScreen> {
                         height: 40,
                       ),
                       const SizedBox(height: 8.0),
-                      const Text(
-                        'Medium',
+                      Text(
+                        appLocalizations.medium,
                         style: TextStyle(fontSize: 12),
                       ),
                     ],
@@ -388,7 +359,9 @@ class _BookReadScreenState extends State<BookReadScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    _fontSize.value = _fontSize.value + 2; // Decrease font size
+                    if (_fontSize.value < 19) {
+                      _fontSize.value = _fontSize.value + 2;
+                    }
                   },
                   child: Column(
                     children: [
@@ -398,8 +371,8 @@ class _BookReadScreenState extends State<BookReadScreen> {
                         height: 40,
                       ),
                       const SizedBox(height: 8.0),
-                      const Text(
-                        'Large',
+                      Text(
+                        appLocalizations.large,
                         style: TextStyle(fontSize: 12),
                       ),
                     ],
