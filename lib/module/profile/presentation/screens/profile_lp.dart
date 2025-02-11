@@ -71,6 +71,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           CustomSvgIcons(
             onTap: () {
               HamburgerMenu.show(context);
+
             },
             icon: SvgIcons.drawerIcon,
             height: 35,
