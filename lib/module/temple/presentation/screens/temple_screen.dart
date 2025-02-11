@@ -28,7 +28,8 @@ import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
 class TempleScreen extends StatefulWidget {
-  const TempleScreen({super.key});
+  const TempleScreen({super.key, required this.img});
+  final String img;
 
   @override
   State<TempleScreen> createState() => _TempleScreenState();
@@ -307,7 +308,28 @@ class _TempleScreenState extends State<TempleScreen>
                               ),
                             );
                           } else {
-                            return const SizedBox.shrink();
+                            return Positioned(
+                              top: 0,
+                              child: SizedBox(
+                                height: 420.h,
+                                width: 345.w,
+                                child: ListView.builder(
+                                  physics: const PageScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: 1,
+                                  itemBuilder: (context, index) {
+                                    return SizedBox(
+                                      width: 345.w,
+                                      child: Image.network(
+                                        alignment: Alignment.center,
+                                        widget.img,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            );
                           }
                         },
                       ),
