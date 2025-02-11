@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
+import 'package:daiv/module/splash_screen/domain/refresh_token_repository_impl.dart';
 import 'package:daiv/module/splash_screen/presentation/bloc/splash_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -23,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen>
     return CustomScaffold(
       body: BlocProvider(
         create: (BuildContext context) =>
-            SplashBloc()..add(CheckActiveSession()),
+            SplashBloc(RefreshTokenRepositoryImpl())..add(CheckActiveSession()),
         child: BlocListener<SplashBloc, SplashState>(
           listener: (BuildContext context, SplashState state) {
             if (state is NoActiveSession) {

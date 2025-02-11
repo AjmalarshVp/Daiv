@@ -431,7 +431,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                         state.allDeity[index]
                                                             .dietyFileUrl,
                                                       ),
-                                                      fit: BoxFit.fill,
+                                                      fit: BoxFit.contain,
                                                     ),
                                                   ),
                                                 ),
