@@ -508,6 +508,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                         await getLocalImagePath(i.imageUrl, i.name);
                       }
                       _bloc.add(ConfigTemple(ids: selectedIndex));
+                      if (context.mounted) context.pop();
                     }
                   },
                   label: 'Done',
