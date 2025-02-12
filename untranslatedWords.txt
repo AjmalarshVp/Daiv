@@ -5,6 +5,9 @@
   ],
 
   "kn": [
+    "enterValidPincode",
+    "vivahPuja",
+    "saptapadi",
     "navagrahaShanti",
     "signup",
     "login",

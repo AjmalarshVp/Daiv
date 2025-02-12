@@ -36,7 +36,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
   void selectRashi(RashiModel rashi) {
     setState(() {
       currSelectedRashi = rashi;
-      zodiac = rashi.rashiName; // Update the zodiac name
+      // zodiac = rashi.rashiName; // Update the zodiac name
+      zodiac = rashi.key;
+
       isRashiSelected = true; // Mark that a rashi has been selected
     });
   }
@@ -54,29 +56,45 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
+    // List<RashiModel> rashiList = [
+    //   RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
+    //   RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
+    //   RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
+    //   RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.sagittarius,
+    //       icon: AssetsPath.sagittariusIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
+    //   RashiModel(
+    //       rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
+    // ];
+
     List<RashiModel> rashiList = [
-      RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
-      RashiModel(
-          rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
-      RashiModel(
-          rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
-      RashiModel(
-          rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
-      RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
-      RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
-      RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
-      RashiModel(
-          rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
-      RashiModel(
-          rashiName: appLocalization.sagittarius,
-          icon: AssetsPath.sagittariusIcon),
-      RashiModel(
-          rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
-      RashiModel(
-          rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
-      RashiModel(
-          rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
+      RashiModel(key: 'aries', rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
+      RashiModel(key: 'taurus', rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
+      RashiModel(key: 'gemini', rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
+      RashiModel(key: 'cancer', rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
+      RashiModel(key: 'leo', rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
+      RashiModel(key: 'virgo', rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
+      RashiModel(key: 'libra', rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
+      RashiModel(key: 'scorpio', rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
+      RashiModel(key: 'sagittarius', rashiName: appLocalization.sagittarius, icon: AssetsPath.sagittariusIcon),
+      RashiModel(key: 'capricorn', rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
+      RashiModel(key: 'aquarius', rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
+      RashiModel(key: 'pisces', rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
     ];
+
 
     return SingleChildScrollView(
       child: BlocProvider(
@@ -231,7 +249,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                       onTap: () => context.push(
                         Routes.astroDetailsScreen,
                         extra: {
-                          'zodiac': (currSelectedRashi?.rashiName ?? '')
+                          'zodiac': (currSelectedRashi?.key ?? '')
                               .toUpperCase(),
                           'icon': (currSelectedRashi?.icon ?? ''),
                           // Pass the icon name here
@@ -241,7 +259,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                             isRashiSelected = false;
                             heroBloc.add(
                               FetchAstroPredictionEvent(
-                                zodiac: (currSelectedRashi?.rashiName ?? '')
+                                zodiac: (currSelectedRashi?.key ?? '')
                                     .toUpperCase(),
                                 date: selectedDate, // Pass the desired date
                               ),
@@ -302,7 +320,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                             // Dispatch FetchAstroPredictionEvent using the common AstroBloc
                             heroBloc.add(
                               FetchAstroPredictionEvent(
-                                zodiac: (currSelectedRashi?.rashiName ?? '')
+                                zodiac: (currSelectedRashi?.key ?? '')
                                     .toUpperCase(),
                                 // Convert zodiac to uppercase
                                 date: selectedDate, // Pass the desired date
