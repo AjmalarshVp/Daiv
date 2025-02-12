@@ -138,6 +138,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
                     showSuccess(context, 'Uploaded Successfully');
+
+                    Future.delayed(const Duration(seconds: 2), () {
+                      if (context.mounted) {
+                        context.pop();
+                      }
+                    });
                   } else {
                     showError(context, 'Error');
                   }
@@ -508,7 +514,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                         await getLocalImagePath(i.imageUrl, i.name);
                       }
                       _bloc.add(ConfigTemple(ids: selectedIndex));
-                      if (context.mounted) context.pop();
+                      // if (context.mounted) context.pop();
                     }
                   },
                   label: 'Done',
