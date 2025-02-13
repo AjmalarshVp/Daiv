@@ -61,7 +61,7 @@ class _DivineWidgetState extends State<DivineWidget> {
               ),
             ),
             Positioned(
-              top: 30,
+              top: 45,
               right: 20,
               child: CommonElevatedButton(
                 onPressed: () => context.push(Routes.tarotCardScreen),
