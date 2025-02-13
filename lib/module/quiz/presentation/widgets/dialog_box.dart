@@ -66,7 +66,7 @@ class QuizDialogBox {
                   textColor: Colors.black,
                   bgColor: Colors.white,
                   onPressed: () {
-                    context.push(Routes.astroLandingScreen);
+                    context.pushReplacement(Routes.astroLandingScreen);
                   },
                 ),
               ],
@@ -136,7 +136,7 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.astroLandingScreen);
+                    context.pushReplacement(Routes.astroLandingScreen);
                   },
                 ),
               ],
@@ -212,7 +212,9 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.gameLandingPage);
+                    context.pop();
+                    context.pop();
+                    context.pushReplacement(Routes.gameLandingPage);
                   },
                 ),
               ],
@@ -288,7 +290,9 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.gameLandingPage);
+                    context.pop();
+                    context.pop();
+                    context.pushReplacement(Routes.gameLandingPage);
                   },
                 ),
               ],

@@ -41,11 +41,14 @@ class TempleRepoImpl extends TempleRepo {
     NetworkResponseModel responseModel = await _service.get(
       endpoint: ApiEndPoints.getTempleConfig,
     );
+    print('response -------> $responseModel');
     if (responseModel.error) {
+      print('error');
       throw responseModel;
     }
     GetConfiguredTempleModel data =
         GetConfiguredTempleModel.fromJson(responseModel.body);
+    print('data $data');
     return data;
   }
 

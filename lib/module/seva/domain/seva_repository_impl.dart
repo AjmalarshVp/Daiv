@@ -1,5 +1,6 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
@@ -179,10 +180,12 @@ final class SevaRepositoryImpl implements ISevaRepository {
 
   @override
   Future<TempleExploreModel> getExploreTemples() async {
+    print('lang ${await LanguageUseCase().checkIfThereAnyLocale()}');
     final res = await _networkService
         .get(endpoint: ApiEndPoints.getExploreTemple, queryParameters: {
       'page': 0,
       'size': 1000,
+      'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
     });
     return TempleExploreModel.fromJson(res.body);
   }
