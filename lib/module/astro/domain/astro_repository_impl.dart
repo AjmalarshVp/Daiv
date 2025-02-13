@@ -1,3 +1,5 @@
+import 'package:daiv/module/language/domain/use_case.dart';
+
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
 import '../data/models/astro_event_calender_model.dart';
@@ -37,7 +39,11 @@ class AstroRepositoryImpl implements IAstroRepository {
       // print("Fetching Astro Prediction for zodiac: $zodiac and date: $date");
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getAstroPredictions,
-        queryParameters: {'zodiac': zodiac, 'date': date},
+        queryParameters: {
+          'zodiac': zodiac,
+          'date': date,
+          // 'languageCode': await LanguageUseCase().checkIfThereAnyLocale()
+        },
       );
       print("Response received: ${response.body}");
       if (response.body is Map<String, dynamic>) {
