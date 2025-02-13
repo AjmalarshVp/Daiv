@@ -298,25 +298,54 @@ class _MotionTabBarState extends State<MotionTabBar>
                                       //   child: activeBadge!,
                                       // )
                                       //     : SizedBox(),
-                                      Positioned(
-                                        bottom: 10,
-                                        //right: 10,
-                                        left: size * 0.025,
-                                        child: Text(
-                                          index == 0
-                                              ? ""
-                                              : widget.labelsAppLocalization[
-                                                  index]!,
-                                          // selectedTab == appLocalization.home
-                                          //     ? ''
-                                          //     : selectedTab!,
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            fontSize: 10,
-                                            color: Color(0xffAE6F29),
+
+
+
+                                      Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(bottom: 2.0),  // Add padding only to the bottom
+                                          child: Text(
+                                            index == 0 ? "" : widget.labelsAppLocalization[index]!,
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              color: Color(0xffAE6F29),
+                                            ),
                                           ),
                                         ),
-                                      )
+                                      ),
+
+
+
+
+
+
+
+
+
+
+
+                                      // Positioned(
+                                      //   bottom: 10,
+                                      //   //right: 10,
+                                      //   // left: size * 0.025,
+                                      //   // left: size * 0.045,
+                                      //   child: Text(
+                                      //     index == 0
+                                      //         ? ""
+                                      //         : widget.labelsAppLocalization[
+                                      //             index]!,
+                                      //     // selectedTab == appLocalization.home
+                                      //     //     ? ''
+                                      //     //     : selectedTab!,
+                                      //     textAlign: TextAlign.center,
+                                      //     style: const TextStyle(
+                                      //       fontSize: 10,
+                                      //       color: Color(0xffAE6F29),
+                                      //     ),
+                                      //   ),
+                                      // )
                                     ],
                                   ),
                                 ),

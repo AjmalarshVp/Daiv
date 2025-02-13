@@ -825,7 +825,7 @@ class _DonationItemState extends State<DonationItem> {
           ),
 
           Text(
-            appLocalization.minimumAmountDonation(minimumAmount.toString(), ''),
+            appLocalization.minimumAmountDonation(minimumAmount.toString(), ),
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),

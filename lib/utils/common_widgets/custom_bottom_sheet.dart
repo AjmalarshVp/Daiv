@@ -1,4 +1,5 @@
 import 'package:daiv/common_import.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CustomBottomSheetContent extends StatelessWidget {
   final Widget widget;
@@ -22,6 +23,11 @@ class CustomBottomSheetContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
     return Stack(
       alignment: Alignment.topCenter,
       clipBehavior: Clip.none,

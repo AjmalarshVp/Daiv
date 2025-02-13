@@ -234,13 +234,18 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                 ValueListenableBuilder(
                                                     valueListenable: isFollow,
                                                     builder: (context, val, _) {
+                                                      final appLocalization = AppLocalizations.of(context)!; // Initialize here
+
                                                       return GestureDetector(
                                                         onTap: () =>
                                                             _follow(true),
                                                         child: Text(
                                                           val
-                                                              ? 'Unfollow'
-                                                              : 'Follow',
+                                                              ? appLocalization.unFollow
+                                                              :  appLocalization.follow,
+
+
+
                                                           style: const TextStyle(
                                                               fontSize: 16,
                                                               fontWeight:

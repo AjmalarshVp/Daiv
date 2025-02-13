@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SelectingCard extends StatelessWidget {
   const SelectingCard(
@@ -18,6 +19,8 @@ class SelectingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
     return GestureDetector(
       onTap: onPressed,
       child: Container(
@@ -43,13 +46,17 @@ class SelectingCard extends StatelessWidget {
                 ),
               ),
             ),
-            170.hGap,
-            TextWidget(
-              textContent: 'Tap to select',
+            // 170.hGap,
+
+
+            const Spacer(),            TextWidget(
+              textContent: appLocalization.tapToSelect,
               tStyle: style.medium14!.copyWith(
                 color: Colors.black,
               ),
             ),
+
+            const Spacer(),
           ],
         ),
       ),

@@ -1,7 +1,7 @@
 {
   "enterValidName": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
   "enterValidEmail": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
-  "enterValidMobileNumber": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
+  "enterYourPhoneNumber": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
   "enterValidPinCode": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿಳಾಸದ  ಪಿನ್ ಕೋಡ್ ನಮೂದಿಸಿ",
   "nowPlaying": " ಪ್ರಸ್ತುತಿ",
   "templeTemplates": "🌸 ನಿಮ್ಮ ದೈವ ಮಂದಿರವನ್ನು ಯಾವಾಗ ಎಲ್ಲಿ ಬೇಕಾದರೂ, ನಿರ್ಮಿಸಿ! 🌸 \nಭಕ್ತಿ ಮತ್ತು ಶಾಂತಿ ಅನುಭವಿಸಿ. ಪ್ರಯತ್ನಿಸಿ! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualJourney #CreateYourTemple",
@@ -27,6 +27,7 @@
   "addAddress": "ವಿಳಾಸ ಸೇರಿಸಿ",
   "useMyCurrentlocation": "ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ಬಳಸಿ",
   "pincode": "ಪಿನ್‌ಕೋಡ್*",
+
   "city": "ನಗರ",
   "songs": "ಹಾಡುಗಳು",
   "giveYourPlaylistName": "ನಿಮ್ಮ ಪ್ಲೇಲಿಸ್ಟ್ ಹೆಸರನ್ನು ನೀಡಿ",
@@ -67,8 +68,8 @@
   "horoscope": "ಜಾತಕ",
   "panchang": "ಪಂಚಾಂಗ",
   "calendar": "ಕ್ಯಾಲೆಂಡರ್",
-  "hi": "ಹಲೋ",
-  "sacredSolutions": " ಪರಿಹಾರಗಳು",
+  "hi": "ನಮಸ್ಕಾರ",
+    "sacredSolutions": " ಪರಿಹಾರಗಳು",
   "templeSeva": "ದೇವಾಲಯ ಸೇವೆ",
   "prasadham": "ಪ್ರಸಾದ",
   "aarathi": "ಆರತಿ",
@@ -227,6 +228,7 @@
   "chapterNumber": "ಅಧ್ಯಾಯ {ChapterNumber}",
   "dailyMix": "ಈ ದಿನದ ನಿಮ್ಮ ಹಾಡುಗಳು",
   "artist": "ಗಾಯಕರು: {singerName}",
+  "popularArtist": "ಪಾಪ್ಯುಲರ್ ಗಾಯಕರು",
   "all": "ಎಲ್ಲ",
   "orders": "ಆರ್ಡರ್ಸ್",
   "general": "ಸಾಮಾನ್ಯ",
@@ -354,6 +356,8 @@
   "dussehraPuja": "ದಶೆರಾ ಪೂಜೆ",
   "namakaran": "ನಾಮಕರಣ",
   "annaprashan": "ಅನ್ನಪ್ರಾಶನ",
+  "vivahPuja": "ವಿವಾಹ ಕಾರ್ಯ",
+"saptapadi": "ಸಪ್ತಪದಿ",
   "shraddha": "ಶ್ರಾದ್ಧ",
   "tarpan": "ತರ್ಪಣ",
   "textCopiedToClipboard": "ಪಠ್ಯ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ!",
@@ -403,7 +407,7 @@
   "checkOut": "ಚೆಕ್ ಔಟ್",
   "check": "ಪರಿಶೀಲಿಸಿ",
   "review": "ಸಮೀಕ್ಷೆ",
-  "proceed": "ಮುಂದುವರರೆಸಿ",
+  "proceed": "ಮುಂದುವರೆಸಿ",
   "donation": "ದಾನ",
   "minimumAmountDonation": "ಕನಿಷ್ಠ ಮೊತ್ತ - ₹{minimumAmount}",
   "youEarnedMudras": "ನೀವು ಗಳಿಸಿದ ಶ್ರೀಮುದ್ರೆಗಳು",
@@ -586,6 +590,9 @@
   "enterDeityName": "ಇಷ್ಟದೇವರ ಹೆಸರು ನಮೂದಿಸಿ",
   "cancel": "ರದ್ದುಮಾಡಿ",
   "aries": "ಮೇಷ",
+  "daivMandir": "ಡೈವ್ ಮಂದಿರ್",
+  "beejMantra": "ಬೀಜ್ ಮಂತ್ರ",
+
   "taurus": "ವೃಷಭ",
   "gemini": "ಮಿಥುನ",
   "cancer": "ಕರ್ಕಾಟಕ",
@@ -602,6 +609,8 @@
   "tithi": "ತಿಥಿ",
   "nakshathra": "ನಕ್ಷತ್ರ",
   "paksha": "ಪಕ್ಷ",
+  "shloka": "ಶ್ಲೋಕ",
+
   "karma": "ಕರ್ಮ",
   "yoga": "ಯೋಗ",
   "sunPosition": "ಸೂರ್ಯ ಸ್ಥಾನ",
@@ -631,7 +640,10 @@
   "meditateForTheEntireTimeAndGainRewards": "ಉಸಿರಿನ ಮೇಲೆ ಗಮನ ಹರಿಸಿ, ಮೌನವಾಗಿ ಧ್ಯಾನದಲ್ಲಿ ಸಂಪೂರ್ಣವಾಗಿ ನಿಮ್ಮನ್ನು ತೊಡಗಿಸಿಕೊಳ್ಳಿ",
   "unlockSacredInsights": "ದೈವ ಸಂದೇಶವನ್ನುಅನಾವರಣಗೊಳಿಸಿ",
   "yourFutureIsHiddenInTheNumber": "ನಿಮ್ಮ ಭವಿಷ್ಯ ಪವಿತ್ರ ಸಂಖ್ಯೆಯಲ್ಲಿ ಅಡಗಿದೆ!",
-  "topTemples": "ಪ್ರಮುಖ ದೇವಸ್ಥಾನಗಳು"
+  "topTemples": "ಪ್ರಮುಖ ದೇವಸ್ಥಾನಗಳು",
+  "signup": "ಸೈನ್ ಅಪ್",
+  "login": "ಲಾಗಿನ್",
+  "update": "ಅಪ್ಡೇಟ್ "
 }
 
 
