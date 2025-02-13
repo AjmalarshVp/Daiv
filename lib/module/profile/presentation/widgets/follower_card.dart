@@ -1,5 +1,6 @@
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -20,6 +21,8 @@ class FollowerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Row(
@@ -36,7 +39,7 @@ class FollowerCard extends StatelessWidget {
             20.wGap,
             // Name
             TextWidget(
-              textContent: name,
+              textContent: name.isNotEmpty?name:appLocalization.unavailable,
               tStyle: style.bold16!.copyWith(
                 color: Colors.black,
               ),

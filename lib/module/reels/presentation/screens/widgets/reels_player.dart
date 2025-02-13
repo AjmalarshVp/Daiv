@@ -235,12 +235,15 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     valueListenable: isFollow,
                                                     builder: (context, val, _) {
                                                       return GestureDetector(
-                                                        onTap: () =>
-                                                            _follow(true),
+                                                        onTap: () => _follow(
+                                                            true,
+                                                            appLocalizations),
                                                         child: Text(
                                                           val
-                                                              ? 'Unfollow'
-                                                              : 'Follow',
+                                                              ? appLocalizations
+                                                                  .unFollow
+                                                              : appLocalizations
+                                                                  .follow,
                                                           style: const TextStyle(
                                                               fontSize: 16,
                                                               fontWeight:
@@ -372,7 +375,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                                 }),
                                                             15.hGap,
                                                             CommonElevatedButton(
-                                                                label: 'Submit',
+                                                                label: appLocalizations.submit,
                                                                 onPressed: () {
                                                                   if (selectedVal
                                                                           .value !=
@@ -399,8 +402,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                       ),
                                                     );
                                                   },
-                                                  child: const Text(
-                                                    'Report',
+                                                  child:  Text(
+                                                    appLocalizations.reportAnIssue,
                                                     style: TextStyle(
                                                         fontSize: 16,
                                                         fontWeight:
@@ -512,7 +515,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                     valueListenable: isFollow,
                                     builder: (context, val, _) {
                                       return GestureDetector(
-                                        onTap: () => _follow(false),
+                                        onTap: () =>
+                                            _follow(false, appLocalizations),
                                         child: Container(
                                           height: 30.h,
                                           width: 90.w,
@@ -524,7 +528,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                           ),
                                           alignment: Alignment.center,
                                           child: Text(
-                                            val ? 'Unfollow' : 'Follow',
+                                            val
+                                                ? appLocalizations.unFollow
+                                                : appLocalizations.follow,
                                             style: const TextStyle(
                                                 color: Colors.white),
                                           ),
@@ -613,7 +619,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
     );
   }
 
-  _follow(bool isPop) {
+  _follow(bool isPop, AppLocalizations appLocalizations) {
     print(".........isPop");
     print(".........isPop");
     print("....$isPop.....isPop");
@@ -654,7 +660,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                       Expanded(
                         child: CommonElevatedButton(
                           shadow: true,
-                          label: 'Unfollow',
+                          label: appLocalizations.unFollow,
                           onPressed: () {
                             context.pop();
                             // context.pop();
@@ -673,7 +679,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                         child: CommonElevatedButton(
                           onPressed: () => context.pop(),
                           shadow: true,
-                          label: 'Cancel',
+                          label: appLocalizations.cancel,
                           bgColor: const Color(0xffFFFFFF),
                           textColor: Colors.black,
                         ),

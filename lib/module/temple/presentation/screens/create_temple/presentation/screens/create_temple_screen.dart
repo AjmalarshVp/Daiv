@@ -7,6 +7,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -137,8 +138,10 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedIndex.clear();
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
-                    showSuccess(context, 'Uploaded Successfully');
-
+                    CustomSnackBar(
+                            context: context, message: "Uploaded Successfully")
+                        .showSuccess();
+                    // showSuccess(context, 'Uploaded Successfully');
                     Future.delayed(const Duration(seconds: 2), () {
                       if (context.mounted) {
                         context.pop();
