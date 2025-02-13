@@ -34,6 +34,31 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
 
   int selectedAstro = 0;
 
+
+  Map<String, String> getZodiacLocalization(AppLocalizations appLocalization) {
+    return {
+      'aries': appLocalization.aries,
+      'taurus': appLocalization.taurus,
+      'gemini': appLocalization.gemini,
+      'cancer': appLocalization.cancer,
+      'leo': appLocalization.leo,
+      'virgo': appLocalization.virgo,
+      'libra': appLocalization.libra,
+      'scorpio': appLocalization.scorpio,
+      'sagittarius': appLocalization.sagittarius,
+      'capricorn': appLocalization.capricorn,
+      'aquarius': appLocalization.aquarius,
+      'pisces': appLocalization.pisces,
+    };
+  }
+
+
+  String getLocalizedZodiac(String zodiac, AppLocalizations appLocalization) {
+    final zodiacMap = getZodiacLocalization(appLocalization);
+    return zodiacMap[zodiac.toLowerCase()] ?? zodiac;
+  }
+
+
   @override
   void initState() {
     currAstroDetail = widget.firstAstroDetail;
@@ -46,6 +71,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
+
 
     return Column(
       children: [
@@ -89,13 +119,20 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   //   widget.zodiac,
                   //   style: style.bold16,
                   // ),
+                  // Text(
+                  //   widget.zodiac.length > 0
+                  //       ? widget.zodiac[0].toUpperCase() +
+                  //           widget.zodiac.substring(1).toLowerCase()
+                  //       : '',
+                  //   style: style.bold16,
+                  // ),
+
                   Text(
-                    widget.zodiac.length > 0
-                        ? widget.zodiac[0].toUpperCase() +
-                            widget.zodiac.substring(1).toLowerCase()
-                        : '',
+                    getLocalizedZodiac('aries', appLocalization),
                     style: style.bold16,
                   ),
+
+
                   const Spacer(),
                   GestureDetector(
                     onTap: () => context.pop(),
@@ -474,8 +511,21 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     width: 245.w,
                     child:PredictionText(
                       textExtractor: (prediction) {
-                        // Dynamically select the field based on the `name` value
-                        switch (currAstroDetail?.name.toLowerCase()) {
+
+                        final appLocalization = AppLocalizations.of(context)!;
+
+
+                        final categoryMap = {
+                          appLocalization.health.toLowerCase(): 'health',
+                          appLocalization.money.toLowerCase(): 'money',
+                          appLocalization.love.toLowerCase(): 'love',
+                          appLocalization.career.toLowerCase(): 'career',
+                        };
+                        final key = categoryMap[currAstroDetail?.name.toLowerCase()] ?? '';
+
+                        // switch (currAstroDetail?.name.toLowerCase()) {
+
+                        switch (key) {
                           case 'health':
                             return prediction.health.splitResponse;
                           case 'money':

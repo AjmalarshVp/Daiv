@@ -468,10 +468,10 @@ class _PanchangWidgetState extends State<PanchangWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  appLocalization.auspiciousTiming,
-                  style: style.bold16,
-                ),
+                // Text(
+                //   appLocalization.auspiciousTiming,
+                //   style: style.bold16,
+                // ),
                 10.hGap,
                 Row(
                   children: [
@@ -579,10 +579,10 @@ class _PanchangWidgetState extends State<PanchangWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  appLocalization.inauspiciousTiming,
-                  style: style.bold16,
-                ),
+                // Text(
+                //   appLocalization.inauspiciousTiming,
+                //   style: style.bold16,
+                // ),
                 10.hGap,
                 Row(
                   children: [

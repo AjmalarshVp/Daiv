@@ -103,7 +103,7 @@ class HomeCategoryWidgets extends StatelessWidget {
                                   textAlign: TextAlign.start,
                                   style: theme
                                       .extension<TextStyleThemeExtension>()
-                                      ?.medium16!
+                                      ?.medium14!
                                       .copyWith(color: Colors.black),
                                 ),
                               ),

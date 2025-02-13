@@ -1,9 +1,13 @@
 {
   "hi": [
-    "loremIpsumDolor"
+    "loremIpsumDolor",
+    "pujaSamagri"
   ],
 
   "kn": [
+    "enterValidPincode",
+    "vivahPuja",
+    "saptapadi",
     "navagrahaShanti",
     "signup",
     "login",
