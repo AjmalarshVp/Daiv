@@ -51,7 +51,7 @@ class FollowingCards extends StatelessWidget {
                     ),
               20.wGap,
               TextWidget(
-                textContent: name,
+                textContent: name.isNotEmpty?name:appLocalization.unavailable,
                 tStyle: style.bold14!.copyWith(
                   color: Colors.black,
                 ),
