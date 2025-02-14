@@ -42,7 +42,7 @@ class AstroRepositoryImpl implements IAstroRepository {
         queryParameters: {
           'zodiac': zodiac,
           'date': date,
-          // 'languageCode': await LanguageUseCase().checkIfThereAnyLocale()
+          'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
         },
       );
       print("Response received: ${response.body}");
