@@ -637,6 +637,16 @@
     "tryAgainMakeItCount": "फिर से प्रयास करें, इसे अहम बनाएं!",
     "meditateForTheEntireTimeAndGainRewards": "पूरा समय ध्यान करें और पुरस्कार प्राप्त करें",
     "unlockSacredInsights": "पवित्र ज्ञान को अनलॉक करें",
-    "yourFutureIsHiddenInTheNumber": "आपका भविष्य संख्या में छिपा है!"
+    "yourFutureIsHiddenInTheNumber": "आपका भविष्य संख्या में छिपा है!",
+    "report": "प्रतिवेदन",
+    "thanksForYourFeedback": "आपकी प्रतिक्रिया के लिए धन्यवाद",
+    "whyAreYouReportingThisPost": "आप इस पोस्ट के बारे में क्यों बता रहे हैं?",
+    "irrelevant": "अप्रासंगिक",
+    "iJustDontLike": "मुझे यह पसंद नहीं है",
+    "unwantedContent": "अवांछित सामग्री",
+    "scamFraudOrSpam": "घोटाला, धोखाधड़ी या स्पैम",
+    "violenceHateOrExploitation": "हिंसा, घृणा या शोषण",
+    "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?"
+
 }
 
