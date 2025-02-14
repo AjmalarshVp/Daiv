@@ -37,9 +37,10 @@ class ReelApiImpl extends ReelApi {
 
   @override
   Future<ReelsModel> getReels() async {
-    NetworkResponseModel response =
-        await networkService.get(endpoint: ApiEndPoints.getReels,queryParameters: {'page': 0, 'size': 2000},
-            );
+    NetworkResponseModel response = await networkService.get(
+      endpoint: ApiEndPoints.getReels,
+      queryParameters: {'page': 0, 'size': 2000},
+    );
 
     if (response.error) {
       throw response;

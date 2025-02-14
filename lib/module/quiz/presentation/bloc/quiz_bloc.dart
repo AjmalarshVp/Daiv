@@ -52,8 +52,11 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
           question: allQue[index], index: index, totalQues: allQue.length));
     } else {
       //result logics----------
-      emit(
-          ResultState(correctAnswer: correctAns, totalQuestion: allQue.length));
+      emit(ResultState(
+        correctAnswer: correctAns,
+        totalQuestion: allQue.length,
+        currQuestionIdx: index,
+      ));
     }
     if (event.continuePost) {
       add(RequestAnswerPostEvent());

@@ -104,7 +104,11 @@ class _QuizScreenState extends State<QuizScreen> {
               return (cur is ResultState);
             },
             listener: (context, state) {
+              print('state is $state');
               if (state is ResultState) {
+                print('corr ans -> ${state.correctAnswer}');
+                print('total ques -> ${state.totalQuestion}');
+                print('curr idx -> ${state.currQuestionIdx}');
                 if (state.correctAnswer == state.totalQuestion) {
                   QuizDialogBox.showWohDialog(context);
                 }
@@ -117,12 +121,10 @@ class _QuizScreenState extends State<QuizScreen> {
                 if (state.correctAnswer == 2) {
                   QuizDialogBox.showNiceJobDialog(context);
                 }
-                if (state.correctAnswer == 2) {
-                  QuizDialogBox.showNiceJobDialog(context);
-                }
               }
             },
             builder: (context, state) {
+              print('builder state is $state');
               answer.value = '';
               if (state is QuestionsState) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -140,7 +142,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           image: NetworkImage(
                             state.question.image?.filePath ?? '',
                           ),
-                          fit: BoxFit.fill,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),
@@ -260,6 +262,10 @@ class _QuizScreenState extends State<QuizScreen> {
                 );
               } else if (state is NoQuizForToday) {
                 return const Center(child: Text('No quiz for today!'));
+              } else if (state is ResultState) {
+                return const Center(
+                    child: Text(
+                        'No quiz for today!. You have completed today\'s quiz'));
               } else {
                 return const Column(
                   mainAxisAlignment: MainAxisAlignment.center,

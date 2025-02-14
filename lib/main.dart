@@ -1,6 +1,8 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -22,7 +24,6 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
-
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   fvp.registerWith();
@@ -36,9 +37,17 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeUtil.init(context);
 
-    return BlocProvider<ChangeLanguageBloc>(
-      create: (context) =>
-          ChangeLanguageBloc()..add(CheckIfAlreadySelectedLocaleExistsEvent()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ChangeLanguageBloc>(
+          create: (context) =>
+          ChangeLanguageBloc()
+            ..add(CheckIfAlreadySelectedLocaleExistsEvent()),
+        ),
+        BlocProvider(
+          create: (context) => ProfileBloc(profileRepository: ProfileRepository()),
+        ),
+      ],
       child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
         builder: (context, state) {
           if (state is NewLanguageSelectedState) {

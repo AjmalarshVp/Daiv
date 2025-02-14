@@ -7,12 +7,14 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
@@ -46,6 +48,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   final List<String> selectedIndex = [];
   final ValueNotifier<int> selectedDev = ValueNotifier<int>(0);
   final TextEditingController _nameController = TextEditingController();
+  List<DietyModel> tempList = [];
 
   @override
   void initState() {
@@ -135,7 +138,15 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedIndex.clear();
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
-                    showSuccess(context, 'Uploaded Successfully');
+                    CustomSnackBar(
+                            context: context, message: "Uploaded Successfully")
+                        .showSuccess();
+                    // showSuccess(context, 'Uploaded Successfully');
+                    Future.delayed(const Duration(seconds: 2), () {
+                      if (context.mounted) {
+                        context.pop();
+                      }
+                    });
                   } else {
                     showError(context, 'Error');
                   }
@@ -370,11 +381,23 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                           selectedIndex.remove(state
                                               .allDeity[index].id
                                               .toString());
+                                          tempList.remove(DietyModel(
+                                              state
+                                                  .allDeity[index].dietyFileUrl,
+                                              state.allDeity[index].id
+                                                  .toString()));
+                                          print('removed at $index');
                                         } else {
                                           if (selectedIndex.length < 5) {
                                             selectedIndex.add(state
                                                 .allDeity[index].id
                                                 .toString());
+                                            tempList.add(DietyModel(
+                                                state.allDeity[index]
+                                                    .dietyFileUrl,
+                                                state.allDeity[index].id
+                                                    .toString()));
+                                            print('added $index');
                                           } else {
                                             _showCustomBottomSheet(context);
                                           }
@@ -425,6 +448,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                   height: 128.h,
                                                   decoration: BoxDecoration(
                                                     shape: BoxShape.circle,
+                                                    color: Colors.green,
                                                     image: DecorationImage(
                                                       image: NetworkImage(
                                                         state.allDeity[index]
@@ -487,9 +511,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
               valueListenable: selectedDev,
               builder: (context, val, _) {
                 return CommonElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     if (selectedIndex.isNotEmpty) {
+                      for (var i in tempList) {
+                        await getLocalImagePath(i.imageUrl, i.name);
+                      }
                       _bloc.add(ConfigTemple(ids: selectedIndex));
+                      // if (context.mounted) context.pop();
                     }
                   },
                   label: 'Done',
@@ -704,4 +732,27 @@ class CropAspectRatioPresetCustom implements CropAspectRatioPresetData {
 
   @override
   String get name => '2x3 (customized)';
+}
+
+class DietyModel {
+  final String imageUrl;
+  final String name;
+
+  const DietyModel(this.imageUrl, this.name);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DietyModel) return false;
+    return other.imageUrl == imageUrl && other.name == name;
+  }
+
+  @override
+  int get hashCode => imageUrl.hashCode ^ name.hashCode;
+}
+
+Future<String> getLocalImagePath(String imageUrl, String name) async {
+  final directory = await getApplicationDocumentsDirectory();
+  final fileName = name;
+  return '${directory.path}/$fileName';
 }

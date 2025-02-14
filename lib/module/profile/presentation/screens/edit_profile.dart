@@ -137,6 +137,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    ValueNotifier<String?> emailError = ValueNotifier<String?>(null);
+
     final appLocalization = AppLocalizations.of(context)!;
 
     final TextFieldValidators textFieldValidators =
@@ -609,88 +611,131 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                     ),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                  child: Column(
                                     children: [
-                                      SizedBox(
-                                        width: 290.w,
-                                        child: TextField(
-                                          onChanged: (email) {
-                                            // Validate email
-                                            if (textFieldValidators
-                                                    .validateEmail(email) ==
-                                                null) {
-                                              effect1.value = 1; // Valid email
-                                            } else {
-                                              effect1.value =
-                                                  0; // Invalid email
-                                            }
-                                          },
-                                          decoration: InputDecoration(
-                                            filled: true,
-                                            fillColor: Colors.transparent,
-                                            border: InputBorder.none,
-                                            // No border here
-                                            focusedBorder: InputBorder.none,
-                                            enabledBorder: InputBorder.none,
-                                            errorBorder: InputBorder.none,
-                                            hintText: appLocalization.emailId,
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            width: 290.w,
+                                            child: TextFormField(
+                                              // validator: (value) =>
+                                              //     textFieldValidators
+                                              //         .validateEmail(value),
+                                              onChanged: (email) {
+                                                // Validate email
+                                                if (textFieldValidators
+                                                        .validateEmail(email) ==
+                                                    null) {
+                                                  // String email =
+                                                  //     _emailController.text;
+                                                  emailError.value =
+                                                      textFieldValidators
+                                                          .validateEmail(email);
+
+                                                  effect1.value =
+                                                      1; // Valid email
+                                                } else {
+                                                  emailError.value =
+                                                      textFieldValidators
+                                                          .validateEmail(email);
+                                                  effect1.value =
+                                                      0; // Invalid email
+                                                }
+                                              },
+                                              decoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: Colors.transparent,
+                                                border: InputBorder.none,
+                                                // No border here
+                                                focusedBorder: InputBorder.none,
+                                                enabledBorder: InputBorder.none,
+                                                errorBorder: InputBorder.none,
+                                                hintText:
+                                                    appLocalization.emailId,
+                                              ),
+                                              cursorColor: Colors.black,
+                                              style: const TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700,
+                                                letterSpacing: 1,
+                                              ),
+                                              focusNode: emailFocus,
+                                              controller: _emailController,
+                                            ),
                                           ),
-                                          cursorColor: Colors.black,
-                                          style: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w700,
-                                            letterSpacing: 1,
-                                          ),
-                                          focusNode: emailFocus,
-                                          controller: _emailController,
-                                        ),
-                                      ),
-                                      const Spacer(),
-                                      ValueListenableBuilder(
-                                          valueListenable: emailVerified,
-                                          builder: (context, isVerified, _) {
-                                            if (effect1.value == 1 &&
-                                                isVerified) {
-                                              return GestureDetector(
-                                                onTap: () {
-                                                  BlocProvider.of<ProfileBloc>(
-                                                          context)
-                                                      .add(
-                                                    VerifyEmailEvent(),
+                                          const Spacer(),
+                                          ValueListenableBuilder(
+                                              valueListenable: emailVerified,
+                                              builder:
+                                                  (context, isVerified, _) {
+                                                if (effect1.value == 1 &&
+                                                    isVerified) {
+                                                  return GestureDetector(
+                                                    onTap: () {
+                                                      BlocProvider.of<
+                                                                  ProfileBloc>(
+                                                              context)
+                                                          .add(
+                                                        VerifyEmailEvent(),
+                                                      );
+                                                    },
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              right: 8.0),
+                                                      child: TextWidget(
+                                                        textContent:
+                                                            appLocalization
+                                                                .verify,
+                                                        tStyle: themeData
+                                                            .extension<
+                                                                TextStyleThemeExtension>()!
+                                                            .semiBold12!
+                                                            .copyWith(
+                                                                color: const Color(
+                                                                    0xff8C5E26),
+                                                                decoration:
+                                                                    TextDecoration
+                                                                        .underline,
+                                                                decorationColor:
+                                                                    const Color(
+                                                                        0xff8C5E26)),
+                                                      ),
+                                                    ),
                                                   );
-                                                },
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          right: 8.0),
-                                                  child: TextWidget(
-                                                    textContent:
-                                                        appLocalization.verify,
-                                                    tStyle: themeData
-                                                        .extension<
-                                                            TextStyleThemeExtension>()!
-                                                        .semiBold12!
-                                                        .copyWith(
-                                                            color: const Color(
-                                                                0xff8C5E26),
-                                                            decoration:
-                                                                TextDecoration
-                                                                    .underline,
-                                                            decorationColor:
-                                                                const Color(
-                                                                    0xff8C5E26)),
-                                                  ),
-                                                ),
-                                              );
-                                            }
-                                            return const SizedBox(width: 5);
-                                          })
+                                                }
+                                                return const SizedBox(width: 5);
+                                              })
+                                        ],
+                                      ),
                                     ],
                                   ),
                                 );
+                              },
+                            ),
+                            ValueListenableBuilder<String?>(
+                              valueListenable: emailError,
+                              builder: (context, error, child) {
+                                return error != null
+                                    ? Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: 4, left: 5),
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              error,
+                                              textAlign: TextAlign.start,
+                                              style: const TextStyle(
+                                                  color: Colors.red,
+                                                  fontSize: 14),
+                                            ),
+                                          ],
+                                        ),
+                                      )
+                                    : SizedBox.shrink();
                               },
                             ),
                             150.hGap,
@@ -712,11 +757,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       if (val == '') {
                         selectDate.value = 'null';
                       } else {
-                        if (_formKey.currentState!.validate()) {
+                        String? emailError = textFieldValidators
+                            .validateEmail(_emailController.text);
+
+                        if (_formKey.currentState!.validate() &&
+                            emailError == null) {
                           var profile = UserProfilePost(
                             fullName: _nameController.text,
                             email: _emailController.text,
-                            phoneNumber: _phoneController.text,
+                            phoneNumber: changePhoneNumber,
+                            // _phoneController.text,
                             bio: _bioController.text,
                             address: _addressController.text,
                             countryCode: '+91',

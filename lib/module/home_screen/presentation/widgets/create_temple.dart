@@ -58,6 +58,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
             create: (context) => _bloc,
             child: BlocBuilder<TempleBloc, TempleState>(
               builder: (context, state) {
+                print('curr state $state');
                 if (state is TempleGodState) {
                   String img = '';
                   if (state.gods.isNotEmpty) {

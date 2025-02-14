@@ -218,7 +218,13 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           ),
                         ),
 
-                        ...[
+                        if (petalTexts.length >= 6 &&
+                            petalTexts[0].isNotEmpty &&
+                            petalTexts[1].isNotEmpty &&
+                            petalTexts[2].isNotEmpty &&
+                            petalTexts[3].isNotEmpty &&
+                            petalTexts[4].isNotEmpty &&
+                            petalTexts[5].isNotEmpty) ...[
                           Positioned(
                             top: 70.h,
                             left: 130.w,

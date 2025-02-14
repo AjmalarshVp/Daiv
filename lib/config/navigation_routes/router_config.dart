@@ -245,7 +245,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.templeScreen,
       builder: (context, state) => TempleScreen(
-        img: state.extra as String,
+        // img: state.extra as String,
       ),
     ),
 

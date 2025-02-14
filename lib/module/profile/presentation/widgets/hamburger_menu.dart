@@ -54,6 +54,7 @@ class HamburgerMenu {
       } else if (label == appLocalization.communityChannels) {
         context.push(Routes.communityLandingPage);
       } else if (label == appLocalization.languages) {
+        context.pop();
         context.push(Routes.languageSelectionScreen);
         context.pop();
       } else if (label == appLocalization.accountSettings) {
@@ -62,7 +63,7 @@ class HamburgerMenu {
         context.push(Routes.donationCertificateScreen);
       } else if (label == appLocalization.helpCentre) {
         context.push(Routes.helpCenterScreen);
-      } else if (label case 'Terms & Conditions') {
+      } else if (label == appLocalization.termsConditions) {
         context.push(Routes.termsAndCondition);
         // break;
       } else if (label == appLocalization.privacyPolicy) {
