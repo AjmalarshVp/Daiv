@@ -164,8 +164,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     showError(context, 'Error');
                   } else {
                     showSuccess(
-                      context,
-                      'Uploaded Successfully',
+                      context, appLocalization.uploadedSuccessfully
+
                     ); // Success message
                   }
                   context.pop();
