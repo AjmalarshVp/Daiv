@@ -21,10 +21,21 @@ import '../widgets/calender_widget.dart';
 import '../widgets/heroscopre_widgets.dart';
 import '../widgets/panchan_widget.dart';
 
-class AstroLandingScreen extends StatefulWidget {
-  const AstroLandingScreen({super.key, this.needBack = false});
-
+class AstroPram{
   final bool needBack;
+  final bool isNotFromHome;
+
+  AstroPram({this.needBack = false, this.isNotFromHome = false});
+
+}
+
+class AstroLandingScreen extends StatefulWidget {
+  const AstroLandingScreen({
+    super.key,
+    this.params,
+  });
+
+  final AstroPram? params;
 
   @override
   State<AstroLandingScreen> createState() => _AstroLandingScreenState();
@@ -47,6 +58,9 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     _tabController = TabController(length: 3, vsync: this);
     _bloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
       ..add(FetchAstroPanchangEvent(selectedDate));
+    if (widget.params?.isNotFromHome ?? false) {
+      context.read<ProfileBloc>().add(FetchUserProfileEvent());
+    }
   }
 
   @override
@@ -60,14 +74,18 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-    final tabs = [appLocalization.horoscope, appLocalization.panchang, appLocalization.calendar];
+    final tabs = [
+      appLocalization.horoscope,
+      appLocalization.panchang,
+      appLocalization.calendar
+    ];
     return BlocProvider<AstroBloc>(
       create: (_) => _bloc,
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: widget.needBack ? appLocalization.astro : '',
-          leadingWidth: widget.needBack ? null : 200.w,
-          leadingWidget: widget.needBack
+          title: (widget.params?.needBack ?? false) ? appLocalization.astro : '',
+          leadingWidth: (widget.params?.needBack ?? false) ? null : 200.w,
+          leadingWidget: (widget.params?.needBack ?? false)
               ? null
               : GestureDetector(
                   onTap: () {
