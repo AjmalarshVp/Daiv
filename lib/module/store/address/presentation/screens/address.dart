@@ -414,7 +414,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
 
-
     final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: _addressBloc,
@@ -424,9 +423,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           if (state is AddressAddedState) {
             CustomSnackBar(
               context: context,
-
               message: appLocalization.addressAddedSuccessfully,
-
             ).showSuccess();
             context.pop(context);
             context.pop(context);
@@ -434,13 +431,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             CustomSnackBar(
               context: context,
               message: appLocalization.addressUpdatedSuccessfully,
-
             ).showSuccess();
           } else if (state is ErrorState) {
             CustomSnackBar(
               context: context,
               message: appLocalization.somethingWentWrong,
-
             ).showError();
           }
           if (state is LocationLoadingIndicator) {
