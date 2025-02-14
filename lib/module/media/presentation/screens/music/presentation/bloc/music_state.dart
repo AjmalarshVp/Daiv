@@ -98,6 +98,10 @@ class SongLikedState extends MusicState {
   List<Object> get props => [data];
 }
 
+class MusicLikeState extends MusicState{}
+
+class MusicUnLikeState extends MusicState{}
+
 class SongLikeErrorState extends MusicState {
   final String errorMessage;
 

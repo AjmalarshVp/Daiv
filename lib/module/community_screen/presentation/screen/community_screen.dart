@@ -252,8 +252,10 @@ class _CommunityScreenState extends State<CommunityScreen> {
     exploreCommList.clear();
     for (var i in content) {
       if (i.join ?? false) {
+        print('joined');
         communityList.add(i);
       } else {
+        print('explore comm');
         exploreCommList.add(i);
       }
     }

@@ -8,10 +8,10 @@ class NetworkCallInterceptors extends Interceptor {
   @override
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    String? token =
-        await SecureStorage().read(key: SecureStorageEnum.token.name);
-    // String token =
-    //     "eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijc5OTk1OTExMDUiLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoiTmlzY2hpdGhhIiwiUm9sZXMiOlsiUk9MRV9TWVNURU1fQURNSU4iLCJST0xFX1RFTVBMRV9BR0VOVCIsIlJPTEVfU0VMTEVSX0VDT01NIiwiUk9MRV9URU1QTEVfT1dORVIiLCJST0xFX1BVUk9ISVQiXSwic2lnblVwU3RhZ2UiOiJPTkJPQVJESU5HX0lOSVRJQVRFRCIsInVzZXJJZCI6MTQ2LCJlbWFpbCI6Im5pc2NoaXRoYS5nQHZlY3RvcnN0YWNrLmNvIiwic3ViIjoibmlzY2hpdGhhLmdAdmVjdG9yc3RhY2suY28iLCJpYXQiOjE3Mzk0MjMwNTQsImV4cCI6MTczOTUwOTQ1NH0.YAVJhzgsqFwsEglb47Yvli4XdEvDa0hDUbaQvLLhcZo";
+    // String? token =
+    //     await SecureStorage().read(key: SecureStorageEnum.token.name);
+    String token =
+        "eyJhbGciOiJIUzI1NiJ9.eyJwaG9uZU51bWJlciI6Ijg4NjcyNzU5ODkiLCJjb3VudHJ5Q29kZSI6Iis5MSIsImZ1bGxOYW1lIjoiTmlzY2hpdGhhIEciLCJSb2xlcyI6WyJST0xFX1VTRVIiXSwic2lnblVwU3RhZ2UiOiJFTUFJTF9OT1RfVkVSSUZJRUQiLCJ1c2VySWQiOjI0MywiZW1haWwiOiJlb2Vvc0BnbWFpbC5jb20iLCJzdWIiOiJhYTA2MDc1Ni0wMTMyLTRmYjUtOTUzNC00YTQ3MGIxYTQ4MzciLCJpYXQiOjE3Mzk1MTM4NzEsImV4cCI6MTczOTYwMDI3MX0.uwlTTYqSofPmRNO-ongKHcnOrSwp5UPiNBJ2ih19oqk";
     if ((options.path != ApiEndPoints.logIn) ||
         (options.path != ApiEndPoints.verifyOtp) ||
         (options.path != ApiEndPoints.otpLogin) ||
