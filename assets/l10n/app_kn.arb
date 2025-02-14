@@ -27,7 +27,6 @@
   "addAddress": "ವಿಳಾಸ ಸೇರಿಸಿ",
   "useMyCurrentlocation": "ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ಬಳಸಿ",
   "pincode": "ಪಿನ್‌ಕೋಡ್*",
-
   "city": "ನಗರ",
   "songs": "ಹಾಡುಗಳು",
   "giveYourPlaylistName": "ನಿಮ್ಮ ಪ್ಲೇಲಿಸ್ಟ್ ಹೆಸರನ್ನು ನೀಡಿ",
@@ -69,7 +68,7 @@
   "panchang": "ಪಂಚಾಂಗ",
   "calendar": "ಕ್ಯಾಲೆಂಡರ್",
   "hi": "ನಮಸ್ಕಾರ",
-    "sacredSolutions": " ಪರಿಹಾರಗಳು",
+  "sacredSolutions": " ಪರಿಹಾರಗಳು",
   "templeSeva": "ದೇವಾಲಯ ಸೇವೆ",
   "prasadham": "ಪ್ರಸಾದ",
   "aarathi": "ಆರತಿ",
@@ -357,7 +356,7 @@
   "namakaran": "ನಾಮಕರಣ",
   "annaprashan": "ಅನ್ನಪ್ರಾಶನ",
   "vivahPuja": "ವಿವಾಹ ಕಾರ್ಯ",
-"saptapadi": "ಸಪ್ತಪದಿ",
+  "saptapadi": "ಸಪ್ತಪದಿ",
   "shraddha": "ಶ್ರಾದ್ಧ",
   "tarpan": "ತರ್ಪಣ",
   "textCopiedToClipboard": "ಪಠ್ಯ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ!",
@@ -592,7 +591,6 @@
   "aries": "ಮೇಷ",
   "daivMandir": "ಡೈವ್ ಮಂದಿರ್",
   "beejMantra": "ಬೀಜ್ ಮಂತ್ರ",
-
   "taurus": "ವೃಷಭ",
   "gemini": "ಮಿಥುನ",
   "cancer": "ಕರ್ಕಾಟಕ",
@@ -610,7 +608,6 @@
   "nakshathra": "ನಕ್ಷತ್ರ",
   "paksha": "ಪಕ್ಷ",
   "shloka": "ಶ್ಲೋಕ",
-
   "karma": "ಕರ್ಮ",
   "yoga": "ಯೋಗ",
   "sunPosition": "ಸೂರ್ಯ ಸ್ಥಾನ",
@@ -643,7 +640,15 @@
   "topTemples": "ಪ್ರಮುಖ ದೇವಸ್ಥಾನಗಳು",
   "signup": "ಸೈನ್ ಅಪ್",
   "login": "ಲಾಗಿನ್",
-  "update": "ಅಪ್ಡೇಟ್ "
+  "update": "ಅಪ್ಡೇಟ್ ",
+  "report": "ವರದಿ",
+  "thanksForYourFeedback": "ನಿಮ್ಮ ಅನಿಸಿಕೆ ಹಂಚಿಕೊಂಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು",
+  "whyAreYouReportingThisPost": "ನೀವು ಈ ಪೋಸ್ಟನ್ನು ಏಕೆ ವರದಿ ಮಾಡುತ್ತಿರುವಿರಿ?",
+  "irrelevant": "ಸಂಬಂಧವಿಲ್ಲ",
+  "iJustDontLike": "ನನಗಿದು ಇಷ್ಟವಿಲ್ಲ",
+  "unwantedContent": "ಬೇಡದಿರುವ ವಿಷಯಗಳೇ ಹೆಚ್ಚು",
+  "scamFraudOrSpam": "ಮೋಸ, ವಂಚನೆ ಮತ್ತು ಹುನ್ನಾರ",
+  "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?"
 }
 
 

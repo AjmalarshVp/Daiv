@@ -686,5 +686,13 @@
   "daivMandir": "Daiv Mandir",
   "shloka": "Shloka",
   "beejMantra": "Beej Mantra",
-  "topTemples": "Top Temples"
+  "topTemples": "Top Temples",
+  "report": "Report",
+  "thanksForYourFeedback": "Thanks For Your Feedback",
+  "whyAreYouReportingThisPost": "Why are you reporting this post?",
+  "irrelevant": "Irrelevant",
+  "iJustDontLike": "I just don' 't like",
+  "unwantedContent": "Unwanted content,",
+  "scamFraudOrSpam": "Scam, fraud or spam",
+  "areYouSureYouWantToUnfollow":"Are you sure you want to unfollow"
 }
