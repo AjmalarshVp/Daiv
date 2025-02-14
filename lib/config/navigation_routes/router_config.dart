@@ -188,7 +188,6 @@ final router = GoRouter(
       builder: (context, state) => const QuizScreen(),
     ),
 
-
     GoRoute(
       path: Routes.mandirTest,
       builder: (context, state) => const MandirTest(),
@@ -246,8 +245,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.templeScreen,
       builder: (context, state) => TempleScreen(
-        // img: state.extra as String,
-      ),
+          // img: state.extra as String,
+          ),
     ),
 
     GoRoute(
@@ -523,7 +522,6 @@ final router = GoRouter(
       path: Routes.myOrdersScreen,
       builder: (context, state) => const MyOrders(),
     ),
-
 
     GoRoute(
       path: Routes.followReport,
