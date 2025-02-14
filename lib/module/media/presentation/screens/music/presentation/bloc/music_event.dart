@@ -53,3 +53,9 @@ class LikeUnlikeMusic extends MusicEvent {
 
   LikeUnlikeMusic({required this.songId});
 }
+
+class LikeUnLikeSong extends MusicEvent{
+  final int songId;
+
+  LikeUnLikeSong({required this.songId});
+}

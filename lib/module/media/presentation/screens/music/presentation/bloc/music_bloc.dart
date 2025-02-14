@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart'
     as album;
@@ -31,6 +33,7 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
     on<RemoveSongFromPlayList>(_removeSongFromPlayList);
     on<FetchPlayListSongById>(_getPlayList);
     on<LikeUnlikeMusic>(_likeUnLikeMusics);
+    on<LikeUnLikeSong>(_likeUnLikeSong);
   }
 
   Future<void> _fetchCategory(FetchMusicCategory event, emit) async {
@@ -203,5 +206,19 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
   _likeUnLikeMusics(LikeUnlikeMusic event, Emitter<MusicState> emit) async {
     bool res = await repository.likeMusic(event.songId);
     emit(SongLikedState(data: res));
+  }
+
+  void _likeUnLikeSong(
+    LikeUnLikeSong event,
+    Emitter<MusicState> emit,
+  ) async {
+    bool res = await repository.likeMusic(event.songId);
+    if (res) {
+      print('inside if');
+      emit(MusicLikeState());
+    } else {
+      print('inside else');
+      emit(MusicUnLikeState());
+    }
   }
 }
