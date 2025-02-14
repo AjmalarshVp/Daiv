@@ -27,6 +27,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   @override
   void initState() {
     super.initState();
+
     // if (context.mounted) {
     //   context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
     // }
@@ -155,6 +156,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                               if (value.isNotEmpty) {
                                 context.pop();
                               }
+                              context.pop();
+
                             });
                       }),
                   20.hGap,
