@@ -1,6 +1,8 @@
 {
   "hi": [
     "enterValidMobileNumber",
+    "defaul",
+    "thelanguagenotavailable",
     "generateOTP",
     "byContinuingYouAgreeToOur",
     "historyOfTemple",
@@ -38,6 +40,8 @@
   "kn": [
     "enterValidMobileNumber",
     "enterValidPincode",
+    "defaul",
+    "thelanguagenotavailable",
     "navagrahaShanti",
     "generateOTP",
     "byContinuingYouAgreeToOur",

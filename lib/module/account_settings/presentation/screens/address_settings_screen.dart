@@ -9,6 +9,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddressSettingsScreen extends StatefulWidget {
   const AddressSettingsScreen({super.key});
@@ -41,8 +42,19 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Address Settings'),
+      appBar: CustomAppBar(title:
+
+      appLocalization.accountSettings,
+
+
+     ),
       body: SafeArea(
         child: Stack(
           children: [
@@ -131,6 +143,12 @@ class AddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     return Container(
       padding: EdgeInsets.all(10),
       width: double.maxFinite,
@@ -160,8 +178,8 @@ class AddressWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           color: const Color(0XFFE4E4E4),
                         ),
-                        child: Text(
-                          'Default',
+                        child: Text(   appLocalization.defaul,
+
                         ),
                       ),
                     ),

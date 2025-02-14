@@ -6,6 +6,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
@@ -24,8 +25,13 @@ class _NotificationScreenState extends State<NotificationSettingsScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Notification'),
+      appBar: CustomAppBar(title: appLocalization.notification   ),
       body: SafeArea(
         child: Stack(
           children: [
@@ -41,7 +47,7 @@ class _NotificationScreenState extends State<NotificationSettingsScreen> {
                 children: [
                   NotificationWidget(
                     style: style,
-                    title: 'Channel Notifications',
+                    title: appLocalization.channelNotifications,
                     theme: theme,
                     isEnabled: isChannelNotificationsEnabled,
                     onTap: () {
@@ -59,7 +65,8 @@ class _NotificationScreenState extends State<NotificationSettingsScreen> {
                   20.hGap,
                   NotificationWidget(
                     style: style,
-                    title: 'Reel Notifications',
+                    title: appLocalization.reelNotifications,
+
                     theme: theme,
                     isEnabled: isReelNotificationsEnabled,
                     onTap: () {
@@ -77,7 +84,8 @@ class _NotificationScreenState extends State<NotificationSettingsScreen> {
                   20.hGap,
                   NotificationWidget(
                     style: style,
-                    title: 'Horoscope Notifications',
+                    title: appLocalization.horoscope,
+
                     theme: theme,
                     isEnabled: isHoroscopeNotificationsEnabled,
                     onTap: () {
