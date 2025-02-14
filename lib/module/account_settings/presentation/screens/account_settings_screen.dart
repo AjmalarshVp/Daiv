@@ -9,6 +9,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
@@ -18,8 +19,14 @@ class AccountSettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Account Settings'),
+      appBar: CustomAppBar(
+
+          title: appLocalization.accountSettings,),
+
+
       body: SafeArea(
         child: Stack(
           children: [
@@ -48,7 +55,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     onTap: () {
                       context.push(Routes.ecommAddressLandingScreen);
                     },
-                    title: 'Address Settings',
+                    title: appLocalization.accountSettings,
                   ),
                   20.hGap,
                   SettingWidget(
@@ -57,7 +64,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     onTap: () {
                       context.push(Routes.deleteAccLandingScreen);
                     },
-                    title: 'Delete Account',
+                    title:  appLocalization.deleteAccount,
                   ),
                   20.hGap,
                 ],

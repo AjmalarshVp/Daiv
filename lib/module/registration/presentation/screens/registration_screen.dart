@@ -64,7 +64,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget build(BuildContext context) {
     final TextFieldValidators textFieldValidators =
         TextFieldValidators(context: context);
-    final appLocalizations = AppLocalizations.of(context)!;
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     final themeData = Theme.of(context);
 
     return BlocProvider(
@@ -333,8 +338,20 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   onPressed: () {
                     bool isValid = _formKey.currentState!.validate();
 
+
+
+                    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
+
+
+
+
+
                     if (selectedGender.value.isEmpty) {
-                      CustomSnackBar(context: context, message: 'Select gender')
+                      CustomSnackBar(context: context, message:  appLocalization.selectGender   )
                           .showError();
                     } else {
                       if (isValid) {

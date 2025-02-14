@@ -14,6 +14,7 @@ import '../../data/model/address_model.dart';
 import '../../domain/address_repo_impl.dart';
 import '../bloc/address_bloc.dart';
 import '../widgets/add_address_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddAddressScreen extends StatefulWidget {
   const AddAddressScreen({Key? key, this.address}) : super(key: key);
@@ -412,6 +413,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: _addressBloc,
       child: BlocListener<AddressBloc, AddressState>(
@@ -420,19 +423,19 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           if (state is AddressAddedState) {
             CustomSnackBar(
               context: context,
-              message: "Address added successfully",
+              message: appLocalization.addressAddedSuccessfully,
             ).showSuccess();
             context.pop(context);
             context.pop(context);
           } else if (state is AddressUpdatedState) {
             CustomSnackBar(
               context: context,
-              message: "Address updated successfully",
+              message: appLocalization.addressUpdatedSuccessfully,
             ).showSuccess();
           } else if (state is ErrorState) {
             CustomSnackBar(
               context: context,
-              message: "Something went wrong.",
+              message: appLocalization.somethingWentWrong,
             ).showError();
           }
           if (state is LocationLoadingIndicator) {

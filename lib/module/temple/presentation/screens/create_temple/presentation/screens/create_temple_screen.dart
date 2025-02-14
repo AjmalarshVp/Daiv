@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
   const ShowCaseCreateTempleScreen({super.key, required this.isShownCase});
@@ -118,6 +119,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     final theme = Theme.of(context);
     return CustomScaffold(
       backgroundColor: Colors.white,
@@ -139,7 +146,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
                     CustomSnackBar(
-                            context: context, message: "Uploaded Successfully")
+                            context: context, message:  appLocalization.uploadedSuccessfully )
                         .showSuccess();
                     // showSuccess(context, 'Uploaded Successfully');
                     Future.delayed(const Duration(seconds: 2), () {
@@ -157,8 +164,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     showError(context, 'Error');
                   } else {
                     showSuccess(
-                      context,
-                      'Uploaded Successfully',
+                      context, appLocalization.uploadedSuccessfully
+
                     ); // Success message
                   }
                   context.pop();

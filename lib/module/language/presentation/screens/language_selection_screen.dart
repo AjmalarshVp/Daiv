@@ -11,6 +11,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
@@ -34,6 +35,12 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
+
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
@@ -41,7 +48,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
       context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        CustomSnackBar(context: context, message: 'The language not available')
+        CustomSnackBar(context: context, message: appLocalization.thelanguagenotavailable)
             .showError();
       }
     }
