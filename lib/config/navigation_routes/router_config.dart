@@ -252,7 +252,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.astroLandingScreen,
       builder: (context, state) =>
-          AstroLandingScreen(needBack: state.extra as bool? ?? false),
+          AstroLandingScreen(params: state.extra as AstroPram),
     ),
 
     GoRoute(

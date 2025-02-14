@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -66,7 +67,12 @@ class QuizDialogBox {
                   textColor: Colors.black,
                   bgColor: Colors.white,
                   onPressed: () {
-                    context.pushReplacement(Routes.astroLandingScreen);
+                    context.pushReplacement(
+                      Routes.astroLandingScreen,
+                      extra: AstroPram(
+                        isNotFromHome: true,
+                      ),
+                    );
                   },
                 ),
               ],
@@ -136,7 +142,12 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.pushReplacement(Routes.astroLandingScreen);
+                    context.pushReplacement(
+                      Routes.astroLandingScreen,
+                      extra: AstroPram(
+                        isNotFromHome: true,
+                      ),
+                    );
                   },
                 ),
               ],
