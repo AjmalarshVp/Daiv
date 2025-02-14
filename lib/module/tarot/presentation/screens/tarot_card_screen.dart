@@ -55,7 +55,10 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
                 20.hGap,
                 TextWidget(
                   maxLines: 2,
-                  textContent: '"Unlock Sacred Insight"',
+
+                  textContent: '"${appLocalization.unlockSacredInsights}"',
+
+
                   tStyle: style.regular18!.copyWith(
                     color: Colors.black,
                   ),
@@ -70,7 +73,7 @@ class _TarotCardScreenState extends State<TarotCardScreen> {
                       onPressed: () => context.push(Routes.sacredCardsScreen),
                     ),
                     SelectingCard(
-                      cardDsc: '"Your Future is Hidden in the Number!"',
+                      cardDsc: '“${appLocalization.futureHiddenInNumber}”',
                       cardAssets: AssetsPath.tarotNumSelectorCard,
                       onPressed: () => context.push(Routes.sacredNumbersScreen),
                     ),

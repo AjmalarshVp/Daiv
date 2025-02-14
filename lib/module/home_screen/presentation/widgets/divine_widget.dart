@@ -19,7 +19,12 @@ class _DivineWidgetState extends State<DivineWidget> {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-
+    double getLocalizationsWidth(AppLocalizations appLocalization) {
+      String text = appLocalization.unFollow;
+      double baseWidth = 150;
+      double extraWidth = text.length * 5;
+      return baseWidth + extraWidth;
+    }
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Container(
@@ -109,7 +114,9 @@ class _DivineWidgetState extends State<DivineWidget> {
                         height: 10,
                       ),
                       SizedBox(
-                        width: MediaQuery.of(context).size.width / 2,
+                        // width: MediaQuery.of(context).size.width / 2,
+
+                        width: getLocalizationsWidth(appLocalization),
                         child: Text(
                           '"${appLocalization.tapToUncoverDivineMessage}"',
                           style: theme

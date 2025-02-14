@@ -14,6 +14,7 @@ class Routes {
   static const templeScreen = '/templeScreen';
   static const quizLandingPage = '/quizLandingPage';
   static const quizScreen = '/quizScreen';
+  static const mandirTest = '/mandirTest';
   static const gameLandingPage = '/gameLandingPage';
   static const jumbleLandingScreen = '/jumbleLandingScreen';
   static const jumbleLevelScreen = '/jumbleLevelScreen';

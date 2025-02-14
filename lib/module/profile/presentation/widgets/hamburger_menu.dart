@@ -54,7 +54,7 @@ class HamburgerMenu {
       } else if (label == appLocalization.communityChannels) {
         context.push(Routes.communityLandingPage);
       } else if (label == appLocalization.languages) {
-        context.pop();
+        // context.pop();
         context.push(Routes.languageSelectionScreen);
       } else if (label == appLocalization.accountSettings) {
         context.push(Routes.accountSettingsScreen);

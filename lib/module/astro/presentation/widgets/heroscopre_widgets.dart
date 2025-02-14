@@ -94,6 +94,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
       RashiModel(key: 'aquarius', rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
       RashiModel(key: 'pisces', rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
     ];
+    double getLocalizationsWidth(AppLocalizations appLocalization) {
+      String text = appLocalization.unFollow;
+      double baseWidth = 80;
+      double extraWidth = text.length * 5;
+      return baseWidth + extraWidth;
+    }
 
 
     return SingleChildScrollView(
@@ -435,7 +441,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           label: appLocalization.tryYourLuck,
                           // width: 90,
                           height: 40,
-                          width: 120,
+                          width: getLocalizationsWidth(appLocalization),
                           labelTStyle: style.regular12?.copyWith(
                             color: Colors.white,
                           ),
@@ -489,9 +495,11 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         CommonElevatedButton(
                           onPressed: () => context.push(Routes.tarotCardScreen),
                           label: appLocalization.tryYourLuck,
-                          // width: 90,
                           height: 40,
-                          width: 120,
+                          // width: 120,
+
+                          width: getLocalizationsWidth(appLocalization),
+
                           labelTStyle: style.regular12?.copyWith(
                             color: Colors.white,
                           ),

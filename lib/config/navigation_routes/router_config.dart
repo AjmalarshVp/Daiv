@@ -169,6 +169,7 @@ import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
+import '../../module/terms_conditions/test_mandir/mandir.dart';
 // import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
@@ -185,6 +186,11 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizScreen,
       builder: (context, state) => const QuizScreen(),
+    ),
+
+    GoRoute(
+      path: Routes.mandirTest,
+      builder: (context, state) => const MandirTest(),
     ),
     GoRoute(
       path: Routes.gameLandingPage,
@@ -239,8 +245,8 @@ final router = GoRouter(
     GoRoute(
       path: Routes.templeScreen,
       builder: (context, state) => TempleScreen(
-        // img: state.extra as String,
-      ),
+          // img: state.extra as String,
+          ),
     ),
 
     GoRoute(
@@ -516,6 +522,7 @@ final router = GoRouter(
       path: Routes.myOrdersScreen,
       builder: (context, state) => const MyOrders(),
     ),
+
     GoRoute(
       path: Routes.followReport,
       builder: (context, state) => FollowReport(type: state.extra as String),

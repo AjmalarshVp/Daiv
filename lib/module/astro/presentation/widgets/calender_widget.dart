@@ -69,7 +69,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
 
                 return Container(
-                  height: size.height * 0.47,
+                  height: size.height * 0.50,
                   width: double.maxFinite,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(

@@ -1,20 +1,8 @@
 {
   "hi": [
-    "loremIpsumDolor",
-    "pujaSamagri"
-  ],
-
-  "kn": [
-    "enterValidPincode",
-    "vivahPuja",
-    "saptapadi",
-    "navagrahaShanti",
-    "signup",
-    "login",
-    "enterYourPhoneNumber",
+    "enterValidMobileNumber",
     "generateOTP",
     "byContinuingYouAgreeToOur",
-    "update",
     "historyOfTemple",
     "media",
     "tuneInFocus",
@@ -23,7 +11,6 @@
     "delete",
     "deleteClip",
     "showAll",
-    "popularArtist",
     "addToQueue",
     "addedToQueue",
     "addToPlaylist",
@@ -31,8 +18,43 @@
     "removeFromFav",
     "addToFav",
     "myCoins",
-    "daivMandir",
-    "shloka",
-    "beejMantra"
+    "priceHighToLow",
+    "sortBy",
+    "proceedToCart",
+    "similarProducts",
+    "writeAReview",
+    "rateTheProduct",
+    "writeYourReview",
+    "shopNow",
+    "noDescriptionAvailable",
+    "addQuantity",
+    "sacredCards",
+    "unfoldDestinyMessage",
+    "comeAgainToTryLuckAfter",
+    "sacredNumbers",
+    "topTemples"
+  ],
+
+  "kn": [
+    "enterValidMobileNumber",
+    "enterValidPincode",
+    "navagrahaShanti",
+    "generateOTP",
+    "byContinuingYouAgreeToOur",
+    "historyOfTemple",
+    "media",
+    "tuneInFocus",
+    "noAudio",
+    "areYouSureDelete",
+    "delete",
+    "deleteClip",
+    "showAll",
+    "addToQueue",
+    "addedToQueue",
+    "addToPlaylist",
+    "removeFromPlaylist",
+    "removeFromFav",
+    "addToFav",
+    "myCoins"
   ]
 }
