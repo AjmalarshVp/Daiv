@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'dart:math';
 
@@ -148,7 +149,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                 isPlayed = state.played;
                 leftTime.value = state.timeLeft.replaceAllMapped(
                   RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
-                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+                      (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
                 );
                 startCountdown();
                 setState(() {});
@@ -226,8 +227,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             petalTexts[4].isNotEmpty &&
                             petalTexts[5].isNotEmpty) ...[
                           Positioned(
-                            top: 70.h,
-                            left: 130.w,
+                            top: 80.h,
+                            left: 125.w,
                             child: SizedBox(
                               width: 90.w,
                               height: 50.h,
@@ -236,7 +237,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular13!.copyWith(
+                                tStyle: style.regular9!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
@@ -244,7 +245,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           ),
                           Positioned(
                             top: 137.h,
-                            right: 25.w,
+                            right: 26.w,
                             child: Transform.rotate(
                               angle: 45,
                               child: SizedBox(
@@ -255,7 +256,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular13!.copyWith(
+                                  tStyle: style.regular9!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -263,8 +264,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 270.h,
-                            right: 20.w,
+                            top: 255.h,
+                            right: 30.w,
                             child: Transform.rotate(
                               angle: 200,
                               child: SizedBox(
@@ -275,7 +276,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular13!.copyWith(
+                                  tStyle: style.regular9!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -292,15 +293,15 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular13!.copyWith(
+                                tStyle: style.regular9!.copyWith(
                                   color: Colors.black,
                                 ),
                               ),
                             ),
                           ),
                           Positioned(
-                            top: 275.h,
-                            left: 25.w,
+                            top: 260.h,
+                            left: 32.w,
                             child: Transform.rotate(
                               angle: -200,
                               child: SizedBox(
@@ -311,7 +312,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular13!.copyWith(
+                                  tStyle: style.regular9!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -319,8 +320,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             ),
                           ),
                           Positioned(
-                            top: 137.h,
-                            left: 25.w,
+                            top: 140.h,
+                            left:40.w,
                             child: Transform.rotate(
                               angle: -45,
                               child: SizedBox(
@@ -331,7 +332,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular13!.copyWith(
+                                  tStyle: style.regular9!.copyWith(
                                     color: Colors.black,
                                   ),
                                 ),
@@ -359,7 +360,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16.0,
                           vertical:
-                              8.0), // Adjust the padding as per your needs
+                          8.0), // Adjust the padding as per your needs
                       child: Text(
                         "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
                         textAlign: TextAlign.center,
