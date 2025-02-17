@@ -134,11 +134,11 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<FollowersFollowingModel> getAllFollowersAndFollowing() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getFollowersAndFollowing,
-        queryParameters: {"size": 1000, "page": 0}
-    );
+        endpoint: ApiEndPoints.getFollowersAndFollowing,
+        queryParameters: {"size": 1000, "page": 0});
     return FollowersFollowingModel.fromJson(res.body);
   }
+
   @override
   Future<GeneralUserModel> getAllGeneralUsers() async {
     final res = await _networkService.get(
@@ -151,9 +151,8 @@ class ProfileRepository implements IProfileRepository {
   @override
   Future<MudrasHistoryModel> getAllMudrasHistory() async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getMudrasHistory,
-
-    );
+        endpoint: ApiEndPoints.getMudrasHistory,
+        queryParameters: {"size": 1000, "page": 0});
     return MudrasHistoryModel.fromJson(res.body);
   }
 

@@ -59,7 +59,7 @@ class _MusicListState extends State<MusicList> {
       value: musicBloc,
       child: ListView.builder(
         shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
+        // physics: const NeverScrollableScrollPhysics(),
         itemCount: widget.musicData.length,
         itemBuilder: (context, index) {
           final music = widget.musicData[index];
