@@ -3,21 +3,26 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FilterByCategory extends StatelessWidget {
   const FilterByCategory(
       {super.key, required this.categories, required this.onPressed});
+
   final List<Map<String, String>> categories;
   final Function(int index) onPressed;
+
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextWidget(
-          textContent: 'Filter by Category',
+          textContent: appLocalization.filterByCategory,
           tStyle: style.bold16!,
         ),
         12.hGap,
