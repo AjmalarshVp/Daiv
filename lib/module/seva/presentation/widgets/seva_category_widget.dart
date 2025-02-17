@@ -229,7 +229,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             )),
         8.wGap,
         SizedBox(
-          width: MediaQuery.of(context).size.width * 0.63,
+          width: MediaQuery.of(context).size.width * 0.55,
           child: Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
