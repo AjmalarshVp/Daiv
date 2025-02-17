@@ -21,7 +21,7 @@ class NetworkService {
 
   final _dio = Dio(BaseOptions(
     baseUrl: "https://daiv.co.in/api/",
-    //  baseUrl: "http://13.127.82.162:9095/",
+//     baseUrl: "http://13.127.82.162:9095/",
     connectTimeout: const Duration(seconds: 60),
     receiveTimeout: const Duration(seconds: 60),
     sendTimeout: const Duration(seconds: 60),

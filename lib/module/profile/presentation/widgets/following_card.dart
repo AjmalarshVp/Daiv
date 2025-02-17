@@ -1,12 +1,11 @@
+import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
-
 import '../../../../utils/constants/assets_path.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FollowingCards extends StatelessWidget {
   final String imagePath;
@@ -38,7 +37,6 @@ class FollowingCards extends StatelessWidget {
       return baseWidth + extraWidth;
     }
 
-
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
@@ -63,45 +61,39 @@ class FollowingCards extends StatelessWidget {
                   maxWidth: MediaQuery.of(context).size.width * 0.3,
                 ),
                 child: TextWidget(
-                  textContent: name,
+                  textContent:
+                      name.isEmpty ? appLocalization.unavailable : name,
                   tStyle: style.bold14!.copyWith(
                     color: Colors.black,
                     overflow: TextOverflow.ellipsis,
-
                   ),
-
                 ),
               ),
-
             ],
           ),
           buttonLoading
               ? const CircularProgressIndicator()
-              :GestureDetector(
-            onTap: onButtonPressed,
-            child: GradientBorderContainer(
-              padding: EdgeInsets.zero,
-              width: getLocalizationsWidth(appLocalization),
-              // width: 85,
-              height: 35,
-              borderRadius: 8,
-              gradientColors: const [
-                Color(0xFFFFEAAE),
-                Color(0xFFCD9738),
-              ],
-              child: Text(
-                isFollowWidget
-                    ? status
-                    ? appLocalization.unFollow
-                    : appLocalization.follow
-                    : appLocalization.unFollow,
-              ),
-            ),
-          ),
-
-
-
-
+              : GestureDetector(
+                  onTap: onButtonPressed,
+                  child: GradientBorderContainer(
+                    padding: EdgeInsets.zero,
+                    width: getLocalizationsWidth(appLocalization),
+                    // width: 85,
+                    height: 35,
+                    borderRadius: 8,
+                    gradientColors: const [
+                      Color(0xFFFFEAAE),
+                      Color(0xFFCD9738),
+                    ],
+                    child: Text(
+                      isFollowWidget
+                          ? status
+                              ? appLocalization.unFollow
+                              : appLocalization.follow
+                          : appLocalization.unFollow,
+                    ),
+                  ),
+                ),
         ],
       ),
     );
