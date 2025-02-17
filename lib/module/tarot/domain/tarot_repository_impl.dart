@@ -1,4 +1,5 @@
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/tarot/data/tarot_model.dart';
 import 'package:daiv/module/tarot/domain/i_tarot_repository.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
@@ -16,6 +17,7 @@ final class TarotRepositoryImpl implements ITarotRepository {
       queryParameters: {
         'currentDate': date,
         'tarotType': isText ? 'TEXT' : 'NUMBER',
+        'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
       },
     );
     return TarotModel.fromJson(res.body);
@@ -29,7 +31,9 @@ final class TarotRepositoryImpl implements ITarotRepository {
         queryParameters: {
           'currentDate': date,
           'tarotType': isText ? 'TEXT' : 'NUMBER',
-          'cardIndex': cardNumber
+          'cardIndex': cardNumber,
+          'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
+
         },
       );
 

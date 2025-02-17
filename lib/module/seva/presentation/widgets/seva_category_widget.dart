@@ -228,14 +228,18 @@ class CommonSeeMoreListTile extends StatelessWidget {
               fit: BoxFit.contain,
             )),
         8.wGap,
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Text(
-            txt,
-            style: theme
-                .extension<TextStyleThemeExtension>()
-                ?.bold18!
-                .copyWith(color: Colors.black),
+        SizedBox(
+          width: MediaQuery.of(context).size.width * 0.63,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              txt,
+              overflow: TextOverflow.ellipsis,
+              style: theme
+                  .extension<TextStyleThemeExtension>()
+                  ?.bold18!
+                  .copyWith(color: Colors.black),
+            ),
           ),
         ),
         const Spacer(),
@@ -244,6 +248,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             onTap: onTap,
             child: Text(
               seeMoreText ?? "See More",
+              overflow: TextOverflow.ellipsis,
               style: theme
                   .extension<TextStyleThemeExtension>()
                   ?.medium13!
