@@ -136,7 +136,6 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
     final size = MediaQuery.of(context).size;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final appLocalization = AppLocalizations.of(context)!;
 
     return BlocProvider(
       create: (context) => _spinnerBloc,
