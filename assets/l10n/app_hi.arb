@@ -196,7 +196,7 @@
   "filterByCategory": "श्रेणी के अनुसार फ़िल्टर करें",
   "singerName": "गायक का नाम",
   "helpCentre": "सहायता केंद्र",
-  "search": "सर्च करें",
+  "search": "खोजें",
   "raiseAnIssue": "समस्या उठाएं",
   "faqs": "सामान्य प्रश्न",
   "paymentIssues": "भुगतान संबंधित समस्याएँ",
@@ -663,5 +663,15 @@
   "addressAddedSuccessfully": "पता सफलतापूर्वक जोड़ा गया",
   "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
   "somethingWentWrong": "कुछ गलत हो गया!"
+   "areYouSureLeaveCommunity": "क्या आप वाकई इस सामुदायिक चैनल को छोड़ना चाहते हैं?",
+    "generateOTP": "ओटीपी जनरेट करें",
+    "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं",
+    "deleteClip": "क्लिप हटाएँ",
+    "enterValidMobileNumber": "कृपया वैध नंबर दर्ज करें",
+    "byDefault": "डिफ़ॉल्ट",
+    "addressAddedSuccessfully": "पता सफलतापूर्वक जोड़ा गया",
+    "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
+    "somethingWentWrong": "कुछ गलत हो गया!",
+  "loading": "लोड हो रहा है..."
 }
 
