@@ -11,9 +11,10 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import '../../../../core/network/network_service.dart';
 import '../../domain/astro_repository_impl.dart';
 
@@ -26,7 +27,9 @@ class HeroScopeWidgets extends StatefulWidget {
 
 class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
   late AstroBloc heroBloc;
-  bool isRashiSelected = false;
+
+  // bool isRashiSelected = false;
+  final ValueNotifier<bool> isRashiSelected = ValueNotifier<bool>(false);
   RashiModel? currSelectedRashi;
   String zodiac = 'Aries';
 
@@ -34,19 +37,19 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
 
 // Assuming you have a method that selects a rashi
   void selectRashi(RashiModel rashi) {
-    setState(() {
-      currSelectedRashi = rashi;
-      // zodiac = rashi.rashiName; // Update the zodiac name
-      zodiac = rashi.key;
+    // setState(() {
+    currSelectedRashi = rashi;
+    // zodiac = rashi.rashiName; // Update the zodiac name
+    zodiac = rashi.key;
 
-      isRashiSelected = true; // Mark that a rashi has been selected
-    });
+    isRashiSelected.value = true; // Mark that a rashi has been selected
+    // });
   }
 
   @override
   void initState() {
-    heroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()))
-      ..add(FetchAstroPanchangEvent(selectedDate));
+    heroBloc =
+        AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
     super.initState();
   }
 
@@ -81,18 +84,52 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     // ];
 
     List<RashiModel> rashiList = [
-      RashiModel(key: 'aries', rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
-      RashiModel(key: 'taurus', rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
-      RashiModel(key: 'gemini', rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
-      RashiModel(key: 'cancer', rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
-      RashiModel(key: 'leo', rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
-      RashiModel(key: 'virgo', rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
-      RashiModel(key: 'libra', rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
-      RashiModel(key: 'scorpio', rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
-      RashiModel(key: 'sagittarius', rashiName: appLocalization.sagittarius, icon: AssetsPath.sagittariusIcon),
-      RashiModel(key: 'capricorn', rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
-      RashiModel(key: 'aquarius', rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
-      RashiModel(key: 'pisces', rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
+      RashiModel(
+          key: 'aries',
+          rashiName: appLocalization.aries,
+          icon: AssetsPath.ariesIcon),
+      RashiModel(
+          key: 'taurus',
+          rashiName: appLocalization.taurus,
+          icon: AssetsPath.taurusIcon),
+      RashiModel(
+          key: 'gemini',
+          rashiName: appLocalization.gemini,
+          icon: AssetsPath.geminiIcon),
+      RashiModel(
+          key: 'cancer',
+          rashiName: appLocalization.cancer,
+          icon: AssetsPath.cancerIcon),
+      RashiModel(
+          key: 'leo', rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
+      RashiModel(
+          key: 'virgo',
+          rashiName: appLocalization.virgo,
+          icon: AssetsPath.virgoIcon),
+      RashiModel(
+          key: 'libra',
+          rashiName: appLocalization.libra,
+          icon: AssetsPath.libraIcon),
+      RashiModel(
+          key: 'scorpio',
+          rashiName: appLocalization.scorpio,
+          icon: AssetsPath.scorpioIcon),
+      RashiModel(
+          key: 'sagittarius',
+          rashiName: appLocalization.sagittarius,
+          icon: AssetsPath.sagittariusIcon),
+      RashiModel(
+          key: 'capricorn',
+          rashiName: appLocalization.capricorn,
+          icon: AssetsPath.capricornIcon),
+      RashiModel(
+          key: 'aquarius',
+          rashiName: appLocalization.aquarius,
+          icon: AssetsPath.aquariusIcon),
+      RashiModel(
+          key: 'pisces',
+          rashiName: appLocalization.pisces,
+          icon: AssetsPath.piscesIcon),
     ];
     double getLocalizationsWidth(AppLocalizations appLocalization) {
       String text = appLocalization.unFollow;
@@ -101,273 +138,287 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
       return baseWidth + extraWidth;
     }
 
-
     return SingleChildScrollView(
       child: BlocProvider(
         create: (context) => heroBloc,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Visibility(
-              visible: !isRashiSelected && currSelectedRashi == null,
-              child: Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: theme.primaryColor.withOpacity(0.1),
-                          spreadRadius: 1,
-                          blurRadius: 9,
-                        ),
-                      ],
-                    ),
-                    child: CustomSvgIcons(
-                      icon: SvgIcons.layerIcon,
-                      height: 65,
-                    ),
-                  ),
-                  Text(
-                    appLocalization.selectYourRashi,
-                    style: style.bold16,
-                  ),
-                ],
-              ),
-            ),
-            if (isRashiSelected && currSelectedRashi != null)
-              Container(
-                width: double.maxFinite,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF000000).withOpacity(0.14),
-                      blurRadius: 3,
-                      spreadRadius: 1,
-                      offset: const Offset(0, 5),
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: theme.primaryColor.withOpacity(0.1),
-                                spreadRadius: 1,
-                                blurRadius: 9,
+            ValueListenableBuilder(
+                valueListenable: isRashiSelected,
+                builder: (context, val, _) {
+                  return Column(
+                    children: [
+                      Visibility(
+                        visible: !val && currSelectedRashi == null,
+                        child: Row(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: theme.primaryColor.withOpacity(0.1),
+                                    spreadRadius: 1,
+                                    blurRadius: 9,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                          child: CustomSvgIcons(
-                            icon: SvgIcons.layerIcon,
-                            height: 65,
-                          ),
-                        ),
-                        Text(
-                          currSelectedRashi?.rashiName ?? '',
-                          style: style.bold16,
-                        ),
-                        const Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              // print('Want to change rashi?');
-                              currSelectedRashi = null;
-                              isRashiSelected = false;
-                              heroBloc.add(
-                                FetchAstroPredictionEvent(
-                                  zodiac: zodiac,
-                                  date: selectedDate,
-                                ),
-                              );
-                              heroBloc
-                                  .add(FetchAstroPanchangEvent(selectedDate));
-                            });
-                          },
-                          child: Text(
-                            appLocalization.wantToChangeRashi,
-                            style: style.medium14?.copyWith(
-                              color: theme.primaryColor,
-                              decoration: TextDecoration.underline,
-                              decorationColor: theme.primaryColor,
+                              child: CustomSvgIcons(
+                                icon: SvgIcons.layerIcon,
+                                height: 65,
+                              ),
                             ),
-                          ),
-                        )
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (isRashiSelected)
-                          // CustomSvgIcons(
-                          //   icon: currSelectedRashi?.icon ?? '', // fallback icon
-                          //   height: 100,
-                          //   width: 100,
-                          // ),
-
-                          Image.asset(
-                            currSelectedRashi?.icon ??
-                                'assets/png/default_icon.png',
-                            // Provide a default image path
-                            height: 100,
-                            width: 100,
-                            fit: BoxFit.contain,
-                          ),
-                        10.wGap,
-                        Expanded(
-                          child: BlocBuilder<AstroBloc, AstroState>(
-                            buildWhen: (pre, cur) {
-                              return (cur is AstroPredictionLoadedState ||
-                                  cur is AstroLoadingState);
-                            },
-                            builder: (context, state) {
-                              if (state is AstroPredictionLoadedState) {
-                                final prediction = state.prediction;
-                                return Text(
-                                  prediction.totalScoreText,
-                                  style: style.medium14!,
-                                );
-                              } else if (state is AstroLoadingState) {
-                                return const Center(
-                                  child: Text(""),
-                                );
-                                // return loadingWidget ?? CircularProgressIndicator();
-                              } else {
-                                return const Text(
-                                  '',
-                                );
-                              }
-                            },
-                          ),
-                        )
-                      ],
-                    ),
-                    10.hGap,
-                    GestureDetector(
-                      onTap: () => context.push(
-                        Routes.astroDetailsScreen,
-                        extra: {
-                          'zodiac': (currSelectedRashi?.key ?? '')
-                              .toUpperCase(),
-                          'icon': (currSelectedRashi?.icon ?? ''),
-                          // Pass the icon name here
-                        },
-                      ).whenComplete(() => setState(() {
-                            currSelectedRashi = null;
-                            isRashiSelected = false;
-                            heroBloc.add(
-                              FetchAstroPredictionEvent(
-                                zodiac: (currSelectedRashi?.key ?? '')
-                                    .toUpperCase(),
-                                date: selectedDate, // Pass the desired date
-                              ),
-                            );
-                            heroBloc.add(FetchAstroPanchangEvent(selectedDate));
-                          })),
-                      child: Container(
-                        alignment: Alignment.center,
-                        width: double.maxFinite,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.14),
-                              blurRadius: 2,
-                              spreadRadius: 2,
-                              offset: const Offset(1, 3),
+                            Text(
+                              appLocalization.selectYourRashi,
+                              style: style.bold16,
                             ),
                           ],
                         ),
-                        padding: const EdgeInsets.all(15),
-                        child: Text(
-                          appLocalization.viewDetails,
-                          style: style.bold14,
-                        ),
                       ),
-                    ),
-                    10.hGap,
-                  ],
-                ),
-              )
-            else
-              SizedBox(
-                height: size.height * 0.47,
-                child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: rashiList.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 0.7,
-                    ),
-                    itemBuilder: (ctx, idx) => GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              currSelectedRashi = rashiList[idx];
-                              isRashiSelected = true;
-                              selectRashi(rashiList[idx]);
-                              print(rashiList[idx]
-                                  .icon); // Debugging the icon path
-                              print(currSelectedRashi?.icon);
-                            });
-
-                            // Dispatch FetchAstroPredictionEvent using the common AstroBloc
-                            heroBloc.add(
-                              FetchAstroPredictionEvent(
-                                zodiac: (currSelectedRashi?.key ?? '')
-                                    .toUpperCase(),
-                                // Convert zodiac to uppercase
-                                date: selectedDate, // Pass the desired date
-                              ),
-                            );
-                            heroBloc.add(FetchAstroPanchangEvent(selectedDate));
-                          },
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 85,
-                                height: 85,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15),
-                                  color: Colors.white,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.14),
-                                      blurRadius: 2,
-                                      spreadRadius: 2,
-                                      offset: const Offset(1, 3),
-                                    ),
-                                  ],
-                                ),
-                                child: Image.asset(
-                                  rashiList[idx].icon,
-                                  height: 20,
-                                  width: 20,
-                                  // fit: BoxFit.cover,
-                                ),
-                              ),
-                              5.hGap,
-                              Text(
-                                rashiList[idx].rashiName,
-                                style: style.medium16,
+                      if (val && currSelectedRashi != null)
+                        Container(
+                          width: double.maxFinite,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color:
+                                    const Color(0xFF000000).withOpacity(0.14),
+                                blurRadius: 3,
+                                spreadRadius: 1,
+                                offset: const Offset(0, 5),
                               ),
                             ],
                           ),
-                        )),
-              ),
+                          padding: const EdgeInsets.all(8),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: theme.primaryColor
+                                              .withOpacity(0.1),
+                                          spreadRadius: 1,
+                                          blurRadius: 9,
+                                        ),
+                                      ],
+                                    ),
+                                    child: CustomSvgIcons(
+                                      icon: SvgIcons.layerIcon,
+                                      height: 65,
+                                    ),
+                                  ),
+                                  Text(
+                                    currSelectedRashi?.rashiName ?? '',
+                                    style: style.bold16,
+                                  ),
+                                  const Spacer(),
+                                  GestureDetector(
+                                    onTap: () {
+                                      // setState(() {
+                                      // print('Want to change rashi?');
+                                      currSelectedRashi = null;
+                                      isRashiSelected.value = false;
+                                      heroBloc.add(
+                                        FetchAstroPredictionEvent(
+                                          zodiac: zodiac,
+                                          date: selectedDate,
+                                        ),
+                                      );
+                                      // heroBloc.add(FetchAstroPanchangEvent(
+                                      //     selectedDate));
+                                      // });
+                                    },
+                                    child: Text(
+                                      appLocalization.wantToChangeRashi,
+                                      style: style.medium14?.copyWith(
+                                        color: theme.primaryColor,
+                                        decoration: TextDecoration.underline,
+                                        decorationColor: theme.primaryColor,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (val)
+                                    // CustomSvgIcons(
+                                    //   icon: currSelectedRashi?.icon ?? '', // fallback icon
+                                    //   height: 100,
+                                    //   width: 100,
+                                    // ),
+
+                                    Image.asset(
+                                      currSelectedRashi?.icon ??
+                                          'assets/png/default_icon.png',
+                                      // Provide a default image path
+                                      height: 100,
+                                      width: 100,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  10.wGap,
+                                  Expanded(
+                                    child: BlocBuilder<AstroBloc, AstroState>(
+                                      buildWhen: (pre, cur) {
+                                        return (cur
+                                                is AstroPredictionLoadedState ||
+                                            cur is AstroLoadingState);
+                                      },
+                                      builder: (context, state) {
+                                        if (state
+                                            is AstroPredictionLoadedState) {
+                                          final prediction = state.prediction;
+                                          return Text(
+                                            prediction.totalScoreText,
+                                            style: style.medium14!,
+                                          );
+                                        } else if (state is AstroLoadingState) {
+                                          return const Center(
+                                            child: Text(""),
+                                          );
+                                          // return loadingWidget ?? CircularProgressIndicator();
+                                        } else {
+                                          return const Text(
+                                            '',
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  )
+                                ],
+                              ),
+                              10.hGap,
+                              GestureDetector(
+                                onTap: () => context.push(
+                                  Routes.astroDetailsScreen,
+                                  extra: {
+                                    'zodiac': (currSelectedRashi?.key ?? '')
+                                        .toUpperCase(),
+                                    'icon': (currSelectedRashi?.icon ?? ''),
+                                    // Pass the icon name here
+                                  },
+                                ).whenComplete(() {
+                                  currSelectedRashi = null;
+                                  isRashiSelected.value = false;
+                                  heroBloc.add(
+                                    FetchAstroPredictionEvent(
+                                      zodiac: (currSelectedRashi?.key ?? '')
+                                          .toUpperCase(),
+                                      date:
+                                          selectedDate, // Pass the desired date
+                                    ),
+                                  );
+                                  // heroBloc.add(
+                                  //     FetchAstroPanchangEvent(selectedDate));
+                                }),
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  width: double.maxFinite,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(12),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.14),
+                                        blurRadius: 2,
+                                        spreadRadius: 2,
+                                        offset: const Offset(1, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  padding: const EdgeInsets.all(15),
+                                  child: Text(
+                                    appLocalization.viewDetails,
+                                    style: style.bold14,
+                                  ),
+                                ),
+                              ),
+                              10.hGap,
+                            ],
+                          ),
+                        )
+                      else
+                        SizedBox(
+                          height: size.height * 0.47,
+                          child: GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: rashiList.length,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 4,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                                childAspectRatio: 0.698,
+                              ),
+                              itemBuilder: (ctx, idx) => GestureDetector(
+                                    onTap: () {
+                                      // setState(() {
+                                      currSelectedRashi = rashiList[idx];
+                                      isRashiSelected.value = true;
+                                      selectRashi(rashiList[idx]);
+                                      // });
+
+                                      // Dispatch FetchAstroPredictionEvent using the common AstroBloc
+                                      heroBloc.add(
+                                        FetchAstroPredictionEvent(
+                                          zodiac: (currSelectedRashi?.key ?? '')
+                                              .toUpperCase(),
+                                          // Convert zodiac to uppercase
+                                          date:
+                                              selectedDate, // Pass the desired date
+                                        ),
+                                      );
+                                      // heroBloc.add(FetchAstroPanchangEvent(
+                                      //     selectedDate));
+                                    },
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Container(
+                                          width: 85,
+                                          height: 85,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                            color: Colors.white,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.14),
+                                                blurRadius: 2,
+                                                spreadRadius: 2,
+                                                offset: const Offset(1, 3),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Image.asset(
+                                            rashiList[idx].icon,
+                                            height: 20,
+                                            width: 20,
+                                            // fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        5.hGap,
+                                        Text(
+                                          rashiList[idx].rashiName,
+                                          style: style.medium16,
+                                        ),
+                                      ],
+                                    ),
+                                  )),
+                        ),
+                    ],
+                  );
+                }),
             10.hGap,
             Row(
               children: [
@@ -539,202 +590,212 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           ),
                         ],
                       ),
-                      child: BlocBuilder<AstroBloc, AstroState>(
-                        buildWhen: (pre, cur) {
-                          return (cur is AstroPanchangLoadedState);
-                        },
-                        builder: (context, state) {
-                          if (state is AstroPanchangLoadedState) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      appLocalization.panchang,
-                                      style: style.bold18,
-                                    ),
-                                  ],
-                                ),
-                                10.hGap,
-
-                                Text(
-                                  appLocalization.today,
-                                  style: style.bold14,
-                                ),
-                                // PanchangText(
-                                //   textExtractor: (panchang) =>
-                                //       state.panchang.date,
-                                //   style: style.bold14,
-                                //   defaultMessage: "",
-                                // ),
-                                5.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) =>
-                                      state.panchang.paksha,
-                                  style: style.regular14?.copyWith(
-                                    color: theme.primaryColor,
+                      child: BlocProvider(
+                        create: (context) => AstroBloc(
+                            astroRepository:
+                                AstroRepositoryImpl(NetworkService()))
+                          ..add(FetchAstroPanchangEvent(selectedDate)),
+                        child: BlocBuilder<AstroBloc, AstroState>(
+                          buildWhen: (pre, cur) {
+                            return (cur is AstroPanchangLoadedState ||
+                                cur is AstroPanchangLoadingState);
+                          },
+                          builder: (context, state) {
+                            if (state is AstroPanchangLoadedState) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        appLocalization.panchang,
+                                        style: style.bold18,
+                                      ),
+                                    ],
                                   ),
-                                  defaultMessage: "",
-                                ),
-                                10.hGap,
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Container(
-                                      height: 75.h,
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                          color: theme.disabledColor
-                                              .withOpacity(0.3),
-                                        ),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.center,
-                                          colors: [
-                                            const Color(0xFF63FF14)
-                                                .withOpacity(0.1),
-                                            Colors.white.withOpacity(0.1),
-                                          ],
-                                        ),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            appLocalization.shubhMuhurat,
-                                            style: style.bold14?.copyWith(
-                                              color: const Color(0xFF009945),
-                                            ),
+                                  10.hGap,
+
+                                  Text(
+                                    appLocalization.today,
+                                    style: style.bold14,
+                                  ),
+                                  // PanchangText(
+                                  //   textExtractor: (panchang) =>
+                                  //       state.panchang.date,
+                                  //   style: style.bold14,
+                                  //   defaultMessage: "",
+                                  // ),
+                                  5.hGap,
+                                  PanchangText(
+                                    textExtractor: (panchang) =>
+                                        state.panchang.paksha,
+                                    style: style.regular14?.copyWith(
+                                      color: theme.primaryColor,
+                                    ),
+                                    defaultMessage: "",
+                                  ),
+                                  10.hGap,
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      Container(
+                                        height: 75.h,
+                                        padding: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: theme.disabledColor
+                                                .withOpacity(0.3),
                                           ),
-                                          7.hGap,
-                                          // PanchangText(
-                                          //   textExtractor: (panchang) {
-                                          //     final start =
-                                          //         panchang.amritKaal?.start ??
-                                          //             "";
-                                          //     final end =
-                                          //         panchang.amritKaal?.end ?? "";
-                                          //     return (start.isNotEmpty &&
-                                          //             end.isNotEmpty)
-                                          //         ? "$start $end"
-                                          //         : start.isNotEmpty
-                                          //             ? start
-                                          //             : end;
-                                          //   },
-                                          //   style: style.regular14lightGrey,
-                                          //   defaultMessage: "",
-                                          // ),
+                                          gradient: LinearGradient(
+                                            begin: Alignment.centerLeft,
+                                            end: Alignment.center,
+                                            colors: [
+                                              const Color(0xFF63FF14)
+                                                  .withOpacity(0.1),
+                                              Colors.white.withOpacity(0.1),
+                                            ],
+                                          ),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              appLocalization.shubhMuhurat,
+                                              style: style.bold14?.copyWith(
+                                                color: const Color(0xFF009945),
+                                              ),
+                                            ),
+                                            7.hGap,
+                                            // PanchangText(
+                                            //   textExtractor: (panchang) {
+                                            //     final start =
+                                            //         panchang.amritKaal?.start ??
+                                            //             "";
+                                            //     final end =
+                                            //         panchang.amritKaal?.end ?? "";
+                                            //     return (start.isNotEmpty &&
+                                            //             end.isNotEmpty)
+                                            //         ? "$start $end"
+                                            //         : start.isNotEmpty
+                                            //             ? start
+                                            //             : end;
+                                            //   },
+                                            //   style: style.regular14lightGrey,
+                                            //   defaultMessage: "",
+                                            // ),
 
-                                          PanchangText(
-                                            textExtractor: (panchang) {
-                                              final start =
-                                                  panchang.amritKaal?.start ??
-                                                      "";
-                                              final end =
-                                                  panchang.amritKaal?.end ?? "";
+                                            PanchangText(
+                                              textExtractor: (panchang) {
+                                                final start =
+                                                    panchang.amritKaal?.start ??
+                                                        "";
+                                                final end =
+                                                    panchang.amritKaal?.end ??
+                                                        "";
 
-                                              // Helper function to format time without seconds
-                                              String formatTime(String time) {
-                                                if (time.isEmpty) return "";
-                                                try {
-                                                  final parsedTime = DateFormat(
-                                                          "hh:mm:ss a")
-                                                      .parse(
-                                                          time); // Parse time with seconds
-                                                  return DateFormat("hh:mm a")
-                                                      .format(
-                                                          parsedTime); // Format without seconds
-                                                } catch (e) {
-                                                  return time; // Return the original if parsing fails
+                                                // Helper function to format time without seconds
+                                                String formatTime(String time) {
+                                                  if (time.isEmpty) return "";
+                                                  try {
+                                                    final parsedTime = DateFormat(
+                                                            "hh:mm:ss a")
+                                                        .parse(
+                                                            time); // Parse time with seconds
+                                                    return DateFormat("hh:mm a")
+                                                        .format(
+                                                            parsedTime); // Format without seconds
+                                                  } catch (e) {
+                                                    return time; // Return the original if parsing fails
+                                                  }
                                                 }
-                                              }
 
-                                              final formattedStart =
-                                                  formatTime(start);
-                                              final formattedEnd =
-                                                  formatTime(end);
+                                                final formattedStart =
+                                                    formatTime(start);
+                                                final formattedEnd =
+                                                    formatTime(end);
 
-                                              return (formattedStart
-                                                          .isNotEmpty &&
-                                                      formattedEnd.isNotEmpty)
-                                                  ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                                  : formattedStart.isNotEmpty
-                                                      ? formattedStart
-                                                      : formattedEnd;
-                                            },
-                                            style: style.regularGrey14,
-                                            defaultMessage: "",
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                    10.wGap,
-                                    Container(
-                                      height: 75.h,
-                                      padding: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                          color: theme.disabledColor
-                                              .withOpacity(0.3),
-                                        ),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.center,
-                                          colors: [
-                                            Colors.red.withOpacity(0.1),
-                                            Colors.white.withOpacity(0.1),
+                                                return (formattedStart
+                                                            .isNotEmpty &&
+                                                        formattedEnd.isNotEmpty)
+                                                    ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+                                                    : formattedStart.isNotEmpty
+                                                        ? formattedStart
+                                                        : formattedEnd;
+                                              },
+                                              style: style.regularGrey14,
+                                              defaultMessage: "",
+                                            )
                                           ],
                                         ),
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            appLocalization.rahuKaal,
-                                            style: style.bold14?.copyWith(
-                                              color: Colors.red,
-                                            ),
+                                      10.wGap,
+                                      Container(
+                                        height: 75.h,
+                                        padding: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          color: Colors.white,
+                                          border: Border.all(
+                                            color: theme.disabledColor
+                                                .withOpacity(0.3),
                                           ),
-                                          7.hGap,
-                                          // PanchangText(
-                                          //   textExtractor: (panchang) =>
-                                          //       panchang.rahuKaal,
-                                          //   style: style.regularGrey14,
-                                          //   defaultMessage: "",
-                                          // ),
-                                          PanchangText(
-                                            textExtractor: (panchang) {
-                                              final rahuKaal =
-                                                  panchang.rahuKaal ?? "";
-                                              return rahuKaal
-                                                  .replaceAll("to", "-")
-                                                  .trim();
-                                            },
-                                            style: style.regularGrey14,
-                                            defaultMessage: "",
-                                          )
-                                        ],
+                                          gradient: LinearGradient(
+                                            begin: Alignment.centerLeft,
+                                            end: Alignment.center,
+                                            colors: [
+                                              Colors.red.withOpacity(0.1),
+                                              Colors.white.withOpacity(0.1),
+                                            ],
+                                          ),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              appLocalization.rahuKaal,
+                                              style: style.bold14?.copyWith(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                            7.hGap,
+                                            // PanchangText(
+                                            //   textExtractor: (panchang) =>
+                                            //       panchang.rahuKaal,
+                                            //   style: style.regularGrey14,
+                                            //   defaultMessage: "",
+                                            // ),
+                                            PanchangText(
+                                              textExtractor: (panchang) {
+                                                final rahuKaal =
+                                                    panchang.rahuKaal ?? "";
+                                                return rahuKaal
+                                                    .replaceAll("to", "-")
+                                                    .trim();
+                                              },
+                                              style: style.regularGrey14,
+                                              defaultMessage: "",
+                                            )
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            );
-                          } else {
-                            return const SizedBox.shrink();
-                          }
-                        },
+                                    ],
+                                  ),
+                                ],
+                              );
+                            } else {
+                              return const SizedBox.shrink();
+                            }
+                          },
+                        ),
                       ),
                     ),
                   ),

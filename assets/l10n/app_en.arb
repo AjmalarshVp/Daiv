@@ -711,4 +711,6 @@
   "noIssues": "No Issues available",
   "start": "Start",
   "emailCopiedToClipBoard": "Email copied to clipboard"
+  "areYouSureYouWantToUnfollow":"Are you sure you want to unfollow",
+  "areYouSureLeaveCommunity": "Are you sure you want to leave this community channel?"
 }

@@ -9,9 +9,10 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
@@ -21,12 +22,11 @@ import '../widgets/calender_widget.dart';
 import '../widgets/heroscopre_widgets.dart';
 import '../widgets/panchan_widget.dart';
 
-class AstroPram{
+class AstroPram {
   final bool needBack;
   final bool isNotFromHome;
 
   AstroPram({this.needBack = false, this.isNotFromHome = false});
-
 }
 
 class AstroLandingScreen extends StatefulWidget {
@@ -83,7 +83,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
       create: (_) => _bloc,
       child: CustomScaffold(
         appBar: CustomAppBar(
-          title: (widget.params?.needBack ?? false) ? appLocalization.astro : '',
+          title:
+              (widget.params?.needBack ?? false) ? appLocalization.astro : '',
           leadingWidth: (widget.params?.needBack ?? false) ? null : 200.w,
           leadingWidget: (widget.params?.needBack ?? false)
               ? null
