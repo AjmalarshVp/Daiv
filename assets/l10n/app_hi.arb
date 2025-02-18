@@ -646,7 +646,12 @@
     "unwantedContent": "अवांछित सामग्री",
     "scamFraudOrSpam": "घोटाला, धोखाधड़ी या स्पैम",
     "violenceHateOrExploitation": "हिंसा, घृणा या शोषण",
-    "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?"
-
+    "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?",
+    "addToQueue": "Add to Queue",
+    "addedToQueue": "Added to Queue",
+    "addToPlaylist": "Add to Playlist",
+    "removeFromPlaylist": "Remove from Playlist",
+    "removeFromFav": "Remove from Favorites",
+    "addToFav": "Add to Favorites"
 }
 
