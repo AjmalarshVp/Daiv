@@ -88,6 +88,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     children: [
                       TextWidget(
                         textContent: appLocalization.level,
+                        tAlign: TextAlign.center,
                         tStyle: style.bold28PrimaryColor!.copyWith(
                           color: Colors.black,
                         ),

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -11,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -119,11 +122,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final appLocalization = AppLocalizations.of(context)!;
-
-
-
 
     final theme = Theme.of(context);
     return CustomScaffold(
@@ -146,7 +145,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
                     CustomSnackBar(
-                            context: context, message:  appLocalization.uploadedSuccessfully )
+                            context: context,
+                            message: appLocalization.uploadedSuccessfully)
                         .showSuccess();
                     // showSuccess(context, 'Uploaded Successfully');
                     Future.delayed(const Duration(seconds: 2), () {
@@ -164,9 +164,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     showError(context, 'Error');
                   } else {
                     showSuccess(
-                      context, appLocalization.uploadedSuccessfully
-
-                    ); // Success message
+                        context,
+                        appLocalization
+                            .uploadedSuccessfully); // Success message
                   }
                   context.pop();
                   _nameController.clear();
@@ -521,7 +521,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   onPressed: () async {
                     if (selectedIndex.isNotEmpty) {
                       for (var i in tempList) {
-                        await getLocalImagePath(i.imageUrl, i.name);
+                        await getLocalImagePath(i.name);
+                        await downloadAndSaveImage(i.imageUrl, i.name);
                       }
                       _bloc.add(ConfigTemple(ids: selectedIndex));
                       // if (context.mounted) context.pop();
@@ -758,8 +759,27 @@ class DietyModel {
   int get hashCode => imageUrl.hashCode ^ name.hashCode;
 }
 
-Future<String> getLocalImagePath(String imageUrl, String name) async {
+Future<String> getLocalImagePath(String name) async {
   final directory = await getApplicationDocumentsDirectory();
   final fileName = name;
-  return '${directory.path}/$fileName';
+  print('file name ${directory.path}/$fileName.jpg');
+  return '${directory.path}/$fileName.jpg';
+}
+
+Future<File> downloadAndSaveImage(String imageUrl, String name) async {
+  print('on download');
+  final path = await getLocalImagePath(name);
+  final file = File(path);
+  try {
+    var response = await Dio().download(imageUrl, path);
+    if (response.statusCode == 200) {
+      print('downloaded successfully!!!');
+      return file;
+    } else {
+      throw Exception("Failed to download image");
+    }
+  } catch (e) {
+    print("Error downloading image: $e");
+    rethrow;
+  }
 }
