@@ -2,8 +2,10 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
-import 'package:go_router/go_router.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../utils/common_widgets/custom_button.dart';
 
 class DivineWidget extends StatefulWidget {
@@ -19,12 +21,7 @@ class _DivineWidgetState extends State<DivineWidget> {
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-    double getLocalizationsWidth(AppLocalizations appLocalization) {
-      String text = appLocalization.unFollow;
-      double baseWidth = 150;
-      double extraWidth = text.length * 5;
-      return baseWidth + extraWidth;
-    }
+
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Container(
@@ -111,17 +108,18 @@ class _DivineWidgetState extends State<DivineWidget> {
                         ),
                       ),
                       const SizedBox(
-                        height: 10,
+                        height: 15,
                       ),
                       SizedBox(
-                        // width: MediaQuery.of(context).size.width / 2,
-
-                        width: getLocalizationsWidth(appLocalization),
+                        height: 90.h,
+                        width: 210.w,
                         child: Text(
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
                           '"${appLocalization.tapToUncoverDivineMessage}"',
                           style: theme
                               .extension<TextStyleThemeExtension>()
-                              ?.medium18,
+                              ?.medium16,
                         ),
                       ),
                     ],

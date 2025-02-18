@@ -12,6 +12,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
@@ -29,12 +31,14 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBar(
-        title: 'Help Centre',
+        title: appLocalizations.helpCentre,
         titleStyle: style.bold18,
       ),
       body: Container(
@@ -101,8 +105,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       24.hGap,
                       GestureDetector(
                         onTap: () => context.push(Routes.reportIssueScreen),
-                        child: const HelpCenterCard(
-                          cardName: 'Raise an issue',
+                        child:  HelpCenterCard(
+                          cardName: appLocalizations.raiseAnIssue,
                         ),
                       ),
                       /*24.hGap,
@@ -115,7 +119,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       ),*/
                       24.hGap,
                       TextWidget(
-                        textContent: 'FAQs',
+                        textContent: appLocalizations.faqs,
                         tStyle: style.bold16!.copyWith(
                           color: const Color(0xff363B4B),
                         ),

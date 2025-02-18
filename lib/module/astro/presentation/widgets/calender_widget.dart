@@ -6,12 +6,11 @@ import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import '../../../../core/network/network_service.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
@@ -69,9 +68,9 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
 
                 return Container(
-                  height: size.height * 0.50,
                   width: double.maxFinite,
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.only(
+                      left: 10, right: 10, top: 10, bottom: 15),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
                     color: Colors.white,
