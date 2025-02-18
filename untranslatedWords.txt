@@ -23,8 +23,7 @@
     "sacredCards",
     "unfoldDestinyMessage",
     "comeAgainToTryLuckAfter",
-    "sacredNumbers",
-    "topTemples"
+    "sacredNumbers"
   ],
 
   "kn": [
