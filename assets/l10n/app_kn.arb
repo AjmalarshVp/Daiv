@@ -671,7 +671,24 @@
   "addressAddedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ",
   "addressUpdatedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
   "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ!",
-  "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
+  "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+  "deleteClip": "ಕ್ಲಿಪ್ ನ್ನು ತೆಗೆಯಿರಿ",
+  "byContinuingYouAgreeToOur": "ಮುಂದುವರೆದರೆ ನೀವು ನಮ್ಮ \u200D ಷರತ್ತುಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಿದಂತೆ",
+  "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?",
+  "successful": "ಯಶಸ್ವಿ",
+  "noOrdersFound": "ಆದೇಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+  "raisedIssues": "ಉದ್ಧರಿಸಿದ ಸಮಸ್ಯೆಗಳು",
+  "open": "ತೆರೆಯಿರಿ",
+  "close": "ಮುಚ್ಚಿ",
+  "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "noQuestion": "ಯಾವುದೇ ಪ್ರಶ್ನೆ ಇಲ್ಲ",
+  "noIssues": "ಯಾವುದೇ ಸಮಸ್ಯೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+  "start": "ಪ್ರಾರಂಭಿಸಿ",
+  "emailCopiedToClipBoard": "ಇಮೇಲ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ",
+  "revealYourDivineMessage": "ನಿನ್ನ ದೈವಿಕ ಸಂದೇಶವನ್ನು ಪ್ರದರ್ಶಿಸಿ",
+  "unfoldDestinyMessage": "ನೀವು ದೇಹವಿರುವ ಸಂದೇಶವನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿ.",
+  "sacredCards": "ಪವಿತ್ರ ಕಾರ್ಡ್‌ಗಳು",
+  "sacredNumbers": "ಪವಿತ್ರ ಸಂಖ್ಯೆಗಳನ್ನು"
 }
 
 

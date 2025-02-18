@@ -662,7 +662,23 @@
   "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
   "somethingWentWrong": "कुछ गलत हो गया!",
   "loading": "लोड हो रहा है...",
-  "funZone": "पौराणिक खेल",
   "topTemples": "शीर्ष मंदिर"
+  "deleteClip": "डिलीटक्लिप",
+  "addToFav": "एड टु फेवरिट",
+  "successful": "सफल",
+  "noOrdersFound": "कोई आदेश नहीं मिला",
+  "raisedIssues": "उठाए गए मुद्दे",
+  "open": "खोलें",
+  "close": "बंद करें",
+  "loading": "लोड हो रहा है",
+  "noQuestion": "कोई प्रश्न नहीं",
+  "noIssues": "कोई समस्या उपलब्ध नहीं है",
+  "start": "शुरू करें",
+  "emailCopiedToClipBoard": "ईमेल क्लिपबोर्ड में कॉपी किया गया",
+  "revealYourDivineMessage": "अपना दिव्य संदेश प्रकट करें",
+  "unfoldDestinyMessage": "उस संदेश को प्रकट करो जो भाग्य तुम्हारे लिए रखता है।",
+  "sacredCards": "पवित्र कार्ड्स",
+  "sacredNumbers": "पवित्र संख्याएँ",
+  "funZone": "पौराणिक खेल"
 }
 

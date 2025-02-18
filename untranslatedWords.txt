@@ -20,10 +20,8 @@
     "shopNow",
     "noDescriptionAvailable",
     "addQuantity",
-    "sacredCards",
-    "unfoldDestinyMessage",
     "comeAgainToTryLuckAfter",
-    "sacredNumbers"
+    "topTemples"
   ],
 
   "kn": [

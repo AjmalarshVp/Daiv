@@ -3,21 +3,21 @@ import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 
 class ShaUpload extends StatelessWidget {
-  const ShaUpload(
-      {super.key,
-        required this.onPressed,
-      });
+  const ShaUpload({
+    super.key,
+    required this.onPressed,
+  });
   final VoidCallback onPressed;
-
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onPressed,
       child: DecoratedBox(
@@ -34,7 +34,6 @@ class ShaUpload extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Container(
-
           margin: const EdgeInsets.only(
             top: 1,
             left: 1,
@@ -65,15 +64,10 @@ class ShaUpload extends StatelessWidget {
               children: [
                 CustomSvgIcons(icon: SvgIcons.camera),
                 10.hGap,
-                 Text("Add Shan", style: style.medium18!.copyWith(
+                Text(
+                  appLocalization.addShan,
+                  style: style.medium18!.copyWith(),
                 ),
-
-
-
-                )
-
-
-
               ],
             ),
           ),
