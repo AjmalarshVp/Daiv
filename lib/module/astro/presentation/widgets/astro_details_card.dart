@@ -9,9 +9,8 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class AstroDetailsCard extends StatefulWidget {
   const AstroDetailsCard(
@@ -34,7 +33,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
 
   int selectedAstro = 0;
 
-
   Map<String, String> getZodiacLocalization(AppLocalizations appLocalization) {
     return {
       'aries': appLocalization.aries,
@@ -52,12 +50,10 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
     };
   }
 
-
   String getLocalizedZodiac(String zodiac, AppLocalizations appLocalization) {
     final zodiacMap = getZodiacLocalization(appLocalization);
     return zodiacMap[zodiac.toLowerCase()] ?? zodiac;
   }
-
 
   @override
   void initState() {
@@ -71,11 +67,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
     final style = theme.extension<TextStyleThemeExtension>()!;
 
     final appLocalization = AppLocalizations.of(context)!;
-
-
-
-
-
 
     return Column(
       children: [
@@ -128,10 +119,9 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   // ),
 
                   Text(
-                    getLocalizedZodiac('aries', appLocalization),
+                    getLocalizedZodiac(widget.zodiac, appLocalization),
                     style: style.bold16,
                   ),
-
 
                   const Spacer(),
                   GestureDetector(
@@ -157,8 +147,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   // ),
 
                   Image.asset(
-                    widget.icon ??
-                        'assets/png/default_icon.png', // Provide a default image path
+                    widget.icon ?? 'assets/png/default_icon.png',
+                    // Provide a default image path
                     height: 100,
                     width: 100,
                     fit: BoxFit.contain,
@@ -232,7 +222,6 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       children: [
                         Text(
                           appLocalization.luckyNumber,
-
                           maxLines: 1,
                           style: style.regular14,
                         ),
@@ -309,7 +298,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     // Dynamically create astroDetails based on prediction
                     final astroDetails = [
                       AstroDetailsModel(
-                          name:  appLocalization.health,
+                          name: appLocalization.health,
                           value: prediction.health.score.toDouble(),
                           image: GifPath.health),
                       AstroDetailsModel(
@@ -383,15 +372,15 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                         Padding(
                                           padding: const EdgeInsets.all(8),
                                           child: SizedBox(
-                                            width:
-                                                50, // Increase width for larger circle
-                                            height:
-                                                50, // Increase height for larger circle
+                                            width: 50,
+                                            // Increase width for larger circle
+                                            height: 50,
+                                            // Increase height for larger circle
                                             child: CircularProgressIndicator(
                                               value: astroDetails[idx].value /
                                                   100.0,
-                                              strokeWidth:
-                                                  6, // Increase stroke width for thicker border
+                                              strokeWidth: 6,
+                                              // Increase stroke width for thicker border
                                               color: astroDetails[idx].value <
                                                       25
                                                   ? Color(0xFFEB3434)
@@ -407,8 +396,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                           ),
                                         ),
                                         Positioned(
-                                          top:
-                                              15, // Adjust this to ensure the text stays properly positioned
+                                          top: 15,
+                                          // Adjust this to ensure the text stays properly positioned
                                           child: Padding(
                                             padding: const EdgeInsets.all(10.0),
                                             child: Text(
@@ -474,11 +463,12 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is AstroErrorState) {
                     return Center(
-                        child: Text('${ appLocalization.error}: ${state.message}',
+                        child: Text(
+                            '${appLocalization.error}: ${state.message}',
                             style: style.medium14));
                   } else {
                     return Center(
-                        child: Text( appLocalization.selectRashi,
+                        child: Text(appLocalization.selectRashi,
                             style: style.medium14));
                   }
                 },
@@ -509,11 +499,9 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   10.wGap,
                   SizedBox(
                     width: 245.w,
-                    child:PredictionText(
+                    child: PredictionText(
                       textExtractor: (prediction) {
-
                         final appLocalization = AppLocalizations.of(context)!;
-
 
                         final categoryMap = {
                           appLocalization.health.toLowerCase(): 'health',
@@ -521,7 +509,9 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                           appLocalization.love.toLowerCase(): 'love',
                           appLocalization.career.toLowerCase(): 'career',
                         };
-                        final key = categoryMap[currAstroDetail?.name.toLowerCase()] ?? '';
+                        final key =
+                            categoryMap[currAstroDetail?.name.toLowerCase()] ??
+                                '';
 
                         // switch (currAstroDetail?.name.toLowerCase()) {
 
@@ -535,13 +525,12 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                           case 'career':
                             return prediction.career.splitResponse;
                           default:
-                          // Fetch the localized fallback message for 'no prediction available'
+                            // Fetch the localized fallback message for 'no prediction available'
                             return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
                         }
                       },
                       style: style.medium14,
                     ),
-
                   ),
                 ],
               ),

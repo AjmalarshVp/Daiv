@@ -7,8 +7,8 @@
     "nowPlaying": "अभी चल रहा है",
     "signup": "सेन आप",
     "login": "लॉगिन",
-    "update": "अपडेट  ",
-
+    "update": "अपडेट",
+    "historyOfTemple": "मंदिर का इतिहास",
     "templeTemplates": "🌸 अपना मंदिर कभी भी, कहीं भी बनाएं! 🌸 \nव्यक्तिगत विशेषताओं के साथ शांति और भक्ति का अनुभव करें। अभी प्रयास करें! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualJourney #CreateYourTemple",
     "bhagyaChakraTemplates": "🌟 भाग्य चक्र घुमाएं! 🌟 \n\nभाग्य चक्र घुमाकर हर दिन अपनी किस्मत आज़माएं! इनाम जीतें या अपने लिए दिन का ज्ञानवर्धक संदेश खोजें! 🌸 \n\n🔗 https://daiv-877d4.web.app \n\nआज ही अपनी आध्यात्मिक यात्रा शुरू करें! 🙏 \n#BhagyaChakra #DailySpin",
     "tarotCardTemplates": "🌟 अपना दिव्य संदेश प्राप्त करें! 🌟 \n\nएक कार्ड चुनें और आज का दिव्य मार्गदर्शन जानें। ये संदेश के साथ आपकी आध्यात्मिक यात्रा प्रेरित और प्रकाशित हो! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\nज्ञान के साथ अपने दिन की शुरुआत करें! 🌸 \n#DivineMessage #DailyGuidance",
@@ -647,7 +647,14 @@
     "scamFraudOrSpam": "घोटाला, धोखाधड़ी या स्पैम",
     "violenceHateOrExploitation": "हिंसा, घृणा या शोषण",
     "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?",
+    "addToQueue": "Add to Queue",
+    "addedToQueue": "Added to Queue",
+    "addToPlaylist": "Add to Playlist",
+    "removeFromPlaylist": "Remove from Playlist",
+    "removeFromFav": "Remove from Favorites",
+    "addToFav": "Add to Favorites",
     "areYouSureLeaveCommunity": "क्या आप वाकई इस सामुदायिक चैनल को छोड़ना चाहते हैं?",
     "generateOTP": "ओटीपी जनरेट करें",
     "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं"
 }
+

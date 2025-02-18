@@ -120,7 +120,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                             ),
                           ),
                           const Spacer(),
-                          CustomSvgIcons(icon: SvgIcons.forwardArrow)
+                          // CustomSvgIcons(icon: SvgIcons.forwardArrow)
                         ],
                       ),
                     ),

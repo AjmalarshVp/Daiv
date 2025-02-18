@@ -87,6 +87,10 @@ class AstroRepositoryImpl implements IAstroRepository {
       // print("Fetching Astro Calendar for date: $date");
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getCalendarEventsdates,
+        queryParameters: {
+          'page': 0,
+          'size': 500,
+        },
       );
       // print("Response received: ${response.body}");
       if (response.body is Map<String, dynamic>) {
