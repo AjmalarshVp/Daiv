@@ -19,6 +19,7 @@ class TempleRepoImpl extends TempleRepo {
     NetworkResponseModel responseModel =
         await _service.get(endpoint: ApiEndPoints.getAllDeity,queryParameters: {
           'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
+          "size":1000,"page":0
 
         });
 
