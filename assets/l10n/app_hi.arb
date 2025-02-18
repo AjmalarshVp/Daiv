@@ -656,6 +656,7 @@
     "byDefault": "डिफ़ॉल्ट",
     "addressAddedSuccessfully": "पता सफलतापूर्वक जोड़ा गया",
     "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
-    "somethingWentWrong": "कुछ गलत हो गया!"
+    "somethingWentWrong": "कुछ गलत हो गया!",
+  "loading": "लोड हो रहा है..."
 }
 

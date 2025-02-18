@@ -668,7 +668,8 @@
   "byDefault": "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ",
   "addressAddedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ",
   "addressUpdatedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
-  "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ!"
+  "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ!",
+  "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
 }
 
 
