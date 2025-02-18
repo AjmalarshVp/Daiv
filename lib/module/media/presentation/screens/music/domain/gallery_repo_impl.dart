@@ -19,7 +19,7 @@ class MusicRepositoryImpl extends MusicRepository {
   Future<List<MusicCategory>> getMusicCategory() async {
     NetworkResponseModel response = await networkService.get(
         endpoint: ApiEndPoints.musicCategory,
-        queryParameters: {"page": 0, "size": 100});
+        queryParameters: {"page": 0, "size": 1000});
 
     if (response.error) {
       return [];
@@ -91,7 +91,7 @@ class MusicRepositoryImpl extends MusicRepository {
   Future<List<SongResponseList>> getDailyMix() async {
     NetworkResponseModel response =
         await networkService.get(endpoint: ApiEndPoints.dailyMixMusic);
-    // queryParameters: {"page": 0, "size": 10});
+
 
     if (response.error) {
       return [];

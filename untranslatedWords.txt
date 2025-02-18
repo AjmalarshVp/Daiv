@@ -16,12 +16,6 @@
     "delete",
     "deleteClip",
     "showAll",
-    "addToQueue",
-    "addedToQueue",
-    "addToPlaylist",
-    "removeFromPlaylist",
-    "removeFromFav",
-    "addToFav",
     "myCoins",
     "priceHighToLow",
     "sortBy",
@@ -59,12 +53,6 @@
     "delete",
     "deleteClip",
     "showAll",
-    "addToQueue",
-    "addedToQueue",
-    "addToPlaylist",
-    "removeFromPlaylist",
-    "removeFromFav",
-    "addToFav",
     "myCoins"
   ]
 }
