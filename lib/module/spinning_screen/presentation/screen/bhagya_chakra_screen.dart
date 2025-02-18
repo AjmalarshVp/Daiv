@@ -17,8 +17,6 @@ import 'package:go_router/go_router.dart';
 
 import '../widget/spinner_dialog.dart';
 import '../widget/spinning_widget.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 
 class BhagyaChakraSpinner extends StatefulWidget {
   const BhagyaChakraSpinner({super.key});
@@ -394,7 +392,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           valueListenable: leftTime,
                           builder: (context, time, _) {
                             return CommonElevatedButton(
-                              label: isPlayed ? time : appLocalization.luckySpin,
+                              label:
+                                  isPlayed ? time : appLocalization.luckySpin,
                               width: size.width - 50,
                             );
                           }),
