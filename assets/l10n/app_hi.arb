@@ -172,11 +172,9 @@
   "onwards": "आगे",
   "temples": "मंदिर",
   "ratingsWITH": "{Ratings} रेटिंग्स",
-  "funZone": "मज़ा \nक्षेत्र",
   "memoryMatch": "मेमोरी मैच",
   "jumbleWords": "जंबल शब्द",
   "mindfulArcade": "माइंडफुल आर्केड",
-  "funZone": "राणिक खेल",
   "memoryMatch": "मेमोरी मैच",
   "jumbleWords": "जंबल शब्द",
   "mindfulArcade": "ध्यानपूर्वक ध्यान करें",
@@ -663,6 +661,7 @@
   "addressAddedSuccessfully": "पता सफलतापूर्वक जोड़ा गया",
   "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
   "somethingWentWrong": "कुछ गलत हो गया!",
-  "loading": "लोड हो रहा है..."
+  "loading": "लोड हो रहा है...",
+  "funZone": "पौराणिक खेल"
 }
 
