@@ -19,7 +19,7 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.withOpacity(0.5),width: 1),
+        border: Border.all(color: Colors.grey.withOpacity(0.5), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.2),
