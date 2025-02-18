@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -380,7 +379,10 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                 for (var i in rows) {
                                   resultRows.add({
                                     "rowNumber": idx++,
-                                    "shloka": i.join('&').trim(),
+                                    "shloka": i
+                                        .map((wordSelection) =>
+                                            wordSelection.word)
+                                        .join('&').trim(),
                                   });
                                 }
                                 context.read<JumbleBloc>().add(

@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -94,6 +94,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => bloc,
       child: BlocConsumer<TarotBloc, TarotState>(
@@ -127,7 +128,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
         builder: (context, state) {
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Sacred Numbers',
+              title: appLocalization.sacredNumbers,
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
@@ -163,7 +164,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       TextWidget(
                         maxLines: 2,
                         textContent:
-                            '"Pick a number to unveil it’s divine meaning."',
+                            '"${appLocalization.pickNumberMeaning}"',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),

@@ -172,7 +172,7 @@
   "onwards": "आगे",
   "temples": "मंदिर",
   "ratingsWITH": "{Ratings} रेटिंग्स",
-  "funZone": "राणिक खेल",
+  "funZone": "पौराणिक खेल",
   "memoryMatch": "मेमोरी मैच",
   "jumbleWords": "जंबल शब्द",
   "mindfulArcade": "ध्यानपूर्वक ध्यान करें",
@@ -662,6 +662,10 @@
   "noQuestion": "कोई प्रश्न नहीं",
   "noIssues": "कोई समस्या उपलब्ध नहीं है",
   "start": "शुरू करें",
-  "emailCopiedToClipBoard": "ईमेल क्लिपबोर्ड में कॉपी किया गया"
+  "emailCopiedToClipBoard": "ईमेल क्लिपबोर्ड में कॉपी किया गया",
+  "revealYourDivineMessage": "अपना दिव्य संदेश प्रकट करें",
+  "unfoldDestinyMessage": "उस संदेश को प्रकट करो जो भाग्य तुम्हारे लिए रखता है।",
+  "sacredCards": "पवित्र कार्ड्स",
+  "sacredNumbers": "पवित्र संख्याएँ"
 }
 

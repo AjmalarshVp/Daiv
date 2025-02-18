@@ -35,10 +35,12 @@ class SelectingCard extends StatelessWidget {
           ),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             65.hGap,
             SizedBox(
               width: 108.w,
+              height: 231.h,
               child: TextWidget(
                 textContent: cardDsc,
                 tStyle: style.medium14!.copyWith(
@@ -47,16 +49,14 @@ class SelectingCard extends StatelessWidget {
               ),
             ),
             // 170.hGap,
-
-
-            const Spacer(),            TextWidget(
+            // const Spacer(),
+            TextWidget(
               textContent: appLocalization.tapToSelect,
               tStyle: style.medium14!.copyWith(
                 color: Colors.black,
               ),
             ),
-
-            const Spacer(),
+            // const Spacer(),
           ],
         ),
       ),

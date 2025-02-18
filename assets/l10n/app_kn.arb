@@ -677,7 +677,11 @@
   "noQuestion": "ಯಾವುದೇ ಪ್ರಶ್ನೆ ಇಲ್ಲ",
   "noIssues": "ಯಾವುದೇ ಸಮಸ್ಯೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
   "start": "ಪ್ರಾರಂಭಿಸಿ",
-  "emailCopiedToClipBoard": "ಇಮೇಲ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ"
+  "emailCopiedToClipBoard": "ಇಮೇಲ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ",
+  "revealYourDivineMessage": "ನಿನ್ನ ದೈವಿಕ ಸಂದೇಶವನ್ನು ಪ್ರದರ್ಶಿಸಿ",
+  "unfoldDestinyMessage": "ನೀವು ದೇಹವಿರುವ ಸಂದೇಶವನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿ.",
+  "sacredCards": "ಪವಿತ್ರ ಕಾರ್ಡ್‌ಗಳು",
+  "sacredNumbers": "ಪವಿತ್ರ ಸಂಖ್ಯೆಗಳನ್ನು"
 }
 
 
