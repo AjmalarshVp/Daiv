@@ -646,7 +646,8 @@
     "unwantedContent": "अवांछित सामग्री",
     "scamFraudOrSpam": "घोटाला, धोखाधड़ी या स्पैम",
     "violenceHateOrExploitation": "हिंसा, घृणा या शोषण",
-    "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?"
-
+    "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?",
+    "areYouSureLeaveCommunity": "क्या आप वाकई इस सामुदायिक चैनल को छोड़ना चाहते हैं?",
+    "generateOTP": "ओटीपी जनरेट करें",
+    "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं"
 }
-
