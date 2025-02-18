@@ -1,9 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
 import 'package:daiv/module/store/address/presentation/bloc/address_bloc.dart';
-import 'package:daiv/module/store/address/presentation/widgets/circular_select_button.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -11,6 +9,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class ShippingAddressScreen extends StatefulWidget {
@@ -35,10 +34,11 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: "Addresses",
+        title: appLocalization.addresses,
       ),
       body: SafeArea(
         child: Padding(
@@ -66,9 +66,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Add New Address",
-                            style: TextStyle(fontWeight: FontWeight.w700),
+                          Text(
+                            appLocalization.addNewAddress,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           5.wGap,
                           const Icon(
@@ -102,7 +102,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                               final data = state.addresses.addresses[index];
                               return GestureDetector(
                                 onTap: () {
-                                  print('default ${data.isDefault}');
                                   _isSwitched.value = index;
                                 },
                                 child: Row(
@@ -157,7 +156,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                               8),
                                                     ),
                                                     child: TextWidget(
-                                                      textContent: 'Default',
+                                                      textContent:
+                                                          appLocalization
+                                                              .byDefault,
                                                       tStyle: style.regular14!,
                                                     ),
                                                   ),

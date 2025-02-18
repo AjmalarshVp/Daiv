@@ -1,12 +1,7 @@
 {
   "hi": [
-    "enterValidMobileNumber",
-    "defaul",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
-    "addressAddedSuccessfully",
-    "addressUpdatedSuccessfully",
-    "somethingWentWrong",
     "media",
     "tuneInFocus",
     "noAudio",
@@ -31,15 +26,10 @@
   ],
 
   "kn": [
-    "enterValidMobileNumber",
     "enterValidPincode",
-    "defaul",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "navagrahaShanti",
-    "addressAddedSuccessfully",
-    "addressUpdatedSuccessfully",
-    "somethingWentWrong",
     "media",
     "tuneInFocus",
     "noAudio",
