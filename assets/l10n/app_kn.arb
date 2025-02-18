@@ -655,7 +655,11 @@
   "addToPlaylist": "ನಿಮ್ಮ ಹಾಡಿನಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",
   "removeFromPlaylist": "ಹಾಡಿನ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ",
   "removeFromFav": " ಇಚ್ಛಾ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ",
-  "addToFav": "ನಿಮ್ಮ ಇಚ್ಛಾ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ"
+  "addToFav": "ನಿಮ್ಮ ಇಚ್ಛಾ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",
+   "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ",
+  "areYouSureLeaveCommunity": "ಕಮ್ಯುನಿಟಿ ಚಾನಲ್ಲಿನಿಂದ ಹೊರ ಬರಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
+  "generateOTP": "ಓಟಿಪಿ ಸೃಷ್ಟಿಸಿ",
+  "byContinuingYouAgreeToOur": "ಮುಂದುವರೆದರೆ ನೀವು ನಮ್ಮ \u200D ಷರತ್ತುಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಿದಂತೆ"
 }
 
 

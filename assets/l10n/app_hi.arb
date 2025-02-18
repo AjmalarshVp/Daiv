@@ -652,6 +652,9 @@
     "addToPlaylist": "Add to Playlist",
     "removeFromPlaylist": "Remove from Playlist",
     "removeFromFav": "Remove from Favorites",
-    "addToFav": "Add to Favorites"
+    "addToFav": "Add to Favorites",
+    "areYouSureLeaveCommunity": "क्या आप वाकई इस सामुदायिक चैनल को छोड़ना चाहते हैं?",
+    "generateOTP": "ओटीपी जनरेट करें",
+    "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं"
 }
 

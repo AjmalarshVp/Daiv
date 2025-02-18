@@ -129,7 +129,7 @@ class _OtpWidgetState extends State<OtpWidget> {
         Align(
           alignment: Alignment.centerLeft,
           child: SizedBox(
-            height: (widget.isInvalid != '') ? 85.h : 70.h,
+            height: (widget.isInvalid != '') ? 90.h : 75.h,
             child: Column(
               children: [
                 OtpField(
