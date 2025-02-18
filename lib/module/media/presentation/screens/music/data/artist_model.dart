@@ -218,7 +218,7 @@ class SongResponseList {
   final dynamic singerName;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final bool? favourite;
+   bool? favourite;
 
   SongResponseList copyWith({
     int? id,

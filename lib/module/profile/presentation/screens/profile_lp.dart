@@ -308,7 +308,7 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                           .camera_alt_outlined),
                                                       5.hGap,
                                                       Text(appLocalization
-                                                          .addClips),
+                                                          .addClips,textAlign: TextAlign.center,),
                                                     ],
                                                   ),
                                                 ),

@@ -128,7 +128,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Choose Your Deity',
+        title: appLocalization.chooseyourdeity,
       ),
       body: SafeArea(
         child: Padding(
@@ -210,7 +210,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                         focusedBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         errorBorder: InputBorder.none,
-                        hintText: 'Search',
+                        hintText: appLocalization.search,
                         hintStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .regular12!
@@ -528,7 +528,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       // if (context.mounted) context.pop();
                     }
                   },
-                  label: 'Done',
+                  label: appLocalization.done,
                   isDisable: selectedIndex.isEmpty,
                 );
               }),
