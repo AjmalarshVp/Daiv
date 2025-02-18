@@ -172,12 +172,9 @@
   "onwards": "आगे",
   "temples": "मंदिर",
   "ratingsWITH": "{Ratings} रेटिंग्स",
-  "funZone": "मज़ा \nक्षेत्र",
   "memoryMatch": "मेमोरी मैच",
   "jumbleWords": "जंबल शब्द",
   "mindfulArcade": "माइंडफुल आर्केड",
-  "funZone": "राणिक खेल",
-  "funZone": "पौराणिक खेल",
   "memoryMatch": "मेमोरी मैच",
   "jumbleWords": "जंबल शब्द",
   "mindfulArcade": "ध्यानपूर्वक ध्यान करें",
@@ -681,5 +678,6 @@
   "unfoldDestinyMessage": "उस संदेश को प्रकट करो जो भाग्य तुम्हारे लिए रखता है।",
   "sacredCards": "पवित्र कार्ड्स",
   "sacredNumbers": "पवित्र संख्याएँ"
+  "funZone": "पौराणिक खेल"
 }
 
