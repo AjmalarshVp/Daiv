@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../common_import.dart';
@@ -23,6 +24,7 @@ class ReportAnIssuesListWidget extends StatelessWidget {
     final TextStyleThemeExtension textStyleExtension =
         Theme.of(context).extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
+
     return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       buildWhen: (pre, cur) {
         return (cur is ReportAnIssueLoadedState);
@@ -63,7 +65,7 @@ class ReportAnIssuesListWidget extends StatelessWidget {
         } else if (state is ReportAnIssueErrorState) {
           return Center(child: Text(state.error));
         } else {
-          return Center(child: Text(appLocalization.noIssues));
+          return const SizedBox();
         }
       },
     );

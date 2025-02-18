@@ -6,12 +6,15 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class SpinnerDialogBox {
   static showFailureDialog(BuildContext context,
       {String? desc, String? buttonName}) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -47,8 +50,7 @@ class SpinnerDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: desc ??
-                      'No rewards this time!" Read your astro of the day, Come back tomorrow and spin again.',
+                  textContent: desc ?? appLocalization.noRewardsThisTime,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -62,7 +64,7 @@ class SpinnerDialogBox {
                 CommonElevatedButton(
                   height: 50,
                   width: 135.w,
-                  label: 'Read Astro',
+                  label: appLocalization.readAstro,
                 ),
               ],
             ),
@@ -74,6 +76,8 @@ class SpinnerDialogBox {
 
   static showNiceJobDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -99,7 +103,7 @@ class SpinnerDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Nice job',
+                  textContent: appLocalization.niceJob,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -108,7 +112,7 @@ class SpinnerDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Try Again!!',
+                  textContent: appLocalization.tryAgainF,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -118,8 +122,7 @@ class SpinnerDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent: 'Oops! Not quite right this time. Don'
-                      't worry, try again!',
+                  textContent: appLocalization.oopsText,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -129,7 +132,7 @@ class SpinnerDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Read Astro',
+                  label: appLocalization.readAstro,
                   bgColor: Colors.white,
                 ),
               ],
@@ -142,6 +145,8 @@ class SpinnerDialogBox {
 
   static showWellPlayedDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -165,7 +170,7 @@ class SpinnerDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Well Played',
+                  textContent: appLocalization.wellPlayed,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -174,7 +179,7 @@ class SpinnerDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Keep it up!!',
+                  textContent: appLocalization.keepItUp,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -184,8 +189,7 @@ class SpinnerDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent:
-                      'Congratulations! Luck is in your favour today. ',
+                  textContent: appLocalization.congratulationsLuckInYourFavour,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -195,7 +199,7 @@ class SpinnerDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Coins History',
+                  label: appLocalization.coinsHistory,
                   bgColor: Colors.black,
                 ),
               ],
@@ -213,6 +217,8 @@ class SpinnerDialogBox {
     String? value,
   }) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -236,7 +242,7 @@ class SpinnerDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Wohooo!',
+                  textContent: appLocalization.wohoooo,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -266,7 +272,7 @@ class SpinnerDialogBox {
                 CommonElevatedButton(
                   height: 40,
                   width: 135.w,
-                  label: 'Coins History',
+                  label: appLocalization.coinsHistory,
                   onPressed: () {
                     context.pop();
                     context.push(Routes.mudrasReportScreen);
