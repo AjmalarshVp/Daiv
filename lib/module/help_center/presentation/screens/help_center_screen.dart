@@ -11,9 +11,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
+import 'package:go_router/go_router.dart';
 
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
@@ -78,8 +77,6 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         ),
                         child: TextField(
                           onChanged: (text) {
-                            print(
-                                "Search text changed: $text"); // Debugging print
                             context
                                 .read<HelpCenterBloc>()
                                 .add(SearchFaq(query: text));
@@ -91,7 +88,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                           textAlignVertical: TextAlignVertical.top,
                           decoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: 'Search',
+                            hintText: appLocalizations.search,
                             hintStyle: style.regular12!.copyWith(
                               color: const Color(0xff67687C),
                             ),
@@ -105,7 +102,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       24.hGap,
                       GestureDetector(
                         onTap: () => context.push(Routes.reportIssueScreen),
-                        child:  HelpCenterCard(
+                        child: HelpCenterCard(
                           cardName: appLocalizations.raiseAnIssue,
                         ),
                       ),

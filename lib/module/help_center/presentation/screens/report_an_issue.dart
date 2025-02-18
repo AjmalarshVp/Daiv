@@ -4,7 +4,10 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -17,8 +20,6 @@ import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
 import '../bloc/help_center_state.dart';
 import '../widgets/repoprt_an_issuess_widget.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
 
 class ReportAnIssueScreen extends StatefulWidget {
   const ReportAnIssueScreen({super.key});
@@ -185,6 +186,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return BlocProvider(
       create: (context) => _bloc,
@@ -203,7 +205,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
         },
         builder: (context, state) {
           return CustomScaffold(
-            appBar: CustomAppBar(title: 'Raise an issue'),
+            appBar: CustomAppBar(title: appLocalization.raiseAnIssue),
             body: SafeArea(
               child: Container(
                 decoration: const BoxDecoration(
@@ -224,7 +226,8 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: TextWidget(
-                                textContent: 'Please select an issue',
+                                textContent:
+                                    appLocalization.pleaseSelectAnIssue,
                                 tStyle: style.bold16!
                                     .copyWith(color: const Color(0xff363B4B)),
                               ),
@@ -246,7 +249,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                           if (_selectReporAnIssueID != null &&
                               _selectReporAnIssueID == 10)
                             TextWidget(
-                              textContent: 'Reason*',
+                              textContent: appLocalization.reason,
                               tStyle: style.medium16!
                                   .copyWith(color: const Color(0xff363B4B)),
                             ),
@@ -282,7 +285,6 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                                       ),
                                     ),
                                     disabledBorder: InputBorder.none,
-                                    hintText: 'Item Detected',
                                   ),
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
@@ -306,7 +308,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                                             .isNotEmpty))
                                 ? () => _handleSaveReportIssue(context)
                                 : null,
-                            label: 'Submit',
+                            label: appLocalization.submit,
                             isDisable: _selectReporAnIssueID == null ||
                                 (_selectReporAnIssueID == 10 &&
                                     _otherReasonController.text.trim().isEmpty),

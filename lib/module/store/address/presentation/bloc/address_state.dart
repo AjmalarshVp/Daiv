@@ -33,6 +33,9 @@ class AddressDeletedState extends AddressState {
 
 class ErrorState extends AddressState {
   ErrorState();
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class UserCurrentLocation extends AddressState {
@@ -51,4 +54,4 @@ class LocationLoadingIndicator extends AddressState {}
 
 class HideLocationLoading extends AddressState {}
 
-final class AddressLoadingState extends AddressState{}
+final class AddressLoadingState extends AddressState {}
