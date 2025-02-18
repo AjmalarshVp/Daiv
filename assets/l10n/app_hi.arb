@@ -476,7 +476,6 @@
     "purvaBhadrapada": "पूर्व भाद्रपदा",
     "uttaraBhadrapada": "उत्तर भाद्रपदा",
     "revati": "रेवती",
-    "abhijit": "अभिजीत",
     "enterPhoneNumber": "कृपया अपना फोन नंबर दर्ज करें",
     "maximum5PeopleCanBeAdded": "अधिकतम 5 लोग जोड़े जा सकते हैं",
     "addedToFavorites": "फ़ेवरिट में जोड़ा गया",
@@ -655,6 +654,12 @@
     "addToFav": "Add to Favorites",
     "areYouSureLeaveCommunity": "क्या आप वाकई इस सामुदायिक चैनल को छोड़ना चाहते हैं?",
     "generateOTP": "ओटीपी जनरेट करें",
-    "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं"
+    "byContinuingYouAgreeToOur": "जारी रखते हुए आप हमारे लिए सहमत हैं",
+    "deleteClip": "क्लिप हटाएँ",
+    "enterValidMobileNumber": "कृपया वैध नंबर दर्ज करें",
+    "byDefault": "डिफ़ॉल्ट",
+    "addressAddedSuccessfully": "पता सफलतापूर्वक जोड़ा गया",
+    "addressUpdatedSuccessfully": "पता सफलतापूर्वक अपडेट किया गया",
+    "somethingWentWrong": "कुछ गलत हो गया!"
 }
 

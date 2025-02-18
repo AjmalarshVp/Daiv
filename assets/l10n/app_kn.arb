@@ -464,7 +464,6 @@
   "purvaBhadrapada": "ಪೂರ್ವ ಭದ್ರಪದ",
   "uttaraBhadrapada": "ಉತ್ತರ ಭದ್ರಪದ",
   "revati": "ರೇವತಿ",
-  "abhijit": "ಅಭಿಜಿತ್",
   "enterPhoneNumber": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
   "maximum5PeopleCanBeAdded": "ಗರಿಷ್ಠ 5 ಜನರನ್ನು ಸೇರಿಸಬಹುದು",
   "addedToFavorites": "ಆಸಕ್ತ ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ",
@@ -656,10 +655,14 @@
   "removeFromPlaylist": "ಹಾಡಿನ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ",
   "removeFromFav": " ಇಚ್ಛಾ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ",
   "addToFav": "ನಿಮ್ಮ ಇಚ್ಛಾ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",
-   "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ",
   "areYouSureLeaveCommunity": "ಕಮ್ಯುನಿಟಿ ಚಾನಲ್ಲಿನಿಂದ ಹೊರ ಬರಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
   "generateOTP": "ಓಟಿಪಿ ಸೃಷ್ಟಿಸಿ",
-  "byContinuingYouAgreeToOur": "ಮುಂದುವರೆದರೆ ನೀವು ನಮ್ಮ \u200D ಷರತ್ತುಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಿದಂತೆ"
+  "byContinuingYouAgreeToOur": "ಮುಂದುವರೆದರೆ ನೀವು ನಮ್ಮ \u200D ಷರತ್ತುಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಿದಂತೆ",
+  "enterValidMobileNumber": "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
+  "byDefault": "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ",
+  "addressAddedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ",
+  "addressUpdatedSuccessfully": "ವಿಳಾಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+  "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ!"
 }
 
 
