@@ -192,7 +192,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                         )
                       else
                         Center(
-                          child: Text('No levels found',
+                          child: Text(appLocalization.noLevelsFound,
                               style: style.regular14lightGrey),
                         ),
                     ],

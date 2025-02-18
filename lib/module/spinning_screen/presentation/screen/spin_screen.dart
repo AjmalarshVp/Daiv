@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../widget/spinning_wheel.dart';
@@ -75,6 +75,7 @@ class Roulette extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(backgroundColor: const Color(0xffDDC3FF), elevation: 0.0),
       backgroundColor: const Color(0xffDDC3FF),
@@ -115,7 +116,7 @@ class Roulette extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             ElevatedButton(
-              child: const Text("Start"),
+              child: Text(appLocalization.start),
               onPressed: () =>
                   _wheelNotifier.sink.add(_generateRandomVelocity()),
             )

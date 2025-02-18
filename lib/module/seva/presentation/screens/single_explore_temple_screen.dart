@@ -148,9 +148,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: 'support@daiv.co.in'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                 SnackBar(
                                     content:
-                                        Text('Email copied to clipboard!')),
+                                        Text(appLocalization.emailCopiedToClipBoard)),
                               );
                               Navigator.pop(context);
                             },

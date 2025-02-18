@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../common_import.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -22,14 +22,14 @@ class ReportAnIssuesListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextStyleThemeExtension textStyleExtension =
         Theme.of(context).extension<TextStyleThemeExtension>()!;
-
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       buildWhen: (pre, cur) {
         return (cur is ReportAnIssueLoadedState);
       },
       builder: (context, state) {
         if (state is ReportAnIssueLoadingState) {
-          return const Center(child: Text("Loading..."));
+          return Center(child: Text(appLocalization.loading));
         } else if (state is ReportAnIssueLoadedState) {
           final issues = state.issues; // Using issues instead of reasons
 
@@ -63,7 +63,7 @@ class ReportAnIssuesListWidget extends StatelessWidget {
         } else if (state is ReportAnIssueErrorState) {
           return Center(child: Text(state.error));
         } else {
-          return const Center(child: Text('No issues available.'));
+          return Center(child: Text(appLocalization.noIssues));
         }
       },
     );

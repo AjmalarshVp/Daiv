@@ -3,6 +3,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FilterWidget extends StatefulWidget {
   const FilterWidget({super.key});
@@ -121,6 +122,7 @@ class _FilterWidgetState extends State<FilterWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -173,7 +175,7 @@ class _FilterWidgetState extends State<FilterWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           20.hGap,
-                          const Text("Select price range"),
+                          Text(appLocalization.selectPriceRange),
                           5.hGap,
                           SliderTheme(
                             data: SliderTheme.of(context).copyWith(
@@ -401,7 +403,7 @@ class _FilterWidgetState extends State<FilterWidget> {
             children: [
               Expanded(
                 child: CommonElevatedButton(
-                  label: "Clear All",
+                  label: appLocalization.clearAll,
                   onPressed: () {
                     setState(() {
                       _priceRange = const RangeValues(0, 10000);
@@ -420,7 +422,7 @@ class _FilterWidgetState extends State<FilterWidget> {
               const SizedBox(width: 16),
               Expanded(
                   child: CommonElevatedButton(
-                label: "Apply",
+                label: appLocalization.apply,
                 onPressed: applyFilters,
                 shadow: true,
               )),

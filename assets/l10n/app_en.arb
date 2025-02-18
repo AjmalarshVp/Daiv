@@ -5,6 +5,7 @@
   "enterValidPinCode": "Please enter valid PinCode",
   "enterValidPincode": "Please enter valid PinCode",
   "nowPlaying": "Now playing",
+  "successful": "Successful",
   "templeTemplates": "🌸 Create Your Temple Anytime, anywhere! 🌸 \nExperience peace and devotion with personalized features. Try it now! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualJourney #CreateYourTemple",
   "bhagyaChakraTemplates": "🌟 Spin the Bhagyachakra! 🌟 \n\nTry your luck daily with the Bhagyachakra! Spin the Chakra to win rewards or uncover insightful messages for your day! 🌸 \n\n🔗 https://daiv-877d4.web.app \n\nStart your step into Divine world now! 🙏 \n#BhagyaChakra #DailySpin",
   "tarotCardTemplates": "🌟 Receive Your Divine Message! 🌟 \n\nPick a card and uncover the divine guidance for your day. Let the messages inspire and enlighten your spiritual journey! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\nStart your day with wisdom! 🌸 \n#DivineMessage #DailyGuidance",
@@ -700,5 +701,14 @@
   "iJustDontLike": "I just don' 't like",
   "unwantedContent": "Unwanted content,",
   "scamFraudOrSpam": "Scam, fraud or spam",
-  "areYouSureYouWantToUnfollow":"Are you sure you want to unfollow"
+  "areYouSureYouWantToUnfollow":"Are you sure you want to unfollow",
+  "noOrdersFound": "No orders found",
+  "raisedIssues": "Raised Issues",
+  "open": "Open",
+  "close": "Close",
+  "loading": "Loading",
+  "noQuestion": "No Question",
+  "noIssues": "No Issues available",
+  "start": "Start",
+  "emailCopiedToClipBoard": "Email copied to clipboard"
 }

@@ -60,10 +60,6 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
               builder: (context, state) {
                 print('curr state $state');
                 if (state is TempleSelectedState) {
-                  // String img = '';
-                  // if (state.gods.isNotEmpty) {
-                  //   img = state.gods.first.dietyUrl;
-                  // }
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18.0, vertical: 8),

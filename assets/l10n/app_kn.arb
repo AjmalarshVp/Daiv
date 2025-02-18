@@ -649,7 +649,17 @@
   "iJustDontLike": "ನನಗಿದು ಇಷ್ಟವಿಲ್ಲ",
   "unwantedContent": "ಬೇಡದಿರುವ ವಿಷಯಗಳೇ ಹೆಚ್ಚು",
   "scamFraudOrSpam": "ಮೋಸ, ವಂಚನೆ ಮತ್ತು ಹುನ್ನಾರ",
-  "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?"
+  "areYouSureYouWantToUnfollow": "ನೀವು ನಿಜವಾಗಿಯೂ ಅನುಸರಣೆ ನಿಲ್ಲಿಸಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?",
+  "successful": "ಯಶಸ್ವಿ",
+  "noOrdersFound": "ಆದೇಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+  "raisedIssues": "ಉದ್ಧರಿಸಿದ ಸಮಸ್ಯೆಗಳು",
+  "open": "ತೆರೆಯಿರಿ",
+  "close": "ಮುಚ್ಚಿ",
+  "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "noQuestion": "ಯಾವುದೇ ಪ್ರಶ್ನೆ ಇಲ್ಲ",
+  "noIssues": "ಯಾವುದೇ ಸಮಸ್ಯೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+  "start": "ಪ್ರಾರಂಭಿಸಿ",
+  "emailCopiedToClipBoard": "ಇಮೇಲ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ"
 }
 
 

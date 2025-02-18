@@ -82,7 +82,7 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
                       ),
                       child: Row(
                         children: [
-                          Text('Add New Address'),
+                          Text(appLocalization.addNewAddress),
                           5.wGap,
                           Icon(Icons.add, color: theme.disabledColor),
                         ],
@@ -190,7 +190,7 @@ class AddressWidget extends StatelessWidget {
                   address,
                 ),
                 Text('$place - $pinCode'),
-                Text('Mob no : $number'),
+                Text(appLocalization.mobileNumber(number)),
               ],
             ),
           ),

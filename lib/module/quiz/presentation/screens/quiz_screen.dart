@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -65,11 +65,11 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Quiz',
+        title: appLocalization.quiz,
         action: [
           CustomSvgIcons(
             icon: SvgIcons.clockIcon,
@@ -261,7 +261,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ],
                 );
               } else if (state is NoQuizForToday) {
-                return const Center(child: Text('No quiz for today!'));
+                return Center(child: Text(appLocalization.noQuizForToday));
               } else if (state is ResultState) {
                 return const Center(
                     child: Text(

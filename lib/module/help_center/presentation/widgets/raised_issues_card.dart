@@ -5,7 +5,7 @@ import '../../../../config/ui_themes/style/custom_card_gradients.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_state.dart';
 
@@ -19,11 +19,11 @@ class RaisedIssueListWidget extends StatelessWidget {
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       builder: (context, state) {
         if (state is ReportAnIssueLoadingState) {
-          return const Center(child: Text("Loading..."));
+          return Center(child: Text(appLocalization.loading));
         } else if (state is ReportAnIssueLoadedState) {
           final raisedIssues = state.issues;
 
@@ -79,7 +79,7 @@ class RaisedIssueListWidget extends StatelessWidget {
                               maxLines: 1,
                               overFlow: TextOverflow.ellipsis,
                               textContent:
-                                  (issue.updatedAt ?? 'Open').toString(),
+                                  (issue.updatedAt ?? appLocalization.open).toString(),
                               tStyle: style.medium11!.copyWith(
                                 color: const Color(0xff8D8E9F),
                               ),
@@ -114,7 +114,7 @@ class RaisedIssueListWidget extends StatelessWidget {
         } else if (state is ReportAnIssueErrorState) {
           return Center(child: Text(state.error));
         } else {
-          return const Center(child: Text('No Raised Issues available.'));
+          return Center(child: Text(appLocalization.noRaisedIssues));
         }
       },
     );
