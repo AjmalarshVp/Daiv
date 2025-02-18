@@ -2,6 +2,8 @@
   "hi": [
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
+    "tryAgainF",
+    "noRewardsThisTime",
     "media",
     "tuneInFocus",
     "noAudio",
@@ -30,6 +32,8 @@
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "navagrahaShanti",
+    "tryAgainF",
+    "noRewardsThisTime",
     "media",
     "tuneInFocus",
     "noAudio",
