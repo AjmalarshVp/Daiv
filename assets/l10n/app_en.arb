@@ -675,5 +675,6 @@
   "chooseyourdeity": "Choose Your Deity",
   "done": "Done",
   "luckySpin": "Lucky Spin",
-  "create": "Create"
+  "create": "Create",
+  "loading": "Loading..."
 }
