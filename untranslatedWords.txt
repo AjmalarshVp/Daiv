@@ -1,7 +1,5 @@
 {
   "hi": [
-    "enterValidMobileNumber",
-    "defaul",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "tryAgainF",
@@ -16,14 +14,6 @@
     "noAudio",
     "areYouSureDelete",
     "delete",
-    "deleteClip",
-    "showAll",
-    "addToQueue",
-    "addedToQueue",
-    "addToPlaylist",
-    "removeFromPlaylist",
-    "removeFromFav",
-    "addToFav",
     "myCoins",
     "priceHighToLow",
     "sortBy",
@@ -43,9 +33,7 @@
   ],
 
   "kn": [
-    "enterValidMobileNumber",
     "enterValidPincode",
-    "defaul",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "navagrahaShanti",
@@ -61,14 +49,6 @@
     "noAudio",
     "areYouSureDelete",
     "delete",
-    "deleteClip",
-    "showAll",
-    "addToQueue",
-    "addedToQueue",
-    "addToPlaylist",
-    "removeFromPlaylist",
-    "removeFromFav",
-    "addToFav",
     "myCoins"
   ]
 }

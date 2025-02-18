@@ -17,6 +17,8 @@ import 'package:go_router/go_router.dart';
 
 import '../widget/spinner_dialog.dart';
 import '../widget/spinning_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class BhagyaChakraSpinner extends StatefulWidget {
   const BhagyaChakraSpinner({super.key});
@@ -131,6 +133,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final size = MediaQuery.of(context).size;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
@@ -161,7 +165,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
         },
         child: Scaffold(
           appBar: CustomAppBar(
-            title: "Bhagya Chakra",
+            title: appLocalization.bhagyaChakra,
             backGroundColor: Colors.white,
             notificationIcon: true,
           ),
@@ -390,7 +394,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           valueListenable: leftTime,
                           builder: (context, time, _) {
                             return CommonElevatedButton(
-                              label: isPlayed ? time : "Lucky Spin",
+                              label: isPlayed ? time : appLocalization.luckySpin,
                               width: size.width - 50,
                             );
                           }),

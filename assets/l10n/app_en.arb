@@ -2,7 +2,6 @@
   "enterValidName": "Please enter valid name",
   "enterValidEmail": "Please enter valid email",
   "enterValidMobileNumber": "Please enter valid Number",
-  "enterValidPinCode": "Please enter valid PinCode",
   "enterValidPincode": "Please enter valid PinCode",
   "nowPlaying": "Now playing",
   "templeTemplates": "🌸 Create Your Temple Anytime, anywhere! 🌸 \nExperience peace and devotion with personalized features. Try it now! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualJourney #CreateYourTemple",
@@ -33,7 +32,7 @@
   "flatNoBuildingName": "Flat no / Building name*",
   "localityStreetArea": "Locality / Street / Area*",
   "useasDefaultAddress": "Use as default address",
-  "defaul": "Default",
+  "byDefault": "Default",
   "contactName": "Contact Name*",
   "saveAddress": "Save Address",
   "addNewAddress": "Add New Address",
@@ -471,7 +470,6 @@
   "addressUpdatedSuccessfully": "Address updated successfully",
   "somethingWentWrong": "Something went wrong!",
   "revati": "Revati",
-  "abhijit": "Abhijit",
   "enterPhoneNumber": "Please enter your phone number",
   "maximum5PeopleCanBeAdded": "Maximum 5 people can be added",
   "addedToFavorites": "Added to Favorites",
@@ -676,5 +674,10 @@
   "iJustDontLike": "I just don' 't like",
   "unwantedContent": "Unwanted content,",
   "scamFraudOrSpam": "Scam, fraud or spam",
-  "areYouSureYouWantToUnfollow": "Are you sure you want to unfollow"
+  "areYouSureYouWantToUnfollow": "Are you sure you want to unfollow",
+  "areYouSureLeaveCommunity": "Are you sure you want to leave this community channel?",
+  "chooseyourdeity": "Choose Your Deity",
+  "done": "Done",
+  "luckySpin": "Lucky Spin",
+  "create": "Create"
 }

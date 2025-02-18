@@ -48,10 +48,13 @@ class _MusicListState extends State<MusicList> {
       isFavList.add(i.favourite);
     }
     super.initState();
+
+
   }
 
   @override
   Widget build(BuildContext context) {
+    print("..First..........$isFavList");
     final appLocalizations = AppLocalizations.of(context)!;
 
     return BlocProvider.value(
@@ -170,6 +173,7 @@ class _MusicListState extends State<MusicList> {
                             widget.musicData[index].favourite = value;
                           });
                         }
+                        print("...22.........$isFavList");
                       },
                       child: SizedBox(
                         height: 60,
