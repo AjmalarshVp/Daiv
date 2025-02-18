@@ -7,6 +7,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BookListWidget extends StatefulWidget {
   final BooksResponse book;
@@ -31,6 +32,8 @@ class BookListWidgetState extends State<BookListWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return GestureDetector(
       onTap: () {
         context.push(
@@ -86,8 +89,8 @@ class BookListWidgetState extends State<BookListWidget> {
                                 );
                           }
                           String bottomSheetText = isLiked
-                              ? "Removed from Favorites"
-                              : "Added to Favorites";
+                              ? appLocalizations.removedFromFavorites
+                              : appLocalizations.addedToFavorites;
 
                           showModalBottomSheet(
                             context: context,

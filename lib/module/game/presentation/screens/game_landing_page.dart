@@ -517,7 +517,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         ),
                       ),
                       Positioned(
-                        bottom: 95,
+                        bottom: 130,
                         child: ValueListenableBuilder(
                             valueListenable: earnedMudras,
                             builder: (context, val, _) {
