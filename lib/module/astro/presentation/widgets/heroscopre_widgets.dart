@@ -471,7 +471,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                               Expanded(
                                 child: Text(
                                   appLocalization.spinBhagyaChakra,
-                                  style: style.bold16,
+                                  style: style.bold14,
                                 ),
                               ),
                             ],
@@ -528,7 +528,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                               Expanded(
                                 child: Text(
                                   appLocalization.getDivineMessage,
-                                  style: style.bold16,
+                                  style: style.bold14,
                                 ),
                               ),
                             ],

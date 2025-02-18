@@ -302,7 +302,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                       CommonElevatedButton(
                         width: 160.w,
                         // isBorderEnable: true,
-                        label: 'Cancel',
+                        label: appLocalizations.cancel,
                         labelTStyle: TextStyle(color: Colors.black),
                         color: Colors.white,
                         bgColor: Colors.white,
@@ -316,7 +316,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                       CommonElevatedButton(
                         width: 160.w,
                         shadow: true,
-                        label: 'Create',
+                        label: appLocalizations.create,
                         onPressed: () {
                           if (_controller.text.isNotEmpty) {
                             _bloc.add(CreatePlaylist(name: _controller.text));
