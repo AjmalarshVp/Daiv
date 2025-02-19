@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -11,6 +12,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fvp/fvp.dart' as fvp;
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'firebase_options.dart';
 
 @pragma('vm:entry-point')
@@ -27,6 +30,9 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   fvp.registerWith();
+  await Hive.initFlutter();
+  Hive.registerAdapter(LocalTempleAdapter());
+  await Hive.openBox<LocalTemple>('localTemple');
   runApp(const MyApp());
 }
 
@@ -40,12 +46,12 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<ChangeLanguageBloc>(
-          create: (context) =>
-          ChangeLanguageBloc()
+          create: (context) => ChangeLanguageBloc()
             ..add(CheckIfAlreadySelectedLocaleExistsEvent()),
         ),
         BlocProvider(
-          create: (context) => ProfileBloc(profileRepository: ProfileRepository()),
+          create: (context) =>
+              ProfileBloc(profileRepository: ProfileRepository()),
         ),
       ],
       child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(

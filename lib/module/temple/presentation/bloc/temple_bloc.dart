@@ -6,8 +6,11 @@ import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:daiv/module/temple/model/arti_search_model.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
+import 'package:daiv/module/temple/model/local_temple.dart';
+import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
@@ -91,14 +94,45 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
 
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
     try {
-      GetConfiguredTempleModel data = await repository.getConfiguredTemple();
-      print('on event');
-      print(data);
-      emit(TempleGodState(
-          gods: data.frameDietyUrlMapList,
-          len: data.frameDietyUrlMapList.length));
+      List<LocalTemple> localData = HiveHelper.getAudioFiles();
+
+      if (localData.isNotEmpty) {
+        print("Using stored data from Hive");
+        emit(TempleGodState(
+          gods: localData
+              .map((e) => FrameDietyUrlMapList(
+                    deityId: e.id,
+                    beejMantraName: '${e.id}-beejMantra',
+                    beejMantraUrl: e.beejMantraPath,
+                    stotraName: '${e.id}-stotra',
+                    stotraUrl: e.stotraPath,
+                    framePosition: 0,
+                    dietyUrl: "",
+                  ))
+              .toList(),
+        ));
+      } else {
+        print("No stored data found. Fetching from API...");
+        GetConfiguredTempleModel data = await repository.getConfiguredTemple();
+
+        for (var item in data.frameDietyUrlMapList) {
+          String beejPath = await downloadAndSaveAudio(
+              item.beejMantraUrl, '${item.deityId}-beejMantra.mp3', item.deityId);
+          String stotraPath = await downloadAndSaveAudio(
+              item.stotraUrl, '${item.deityId}-stotra.mp3', item.deityId,);
+
+          // Save to Hive
+          await HiveHelper.saveAudioFile(LocalTemple(
+            id: item.deityId,
+            beejMantraPath: beejPath,
+            stotraPath: stotraPath,
+          ));
+        }
+
+        emit(TempleGodState(gods: data.frameDietyUrlMapList));
+      }
     } catch (e) {
-      //
+      print("Error: $e");
     }
   }
 
@@ -135,4 +169,50 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     }
     return emit(TempleSelectedState(false));
   }
+
+  Future<String> downloadAndSaveAudio(
+      String audioUrl, String fileName, int deityId) async {
+    LocalTemple? existingFile = HiveHelper.getAudioByDeityId(deityId);
+
+    // Avoid downloading if the file already exists in Hive
+    if (existingFile != null &&
+        ((fileName.contains("beejMantra") && existingFile.beejMantraPath.isNotEmpty) ||
+            (fileName.contains("stotra") && existingFile.stotraPath.isNotEmpty))) {
+      print("$fileName already exists in Hive. Skipping download.");
+      return fileName.contains("beejMantra")
+          ? existingFile.beejMantraPath
+          : existingFile.stotraPath;
+    }
+
+    // Define a proper storage path (within Hive, but also store locally)
+    Directory appDocDir = await getApplicationDocumentsDirectory();
+    String path = "${appDocDir.path}/$fileName";
+
+    try {
+      var response = await Dio().download(audioUrl, path);
+      if (response.statusCode == 200) {
+        print("$fileName downloaded successfully!");
+
+        // Store in Hive
+        LocalTemple newFile = LocalTemple(
+          id: deityId,
+          beejMantraPath: fileName.contains("beejMantra")
+              ? path
+              : (existingFile?.beejMantraPath ?? ""),
+          stotraPath: fileName.contains("stotra")
+              ? path
+              : (existingFile?.stotraPath ?? ""),
+        );
+        await HiveHelper.saveAudioFile(newFile);
+
+        return path;
+      } else {
+        throw Exception("Failed to download $fileName");
+      }
+    } catch (e) {
+      print("Error downloading $fileName: $e");
+      return "";
+    }
+  }
+
 }
