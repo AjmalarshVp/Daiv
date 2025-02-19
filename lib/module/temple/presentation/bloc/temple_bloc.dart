@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:daiv/module/temple/domain/temple_repo.dart';
@@ -8,6 +10,7 @@ import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:path_provider/path_provider.dart';
 
 part 'temple_event.dart';
 part 'temple_state.dart';
@@ -20,6 +23,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     on<GetTempleGodEvent>(_getTempleGod);
     on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
     on<SearchArtiEvent>(_searchArtiEvent);
+    on<CheckIfMandirSelected>(_checkIfMandirSelected);
   }
 
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
@@ -88,6 +92,8 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
     try {
       GetConfiguredTempleModel data = await repository.getConfiguredTemple();
+      print('on event');
+      print(data);
       emit(TempleGodState(
           gods: data.frameDietyUrlMapList,
           len: data.frameDietyUrlMapList.length));
@@ -113,5 +119,20 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     } catch (e) {
       emit(AllArtiStata(songs: []));
     }
+  }
+
+  void _checkIfMandirSelected(
+    CheckIfMandirSelected event,
+    Emitter<TempleState> emit,
+  ) async {
+    final dir = await getApplicationDocumentsDirectory();
+    final files = dir.listSync();
+    for (var file in files) {
+      if (file is File && (file.path.endsWith('.jpg'))) {
+        print('ond');
+        return emit(TempleSelectedState(true));
+      }
+    }
+    return emit(TempleSelectedState(false));
   }
 }

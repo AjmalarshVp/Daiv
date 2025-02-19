@@ -19,7 +19,7 @@ class MusicRepositoryImpl extends MusicRepository {
   Future<List<MusicCategory>> getMusicCategory() async {
     NetworkResponseModel response = await networkService.get(
         endpoint: ApiEndPoints.musicCategory,
-        queryParameters: {"page": 0, "size": 10});
+        queryParameters: {"page": 0, "size": 1000});
 
     if (response.error) {
       return [];
@@ -53,7 +53,10 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<List<PlayListData>> getPlayList() async {
     NetworkResponseModel response =
-        await networkService.get(endpoint: ApiEndPoints.getAllPlayList);
+        await networkService.get(endpoint: ApiEndPoints.getAllPlayList,queryParameters: {
+          "page":0,
+          "size":1000
+        });
 
     if (response.error) {
       return [];
@@ -88,7 +91,7 @@ class MusicRepositoryImpl extends MusicRepository {
   Future<List<SongResponseList>> getDailyMix() async {
     NetworkResponseModel response =
         await networkService.get(endpoint: ApiEndPoints.dailyMixMusic);
-    // queryParameters: {"page": 0, "size": 10});
+
 
     if (response.error) {
       return [];
@@ -105,7 +108,10 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<album.AlbumModel> getAllAlbumSongs() async {
     NetworkResponseModel response =
-        await networkService.get(endpoint: ApiEndPoints.getAllAlbum);
+        await networkService.get(endpoint: ApiEndPoints.getAllAlbum,queryParameters: {
+          "page":0,
+          "size":1000
+        });
 
     return album.AlbumModel.fromJson(response.body);
   }
@@ -113,7 +119,10 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<artist.ArtistModel> getArtist() async {
     NetworkResponseModel response =
-        await networkService.get(endpoint: ApiEndPoints.getAllArtist);
+        await networkService.get(endpoint: ApiEndPoints.getAllArtist,queryParameters: {
+          "page":0,
+          "size":1000
+        });
     return artist.ArtistModel.fromJson(response.body);
   }
 

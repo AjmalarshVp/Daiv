@@ -2,7 +2,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -66,11 +66,12 @@ class _MyOrdersState extends State<MyOrders> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       key: widget.key,
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: "My Order",
+        title: appLocalization.myOrder,
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -125,7 +126,7 @@ class _MyOrdersState extends State<MyOrders> {
                               });
                             },
                             child: TextWidget(
-                              textContent: "All",
+                              textContent: appLocalization.all,
                               tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'All'
                                     ? Color(0xffAE6F29)
@@ -167,7 +168,7 @@ class _MyOrdersState extends State<MyOrders> {
                               });
                             },
                             child: TextWidget(
-                              textContent: "Successful",
+                              textContent: appLocalization.successful,
                               tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'Successful'
                                     ? Color(0xffAE6F29)
@@ -209,7 +210,7 @@ class _MyOrdersState extends State<MyOrders> {
                               });
                             },
                             child: TextWidget(
-                              textContent: "Pending",
+                              textContent: appLocalization.pending,
                               tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'Pending'
                                     ? Color(0xffAE6F29)
@@ -225,8 +226,8 @@ class _MyOrdersState extends State<MyOrders> {
                 10.hGap,
                 SizedBox(
                   height: 600.h,
-                  child: const Center(
-                    child: Text('No Orders found'),
+                  child: Center(
+                    child: Text(appLocalization.noOrdersFound),
                   ),
                 ),
                 // const Expanded(

@@ -38,3 +38,12 @@ class AllArtiStata extends TempleState {
   @override
   List<Object> get props => [songs];
 }
+
+final class TempleSelectedState extends TempleState {
+  final bool isTempleSelected;
+
+  TempleSelectedState(this.isTempleSelected);
+
+  @override
+  List<Object> get props => [isTempleSelected];
+}

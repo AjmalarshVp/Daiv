@@ -10,6 +10,9 @@ import '../../../../../../../config/ui_themes/style/text_style_theme_extension.d
 import '../../../../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../domain/gallery_repo_impl.dart';
 import '../bloc/music_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
 
 class FavouritesHamburger {
   Future<bool?> show(
@@ -18,6 +21,8 @@ class FavouritesHamburger {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final musicBloc = MusicBloc(repository: MusicRepositoryImpl());
 
+
+
     return showModalBottomSheet<bool>(
         context: playerCtx,
         isScrollControlled: true,
@@ -25,6 +30,9 @@ class FavouritesHamburger {
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
         builder: (context) {
+          final appLocalization = AppLocalizations.of(context)!;
+
+
           return BlocProvider(
               create: (context) => musicBloc,
               child: BlocListener<MusicBloc, MusicState>(
@@ -34,19 +42,19 @@ class FavouritesHamburger {
                     if (state.data) {
                       CustomSnackBar(
                               context: playerCtx,
-                              message: 'Added to favourites')
+                              message:           appLocalization.addedToFavorites
+                        )
                           .showSuccess();
                     } else {
                       CustomSnackBar(
                               context: playerCtx,
-                              message: 'Removed from favourites')
+                              message:    appLocalization.removedFromFavorites)
                           .showSuccess();
                     }
                   } else if (state is SongLikeErrorState) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          content: Text(
-                              "Failed to update favourite status: ${state.errorMessage}")),
+                          content: Text("${appLocalization.failedToUpdateProfile} : ${state.errorMessage}")),
                     );
                   }
                 },
@@ -86,8 +94,8 @@ class FavouritesHamburger {
                             ),
                             label: Text(
                               fav
-                                  ? 'Remove from favourites'
-                                  : 'Add to favourites',
+                                  ? appLocalization.removedFromFavorites
+                                  : appLocalization.addedToFavorites,
                               style:
                                   style.bold18!.copyWith(color: Colors.black),
                             ),
@@ -104,8 +112,7 @@ class FavouritesHamburger {
                               height: 25,
                               width: 25,
                             ),
-                            label: Text(
-                              'Add to playlist',
+                            label: Text(appLocalization.addToPlaylist,
                               style:
                                   style.bold18!.copyWith(color: Colors.black),
                             ),
@@ -120,8 +127,7 @@ class FavouritesHamburger {
                               height: 25,
                               width: 25,
                             ),
-                            label: Text(
-                              'Share',
+                            label: Text(appLocalization.share,
                               style:
                                   style.bold18!.copyWith(color: Colors.black),
                             ),

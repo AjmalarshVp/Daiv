@@ -11,6 +11,8 @@ import 'package:go_router/go_router.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'custom_text_field.dart';
 import 'custom_dropdown_field.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class NewDetailsWidget extends StatefulWidget {
   const NewDetailsWidget({super.key, required this.args});
@@ -44,6 +46,9 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
   }
 
   Widget buildDetailsContainer() {
+    final appLocalization = AppLocalizations.of(context)!;
+
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 16.0,
@@ -66,18 +71,18 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomTextField(
-            label: 'Name',
+            label:     appLocalization.name,
             isRequired: true,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Name is required';
+                return   appLocalization.name;
               }
               return null;
             },
             controller: nameControllers[currAddressIdx],
           ),
           CustomTextField(
-            label: 'Gotra',
+            label:  'Gotra',
             controller: gotraControllers[currAddressIdx],
           ),
           CustomDropdownField(
@@ -143,10 +148,14 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
 
   void addNewContainer() {
     if (detailsContainers.length < maxContainers) {
+
+      final appLocalization = AppLocalizations.of(context)!;
+
+
       if (_numberController.text.isEmpty) {
         CustomSnackBar(
           context: context,
-          message: 'Enter your phone number',
+          message:  appLocalization.enterPhoneNumber,
         ).showError();
         return;
       }
@@ -179,6 +188,9 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,8 +200,8 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Maximum 5 people can be added',
+
+                 Text(   appLocalization.maximum5PeopleCanBeAdded,
                   style: TextStyle(
                     fontSize: 13,
                     color: Colors.grey,
@@ -197,8 +209,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 ),
                 GestureDetector(
                   onTap: addNewContainer,
-                  child: const Text(
-                    '+add more',
+                  child:  Text( appLocalization.addNewAddress,
                     style: TextStyle(
                       color: Color(0xFFA06329),
                       decoration: TextDecoration.underline,
@@ -212,7 +223,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             ),
           const SizedBox(height: 16),
           CustomTextField(
-            label: 'Please enter your address for the prasad',
+            label:  appLocalization.pleaseEnterYourAddressForPrasad,
             controller: _addressController,
             isRequired: true,
             validator: (value) {
@@ -314,8 +325,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Video of the seva will be sent to this whatsapp number',
+           Text( appLocalization.videoOfTheSevaWillBeSentToThisWhatsappNumber,
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.bold,
@@ -326,7 +336,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
           Padding(
             padding: const EdgeInsets.all(0),
             child: CommonElevatedButton(
-              label: 'Submit',
+              label: appLocalization.submit,
               color: Colors.white,
               width: MediaQuery.of(context).size.width,
               height: 50,
@@ -334,21 +344,23 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                 if (nameControllers[currAddressIdx].text.isEmpty) {
                   CustomSnackBar(
                     context: context,
-                    message: 'Enter your name',
+                    message: appLocalization.enterName,
                   ).showError();
                   return;
                 }
                 if (_addressController.text.isEmpty) {
                   CustomSnackBar(
                     context: context,
-                    message: 'Enter your address',
+                    message: appLocalization.addAddress,
+
                   ).showError();
                   return;
                 }
                 if (_numberController.text.isEmpty) {
                   CustomSnackBar(
                     context: context,
-                    message: 'Enter your number',
+                    message: appLocalization.phoneNumber,
+
                   ).showError();
                   return;
                 }

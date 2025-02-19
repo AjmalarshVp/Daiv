@@ -11,6 +11,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../bloc/help_center_bloc.dart';
@@ -29,12 +30,14 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBar(
-        title: 'Help Centre',
+        title: appLocalizations.helpCentre,
         titleStyle: style.bold18,
       ),
       body: Container(
@@ -74,8 +77,6 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                         ),
                         child: TextField(
                           onChanged: (text) {
-                            print(
-                                "Search text changed: $text"); // Debugging print
                             context
                                 .read<HelpCenterBloc>()
                                 .add(SearchFaq(query: text));
@@ -87,7 +88,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                           textAlignVertical: TextAlignVertical.top,
                           decoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: 'Search',
+                            hintText: appLocalizations.search,
                             hintStyle: style.regular12!.copyWith(
                               color: const Color(0xff67687C),
                             ),
@@ -101,8 +102,8 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       24.hGap,
                       GestureDetector(
                         onTap: () => context.push(Routes.reportIssueScreen),
-                        child: const HelpCenterCard(
-                          cardName: 'Raise an issue',
+                        child: HelpCenterCard(
+                          cardName: appLocalizations.raiseAnIssue,
                         ),
                       ),
                       /*24.hGap,
@@ -115,7 +116,7 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                       ),*/
                       24.hGap,
                       TextWidget(
-                        textContent: 'FAQs',
+                        textContent: appLocalizations.faqs,
                         tStyle: style.bold16!.copyWith(
                           color: const Color(0xff363B4B),
                         ),

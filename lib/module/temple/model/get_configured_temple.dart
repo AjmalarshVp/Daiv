@@ -27,6 +27,7 @@ class FrameDietyUrlMapList {
   String beejMantraUrl;
   String stotraName;
   String stotraUrl;
+  int deityId;
 
   FrameDietyUrlMapList({
     required this.framePosition,
@@ -35,6 +36,7 @@ class FrameDietyUrlMapList {
     required this.beejMantraUrl,
     required this.stotraName,
     required this.stotraUrl,
+    required this.deityId,
   });
 
   factory FrameDietyUrlMapList.fromJson(Map<String, dynamic> json) => FrameDietyUrlMapList(
@@ -44,6 +46,7 @@ class FrameDietyUrlMapList {
     beejMantraUrl: json["beejMantraUrl"],
     stotraName: json["stotraName"],
     stotraUrl: json["stotraUrl"],
+    deityId: json["deityId"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -53,5 +56,6 @@ class FrameDietyUrlMapList {
     "beejMantraUrl": beejMantraUrl,
     "stotraName": stotraName,
     "stotraUrl": stotraUrl,
+    "deityId": deityId,
   };
 }

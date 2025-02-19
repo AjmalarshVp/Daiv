@@ -18,6 +18,7 @@ import 'custom_svg_icons.dart';
 import 'custom_text_widget.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+
   final String title;
   final bool leading;
   final List<Widget>? action; // Corrected here

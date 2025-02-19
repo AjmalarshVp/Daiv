@@ -249,7 +249,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                             10.hGap,
                                             Text(
                                               // 'Minimum amount - ₹${donation?.price}',
-                                              appLocalization.minimumAmountDonation(donation?.price?.toString() ?? '', ''),
+                                              appLocalization.minimumAmountDonation(donation?.price?.toString() ?? '', ),
                                               style: style.bold14,
                                             ),
                                           ],
@@ -314,7 +314,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
                                           CustomSnackBar(
                                             context: context,
                                             message:
-                                          appLocalization.minimumAmountDonation(minAmount.toString(), ''),
+                                          appLocalization.minimumAmountDonation(minAmount.toString(), ),
 
                                       ).showError();
                                         }

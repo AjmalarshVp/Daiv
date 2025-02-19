@@ -294,40 +294,40 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                 fit: BoxFit.fill,
               ),
             ),
-            padding: EdgeInsets.symmetric(horizontal: 45.w),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    const Spacer(),
-                    CustomSvgIcons(
-                        icon: SvgIcons.closeCircleIcon,
-                        color: Colors.white,
-                        onTap: () {
-                          bloc.add(CloseButtonClick());
-                          context.pop();
-                        }),
-                    10.wGap,
-                  ],
-                ),
-                120.hGap,
-                Center(
-                  child: SizedBox(
-                    width: 263,
-                    height: 238,
-                    child: TextWidget(
-                      textContent: tarotContent,
-                      // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                      // 'Om Shreem Maha Lakshmiyai Namaha."',
-
-                      tStyle: style.bold22!.copyWith(
-                        color: Colors.black,
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      const Spacer(),
+                      CustomSvgIcons(
+                          icon: SvgIcons.closeCircleIcon,
+                          color: Colors.white,
+                          onTap: () {
+                            bloc.add(CloseButtonClick());
+                            context.pop();
+                          }),
+                      10.wGap,
+                    ],
+                  ),
+                  80.hGap,
+                  Center(
+                    child: SizedBox(
+                      width: 263,
+                      child: TextWidget(
+                        textContent: tarotContent,
+                        // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                        // 'Om Shreem Maha Lakshmiyai Namaha."',
+                        tStyle: style.bold22!.copyWith(
+                          color: Colors.black,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );

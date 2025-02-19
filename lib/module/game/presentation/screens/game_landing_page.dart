@@ -155,6 +155,9 @@ class _GameLandingPageState extends State<GameLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: appLocalization.funZone,
+        // titleStyle: style.medium11?.copyWith(
+        //   // color: Colors.white,
+        // ),
         action: [
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -514,7 +517,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                         ),
                       ),
                       Positioned(
-                        bottom: 95,
+                        bottom: 130,
                         child: ValueListenableBuilder(
                             valueListenable: earnedMudras,
                             builder: (context, val, _) {

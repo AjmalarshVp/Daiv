@@ -23,3 +23,5 @@ class SearchArtiEvent extends TempleEvent {
   final String query;
   SearchArtiEvent({required this.query});
 }
+
+final class CheckIfMandirSelected extends TempleEvent{}

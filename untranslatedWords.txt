@@ -1,34 +1,40 @@
 {
   "hi": [
-    "loremIpsumDolor"
-  ],
-
-  "kn": [
-    "navagrahaShanti",
-    "signup",
-    "login",
-    "enterYourPhoneNumber",
-    "generateOTP",
-    "byContinuingYouAgreeToOur",
-    "update",
-    "historyOfTemple",
+    "failedToUpdateFavouriteStatus",
+    "thelanguagenotavailable",
+    "tryAgainF",
+    "noRewardsThisTime",
     "media",
     "tuneInFocus",
     "noAudio",
     "areYouSureDelete",
     "delete",
-    "deleteClip",
-    "showAll",
-    "popularArtist",
-    "addToQueue",
-    "addedToQueue",
-    "addToPlaylist",
-    "removeFromPlaylist",
-    "removeFromFav",
-    "addToFav",
     "myCoins",
-    "daivMandir",
-    "shloka",
-    "beejMantra"
+    "priceHighToLow",
+    "sortBy",
+    "proceedToCart",
+    "similarProducts",
+    "writeAReview",
+    "rateTheProduct",
+    "writeYourReview",
+    "shopNow",
+    "noDescriptionAvailable",
+    "addQuantity",
+    "comeAgainToTryLuckAfter"
+  ],
+
+  "kn": [
+    "enterValidPincode",
+    "failedToUpdateFavouriteStatus",
+    "thelanguagenotavailable",
+    "navagrahaShanti",
+    "tryAgainF",
+    "noRewardsThisTime",
+    "media",
+    "tuneInFocus",
+    "noAudio",
+    "areYouSureDelete",
+    "delete",
+    "myCoins"
   ]
 }

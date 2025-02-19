@@ -165,7 +165,9 @@ class _QuizLpState extends State<QuizLp> {
                           height: 50,
                           label: appLocalization.playNow,
                           onPressed: () {
-                            context.push(Routes.quizScreen);
+                            context.push(Routes.quizScreen).then(
+                                  (v) => _quizBloc.add(GetQuestionsEvent()),
+                                );
                           },
                         ),
                       );

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:daiv/common_import.dart';
@@ -6,6 +7,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
+import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -20,13 +22,13 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/constants/tune_assets.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class TempleScreen extends StatefulWidget {
-  const TempleScreen({super.key, required this.img});
-  final String img;
+  const TempleScreen({super.key});
 
   @override
   State<TempleScreen> createState() => _TempleScreenState();
@@ -74,10 +76,15 @@ class _TempleScreenState extends State<TempleScreen>
     super.dispose();
   }
 
+  Future<File?> getLocalImageFile(String name) async {
+    final path = await getLocalImagePath(name);
+    final file = File(path);
+    return file.existsSync() ? file : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
     final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
@@ -215,12 +222,53 @@ class _TempleScreenState extends State<TempleScreen>
                                   controller: _scrollController,
                                   itemCount: state.gods.length,
                                   itemBuilder: (context, index) {
+                                    final item = state.gods[index];
                                     return SizedBox(
                                       width: 345.w,
-                                      child: Image.network(
-                                        alignment: Alignment.center,
-                                        state.gods[index].dietyUrl,
-                                        fit: BoxFit.contain,
+                                      child: FutureBuilder<File?>(
+                                        future: getLocalImageFile(
+                                            item.deityId.toString()),
+                                        builder: (context, snapshot) {
+                                          if (snapshot.connectionState ==
+                                              ConnectionState.waiting) {
+                                            return const Center(
+                                                child:
+                                                    CircularProgressIndicator());
+                                          }
+
+                                          if (snapshot.hasData &&
+                                              snapshot.data != null) {
+                                            // Load image from local storage
+                                            return Image.file(snapshot.data!,
+                                                fit: BoxFit.contain);
+                                          } else {
+                                            return FutureBuilder<File>(
+                                              future: downloadAndSaveImage(
+                                                  item.dietyUrl,
+                                                  item.deityId.toString()),
+                                              builder:
+                                                  (context, downloadSnapshot) {
+                                                if (downloadSnapshot
+                                                        .connectionState ==
+                                                    ConnectionState.waiting) {
+                                                  return const Center(
+                                                      child:
+                                                          CircularProgressIndicator());
+                                                }
+
+                                                if (downloadSnapshot.hasError) {
+                                                  return const Icon(
+                                                      Icons.error);
+                                                }
+
+                                                return Image.file(
+                                                  downloadSnapshot.data!,
+                                                  fit: BoxFit.contain,
+                                                );
+                                              },
+                                            );
+                                          }
+                                        },
                                       ),
                                     );
                                   },
@@ -228,28 +276,7 @@ class _TempleScreenState extends State<TempleScreen>
                               ),
                             );
                           } else {
-                            return Positioned(
-                              top: 0,
-                              child: SizedBox(
-                                height: 420.h,
-                                width: 345.w,
-                                child: ListView.builder(
-                                  physics: const PageScrollPhysics(),
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: 1,
-                                  itemBuilder: (context, index) {
-                                    return SizedBox(
-                                      width: 345.w,
-                                      child: Image.network(
-                                        alignment: Alignment.center,
-                                        widget.img,
-                                        fit: BoxFit.contain,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            );
+                            return const SizedBox.shrink();
                           }
                         },
                       ),
@@ -704,7 +731,7 @@ class _TempleScreenState extends State<TempleScreen>
                       border: InputBorder.none,
                       focusedErrorBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(top: 8),
+                      contentPadding: const EdgeInsets.only(top: 8),
                       enabledBorder: InputBorder.none,
                       errorBorder: InputBorder.none,
                       hintText: 'Search',

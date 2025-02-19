@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/routes_name.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -54,8 +55,18 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      // Text('My Coins : $coinsCount', style: style.bold14),
-                      Text(appLocalization.myMudras(coinsCount), style: style.bold14),
+                      // Text(appLocalization.myMudras(coinsCount), style: style.bold14),
+
+                      Flexible(
+                        child: TextWidget(
+                          textContent: appLocalization.myMudras(coinsCount),
+                          tStyle: style.bold12!.copyWith(
+                            color: Colors.black,
+                          ),
+
+                        ),
+                      ),
+
                     ],
                   ),
                 ),
@@ -78,9 +89,7 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      Text( appLocalization.generalUsers, style: style.bold14),
-                      
-
+                      Flexible(child: Text(appLocalization.generalUsers, style: style.bold14)),
                     ],
                   ),
                 ),
@@ -93,7 +102,11 @@ class FollowersContainer extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.followReport, extra: appLocalization.myFollowers).then(
+                  context
+                      .push(Routes.followReport,
+                          // extra: appLocalization.myFollowers)
+                          extra:"Followers")
+                      .then(
                         (onValue) => onBackUpdate.call(),
                       );
                 },
@@ -124,7 +137,10 @@ class FollowersContainer extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.push(Routes.followReport, extra:appLocalization.myFollowing ).then(
+                  context
+                      .push(Routes.followReport,
+                          extra: appLocalization.myFollowing)
+                      .then(
                         (onValue) => onBackUpdate.call(),
                       );
                 },

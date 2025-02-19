@@ -16,6 +16,7 @@ import '../bloc/delete_account_bloc.dart';
 import '../bloc/delete_account_event.dart';
 import '../bloc/delete_account_state.dart';
 import '../widgets/delete_reason_list_widgets.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DeleteAccountScreen extends StatefulWidget {
   const DeleteAccountScreen({super.key});
@@ -52,6 +53,11 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   }
 
   _showDialog(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
+
     showModalBottomSheet(
       context: context,
       builder: (ctx) => CustomBottomSheetContent(
@@ -60,16 +66,16 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         widget: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.check_circle_outline, color: Colors.green),
-                Text('Deleting'),
+                const Icon(Icons.check_circle_outline, color: Colors.green),
+                Text(    appLocalization.deleting ),
               ],
             ),
             15.hGap,
-            const Text(
-              'Your account will be deleted after\n 1 week & you will be logged out permanently\n from your account',
+             Text( appLocalization.accountDeletionNotice
+              ,
               textAlign: TextAlign.center,
             ),
           ],
@@ -84,6 +90,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
+
+
 
     return BlocProvider(
       create: (context) => DeleteBloc(DeleteAccountRepository())
@@ -115,7 +125,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
             return CustomScaffold(
               resizeToAvoidBottomInset: true,
-              appBar: CustomAppBar(title: 'Delete Account'),
+              appBar: CustomAppBar(title: appLocalization.deleteAccount),
               body: Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
@@ -131,7 +141,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                         children: [
                           10.hGap,
                           TextWidget(
-                            textContent: 'Please select a reason',
+                            textContent: appLocalization.pleaseSelectReason,
                             tStyle: style.bold16!
                                 .copyWith(color: const Color(0xff363B4B)),
                           ),
@@ -190,7 +200,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                                           color: Color(0xffEC9F4F)),
                                     ),
                                     disabledBorder: InputBorder.none,
-                                    hintText: 'Type reason here...',
+                                    hintText: appLocalization.reason,
                                   ),
                                 ),
                               ),
@@ -226,7 +236,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
           return CustomScaffold(
             resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(title: 'Delete Account'),
+            appBar: CustomAppBar(title: appLocalization.deleteAccount,),
             body: const Center(
               child: CircularProgressIndicator(),
             ),

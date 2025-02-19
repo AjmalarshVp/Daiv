@@ -19,6 +19,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,10 +240,23 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text(
-                                  '(${appLocalization.sunRise})',
-                                  style: style.bold14,
+
+
+
+                                TextWidget(
+                                  textContent:"(${appLocalization.sunRise})",
+                                  tStyle: theme
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold10!
+                                      .copyWith(
+                                    color: Colors.black,
+                                  ),
+                                  maxLines: 2,
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
                                 ),
+
+
                               ],
                             )
                           ],
@@ -291,9 +306,17 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text(
-                                  '(${appLocalization.sunSet})',
-                                  style: style.bold14,
+                                TextWidget(
+                                  textContent:"(${appLocalization.sunSet})",
+                                  tStyle: theme
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold10!
+                                      .copyWith(
+                                    color: Colors.black,
+                                  ),
+                                  maxLines: 2,
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
                                 ),
                               ],
                             )
@@ -374,10 +397,19 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text(
-                                  '(${appLocalization.moonRise})',
-                                  style: style.bold14,
+                                TextWidget(
+                                  textContent:"(${appLocalization.moonRise})",
+                                  tStyle: theme
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold10!
+                                      .copyWith(
+                                    color: Colors.black,
+                                  ),
+                                  maxLines: 2,
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
                                 ),
+
                               ],
                             )
                           ],
@@ -427,10 +459,25 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   style: style.bold14,
                                   defaultMessage: "",
                                 ),
-                                Text(
-                                  '(${appLocalization.moonSet})',
-                                  style: style.bold14,
+
+                                TextWidget(
+                                  textContent:"(${appLocalization.moonSet})",
+                                  tStyle: theme
+                                      .extension<TextStyleThemeExtension>()!
+                                      .bold10!
+                                      .copyWith(
+                                    color: Colors.black,
+                                  ),
+                                  maxLines: 2,
+                                  tAlign: TextAlign.left,
+                                  overFlow: TextOverflow.ellipsis,
                                 ),
+
+
+                                // Text(
+                                //   '(${appLocalization.moonSet})',
+                                //   style: style.bold14,
+                                // ),
                               ],
                             )
                           ],
@@ -468,10 +515,10 @@ class _PanchangWidgetState extends State<PanchangWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  appLocalization.auspiciousTiming,
-                  style: style.bold16,
-                ),
+                // Text(
+                //   appLocalization.auspiciousTiming,
+                //   style: style.bold16,
+                // ),
                 10.hGap,
                 Row(
                   children: [
@@ -579,10 +626,10 @@ class _PanchangWidgetState extends State<PanchangWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  appLocalization.inauspiciousTiming,
-                  style: style.bold16,
-                ),
+                // Text(
+                //   appLocalization.inauspiciousTiming,
+                //   style: style.bold16,
+                // ),
                 10.hGap,
                 Row(
                   children: [

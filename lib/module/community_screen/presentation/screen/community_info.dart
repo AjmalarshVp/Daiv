@@ -5,10 +5,11 @@ import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.da
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
   const CommunityInfoScreen({super.key, required this.community});
@@ -54,6 +55,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (BuildContext context) {
+        final appLocalization = AppLocalizations.of(context)!;
+
         return FractionallySizedBox(
           heightFactor: 0.35, // 30% of the screen height
           child: Container(
@@ -76,64 +79,35 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  "Are you sure you want to leave this community channel?",
+                Text(
+                  appLocalization.areYouSureLeaveCommunity,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 24),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.7), // Shadow color
-                          spreadRadius: 3, // Spread of the shadow
-                          blurRadius: 12, // How blurry the shadow is
-                          offset: const Offset(
-                              5, 0), // Position of the shadow (right side only)
-                        ),
-                      ],
-                    ),
-                    child: CommonElevatedButton(
-                      label: "Leave",
-                      bgColor: Colors.transparent,
-                      // No need for a background color here
-                      onPressed: onLeave,
-                    ),
+                  child: CommonElevatedButton(
+                    label: appLocalization.leave,
+                    shadow: true,
+                    onPressed: onLeave,
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                20.hGap,
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.7), // Shadow color
-                          spreadRadius: 8, // Spread of the shadow
-                          blurRadius: 15, // How blurry the shadow is
-                          offset: const Offset(
-                              0, 6), // Position of the shadow (x, y)
-                        ),
-                      ],
-                    ),
-                    child: CommonElevatedButton(
-                      label: "Cancel",
-                      bgColor: Colors.white,
-                      textColor: Colors.black,
-                      // textColor: Colors.black,
-                      onPressed: () {
-                        Navigator.pop(context); // Close the bottom sheet
-                      },
-                    ),
+                  child: CommonElevatedButton(
+                    label: appLocalization.cancel,
+                    bgColor: Colors.white,
+                    textColor: Colors.black,
+                    shadow: true,
+                    onPressed: () {
+                      Navigator.pop(context); // Close the bottom sheet
+                    },
                   ),
                 )
               ],

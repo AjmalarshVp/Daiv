@@ -125,14 +125,16 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider<SevaBloc>(
       create: (context) => _sevaBloc,
-
       child: BlocListener<SevaBloc, SevaState>(listener: (context, state) {
         if (state is ExploreTempleDataFetchedState) {
+          exploreTemples = null;
           exploreTemples = state.templeExplores;
         }
         if (state is AllDeitiesFetchedState) {
+          allDeityResponse = null;
           allDeityResponse = state.allDeities;
         }
+        findLanguage();
       }, child: BlocBuilder<SevaBloc, SevaState>(
         builder: (context, state) {
           return CustomScaffold(
@@ -144,6 +146,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                   context.push(Routes.profileLandingPage).then((v) {
                     if (context.mounted) {
                       context.read<ProfileBloc>().add(FetchUserProfileEvent());
+                      _sevaBloc.add(GetAllExploreTempleEvent());
+                      _sevaBloc.add(GetAllDeitiesEvent());
                     }
                   });
                 },
@@ -396,7 +400,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           )
                         else
                           const Center(child: CircularProgressIndicator()),
-
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -416,7 +419,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                         builder: (context) =>
                                             AllDExploreTempleScreen(
                                                 templeData: templeData,
-                                                language: language??"en_US"),
+                                                language: language ?? "en_US"),
                                       ));
                                 },
                               ),
@@ -424,7 +427,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                             SizedBox(
                               height: size.height * 0.41,
                               child: DTempleExploreWidget(
-                                  templeData: templeData, language: language??"en_Us"),
+                                  templeData: templeData,
+                                  language: language ?? "en_Us"),
                             )
                           ],
                         )

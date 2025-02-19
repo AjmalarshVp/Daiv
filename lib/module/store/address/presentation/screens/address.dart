@@ -1,9 +1,9 @@
 import 'package:daiv/module/store_module/presentation/widget/phone_number_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../config/ui_themes/style/text_style_theme_extension.dart';
@@ -412,6 +412,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: _addressBloc,
       child: BlocListener<AddressBloc, AddressState>(
@@ -420,19 +422,19 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           if (state is AddressAddedState) {
             CustomSnackBar(
               context: context,
-              message: "Address added successfully",
+              message: appLocalization.addressAddedSuccessfully,
             ).showSuccess();
             context.pop(context);
             context.pop(context);
           } else if (state is AddressUpdatedState) {
             CustomSnackBar(
               context: context,
-              message: "Address updated successfully",
+              message: appLocalization.addressUpdatedSuccessfully,
             ).showSuccess();
           } else if (state is ErrorState) {
             CustomSnackBar(
               context: context,
-              message: "Something went wrong.",
+              message: appLocalization.somethingWentWrong,
             ).showError();
           }
           if (state is LocationLoadingIndicator) {
@@ -447,15 +449,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           }
         },
         child: CustomScaffold(
-          appBar: CustomAppBar(title: 'Add Address'),
+          appBar: CustomAppBar(title: appLocalization.addAddress),
           body: SafeArea(
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: BlocBuilder<AddressBloc, AddressState>(
                   builder: (context, state) {
-                    print("....................");
-                    print(".............$state.......");
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -485,7 +485,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                       ),
                                 5.wGap,
                                 Text(
-                                  'Use my current location',
+                                  appLocalization.useMyCurrentlocation,
                                   style: style.bold14,
                                 ),
                               ],
@@ -494,7 +494,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         ),
                         15.hGap,
                         AddAddressWidget(
-                          text: 'Pin Code*',
+                          text: appLocalization.pincode,
                           controller: pinCode,
                           keyboardType: TextInputType.number,
                         ),
@@ -503,14 +503,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           children: [
                             Expanded(
                               child: AddAddressWidget(
-                                text: 'City*',
+                                text: appLocalization.city,
                                 controller: city,
                               ),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
                               child: AddAddressWidget(
-                                text: 'State*',
+                                text: appLocalization.state,
                                 controller: stateValue,
                               ),
                             ),
@@ -518,12 +518,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         ),
                         const SizedBox(height: 16),
                         AddAddressWidget(
-                          text: 'Flat no/Builder name*',
+                          text: appLocalization.flatNoBuildingName,
                           controller: flatNumber,
                         ),
                         const SizedBox(height: 16),
                         AddAddressWidget(
-                          text: 'Locality / Street / Area*',
+                          text: appLocalization.localityStreetArea,
                           controller: locality,
                         ),
                         ValueListenableBuilder<bool>(
@@ -532,9 +532,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                             return Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
-                                  'Use as Default Address',
-                                  style: TextStyle(
+                                Text(
+                                  appLocalization.useasDefaultAddress,
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -554,17 +554,17 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         ),
                         const SizedBox(height: 16),
                         AddAddressWidget(
-                          text: 'Contact Name*',
+                          text: appLocalization.contactName,
                           controller: contactName,
                         ),
                         const SizedBox(height: 16),
                         PhoneNumberField(
-                          label: 'Phone number',
-                          isRequired: true,
+                          label: appLocalization.phoneNumber,
+                          isRequired: false,
                           keyboardType: TextInputType.phone,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter a phone number';
+                              return appLocalization.enterPhoneNumber;
                             }
                             return null;
                           },
@@ -583,7 +583,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               valueListenable: isButtonEnabled,
               builder: (context, isEnabled, _) {
                 return CommonElevatedButton(
-                  label: "Save Address",
+                  label: appLocalization.saveAddress,
                   width: MediaQuery.of(context).size.width,
                   isDisable: !isEnabled,
                   onPressed: isEnabled

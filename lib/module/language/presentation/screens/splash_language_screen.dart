@@ -15,6 +15,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+
+
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
+
 class SplashLanguageScreen extends StatefulWidget {
   const SplashLanguageScreen({super.key});
 
@@ -33,6 +40,8 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   }
 
   void getDefaultSelectedLanguage() async {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final locale = await SecureStorage()
             .read(key: SecureStorageEnum.selectedLocale.name) ??
         'en_US';
@@ -40,13 +49,15 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
       selectedLanguage.value = languageList1[index];
       context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        CustomSnackBar(context: context, message: 'The language not available')
+        CustomSnackBar(context: context, message:  appLocalization.thelanguagenotavailable )
             .showError();
       }
     }

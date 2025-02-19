@@ -360,7 +360,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
                       ),
                     ),
                   ),
-                )
+                ),
               ],
             ),
             10.hGap,

@@ -7,8 +7,8 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-
 
 class AddressSettingsScreen extends StatefulWidget {
   const AddressSettingsScreen({super.key});
@@ -41,8 +41,13 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Address Settings'),
+      appBar: CustomAppBar(
+        title: appLocalization.accountSettings,
+      ),
       body: SafeArea(
         child: Stack(
           children: [
@@ -57,7 +62,7 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
               child: Column(
                 children: [
                   GestureDetector(
-                    onTap: ()=> context.push(Routes.addAddressScreen),
+                    onTap: () => context.push(Routes.addAddressScreen),
                     child: Container(
                       width: double.maxFinite,
                       padding: EdgeInsets.all(12),
@@ -70,7 +75,7 @@ class _AddressSettingsScreenState extends State<AddressSettingsScreen> {
                       ),
                       child: Row(
                         children: [
-                          Text('Add New Address'),
+                          Text(appLocalization.addNewAddress),
                           5.wGap,
                           Icon(Icons.add, color: theme.disabledColor),
                         ],
@@ -131,6 +136,8 @@ class AddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Container(
       padding: EdgeInsets.all(10),
       width: double.maxFinite,
@@ -161,7 +168,7 @@ class AddressWidget extends StatelessWidget {
                           color: const Color(0XFFE4E4E4),
                         ),
                         child: Text(
-                          'Default',
+                          appLocalization.byDefault,
                         ),
                       ),
                     ),
@@ -172,7 +179,7 @@ class AddressWidget extends StatelessWidget {
                   address,
                 ),
                 Text('$place - $pinCode'),
-                Text('Mob no : $number'),
+                Text(appLocalization.mobileNumber(number)),
               ],
             ),
           ),
@@ -187,7 +194,7 @@ class AddressWidget extends StatelessWidget {
               50.hGap,
               GestureDetector(
                   onTap: () {
-                      context.push(Routes.deleteAccLandingScreen);
+                    context.push(Routes.deleteAccLandingScreen);
                   },
                   child: CustomSvgIcons(icon: SvgIcons.deleteIcon)),
             ],

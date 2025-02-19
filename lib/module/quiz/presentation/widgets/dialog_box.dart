@@ -1,10 +1,12 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/assets_path.dart';
@@ -66,7 +68,12 @@ class QuizDialogBox {
                   textColor: Colors.black,
                   bgColor: Colors.white,
                   onPressed: () {
-                    context.push(Routes.astroLandingScreen);
+                    context.pushReplacement(
+                      Routes.astroLandingScreen,
+                      extra: AstroPram(
+                        isNotFromHome: true,
+                      ),
+                    );
                   },
                 ),
               ],
@@ -79,6 +86,8 @@ class QuizDialogBox {
 
   static showNiceJobDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -102,7 +111,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Nice job',
+                  textContent: appLocalization.niceJob,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -111,7 +120,7 @@ class QuizDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Try Again!!',
+                  textContent: appLocalization.tryAgain,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -136,7 +145,12 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.astroLandingScreen);
+                    context.pushReplacement(
+                      Routes.astroLandingScreen,
+                      extra: AstroPram(
+                        isNotFromHome: true,
+                      ),
+                    );
                   },
                 ),
               ],
@@ -212,7 +226,9 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.gameLandingPage);
+                    context.pop();
+                    context.pop();
+                    context.pushReplacement(Routes.gameLandingPage);
                   },
                 ),
               ],
@@ -288,7 +304,9 @@ class QuizDialogBox {
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
-                    context.push(Routes.gameLandingPage);
+                    context.pop();
+                    context.pop();
+                    context.pushReplacement(Routes.gameLandingPage);
                   },
                 ),
               ],

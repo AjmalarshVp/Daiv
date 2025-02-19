@@ -88,6 +88,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     children: [
                       TextWidget(
                         textContent: appLocalization.level,
+                        tAlign: TextAlign.center,
                         tStyle: style.bold28PrimaryColor!.copyWith(
                           color: Colors.black,
                         ),
@@ -191,7 +192,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                         )
                       else
                         Center(
-                          child: Text('No levels found',
+                          child: Text(appLocalization.noLevelsFound,
                               style: style.regular14lightGrey),
                         ),
                     ],

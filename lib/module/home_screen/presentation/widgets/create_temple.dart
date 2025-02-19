@@ -25,7 +25,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
 
   @override
   void initState() {
-    _bloc = TempleBloc(TempleRepoImpl())..add(GetTempleGodEvent());
+    _bloc = TempleBloc(TempleRepoImpl())..add(CheckIfMandirSelected());
     super.initState();
   }
 
@@ -58,11 +58,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
             create: (context) => _bloc,
             child: BlocBuilder<TempleBloc, TempleState>(
               builder: (context, state) {
-                if (state is TempleGodState) {
-                  String img = '';
-                  if (state.gods.isNotEmpty) {
-                    img = state.gods.first.dietyUrl;
-                  }
+                print('curr state $state');
+                if (state is TempleSelectedState) {
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18.0, vertical: 8),
@@ -79,7 +76,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                         20.hGap,
                         CommonElevatedButton(
                           onPressed: () async {
-                            if (state.gods.isEmpty) {
+                            if (!state.isTempleSelected) {
                               final SecureStorage storage = SecureStorage();
                               bool val = await storage
                                   .read(
@@ -96,14 +93,16 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                     .push(Routes.showCaseCreateTempleScreen,
                                         extra: !val)
                                     .then((index) =>
-                                        _bloc.add(GetTempleGodEvent()));
+                                        _bloc.add(CheckIfMandirSelected()));
                               }
                             } else {
-                              context.push(Routes.templeScreen, extra: img);
+                              context.push(Routes.templeScreen).then((v) {
+                                _bloc.add(CheckIfMandirSelected());
+                              });
                             }
                           },
                           shadow: true,
-                          label: state.gods.isNotEmpty
+                          label: state.isTempleSelected
                               ? appLocalization.viewYourDaivMandir
                               : appLocalization.createDaivMandir,
                           width: 200.w,

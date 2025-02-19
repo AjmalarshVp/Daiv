@@ -3,7 +3,7 @@ import 'package:daiv/module/help_center/presentation/bloc/help_center_state.dart
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 
@@ -14,10 +14,11 @@ class FaqListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocBuilder<HelpCenterBloc, HelpCenterState>(
       builder: (context, state) {
         if (state is HelpCenterLoadingState) {
-          return const Center(child: Text("Loading..."));
+          return Center(child: Text(appLocalization.loading));
         } else if (state is HelpCenterFaqLoadedState) {
           final faqs = state.faqs.content;
           final query = state.query; // Retrieve the current search query
@@ -51,7 +52,7 @@ class FaqListWidget extends StatelessWidget {
                   title: RichText(
                     text: TextSpan(
                       style: style.bold16,
-                      children: highlightQuery(faq.question ?? 'No Question',
+                      children: highlightQuery(faq.question ?? appLocalization.noQuestion,
                           query, Theme.of(context).textTheme.bodyLarge!),
                     ),
                   ),
@@ -68,7 +69,7 @@ class FaqListWidget extends StatelessWidget {
                           EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                       child: TextWidget(
                         tAlign: TextAlign.left,
-                        textContent: faq.answer ?? 'No Answer',
+                        textContent: faq.answer ?? appLocalization.noAnswer,
                         tStyle: style.medium14!.copyWith(
                           color: const Color(0xff8D8E9F),
                         ),
@@ -80,7 +81,7 @@ class FaqListWidget extends StatelessWidget {
             },
           );
         } else {
-          return const Center(child: Text('No FAQs available.'));
+          return Center(child: Text(appLocalization.noFaqsAvailable));
         }
       },
     );
