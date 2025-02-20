@@ -13,9 +13,13 @@ class LocalTemple extends HiveObject {
   @HiveField(2)
   String stotraPath;
 
+  @HiveField(3)
+  String imagePath;
+
   LocalTemple({
     required this.id,
     required this.beejMantraPath,
     required this.stotraPath,
+    required this.imagePath,
   });
 }

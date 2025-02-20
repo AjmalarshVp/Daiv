@@ -55,6 +55,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   final ValueNotifier<int> selectedDev = ValueNotifier<int>(0);
   final TextEditingController _nameController = TextEditingController();
   List<DietyModel> tempList = [];
+  double downloadPercentage = 0;
 
   @override
   void initState() {
@@ -534,32 +535,29 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   onPressed: () async {
                     if (selectedIndex.isNotEmpty) {
                       for (var i in tempList) {
-                        await getLocalImagePath(i.name);
-                        await downloadAndSaveImage(i.imageUrl, i.name);
-                        String beejPath = await downloadAndSaveAudio(
+                        await downloadAndSaveFile(
                           i.beejMantraUrl,
                           '${i.name}-beejMantra.mp3',
                           int.parse(i.name),
+                          i.imageUrl,
                         );
-                        String stotraPath = await downloadAndSaveAudio(
+                        await downloadAndSaveFile(
                           i.stotraUrl,
                           '${i.name}-stotra.mp3',
                           int.parse(i.name),
+                          i.imageUrl,
                         );
-                        print('beejPath $beejPath');
-                        print('stotraPath $stotraPath');
-                        await HiveHelper.saveAudioFile(LocalTemple(
-                          id: int.parse(i.name),
-                          beejMantraPath: beejPath,
-                          stotraPath: stotraPath,
-                        ));
                       }
+                      HiveHelper.saveSelectedDeities(
+                          selectedIndex.map((e) => int.parse(e)).toList());
                       _bloc.add(ConfigTemple(ids: selectedIndex));
                       // if (context.mounted) context.pop();
                     }
                   },
-                  label: appLocalization.done,
-                  isDisable: selectedIndex.isEmpty,
+                  label: downloadPercentage > 0
+                      ? 'Setting up temple ${downloadPercentage.toStringAsFixed(0)}%'
+                      : appLocalization.done,
+                  isDisable: downloadPercentage > 0 || selectedIndex.isEmpty,
                 );
               }),
         ),
@@ -567,14 +565,14 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     );
   }
 
-  Future<String> downloadAndSaveAudio(
+  Future<(String, String)> downloadAndSaveFile(
     String audioUrl,
     String fileName,
     int deityId,
+    String imageUrl,
   ) async {
-    LocalTemple? existingFile = HiveHelper.getAudioByDeityId(deityId);
+    LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
 
-    // Avoid downloading if the file already exists in Hive
     if (existingFile != null &&
         ((fileName.contains("beejMantra") &&
                 existingFile.beejMantraPath.isNotEmpty) ||
@@ -582,20 +580,28 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 existingFile.stotraPath.isNotEmpty))) {
       print("$fileName already exists in Hive. Skipping download.");
       return fileName.contains("beejMantra")
-          ? existingFile.beejMantraPath
-          : existingFile.stotraPath;
+          ? (existingFile.beejMantraPath, existingFile.imagePath)
+          : (existingFile.stotraPath, existingFile.imagePath);
     }
 
-    // Define a proper storage path (within Hive, but also store locally)
     Directory appDocDir = await getApplicationDocumentsDirectory();
     String path = "${appDocDir.path}/$fileName";
+    String imagePath = '${appDocDir.path}/$deityId.jpg';
 
     try {
-      var response = await Dio().download(audioUrl, path);
-      if (response.statusCode == 200) {
+      var response = await Dio().download(audioUrl, path,
+          onReceiveProgress: (received, total) {
+        if (total <= 0) return;
+        print('percentage: ${(received / total * 100).toStringAsFixed(0)}%');
+        final percentage = (received / total * 100);
+        setState(() {
+          downloadPercentage = percentage;
+        });
+      });
+      var imageRes = await Dio().download(imageUrl, imagePath);
+      if (response.statusCode == 200 && imageRes.statusCode == 200) {
         print("$fileName downloaded successfully!");
 
-        // Store in Hive
         LocalTemple newFile = LocalTemple(
           id: deityId,
           beejMantraPath: fileName.contains("beejMantra")
@@ -604,16 +610,16 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
           stotraPath: fileName.contains("stotra")
               ? path
               : (existingFile?.stotraPath ?? ""),
+          imagePath: imagePath,
         );
-        await HiveHelper.saveAudioFile(newFile);
-
-        return path;
+        await HiveHelper.saveFile(newFile);
+        return (path, imagePath);
       } else {
         throw Exception("Failed to download $fileName");
       }
     } catch (e) {
       print("Error downloading $fileName: $e");
-      return "";
+      return ("", "");
     }
   }
 

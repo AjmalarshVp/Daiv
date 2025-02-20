@@ -33,6 +33,7 @@ Future<void> main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(LocalTempleAdapter());
   await Hive.openBox<LocalTemple>('localTemple');
+  await Hive.openBox<List<int>>('selectionBox');
   runApp(const MyApp());
 }
 

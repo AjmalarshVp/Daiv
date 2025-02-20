@@ -20,19 +20,22 @@ class LocalTempleAdapter extends TypeAdapter<LocalTemple> {
       id: fields[0] as int,
       beejMantraPath: fields[1] as String,
       stotraPath: fields[2] as String,
+      imagePath: fields[3] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, LocalTemple obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
       ..write(obj.beejMantraPath)
       ..writeByte(2)
-      ..write(obj.stotraPath);
+      ..write(obj.stotraPath)
+      ..writeByte(3)
+      ..write(obj.imagePath);
   }
 
   @override
