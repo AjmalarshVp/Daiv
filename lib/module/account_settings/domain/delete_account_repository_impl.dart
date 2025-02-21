@@ -66,8 +66,6 @@
 //   }
 // }
 
-import 'package:daiv/module/language/domain/use_case.dart';
-
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
 import '../data/delete_acc_model.dart';
@@ -97,13 +95,12 @@ class DeleteAccountRepository implements IDeleteAccountRepository {
   @override
   Future<List<DeleteReason>> fetchDeleteReasons() async {
     try {
-      print(await LanguageUseCase().checkIfThereAnyLocale());
-
-      print('object222222222222222222222222222222222222222222');
-      final response = await _networkService
-          .get(endpoint: ApiEndPoints.getdeleteAccReason, queryParameters: {
-        // 'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
-      });
+      final response = await _networkService.get(
+        endpoint: ApiEndPoints.getdeleteAccReason,
+        queryParameters: {
+          // 'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
+        },
+      );
 
       final List<dynamic> data = response.body;
       return data.map((e) => DeleteReason.fromJson(e)).toList();
