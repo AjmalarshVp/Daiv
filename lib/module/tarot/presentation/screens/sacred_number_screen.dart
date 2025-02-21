@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/tarot/domain/tarot_repository_impl.dart';
@@ -14,6 +14,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -163,8 +164,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       20.hGap,
                       TextWidget(
                         maxLines: 2,
-                        textContent:
-                            '"${appLocalization.pickNumberMeaning}"',
+                        textContent: '"${appLocalization.pickNumberMeaning}"',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),
@@ -244,7 +244,8 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                         children: [
                           10.hGap,
                           TextWidget(
-                            textContent: 'Come again to try your luck after :',
+                            textContent:
+                                appLocalization.comeAgainToTryLuckAfter,
                             tStyle: style.bold16!.copyWith(
                               color: Colors.black,
                             ),

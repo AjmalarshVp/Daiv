@@ -83,9 +83,8 @@ class DeleteAccountRepository implements IDeleteAccountRepository {
         data: deleteAccount.toJson(),
       );
 
-      if(response.error){
+      if (response.error) {
         throw Exception('Failed to delete account: ${response.message}');
-
       }
       return true;
     } catch (e) {
@@ -98,6 +97,9 @@ class DeleteAccountRepository implements IDeleteAccountRepository {
     try {
       final response = await _networkService.get(
         endpoint: ApiEndPoints.getdeleteAccReason,
+        queryParameters: {
+          // 'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
+        },
       );
 
       final List<dynamic> data = response.body;

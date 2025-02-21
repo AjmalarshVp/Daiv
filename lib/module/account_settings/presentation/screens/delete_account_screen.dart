@@ -5,6 +5,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_bottom_sheet.dart';
@@ -16,7 +17,6 @@ import '../bloc/delete_account_bloc.dart';
 import '../bloc/delete_account_event.dart';
 import '../bloc/delete_account_state.dart';
 import '../widgets/delete_reason_list_widgets.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DeleteAccountScreen extends StatefulWidget {
   const DeleteAccountScreen({super.key});
@@ -55,9 +55,6 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   _showDialog(BuildContext context) {
     final appLocalization = AppLocalizations.of(context)!;
 
-
-
-
     showModalBottomSheet(
       context: context,
       builder: (ctx) => CustomBottomSheetContent(
@@ -70,12 +67,12 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(Icons.check_circle_outline, color: Colors.green),
-                Text(    appLocalization.deleting ),
+                Text(appLocalization.deleting),
               ],
             ),
             15.hGap,
-             Text( appLocalization.accountDeletionNotice
-              ,
+            Text(
+              appLocalization.accountDeletionNotice,
               textAlign: TextAlign.center,
             ),
           ],
@@ -91,9 +88,6 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
-
-
-
 
     return BlocProvider(
       create: (context) => DeleteBloc(DeleteAccountRepository())
@@ -163,7 +157,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 65.0),
                               child: TextWidget(
-                                textContent: 'Reason*',
+                                textContent: appLocalization.reason,
                                 tStyle: style.bold16!
                                     .copyWith(color: const Color(0xff363B4B)),
                               ),
@@ -224,7 +218,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                                         .isNotEmpty))
                             ? () => _handleDeleteAccount(context)
                             : null,
-                        label: 'Submit',
+                        label: appLocalization.submit,
                         isDisable: _selectedReasonId == null ||
                             (_selectedReasonId == _otherReasonId &&
                                 _otherReasonController.text.trim().isEmpty),
@@ -236,7 +230,9 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
           return CustomScaffold(
             resizeToAvoidBottomInset: false,
-            appBar: CustomAppBar(title: appLocalization.deleteAccount,),
+            appBar: CustomAppBar(
+              title: appLocalization.deleteAccount,
+            ),
             body: const Center(
               child: CircularProgressIndicator(),
             ),

@@ -238,8 +238,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                               context)!; // Initialize here
 
                                                       return GestureDetector(
-                                                        onTap: () =>
-                                                            _follow(true,appLocalization),
+                                                        onTap: () => _follow(
+                                                            true,
+                                                            appLocalization),
                                                         child: Text(
                                                           val
                                                               ? appLocalization
@@ -358,7 +359,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                                                   selectedVal.value = index.toString();
                                                                                 },
                                                                                 child: Container(
-                                                                                  height: 20.h,
                                                                                   margin: EdgeInsets.symmetric(
                                                                                     vertical: 8.h,
                                                                                   ),
@@ -521,10 +521,13 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                     valueListenable: isFollow,
                                     builder: (context, val, _) {
                                       return GestureDetector(
-                                        onTap: () => _follow(false,appLocalizations),
+                                        onTap: () =>
+                                            _follow(false, appLocalizations),
                                         child: Container(
                                           height: 30.h,
-                                          width: 90.w,
+                                          // width: 90.w,
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 5.w),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(5),
@@ -533,7 +536,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                           ),
                                           alignment: Alignment.center,
                                           child: Text(
-                                            val ? appLocalizations.unFollow: appLocalizations.follow,
+                                            val
+                                                ? appLocalizations.unFollow
+                                                : appLocalizations.follow,
                                             style: const TextStyle(
                                                 color: Colors.white),
                                           ),
@@ -622,7 +627,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
     );
   }
 
-  _follow(bool isPop,AppLocalizations appLocalizations) {
+  _follow(bool isPop, AppLocalizations appLocalizations) {
     print(".........isPop");
     print(".........isPop");
     print("....$isPop.....isPop");

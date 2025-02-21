@@ -21,8 +21,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class GameLandingPage extends StatefulWidget {
   const GameLandingPage({super.key});
@@ -33,6 +33,7 @@ class GameLandingPage extends StatefulWidget {
 
 class _GameLandingPageState extends State<GameLandingPage> {
   late GameBloc _bloc;
+  late ProfileBloc _profileBloc;
 
   bool colorPatter = false;
 
@@ -79,6 +80,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
 
       if (currentRotation == data[stopValue] && rotationTime == 0) {
         timer.cancel(); // Stop after completing 360 degrees
+        _profileBloc.add(GetAllCoinsEvent());
       }
     });
   }
@@ -96,6 +98,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
   @override
   void initState() {
     _bloc = GameBloc(GameRepoImpl())..add(GetAllLuckPoints());
+    _profileBloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(GetAllCoinsEvent());
     super.initState();
   }
 
@@ -166,9 +170,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
               width: 140,
               decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
               child: BlocProvider(
-                create: (context) =>
-                    ProfileBloc(profileRepository: ProfileRepository())
-                      ..add(GetAllCoinsEvent()),
+                create: (context) => _profileBloc,
                 child: BlocBuilder<ProfileBloc, ProfileState>(
                   builder: (context, state) {
                     int mudras = 0;
@@ -285,7 +287,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   padding:
                       EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
                   onPressed: () {},
-                  height: 450.h,
+                  height: 470.h,
                   widgets: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -385,7 +387,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                       children: [
                                         Center(
                                           child: Text(
-                                            appLocalization.comeBackForYourNextSpin,
+                                            appLocalization
+                                                .comeBackForYourNextSpin,
                                             style: const TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
@@ -531,7 +534,8 @@ class _GameLandingPageState extends State<GameLandingPage> {
                                   filter: ImageFilter.blur(
                                       sigmaX: 10, sigmaY: 10), // Blur effect
                                   child: Container(
-                                    height: 70.h,
+                                    padding:
+                                        EdgeInsets.symmetric(vertical: 5.h),
                                     width: 250.w,
                                     decoration: BoxDecoration(
                                       color: Colors.white

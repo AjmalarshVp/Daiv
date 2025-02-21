@@ -3,6 +3,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/routes_name.dart';
@@ -23,6 +24,8 @@ class MusicItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,7 +33,7 @@ class MusicItemWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Music",
+              appLocalization.music,
               style: style.bold16!,
             ),
             GestureDetector(
@@ -52,7 +55,7 @@ class MusicItemWidget extends StatelessWidget {
                     decoration: TextDecoration.underline,
                     decorationColor: const Color(0xFF8C5E26),
                   ),
-                  "Show More",
+                  appLocalization.showMore,
                 ),
               ),
             ),
