@@ -1,12 +1,12 @@
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/routes_name.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FollowersContainer extends StatelessWidget {
   final int followers;
@@ -63,10 +63,8 @@ class FollowersContainer extends StatelessWidget {
                           tStyle: style.bold12!.copyWith(
                             color: Colors.black,
                           ),
-
                         ),
                       ),
-
                     ],
                   ),
                 ),
@@ -79,7 +77,9 @@ class FollowersContainer extends StatelessWidget {
               ),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => context.push(Routes.generalUsersScreen),
+                onTap: () => context
+                    .push(Routes.generalUsersScreen)
+                    .then((val) => onBackUpdate.call()),
                 child: SizedBox(
                   width: size.width * 0.36,
                   child: Row(
@@ -89,7 +89,9 @@ class FollowersContainer extends StatelessWidget {
                         width: 21,
                         height: 21,
                       ),
-                      Flexible(child: Text(appLocalization.generalUsers, style: style.bold14)),
+                      Flexible(
+                          child: Text(appLocalization.generalUsers,
+                              style: style.bold14)),
                     ],
                   ),
                 ),
@@ -105,7 +107,7 @@ class FollowersContainer extends StatelessWidget {
                   context
                       .push(Routes.followReport,
                           // extra: appLocalization.myFollowers)
-                          extra:"Followers")
+                          extra: "Followers")
                       .then(
                         (onValue) => onBackUpdate.call(),
                       );

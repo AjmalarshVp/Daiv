@@ -14,6 +14,8 @@ import '../../../../utils/constants/assets_path.dart';
 class QuizDialogBox {
   static showFailureDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -37,7 +39,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Oh no !',
+                  textContent: appLocalization.ohNo,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -46,8 +48,7 @@ class QuizDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent:
-                      'Luck not in your favour, read your today’s Astro and try again tomorrow..',
+                  textContent: appLocalization.luckNotInFav,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -64,7 +65,7 @@ class QuizDialogBox {
                 Spacer(),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Read Astro',
+                  label: appLocalization.readAstro,
                   textColor: Colors.black,
                   bgColor: Colors.white,
                   onPressed: () {
@@ -130,8 +131,7 @@ class QuizDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent: 'Oops! Not quite right this time. Don'
-                      't worry, try again!',
+                  textContent: appLocalization.oopsText,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -141,7 +141,7 @@ class QuizDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Read Astro',
+                  label: appLocalization.readAstro,
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
@@ -163,6 +163,8 @@ class QuizDialogBox {
 
   static showWellPlayedDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -186,7 +188,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Good try!',
+                  textContent: appLocalization.goodTry,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -195,7 +197,7 @@ class QuizDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Keep it up!!',
+                  textContent: appLocalization.keepItUp,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -211,8 +213,7 @@ class QuizDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent:
-                      'Congratulations! Luck is in your favour today. ',
+                  textContent: appLocalization.congratulationsLuckInYourFavour,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -222,7 +223,7 @@ class QuizDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Play Games',
+                  label: appLocalization.playGames,
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {
@@ -241,6 +242,8 @@ class QuizDialogBox {
 
   static showWohDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -264,7 +267,7 @@ class QuizDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Wohooo!',
+                  textContent: appLocalization.wohoooo,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -273,7 +276,7 @@ class QuizDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Earned 50 Coins !!',
+                  textContent: appLocalization.earned50Coins(50),
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -289,8 +292,7 @@ class QuizDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent:
-                      'Congratulations! Luck is in your favour today. ',
+                  textContent: appLocalization.congratulationsLuckInYourFavour,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -300,7 +302,7 @@ class QuizDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Play Games',
+                  label: appLocalization.playGames,
                   bgColor: Colors.white,
                   textColor: Colors.black,
                   onPressed: () {

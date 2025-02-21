@@ -12,8 +12,8 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class JumbleLevelScreen extends StatefulWidget {
   const JumbleLevelScreen({super.key});
@@ -87,7 +87,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TextWidget(
-                        textContent: appLocalization.level,
+                        textContent: appLocalization.levels,
                         tAlign: TextAlign.center,
                         tStyle: style.bold28PrimaryColor!.copyWith(
                           color: Colors.black,

@@ -12,9 +12,9 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:showcaseview/showcaseview.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ShowCaseMeditationScreen extends StatelessWidget {
   const ShowCaseMeditationScreen({super.key, required this.argument});
@@ -48,8 +48,7 @@ class MeditationScreen extends StatefulWidget {
 
 GlobalKey imageKey = GlobalKey();
 
-class _MeditationScreenState extends State<MeditationScreen>
-    with WidgetsBindingObserver {
+class _MeditationScreenState extends State<MeditationScreen> {
   final AudioPlayerService _player = AudioPlayerService();
   late MeditationBloc _meditationBloc;
 
@@ -62,7 +61,7 @@ class _MeditationScreenState extends State<MeditationScreen>
 
   @override
   void initState() {
-    WidgetsBinding.instance.addObserver(this);
+    // WidgetsBinding.instance.addObserver(this);
     _meditationBloc = MeditationBloc(MeditationRepoImpl());
     startMusic();
     super.initState();
@@ -92,22 +91,22 @@ class _MeditationScreenState extends State<MeditationScreen>
   @override
   void dispose() {
     stopMusic();
-    WidgetsBinding.instance.removeObserver(this);
+    // WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.detached ||
-        state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.hidden) {
-      stopMusic();
-    } else if (state == AppLifecycleState.resumed) {
-      context.pop();
-    }
-    super.didChangeAppLifecycleState(state);
-  }
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   if (state == AppLifecycleState.paused ||
+  //       state == AppLifecycleState.detached ||
+  //       state == AppLifecycleState.inactive ||
+  //       state == AppLifecycleState.hidden) {
+  //     stopMusic();
+  //   } else if (state == AppLifecycleState.resumed) {
+  //     context.pop();
+  //   }
+  //   super.didChangeAppLifecycleState(state);
+  // }
 
   @override
   Widget build(BuildContext context) {
