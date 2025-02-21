@@ -525,7 +525,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                             _follow(false, appLocalizations),
                                         child: Container(
                                           height: 30.h,
-                                          width: 90.w,
+                                          // width: 90.w,
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 5.w),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(5),
