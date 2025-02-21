@@ -48,6 +48,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
         // Remove the specific word occurrence
         selectedWordIndices.remove(index);
         for (var row in rows) {
+          print('row $row');
           int wordIndex =
               row.indexWhere((w) => w.word == word && w.index == index);
           if (wordIndex != -1) {
