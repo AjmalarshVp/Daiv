@@ -227,7 +227,8 @@ class _TempleScreenState extends State<TempleScreen>
                                       width: 345.w,
                                       child: FutureBuilder<File?>(
                                         future: getLocalImageFile(
-                                            item.deityId.toString()),
+                                          item.deityId.toString(),
+                                        ),
                                         builder: (context, snapshot) {
                                           if (snapshot.connectionState ==
                                               ConnectionState.waiting) {
@@ -244,8 +245,9 @@ class _TempleScreenState extends State<TempleScreen>
                                           } else {
                                             return FutureBuilder<File>(
                                               future: downloadAndSaveImage(
-                                                  item.dietyUrl,
-                                                  item.deityId.toString()),
+                                                item.dietyUrl,
+                                                item.deityId.toString(),
+                                              ),
                                               builder:
                                                   (context, downloadSnapshot) {
                                                 if (downloadSnapshot

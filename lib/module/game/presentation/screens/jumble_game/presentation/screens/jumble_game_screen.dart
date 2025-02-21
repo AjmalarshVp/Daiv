@@ -48,8 +48,11 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
         // Remove the specific word occurrence
         selectedWordIndices.remove(index);
         for (var row in rows) {
-          row.removeAt(
-              row.indexWhere((w) => w.word == word && w.index == index));
+          int wordIndex =
+              row.indexWhere((w) => w.word == word && w.index == index);
+          if (wordIndex != -1) {
+            row.removeAt(wordIndex);
+          }
         }
       } else {
         // Add word to first available row
@@ -382,7 +385,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     "shloka": i
                                         .map((wordSelection) =>
                                             wordSelection.word)
-                                        .join('&').trim(),
+                                        .join('&')
+                                        .trim(),
                                   });
                                 }
                                 context.read<JumbleBloc>().add(
@@ -514,4 +518,9 @@ class WordSelection {
   final int index;
 
   WordSelection({required this.word, required this.index});
+
+  @override
+  String toString() {
+    return 'WORD -> $word, INDEX -> $index';
+  }
 }

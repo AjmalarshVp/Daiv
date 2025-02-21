@@ -59,12 +59,16 @@ class Deity {
   String title;
   String dietyFileUrl;
   bool userUploaded;
+  String beejMantraUrl;
+  String stotraUrl;
 
   Deity({
     required this.id,
     required this.title,
     required this.dietyFileUrl,
     required this.userUploaded,
+    required this.stotraUrl,
+    required this.beejMantraUrl,
   });
 
   factory Deity.fromJson(Map<String, dynamic> json) => Deity(
@@ -72,6 +76,8 @@ class Deity {
         title: json["title"],
         dietyFileUrl: json["dietyFileUrl"],
         userUploaded: json["userUploaded"],
+        beejMantraUrl: json["beejMantraUrl"],
+        stotraUrl: json["stotraUrl"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -79,6 +85,8 @@ class Deity {
         "title": title,
         "dietyFileUrl": dietyFileUrl,
         "userUploaded": userUploaded,
+        "beejMantraUrl": beejMantraUrl,
+        "stotraUrl": stotraUrl,
       };
 }
 
