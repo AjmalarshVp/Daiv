@@ -42,7 +42,7 @@ class SpiritualServiceWidget extends StatelessWidget {
             children: [
               CommonElevatedButton(
                 onPressed: () async {
-                  final Uri url = Uri.parse('https://daiv.co.in/welcome');
+                  final Uri url = Uri.parse('https://admin.daiv.co.in/welcome');
 
                   if (!await launchUrl(url)) {
                     throw Exception('Could not launch $url');
