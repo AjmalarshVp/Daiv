@@ -149,7 +149,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     ),
                     24.hGap,
                     Container(
-                      height: 119.h,
+                      height: 123.h,
                       alignment: Alignment.center,
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
                       decoration: const BoxDecoration(

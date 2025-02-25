@@ -222,21 +222,25 @@ class _GameLandingPageState extends State<GameLandingPage> {
                   children: [
                     CardButton(
                       onPressed: () {
-                        context.push(Routes.memoryGameLandingPage);
+                        context.push(Routes.memoryGameLandingPage).then(
+                            (onValue) => _profileBloc.add(GetAllCoinsEvent()));
                       },
                       buttonName: appLocalization.memoryMatch,
                       buttonIcon: AssetsPath.memoryGameIcon,
                     ),
                     CardButton(
                       onPressed: () {
-                        context.push(Routes.jumbleLandingScreen);
+                        context.push(Routes.jumbleLandingScreen).then(
+                            (onValue) => _profileBloc.add(GetAllCoinsEvent()));
                       },
                       buttonName: appLocalization.jumbleWords,
                       buttonIcon: AssetsPath.jumbleGameIcon,
                     ),
                     CardButton(
-                      onPressed: () =>
-                          context.push(Routes.meditationLandingScreen),
+                      onPressed: () => context
+                          .push(Routes.meditationLandingScreen)
+                          .then((onValue) =>
+                              _profileBloc.add(GetAllCoinsEvent())),
                       buttonName: appLocalization.mindfulArcade,
                       buttonIcon: AssetsPath.mindfulArcadeIcon,
                     ),

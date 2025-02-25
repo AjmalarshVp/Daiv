@@ -1,6 +1,7 @@
 import 'package:daiv/module/favourites/presentation/widgets/pujari_showmore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common_import.dart';
 import '../../data/pujari_model.dart';
@@ -33,11 +34,14 @@ class _PujariSeemoreScreenState extends State<PujariSeemoreScreen> {
         experience: 8,
         location: 'Bangalore'),
   ];
+
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Product'),
+      appBar: CustomAppBar(title: appLocalization.product),
       body: Column(
         children: [
           Expanded(

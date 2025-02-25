@@ -3,9 +3,11 @@ import 'package:daiv/module/favourites/data/temple_model.dart';
 import 'package:daiv/utils/common_widgets/common_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TempleSeeMoreScreen extends StatefulWidget {
   const TempleSeeMoreScreen({super.key, required this.templeItem});
+
   final List<FavTemple> templeItem;
 
   @override
@@ -15,9 +17,11 @@ class TempleSeeMoreScreen extends StatefulWidget {
 class _TempleSeeMoreScreenState extends State<TempleSeeMoreScreen> {
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Videos'),
+      appBar: CustomAppBar(title: appLocalization.temples),
       body: Column(
         children: [
           Expanded(
