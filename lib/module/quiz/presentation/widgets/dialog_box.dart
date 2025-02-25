@@ -64,7 +64,7 @@ class QuizDialogBox {
                 ),
                 Spacer(),
                 CommonElevatedButton(
-                  width: 135.w,
+                  // width: 135.w,
                   label: appLocalization.readAstro,
                   textColor: Colors.black,
                   bgColor: Colors.white,
@@ -140,7 +140,7 @@ class QuizDialogBox {
                       ),
                 ),
                 CommonElevatedButton(
-                  width: 135.w,
+                  // width: 135.w,
                   label: appLocalization.readAstro,
                   bgColor: Colors.white,
                   textColor: Colors.black,

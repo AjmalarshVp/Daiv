@@ -9,6 +9,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class VideoSeeMoreScreen extends StatefulWidget {
@@ -31,8 +32,10 @@ class _VideoSeeMoreScreenState extends State<VideoSeeMoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Videos'),
+      appBar: CustomAppBar(title: appLocalization.videos),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
