@@ -240,8 +240,10 @@ class _TempleScreenState extends State<TempleScreen>
                                           if (snapshot.hasData &&
                                               snapshot.data != null) {
                                             // Load image from local storage
-                                            return Image.file(snapshot.data!,
-                                                fit: BoxFit.contain);
+                                            return Image.file(
+                                              snapshot.data!,
+                                              fit: BoxFit.contain,
+                                            );
                                           } else {
                                             return FutureBuilder<File>(
                                               future: downloadAndSaveImage(
