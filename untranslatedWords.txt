@@ -3,9 +3,6 @@
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "tryAgainF",
-    "noRewardsThisTime",
-    "media",
-    "tuneInFocus",
     "noAudio",
     "areYouSureDelete",
     "delete",
@@ -19,8 +16,7 @@
     "writeYourReview",
     "shopNow",
     "noDescriptionAvailable",
-    "addQuantity",
-    "comeAgainToTryLuckAfter"
+    "addQuantity"
   ],
 
   "kn": [
@@ -28,10 +24,6 @@
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
     "navagrahaShanti",
-    "tryAgainF",
-    "noRewardsThisTime",
-    "media",
-    "tuneInFocus",
     "noAudio",
     "areYouSureDelete",
     "delete",

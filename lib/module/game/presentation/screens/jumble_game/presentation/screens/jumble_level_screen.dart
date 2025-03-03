@@ -12,8 +12,8 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class JumbleLevelScreen extends StatefulWidget {
   const JumbleLevelScreen({super.key});
@@ -55,7 +55,8 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                 levelData.firstWhere((e) => e.level == 1).isUnlocked = true;
               } else {
                 nextLevel = levels!.nextLevel;
-                for (int i = 0; i < (nextLevel ?? 0); i++) {
+
+                for (int i = 0; i < levelData.length; i++) {
                   if (i + 1 == nextLevel) {
                     levelData[i].isUnlocked = true;
                   } else {
@@ -87,7 +88,7 @@ class _JumbleLevelScreenState extends State<JumbleLevelScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       TextWidget(
-                        textContent: appLocalization.level,
+                        textContent: appLocalization.levels,
                         tAlign: TextAlign.center,
                         tStyle: style.bold28PrimaryColor!.copyWith(
                           color: Colors.black,

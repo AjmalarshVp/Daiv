@@ -688,7 +688,9 @@
   "noIssues": "No Issues available",
   "start": "Start",
   "emailCopiedToClipBoard": "Email copied to clipboard",
- "revealYourDivineMessage": "Reveal your divine message",
+  "revealYourDivineMessage": "Reveal your divine message",
   "create": "Create",
-  "loading": "Loading..."
+  "loading": "Loading...",
+  "luckNotInFav": "Luck not in your favour, read your today’s Astro and try again tomorrow..",
+  "earned50Coins": "Earned {val} Coins !!"
 }

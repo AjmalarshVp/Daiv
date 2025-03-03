@@ -1,9 +1,9 @@
-
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/constants/routes_name.dart';
@@ -13,10 +13,10 @@ class VideosItemWidget extends StatefulWidget {
   final List<FavVideo> videoItems;
   final VoidCallback onBack;
 
-
   const VideosItemWidget({
     super.key,
-    required this.videoItems, required this.onBack,
+    required this.videoItems,
+    required this.onBack,
   });
 
   @override
@@ -27,6 +27,8 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,20 +37,22 @@ class _VideosItemWidgetState extends State<VideosItemWidget> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Videos',
+              appLocalization.videos,
               style: style.bold16!,
             ),
             GestureDetector(
               onTap: () {
-                context.push(
+                context
+                    .push(
                   Routes.videoShowMore,
                   extra: widget.videoItems,
-                ).whenComplete((){
+                )
+                    .whenComplete(() {
                   widget.onBack.call();
                 });
               },
               child: Text(
-                "Show More",
+                appLocalization.showMore,
                 style: style.medium14!.copyWith(
                   color: const Color(0xFF8C5E26),
                   decoration: TextDecoration.underline,

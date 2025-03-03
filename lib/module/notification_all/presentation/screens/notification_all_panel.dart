@@ -65,7 +65,9 @@ class NotificationAllState extends State<NotificationAll>
     final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Notifications'),
+      appBar: CustomAppBar(
+        title: appLocalization.notifications,
+      ),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
@@ -116,12 +118,12 @@ class NotificationAllState extends State<NotificationAll>
                         _bloc.add(GetNotification(type: 'GENERAL'));
                       }
                     },
-                    tabs: const [
+                    tabs: [
                       Tab(
-                        text: 'All',
+                        text: appLocalization.all,
                       ),
                       Tab(
-                        text: 'General',
+                        text: appLocalization.general,
                       )
                     ],
                   ),

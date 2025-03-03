@@ -479,10 +479,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                         8.hGap,
                         SizedBox(
-                          height: size.height * 0.12,
+                          height: size.height * 0.13,
                           child: Text(
                             appLocalization.unlockRewards,
                             style: style.regular12Grey?.copyWith(),
+                            maxLines: 6,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         12.hGap,
@@ -536,10 +538,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                         8.hGap,
                         SizedBox(
-                          height: size.height * 0.12,
+                          height: size.height * 0.13,
                           child: Text(
                             '"${appLocalization.chooseCardOrNumber}"',
                             style: style.regular12Grey?.copyWith(),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 6,
                           ),
                         ),
                         12.hGap,

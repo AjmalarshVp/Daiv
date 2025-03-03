@@ -25,7 +25,6 @@ import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/profile_card.dart';
 import 'bloc/edit_profile_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ProfileLandingPage extends StatefulWidget {
   const ProfileLandingPage({super.key});
@@ -35,9 +34,9 @@ class ProfileLandingPage extends StatefulWidget {
 }
 
 class _ProfileLandingPageState extends State<ProfileLandingPage> {
-  final ReelBloc reelBloc = ReelBloc(reelApi: ReelApiImpl())
-    ..add(GetMyReels(isMyProfile: true));
-  late final ProfileBloc editProfileBloc;
+  late ReelBloc reelBloc;
+
+  late ProfileBloc editProfileBloc;
   UserProfileModel? profileData;
   bool canShare = true;
 
@@ -48,6 +47,8 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
       ..add(FetchUserProfileEvent())
       ..add(GetAllCoinsEvent())
       ..add(GetFollowersAndFollowingEvent());
+    reelBloc = ReelBloc(reelApi: ReelApiImpl())
+      ..add(GetMyReels(isMyProfile: true));
   }
 
   @override
@@ -71,7 +72,6 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           CustomSvgIcons(
             onTap: () {
               HamburgerMenu.show(context);
-
             },
             icon: SvgIcons.drawerIcon,
             height: 35,
@@ -307,8 +307,12 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
                                                       const Icon(Icons
                                                           .camera_alt_outlined),
                                                       5.hGap,
-                                                      Text(appLocalization
-                                                          .addClips,textAlign: TextAlign.center,),
+                                                      Text(
+                                                        appLocalization
+                                                            .addClips,
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      ),
                                                     ],
                                                   ),
                                                 ),
