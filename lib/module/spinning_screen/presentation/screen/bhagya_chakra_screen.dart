@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:math';
 
@@ -13,6 +12,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../widget/spinner_dialog.dart';
@@ -131,9 +131,12 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     final size = MediaQuery.of(context).size;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+
     return BlocProvider(
       create: (context) => _spinnerBloc,
       child: BlocListener<SpinnerBloc, SpinnerState>(
@@ -149,7 +152,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                 isPlayed = state.played;
                 leftTime.value = state.timeLeft.replaceAllMapped(
                   RegExp(r'(\d{2}):(\d{2}):(\d{2})'),
-                      (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
+                  (match) => "${match[1]}h:${match[2]}m:${match[3]}s",
                 );
                 startCountdown();
                 setState(() {});
@@ -159,7 +162,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
         },
         child: Scaffold(
           appBar: CustomAppBar(
-            title: "Bhagya Chakra",
+            title: appLocalization.bhagyaChakra,
             backGroundColor: Colors.white,
             notificationIcon: true,
           ),
@@ -321,7 +324,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           ),
                           Positioned(
                             top: 140.h,
-                            left:40.w,
+                            left: 40.w,
                             child: Transform.rotate(
                               angle: -45,
                               child: SizedBox(
@@ -360,9 +363,9 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16.0,
                           vertical:
-                          8.0), // Adjust the padding as per your needs
+                              8.0), // Adjust the padding as per your needs
                       child: Text(
-                        "The stars align in your favor today, bringing opportunities for growth. Stay open to change, and you’ll find yourself closer to your personal goals.",
+                        appLocalization.starsAlignFavor,
                         textAlign: TextAlign.center,
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
@@ -375,7 +378,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                     const Spacer(),
                     if (isPlayed)
                       TextWidget(
-                        textContent: 'Come back for your next spin in:',
+                        textContent: appLocalization.nextSpinIn,
                         tStyle: style.medium14Black!.copyWith(
                           color: Colors.black,
                         ),
@@ -388,7 +391,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                           valueListenable: leftTime,
                           builder: (context, time, _) {
                             return CommonElevatedButton(
-                              label: isPlayed ? time : "Lucky Spin",
+                              label:
+                                  isPlayed ? time : appLocalization.luckySpin,
                               width: size.width - 50,
                             );
                           }),

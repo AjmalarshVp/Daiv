@@ -8,6 +8,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationItem {
   final String title;
@@ -61,10 +62,12 @@ class NotificationAllState extends State<NotificationAll>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Notifications'),
+      appBar: CustomAppBar(
+        title: appLocalization.notifications,
+      ),
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
@@ -115,12 +118,12 @@ class NotificationAllState extends State<NotificationAll>
                         _bloc.add(GetNotification(type: 'GENERAL'));
                       }
                     },
-                    tabs: const [
+                    tabs: [
                       Tab(
-                        text: 'All',
+                        text: appLocalization.all,
                       ),
                       Tab(
-                        text: 'General',
+                        text: appLocalization.general,
                       )
                     ],
                   ),
@@ -201,10 +204,10 @@ class NotificationAllState extends State<NotificationAll>
                               ),
                             );
                           } else {
-                            return const Column(
+                            return Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text('No notification'),
+                                Text(appLocalization.noNotification),
                               ],
                             );
                           }
@@ -281,10 +284,10 @@ class NotificationAllState extends State<NotificationAll>
                               ),
                             );
                           } else {
-                            return const Column(
+                            return Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text('No notification'),
+                                Text(appLocalization.noNotification),
                               ],
                             );
                           }

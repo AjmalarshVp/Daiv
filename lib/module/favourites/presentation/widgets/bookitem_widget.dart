@@ -2,6 +2,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
@@ -16,12 +17,15 @@ class BookItemWidget extends StatelessWidget {
   const BookItemWidget({
     super.key,
     required this.bookItem,
-    required this.onLike, required this.onBack,
+    required this.onLike,
+    required this.onBack,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     final style = theme.extension<TextStyleThemeExtension>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,8 +33,8 @@ class BookItemWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Books',
+            Text(
+              appLocalization.books,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -39,14 +43,16 @@ class BookItemWidget extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                context.push(
-                  Routes.bookShowMore,
-                ).whenComplete(()=>onBack.call());
+                context
+                    .push(
+                      Routes.bookShowMore,
+                    )
+                    .whenComplete(() => onBack.call());
               },
               child: Container(
                 padding: const EdgeInsets.all(4.0),
-                child:  Text(
-                  "Show More",
+                child: Text(
+                  appLocalization.showMore,
                   style: style.medium14!.copyWith(
                     color: const Color(0xFF8C5E26),
                     decoration: TextDecoration.underline,

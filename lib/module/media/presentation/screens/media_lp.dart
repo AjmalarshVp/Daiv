@@ -20,8 +20,8 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class MediaLandingPage extends StatefulWidget {
   const MediaLandingPage({super.key});
@@ -213,7 +213,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         .continueReadingResponses.isEmpty)
                                       Container(
                                           padding: const EdgeInsets.all(10),
-                                          height: 145.h,
+                                          height: 160.h,
                                           decoration: BoxDecoration(
                                             border: Border.all(
                                                 color: const Color(0xffCD9738),
@@ -226,17 +226,21 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 MainAxisAlignment.spaceAround,
                                             children: [
                                               Text(
-                                                appLocalization.letTheWordsOfSages,
+                                                appLocalization
+                                                    .letTheWordsOfSages,
                                                 textAlign: TextAlign.center,
                                                 style: themeData
                                                     .extension<
                                                         TextStyleThemeExtension>()
                                                     ?.bold16,
+                                                maxLines: 3,
+                                                overflow: TextOverflow.ellipsis,
                                               ),
                                               CommonElevatedButton(
-                                                width: 135,
-                                                height: 35,
-                                                label:appLocalization.exploreBooks,
+                                                width: 150,
+                                                height: 35.h,
+                                                label: appLocalization
+                                                    .exploreBooks,
                                                 onPressed: () {
                                                   context
                                                       .push(Routes.booksScreen)

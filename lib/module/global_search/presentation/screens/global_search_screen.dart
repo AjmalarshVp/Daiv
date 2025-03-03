@@ -1,7 +1,5 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/community_screen/data/community_posts_model.dart'
-    as comm;
 import 'package:daiv/module/global_search/data/searc_video_model.dart';
 import 'package:daiv/module/global_search/data/search_book_model.dart';
 import 'package:daiv/module/global_search/data/search_community_model.dart';
@@ -18,6 +16,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/books_card.dart';
 import '../widgets/coming_soon.dart';
@@ -33,12 +32,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   final TextEditingController _editingController = TextEditingController();
   final SearchBloc _bloc = SearchBloc(SearchRepository());
 
-  final List<Map<String, String>> categories = [
-    {'icon': SvgIcons.songIcon, 'name': 'Music'},
-    {'icon': SvgIcons.videoIcon, 'name': 'Videos'},
-    {'icon': SvgIcons.bookIcon, 'name': 'Books'},
-  ];
-
   List<SearchVideoModel> videoResponseList = [];
   List<BookSearch> bookResponseList = [];
   List<SearchMusicModel> music = [];
@@ -51,6 +44,14 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
+    final List<Map<String, String>> categories = [
+      {'icon': SvgIcons.songIcon, 'name': appLocalization.music},
+      {'icon': SvgIcons.videoIcon, 'name': appLocalization.videos},
+      {'icon': SvgIcons.bookIcon, 'name': appLocalization.books},
+    ];
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
@@ -93,7 +94,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 focusedBorder: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 errorBorder: InputBorder.none,
-                hintText: 'Search',
+                hintText: appLocalization.search,
                 contentPadding: const EdgeInsets.only(top: 13),
                 hintStyle: theme
                     .extension<TextStyleThemeExtension>()!
@@ -220,8 +221,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                   isBooksEmpty &&
                                   isVideosEmpty &&
                                   isCommunityPostsEmpty)
-                                const Center(
-                                  child: Text('No Results found'),
+                                Center(
+                                  child: Text(appLocalization.noResultsFound),
                                 )
                               else
                                 BlocBuilder<SearchBloc, SearchState>(

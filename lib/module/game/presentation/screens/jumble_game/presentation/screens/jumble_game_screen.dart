@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -27,8 +26,8 @@ class JumbleGameScreen extends StatefulWidget {
 
 class _JumbleGameScreenState extends State<JumbleGameScreen> {
   List<String> availableWords = [];
-  List<List<String>> rows = [];
-  Set<String> selectedWords = {};
+  List<List<WordSelection>> rows = [];
+  Set<int> selectedWordIndices = {};
   final ValueNotifier<double> timeVal = ValueNotifier<double>(30);
   late Timer? timer;
 
@@ -43,21 +42,26 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
     rows = List.generate(rowCount, (index) => []);
   }
 
-  void onWordTapped(String word, JumbleWordGameModel data) {
+  void onWordTapped(int index, String word, JumbleWordGameModel data) {
     setState(() {
-      if (selectedWords.contains(word)) {
-        // Remove word from rows and selected list
-        selectedWords.remove(word);
+      if (selectedWordIndices.contains(index)) {
+        // Remove the specific word occurrence
+        selectedWordIndices.remove(index);
         for (var row in rows) {
-          row.remove(word);
+          print('row $row');
+          int wordIndex =
+              row.indexWhere((w) => w.word == word && w.index == index);
+          if (wordIndex != -1) {
+            row.removeAt(wordIndex);
+          }
         }
       } else {
         // Add word to first available row
         for (int i = 0; i < rows.length; i++) {
           if (rows[i].length <
               data.rowIndexAndWordCounts[i].wordCount!.toInt()) {
-            rows[i].add(word);
-            selectedWords.add(word);
+            rows[i].add(WordSelection(word: word, index: index));
+            selectedWordIndices.add(index);
             break;
           }
         }
@@ -283,7 +287,8 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                               onTap: !isTimesUp
                                   ? () {
                                       final word = availableWords[index];
-                                      onWordTapped(word, jumbleWordData!);
+                                      onWordTapped(
+                                          index, word, jumbleWordData!);
                                     }
                                   : null,
                               child: Container(
@@ -293,12 +298,12 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    gradient: selectedWords
-                                            .contains(availableWords[index])
-                                        ? null
-                                        : theme
-                                            .extension<CustomCardTheme>()!
-                                            .outLineDisableBorderGradient,
+                                    gradient:
+                                        selectedWordIndices.contains(index)
+                                            ? null
+                                            : theme
+                                                .extension<CustomCardTheme>()!
+                                                .outLineDisableBorderGradient,
                                   ),
                                   child: Container(
                                     height: 44.h,
@@ -307,8 +312,7 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(12),
-                                      color: selectedWords
-                                              .contains(availableWords[index])
+                                      color: selectedWordIndices.contains(index)
                                           ? const Color(0xffD0CBBD)
                                           : Colors.white,
                                     ),
@@ -343,43 +347,47 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
                             ),
                           ],
                           borderRadius: BorderRadius.circular(10),
-                          gradient:
-                              availableWords.length == selectedWords.length
-                                  ? theme
-                                      .extension<CustomCardTheme>()!
-                                      .outLineBorderGradient
-                                  : null,
+                          gradient: availableWords.length ==
+                                  selectedWordIndices.length
+                              ? theme
+                                  .extension<CustomCardTheme>()!
+                                  .outLineBorderGradient
+                              : null,
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(1.0),
                           child: CommonElevatedButton(
                             label: appLocalization.check,
                             bgColor: Colors.white,
-                            textColor:
-                                availableWords.length == selectedWords.length
-                                    ? Colors.black
-                                    : const Color(0xffACAEC3),
+                            textColor: availableWords.length ==
+                                    selectedWordIndices.length
+                                ? Colors.black
+                                : const Color(0xffACAEC3),
                             isDisable: isResultsChecking,
-                            labelTStyle:
-                                availableWords.length == selectedWords.length
-                                    ? const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                      )
-                                    : TextStyle(
-                                        fontWeight: FontWeight.normal,
-                                        color: theme.disabledColor,
-                                        fontSize: 16,
-                                      ),
+                            labelTStyle: availableWords.length ==
+                                    selectedWordIndices.length
+                                ? const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  )
+                                : TextStyle(
+                                    fontWeight: FontWeight.normal,
+                                    color: theme.disabledColor,
+                                    fontSize: 16,
+                                  ),
                             onPressed: () {
                               if (availableWords.length ==
-                                  selectedWords.length) {
+                                  selectedWordIndices.length) {
                                 List<Map<String, dynamic>> resultRows = [];
                                 int idx = 1;
                                 for (var i in rows) {
                                   resultRows.add({
                                     "rowNumber": idx++,
-                                    "shloka": i.join('&').trim(),
+                                    "shloka": i
+                                        .map((wordSelection) =>
+                                            wordSelection.word)
+                                        .join('&')
+                                        .trim(),
                                   });
                                 }
                                 context.read<JumbleBloc>().add(
@@ -430,7 +438,9 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
             ),
           ),
           child: TextWidget(
-            textContent: rows[rowIndex].join(' '),
+            textContent: rows[rowIndex]
+                .map((wordSelection) => wordSelection.word)
+                .join(' '),
             tStyle: theme
                 .extension<TextStyleThemeExtension>()!
                 .semiBold12!
@@ -486,7 +496,9 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: TextWidget(
-              textContent: rows[rowIndex].join(' '),
+              textContent: rows[rowIndex]
+                  .map((wordSelection) => wordSelection.word)
+                  .join(' '),
               tStyle: theme
                   .extension<TextStyleThemeExtension>()!
                   .semiBold12!
@@ -499,5 +511,17 @@ class _JumbleGameScreenState extends State<JumbleGameScreen> {
         10.wGap,
       ],
     );
+  }
+}
+
+class WordSelection {
+  final String word;
+  final int index;
+
+  WordSelection({required this.word, required this.index});
+
+  @override
+  String toString() {
+    return 'WORD -> $word, INDEX -> $index';
   }
 }

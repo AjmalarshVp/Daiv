@@ -265,7 +265,7 @@ class _SingleDExploreTempleScreenState
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
-                          overflow: TextOverflow.ellipsis,
+                          // overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -277,12 +277,12 @@ class _SingleDExploreTempleScreenState
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
                         ?.bold18!,
-                    overflow: TextOverflow.ellipsis,
+                    // overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     widget.temple.desc ?? '',
-                    overflow: TextOverflow.ellipsis,
+                    // overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
                         ?.bold16!,
@@ -290,7 +290,7 @@ class _SingleDExploreTempleScreenState
                   const SizedBox(height: 8),
                   Text(
                     widget.temple.mandirTimings ?? '',
-                    overflow: TextOverflow.ellipsis,
+                    // overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
                         ?.bold14!,
@@ -300,7 +300,7 @@ class _SingleDExploreTempleScreenState
                     onTap: () => launchURL(widget.temple.mandirWebsite),
                     child: Text(
                       widget.temple.mandirWebsite ?? '',
-                      overflow: TextOverflow.ellipsis,
+                      // overflow: TextOverflow.ellipsis,
                       style: Theme.of(context)
                           .extension<TextStyleThemeExtension>()
                           ?.bold14!,

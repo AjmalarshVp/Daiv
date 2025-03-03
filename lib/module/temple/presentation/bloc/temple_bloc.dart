@@ -1,13 +1,18 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:math';
-
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:daiv/module/temple/model/arti_search_model.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
+import 'package:daiv/module/temple/model/local_temple.dart';
+import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:path_provider/path_provider.dart';
 
 part 'temple_event.dart';
 part 'temple_state.dart';
@@ -20,6 +25,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     on<GetTempleGodEvent>(_getTempleGod);
     on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
     on<SearchArtiEvent>(_searchArtiEvent);
+    on<CheckIfMandirSelected>(_checkIfMandirSelected);
   }
 
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
@@ -87,14 +93,45 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
 
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
     try {
-      GetConfiguredTempleModel data = await repository.getConfiguredTemple();
-      print('on event');
-      print(data);
-      emit(TempleGodState(
-          gods: data.frameDietyUrlMapList,
-          len: data.frameDietyUrlMapList.length));
+      List<LocalTemple> selectedData = HiveHelper.getSelectedFiles();
+      if (selectedData.isNotEmpty) {
+        print("Using stored selected data from Hive");
+        emit(
+          TempleGodState(
+            gods: selectedData
+                .map((e) => FrameDietyUrlMapList(
+                      deityId: e.id,
+                      beejMantraName: '${e.id}-beejMantra',
+                      beejMantraUrl: e.beejMantraPath,
+                      stotraName: '${e.id}-stotra',
+                      stotraUrl: e.stotraPath,
+                      framePosition: 0,
+                      dietyUrl: e.imagePath,
+                    ))
+                .toList(),
+          ),
+        );
+      } else {
+        print("No stored data found. Fetching from API...");
+        GetConfiguredTempleModel data = await repository.getConfiguredTemple();
+        for (var item in data.frameDietyUrlMapList) {
+          await downloadAndSaveFile(
+            item.beejMantraUrl,
+            '${item.deityId}-beejMantra.mp3',
+            item.deityId,
+            item.dietyUrl,
+          );
+          await downloadAndSaveFile(
+            item.stotraUrl,
+            '${item.deityId}-stotra.mp3',
+            item.deityId,
+            item.dietyUrl,
+          );
+        }
+        emit(TempleGodState(gods: data.frameDietyUrlMapList));
+      }
     } catch (e) {
-      //
+      print("Error: $e");
     }
   }
 
@@ -114,6 +151,72 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
       emit(AllArtiStata(songs: model.content));
     } catch (e) {
       emit(AllArtiStata(songs: []));
+    }
+  }
+
+  void _checkIfMandirSelected(
+    CheckIfMandirSelected event,
+    Emitter<TempleState> emit,
+  ) async {
+    final dir = await getApplicationDocumentsDirectory();
+    final files = dir.listSync();
+    for (var file in files) {
+      if (file is File && (file.path.endsWith('.jpg'))) {
+        print('ond');
+        return emit(TempleSelectedState(true));
+      }
+    }
+    return emit(TempleSelectedState(false));
+  }
+
+  Future<(String, String)> downloadAndSaveFile(
+    String audioUrl,
+    String fileName,
+    int deityId,
+    String imageUrl,
+  ) async {
+    LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
+
+    if (existingFile != null &&
+        ((fileName.contains("beejMantra") &&
+                existingFile.beejMantraPath.isNotEmpty) ||
+            (fileName.contains("stotra") &&
+                existingFile.stotraPath.isNotEmpty))) {
+      print("$fileName already exists in Hive. Skipping download.");
+      return fileName.contains("beejMantra")
+          ? (existingFile.beejMantraPath, existingFile.imagePath)
+          : (existingFile.stotraPath, existingFile.imagePath);
+    }
+
+    Directory appDocDir = await getApplicationDocumentsDirectory();
+    String path = "${appDocDir.path}/$fileName";
+    String imagePath = '${appDocDir.path}/$deityId.jpg';
+
+    try {
+      var response = await Dio().download(audioUrl, path);
+      var imageRes = await Dio().download(imageUrl, imagePath);
+      if (response.statusCode == 200 && imageRes.statusCode == 200) {
+        print("$fileName downloaded successfully!");
+
+        LocalTemple newFile = LocalTemple(
+          id: deityId,
+          beejMantraPath: fileName.contains("beejMantra")
+              ? path
+              : (existingFile?.beejMantraPath ?? ""),
+          stotraPath: fileName.contains("stotra")
+              ? path
+              : (existingFile?.stotraPath ?? ""),
+          imagePath: imagePath,
+        );
+        await HiveHelper.saveFile(newFile);
+
+        return (path, imagePath);
+      } else {
+        throw Exception("Failed to download $fileName");
+      }
+    } catch (e) {
+      print("Error downloading $fileName: $e");
+      return ("", "");
     }
   }
 }

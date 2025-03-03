@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,11 @@ class NotificationCardS extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (path == Routes.astroLandingScreen) {
-          context.push(Routes.astroLandingScreen, extra: true);
+          context.push(Routes.astroLandingScreen,
+              extra: AstroPram(
+                isNotFromHome: true,
+                needBack: true,
+              ));
         } else if (path == '/reelsLandingPage') {
           context.push(Routes.profileLandingPage);
         } else if (path == Routes.homeScreen) {
@@ -146,8 +151,13 @@ class NotificationCardS extends StatelessWidget {
                       TextButton(
                         onPressed: () {
                           if (path == Routes.astroLandingScreen) {
-                            context.push(Routes.astroLandingScreen,
-                                extra: true);
+                            context.push(
+                              Routes.astroLandingScreen,
+                              extra: AstroPram(
+                                needBack: true,
+                                isNotFromHome: true,
+                              ),
+                            );
                           } else if (path == '/reelsLandingPage') {
                             context.push(Routes.profileLandingPage);
                           } else if (path == Routes.homeScreen) {

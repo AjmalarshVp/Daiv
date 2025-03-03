@@ -40,8 +40,6 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
   }
 
   void getDefaultSelectedLanguage() async {
-    final appLocalization = AppLocalizations.of(context)!;
-
     final locale = await SecureStorage()
             .read(key: SecureStorageEnum.selectedLocale.name) ??
         'en_US';

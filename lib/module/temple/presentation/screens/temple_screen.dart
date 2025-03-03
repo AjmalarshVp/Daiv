@@ -76,33 +76,15 @@ class _TempleScreenState extends State<TempleScreen>
     super.dispose();
   }
 
-  Future<File?> getLocalImageFile(String imageUrl, String name) async {
-    final path = await getLocalImagePath(imageUrl, name);
+  Future<File?> getLocalImageFile(String name) async {
+    final path = await getLocalImagePath(name);
     final file = File(path);
     return file.existsSync() ? file : null;
-  }
-
-  Future<File> downloadAndSaveImage(String imageUrl, String name) async {
-    final path = await getLocalImagePath(imageUrl, name);
-    final file = File(path);
-
-    try {
-      var response = await Dio().download(imageUrl, path);
-      if (response.statusCode == 200) {
-        return file;
-      } else {
-        throw Exception("Failed to download image");
-      }
-    } catch (e) {
-      print("Error downloading image: $e");
-      rethrow;
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
     final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       resizeToAvoidBottomInset: false,
@@ -244,14 +226,15 @@ class _TempleScreenState extends State<TempleScreen>
                                     return SizedBox(
                                       width: 345.w,
                                       child: FutureBuilder<File?>(
-                                        future: getLocalImageFile(item.dietyUrl,
-                                            item.deityId.toString()),
+                                        future: getLocalImageFile(
+                                          item.deityId.toString(),
+                                        ),
                                         builder: (context, snapshot) {
                                           if (snapshot.connectionState ==
                                               ConnectionState.waiting) {
                                             return const Center(
                                                 child:
-                                                    CircularProgressIndicator()); // Show loader
+                                                    CircularProgressIndicator());
                                           }
 
                                           if (snapshot.hasData &&
@@ -262,8 +245,9 @@ class _TempleScreenState extends State<TempleScreen>
                                           } else {
                                             return FutureBuilder<File>(
                                               future: downloadAndSaveImage(
-                                                  item.dietyUrl,
-                                                  item.deityId.toString()),
+                                                item.dietyUrl,
+                                                item.deityId.toString(),
+                                              ),
                                               builder:
                                                   (context, downloadSnapshot) {
                                                 if (downloadSnapshot

@@ -148,9 +148,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: 'support@daiv.co.in'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                 SnackBar(
                                     content:
-                                        Text('Email copied to clipboard!')),
+                                        Text(appLocalization.emailCopiedToClipBoard)),
                               );
                               Navigator.pop(context);
                             },
@@ -483,56 +483,56 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                         DonationWidget(
                           donations: templeData!.donations,
                           onDonationAdd1: (v, title) {
-                            print('val is $v');
-                            for (var i in AllData.donations) {
-                              if (i.itemName != title) {
-                                AllData.donations.add(
-                                  Donation(
-                                    itemId: 0,
-                                    itemName: title,
-                                    description: '',
-                                    price: v,
-                                    thumbnailUrl: '',
-                                    itemType: '',
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
+                            // print('val is $v');
+                            // for (var i in AllData.donations) {
+                            //   if (i.itemName != title) {
+                            //     AllData.donations.add(
+                            //       Donation(
+                            //         itemId: 0,
+                            //         itemName: title,
+                            //         description: '',
+                            //         price: v,
+                            //         thumbnailUrl: '',
+                            //         itemType: '',
+                            //       ),
+                            //     );
+                            //     calculateTotalAmount();
+                            //   }
+                            // }
                           },
                           onDonationAdd2: (v, title) {
-                            for (var i in AllData.donations) {
-                              if (i.itemName != title) {
-                                AllData.donations.add(
-                                  Donation(
-                                    itemId: 0,
-                                    itemName: title,
-                                    description: '',
-                                    price: v,
-                                    thumbnailUrl: '',
-                                    itemType: '',
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
+                            // for (var i in AllData.donations) {
+                            //   if (i.itemName != title) {
+                            //     AllData.donations.add(
+                            //       Donation(
+                            //         itemId: 0,
+                            //         itemName: title,
+                            //         description: '',
+                            //         price: v,
+                            //         thumbnailUrl: '',
+                            //         itemType: '',
+                            //       ),
+                            //     );
+                            //     calculateTotalAmount();
+                            //   }
+                            // }
                           },
                           onDonationAdd3: (v, title) {
-                            for (var i in AllData.donations) {
-                              if (i.itemName != title) {
-                                AllData.donations.add(
-                                  Donation(
-                                    itemId: 0,
-                                    itemName: title,
-                                    description: '',
-                                    price: v,
-                                    thumbnailUrl: '',
-                                    itemType: '',
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
+                            // for (var i in AllData.donations) {
+                            //   if (i.itemName != title) {
+                            //     AllData.donations.add(
+                            //       Donation(
+                            //         itemId: 0,
+                            //         itemName: title,
+                            //         description: '',
+                            //         price: v,
+                            //         thumbnailUrl: '',
+                            //         itemType: '',
+                            //       ),
+                            //     );
+                            //     calculateTotalAmount();
+                            //   }
+                            // }
                           },
                         ),
                     if (templeData != null)
@@ -700,6 +700,7 @@ class DonationWidget extends StatelessWidget {
           ),
           children: List.generate(donations.length, (idx) {
             return DonationItem(
+              price: donations[idx].price?.toInt() ?? 0,
               imageUrl: donations[idx].thumbnailUrl ?? '',
               title: donations[idx].itemName ?? "",
               description: 'Minimum Amount - ₹${donations[idx].price}',
@@ -750,6 +751,7 @@ class DonationItem extends StatefulWidget {
   final String title;
   final String description;
   final void Function(int) onDonateButtonClick;
+  final int price;
 
   const DonationItem({
     super.key,
@@ -757,6 +759,7 @@ class DonationItem extends StatefulWidget {
     required this.title,
     required this.description,
     required this.onDonateButtonClick,
+    required this.price,
   });
 
   @override
@@ -765,7 +768,7 @@ class DonationItem extends StatefulWidget {
 
 class _DonationItemState extends State<DonationItem> {
   bool isTextFieldVisible = false;
-  int minimumAmount = 800;
+  // int minimumAmount = 800;
   final _donateController = TextEditingController();
 
   @override
@@ -825,12 +828,11 @@ class _DonationItemState extends State<DonationItem> {
           ),
 
           Text(
-            appLocalization.minimumAmountDonation(minimumAmount.toString(), ),
+            appLocalization.minimumAmountDonation(widget.price.toString(), ),
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),
           ),
-
           // Text(
           //
           //
@@ -870,15 +872,15 @@ class _DonationItemState extends State<DonationItem> {
                         hintText: appLocalization.amount,
                         suffix: GestureDetector(
                           onTap: () {
-                            if (isTextFieldVisible) {
-                              final amount =
-                                  int.parse(_donateController.text.trim());
-                              if (amount >= minimumAmount) {
-                                widget.onDonateButtonClick(amount);
-                              }
-                            } else {
-                              widget.onDonateButtonClick(0);
-                            }
+                            // if (isTextFieldVisible) {
+                            //   final amount =
+                            //       int.parse(_donateController.text.trim());
+                            //   if (amount >= minimumAmount) {
+                            //     widget.onDonateButtonClick(amount);
+                            //   }
+                            // } else {
+                            //   widget.onDonateButtonClick(0);
+                            // }
                           },
                           child: GradientBorderContainer(
                             height: 32,
@@ -1122,7 +1124,7 @@ class _ProductItemState extends State<ProductItem> {
                   borderRadius: 12,
                   padding: EdgeInsets.zero,
                   child: Text(
-                    '${widget.weight} ${appLocalization.grams} ',
+                    widget.weight,
                   ),
                 ),
               ],

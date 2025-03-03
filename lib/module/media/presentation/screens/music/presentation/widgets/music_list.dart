@@ -2,7 +2,6 @@ import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
-import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -49,17 +48,20 @@ class _MusicListState extends State<MusicList> {
       isFavList.add(i.favourite);
     }
     super.initState();
+
+
   }
 
   @override
   Widget build(BuildContext context) {
+    print("..First..........$isFavList");
     final appLocalizations = AppLocalizations.of(context)!;
 
     return BlocProvider.value(
       value: musicBloc,
       child: ListView.builder(
         shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
+        // physics: const NeverScrollableScrollPhysics(),
         itemCount: widget.musicData.length,
         itemBuilder: (context, index) {
           final music = widget.musicData[index];
@@ -171,6 +173,7 @@ class _MusicListState extends State<MusicList> {
                             widget.musicData[index].favourite = value;
                           });
                         }
+                        print("...22.........$isFavList");
                       },
                       child: SizedBox(
                         height: 60,

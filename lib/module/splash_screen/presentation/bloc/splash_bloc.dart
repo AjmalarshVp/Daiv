@@ -40,8 +40,6 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
               value: response.expiry.toString());
           emit(SessionActive());
         } catch (e) {
-          // handle error if needed.
-          print(e.toString());
           return emit(NoActiveSession());
         }
       }

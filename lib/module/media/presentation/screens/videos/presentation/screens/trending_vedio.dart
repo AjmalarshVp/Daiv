@@ -43,6 +43,8 @@ class _TrendingVidState extends State<TrendingVideo> {
 
   bool canShare = true;
 
+  List<bool> favList = [];
+
   @override
   void initState() {
     _bloc = VideoBloc(VideoRepoImpl())..add(GetAllTrendingVideo());
@@ -89,6 +91,9 @@ class _TrendingVidState extends State<TrendingVideo> {
                           },
                           itemCount: widget.argument.model.length,
                           itemBuilder: (_, index) {
+                            favList.addAll(widget.argument.model.map(
+                              (e) => e.favourite,
+                            ));
 
                             return GestureDetector(
                               onTap: () {
@@ -97,7 +102,8 @@ class _TrendingVidState extends State<TrendingVideo> {
                                   extra: VideoArguments(
                                     url: widget.argument.model[index].videoUrl,
                                     title: widget.argument.model[index].title,
-                                    isFav: widget.argument.model[index].favourite,
+                                    isFav:
+                                        widget.argument.model[index].favourite,
                                     id: widget.argument.model[index].id,
                                     desc: widget
                                         .argument.model[index].description,
@@ -186,9 +192,11 @@ class _TrendingVidState extends State<TrendingVideo> {
                                       touchableWidth: 30.w,
                                       onTap: () => _showCustomBottomSheet(
                                           context,
-                                          widget
-                                              .argument.model[index].favourite,
-                                          widget.argument.model[index].id),
+                                          favList[index],
+                                          // widget
+                                          //     .argument.model[index].favourite,
+                                          widget.argument.model[index].id,
+                                          index),
                                       icon: SvgIcons.menuThreeDot,
                                     ),
                                   ],
@@ -211,10 +219,145 @@ class _TrendingVidState extends State<TrendingVideo> {
     );
   }
 
+  // void videoBottomSheet(
+  //   BuildContext ctx,
+  //   BuildContext blocCtx,
+  //   bool isFav,
+  //   int id, {
+  //   bool isTrending = false,
+  //   bool isRecentlyPlayed = false,
+  //   bool isAll = false,
+  //   int categoryId = -1,
+  //   required int index,
+  // }) {
+  //   final theme = Theme.of(context);
+  //
+  //   showModalBottomSheet(
+  //     backgroundColor: theme.cardColor,
+  //     elevation: 0,
+  //     context: ctx,
+  //     isScrollControlled: true,
+  //     builder: (BuildContext context) {
+  //       final appLocalizations = AppLocalizations.of(context)!;
+  //
+  //       return BlocProvider.value(
+  //         value: _bloc,
+  //         child: BlocListener<VideoBloc, VideoState>(
+  //           listener: (context, state) {
+  //             if (state is FavState) {
+  //               if (state.result) {
+  //                 favList[index] = true;
+  //                 CustomSnackBar(
+  //                         context: context,
+  //                         message: appLocalizations.addedToFavorites)
+  //                     .showSuccess();
+  //               } else {
+  //                 CustomSnackBar(
+  //                         context: context,
+  //                         message: appLocalizations.removedFromFavorites)
+  //                     .showSuccess();
+  //               }
+  //               if (isAll) {
+  //                 BlocProvider.of<VideoBloc>(blocCtx)
+  //                     .add(GetCategoryVideo(id: categoryId.toString()));
+  //                 _bloc.add(GetAllCategory());
+  //               }
+  //               if (isRecentlyPlayed) {
+  //                 _bloc.add(GetAllRecentVideo());
+  //               }
+  //               if (isTrending) {
+  //                 _bloc.add(GetAllTrendingVideo());
+  //               }
+  //             } else {
+  //               // context.pop();
+  //             }
+  //           },
+  //           child: CustomBottomSheetContent(
+  //             outerPadding: EdgeInsets.zero,
+  //             height: 120.h,
+  //             widget: SizedBox(
+  //               width: MediaQuery.of(context).size.width,
+  //               child: Column(
+  //                 children: [
+  //                   GestureDetector(
+  //                     onTap: () {
+  //                       _bloc.add(DoFavEvent(id: id.toString()));
+  //                     },
+  //                     child: Row(
+  //                       children: [
+  //                         CustomSvgIcons(
+  //                           icon: isFav
+  //                               ? SvgIcons.favFilledIcon
+  //                               : SvgIcons.favIcon,
+  //                         ),
+  //                         10.wGap,
+  //                         TextWidget(
+  //                           textContent: isFav
+  //                               ? appLocalizations.removedFromFavorites
+  //                               : appLocalizations.addedToFavorites,
+  //                           tStyle: theme
+  //                               .extension<TextStyleThemeExtension>()!
+  //                               .bold16!
+  //                               .copyWith(
+  //                                 color: const Color(0xff2C2C39),
+  //                               ),
+  //                         )
+  //                       ],
+  //                     ),
+  //                   ),
+  //                   15.hGap,
+  //                   GestureDetector(
+  //                     onTap: () async {
+  //                       ShareResult result;
+  //                       if (canShare) {
+  //                         canShare = false;
+  //
+  //                         result = await Share.share(
+  //                             appLocalizations.videoShareTemplates);
+  //
+  //                         if (result.status == ShareResultStatus.dismissed ||
+  //                             result.status == ShareResultStatus.success) {
+  //                           canShare = true;
+  //                         }
+  //                       }
+  //                     },
+  //                     child: Row(
+  //                       children: [
+  //                         CustomSvgIcons(
+  //                           icon: SvgIcons.shareIcon,
+  //                           color: theme
+  //                               .extension<CustomColors>()!
+  //                               .grayColors
+  //                               .secondColor,
+  //                         ),
+  //                         10.wGap,
+  //                         TextWidget(
+  //                           textContent: appLocalizations.share,
+  //                           tStyle: theme
+  //                               .extension<TextStyleThemeExtension>()!
+  //                               .bold16!
+  //                               .copyWith(
+  //                                 color: const Color(0xff2C2C39),
+  //                               ),
+  //                         )
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+
   void _showCustomBottomSheet(
     BuildContext ctx,
     bool isFav,
     int id,
+    int index,
   ) {
     final theme = Theme.of(context);
 
@@ -249,14 +392,18 @@ class _TrendingVidState extends State<TrendingVideo> {
                               context.pop();
 
                               if (state.result) {
+                                favList[index] = true;
                                 CustomSnackBar(
                                         context: context,
-                                        message: appLocalizations.addedToFavorites)
+                                        message:
+                                            appLocalizations.addedToFavorites)
                                     .showSuccess();
                               } else {
+                                favList[index] = false;
                                 CustomSnackBar(
                                         context: context,
-                                        message: appLocalizations.removedFromFavorites)
+                                        message: appLocalizations
+                                            .removedFromFavorites)
                                     .showSuccess();
                               }
                               _bloc.add(GetAllTrendingVideo());
@@ -268,7 +415,7 @@ class _TrendingVidState extends State<TrendingVideo> {
                           builder: (context, state) {
                             if (state is FavState) {
                               return CustomSvgIcons(
-                                icon: state.result
+                                icon: favList[index]
                                     ? SvgIcons.favIcon
                                     : SvgIcons.heartIcon,
                                 color: theme
@@ -287,8 +434,9 @@ class _TrendingVidState extends State<TrendingVideo> {
                       ),
                       10.wGap,
                       TextWidget(
-                        textContent:
-                            isFav ? appLocalizations.removedFromFavorites : appLocalizations.addedToFavorites,
+                        textContent: isFav
+                            ? appLocalizations.removedFromFavorites
+                            : appLocalizations.addedToFavorites,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!

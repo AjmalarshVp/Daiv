@@ -5,6 +5,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class GameDialogBox {
@@ -14,6 +15,8 @@ class GameDialogBox {
       VoidCallback? onTap,
       VoidCallback? onBackButton}) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -40,7 +43,7 @@ class GameDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Oh no !',
+                  textContent: appLocalization.ohNo,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -49,8 +52,7 @@ class GameDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: desc ??
-                      'Luck not in your favour, read your today’s Astro and try again tomorrow..',
+                  textContent: desc ?? appLocalization.luckNotInFav,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -63,7 +65,7 @@ class GameDialogBox {
                 const Spacer(),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: buttonName ?? 'Read Astro',
+                  label: buttonName ?? appLocalization.readAstro,
                   bgColor: Colors.white,
                   buttonWidget: Center(
                     child: TextWidget(
@@ -71,7 +73,7 @@ class GameDialogBox {
                           .extension<TextStyleThemeExtension>()!
                           .bold16!
                           .copyWith(color: Colors.black),
-                      textContent: buttonName ?? 'Read Astro',
+                      textContent: buttonName ?? appLocalization.readAstro,
                     ),
                   ),
                   onPressed: onTap,
@@ -86,6 +88,8 @@ class GameDialogBox {
 
   static showNiceJobDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -109,7 +113,7 @@ class GameDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Nice job',
+                  textContent: appLocalization.niceJob,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -122,7 +126,7 @@ class GameDialogBox {
                     context.pop();
                   },
                   child: TextWidget(
-                    textContent: 'Try Again!!',
+                    textContent: appLocalization.tryAgainF,
                     tStyle: theme
                         .extension<TextStyleThemeExtension>()!
                         .regular14!
@@ -133,8 +137,7 @@ class GameDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent: 'Oops! Not quite right this time. Don'
-                      't worry, try again!',
+                  textContent: appLocalization.oopsText,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -144,7 +147,7 @@ class GameDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Read Astro',
+                  label: appLocalization.readAstro,
                   bgColor: Colors.white,
                   buttonWidget: Center(
                     child: TextWidget(
@@ -152,7 +155,7 @@ class GameDialogBox {
                           .extension<TextStyleThemeExtension>()!
                           .bold16!
                           .copyWith(color: Colors.black),
-                      textContent: 'Read Astro',
+                      textContent: appLocalization.readAstro,
                     ),
                   ),
                 ),
@@ -166,6 +169,8 @@ class GameDialogBox {
 
   static showWellPlayedDialog(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -189,7 +194,7 @@ class GameDialogBox {
                   ),
                 ),
                 TextWidget(
-                  textContent: 'Good try!',
+                  textContent: appLocalization.goodTry,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -198,7 +203,7 @@ class GameDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Keep it up!!',
+                  textContent: appLocalization.keepItUp,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -208,8 +213,7 @@ class GameDialogBox {
                 ),
                 const Spacer(),
                 TextWidget(
-                  textContent:
-                      'Congratulations! Luck is in your favour today. ',
+                  textContent: appLocalization.congratulationsLuckInYourFavour,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -219,7 +223,7 @@ class GameDialogBox {
                 ),
                 CommonElevatedButton(
                   width: 135.w,
-                  label: 'Play Games',
+                  label: appLocalization.playGames,
                   bgColor: Colors.white,
                   buttonWidget: Center(
                     child: TextWidget(
@@ -227,7 +231,7 @@ class GameDialogBox {
                           .extension<TextStyleThemeExtension>()!
                           .bold16!
                           .copyWith(color: Colors.black),
-                      textContent: 'Play Games',
+                      textContent: appLocalization.playGames,
                     ),
                   ),
                 ),
@@ -242,6 +246,8 @@ class GameDialogBox {
   static showWohDialog(BuildContext context,
       {String? buttonName, String? desc, VoidCallback? onTap, int coins = 50}) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -258,7 +264,7 @@ class GameDialogBox {
             child: Column(
               children: [
                 TextWidget(
-                  textContent: 'Wohooo!',
+                  textContent: appLocalization.wohoooo,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
@@ -267,7 +273,7 @@ class GameDialogBox {
                       ),
                 ),
                 TextWidget(
-                  textContent: 'Earned $coins Coins !!',
+                  textContent: appLocalization.earned50Coins(coins),
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -280,7 +286,7 @@ class GameDialogBox {
                 const Spacer(),
                 TextWidget(
                   textContent:
-                      desc ?? 'Congratulations! Luck is in your favour today. ',
+                      desc ?? appLocalization.congratulationsLuckInYourFavour,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .regular14!
@@ -291,7 +297,7 @@ class GameDialogBox {
                 8.hGap,
                 CommonElevatedButton(
                   width: 135.w,
-                  label: buttonName ?? 'Play Games',
+                  label: buttonName ?? appLocalization.playGames,
                   bgColor: Colors.white,
                   buttonWidget: Center(
                     child: TextWidget(
@@ -299,7 +305,7 @@ class GameDialogBox {
                           .extension<TextStyleThemeExtension>()!
                           .bold16!
                           .copyWith(color: Colors.black),
-                      textContent: buttonName ?? 'Play Games',
+                      textContent: buttonName ?? appLocalization.playGames,
                     ),
                   ),
                   onPressed: onTap,

@@ -14,6 +14,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -94,6 +95,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => bloc,
       child: BlocConsumer<TarotBloc, TarotState>(
@@ -127,7 +129,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
         builder: (context, state) {
           return CustomScaffold(
             appBar: CustomAppBar(
-              title: 'Sacred Numbers',
+              title: appLocalization.sacredNumbers,
               action: [
                 CustomSvgIcons(
                   icon: SvgIcons.searchIcon,
@@ -162,8 +164,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       20.hGap,
                       TextWidget(
                         maxLines: 2,
-                        textContent:
-                            '"Pick a number to unveil it’s divine meaning."',
+                        textContent: '"${appLocalization.pickNumberMeaning}"',
                         tStyle: style.semiBold24!.copyWith(
                           color: Colors.black,
                         ),
@@ -243,7 +244,8 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                         children: [
                           10.hGap,
                           TextWidget(
-                            textContent: 'Come again to try your luck after :',
+                            textContent:
+                                appLocalization.comeAgainToTryLuckAfter,
                             tStyle: style.bold16!.copyWith(
                               color: Colors.black,
                             ),

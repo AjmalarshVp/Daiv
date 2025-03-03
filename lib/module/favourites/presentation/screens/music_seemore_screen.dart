@@ -7,6 +7,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/fav_repo_impl.dart';
@@ -31,8 +32,10 @@ class _MusicSeeMoreScreenState extends State<MusicSeeMoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return CustomScaffold(
-      appBar: CustomAppBar(title: 'Music'),
+      appBar: CustomAppBar(title: appLocalization.music),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.w),

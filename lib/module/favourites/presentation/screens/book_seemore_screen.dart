@@ -1,15 +1,14 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
-import 'package:daiv/module/favourites/data/book_model.dart';
 import 'package:daiv/module/favourites/domain/fav_repo_impl.dart';
 import 'package:daiv/module/favourites/presentation/bloc/fav_bloc.dart';
-import 'package:daiv/module/global_search/presentation/bloc/search_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class BookSeeMoreScreen extends StatefulWidget {
@@ -32,9 +31,11 @@ class _BookSeeMoreScreenState extends State<BookSeeMoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(title: 'Books'),
+      appBar: CustomAppBar(title: appLocalization.books),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
         child: BlocProvider(

@@ -12,6 +12,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -65,11 +66,11 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: 'Quiz',
+        title: appLocalization.quiz,
         action: [
           CustomSvgIcons(
             icon: SvgIcons.clockIcon,
@@ -142,13 +143,13 @@ class _QuizScreenState extends State<QuizScreen> {
                           image: NetworkImage(
                             state.question.image?.filePath ?? '',
                           ),
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                         ),
                       ),
                     ),
                     24.hGap,
                     Container(
-                      height: 119.h,
+                      height: 123.h,
                       alignment: Alignment.center,
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
                       decoration: const BoxDecoration(
@@ -261,7 +262,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ],
                 );
               } else if (state is NoQuizForToday) {
-                return const Center(child: Text('No quiz for today!'));
+                return Center(child: Text(appLocalization.noQuizForToday));
               } else if (state is ResultState) {
                 return const Center(
                     child: Text(

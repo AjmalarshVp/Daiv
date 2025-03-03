@@ -7,7 +7,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../domain/help_center_repository_impl.dart';
 import '../bloc/help_center_bloc.dart';
 import '../bloc/help_center_event.dart';
@@ -34,13 +34,14 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'Raised Issues',
+        title: appLocalization.raisedIssues,
         action: [
           GestureDetector(
             onTap: () => context.push(Routes.reportIssueScreen),
-            child: const Text('Report issue'),
+            child: Text(appLocalization.reportAnIssue),
           ),
           15.wGap,
         ],
@@ -100,12 +101,12 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                                 ),
                               ],
                             ),
-                            tabs: const [
+                            tabs: [
                               Tab(
-                                text: 'Open',
+                                text: appLocalization.open,
                               ),
                               Tab(
-                                text: 'Close',
+                                text: appLocalization.close,
                               ),
                             ],
                           ),
@@ -121,7 +122,7 @@ class _RaisedIssueScreenState extends State<RaisedIssueScreen>
                               if (state is ReportAnIssueLoadedState)
                                 const RaisedIssueListWidget(),
                               Center(
-                                child: Text("No results found"),
+                                child: Text(appLocalization.noResultsFound),
                               ),
                             ],
                           ),
