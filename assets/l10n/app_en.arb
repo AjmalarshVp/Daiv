@@ -16,7 +16,6 @@
   "communityChannelShare": "📢 Join the Temple Community Channel! 📢 \n\nStay connected with the temple! to get updted on important events, festivals, poojas and sevas. Stay connected! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleCommunity #StayConnected #DivineUpdates",
   "communityPostShare": "📢 Check Out the Latest Community Post! 📢 \n\nStay updated with the latest temple news, events, festivals, poojas, sevas and other spiritual content shared by the [temple name]. Be part of the divine community! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleUpdates #CommunityPost #StayInformed",
   "productAllItemShare": "🛍️ Explore this Sacred Pooja Item! 🛍️ \n\nDiscover a wide range of Pooja items and ritual essentials. Check out {product_name} & bring divine blessings into your life with every offering. 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PujaItems #SacredRituals #DivineEssentials",
-
   "poojaTypeShare": "🙏 Discover the Perfect Pooja for You! 🙏 \n\nCheck out this {Pooja_Name}! \nExplore a wide range of Poojas available on this app. Choose the one that resonates with you and bring divine blessings into your life. 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PujaType #DivineBlessings #SpiritualJourney",
   "purohitShare": "🙏 Find the Perfect Purohit for Your Rituals! 🙏 \n\nCheck Out Purohit {purohit_name}! \nExplore detailed profiles of purohits who perform Poojas and more rituals. Book the right expert to perform the rituals as per the shastras. 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PurohitServices #DivineRituals #SpiritualGuidance",
   "profileShare": "🌟 Begin Your Spiritual Journey! 🌟 \n\nCreate your personalized Mandir, enjoy devotional contents, get daily divine messages, explore temples, Pooja essentials, and more—all in one app! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#DivineJourney #SpiritualBliss #PersonalizedExperience #DaivApp",
@@ -96,7 +95,6 @@
   "viewDetails": "View Details",
   "spinBhagyaChakra": "Spin the Bhagyachakra",
   "loremIpsumDolor": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-
   "unlockRewards": "Unlock Sri Mudras & Coupons or reveal what the day holds for you with divine guidance & blessings.",
   "tryYourLuck": "Try your luck!",
   "getDivineMessage": "Get a Divine Message",
@@ -127,26 +125,13 @@
   "createYourPlayList": "Create your PlayList",
   "myPlaylist": "My PlayList",
   "craftDevotionSpace": "Create a space and offer your prayers in your busy life.",
-
   "templeShare": "📢 Discover Temple Services with Temple Share! 📢 \n\nExplore the {temple_name} offerings, including prasad, seva, and donation opportunities. Join divine services and support the temple''s growth! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleServices #SupportTheTemple #DivineGiving",
-
-
-
   "getPujaSamagri": "Get your Puja Samagri",
-
-
-
-
-
-
-
   "findPoojaNeeds": "Find everything you need for pooja, from samagri to sacred decor.",
   "skip": "Skip",
   "getStarted": "Get Started",
   "welcomeNextScreen": "Welcome to the next screen!",
-
   "receiveSpiritualBliss": "Perform rituals offer prayers and get the prasadam.",
-
   "createTempleSeekBlessings": "Create your temple and pray to your ishta Devatha.",
   "resumeReading": "Resume Reading",
   "startReading": "Start Reading",
@@ -161,8 +146,6 @@
   "continueWatching": "Continue Watching",
   "noBooksAvailable": "No books available",
   "tableOfContent": "Table of Contents",
-
-
   "chapter": "Chapter",
   "removedFromFavorites": "Removed from Favorites",
   "noPostsFound": "No posts found",
@@ -199,7 +182,6 @@
   "earnedMudras": "Earned {val} Sri Mudras!!",
   "ohNo": "Oh no !",
   "luckNotInFavour": "Read your today’s Astro and try again tomorrow..",
-
   "readAstro": "Read Astro",
   "keepItUp": "Keep it up!!",
   "samagri": "Samagri",
@@ -389,8 +371,6 @@
   "niceJob": "Nice job",
   "tryAgainE": "Try Again",
   "oopsTryAgain": "Not the right time. Don''t worry, try again!",
-
-
   "goodTry": "Good try!",
   "congratulationsLuckInYourFavour": "Congratulations! Luck is in your favour today.",
   "playGames": "Play Games",
@@ -552,9 +532,7 @@
   "betterLuckNextTime": "Better Luck next time",
   "earned15Mudras": "You’ve earned 15 Sri Mudras",
   "earned10Mudras": "You’ve earned 10 Sri Mudras",
-
   "luckyToday": "You have the blessing of goddess Lakshmi.",
-
   "noRewards": "Read your astro of the day, Come back tomorrow and spin again.",
   "tryAgain": "Try Again",
   "wellPlayed": "Well Played",
@@ -585,7 +563,6 @@
   "flowersKit": "Flowers Kit",
   "popularity": "Popularity",
   "popularAlbums": "Popular Albums",
-
   "aries": "Mesha",
   "taurus": "Vrishabha",
   "gemini": "Mithuna",
@@ -598,12 +575,6 @@
   "capricorn": "Makara",
   "aquarius": "Kumbha",
   "pisces": "Meena",
-
-
-
-
-
-
   "exploreSacredSigns": "Explore Sacred Signs",
   "bookPrasadam": "Book Prasadha",
   "tithi": "Tithi",

@@ -8,27 +8,22 @@
     "signup": "सेन आप",
     "login": "लॉगिन",
     "update": "अपडेट  ",
-
     "templeTemplates": "🌸 अपना मंदिर कभी भी, कहीं भी बनाएं! 🌸 \nव्यक्तिगत विशेषताओं के साथ शांति और भक्ति का अनुभव करें। अभी प्रयास करें! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualJourney #CreateYourTemple",
     "bhagyaChakraTemplates": "🌟 भाग्य चक्र घुमाएं! 🌟 \n\nभाग्य चक्र घुमाकर हर दिन अपनी किस्मत आज़माएं! इनाम जीतें या अपने लिए दिन का ज्ञानवर्धक संदेश खोजें! 🌸 \n\n🔗 https://daiv-877d4.web.app \n\nआज ही अपनी आध्यात्मिक यात्रा शुरू करें! 🙏 \n#BhagyaChakra #DailySpin",
     "tarotCardTemplates": "🌟 अपना दिव्य संदेश प्राप्त करें! 🌟 \n\nएक कार्ड चुनें और आज का दिव्य मार्गदर्शन जानें। ये संदेश के साथ आपकी आध्यात्मिक यात्रा प्रेरित और प्रकाशित हो! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\nज्ञान के साथ अपने दिन की शुरुआत करें! 🌸 \n#DivineMessage #DailyGuidance",
     "reelShareTemplates": "🌟 दिव्य क्षण साझा करें! 🌟 \n\nमैंने अभी क्लिप्स पर एक आध्यात्मिक क्षण साझा किया है—देखें और यात्रा में शामिल हो जाएं! चलिए, एक साथ जुड़ते हैं, प्रेरणा फैलाते हैं और सकारात्मकता का विस्तार करते हैं। जितना हम साझा करेंगे, उतना हम बढ़ेंगे! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#DivineClips #EngageAndInspire #SpreadPositivity",
-
     "otherReelShare": "🌟 दैविक क्लिप्स को बढ़ावा दें! 🌟 \n\nमैंने अभी-अभी एक अद्भुत आध्यात्मिक क्षण क्लिप्स पर देखा—आप भी देखें, लाइक करें और साझा करें ताकि यह और अधिक लोगों तक पहुंचे! जितना हम जोड़ते हैं, उतनी अधिक सकारात्मकता फैलती है। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#BoostDivineClips #SpreadPositivity #EngageAndInspire",
     "videoShareTemplates": "🌟 दैविक भक्ति वीडियो देखें! 🌟 \n\nमैंने अभी इस ऐप पर एक प्रेरणादायक भक्ति वीडियो देखा—मेरे साथ जुड़ें और शांति, भक्ति और ज्ञान का अनुभव करें। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#DivineVideos #SpiritualJourney #DevotionAndPeace",
     "songShareTemplates": "🎶 दैविक भक्ति गीत सुनें! 🎶 \n\nमैंने अभी एक सुंदर भक्ति गीत सुना—मेरे साथ जुड़ें और इन धुनों से अपने दिल में शांति और भक्ति लाएं। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#DivineSongs #DevotionThroughMusic #SpiritualHarmony",
     "bookShareTemplates": "📚 आध्यात्मिक पुस्तकों का अन्वेषण करें! 📚 \n\nमैंने अभी इस ऐप पर कुछ ज्ञानवर्धक आध्यात्मिक पुस्तकें खोजी हैं—मेरे साथ जुड़ें और ज्ञान और शांति में डूब जाएं। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#SpiritualBooks #WisdomAndPeace #DivineReading",
-
     "communityChannelShare": "📢 मंदिर समुदाय चैनल से जुड़ें! 📢 \n\nमंदिर से जुड़े रहें! समिति महत्वपूर्ण अपडेट, कार्यक्रम और सामग्री साझा करती है। दैविक यात्रा का हिस्सा बनें! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleCommunity #StayConnected #DivineUpdates",
     "communityPostShare": "📢 नवीनतम समुदाय पोस्ट देखें! 📢 \n\nमंदिर की नवीनतम खबरों, कार्यक्रमों और आध्यात्मिक सामग्री से अपडेट रहें जो [temple name] द्वारा साझा की गई हैं। दैविक समुदाय का हिस्सा बनें! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleUpdates #CommunityPost #StayInformed",
     "templeShare": "📢 मंदिर सेवाओं की खोज करें! 📢 \n\n{temple_name} की सेवाओं का अन्वेषण करें, जिसमें प्रसाद, सेवा और दान देने के अवसर शामिल हैं। दैविक सेवाओं में भाग लें और मंदिर की आध्यात्मिक यात्रा का समर्थन करें! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#TempleServices #SupportTheTemple #DivineGiving",
     "productAllItemShare": "🛍️ इस पवित्र पूजा सामग्री को देखें! 🛍️ \n\nपूजा सामग्री और अनुष्ठान आवश्यकताओं की विस्तृत श्रृंखला की खोज करें। {product_name} देखें और हर अर्पण के साथ अपने जीवन में दैविक आशीर्वाद लाएं। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PujaItems #SacredRituals #DivineEssentials",
     "poojaTypeShare": "🙏 आपके लिए सही पूजा खोजें! 🙏 \n\nइस {Pooja_Name} को देखें! \nइस ऐप पर उपलब्ध विभिन्न प्रकार की पूजाओं का अन्वेषण करें। जो आपके मन से जुड़ता है उसे चुनें और अपने जीवन में दैविक आशीर्वाद लाएं। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PujaType #DivineBlessings #SpiritualJourney",
-
     "purohitShare": "🙏 अपने अनुष्ठानों के लिए सही पुरोहित खोजें! 🙏 \n\nपुरोहित {purohit_name} देखें! \nपुजाओं और अन्य अनुष्ठानों को संपन्न करने वाले पुरोहितों की विस्तृत प्रोफाइल का अन्वेषण करें। अपनी आवश्यकताओं के लिए आशीर्वाद और दैविक मार्गदर्शन लाने के लिए सही विशेषज्ञ को बुक करें। 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#PurohitServices #DivineRituals #SpiritualGuidance",
     "profileShare": "🌟 अपनी आध्यात्मिक यात्रा शुरू करें! 🌟 \n\nअपना व्यक्तिगत मंदिर बनाएं, भक्ति सामग्री का आनंद लें, दैनिक दैविक संदेश प्राप्त करें, मंदिरों, पूजा आवश्यकताओं और अधिक का अन्वेषण करें—सब कुछ एक ही ऐप में! 🙏 \n\n🔗 https://daiv-877d4.web.app \n\n#DivineJourney #SpiritualBliss #PersonalizedExperience #DaivApp",
-
-    "accountSettings": "खाता सेटिंग्स",
+   "accountSettings": "खाता सेटिंग्स",
     "share": "साझा करें",
     "notifications": "सूचनाएं",
     "addressSettings": "पता सेटिंग्स",
@@ -37,7 +32,6 @@
     "useMyCurrentlocation": "मेरा वर्तमान स्थान उपयोग करें",
     "pincode": "पिनकोड*",
     "city": "शहर",
-
     "songs": "गीत",
     "giveYourPlaylistName": "अपनी प्ले लिस्ट का नाम दें",
     "flatNoBuildingName": "फ्लैट संख्या / भवन का नाम*",
@@ -49,7 +43,6 @@
     "mobileNumber": "मोबाइल संख्या {number}",
     "address": "{place}- {pinCode}",
     "deleting": "डिलीट कर रहे हैं",
-
     "accountDeletionNotice": "आपका खाता 1 सप्ताह के बाद डिलीट कर दिया जाएगा\n और आपको स्थायी रूप से आपके खाते से लॉग आउट कर दिया जाएगा",
     "accountDeletion": "खाता डिलीट करना",
     "accountDeletedSuccess": "आपका खाता सफलतापूर्वक डिलीट कर दिया गया है",
@@ -62,7 +55,6 @@
     "submit": "सबमिट करें",
     "subText": "सबटेक्स्ट",
     "selectReasonToDelete": "अपना खाता डिलीट करने के लिए एक कारण चुनें",
-
     "notification": "नोटिफिकेशन",
     "channelNotifications": "चैनल नोटिफिकेशन्स",
     "reelNotifications": "रील नोटिफिकेशन्स",
@@ -240,7 +232,7 @@
     "dailyMix": "दैनिक मिश्रण",
     "artist": "कलाकार: {singerName}",
     "popularArtist": "पॉपुलर कलाकार",
-
+    "all": "सभी",
     "all": "सभी",
     "orders": "ऑर्डर",
     "general": "सामान्य",
@@ -586,8 +578,6 @@
     "daivMandir": "देव मंदिर",
     "shloka": "श्लोका",
     "beejMantra": "बीज मंत्र",
-
-
     "doneProceedToTemple": "‘हो गया’ पर क्लिक करें और अपने मंदिर की ओर बढ़ें!",
         "limitExceeded": "सीमा पार कर गई (अधिकतम 5)।",
         "enterDeityName": "देवता का नाम दर्ज करें",
@@ -647,6 +637,5 @@
     "scamFraudOrSpam": "घोटाला, धोखाधड़ी या स्पैम",
     "violenceHateOrExploitation": "हिंसा, घृणा या शोषण",
     "areYouSureYouWantToUnfollow":"क्या आप वाकई अनफॉलो करना चाहते हैं?"
-
 }
 

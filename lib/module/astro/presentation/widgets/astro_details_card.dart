@@ -63,6 +63,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
   void initState() {
     currAstroDetail = widget.firstAstroDetail;
     super.initState();
+    print("zodiac got this astro card Page ${widget.zodiac}");
+
   }
 
   @override
@@ -128,7 +130,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   // ),
 
                   Text(
-                    getLocalizedZodiac('aries', appLocalization),
+                    getLocalizedZodiac(widget.zodiac, appLocalization),
                     style: style.bold16,
                   ),
 
@@ -509,37 +511,42 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   10.wGap,
                   SizedBox(
                     width: 245.w,
-                    child:PredictionText(
-                      textExtractor: (prediction) {
+                    height: 110.h,
+                    child:SingleChildScrollView(
+                      child:
 
-                        final appLocalization = AppLocalizations.of(context)!;
+                      PredictionText(
+                        textExtractor: (prediction) {
+
+                          final appLocalization = AppLocalizations.of(context)!;
 
 
-                        final categoryMap = {
-                          appLocalization.health.toLowerCase(): 'health',
-                          appLocalization.money.toLowerCase(): 'money',
-                          appLocalization.love.toLowerCase(): 'love',
-                          appLocalization.career.toLowerCase(): 'career',
-                        };
-                        final key = categoryMap[currAstroDetail?.name.toLowerCase()] ?? '';
+                          final categoryMap = {
+                            appLocalization.health.toLowerCase(): 'health',
+                            appLocalization.money.toLowerCase(): 'money',
+                            appLocalization.love.toLowerCase(): 'love',
+                            appLocalization.career.toLowerCase(): 'career',
+                          };
+                          final key = categoryMap[currAstroDetail?.name.toLowerCase()] ?? '';
 
-                        // switch (currAstroDetail?.name.toLowerCase()) {
+                          // switch (currAstroDetail?.name.toLowerCase()) {
 
-                        switch (key) {
-                          case 'health':
-                            return prediction.health.splitResponse;
-                          case 'money':
-                            return prediction.money.splitResponse;
-                          case 'love':
-                            return prediction.love.splitResponse;
-                          case 'career':
-                            return prediction.career.splitResponse;
-                          default:
-                          // Fetch the localized fallback message for 'no prediction available'
-                            return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
-                        }
-                      },
-                      style: style.medium14,
+                          switch (key) {
+                            case 'health':
+                              return prediction.health.splitResponse;
+                            case 'money':
+                              return prediction.money.splitResponse;
+                            case 'love':
+                              return prediction.love.splitResponse;
+                            case 'career':
+                              return prediction.career.splitResponse;
+                            default:
+                            // Fetch the localized fallback message for 'no prediction available'
+                              return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
+                          }
+                        },
+                        style: style.medium14,
+                      ),
                     ),
 
                   ),

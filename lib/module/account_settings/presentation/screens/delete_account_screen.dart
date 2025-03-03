@@ -224,7 +224,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                                         .isNotEmpty))
                             ? () => _handleDeleteAccount(context)
                             : null,
-                        label: 'Submit',
+                        label: appLocalization.submit,
                         isDisable: _selectedReasonId == null ||
                             (_selectedReasonId == _otherReasonId &&
                                 _otherReasonController.text.trim().isEmpty),

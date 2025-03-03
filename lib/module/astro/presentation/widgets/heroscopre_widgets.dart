@@ -56,29 +56,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-    // List<RashiModel> rashiList = [
-    //   RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
-    //   RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
-    //   RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
-    //   RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.sagittarius,
-    //       icon: AssetsPath.sagittariusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
-    // ];
 
     List<RashiModel> rashiList = [
       RashiModel(key: 'aries', rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),

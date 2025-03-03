@@ -48,6 +48,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
     _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
     _tabController.addListener(_onTabChanged);
+    print("zodiac got this Page ${widget.zodiac}");
   }
 
   @override
