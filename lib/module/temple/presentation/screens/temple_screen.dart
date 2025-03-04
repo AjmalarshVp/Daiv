@@ -222,54 +222,9 @@ class _TempleScreenState extends State<TempleScreen>
                                     final item = state.gods[index];
                                     return SizedBox(
                                       width: 345.w,
-                                      child: FutureBuilder<File?>(
-                                        future: getLocalImageFile(
-                                          item.deityId.toString(),
-                                        ),
-                                        builder: (context, snapshot) {
-                                          if (snapshot.connectionState ==
-                                              ConnectionState.waiting) {
-                                            return const Center(
-                                                child:
-                                                    CircularProgressIndicator());
-                                          }
-
-                                          if (snapshot.hasData &&
-                                              snapshot.data != null) {
-                                            // Load image from local storage
-                                            return Image.file(
-                                              snapshot.data!,
-                                              fit: BoxFit.contain,
-                                            );
-                                          } else {
-                                            return FutureBuilder<File>(
-                                              future: downloadAndSaveImage(
-                                                item.dietyUrl,
-                                                item.deityId.toString(),
-                                              ),
-                                              builder:
-                                                  (context, downloadSnapshot) {
-                                                if (downloadSnapshot
-                                                        .connectionState ==
-                                                    ConnectionState.waiting) {
-                                                  return const Center(
-                                                      child:
-                                                          CircularProgressIndicator());
-                                                }
-
-                                                if (downloadSnapshot.hasError) {
-                                                  return const Icon(
-                                                      Icons.error);
-                                                }
-
-                                                return Image.file(
-                                                  downloadSnapshot.data!,
-                                                  fit: BoxFit.contain,
-                                                );
-                                              },
-                                            );
-                                          }
-                                        },
+                                      child: Image.file(
+                                        File(item.dietyUrl),
+                                        fit: BoxFit.contain,
                                       ),
                                     );
                                   },
