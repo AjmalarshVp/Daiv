@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:ui';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -22,7 +21,6 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/constants/tune_assets.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +70,6 @@ class _TempleScreenState extends State<TempleScreen>
     selectedFlower.dispose();
     isMute.dispose();
     _playerService.stopAudio();
-
     super.dispose();
   }
 
@@ -115,7 +112,7 @@ class _TempleScreenState extends State<TempleScreen>
                             key: SecureStorageEnum.templeShowCase.name,
                             value: 'true');
                       }
-                      if (mounted) {
+                      if (context.mounted) {
                         _playerService.stopAudio();
                         isPlaying.value = false;
                         sholokaBeej.value = '';
