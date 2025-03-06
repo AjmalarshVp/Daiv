@@ -199,12 +199,22 @@ class _TempleScreenState extends State<TempleScreen>
                     },
                   ),
                 ),
+
+
+
+
                 10.hGap,
                 SizedBox(
                   height: 510.h,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
+
+                      ///up one one
+
+
+
+
                       BlocBuilder<TempleBloc, TempleState>(
                         buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
@@ -348,9 +358,8 @@ class _TempleScreenState extends State<TempleScreen>
                           }
                         },
                       ),
-                      Positioned(
-                        bottom: 20.h,
-                        child: CustomLottieAnimation(
+///down one
+                      CustomLottieAnimation(
                           height: 180.h,
                           width: 270.w,
                           controller: _artiController,
@@ -359,7 +368,19 @@ class _TempleScreenState extends State<TempleScreen>
                             _artiController.duration = composition.duration;
                           },
                         ),
-                      ),
+
+                      // Positioned(
+                      //   bottom: 20.h,
+                      //   child: CustomLottieAnimation(
+                      //     height: 180.h,
+                      //     width: 270.w,
+                      //     controller: _artiController,
+                      //     assets: LottieAnimation.aartiAnimation,
+                      //     onLoaded: (composition) {
+                      //       _artiController.duration = composition.duration;
+                      //     },
+                      //   ),
+                      // ),
                       BlocBuilder<TempleBloc, TempleState>(
                         buildWhen: (pre, cur) {
                           return (cur is TempleGodState);

@@ -121,10 +121,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               resizeToAvoidBottomInset: true,
               appBar: CustomAppBar(title: appLocalization.deleteAccount),
               body: Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                      image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
-                ),
+                // decoration: const BoxDecoration(
+                //   image: DecorationImage(
+                //       image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+                // ),
                 child: SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(15),

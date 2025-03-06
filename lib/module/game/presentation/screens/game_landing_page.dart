@@ -167,7 +167,7 @@ class _GameLandingPageState extends State<GameLandingPage> {
             padding: const EdgeInsets.all(8.0),
             child: Container(
               height: 36,
-              width: 140,
+              width: 160,
               decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
               child: BlocProvider(
                 create: (context) => _profileBloc,
@@ -203,14 +203,14 @@ class _GameLandingPageState extends State<GameLandingPage> {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(
+        //       AssetsPath.bg,
+        //     ),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),

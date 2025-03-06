@@ -84,14 +84,14 @@ class _OrderRelatedIssuesState extends State<OrderRelatedIssues>
     return CustomScaffold(
       appBar: CustomAppBar(title: 'Order related Issues'),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(
+        //       AssetsPath.bg,
+        //     ),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),

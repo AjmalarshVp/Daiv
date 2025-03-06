@@ -127,12 +127,13 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
       ),
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.signUpCover,
-            ),
-            fit: BoxFit.fill,
-          ),
+          color: Colors.white
+          // image: DecorationImage(
+          //   image: AssetImage(
+          //     AssetsPath.signUpCover,
+          //   ),
+          //   fit: BoxFit.fill,
+          // ),
         ),
         child: SafeArea(
           child: Padding(

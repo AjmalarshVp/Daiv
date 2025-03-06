@@ -37,7 +37,7 @@ class HomeScreenBannerWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Text(
-                  '"${appLocalization.lookingForBlessings}',
+                  '"${appLocalization.lookingForBlessings}"',
                   style: theme
                       .extension<TextStyleThemeExtension>()
                       ?.bold18!

@@ -93,12 +93,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ),
           body: Container(
             decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                  AssetsPath.signUpCover,
-                ),
-                fit: BoxFit.fill,
-              ),
+              // image: DecorationImage(
+              //   image: AssetImage(
+              //     AssetsPath.signUpCover,
+              //   ),
+              //   fit: BoxFit.fill,
+              // ),
             ),
             child: Scaffold(
               backgroundColor: Colors.transparent,

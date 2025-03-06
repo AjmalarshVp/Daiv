@@ -41,14 +41,14 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
         titleStyle: style.bold18,
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(
+        //       AssetsPath.bg,
+        //     ),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: BlocProvider(
           create: (context) =>
               HelpCenterBloc(HelpCenterRepositoryImpl())..add(FetchFaq()),

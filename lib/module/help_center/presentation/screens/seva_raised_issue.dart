@@ -35,12 +35,12 @@ class _SevaRaisedIssueState extends State<SevaRaisedIssue> {
         title: 'Raise an issue',
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(AssetsPath.bg),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.w),

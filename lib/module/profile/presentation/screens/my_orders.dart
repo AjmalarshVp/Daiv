@@ -74,12 +74,12 @@ class _MyOrdersState extends State<MyOrders> {
         title: appLocalization.myOrder,
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(AssetsPath.bg),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
@@ -168,7 +168,7 @@ class _MyOrdersState extends State<MyOrders> {
                               });
                             },
                             child: TextWidget(
-                              textContent: appLocalization.successful,
+                              textContent: appLocalization.successfully,
                               tStyle: style.regular12!.copyWith(
                                 color: selectedType == 'Successful'
                                     ? Color(0xffAE6F29)

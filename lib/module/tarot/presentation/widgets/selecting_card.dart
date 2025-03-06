@@ -21,6 +21,14 @@ class SelectingCard extends StatelessWidget {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
 
+    double getDynamicFontSize(String text, {String language = 'en'}) {
+      double baseSize = language == 'kn' ? 11 : 10;
+      double scaleFactor = language == 'kn' ? 0.5 : 0.1;
+      double extraSize = text.length * scaleFactor;
+      return baseSize + extraSize;
+    }
+
+
     return GestureDetector(
       onTap: onPressed,
       child: Container(
@@ -53,6 +61,8 @@ class SelectingCard extends StatelessWidget {
             TextWidget(
               textContent: appLocalization.tapToSelect,
               tStyle: style.medium14!.copyWith(
+                fontSize: getDynamicFontSize(appLocalization.tapToSelect),
+
                 color: Colors.black,
               ),
             ),

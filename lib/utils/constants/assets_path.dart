@@ -6,6 +6,7 @@ class AssetsPath {
   static const onBoardingImage4 = "assets/png/splash_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+  // static const bg = "assets/png/home_bg.png";
   static const homeBg = "assets/png/home_bg.png";
   static const spiritualImage = "assets/png/spritual_service.png";
   static const flowerMala = "assets/png/flower_mala.png";
@@ -19,6 +20,7 @@ class AssetsPath {
   static const selectedDate = "assets/svg/selected_date.svg";
 
   static const signUpCover = "assets/png/signup_cover.png";
+  // static const signUpCover = "assets/png/home_bg.png";
   static const daivLogo = "assets/png/daiv_logo.png";
   static const signupSuccessBg = "assets/png/signup_success_bg.png";
   static const domeImg = "assets/png/vishnuji_img.png";

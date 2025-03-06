@@ -152,10 +152,10 @@ class _FollowReportState extends State<FollowReport> {
             ),
             body: Container(
               decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(AssetsPath.bg),
-                  fit: BoxFit.fill,
-                ),
+                // image: DecorationImage(
+                //   image: AssetImage(AssetsPath.bg),
+                //   fit: BoxFit.fill,
+                // ),
               ),
               child: SafeArea(
                 child: Padding(

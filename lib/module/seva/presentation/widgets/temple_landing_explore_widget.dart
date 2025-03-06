@@ -50,12 +50,12 @@ class TempleExploreLandingWidget extends StatelessWidget {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.bg),
-            fit: BoxFit.cover,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(AssetsPath.bg),
+        //     fit: BoxFit.cover,
+        //   ),
+        // ),
         child: Column(children: [
           Expanded(
             child: ListView.builder(

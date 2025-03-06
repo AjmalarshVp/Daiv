@@ -97,9 +97,9 @@ class _SongPlayerState extends State<SongPlayer>
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
-        decoration: const BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage(AssetsPath.bg), fit: BoxFit.cover)),
+        // decoration: const BoxDecoration(
+        //     image: DecorationImage(
+        //         image: AssetImage(AssetsPath.bg), fit: BoxFit.cover)),
         child: ValueListenableBuilder(
             valueListenable: index,
             builder: (context, val, _) {

@@ -182,7 +182,9 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                               horizontal: 20, vertical: 20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+
                             children: [
+
                               CommonSeeMoreListTile(
                                 txt: appLocalization.popularArtist,
                                 isSeeMore: true,

@@ -38,7 +38,9 @@ class MusicRepositoryImpl extends MusicRepository {
   Future<List<SongResponseList>> getMusicCategoryById(int id) async {
     NetworkResponseModel response = await networkService.get(
         endpoint: "${ApiEndPoints.musicCategoryById}/$id",
-        queryParameters: {"page": 0, "size": 10000});
+        queryParameters: {"page": 10, "size": 10000});
+    print('getMusicCategoryById Response Body: ${response.body}');
+
 
     if (response.error) {
       return [];
@@ -46,6 +48,7 @@ class MusicRepositoryImpl extends MusicRepository {
 
     SongModel categoryModel = SongModel.fromJson(response.body);
     List<SongResponseList> songs = categoryModel.songResponseList ?? [];
+    print('getMusicCategoryById Parsed Songs: $songs');
 
     return songs;
   }

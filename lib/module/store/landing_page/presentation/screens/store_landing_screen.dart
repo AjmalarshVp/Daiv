@@ -137,12 +137,12 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
         ),
         body: BlocBuilder<CartBloc, CartState>(builder: (context, state) {
           return Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AssetsPath.bg),
-                fit: BoxFit.cover,
-              ),
-            ),
+            // decoration: const BoxDecoration(
+            //   image: DecorationImage(
+            //     image: AssetImage(AssetsPath.bg),
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: SafeArea(

@@ -90,14 +90,14 @@ class _QuizLpState extends State<QuizLp> {
       body: SafeArea(
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
-                AssetsPath.bg,
-              ),
-              fit: BoxFit.fill,
-            ),
-          ),
+          // decoration: BoxDecoration(
+          //   image: DecorationImage(
+          //     image: AssetImage(
+          //       AssetsPath.bg,
+          //     ),
+          //     fit: BoxFit.fill,
+          //   ),
+          // ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
