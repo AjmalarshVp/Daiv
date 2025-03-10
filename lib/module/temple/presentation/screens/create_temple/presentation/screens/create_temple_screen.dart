@@ -5,6 +5,7 @@ import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
+import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -22,6 +23,8 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+Directory? appDir;
 
 class ShowCaseCreateTempleScreen extends StatelessWidget {
   const ShowCaseCreateTempleScreen({super.key, required this.isShownCase});
@@ -55,7 +58,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   final ValueNotifier<int> selectedDev = ValueNotifier<int>(0);
   final TextEditingController _nameController = TextEditingController();
   List<DietyModel> tempList = [];
-  double downloadPercentage = 0;
+  String downloadPercentageWithMessage = '';
 
   @override
   void initState() {
@@ -554,10 +557,11 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       // if (context.mounted) context.pop();
                     }
                   },
-                  label: downloadPercentage > 0
-                      ? 'Setting up temple ${downloadPercentage.toStringAsFixed(0)}%'
+                  label: downloadPercentageWithMessage.isNotEmpty
+                      ? downloadPercentageWithMessage
                       : appLocalization.done,
-                  isDisable: downloadPercentage > 0 || selectedIndex.isEmpty,
+                  isDisable: downloadPercentageWithMessage.isNotEmpty ||
+                      selectedIndex.isEmpty,
                 );
               }),
         ),
@@ -583,25 +587,37 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
           ? (existingFile.beejMantraPath, existingFile.imagePath)
           : (existingFile.stotraPath, existingFile.imagePath);
     }
-
+    String path = '';
+    String imagePath = '';
     Directory appDocDir = await getApplicationDocumentsDirectory();
-    String path = "${appDocDir.path}/$fileName";
-    String imagePath = '${appDocDir.path}/$deityId.jpg';
+    path = "${appDocDir.path}/$fileName";
+    imagePath = '${appDocDir.path}/$deityId.jpg';
 
     try {
       var response = await Dio().download(audioUrl, path,
           onReceiveProgress: (received, total) {
-        if (total <= 0) return;
-        print('percentage: ${(received / total * 100).toStringAsFixed(0)}%');
-        final percentage = (received / total * 100);
+        if (total <= 0) {
+          downloadPercentageWithMessage = '';
+          return;
+        }
+        final percentage = (received / total * 100).toStringAsFixed(0);
+        print('percentage: $percentage');
         setState(() {
-          downloadPercentage = percentage;
+          // downloadPercentage = percentage;
+          // downloadPercentageWithMessage = 'Setting $'
+          if (fileName.contains('beejMantra')) {
+            downloadPercentageWithMessage =
+                'Setting up Beej Mantra $percentage%';
+          } else if (fileName.contains('stotra')) {
+            downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
+          } else {
+            downloadPercentageWithMessage = 'Creating your temple $percentage%';
+          }
         });
       });
       var imageRes = await Dio().download(imageUrl, imagePath);
       if (response.statusCode == 200 && imageRes.statusCode == 200) {
         print("$fileName downloaded successfully!");
-
         LocalTemple newFile = LocalTemple(
           id: deityId,
           beejMantraPath: fileName.contains("beejMantra")
@@ -849,10 +865,18 @@ class DietyModel {
 }
 
 Future<String> getLocalImagePath(String name) async {
-  final directory = await getApplicationDocumentsDirectory();
-  final fileName = name;
-  print('file name ${directory.path}/$fileName.jpg');
-  return '${directory.path}/$fileName.jpg';
+  print('inside get Local image Path');
+  String data = '';
+  Stopwatch stopwatch = Stopwatch()..start();
+  if (appDir == null) {
+    final directory = await getApplicationDocumentsDirectory();
+    appDir = directory;
+    print('inside if time ${stopwatch.elapsed}');
+  } else {
+    data = '${appDir?.path}/$name.jpg';
+    print('inside else time ${stopwatch.elapsed}');
+  }
+  return data;
 }
 
 Future<File> downloadAndSaveImage(String imageUrl, String name) async {
