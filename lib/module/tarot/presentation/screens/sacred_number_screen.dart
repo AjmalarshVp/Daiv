@@ -165,7 +165,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                       TextWidget(
                         maxLines: 2,
                         textContent: '"${appLocalization.pickNumberMeaning}"',
-                        tStyle: style.semiBold24!.copyWith(
+                        tStyle: style.semiBold20BlackPrimary!.copyWith(
                           color: Colors.black,
                         ),
                       ),
@@ -176,7 +176,7 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              20.hGap,
+                              // 20.hGap,
                               Expanded(
                                 child: ValueListenableBuilder(
                                   valueListenable: selectedCard,
@@ -188,18 +188,20 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                                         crossAxisCount: 3,
                                         mainAxisSpacing: 10,
                                         crossAxisSpacing: 1,
-                                        childAspectRatio: 0.6,
+                                        childAspectRatio: 0.65,
                                       ),
                                       itemCount: 9,
                                       itemBuilder: (context, index) {
-                                        if (val == index.toString()) {
+                                        int displayIndex = index + 1;
+
+                                        if (val == displayIndex.toString()) {
                                           return GestureDetector(
                                             onTap: () => _showDialogBox(
-                                                context, index.toString()),
+                                                context, displayIndex.toString()),
                                             child: NumberCard(
                                               asset: AssetsPath.tarotOpenCard,
                                               desc: tarotContent,
-                                              index: index,
+                                              index: displayIndex,
                                             ),
                                           );
                                         }
@@ -207,13 +209,13 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                                           onTap: () {
                                             if (val.isEmpty && !isTarotPlayed) {
                                               selectedCard.value =
-                                                  index.toString();
+                                                  displayIndex.toString();
                                               _showDialogBox(
-                                                  context, index.toString());
+                                                  context, displayIndex.toString());
                                             }
                                           },
                                           child: NumberCard(
-                                            index: index,
+                                            index: displayIndex,
                                           ),
                                         );
                                       },
@@ -323,17 +325,19 @@ class _SacredNumbersScreenState extends State<SacredNumbersScreen> {
                     fontSize: 64,
                   ),
                 ),
-                20.hGap,
+                10.hGap,
                 Center(
                   child: SizedBox(
                     width: 263,
-                    height: 238,
-                    child: TextWidget(
-                      textContent: tarotContent,
-                      // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                      // 'Om Shreem Maha Lakshmiyai Namaha."',
-                      tStyle: style.bold22!.copyWith(
-                        color: Colors.black,
+                    height: 320,
+                    child: SingleChildScrollView(
+                      child: TextWidget(
+                        textContent: tarotContent,
+                        // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                        // 'Om Shreem Maha Lakshmiyai Namaha."',
+                        tStyle: style.bold22!.copyWith(
+                          color: Colors.black,
+                        ),
                       ),
                     ),
                   ),

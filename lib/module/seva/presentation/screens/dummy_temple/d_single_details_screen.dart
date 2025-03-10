@@ -233,6 +233,9 @@ class _SingleDExploreTempleScreenState
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalizations = AppLocalizations.of(context)!;
 
     return CustomScaffold(
@@ -272,40 +275,103 @@ class _SingleDExploreTempleScreenState
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  TextWidget(
+                    textContent: "Location",
+                    tStyle: style.bold12!.copyWith(
+                      color: Colors.black,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  const SizedBox(height: 8),                  Text(
                     widget.temple.nameOfTheMandir ?? '',
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
-                        ?.bold18!,
+                        ?.regular14!,
                     // overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
+                  TextWidget(
+                    textContent: "About Temple",
+                    tStyle: style.bold12!.copyWith(
+                      color: Colors.black,
+                      decoration: TextDecoration.underline,
+
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
                   Text(
                     widget.temple.desc ?? '',
                     // overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
-                        ?.bold16!,
+                        ?.regular14!,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 08),
+              TextWidget(
+                textContent: "Timings",
+                tStyle: style.bold12!.copyWith(
+                  color: Colors.black,
+                  decoration: TextDecoration.underline,
+
+                ),
+              ),
+                  const SizedBox(height: 08),
+
+                  // Text(
+                  //   widget.temple.mandirTimings ?? '',
+                  //   // overflow: TextOverflow.ellipsis,
+                  //   style: Theme.of(context)
+                  //       .extension<TextStyleThemeExtension>()
+                  //       ?.regular14!,
+                  // ),
+
+
+
                   Text(
-                    widget.temple.mandirTimings ?? '',
-                    // overflow: TextOverflow.ellipsis,
+                    widget.temple.mandirTimings?.replaceAll(r',', '\n') ?? '',
                     style: Theme.of(context)
                         .extension<TextStyleThemeExtension>()
-                        ?.bold14!,
+                        ?.regular14!,
                   ),
-                  const SizedBox(height: 3),
-                  GestureDetector(
-                    onTap: () => launchURL(widget.temple.mandirWebsite),
-                    child: Text(
-                      widget.temple.mandirWebsite ?? '',
-                      // overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.bold14!,
+
+                  if (widget.temple.mandirWebsite != null && widget.temple.mandirWebsite!.isNotEmpty)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 8),
+                        TextWidget(
+                          textContent: "Website",
+                          tStyle: style.bold12!.copyWith(
+                            color: Colors.black,
+                            decoration: TextDecoration.underline,
+
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        GestureDetector(
+                          onTap: () async {
+                            final String website = widget.temple.mandirWebsite!;
+                            final Uri? url = Uri.tryParse(website.startsWith('http') ? website : 'https://$website');
+                            if (url != null && await canLaunchUrl(url)) {
+                              await launchUrl(url, mode: LaunchMode.externalApplication);
+                            } else {
+                              print('Could not launch $url');
+                            }
+                          },
+                          child:Text(
+                            widget.temple.mandirWebsite!,
+                            style: Theme.of(context)
+                                .extension<TextStyleThemeExtension>()
+                                ?.regular14Red
+                                ?.copyWith(color: Colors.blue), // Override the color
+                          ),
+
+                        ),
+                      ],
                     ),
-                  ),
+
+
                   const SizedBox(height: 8),
                 ],
               ),

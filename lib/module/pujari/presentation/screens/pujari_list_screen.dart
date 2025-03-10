@@ -40,12 +40,12 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
       ),
       body: SafeArea(
         child: Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(AssetsPath.bg),
-              fit: BoxFit.cover,
-            ),
-          ),
+          // decoration: const BoxDecoration(
+          //   image: DecorationImage(
+          //     image: AssetImage(AssetsPath.bg),
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           child: BlocProvider(
             create: (context) => _bloc,
             child: Padding(

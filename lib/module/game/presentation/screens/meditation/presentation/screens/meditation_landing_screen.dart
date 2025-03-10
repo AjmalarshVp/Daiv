@@ -26,12 +26,12 @@ class _MeditationLandingScreenState extends State<MeditationLandingScreen> {
         alignment: Alignment.center,
         children: [
           Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AssetsPath.jumbleLandingBg),
-                fit: BoxFit.cover,
-              ),
-            ),
+            // decoration: const BoxDecoration(
+            //   image: DecorationImage(
+            //     image: AssetImage(AssetsPath.jumbleLandingBg),
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
           ),
           Image.asset(
             AssetsPath.mindfulArcadeIcon,

@@ -24,12 +24,12 @@ class SacredSolutionsScreen extends StatelessWidget {
       ),
       body: Stack(
         children: [
-          Image.asset(
-            AssetsPath.signUpCover,
-            fit: BoxFit.cover,
-            width: double.maxFinite,
-            height: size.height,
-          ),
+          // Image.asset(
+          //   AssetsPath.signUpCover,
+          //   fit: BoxFit.cover,
+          //   width: double.maxFinite,
+          //   height: size.height,
+          // ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(10),

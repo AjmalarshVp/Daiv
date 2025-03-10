@@ -41,12 +41,13 @@ class _MemoryGameLevelsScreenState extends State<MemoryGameLevelsScreen> {
       ),
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.signUpCover,
-            ),
-            fit: BoxFit.cover,
-          ),
+          color: Colors.white
+          // image: DecorationImage(
+          //   image: AssetImage(
+          //     AssetsPath.signUpCover,
+          //   ),
+          //   fit: BoxFit.cover,
+          // ),
         ),
         child: BlocProvider(
           create: (context) => _bloc,

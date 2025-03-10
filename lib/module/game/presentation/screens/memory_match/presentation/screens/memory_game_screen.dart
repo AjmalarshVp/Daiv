@@ -154,12 +154,12 @@ class _MemoryGameScreenState extends State<MemoryGameScreen>
       ),
       body: Stack(
         children: [
-          Image.asset(
-            AssetsPath.signUpCover,
-            fit: BoxFit.cover,
-            width: double.maxFinite,
-            height: size.height,
-          ),
+          // Image.asset(
+          //   AssetsPath.signUpCover,
+          //   fit: BoxFit.cover,
+          //   width: double.maxFinite,
+          //   height: size.height,
+          // ),
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

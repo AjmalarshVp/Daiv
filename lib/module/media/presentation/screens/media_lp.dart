@@ -118,12 +118,12 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
           body: SafeArea(
             child: Stack(
               children: [
-                Image.asset(
-                  AssetsPath.signUpCover,
-                  fit: BoxFit.cover,
-                  width: double.maxFinite,
-                  height: size.height,
-                ),
+                // Image.asset(
+                //   AssetsPath.signUpCover,
+                //   fit: BoxFit.cover,
+                //   width: double.maxFinite,
+                //   height: size.height,
+                // ),
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SingleChildScrollView(

@@ -98,12 +98,12 @@ class _ProfileLandingPageState extends State<ProfileLandingPage> {
           },
           builder: (context, state) {
             return Container(
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(AssetsPath.bg),
-                  fit: BoxFit.fill,
-                ),
-              ),
+              // decoration: const BoxDecoration(
+              //   image: DecorationImage(
+              //     image: AssetImage(AssetsPath.bg),
+              //     fit: BoxFit.fill,
+              //   ),
+              // ),
               child: SafeArea(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 1.w),

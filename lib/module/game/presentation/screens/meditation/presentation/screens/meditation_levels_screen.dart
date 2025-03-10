@@ -46,10 +46,11 @@ class _MeditationLevelScreenState extends State<MeditationLevelScreen> {
       body: Container(
         width: MediaQuery.sizeOf(context).width,
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AssetsPath.signUpCover),
-            fit: BoxFit.fill,
-          ),
+          color: Colors.white
+          // image: DecorationImage(
+          //   image: AssetImage(AssetsPath.signUpCover),
+          //   fit: BoxFit.fill,
+          // ),
         ),
         child: SafeArea(
           child: Column(

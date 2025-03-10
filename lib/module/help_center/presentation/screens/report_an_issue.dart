@@ -208,10 +208,10 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
             appBar: CustomAppBar(title: appLocalization.raiseAnIssue),
             body: SafeArea(
               child: Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                      image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
-                ),
+                // decoration: const BoxDecoration(
+                //   image: DecorationImage(
+                //       image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+                // ),
                 child: SingleChildScrollView(
                   child: SafeArea(
                     child: Padding(
