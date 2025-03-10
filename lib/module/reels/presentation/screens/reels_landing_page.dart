@@ -33,44 +33,51 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
-    return CustomScaffold(
-      backgroundColor: Colors.black,
-      extendBody: false,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            10.wGap,
-            Text(
-              appLocalization.clips,
-              style: style.bold16?.copyWith(
-                color: Colors.white,
+    return BlocProvider(
+      create: (context) => reelBloc,
+      child: CustomScaffold(
+        backgroundColor: Colors.black,
+        extendBody: false,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              10.wGap,
+              Text(
+                appLocalization.clips,
+                style: style.bold16?.copyWith(
+                  color: Colors.white,
+                ),
               ),
-            ),
-            const Spacer(),
-            GestureDetector(
-              onTap: () {
-                if (playerController.value.isPlaying) {
-                  playerController.pause();
-                }
-                context.push(
-                  Routes.addReelScreen,
-                  extra: AddReelScreenArgs(reelBlocCtx: context),
-                );
-              },
-              child: const Icon(
-                Icons.camera_alt_outlined,
-                color: Colors.white,
-                size: 25,
+              const Spacer(),
+              BlocBuilder<ReelBloc, ReelState>(
+                builder: (context, state) {
+                  return Visibility(
+                    visible: response != null && response!.content.isNotEmpty,
+                    child: GestureDetector(
+                      onTap: () {
+                        if (playerController.value.isPlaying) {
+                          playerController.pause();
+                        }
+                        context.push(
+                          Routes.addReelScreen,
+                          extra: AddReelScreenArgs(reelBlocCtx: context),
+                        );
+                      },
+                      child: const Icon(
+                        Icons.camera_alt_outlined,
+                        color: Colors.white,
+                        size: 25,
+                      ),
+                    ),
+                  );
+                },
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      body: BlocProvider(
-        create: (_) => reelBloc,
-        child: BlocConsumer<ReelBloc, ReelState>(
+        body: BlocConsumer<ReelBloc, ReelState>(
           listener: (context, state) {
             if (state is ReelsLoadingState) {
               isLoading = true;
@@ -98,9 +105,22 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             }
           },
           builder: (context, state) {
-            if (!isLoading && response != null) {
+            if (isLoading) {
+              return Container(
+                color: Colors.black,
+                width: MediaQuery.sizeOf(context).width,
+                height: MediaQuery.sizeOf(context).height,
+                alignment: Alignment.center,
+                child: const Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }
+            if (!isLoading &&
+                response != null &&
+                response!.content.isNotEmpty) {
               return PageView.builder(
-                  itemCount: response?.content.length??0,
+                  itemCount: response?.content.length ?? 0,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (ctx, idx) {
                     return ReelsPlayer(
@@ -130,11 +150,26 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                       reelsCount: favData[idx].reelsCount,
                     );
                   });
-            } else {
+            }
+            if (!isLoading && response != null && response!.content.isEmpty) {
               return Container(
                 color: Colors.black,
+                width: MediaQuery.sizeOf(context).width,
+                height: MediaQuery.sizeOf(context).height,
+                alignment: Alignment.center,
+                child: Text(
+                  appLocalization.noReelsMessage,
+                  textAlign: TextAlign.center,
+                  style: style.bold24?.copyWith(color: Colors.white),
+                ),
               );
             }
+            return Container(
+              color: Colors.black,
+              width: MediaQuery.sizeOf(context).width,
+              height: MediaQuery.sizeOf(context).height,
+              alignment: Alignment.center,
+            );
           },
         ),
       ),

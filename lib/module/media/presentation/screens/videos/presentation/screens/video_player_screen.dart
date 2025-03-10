@@ -11,6 +11,7 @@ import 'package:daiv/module/media/presentation/screens/videos/presentation/widge
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/vertical_options.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -360,7 +361,24 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                     ),
                                   ),
                                   const Spacer(),
-                                  BlocBuilder<VideoBloc, VideoState>(
+                                  BlocConsumer<VideoBloc, VideoState>(
+                                    listener: (context, state) {
+                                      if (state is FavState) {
+                                        if (state.result) {
+                                          CustomSnackBar(
+                                            context: context,
+                                            message: appLocalizations
+                                                .addedToFavorites,
+                                          ).showSuccess();
+                                        } else {
+                                          CustomSnackBar(
+                                            context: context,
+                                            message: appLocalizations
+                                                .removedFromFavorites,
+                                          ).showSuccess();
+                                        }
+                                      }
+                                    },
                                     buildWhen: (pre, cur) {
                                       return (cur is FavState);
                                     },
@@ -437,7 +455,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                               expansion.value = true;
                                             },
                                             child: TextWidget(
-                                              textContent: appLocalizations.seeMore,
+                                              textContent:
+                                                  appLocalizations.seeMore,
                                               tStyle: style.medium14!.copyWith(
                                                 color: const Color(0xff8C5E26),
                                                 decoration:
@@ -466,7 +485,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                       isFromLanding: false,
                                       padding: EdgeInsets.zero,
                                       showMore: false,
-                                      categoryName: appLocalizations.trendingVideos,
+                                      categoryName:
+                                          appLocalizations.trendingVideos,
                                       data: state.model,
                                       onPlay: (VideoArguments argument) async {
                                         widget.videoArguments = argument;
@@ -681,7 +701,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                           TextWidget(
                             textContent: isFav
                                 ? appLocalizations.removeFromFav
-                                :appLocalizations.addToFav,
+                                : appLocalizations.addToFav,
                             tStyle: theme
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!

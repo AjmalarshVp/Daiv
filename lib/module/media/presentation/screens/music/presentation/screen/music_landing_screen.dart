@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
@@ -18,7 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
 import '../widgets/aarti_widget.dart';

@@ -31,8 +31,6 @@ class FavouritesHamburger {
         ),
         builder: (context) {
           final appLocalization = AppLocalizations.of(context)!;
-
-
           return BlocProvider(
               create: (context) => musicBloc,
               child: BlocListener<MusicBloc, MusicState>(
@@ -94,8 +92,8 @@ class FavouritesHamburger {
                             ),
                             label: Text(
                               fav
-                                  ? appLocalization.removedFromFavorites
-                                  : appLocalization.addedToFavorites,
+                                  ? appLocalization.removeFromFav
+                                  : appLocalization.addToFav,
                               style:
                                   style.bold18!.copyWith(color: Colors.black),
                             ),

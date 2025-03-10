@@ -6,6 +6,7 @@ import 'package:daiv/module/spinning_screen/domain/BhagyaChakraRepoImpl.dart';
 import 'package:daiv/module/spinning_screen/presentation/bloc/spinner_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -161,6 +162,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           }
         },
         child: Scaffold(
+          backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: appLocalization.bhagyaChakra,
             backGroundColor: Colors.white,
