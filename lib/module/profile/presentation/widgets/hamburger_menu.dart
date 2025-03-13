@@ -16,7 +16,7 @@ class HamburgerMenu {
     //   {'label': 'Saved', 'icon': SvgIcons.heart},
     //
     //   // {'label': 'My Orders', 'icon': SvgIcons.myorders},
-    //   {'label': 'Community Channel', 'icon': SvgIcons.languages},
+    //   {'label': 'Temple Community', 'icon': SvgIcons.languages},
     //   // {'label': 'Coupons', 'icon': SvgIcons.coupons},
     //   {'label': 'Languages', 'icon': SvgIcons.languageIcon},
     //   {'label': 'Account Setting', 'icon': SvgIcons.setting},

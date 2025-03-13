@@ -14,6 +14,7 @@ import '../../../../common_import.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/constants/assets_path.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../widgets/dialog_box.dart';
 
 class QuizLp extends StatefulWidget {
   const QuizLp({super.key});
@@ -74,6 +75,8 @@ class _QuizLpState extends State<QuizLp> {
         '${hours.toString().padLeft(2, '0')}h:${minutes.toString().padLeft(2, '0')}m:${seconds.toString().padLeft(2, '0')}s';
   }
 
+
+
   @override
   void dispose() {
     super.dispose();
@@ -125,6 +128,18 @@ class _QuizLpState extends State<QuizLp> {
                   ),
                 ),
               ),
+              // CommonElevatedButton(
+              //   width: double.maxFinite,
+              //   height: 50,
+              //   label: appLocalization.playNow,
+              //   onPressed: () {
+              //     context.push(Routes.quizScreen).then(
+              //           (v) => _quizBloc.add(GetQuestionsEvent()),
+              //     );
+              //     // QuizDialogBox.showWohDialog(context,4,4 );
+              //   },
+              // ),
+
               30.hGap,
               const Spacer(),
               BlocProvider<QuizBloc>(
@@ -132,7 +147,13 @@ class _QuizLpState extends State<QuizLp> {
                 child: BlocConsumer<QuizBloc, QuizState>(
                   listener: (context, state) {
                     if (state is NoQuizForToday) {
+
+
+
+
                       _startCountdown();
+
+
                     }
                   },
                   builder: (context, state) {
