@@ -178,7 +178,6 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
       );
     }
 
-
     return BlocProvider(
       create: (context) => _spinnerBloc,
       child: BlocListener<SpinnerBloc, SpinnerState>(
@@ -272,7 +271,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             petalTexts[3].isNotEmpty &&
                             petalTexts[4].isNotEmpty &&
                             petalTexts[5].isNotEmpty) ...[
-                                                   Positioned(
+                          Positioned(
                             top: 80.h,
                             left: 125.w,
                             child: SizedBox(
@@ -282,31 +281,31 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 children: [
                                   if (_result.value != 0)
                                     BackdropFilter(
-                                      filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 5.0, sigmaY: 5.0),
                                       child: Container(
                                         color: Colors.black.withOpacity(0.1),
                                       ),
                                     ),
                                   Center(
-                                    child:
-                                    TextWidget(
+                                    child: TextWidget(
                                       textContent: petalTexts[0],
                                       maxLines: 3,
                                       tAlign: TextAlign.center,
                                       overFlow: TextOverflow.ellipsis,
                                       tStyle: _isWheelStarted
-                                          ? getBlurryTextStyle(style.regular9!, _result.value == 0) // After wheel starts
-                                          : blurryTextStyle(style.regular9!), // Initially blurred
+                                          ? getBlurryTextStyle(
+                                              style.regular9!,
+                                              _result.value ==
+                                                  0) // After wheel starts
+                                          : blurryTextStyle(style
+                                              .regular9!), // Initially blurred
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                           ),
-
-
-
-
                           Positioned(
                             top: 137.h,
                             right: 26.w,
@@ -320,8 +319,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: getBlurryTextStyle(style.regular9!, _result.value == 1),
-
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 1),
                                 ),
                               ),
                             ),
@@ -339,8 +338,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: getBlurryTextStyle(style.regular9!, _result.value == 2),
-
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 2),
                                 ),
                               ),
                             ),
@@ -355,8 +354,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: getBlurryTextStyle(style.regular9!, _result.value == 3),
-
+                                tStyle: getBlurryTextStyle(
+                                    style.regular9!, _result.value == 3),
                               ),
                             ),
                           ),
@@ -373,8 +372,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: getBlurryTextStyle(style.regular9!, _result.value == 4),
-
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 4),
                                 ),
                               ),
                             ),
@@ -392,8 +391,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: getBlurryTextStyle(style.regular9!, _result.value == 5),
-
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 5),
                                 ),
                               ),
                             ),
