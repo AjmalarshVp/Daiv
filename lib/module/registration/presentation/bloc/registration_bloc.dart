@@ -50,7 +50,6 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
 
           emit(AccountCreated());
         } on NetworkResponseModel catch (e) {
-          print('error is ${e.message}');
           int messageStart = e.message.indexOf('message:') + 8;
           int messageEnd = e.message.indexOf(',', messageStart);
           String message = e.message.substring(messageStart, messageEnd).trim();
