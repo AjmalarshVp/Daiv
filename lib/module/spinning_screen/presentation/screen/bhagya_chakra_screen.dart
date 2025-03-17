@@ -150,11 +150,11 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
             color: Colors.black54,
             offset: Offset(2, 2),
           ),
-          // Shadow(
-          //   blurRadius: 25.0,
-          //   color: Colors.black54,
-          //   offset: Offset(-2, -2),
-          // ),
+          Shadow(
+            blurRadius: 25.0,
+            color: Colors.black54,
+            offset: Offset(-2, -2),
+          ),
         ],
       );
     }
@@ -169,11 +169,11 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
             color: Colors.black54,
             offset: Offset(2, 2),
           ),
-          // Shadow(
-          //   blurRadius: 25.0,
-          //   color: Colors.black54,
-          //   offset: Offset(-2, -2),
-          // ),
+          Shadow(
+            blurRadius: 25.0,
+            color: Colors.black54,
+            offset: Offset(-2, -2),
+          ),
         ],
       );
     }
