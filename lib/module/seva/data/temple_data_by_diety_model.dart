@@ -89,6 +89,7 @@ class Content {
   Content({
     required this.templeId,
     required this.templeName,
+    required this.templeHistory,
     required this.mainDeityName,
     required this.address,
     required this.state,
@@ -100,6 +101,7 @@ class Content {
 
   final num? templeId;
   final String? templeName;
+  final String? templeHistory;
   final String? mainDeityName;
   final String? address;
   final String? state;
@@ -111,6 +113,7 @@ class Content {
   Content copyWith({
     num? templeId,
     String? templeName,
+    String? templeHistory,
     String? mainDeityName,
     String? address,
     String? state,
@@ -122,6 +125,7 @@ class Content {
     return Content(
       templeId: templeId ?? this.templeId,
       templeName: templeName ?? this.templeName,
+      templeHistory: templeHistory ?? this.templeHistory,
       mainDeityName: mainDeityName ?? this.mainDeityName,
       address: address ?? this.address,
       state: state ?? this.state,
@@ -136,6 +140,7 @@ class Content {
     return Content(
       templeId: json["templeId"],
       templeName: json["templeName"],
+      templeHistory: json["templeHistory"],
       mainDeityName: json["mainDeityName"],
       address: json["address"],
       state: json["state"],
@@ -149,6 +154,7 @@ class Content {
   Map<String, dynamic> toJson() => {
     "templeId": templeId,
     "templeName": templeName,
+    "templeHistory": templeHistory,
     "mainDeityName": mainDeityName,
     "address": address,
     "state": state,

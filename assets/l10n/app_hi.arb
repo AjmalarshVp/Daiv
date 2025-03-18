@@ -439,7 +439,8 @@
   "chooseDate": "तारीख चुनें",
   "selectSevaDate": "सेवा तिथि चुनें",
   "contactUs": "संपर्क करें",
-  "leave": "छोड़ दें",
+  "leave": "छोड़ समुदाय",
+
   "channelJoined": "चैनल जुड़ा।",
   "channelLeft": "चैनल छोड़ा",
   "checkDelivery": "वितरण जांचें",
@@ -495,6 +496,8 @@
   "donate": "दान करें",
   "reviews": "समीक्षाएं",
   "join": "जोड़ें समुदाय",
+  "justjoin": "जोड़ें",
+
   "prasadam": "प्रसादम",
   "daan": "दान",
   "dosha": "दोष",

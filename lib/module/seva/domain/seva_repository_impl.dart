@@ -153,7 +153,9 @@ final class SevaRepositoryImpl implements ISevaRepository {
         'itemType': item,
       },
     );
+
     return TempleWithDonationsModel.fromJson(res.body);
+
   }
 
   @override

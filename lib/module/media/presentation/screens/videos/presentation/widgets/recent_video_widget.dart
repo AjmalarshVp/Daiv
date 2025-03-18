@@ -106,14 +106,14 @@ class RecentVideoWidget extends StatelessWidget {
                         //   ),
                         // ),
                       ),
-                      12.hGap,
+                      10.hGap,
                       SizedBox(
                         width: 193.w,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             SizedBox(
-                              height: 36.h,
+                              height: 37.h,
                               width: 157.w,
                               child: TextWidget(
                                 tAlign: TextAlign.left,

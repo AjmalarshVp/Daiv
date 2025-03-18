@@ -4,6 +4,7 @@ class Temple {
   final String deity;
   final double rating;
   final String location;
+  final String templeHistory;
   final String icon;
 
   Temple({
@@ -12,6 +13,7 @@ class Temple {
     required this.deity,
     required this.rating,
     required this.location,
+    required this.templeHistory,
     required this.icon,
   });
 }
