@@ -126,6 +126,8 @@ class Routes {
   static const generalUsersScreen = '/generalUsersScreen';
   static const allExploreTempleScreen = '/allExploreTempleScreen';
   static const singleExploreTempleScreen = '/singleExploreTempleScreen';
+  static const seemoreTempleCommunityScreen = '/SeemoreTempleScreencommunity';
+
   static const selectDeityScreen = '/selectDeityScreen';
   static const exploreTempleDietyStateScreen = '/exploreTempleDietyStateScreen';
   static const storeLandingScreen = '/storeLandingScreen';

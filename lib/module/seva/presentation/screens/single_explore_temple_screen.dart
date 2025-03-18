@@ -215,7 +215,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.bold,
                                     color: Color(0xFF8C5E26),
                                   ),
@@ -226,7 +226,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
 
                           const SizedBox(height: 3),
                           Text(
-                            templeData?.templeHistory ?? appLocalizations.noHistoryAvailable,
+                            templeData?.templeHistory ??
+                                appLocalizations.noHistoryAvailable,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -234,26 +235,18 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               color: Colors.black87,
                             ),
                           ),
+
                           GestureDetector(
                             onTap: () {
-                              context
-                                  .push(
-                                Routes.exploreListScreen,
-                                extra:
-                                    exploreCommList, // Pass exploreCommList correctly
-                              )
-                                  .then((v) {
-                                if (context.mounted) {
-                                  context
-                                      .read<CommunityBloc>()
-                                      .add(GetCommunityEvent());
-                                }
-                              });
+                              context.push(
+                                Routes.seemoreTempleCommunityScreen,
+                                extra: templeData?.templeId?.toString(),
+                              );
                             },
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                appLocalizations.seeMore as String,
+                                appLocalizations.seeMore,
                                 style: const TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF8C5E26),
@@ -263,48 +256,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             ),
                           ),
 
-                          // GestureDetector(
-                          //   onTap: () {
-                          //     context.push(
-                          //       Routes.singleExploreTempleScreen,
-                          //       extra: {
-                          //         'temple': exploreCommList[1], // Pass selected temple
-                          //         'exploreCommList': exploreCommList, // Pass explore list
-                          //       },
-                          //     );
-                          //
-                          //     // context.push(Routes.communityInfo);
-                          //   },
-                          //   child: const Align(
-                          //     alignment: Alignment.centerLeft,
-                          //     child: Text(
-                          //       'Show More',
-                          //       style: TextStyle(
-                          //         fontSize: 14,
-                          //         color: Color(0xFF8C5E26),
-                          //         decoration: TextDecoration.underline,
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
-                          const SizedBox(height: 2),
 
-                          // GestureDetector(
-                          //   onTap: () {
-                          //     // context.push(Routes.sevaSeeMoreScreen);
-                          //   },
-                          //   child: const Align(
-                          //     alignment: Alignment.centerRight,
-                          //     child: Text(
-                          //       'Show More',
-                          //       style: TextStyle(
-                          //         fontSize: 14,
-                          //         color: Color(0xFF8C5E26),
-                          //         decoration: TextDecoration.underline,
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
                           const SizedBox(height: 8),
                           /*Row(
                             children: [
@@ -532,17 +484,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                       bgColor: null,
                       onPressed: () {
                         showBottomSheet(context);
-                        // context.push(
-                        //   Routes.newDetailsScreen,
-                        //   extra: NewDetailsScreenArgs(
-                        //     temple: widget.sevaArgs.temple,
-                        //     itemType: widget.sevaArgs.itemType,
-                        //     itemId: widget.sevaArgs.itemId,
-                        //     totalAmount: totalAmount,
-                        //     selectedDate: _selectedDate,
-                        //     selectedSevas: selectedSevaList,
-                        //   ),
-                        // );
                       },
                     ),
                   ),

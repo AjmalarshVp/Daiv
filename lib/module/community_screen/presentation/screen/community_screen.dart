@@ -123,6 +123,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             return CommunityChannelWidget(
                               community: communityList[index],
                               onTap: () {
+                                print(
+                                    "taped temple  ${communityList[index].toString()} ");
                                 context
                                     .push(
                                   Routes.communityDetailsScreen,
@@ -209,6 +211,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             return ExploreChannelWidget(
                               channel: exploreCommList[index],
                               onTap: () {
+                                print("thsi commatiny  page nvaigation");
+
                                 context
                                     .push(
                                   Routes.communityInfo,
