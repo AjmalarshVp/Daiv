@@ -41,7 +41,7 @@ class SingleExploreTempleScreen extends StatefulWidget {
 class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   int allTotalAmount = 0;
   bool isLoading = false;
-
+  List<Content> exploreCommList = [];
   void calculateTotalAmount() {
     for (var i in AllData.sevas) {
       allTotalAmount += i.price?.toInt() ?? 0;
@@ -63,10 +63,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   @override
   void initState() {
     super.initState();
-    print("Full Temple Data: ${widget.temple}");
-
-    print("Temple Address: ${widget.temple.address}");
-    print("Temple History: ${widget.temple.templeHistory}");
 
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(
@@ -74,153 +70,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
           widget.temple.templeId.toString(),
         ),
       );
-  }
-
-  void showBottomSheet(BuildContext context) {
-    final appLocalization = AppLocalizations.of(context)!;
-
-    final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext context) {
-        return Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TextWidget(
-                    textContent: appLocalization.contactUs,
-                    tStyle: style.bold18!.copyWith(
-                      color: Colors.black,
-                    ),
-                  ),
-                  CustomSvgIcons(
-                    icon: SvgIcons.cross,
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                ],
-              ),
-              16.hGap,
-              Container(
-                width: 327.w,
-                height: 136.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.white,
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x29000000),
-                      offset: Offset(0, 8),
-                      blurRadius: 24,
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          CustomSvgIcons(
-                            icon: SvgIcons.mail_icon,
-                            height: 24.h,
-                            width: 24.w,
-                          ),
-                          8.wGap,
-                          GestureDetector(
-                            onTap: () => _openApp(mail: 'support@daiv.co.in'),
-                            child: TextWidget(
-                              textContent: 'support@daiv.co.in',
-                              tStyle: style.bold12!.copyWith(
-                                color: Color(0xFFA06329),
-                                decoration: TextDecoration.underline,
-                                decorationColor: Color(0xFFA06329),
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              Clipboard.setData(
-                                  ClipboardData(text: 'support@daiv.co.in'));
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                    content: Text(appLocalization
-                                        .emailCopiedToClipBoard)),
-                              );
-                              Navigator.pop(context);
-                            },
-                            child: CustomSvgIcons(
-                              icon: SvgIcons.copy_icon,
-                              height: 24.h,
-                              width: 24.w,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          CustomSvgIcons(
-                            icon: SvgIcons.call_icon,
-                            height: 24.h,
-                            width: 24.w,
-                          ),
-                          8.wGap,
-                          GestureDetector(
-                            onTap: () => _openApp(number: '8951264763'),
-                            child: TextWidget(
-                              textContent: '+91 8951264763',
-                              tStyle: style.bold12!.copyWith(
-                                color: Color(0xFFA06329),
-                                decoration: TextDecoration.underline,
-                                decorationColor: Color(0xFFA06329),
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              Clipboard.setData(
-                                  ClipboardData(text: '+91 8951264763'));
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                    content: Text(
-                                  appLocalization.textCopiedToClipboard,
-                                )),
-                              );
-                              Navigator.pop(context);
-                            },
-                            child: CustomSvgIcons(
-                              icon: SvgIcons.copy_icon,
-                              height: 24.h,
-                              width: 24.w,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
   }
 
   _openApp({String? mail, String? number}) async {
@@ -257,13 +106,10 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                 isLoading = true;
               }
               if (state is TempleWithAllItemsFetchedState) {
-                // print("Temple History in UI before setState: ${state.data?.templeHistory}");
-
                 templeData = state.data;
                 isJoined = templeData?.joined ?? false;
                 isLoading = false;
               }
-              // print("Temple History after setState: ${templeData?.templeHistory}");
             },
             builder: (context, state) {
               final appLocalization = AppLocalizations.of(context)!;
@@ -312,12 +158,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                           ? appLocalization.leave
                                           : appLocalization.join,
 
-                                      // label: isJoined
-                                      //     ? appLocalization.leave.replaceAll(' ', '\n')
-                                      //     : appLocalization.join.replaceAll(' ', '\n'),
-
                                       textColor: Colors.black,
-                                      textAlign: TextAlign.center, // Add this line if supported
+                                      textAlign: TextAlign
+                                          .center, // Add this line if supported
 
                                       bgColor: Colors.white,
                                       onPressed: () {
@@ -383,7 +226,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
 
                           const SizedBox(height: 3),
                           Text(
-                            templeData?.templeHistory ?? 'No history available',
+                            templeData?.templeHistory ?? appLocalizations.noHistoryAvailable,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -391,25 +234,27 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               color: Colors.black87,
                             ),
                           ),
-
                           GestureDetector(
                             onTap: () {
-                              // context.push(Routes.communityInfo, extra: community).then((v) {
-                              //   print('value after pop $v');
-                              //   bool result = v as bool;
-                              //   if (result) {
-                              //     setState(() {
-                              //       widget.data.removeAt(index);
-                              //     });
-                              //   }
-                              // }
-                              context.push(Routes.communityInfo);
+                              context
+                                  .push(
+                                Routes.exploreListScreen,
+                                extra:
+                                    exploreCommList, // Pass exploreCommList correctly
+                              )
+                                  .then((v) {
+                                if (context.mounted) {
+                                  context
+                                      .read<CommunityBloc>()
+                                      .add(GetCommunityEvent());
+                                }
+                              });
                             },
-                            child: const Align(
+                            child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                'Show More',
-                                style: TextStyle(
+                                appLocalizations.seeMore as String,
+                                style: const TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF8C5E26),
                                   decoration: TextDecoration.underline,
@@ -417,6 +262,31 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               ),
                             ),
                           ),
+
+                          // GestureDetector(
+                          //   onTap: () {
+                          //     context.push(
+                          //       Routes.singleExploreTempleScreen,
+                          //       extra: {
+                          //         'temple': exploreCommList[1], // Pass selected temple
+                          //         'exploreCommList': exploreCommList, // Pass explore list
+                          //       },
+                          //     );
+                          //
+                          //     // context.push(Routes.communityInfo);
+                          //   },
+                          //   child: const Align(
+                          //     alignment: Alignment.centerLeft,
+                          //     child: Text(
+                          //       'Show More',
+                          //       style: TextStyle(
+                          //         fontSize: 14,
+                          //         color: Color(0xFF8C5E26),
+                          //         decoration: TextDecoration.underline,
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
                           const SizedBox(height: 2),
 
                           // GestureDetector(
@@ -682,6 +552,153 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  void showBottomSheet(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextWidget(
+                    textContent: appLocalization.contactUs,
+                    tStyle: style.bold18!.copyWith(
+                      color: Colors.black,
+                    ),
+                  ),
+                  CustomSvgIcons(
+                    icon: SvgIcons.cross,
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
+              ),
+              16.hGap,
+              Container(
+                width: 327.w,
+                height: 136.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.white,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x29000000),
+                      offset: Offset(0, 8),
+                      blurRadius: 24,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: SvgIcons.mail_icon,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          8.wGap,
+                          GestureDetector(
+                            onTap: () => _openApp(mail: 'support@daiv.co.in'),
+                            child: TextWidget(
+                              textContent: 'support@daiv.co.in',
+                              tStyle: style.bold12!.copyWith(
+                                color: Color(0xFFA06329),
+                                decoration: TextDecoration.underline,
+                                decorationColor: Color(0xFFA06329),
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: 'support@daiv.co.in'));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content: Text(appLocalization
+                                        .emailCopiedToClipBoard)),
+                              );
+                              Navigator.pop(context);
+                            },
+                            child: CustomSvgIcons(
+                              icon: SvgIcons.copy_icon,
+                              height: 24.h,
+                              width: 24.w,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          CustomSvgIcons(
+                            icon: SvgIcons.call_icon,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          8.wGap,
+                          GestureDetector(
+                            onTap: () => _openApp(number: '8951264763'),
+                            child: TextWidget(
+                              textContent: '+91 8951264763',
+                              tStyle: style.bold12!.copyWith(
+                                color: Color(0xFFA06329),
+                                decoration: TextDecoration.underline,
+                                decorationColor: Color(0xFFA06329),
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: '+91 8951264763'));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content: Text(
+                                  appLocalization.textCopiedToClipboard,
+                                )),
+                              );
+                              Navigator.pop(context);
+                            },
+                            child: CustomSvgIcons(
+                              icon: SvgIcons.copy_icon,
+                              height: 24.h,
+                              width: 24.w,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

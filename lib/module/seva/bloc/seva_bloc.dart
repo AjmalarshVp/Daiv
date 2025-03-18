@@ -266,18 +266,6 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     }
   }
 
-  // void _getAllTempleItemsByTempleIdEvent(
-  //   GetAllTempleItemsByTempleIdEvent event,
-  //   Emitter<SevaState> emit,
-  // ) async {
-  //   emit(SevaLoadingState());
-  //   try {
-  //     final res = await repository.getAllItemsByTempleId(event.templeId);
-  //     return emit(TempleWithAllItemsFetchedState(res));
-  //   } catch (e) {
-  //     return;
-  //   }
-  // }
   void _getAllTempleItemsByTempleIdEvent(
       GetAllTempleItemsByTempleIdEvent event,
       Emitter<SevaState> emit,
@@ -286,12 +274,10 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     try {
       final res = await repository.getAllItemsByTempleId(event.templeId);
 
-      print("API Response: $res");  // Debugging: Check the entire response
-      print("Temple History from API: ${res.templeHistory}"); // Specifically check templeHistory
+
 
       return emit(TempleWithAllItemsFetchedState(res));
     } catch (e) {
-      print("Error fetching temple items: $e"); // Log errors if any
       return;
     }
   }

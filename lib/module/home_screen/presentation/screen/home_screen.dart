@@ -143,14 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (context, state) {
                     return Column(
                       children: [
-                        // SizedBox(
-                        //   width: MediaQuery.of(context).size.height * 0.25,
-                        //   height: MediaQuery.of(context).size.height * 0.25,
-                        //   child: CustomLottieAnimation(
-                        //     assets: LottieAnimation.splashLogo,
-                        //   ),
-                        // ),
-                        const FlowerWidgets(),
+                                               const FlowerWidgets(),
                         const HomeScreenBannerWidget(),
                         const CreateTempleWidget(),
                         const SpinnerWidget(),

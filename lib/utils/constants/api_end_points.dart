@@ -126,7 +126,6 @@ class ApiEndPoints {
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
-  // static const getSevaByTemple = 'community/temple';
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
   static const searchBook = 'books/search';

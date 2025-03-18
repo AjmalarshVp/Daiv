@@ -294,7 +294,6 @@ class _SingleDExploreTempleScreenState
 
                     textContent: appLocalization.aboutTemple,
 
-                    // textContent: "About Temple",
                     tStyle: style.bold12!.copyWith(
                       color: Colors.black,
                       decoration: TextDecoration.underline,

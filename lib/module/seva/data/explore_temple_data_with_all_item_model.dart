@@ -71,9 +71,7 @@ class ExploreTempleDataWithAllItems {
 
   factory ExploreTempleDataWithAllItems.fromJson(Map<String, dynamic> json){
 
-    // print("Temple History Before Parsing: ${json["templeHistory"]}");
     String? formattedTempleHistory = json["templeHistory"]?.toString().replaceAll("\n", " ").trim();
-    // print("Temple History After Formatting: $formattedTempleHistory"); //
 
 
     return ExploreTempleDataWithAllItems(
