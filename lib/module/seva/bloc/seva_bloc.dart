@@ -117,11 +117,15 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
         templeId: event.templeId,
         item: event.item,
       );
+      print("Fetched temple Data: $res"); // Print the fetched data
+
       return emit(TempleSevaDataLoadedState(res));
     } catch (e) {
       return emit(TempleSevaDataErrorFetchingState(e.toString()));
     }
   }
+
+
 
   void _getAllPrasadhamEvent(
     GetAllPrasadhamEvent event,
@@ -262,15 +266,32 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     }
   }
 
+  // void _getAllTempleItemsByTempleIdEvent(
+  //   GetAllTempleItemsByTempleIdEvent event,
+  //   Emitter<SevaState> emit,
+  // ) async {
+  //   emit(SevaLoadingState());
+  //   try {
+  //     final res = await repository.getAllItemsByTempleId(event.templeId);
+  //     return emit(TempleWithAllItemsFetchedState(res));
+  //   } catch (e) {
+  //     return;
+  //   }
+  // }
   void _getAllTempleItemsByTempleIdEvent(
-    GetAllTempleItemsByTempleIdEvent event,
-    Emitter<SevaState> emit,
-  ) async {
+      GetAllTempleItemsByTempleIdEvent event,
+      Emitter<SevaState> emit,
+      ) async {
     emit(SevaLoadingState());
     try {
       final res = await repository.getAllItemsByTempleId(event.templeId);
+
+      print("API Response: $res");  // Debugging: Check the entire response
+      print("Temple History from API: ${res.templeHistory}"); // Specifically check templeHistory
+
       return emit(TempleWithAllItemsFetchedState(res));
     } catch (e) {
+      print("Error fetching temple items: $e"); // Log errors if any
       return;
     }
   }

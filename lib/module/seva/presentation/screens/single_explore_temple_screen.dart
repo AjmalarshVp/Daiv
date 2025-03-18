@@ -20,11 +20,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/routes_name.dart';
 
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
@@ -61,6 +63,11 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   @override
   void initState() {
     super.initState();
+    print("Full Temple Data: ${widget.temple}");
+
+    print("Temple Address: ${widget.temple.address}");
+    print("Temple History: ${widget.temple.templeHistory}");
+
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(
         GetAllTempleItemsByTempleIdEvent(
@@ -148,9 +155,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               Clipboard.setData(
                                   ClipboardData(text: 'support@daiv.co.in'));
                               ScaffoldMessenger.of(context).showSnackBar(
-                                 SnackBar(
-                                    content:
-                                        Text(appLocalization.emailCopiedToClipBoard)),
+                                SnackBar(
+                                    content: Text(appLocalization
+                                        .emailCopiedToClipBoard)),
                               );
                               Navigator.pop(context);
                             },
@@ -250,13 +257,17 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                 isLoading = true;
               }
               if (state is TempleWithAllItemsFetchedState) {
+                // print("Temple History in UI before setState: ${state.data?.templeHistory}");
+
                 templeData = state.data;
                 isJoined = templeData?.joined ?? false;
                 isLoading = false;
               }
+              // print("Temple History after setState: ${templeData?.templeHistory}");
             },
             builder: (context, state) {
               final appLocalization = AppLocalizations.of(context)!;
+
               return SingleChildScrollView(
                 child: Column(
                   children: [
@@ -300,7 +311,14 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                                       label: isJoined
                                           ? appLocalization.leave
                                           : appLocalization.join,
+
+                                      // label: isJoined
+                                      //     ? appLocalization.leave.replaceAll(' ', '\n')
+                                      //     : appLocalization.join.replaceAll(' ', '\n'),
+
                                       textColor: Colors.black,
+                                      textAlign: TextAlign.center, // Add this line if supported
+
                                       bgColor: Colors.white,
                                       onPressed: () {
                                         context.read<CommunityBloc>().add(
@@ -344,8 +362,28 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                             ),
                           ),
                           const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              CustomSvgIcons(icon: SvgIcons.location_icon),
+                              const SizedBox(width: 5),
+                              Expanded(
+                                child: Text(
+                                  widget.temple.address ?? '',
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF8C5E26),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 3),
                           Text(
-                            widget.temple.address ?? '',
+                            templeData?.templeHistory ?? 'No history available',
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -353,7 +391,34 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                               color: Colors.black87,
                             ),
                           ),
+
+                          GestureDetector(
+                            onTap: () {
+                              // context.push(Routes.communityInfo, extra: community).then((v) {
+                              //   print('value after pop $v');
+                              //   bool result = v as bool;
+                              //   if (result) {
+                              //     setState(() {
+                              //       widget.data.removeAt(index);
+                              //     });
+                              //   }
+                              // }
+                              context.push(Routes.communityInfo);
+                            },
+                            child: const Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Show More',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF8C5E26),
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
                           const SizedBox(height: 2),
+
                           // GestureDetector(
                           //   onTap: () {
                           //     // context.push(Routes.sevaSeeMoreScreen);
@@ -828,7 +893,9 @@ class _DonationItemState extends State<DonationItem> {
           ),
 
           Text(
-            appLocalization.minimumAmountDonation(widget.price.toString(), ),
+            appLocalization.minimumAmountDonation(
+              widget.price.toString(),
+            ),
             style: const TextStyle(
               color: Color(0xFF67687C),
             ),

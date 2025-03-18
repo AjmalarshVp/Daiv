@@ -89,6 +89,7 @@ class Content {
   Content({
     required this.templeId,
     required this.templeName,
+    required this.templeHistory,
     required this.mainDeityName,
     required this.itemType,
     required this.address,
@@ -106,9 +107,11 @@ class Content {
   final String? address;
   final String? state;
   final String? city;
+  final String? templeHistory;
   final num? rating;
   final String? templeThumbnailUrl;
   final bool? favourite;
+
 
   Content copyWith({
     num? templeId,
@@ -118,6 +121,7 @@ class Content {
     String? address,
     String? state,
     String? city,
+    String? templeHistory,
     num? rating,
     String? templeThumbnailUrl,
     bool? favourite,
@@ -130,6 +134,7 @@ class Content {
       address: address ?? this.address,
       state: state ?? this.state,
       city: city ?? this.city,
+      templeHistory: templeHistory ?? this.templeHistory,
       rating: rating ?? this.rating,
       templeThumbnailUrl: templeThumbnailUrl ?? this.templeThumbnailUrl,
       favourite: favourite ?? this.favourite,
@@ -145,6 +150,7 @@ class Content {
       address: json["address"],
       state: json["state"],
       city: json["city"],
+      templeHistory: json["templeHistory"],
       rating: json["rating"],
       templeThumbnailUrl: json["templeThumbnailUrl"],
       favourite: json["favourite"],
@@ -159,6 +165,7 @@ class Content {
     "address": address,
     "state": state,
     "city": city,
+    "templeHistory": templeHistory,
     "rating": rating,
     "templeThumbnailUrl": templeThumbnailUrl,
     "favourite": favourite,

@@ -271,6 +271,41 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             petalTexts[3].isNotEmpty &&
                             petalTexts[4].isNotEmpty &&
                             petalTexts[5].isNotEmpty) ...[
+                          // Positioned(
+                          //   top: 80.h,
+                          //   left: 125.w,
+                          //   child: SizedBox(
+                          //     width: 90.w,
+                          //     height: 50.h,
+                          //     child: Stack(
+                          //       children: [
+                          //         if (_result.value != 0)
+                          //           BackdropFilter(
+                          //             filter: ImageFilter.blur(
+                          //                 sigmaX: 5.0, sigmaY: 5.0),
+                          //             child: Container(
+                          //               color: Colors.black.withOpacity(0.1),
+                          //             ),
+                          //           ),
+                          //         Center(
+                          //           child: TextWidget(
+                          //             textContent: petalTexts[0],
+                          //             maxLines: 3,
+                          //             tAlign: TextAlign.center,
+                          //             overFlow: TextOverflow.ellipsis,
+                          //             tStyle: _isWheelStarted
+                          //                 ? getBlurryTextStyle(
+                          //                     style.regular9!,
+                          //                     _result.value ==
+                          //                         0) // After wheel starts
+                          //                 : blurryTextStyle(style
+                          //                     .regular9!), // Initially blurred
+                          //           ),
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
                           Positioned(
                             top: 80.h,
                             left: 125.w,
@@ -279,36 +314,34 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                               height: 50.h,
                               child: Stack(
                                 children: [
-                                  if (_result.value != 0)
-                                    BackdropFilter(
-                                      filter: ImageFilter.blur(
-                                          sigmaX: 5.0, sigmaY: 5.0),
-                                      child: Container(
-                                        color: Colors.black.withOpacity(0.1),
-                                      ),
-                                    ),
+                                  // Add blur ONLY if the result is not 0 after the spin
+
                                   Center(
                                     child: TextWidget(
                                       textContent: petalTexts[0],
                                       maxLines: 3,
                                       tAlign: TextAlign.center,
                                       overFlow: TextOverflow.ellipsis,
-                                      tStyle: _isWheelStarted
-                                          ? getBlurryTextStyle(
-                                              style.regular9!,
-                                              _result.value ==
-                                                  0) // After wheel starts
-                                          : blurryTextStyle(style
-                                              .regular9!), // Initially blurred
+
+                                      // Correct style logic
+                                      tStyle: !_isWheelStarted
+                                          ? blurryTextStyle(style.regular9!) // Blur before spin starts
+                                          : (_result.value == 0
+                                          ? style.regular9! // Show clear text if result is 0
+                                          : getBlurryTextStyle(style.regular9!, false)), // Otherwise blur
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                           ),
+
+
+
+
                           Positioned(
-                            top: 137.h,
-                            right: 26.w,
+                            top: 138.h,
+                            right: 30.w,
                             child: Transform.rotate(
                               angle: 45,
                               child: SizedBox(
@@ -431,6 +464,16 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
 
                     // const SizedBox(height: 50),
                     const Spacer(),
+
+///test with out timing
+//               CommonElevatedButton(
+//                 label:
+//                 appLocalization.luckySpin,
+//                 width: size.width - 50,
+//                 onPressed: _startAndStopWheel,
+//               ),
+
+
                     if (isPlayed)
                       TextWidget(
                         textContent: appLocalization.nextSpinIn,

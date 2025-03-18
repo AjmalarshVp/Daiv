@@ -438,7 +438,7 @@
   "chooseDate": "Choose Date",
   "selectSevaDate": "Select Seva",
   "contactUs": "Contact Us",
-  "leave": "Leave",
+  "leave": "Leave Community",
   "channelJoined": "Channel Joined.",
   "channelLeft": "Channel Left",
   "checkDelivery": "Check Delivery",
@@ -496,6 +496,8 @@
   "donate": "Donate",
   "reviews": "Reviews",
   "join": "Join Community",
+  "justjoin": "Join",
+
   "prasadam": "Prasadam",
   "daan": "Daan",
   "dosha": "Dosha",

@@ -292,7 +292,7 @@ class _SingleDExploreTempleScreenState
                   const SizedBox(height: 8),
                   TextWidget(
 
-                    textContent: appLocalization.location,
+                    textContent: appLocalization.aboutTemple,
 
                     // textContent: "About Temple",
                     tStyle: style.bold12!.copyWith(

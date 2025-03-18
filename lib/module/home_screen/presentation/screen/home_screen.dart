@@ -18,6 +18,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_lottie_animation.dart';
 import '../../../store/cart/presentation/bloc/cart_bloc.dart';
 import '../widgets/home_category_widgets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -142,6 +143,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (context, state) {
                     return Column(
                       children: [
+                        // SizedBox(
+                        //   width: MediaQuery.of(context).size.height * 0.25,
+                        //   height: MediaQuery.of(context).size.height * 0.25,
+                        //   child: CustomLottieAnimation(
+                        //     assets: LottieAnimation.splashLogo,
+                        //   ),
+                        // ),
                         const FlowerWidgets(),
                         const HomeScreenBannerWidget(),
                         const CreateTempleWidget(),

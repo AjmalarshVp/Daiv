@@ -33,6 +33,13 @@ class MediaLandingPage extends StatefulWidget {
 class _MediaLandingPageState extends State<MediaLandingPage> {
   final BooksBloc booksBloc = BooksBloc(BookRepositoryImpl());
 
+
+  double getLocalizationsWidth(AppLocalizations appLocalization) {
+    String text = appLocalization.unFollow;
+    double baseWidth = 100;
+    double extraWidth = text.length * 5;
+    return baseWidth + extraWidth;
+  }
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -161,7 +168,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.communityLandingPage);
                                 },
-                                buttonName: appLocalization.community,
+                                buttonName: appLocalization.community.replaceAll(" ", "\n"),
                                 buttonIcon: AssetsPath.communityicon,
                               ),
                             ),
@@ -236,8 +243,12 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 maxLines: 3,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
+
+
                                               CommonElevatedButton(
-                                                width: 150,
+                                                // width: 150,
+                                                width: getLocalizationsWidth(appLocalization),
+
                                                 height: 35.h,
                                                 label: appLocalization
                                                     .exploreBooks,

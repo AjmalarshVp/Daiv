@@ -163,6 +163,7 @@ class CustomButton extends StatelessWidget {
   final double width;
   final double height;
   final bool shadow;
+  final TextAlign textAlign;
   final VoidCallback onPressed;
 
   const CustomButton({
@@ -173,6 +174,7 @@ class CustomButton extends StatelessWidget {
     this.width = 100,
     this.height = 40,
     this.shadow = true,
+    this.textAlign = TextAlign.center,
     required this.onPressed,
   }) : super(key: key);
 
@@ -189,16 +191,18 @@ class CustomButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: shadow
               ? [
-                  BoxShadow(
-                      color: Colors.grey.withOpacity(0.4),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                      spreadRadius: -2),
-                ]
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.4),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+              spreadRadius: -2,
+            ),
+          ]
               : [],
         ),
         child: Text(
           label,
+          textAlign: textAlign,
           style: TextStyle(
             color: textColor,
             fontWeight: FontWeight.bold,

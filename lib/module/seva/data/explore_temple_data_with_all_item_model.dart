@@ -70,15 +70,21 @@ class ExploreTempleDataWithAllItems {
   }
 
   factory ExploreTempleDataWithAllItems.fromJson(Map<String, dynamic> json){
+
+    // print("Temple History Before Parsing: ${json["templeHistory"]}");
+    String? formattedTempleHistory = json["templeHistory"]?.toString().replaceAll("\n", " ").trim();
+    // print("Temple History After Formatting: $formattedTempleHistory"); //
+
+
     return ExploreTempleDataWithAllItems(
       templeId: json["templeId"],
       templeName: json["templeName"],
-      templeHistory: json["templeHistory"],
       mainDeityName: json["mainDeityName"],
       address: json["address"],
       country: json["country"],
       state: json["state"],
       city: json["city"],
+      templeHistory: formattedTempleHistory,
       sevas: json["sevas"] == null ? [] : List<Donation>.from(json["sevas"]!.map((x) => Donation.fromJson(x))),
       prasadhams: json["prasadhams"] == null ? [] : List<Donation>.from(json["prasadhams"]!.map((x) => Donation.fromJson(x))),
       donations: json["donations"] == null ? [] : List<Donation>.from(json["donations"]!.map((x) => Donation.fromJson(x))),

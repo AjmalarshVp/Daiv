@@ -307,7 +307,7 @@ class _ExploreChannelsListwidgetState extends State<ExploreChannelsListwidget> {
                         widget.data.removeAt(index);
                       });
                     },
-                    child: Text(appLocalizations.join,
+                    child: Text(appLocalizations.justjoin,
                         style: TextStyle(fontSize: 15)),
                   ),
                 ),

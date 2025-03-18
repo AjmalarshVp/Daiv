@@ -350,7 +350,7 @@ class ExploreChannelWidget extends StatelessWidget {
             colors: [Color(0xffF2CF66), Color(0xffFFEAAE), Color(0xffCD9738)],
           ),
           onPressed: onJoinTap,
-          child: Text(localization.join, style: TextStyle(fontSize: 15)),
+          child: Text(localization.justjoin, style: TextStyle(fontSize: 15)),
         ),
       ),
     );
