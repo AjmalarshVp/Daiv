@@ -226,7 +226,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
 
                           const SizedBox(height: 3),
                           Text(
-                            templeData?.templeHistory ?? appLocalizations.noHistoryAvailable,
+                            templeData?.templeHistory ??
+                                appLocalizations.noHistoryAvailable,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
