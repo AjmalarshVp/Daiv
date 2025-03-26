@@ -48,8 +48,6 @@ class _MusicListState extends State<MusicList> {
       isFavList.add(i.favourite);
     }
     super.initState();
-
-
   }
 
   @override
@@ -64,7 +62,8 @@ class _MusicListState extends State<MusicList> {
           children: [
             ListView.builder(
               shrinkWrap: true, // <- Important!
-              physics: NeverScrollableScrollPhysics(), // <- Prevent nested scroll
+              physics:
+                  NeverScrollableScrollPhysics(), // <- Prevent nested scroll
               itemCount: widget.musicData.length,
               itemBuilder: (context, index) {
                 final music = widget.musicData[index];
@@ -95,7 +94,6 @@ class _MusicListState extends State<MusicList> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               Text(
                                 music.songName ?? "",
                                 style: const TextStyle(
@@ -171,13 +169,11 @@ class _MusicListState extends State<MusicList> {
                                 },
                                 addToPlaylist: widget.addToPlaylist,
                               );
-
                               if (value != null) {
                                 setState(() {
                                   widget.musicData[index].favourite = value;
                                 });
                               }
-                              print("...22.........$isFavList");
                             },
                             child: SizedBox(
                               height: 60,
@@ -201,10 +197,7 @@ class _MusicListState extends State<MusicList> {
           ],
         ),
       ),
-    )
-    ;
-
-
+    );
   }
 }
 // return BlocProvider.value(

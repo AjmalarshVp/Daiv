@@ -4,6 +4,7 @@ import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
+import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -12,8 +13,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fvp/fvp.dart' as fvp;
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'firebase_options.dart';
 
 @pragma('vm:entry-point')
@@ -34,6 +35,7 @@ Future<void> main() async {
   Hive.registerAdapter(LocalTempleAdapter());
   await Hive.openBox<LocalTemple>('localTemple');
   await Hive.openBox<List<int>>('selectionBox');
+  appDir = await getApplicationDocumentsDirectory();
   runApp(const MyApp());
 }
 

@@ -700,5 +700,6 @@
   "create": "Create",
   "loading": "Loading...",
   "luckNotInFav": "Luck not in your favour, read your today’s Astro and try again tomorrow..",
-  "earned50Coins": "Earned {val} Coins !!"
+  "earned50Coins": "Earned {val} Coins !!",
+  "noReelsMessage": "No reels are there. Please come back later"
 }

@@ -161,6 +161,7 @@ import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -245,17 +246,36 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.templeScreen,
-      builder: (context, state) => TempleScreen(
-          // img: state.extra as String,
-          ),
+      pageBuilder: (_, state) {
+        return CustomTransitionPage(
+          key: state.pageKey,
+          child: const TempleScreen(),
+          transitionDuration: const Duration(milliseconds: 450),
+          transitionsBuilder: (_, animation, __, child) {
+            // Smooth fade animation
+            final fadeAnimation = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeInOut,
+            );
+            // Smooth zoom (scale) animation
+            final scaleAnimation =
+                Tween<double>(begin: 0.9, end: 1.0).animate(fadeAnimation);
+            return FadeTransition(
+              opacity: fadeAnimation,
+              child: ScaleTransition(
+                scale: scaleAnimation,
+                child: child,
+              ),
+            );
+          },
+        );
+      },
     ),
-
     GoRoute(
       path: Routes.astroLandingScreen,
       builder: (context, state) =>
           AstroLandingScreen(params: state.extra as AstroPram),
     ),
-
     GoRoute(
       path: Routes.astroDetailsScreen,
       builder: (context, state) {
@@ -435,7 +455,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.notificationAllPage,
-      builder: (context, state) => NotificationAll(),
+      builder: (context, state) => const NotificationAll(),
     ),
     GoRoute(
       path: Routes.musicLandingPage,

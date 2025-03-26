@@ -63,7 +63,7 @@ Future<bool?> showOptions({required BuildContext musicListCtx,
                   ),
                   title: Text(appLocalizations.addToPlaylist),
                   onTap: () {
-                    if (onAddToFavouritesTap != null) onAddToFavouritesTap();
+                    if (onAddToPlayListTap != null) onAddToPlayListTap();
                     Navigator.pop(context);
                   },
                 ),
