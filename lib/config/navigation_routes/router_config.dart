@@ -787,7 +787,7 @@ final router = GoRouter(
     ),
 
     GoRoute(
-      path: Routes.seemoreTempleCommunityScreen,
+      path: Routes.seeMoreTempleScreenCommunity,
       builder: (context, state) {
         final String templeId = state.extra as String;
         return SeemoreSingelTempleCommunity(

@@ -239,7 +239,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
                           GestureDetector(
                             onTap: () {
                               context.push(
-                                Routes.seemoreTempleCommunityScreen,
+                                Routes.seeMoreTempleScreenCommunity,
                                 extra: templeData?.templeId?.toString(),
                               );
                             },

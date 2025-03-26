@@ -14,7 +14,7 @@ import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../data/SingleTempleCommunityInfoModel.dart';
+import '../data/single_temple_community_info_model.dart';
 
 part 'seva_event.dart';
 part 'seva_state.dart';
