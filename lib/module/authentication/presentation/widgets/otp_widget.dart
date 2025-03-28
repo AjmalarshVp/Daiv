@@ -11,18 +11,20 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:sms_autofill/sms_autofill.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+const platform = MethodChannel('otp_auto_read');
+
 class OtpWidget extends StatefulWidget {
-  const OtpWidget(
-      {super.key,
-        required this.triggerEvent,
-        required this.model,
-        required this.phoneNumber,
-        required this.countryCode,
-        this.isInvalid = '',
-        required this.remainingTime});
+  const OtpWidget({
+    super.key,
+    required this.triggerEvent,
+    required this.model,
+    required this.phoneNumber,
+    required this.countryCode,
+    this.isInvalid = '',
+    required this.remainingTime,
+  });
   final Function(AuthEvent event, {bool isReverse}) triggerEvent;
   final SignInResModel model;
   final int phoneNumber;
@@ -34,7 +36,7 @@ class OtpWidget extends StatefulWidget {
   State<OtpWidget> createState() => _OtpWidgetState();
 }
 
-class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
+class _OtpWidgetState extends State<OtpWidget> {
   late Timer timer;
   late OtpFieldStyle otpFieldStyle;
   String _otp = '';
@@ -85,105 +87,45 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
     });
   }
 
+
   @override
   void dispose() {
-    if (kIsWeb) {
-      BrowserContextMenu.enableContextMenu();
-    }
     timer.cancel();
-    SmsAutoFill().unregisterListener();
     super.dispose();
   }
-
   Future<void> _requestSmsPermissions() async {
     PermissionStatus smsStatus = await Permission.sms.status;
 
     if (!smsStatus.isGranted) {
       smsStatus = await Permission.sms.request();
     }
-
-    if (!smsStatus.isGranted) {
-      _showPermissionDialog(); // Show dialog if permission is denied
-    } else {
-      print("✅ SMS permission granted successfully!");
+    else {
     }
   }
-
 
   void _startListening() async {
-    print('🔎 Starting to listen for OTP...');
+    try {
+      final String result = await platform.invokeMethod('startListening');
+    } on PlatformException catch (e) {
+    }
 
-    await SmsAutoFill().unregisterListener(); // Unregister before registering
-    await SmsAutoFill().listenForCode;
-    print('🎉 Listening for OTP successfully started.');
-  }
 
-  /// AutoFill OTP Callback
-  @override
-  void codeUpdated() {
-    print("📩 OTP auto-read triggered: $code");
-
-    if (code != null && code!.isNotEmpty) {
-      String extractedOtp = _extractOtpFromCode(code!);
-      if (extractedOtp.isNotEmpty) {
+    platform.setMethodCallHandler((call) async {
+      if (call.method == "onOtpReceived") {
         setState(() {
-          _otp = extractedOtp;
-          print('✅ Auto-detected OTP: $_otp');
+          _otp = call.arguments;
+
+          if (_otp.isNotEmpty && _otp.length == 4) {
+            _verifyOtp(_otp); // Auto verify OTP after receiving
+          }
         });
-
-        if (_otp.length == 4) {
-          _verifyOtp(_otp);
-        }
-      } else {
-        print("⚠️ OTP not found in the expected format.");
       }
-    }
-  }
-
-  String _extractOtpFromCode(String smsCode) {
-    final startIndex = smsCode.indexOf('{');
-    final endIndex = smsCode.indexOf('}');
-
-    if (startIndex != -1 && endIndex != -1 && endIndex > startIndex) {
-      return smsCode.substring(startIndex + 1, endIndex);
-    }
-    return '';
+    });
   }
 
 
 
-  /// Show dialog if permission is denied
-  void _showPermissionDialog() {
-    print("⚠️ Showing permission denied dialog...");
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Permission Required'),
-        content: const Text(
-            'SMS permission is required to auto-read OTP. Please enable it in settings.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              print("❌ Permission denied. User canceled dialog.");
-              Navigator.pop(context);
-            },
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              print("🔁 Opening app settings to grant permissions...");
-              openAppSettings(); // Open app settings if denied
-            },
-            child: const Text('Open Settings'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Verify OTP
   void _verifyOtp(String otp) {
-    print("🔐 Verifying OTP: $otp");
     widget.triggerEvent(
       VerifyOtpEvent(
         phoneNumber: widget.phoneNumber,
@@ -194,8 +136,6 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
       isReverse: false,
     );
   }
-
-
 
 
   @override
@@ -209,8 +149,7 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
       children: [
         TextWidget(
           textContent: appLocalizations.otpVerification,
-          tStyle:
-          themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
+          tStyle: themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
             color: Colors.black,
           ),
         ),
@@ -226,8 +165,7 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
                 .extension<TextStyleThemeExtension>()!
                 .regular16Gray!
                 .copyWith(
-                color: const Color(0xff2C2C39),
-                fontWeight: FontWeight.w700),
+                color: const Color(0xff2C2C39), fontWeight: FontWeight.w700),
           ),
         ),
         10.hGap,
@@ -253,8 +191,7 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
                   maxLength: 4,
                   showCursor: true,
                   cursorColor: Colors.black,
-                  otpFieldDecoration:
-                  OtpFieldDecoration.defaultPinBoxDecoration,
+                  otpFieldDecoration: OtpFieldDecoration.defaultPinBoxDecoration,
                   focusNode: focusNode,
                 ),
                 if (widget.isInvalid != '') ...[
@@ -281,9 +218,7 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
             String zero = value < 10 ? '0' : '';
             if (value != 0) {
               return Text.rich(
-                style: themeData
-                    .extension<TextStyleThemeExtension>()!
-                    .regular12Grey!,
+                style: themeData.extension<TextStyleThemeExtension>()!.regular12Grey!,
                 TextSpan(
                   children: <TextSpan>[
                     TextSpan(
@@ -315,9 +250,10 @@ class _OtpWidgetState extends State<OtpWidget> with CodeAutoFill {
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!
                       .copyWith(
-                      color: const Color(0xffCD9738),
-                      decoration: TextDecoration.underline,
-                      decorationColor: const Color(0xffCD9738)),
+                    color: const Color(0xffCD9738),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xffCD9738),
+                  ),
                 ),
               );
             }

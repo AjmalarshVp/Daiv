@@ -59,13 +59,15 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
-            signingConfig = signingConfigs.release
-
+            // Use release signing
+            signingConfig signingConfigs.release
+        }
+        debug {
+            // Use debug signing
+            signingConfig signingConfigs.debug
         }
     }
+
 }
 
 dependencies {
@@ -77,11 +79,9 @@ dependencies {
     implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.1'
     implementation 'com.google.android.exoplayer:exoplayer-smoothstreaming:2.18.1'
     implementation 'androidx.media3:media3-exoplayer:1.0.0'
-    implementation 'com.google.android.gms:play-services-auth-api-phone:18.0.1'
     implementation 'androidx.media3:media3-exoplayer-hls:1.0.0'
 }
 
 flutter {
     source = "../.."
 }
-

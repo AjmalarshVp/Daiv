@@ -8,8 +8,7 @@ import '../../../../config/ui_themes/theme.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/common_widgets/otp_field/otp_field_state.dart';
 import '../../data/domain/profile_repository_impl.dart';
-import 'package:sms_autofill/sms_autofill.dart';
-import 'package:permission_handler/permission_handler.dart';
+
 import '../../data/model/ph_otp_verify_model.dart';
 import '../screens/bloc/edit_profile_bloc.dart';
 import '../screens/bloc/edit_profile_event.dart';
@@ -24,11 +23,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class VerifyOtpWidget extends StatefulWidget {
   const VerifyOtpWidget(
       {super.key,
-      required this.phoneNumber,
-      required this.countryCode,
-      this.isInvalid = '',
-      required this.remainingTime,
-      required this.profileBloc});
+        required this.phoneNumber,
+        required this.countryCode,
+        this.isInvalid = '',
+        required this.remainingTime,
+        required this.profileBloc});
 
   final String phoneNumber;
   final String isInvalid;
@@ -40,8 +39,7 @@ class VerifyOtpWidget extends StatefulWidget {
   State<VerifyOtpWidget> createState() => _VerifyOtpWidgetState();
 }
 
-class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
-    with CodeAutoFill {
+class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
   late Timer timer;
   late OtpFieldStyle otpFieldStyle;
   String _otp = '';
@@ -82,10 +80,6 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
   void initState() {
     super.initState();
     otpFieldStyle = normalStyle;
-    _requestSmsPermissions();
-    _startListening();
-
-    listenForCode();
 
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (widget.remainingTime.value != 0) {
@@ -97,49 +91,17 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
   @override
   void dispose() {
     timer.cancel();
-    SmsAutoFill().unregisterListener();
-
     super.dispose();
   }
-
-  void _startListening() async {
-    await SmsAutoFill().listenForCode;
-  }
-
-
-
-  @override
-  void codeUpdated() {
-    if (code != null && code!.isNotEmpty) {
-      setState(() {
-        _otp = code!;
-        print('Auto-detected OTP: $_otp');
-
-        if (_otp.length == 4) {
-          _verifyOtp(context);
-        }
-      });
-    }
-  }
-
-
-
-
-
-  @override
-  void listenForCode({String? smsCodeRegexPattern}) {
-    SmsAutoFill().listenForCode();
-  }
-
 
   Future<void> _sendOtp(BuildContext context) async {
     print("Sending OTP to ${widget.countryCode} ${widget.phoneNumber}");
 
     // Send OTP event through ProfileBloc
     context.read<ProfileBloc>().add(SendOtpEvent(
-          countryCode: widget.countryCode,
-          phoneNumber: widget.phoneNumber,
-        ));
+      countryCode: widget.countryCode,
+      phoneNumber: widget.phoneNumber,
+    ));
   }
 
   Future<void> _verifyOtp(BuildContext context) async {
@@ -157,52 +119,6 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
       print("OTP is empty. Please enter the OTP.");
     }
   }
-
-  Future<void> _requestSmsPermissions() async {
-    PermissionStatus status = await Permission.sms.status;
-
-    if (!status.isGranted) {
-      status = await Permission.sms.request();
-
-      if (status.isGranted) {
-        print("✅ SMS permission granted");
-      } else {
-        _showPermissionDialog();
-
-        print("❌ SMS permission denied");
-      }
-    } else {
-      print("✅ SMS permission already granted");
-    }
-  }
-
-
-// Show a dialog if permission is denied
-  void _showPermissionDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Permission Required'),
-        content: const Text(
-            'SMS permission is required to auto-read OTP. Please enable it in settings.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              openAppSettings(); // Open app settings if denied
-            },
-            child: const Text('Open Settings'),
-          ),
-        ],
-      ),
-    );
-  }
-
 
   @override
   Widget build(BuildContext context) {
@@ -294,7 +210,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
                         showCursor: true,
                         cursorColor: Colors.black,
                         otpFieldDecoration:
-                            OtpFieldDecoration.defaultPinBoxDecoration,
+                        OtpFieldDecoration.defaultPinBoxDecoration,
                         focusNode: focusNode,
                       ),
                       // if (widget.isInvalid.isNotEmpty) ...[
@@ -344,8 +260,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget>
                             .extension<TextStyleThemeExtension>()!
                             .semiBold12!
                             .copyWith(
-                              color: const Color(0xffCD9738),
-                            ),
+                          color: const Color(0xffCD9738),
+                        ),
                       ),
                     );
                   }
