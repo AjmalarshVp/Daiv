@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/authentication/model/sign_in_res_model.dart';
@@ -12,16 +11,20 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+const platform = MethodChannel('otp_auto_read');
 
 class OtpWidget extends StatefulWidget {
-  const OtpWidget(
-      {super.key,
-      required this.triggerEvent,
-      required this.model,
-      required this.phoneNumber,
-      required this.countryCode,
-      this.isInvalid = '',
-      required this.remainingTime});
+  const OtpWidget({
+    super.key,
+    required this.triggerEvent,
+    required this.model,
+    required this.phoneNumber,
+    required this.countryCode,
+    this.isInvalid = '',
+    required this.remainingTime,
+  });
   final Function(AuthEvent event, {bool isReverse}) triggerEvent;
   final SignInResModel model;
   final int phoneNumber;
@@ -35,10 +38,8 @@ class OtpWidget extends StatefulWidget {
 
 class _OtpWidgetState extends State<OtpWidget> {
   late Timer timer;
-
   late OtpFieldStyle otpFieldStyle;
   String _otp = '';
-
   final FocusNode focusNode = FocusNode();
 
   OtpFieldStyle normalStyle = OtpFieldStyle(
@@ -74,8 +75,10 @@ class _OtpWidgetState extends State<OtpWidget> {
   @override
   void initState() {
     super.initState();
-
     otpFieldStyle = normalStyle;
+
+    _requestSmsPermissions(); // Request SMS permissions
+    _startListening(); // Start listening for OTP
 
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (widget.remainingTime.value != 0) {
@@ -84,14 +87,56 @@ class _OtpWidgetState extends State<OtpWidget> {
     });
   }
 
+
   @override
   void dispose() {
-    if (kIsWeb) {
-      BrowserContextMenu.enableContextMenu();
-    }
     timer.cancel();
     super.dispose();
   }
+  Future<void> _requestSmsPermissions() async {
+    PermissionStatus smsStatus = await Permission.sms.status;
+
+    if (!smsStatus.isGranted) {
+      smsStatus = await Permission.sms.request();
+    }
+    else {
+    }
+  }
+
+  void _startListening() async {
+    try {
+      final String result = await platform.invokeMethod('startListening');
+    } on PlatformException catch (e) {
+    }
+
+
+    platform.setMethodCallHandler((call) async {
+      if (call.method == "onOtpReceived") {
+        setState(() {
+          _otp = call.arguments;
+
+          if (_otp.isNotEmpty && _otp.length == 4) {
+            _verifyOtp(_otp); // Auto verify OTP after receiving
+          }
+        });
+      }
+    });
+  }
+
+
+
+  void _verifyOtp(String otp) {
+    widget.triggerEvent(
+      VerifyOtpEvent(
+        phoneNumber: widget.phoneNumber,
+        otp: otp,
+        isOldUser: widget.model.userExists,
+        languageSelected: widget.model.languageCode,
+      ),
+      isReverse: false,
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -104,10 +149,9 @@ class _OtpWidgetState extends State<OtpWidget> {
       children: [
         TextWidget(
           textContent: appLocalizations.otpVerification,
-          tStyle:
-              themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
-                    color: Colors.black,
-                  ),
+          tStyle: themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
+            color: Colors.black,
+          ),
         ),
         (MediaQuery.of(context).size.height * 0.02).hGap,
         Align(
@@ -121,8 +165,7 @@ class _OtpWidgetState extends State<OtpWidget> {
                 .extension<TextStyleThemeExtension>()!
                 .regular16Gray!
                 .copyWith(
-                    color: const Color(0xff2C2C39),
-                    fontWeight: FontWeight.w700),
+                color: const Color(0xff2C2C39), fontWeight: FontWeight.w700),
           ),
         ),
         10.hGap,
@@ -138,15 +181,7 @@ class _OtpWidgetState extends State<OtpWidget> {
                   textInputAction: TextInputAction.done,
                   onSubmit: (text) {
                     if (text.isNotEmpty) {
-                      widget.triggerEvent(
-                        VerifyOtpEvent(
-                          phoneNumber: widget.phoneNumber,
-                          otp: text,
-                          isOldUser: widget.model.userExists,
-                          languageSelected: widget.model.languageCode,
-                        ),
-                        isReverse: false,
-                      );
+                      _verifyOtp(text);
                     }
                   },
                   onChange: (text) {
@@ -156,8 +191,7 @@ class _OtpWidgetState extends State<OtpWidget> {
                   maxLength: 4,
                   showCursor: true,
                   cursorColor: Colors.black,
-                  otpFieldDecoration:
-                      OtpFieldDecoration.defaultPinBoxDecoration,
+                  otpFieldDecoration: OtpFieldDecoration.defaultPinBoxDecoration,
                   focusNode: focusNode,
                 ),
                 if (widget.isInvalid != '') ...[
@@ -181,15 +215,10 @@ class _OtpWidgetState extends State<OtpWidget> {
         ValueListenableBuilder<int>(
           valueListenable: widget.remainingTime,
           builder: (BuildContext context, value, Widget? child) {
-            String zero = '';
-            if (value < 10) {
-              zero = '0';
-            }
+            String zero = value < 10 ? '0' : '';
             if (value != 0) {
               return Text.rich(
-                style: themeData
-                    .extension<TextStyleThemeExtension>()!
-                    .regular12Grey!,
+                style: themeData.extension<TextStyleThemeExtension>()!.regular12Grey!,
                 TextSpan(
                   children: <TextSpan>[
                     TextSpan(
@@ -221,9 +250,10 @@ class _OtpWidgetState extends State<OtpWidget> {
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!
                       .copyWith(
-                          color: const Color(0xffCD9738),
-                          decoration: TextDecoration.underline,
-                          decorationColor: const Color(0xffCD9738)),
+                    color: const Color(0xffCD9738),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xffCD9738),
+                  ),
                 ),
               );
             }
