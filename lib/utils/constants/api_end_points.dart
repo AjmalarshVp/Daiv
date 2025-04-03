@@ -126,6 +126,8 @@ class ApiEndPoints {
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+  static const getSingleTempleCommunityInfo = 'temple/user/temple';
+
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
   static const searchBook = 'books/search';
@@ -136,6 +138,7 @@ class ApiEndPoints {
   static const addTempleFav = 'temple/favourite/toggle';
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
+
   static const orderSeva = 'temple/user/order/seva';
   static const getPujariCategory = 'purohit/puja/categories/all';
   static const getAllOptions = 'purohit/states/caste';
