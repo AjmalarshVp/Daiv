@@ -89,12 +89,13 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
         ),
         body: Container(
           decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
-                AssetsPath.signUpCover,
-              ),
-              fit: BoxFit.cover,
-            ),
+            color: Colors.white
+            // image: DecorationImage(
+            //   image: AssetImage(
+            //     AssetsPath.signUpCover,
+            //   ),
+            //   fit: BoxFit.cover,
+            // ),
           ),
           child: SafeArea(
             child: Padding(
@@ -104,6 +105,8 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   100.hGap,
                   Image.asset(
                     AssetsPath.daivLogo,
+                    height: 100.h,
+                    width: 100.w,
                   ),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 10),

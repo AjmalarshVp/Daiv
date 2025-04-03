@@ -1,5 +1,3 @@
-
-
 class GetConfiguredTempleModel {
   int userId;
   List<FrameDietyUrlMapList> frameDietyUrlMapList;

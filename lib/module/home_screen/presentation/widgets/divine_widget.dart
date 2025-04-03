@@ -45,7 +45,8 @@ class _DivineWidgetState extends State<DivineWidget> {
             //   width: 0.5,
             // ),
             ),
-        height: 130,
+        // height: 210.h,
+        padding: EdgeInsets.symmetric(vertical: 15.h),
         child: Stack(
           children: [
             Positioned(
@@ -111,11 +112,11 @@ class _DivineWidgetState extends State<DivineWidget> {
                         height: 15,
                       ),
                       SizedBox(
-                        height: 90.h,
+                        // height: 90.h,
                         width: 210.w,
                         child: Text(
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
+                          // maxLines: 4,
+                          // overflow: TextOverflow.ellipsis,
                           '"${appLocalization.tapToUncoverDivineMessage}"',
                           style: theme
                               .extension<TextStyleThemeExtension>()

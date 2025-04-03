@@ -9,8 +9,9 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 
 class ChapterListScreen extends StatefulWidget {
@@ -122,8 +123,8 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                                   width: 1.2,
                                                 ))),
                                                 child: TextWidget(
-                                                  textContent:
-                                                      'Continue Reading',
+                                                  textContent: appLocalizations
+                                                      .continueReading,
                                                   tStyle:
                                                       style.medium14!.copyWith(
                                                     height: 1.2,

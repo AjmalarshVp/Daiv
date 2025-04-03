@@ -30,12 +30,14 @@ class SacredCards extends StatelessWidget {
           SizedBox(
             width: isSpecialDesc ? 75.w : 85.w,
             height: 112.h,
-            child: TextWidget(
-              textContent: desc ?? '"${appLocalization.revealDivineMessage}"',
-              tStyle: style.regular10!.copyWith(
-                color: Colors.black,
+            child: SingleChildScrollView(
+              child: TextWidget(
+                textContent: desc ?? '"${appLocalization.revealDivineMessage}"',
+                tStyle: style.regular10!.copyWith(
+                  color: Colors.black,
+                ),
+                overFlow: desc == null ? null : TextOverflow.fade,
               ),
-              overFlow: desc == null ? null : TextOverflow.fade,
             ),
           ),
         ],

@@ -219,10 +219,10 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                   Container(
                     height: size.height,
                     width: size.width,
-                    decoration: const BoxDecoration(
-                        image: DecorationImage(
-                            image: AssetImage(AssetsPath.bg),
-                            fit: BoxFit.fill)),
+                    // decoration: const BoxDecoration(
+                    //     image: DecorationImage(
+                    //         image: AssetImage(AssetsPath.bg),
+                    //         fit: BoxFit.fill)),
                   ),
                   SingleChildScrollView(
                     child: Column(

@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:ui';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
@@ -22,7 +21,6 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/constants/tune_assets.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +70,6 @@ class _TempleScreenState extends State<TempleScreen>
     selectedFlower.dispose();
     isMute.dispose();
     _playerService.stopAudio();
-
     super.dispose();
   }
 
@@ -115,7 +112,7 @@ class _TempleScreenState extends State<TempleScreen>
                             key: SecureStorageEnum.templeShowCase.name,
                             value: 'true');
                       }
-                      if (mounted) {
+                      if (context.mounted) {
                         _playerService.stopAudio();
                         isPlaying.value = false;
                         sholokaBeej.value = '';
@@ -199,12 +196,22 @@ class _TempleScreenState extends State<TempleScreen>
                     },
                   ),
                 ),
+
+
+
+
                 10.hGap,
                 SizedBox(
                   height: 510.h,
                   child: Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
+
+                      ///up one one
+
+
+
+
                       BlocBuilder<TempleBloc, TempleState>(
                         buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
@@ -225,50 +232,9 @@ class _TempleScreenState extends State<TempleScreen>
                                     final item = state.gods[index];
                                     return SizedBox(
                                       width: 345.w,
-                                      child: FutureBuilder<File?>(
-                                        future: getLocalImageFile(
-                                            item.deityId.toString()),
-                                        builder: (context, snapshot) {
-                                          if (snapshot.connectionState ==
-                                              ConnectionState.waiting) {
-                                            return const Center(
-                                                child:
-                                                    CircularProgressIndicator());
-                                          }
-
-                                          if (snapshot.hasData &&
-                                              snapshot.data != null) {
-                                            // Load image from local storage
-                                            return Image.file(snapshot.data!,
-                                                fit: BoxFit.contain);
-                                          } else {
-                                            return FutureBuilder<File>(
-                                              future: downloadAndSaveImage(
-                                                  item.dietyUrl,
-                                                  item.deityId.toString()),
-                                              builder:
-                                                  (context, downloadSnapshot) {
-                                                if (downloadSnapshot
-                                                        .connectionState ==
-                                                    ConnectionState.waiting) {
-                                                  return const Center(
-                                                      child:
-                                                          CircularProgressIndicator());
-                                                }
-
-                                                if (downloadSnapshot.hasError) {
-                                                  return const Icon(
-                                                      Icons.error);
-                                                }
-
-                                                return Image.file(
-                                                  downloadSnapshot.data!,
-                                                  fit: BoxFit.contain,
-                                                );
-                                              },
-                                            );
-                                          }
-                                        },
+                                      child: Image.file(
+                                        File(item.dietyUrl),
+                                        fit: BoxFit.contain,
                                       ),
                                     );
                                   },
@@ -346,9 +312,8 @@ class _TempleScreenState extends State<TempleScreen>
                           }
                         },
                       ),
-                      Positioned(
-                        bottom: 20.h,
-                        child: CustomLottieAnimation(
+///down one
+                      CustomLottieAnimation(
                           height: 180.h,
                           width: 270.w,
                           controller: _artiController,
@@ -357,7 +322,19 @@ class _TempleScreenState extends State<TempleScreen>
                             _artiController.duration = composition.duration;
                           },
                         ),
-                      ),
+
+                      // Positioned(
+                      //   bottom: 20.h,
+                      //   child: CustomLottieAnimation(
+                      //     height: 180.h,
+                      //     width: 270.w,
+                      //     controller: _artiController,
+                      //     assets: LottieAnimation.aartiAnimation,
+                      //     onLoaded: (composition) {
+                      //       _artiController.duration = composition.duration;
+                      //     },
+                      //   ),
+                      // ),
                       BlocBuilder<TempleBloc, TempleState>(
                         buildWhen: (pre, cur) {
                           return (cur is TempleGodState);

@@ -16,13 +16,14 @@ class TempleRepoImpl extends TempleRepo {
   final NetworkService _service = NetworkService();
   @override
   Future<DeityModel> getAllDeities() async {
-    NetworkResponseModel responseModel =
-        await _service.get(endpoint: ApiEndPoints.getAllDeity,queryParameters: {
-          'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
-          "size":1000,"page":0
-
-        });
-
+    NetworkResponseModel responseModel = await _service.get(
+      endpoint: ApiEndPoints.getAllDeity,
+      queryParameters: {
+        'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
+        "size": 1000,
+        "page": 0
+      },
+    );
     if (responseModel.error) {
       throw responseModel;
     }
@@ -47,14 +48,11 @@ class TempleRepoImpl extends TempleRepo {
     NetworkResponseModel responseModel = await _service.get(
       endpoint: ApiEndPoints.getTempleConfig,
     );
-    print('response -------> $responseModel');
     if (responseModel.error) {
-      print('error');
       throw responseModel;
     }
     GetConfiguredTempleModel data =
         GetConfiguredTempleModel.fromJson(responseModel.body);
-    print('data $data');
     return data;
   }
 
@@ -94,7 +92,6 @@ class TempleRepoImpl extends TempleRepo {
     if (responseModel.error) {
       throw responseModel;
     }
-
     ArtiSearchModel model = ArtiSearchModel.fromJson(responseModel.body);
     return model;
   }

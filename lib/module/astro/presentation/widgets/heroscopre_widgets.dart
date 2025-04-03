@@ -59,29 +59,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-    // List<RashiModel> rashiList = [
-    //   RashiModel(rashiName: appLocalization.aries, icon: AssetsPath.ariesIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.taurus, icon: AssetsPath.taurusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.gemini, icon: AssetsPath.geminiIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.cancer, icon: AssetsPath.cancerIcon),
-    //   RashiModel(rashiName: appLocalization.leo, icon: AssetsPath.leoIcon),
-    //   RashiModel(rashiName: appLocalization.virgo, icon: AssetsPath.virgoIcon),
-    //   RashiModel(rashiName: appLocalization.libra, icon: AssetsPath.libraIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.scorpio, icon: AssetsPath.scorpioIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.sagittarius,
-    //       icon: AssetsPath.sagittariusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.capricorn, icon: AssetsPath.capricornIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.aquarius, icon: AssetsPath.aquariusIcon),
-    //   RashiModel(
-    //       rashiName: appLocalization.pisces, icon: AssetsPath.piscesIcon),
-    // ];
 
     List<RashiModel> rashiList = [
       RashiModel(
@@ -479,10 +456,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                         8.hGap,
                         SizedBox(
-                          height: size.height * 0.12,
+                          height: size.height * 0.13,
                           child: Text(
                             appLocalization.unlockRewards,
                             style: style.regular12Grey?.copyWith(),
+                            maxLines: 6,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         12.hGap,
@@ -536,10 +515,12 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         ),
                         8.hGap,
                         SizedBox(
-                          height: size.height * 0.12,
+                          height: size.height * 0.13,
                           child: Text(
                             '"${appLocalization.chooseCardOrNumber}"',
                             style: style.regular12Grey?.copyWith(),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 6,
                           ),
                         ),
                         12.hGap,

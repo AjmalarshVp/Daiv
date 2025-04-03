@@ -118,12 +118,12 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
           body: SafeArea(
             child: Stack(
               children: [
-                Image.asset(
-                  AssetsPath.signUpCover,
-                  fit: BoxFit.cover,
-                  width: double.maxFinite,
-                  height: size.height,
-                ),
+                // Image.asset(
+                //   AssetsPath.signUpCover,
+                //   fit: BoxFit.cover,
+                //   width: double.maxFinite,
+                //   height: size.height,
+                // ),
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SingleChildScrollView(
@@ -213,7 +213,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         .continueReadingResponses.isEmpty)
                                       Container(
                                           padding: const EdgeInsets.all(10),
-                                          height: 147.h,
+                                          height: 160.h,
                                           decoration: BoxDecoration(
                                             border: Border.all(
                                                 color: const Color(0xffCD9738),
@@ -233,10 +233,12 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                     .extension<
                                                         TextStyleThemeExtension>()
                                                     ?.bold16,
+                                                maxLines: 3,
+                                                overflow: TextOverflow.ellipsis,
                                               ),
                                               CommonElevatedButton(
                                                 width: 150,
-                                                height: 35,
+                                                height: 35.h,
                                                 label: appLocalization
                                                     .exploreBooks,
                                                 onPressed: () {

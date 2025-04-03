@@ -152,10 +152,10 @@ class _FollowReportState extends State<FollowReport> {
             ),
             body: Container(
               decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(AssetsPath.bg),
-                  fit: BoxFit.fill,
-                ),
+                // image: DecorationImage(
+                //   image: AssetImage(AssetsPath.bg),
+                //   fit: BoxFit.fill,
+                // ),
               ),
               child: SafeArea(
                 child: Padding(
@@ -341,6 +341,10 @@ class _FollowReportState extends State<FollowReport> {
                                                         follower.followerId ??
                                                             0,
                                                     isFollower: true));
+                                                profileBloc.add(
+                                                    GetAllFollowersEvent());
+                                                profileBloc.add(
+                                                    GetAllFollowingEvent());
                                               },
                                               isFollowWidget: true,
                                               buttonLoading:
@@ -374,6 +378,10 @@ class _FollowReportState extends State<FollowReport> {
                                                             .followingId ??
                                                         0,
                                                     isFollowing: true));
+                                                profileBloc.add(
+                                                    GetAllFollowersEvent());
+                                                profileBloc.add(
+                                                    GetAllFollowingEvent());
                                               },
                                               isFollowWidget: false,
                                               buttonLoading: userId ==

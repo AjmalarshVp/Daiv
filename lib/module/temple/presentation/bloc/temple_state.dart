@@ -22,9 +22,8 @@ class FlowerShowerState extends TempleState {
 
 class TempleGodState extends TempleState {
   final List<FrameDietyUrlMapList> gods;
-  final int len;
 
-  TempleGodState({required this.gods, required this.len});
+  TempleGodState({required this.gods});
 
   @override
   List<Object> get props => [Random().nextDouble()];

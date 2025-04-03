@@ -21,12 +21,12 @@ class PrivacyPolicy extends StatelessWidget {
       body: Stack(
         children: [
           Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AssetsPath.bg),
-                fit: BoxFit.cover,
-              ),
-            ),
+            // decoration: const BoxDecoration(
+            //   image: DecorationImage(
+            //     image: AssetImage(AssetsPath.bg),
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
           ),
           PdfViewPinch(
             controller: pdfController,

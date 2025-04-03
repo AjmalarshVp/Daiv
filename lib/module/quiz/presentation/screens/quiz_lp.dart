@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/quiz/domain/quiz_repo_impl.dart';
 import 'package:daiv/module/quiz/presentation/bloc/quiz_bloc.dart';
@@ -6,8 +7,9 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../common_import.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/constants/assets_path.dart';
@@ -88,14 +90,14 @@ class _QuizLpState extends State<QuizLp> {
       body: SafeArea(
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 15.w),
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
-                AssetsPath.bg,
-              ),
-              fit: BoxFit.fill,
-            ),
-          ),
+          // decoration: BoxDecoration(
+          //   image: DecorationImage(
+          //     image: AssetImage(
+          //       AssetsPath.bg,
+          //     ),
+          //     fit: BoxFit.fill,
+          //   ),
+          // ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -112,8 +114,7 @@ class _QuizLpState extends State<QuizLp> {
               ),
               24.hGap,
               SizedBox(
-                width: 263,
-                height: 44,
+                width: 263.w,
                 child: Text(
                   '"${appLocalization.testYourKnowledge}"',
                   textAlign: TextAlign.center,

@@ -22,14 +22,14 @@ class JumbleLandingScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(title: appLocalization.jumbleWords),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.jumbleLandingBg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(
+        //       AssetsPath.jumbleLandingBg,
+        //     ),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),

@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/game/presentation/screens/memory_match/model/memory_game_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LevelWidget extends StatelessWidget {
   const LevelWidget({
@@ -30,6 +31,8 @@ class LevelWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
     return GestureDetector(
       onTap: onTap,
       child: Opacity(
@@ -56,7 +59,7 @@ class LevelWidget extends StatelessWidget {
                         : SvgIcons.levelUnlockIcon,
               ),
               Text(
-                'Level $level',
+                '${appLocalization.level} $level',
                 style: style.medium14,
               ),
             ],

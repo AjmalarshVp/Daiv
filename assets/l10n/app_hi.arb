@@ -209,7 +209,7 @@
   "noAnswer": "कोई उत्तर नहीं",
   "noFaqsAvailable": "कोई FAQ उपलब्ध नहीं है",
   "noRaisedIssues": "कोई समस्याएँ नहीं बताई गई है",
-  "lookingForBlessings": "आशीर्वाद चाहिए?",
+  "lookingForBlessings": "आशीर्वाद चाहिए",
   "bookASeva": "आपकी पसंद के मंदिर में कभी भी और कहीं भी सेवा बुक करें।",
   "exploreSevaBooking": "सेवा बुकिंग का अन्वेषण करें",
   "dontLetDistanceStopDevotion": "दूरी के कारन भक्ति को न रोकें – हर दिन पूजा और आशीर्वाद से शुरू करें।",
@@ -229,12 +229,13 @@
   "home": "मुख्य पृष्ठ",
   "astro": "ज्योतिष",
   "mesevadia": "मीडिया",
+  "media": "मीडिया",
   "seva": "सेवा",
   "store": "स्टोर",
   "chapterNumber": "अध्याय क्रमांक {ChapterNumber}",
   "dailyMix": "दैनिक मिश्रण",
   "artist": "कलाकार: {singerName}",
-  "popularArtist": "पॉपुलर कलाकार",
+  "popularArtist": "लोकप्रिय कलाकार",
   "all": "सभी",
   "orders": "ऑर्डर",
   "general": "सामान्य",
@@ -676,6 +677,11 @@
   "unfoldDestinyMessage": "उस संदेश को प्रकट करो जो भाग्य तुम्हारे लिए रखता है।",
   "sacredCards": "पवित्र कार्ड्स",
   "sacredNumbers": "पवित्र संख्याएँ",
-  "funZone": "पौराणिक खेल"
+  "funZone": "पौराणिक खेल",
+  "tuneInFocus": "सुनो, ध्यान लगाओ, और ध्वनि को तुम्हें शांति की ओर मार्गदर्शित करने दो।",
+  "luckNotInFav": "भाग्य आपके पक्ष में नहीं है, अपना आज का एस्ट्रो पढ़ें और कल पुनः प्रयास करें|",
+  "earned50Coins": "50 सिक्के अर्जित किये!!",
+  "noRewardsThisTime": "इस बार कोई पुरस्कार नहीं! आज का राशिफल पढ़ें, कल वापस आएं और फिर से स्पिन करें।",
+  "comeAgainToTryLuckAfter": "अपने भाग्य को आज़माने के लिए फिर से आएं।"
 }
 

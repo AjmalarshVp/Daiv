@@ -16,8 +16,8 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
@@ -182,7 +182,9 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                               horizontal: 20, vertical: 20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+
                             children: [
+
                               CommonSeeMoreListTile(
                                 txt: appLocalization.popularArtist,
                                 isSeeMore: true,
@@ -191,7 +193,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                       extra: AlbumsArtistListArgs(
                                         null,
                                         artists,
-                                        'Popular Artists',
+                                        appLocalization.popularArtist,
                                         false,
                                       ));
                                 },

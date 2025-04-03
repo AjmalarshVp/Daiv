@@ -115,14 +115,14 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.bg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage(
+        //       AssetsPath.bg,
+        //     ),
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         child: SafeArea(
           child: BlocProvider(
             create: (context) => _bloc,

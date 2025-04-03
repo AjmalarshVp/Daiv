@@ -33,7 +33,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
     final List<String> category = [
-      appLocalization.funZone,
+     appLocalization.funZone,
       appLocalization.bookPrasadam,
       // "Puja Essentials",
       // "Book Purohit",

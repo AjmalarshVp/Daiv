@@ -163,7 +163,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                         maxLines: 2,
                         textContent:
                             '"${appLocalization.unfoldDestinyMessage}"',
-                        tStyle: style.semiBold24!.copyWith(
+                        tStyle: style.semiBold20BlackPrimary!.copyWith(
                           color: Colors.black,
                         ),
                       ),
@@ -173,7 +173,7 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                         Expanded(
                           child: Column(
                             children: [
-                              20.hGap,
+                              // 10.hGap,
                               Expanded(
                                 child: SizedBox(
                                   child: ValueListenableBuilder(
@@ -185,8 +185,8 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                                             const SliverGridDelegateWithFixedCrossAxisCount(
                                           crossAxisCount: 3,
                                           mainAxisSpacing: 10,
-                                          crossAxisSpacing: 1,
-                                          childAspectRatio: 0.6,
+                                          crossAxisSpacing: 5,
+                                          childAspectRatio: 0.65,
                                         ),
                                         itemCount: 9,
                                         itemBuilder: (context, index) {
@@ -312,16 +312,27 @@ class _SacredCardsScreenState extends State<SacredCardsScreen> {
                       10.wGap,
                     ],
                   ),
-                  80.hGap,
+                  // 80.hGap,
+                  20.hGap,
                   Center(
                     child: SizedBox(
                       width: 263,
-                      child: TextWidget(
-                        textContent: tarotContent,
-                        // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
-                        // 'Om Shreem Maha Lakshmiyai Namaha."',
-                        tStyle: style.bold22!.copyWith(
-                          color: Colors.black,
+                      height: 420,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: TextWidget(
+                            textContent: tarotContent,
+                            // textContent: "Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant:",
+
+
+                            // '"Love and harmony bring peace to your heart. Offer prayers to Goddess Lakshmi and chant: '
+                            // 'Om Shreem Maha Lakshmiyai Namaha."',
+                            tStyle: style.bold22!.copyWith(
+                              color: Colors.black,
+                            ),
+                          ),
                         ),
                       ),
                     ),

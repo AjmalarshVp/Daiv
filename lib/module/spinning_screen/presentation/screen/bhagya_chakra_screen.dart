@@ -169,14 +169,14 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           body: Container(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                  AssetsPath.bg,
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
+            // decoration: const BoxDecoration(
+            //   image: DecorationImage(
+            //     image: AssetImage(
+            //       AssetsPath.bg,
+            //     ),
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
             alignment: Alignment.center,
             child: Stack(
               children: [

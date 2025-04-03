@@ -48,14 +48,14 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
         body: SafeArea(
           child: Stack(
             children: [
-              SizedBox(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-                child: Image.asset(
-                  AssetsPath.bg,
-                  fit: BoxFit.fill,
-                ),
-              ),
+              // SizedBox(
+              //   height: MediaQuery.of(context).size.height,
+              //   width: MediaQuery.of(context).size.width,
+              //   child: Image.asset(
+              //     AssetsPath.bg,
+              //     fit: BoxFit.fill,
+              //   ),
+              // ),
               ListView.builder(
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
@@ -218,7 +218,7 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                       child: Text(
                                         temple?.address ?? '',
                                         style: const TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 12,
                                           color: Colors.black,
                                         ),
                                       ),

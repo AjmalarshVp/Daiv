@@ -77,12 +77,12 @@ class _ExploreTempleDietyStateScreenState
           builder: (context, state) {
             return SafeArea(
               child: Container(
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(AssetsPath.bg),
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                // decoration: const BoxDecoration(
+                //   image: DecorationImage(
+                //     image: AssetImage(AssetsPath.bg),
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
                 child: Column(
                   children: [
                     if (templeData != null)

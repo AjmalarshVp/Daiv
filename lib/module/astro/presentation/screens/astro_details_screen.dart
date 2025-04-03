@@ -48,6 +48,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
     _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
     _tabController.addListener(_onTabChanged);
+    print("zodiac got this Page ${widget.zodiac}");
   }
 
   @override
@@ -126,12 +127,13 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
       ),
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.signUpCover,
-            ),
-            fit: BoxFit.fill,
-          ),
+          color: Colors.white
+          // image: DecorationImage(
+          //   image: AssetImage(
+          //     AssetsPath.signUpCover,
+          //   ),
+          //   fit: BoxFit.fill,
+          // ),
         ),
         child: SafeArea(
           child: Padding(

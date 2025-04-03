@@ -47,18 +47,19 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
     return CustomScaffold(
       appBar: CustomAppBar(
         title: appLocalization.exploreTemple,
+
       ),
       body: SafeArea(
         child: Stack(
           children: [
-            SizedBox(
-              height: MediaQuery.of(context).size.height,
-              width: MediaQuery.of(context).size.width,
-              child: Image.asset(
-                AssetsPath.bg,
-                fit: BoxFit.fill,
-              ),
-            ),
+            // SizedBox(
+            //   height: MediaQuery.of(context).size.height,
+            //   width: MediaQuery.of(context).size.width,
+            //   child: Image.asset(
+            //     AssetsPath.bg,
+            //     fit: BoxFit.fill,
+            //   ),
+            // ),
             ListView.builder(
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
               itemCount: temples.length,
@@ -188,6 +189,7 @@ class _AllDExploreTempleScreenState extends State<AllDExploreTempleScreen> {
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                   color: Color(0xFF363B4B),
+                                  // color: Colors.orangeAccent
                                 ),
                               ),
                               const SizedBox(height: 5),

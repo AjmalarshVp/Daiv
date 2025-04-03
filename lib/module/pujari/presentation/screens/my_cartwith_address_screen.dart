@@ -84,7 +84,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: PujariShippingAddressWidget(
-                  redeemText: 'Redeem 50 Coins',
+                  redeemText: 'Redeem 50 Sri Mudras',
                 ),
               ),
               SizedBox(

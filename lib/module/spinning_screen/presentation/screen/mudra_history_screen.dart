@@ -26,9 +26,9 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
-        decoration: const BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage(AssetsPath.bg), fit: BoxFit.cover)),
+        // decoration: const BoxDecoration(
+        //     image: DecorationImage(
+        //         image: AssetImage(AssetsPath.bg), fit: BoxFit.cover)),
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -122,7 +122,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                                   SizedBox(
                                       width: size.width * 0.5,
                                       child: Text(
-                                        "You earned 50 Mudras on Bagyachakra",
+                                        "You earned 50 Sri Mudras on Bagyachakra",
                                         textAlign: TextAlign.center,
                                         style: theme
                                             .extension<
