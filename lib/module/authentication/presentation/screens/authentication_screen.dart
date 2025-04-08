@@ -25,7 +25,8 @@ class AuthenticationScreen extends StatefulWidget {
 class _AuthenticationScreenState extends State<AuthenticationScreen> {
   final AuthBloc _bloc = AuthBloc(signInApi: AuthApiImpl())
     ..add(InitiateAuthEvent());
-  ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
+  final ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
+  // ValueNotifier<int> otpTimeRemaining = ValueNotifier<int>(30);
   late Widget loadingChild;
 
   final ValueNotifier<bool> backArrow = ValueNotifier<bool>(true);
@@ -53,8 +54,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
-    return BlocProvider(
-      create: (_) => _bloc,
+    return BlocProvider.value(
+      // create: (_) => _bloc,
+      value: _bloc,
       child: CustomScaffold(
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: false,
@@ -71,7 +73,8 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                     20.wGap,
                     CustomSvgIcons(
                       onTap: () {
-                        otpTimeRemaining = ValueNotifier<int>(30);
+                        otpTimeRemaining.value = 30;
+                        // otpTimeRemaining = ValueNotifier<int>(30);
                         if (state is AuthLogInState) {
                           context.pop();
                           // context.pop();
@@ -149,6 +152,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                             ),
                           );
                         }
+
                         if (state is GetOtpErrorState) {
                           CustomSnackBar(
                                   context: context, message: state.errorMessage)
