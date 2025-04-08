@@ -6,10 +6,12 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget(
@@ -26,8 +28,7 @@ class _AuthWidgetState extends State<AuthWidget> {
   final TextEditingController _controller = TextEditingController();
   final ValueNotifier<String> countryCode = ValueNotifier<String>('+91');
   final FocusNode phoneNumberFocusNode = FocusNode();
-  final ValueNotifier<int> effect = ValueNotifier<int>(
-      0); // 0 is for disable , 1 is for enable , 2 is for Error, 3 is for loading
+  final ValueNotifier<int> effect = ValueNotifier<int>(0);
 
   @override
   void dispose() {
@@ -36,6 +37,43 @@ class _AuthWidgetState extends State<AuthWidget> {
     phoneNumberFocusNode.dispose();
     effect.dispose();
     super.dispose();
+  }
+
+  Future<void> _requestSmsPermissions() async {
+    try {
+      PermissionStatus smsStatus = await Permission.sms.status;
+      if (!smsStatus.isGranted) {
+        smsStatus = await Permission.sms.request();
+      }
+
+      if (smsStatus.isGranted) {
+        if (_controller.text.length < 10) {
+          effect.value = 2;
+        } else {
+          effect.value = 3;
+          widget.triggerEvent(
+            GetOtpEvent(
+              countryCode: countryCode.value,
+              phoneNumber: int.parse(_controller.text),
+            ),
+          );
+        }
+      } else {
+        if (_controller.text.length < 10) {
+          effect.value = 2;
+        } else {
+          effect.value = 3;
+          widget.triggerEvent(
+            GetOtpEvent(
+              countryCode: countryCode.value,
+              phoneNumber: int.parse(_controller.text),
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) print('SMS Permission Error: $e');
+    }
   }
 
   @override
@@ -198,18 +236,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                     20.hGap,
                     CommonElevatedButton(
                       onPressed: () {
-                        if (_controller.text.length < 10) {
-                          effect.value = 2;
-                        } else {
-                          effect.value = 3;
-                          // function to trigger for otp
-                          widget.triggerEvent(
-                            GetOtpEvent(
-                              countryCode: countryCode.value,
-                              phoneNumber: int.parse(_controller.text),
-                            ),
-                          );
-                        }
+                        _requestSmsPermissions();
                       },
                       label: appLocalizations.generateOTP,
                       isLoading: value == 3,

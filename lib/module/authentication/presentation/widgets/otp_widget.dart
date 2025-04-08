@@ -5,13 +5,13 @@ import 'package:daiv/module/authentication/model/sign_in_res_model.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/otp_field/otp_field.dart';
-import 'package:daiv/utils/common_widgets/otp_field/otp_field_state.dart';
 import 'package:daiv/utils/common_widgets/otp_field/otp_field_style.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:permission_handler/permission_handler.dart';
+
+import '../../../../utils/common_widgets/otp_field/otp_field_state.dart';
 
 const platform = MethodChannel('otp_auto_read');
 
@@ -39,8 +39,11 @@ class OtpWidget extends StatefulWidget {
 class _OtpWidgetState extends State<OtpWidget> {
   late Timer timer;
   late OtpFieldStyle otpFieldStyle;
-  String _otp = '';
+  String? _otp;
+  bool _isVerified = false;
   final FocusNode focusNode = FocusNode();
+  bool _isDisposed = false; // Track disposal state
+  bool _isAutoFilled = false;
 
   OtpFieldStyle normalStyle = OtpFieldStyle(
     activeFieldBorderColor: const Color(0xffCD9738),
@@ -76,173 +79,204 @@ class _OtpWidgetState extends State<OtpWidget> {
   void initState() {
     super.initState();
     otpFieldStyle = normalStyle;
-
-    _requestSmsPermissions(); // Request SMS permissions
-    _startListening(); // Start listening for OTP
-
+    _initialize();
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (widget.remainingTime.value != 0) {
+      if (!mounted || _isDisposed) {
+        timer.cancel();
+        return;
+      }
+      if (widget.remainingTime.value > 0) {
         widget.remainingTime.value--;
+      } else {
+        timer.cancel();
       }
     });
   }
 
+  Future<void> _initialize() async {
+    await _startListening();
+  }
 
   @override
   void dispose() {
+    _isDisposed = true; // Mark as disposed
     timer.cancel();
+    focusNode.unfocus(); // Ensure focus is released
+    focusNode.dispose();
+    platform.setMethodCallHandler(null);
     super.dispose();
   }
-  Future<void> _requestSmsPermissions() async {
-    PermissionStatus smsStatus = await Permission.sms.status;
 
-    if (!smsStatus.isGranted) {
-      smsStatus = await Permission.sms.request();
-    }
-    else {
-    }
-  }
-
-  void _startListening() async {
+  Future<void> _startListening() async {
     try {
-      final String result = await platform.invokeMethod('startListening');
+      await platform.invokeMethod('startListening');
     } on PlatformException catch (e) {
+      if (kDebugMode) print('Platform error: $e');
     }
-
 
     platform.setMethodCallHandler((call) async {
-      if (call.method == "onOtpReceived") {
+      if (call.method == "onOtpReceived" && mounted && !_isDisposed) {
+        final String receivedOtp = call.arguments.toString();
+        if (kDebugMode) print('Received OTP: $receivedOtp');
         setState(() {
-          _otp = call.arguments;
-
-          if (_otp.isNotEmpty && _otp.length == 4) {
-            _verifyOtp(_otp); // Auto verify OTP after receiving
-          }
+          _otp = receivedOtp;
+          _isAutoFilled = true;
         });
+
+        if (_otp != null && _otp!.length == 4 && !_isVerified) {
+          _isVerified = true;
+          await Future.delayed(const Duration(milliseconds: 500));
+          _verifyOtp(_otp!);
+        }
       }
     });
   }
 
-
-
-  void _verifyOtp(String otp) {
-    widget.triggerEvent(
-      VerifyOtpEvent(
-        phoneNumber: widget.phoneNumber,
-        otp: otp,
-        isOldUser: widget.model.userExists,
-        languageSelected: widget.model.languageCode,
-      ),
-      isReverse: false,
-    );
+  void onAutoFillOtp(String autoOtp) {
+    if (mounted) {
+      setState(() {
+        _otp = autoOtp;
+        _isAutoFilled = true;
+      });
+    }
   }
 
+  void _verifyOtp(String otp) {
+    if (!_isDisposed) {
+      widget.triggerEvent(
+        VerifyOtpEvent(
+          phoneNumber: widget.phoneNumber,
+          otp: otp,
+          isOldUser: widget.model.userExists,
+          languageSelected: widget.model.languageCode,
+        ),
+        isReverse: false,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isInvalid != '') {
-      otpFieldStyle = errorStyle;
-    }
+    if (_isDisposed)
+      return const SizedBox.shrink(); // Prevent build after disposal
+    otpFieldStyle =
+        (widget.isInvalid != '' && !_isVerified) ? errorStyle : normalStyle;
     final ThemeData themeData = Theme.of(context);
     final appLocalizations = AppLocalizations.of(context)!;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextWidget(
           textContent: appLocalizations.otpVerification,
-          tStyle: themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
-            color: Colors.black,
-          ),
+          tStyle:
+              themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
+                    color: Colors.black,
+                  ),
         ),
         (MediaQuery.of(context).size.height * 0.02).hGap,
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextWidget(
-            textContent: appLocalizations.enterOtpReceived(
-              widget.countryCode,
-              widget.phoneNumber,
-            ),
-            tStyle: themeData
-                .extension<TextStyleThemeExtension>()!
-                .regular16Gray!
-                .copyWith(
-                color: const Color(0xff2C2C39), fontWeight: FontWeight.w700),
+        TextWidget(
+          textContent: appLocalizations.enterOtpReceived(
+            widget.countryCode,
+            widget.phoneNumber,
           ),
+          tStyle: themeData
+              .extension<TextStyleThemeExtension>()!
+              .regular16Gray!
+              .copyWith(
+                color: const Color(0xff2C2C39),
+                fontWeight: FontWeight.w700,
+              ),
         ),
         10.hGap,
-        Align(
-          alignment: Alignment.centerLeft,
-          child: SizedBox(
-            height: (widget.isInvalid != '') ? 90.h : 75.h,
-            child: Column(
-              children: [
-                OtpField(
-                  fieldWidth: 73.w,
-                  fieldHeight: 56.h,
-                  textInputAction: TextInputAction.done,
-                  onSubmit: (text) {
-                    if (text.isNotEmpty) {
-                      _verifyOtp(text);
+        SizedBox(
+          height: (widget.isInvalid != '' && !_isVerified) ? 90.h : 75.h,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              OtpField(
+                key: _isAutoFilled
+                    ? ValueKey(_otp)
+                    : const ValueKey('otp_field'),
+                preFilledValue: _otp,
+                fieldWidth: 73.w,
+                fieldHeight: 56.h,
+                onSubmit: (text) async {
+                  if (text.length == 4 && !_isDisposed) {
+                    _isVerified = true;
+                    await Future.delayed(const Duration(milliseconds: 500));
+                    _verifyOtp(text);
+                  }
+                  setState(() {
+                    _isAutoFilled = false;
+                  });
+                },
+                onChange: (text) {
+                  if (mounted && !_isDisposed) {
+                    setState(() {
+                      _otp = text;
+                      _isVerified = false;
+                    });
+
+                    if (text.length == 4 && !_isVerified) {
+                      _isVerified = true;
+                      Future.delayed(const Duration(milliseconds: 300), () {
+                        _verifyOtp(text);
+                      });
                     }
-                  },
-                  onChange: (text) {
-                    _otp = text;
-                  },
-                  otpFieldStyle: otpFieldStyle,
-                  maxLength: 4,
-                  showCursor: true,
-                  cursorColor: Colors.black,
-                  otpFieldDecoration: OtpFieldDecoration.defaultPinBoxDecoration,
-                  focusNode: focusNode,
+                  }
+                },
+                otpFieldStyle: otpFieldStyle,
+                maxLength: 4,
+                showCursor: true,
+                cursorColor: Colors.black,
+                otpFieldDecoration: OtpFieldDecoration.defaultPinBoxDecoration,
+                focusNode: focusNode,
+              ),
+              if (widget.isInvalid != '' && !_isVerified) ...[
+                5.hGap,
+                TextWidget(
+                  textContent: appLocalizations.invalidOtp,
+                  tStyle: themeData
+                      .extension<TextStyleThemeExtension>()!
+                      .regular14Red!
+                      .copyWith(fontWeight: FontWeight.w600),
                 ),
-                if (widget.isInvalid != '') ...[
-                  5.hGap,
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextWidget(
-                      textContent: appLocalizations.invalidOtp,
-                      tStyle: themeData
-                          .extension<TextStyleThemeExtension>()!
-                          .regular14Red!
-                          .copyWith(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ]
               ],
-            ),
+            ],
           ),
         ),
         (MediaQuery.of(context).size.height * 0.03).hGap,
         ValueListenableBuilder<int>(
           valueListenable: widget.remainingTime,
           builder: (BuildContext context, value, Widget? child) {
+            if (_isDisposed) return const SizedBox.shrink();
             String zero = value < 10 ? '0' : '';
-            if (value != 0) {
+            if (value > 0) {
               return Text.rich(
-                style: themeData.extension<TextStyleThemeExtension>()!.regular12Grey!,
+                style: themeData
+                    .extension<TextStyleThemeExtension>()!
+                    .regular12Grey!,
                 TextSpan(
                   children: <TextSpan>[
-                    TextSpan(
-                      text: appLocalizations.resendOtpIn,
-                    ),
-                    TextSpan(
-                      text: ' $zero$value ',
-                    ),
-                    const TextSpan(
-                      text: 'Sec',
-                    ),
+                    TextSpan(text: appLocalizations.resendOtpIn),
+                    TextSpan(text: ' $zero$value '),
+                    const TextSpan(text: 'Sec'),
                   ],
                 ),
               );
             } else {
               return GestureDetector(
                 onTap: () {
-                  widget.remainingTime.value = 30;
-                  widget.triggerEvent(
-                    GetOtpEvent(
-                      countryCode: widget.countryCode,
-                      phoneNumber: widget.phoneNumber,
-                    ),
-                  );
+                  if (!_isDisposed) {
+                    widget.remainingTime.value = 30;
+                    _isVerified = false;
+                    widget.triggerEvent(
+                      GetOtpEvent(
+                        countryCode: widget.countryCode,
+                        phoneNumber: widget.phoneNumber,
+                      ),
+                    );
+                  }
                 },
                 child: TextWidget(
                   textContent: appLocalizations.resendOtp,
@@ -250,15 +284,15 @@ class _OtpWidgetState extends State<OtpWidget> {
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!
                       .copyWith(
-                    color: const Color(0xffCD9738),
-                    decoration: TextDecoration.underline,
-                    decorationColor: const Color(0xffCD9738),
-                  ),
+                        color: const Color(0xffCD9738),
+                        decoration: TextDecoration.underline,
+                        decorationColor: const Color(0xffCD9738),
+                      ),
                 ),
               );
             }
           },
-        )
+        ),
       ],
     );
   }
