@@ -43,13 +43,13 @@ class LoginSuccessScreen extends StatelessWidget {
           },
           child: Container(
             decoration: const BoxDecoration(
-              color: Colors.white
-              // image: DecorationImage(
-              //   image: AssetImage(
-              //     AssetsPath.signupSuccessBg,
-              //   ),
-              //   fit: BoxFit.fill,
-              // ),
+              color: Colors.white,
+              image: DecorationImage(
+                image: AssetImage(
+                  AssetsPath.signupSuccessBg,
+                ),
+                fit: BoxFit.fill,
+              ),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
