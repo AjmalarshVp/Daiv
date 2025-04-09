@@ -276,7 +276,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     emit(SevaLoadingState());
     try {
       final res = await repository.getAllItemsByTempleId(event.templeId);
-
+print("_getAllTempleItemsByTempleIdEvent print test");
       return emit(TempleWithAllItemsFetchedState(res));
     } catch (e) {
       return;

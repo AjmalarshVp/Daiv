@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
@@ -42,6 +45,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   int allTotalAmount = 0;
   bool isLoading = false;
   List<Content> exploreCommList = [];
+  List<String> templeImages = [];
+
   void calculateTotalAmount() {
     for (var i in AllData.sevas) {
       allTotalAmount += i.price?.toInt() ?? 0;
@@ -59,6 +64,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   temple.ExploreTempleDataWithAllItems? templeData;
   bool isJoined = false;
   bool canShare = true;
+
+
+
 
   @override
   void initState() {
@@ -91,6 +99,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 
+
+
     return BlocProvider(
       create: (context) => _sevaBloc,
       child: CustomScaffold(
@@ -102,12 +112,17 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
         body: SafeArea(
           child: BlocConsumer<SevaBloc, SevaState>(
             listener: (context, state) {
+
+
               if (state is SevaLoadingState) {
                 isLoading = true;
               }
               if (state is TempleWithAllItemsFetchedState) {
                 templeData = state.data;
                 isJoined = templeData?.joined ?? false;
+                templeImages.addAll(templeData?.deityPhotoUrls?? []);
+                templeImages.addAll(templeData?.templeExteriorImagesUrls?? []);
+                templeImages.addAll(templeData?.templeInteriorImagesUrls?? []);
                 isLoading = false;
               }
             },
@@ -117,9 +132,13 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen> {
               return SingleChildScrollView(
                 child: Column(
                   children: [
+
                     TempleImage(
-                      templeImages: [widget.temple.templeThumbnailUrl ?? ''],
+                      templeImages: templeImages,
                     ),
+
+
+
                     const SizedBox(height: 5),
                     Padding(
                       padding: const EdgeInsets.all(16.0),

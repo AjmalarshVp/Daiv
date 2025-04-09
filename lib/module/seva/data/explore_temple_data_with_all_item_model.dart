@@ -13,10 +13,12 @@ class ExploreTempleDataWithAllItems {
     required this.donations,
     required this.rating,
     required this.templeThumbnailUrl,
+    required this.deityPhotoUrls,
+    required this.templeInteriorImagesUrls,
+    required this.templeExteriorImagesUrls,
     required this.favourite,
     required this.joined,
   });
-
   final num? templeId;
   final String? templeName;
   final String? templeHistory;
@@ -30,6 +32,9 @@ class ExploreTempleDataWithAllItems {
   final List<Donation> donations;
   final num? rating;
   final String? templeThumbnailUrl;
+  final List<String> deityPhotoUrls;
+  final List<String> templeInteriorImagesUrls;
+  final List<String> templeExteriorImagesUrls;
   final bool? favourite;
   final bool? joined;
 
@@ -45,6 +50,9 @@ class ExploreTempleDataWithAllItems {
     List<Donation>? sevas,
     List<Donation>? prasadhams,
     List<Donation>? donations,
+    List<String>? deityPhotoUrls,
+    List<String>? templeInteriorImagesUrls,
+    List<String>? templeExteriorImagesUrls,
     num? rating,
     String? templeThumbnailUrl,
     bool? favourite,
@@ -64,6 +72,9 @@ class ExploreTempleDataWithAllItems {
       donations: donations ?? this.donations,
       rating: rating ?? this.rating,
       templeThumbnailUrl: templeThumbnailUrl ?? this.templeThumbnailUrl,
+      deityPhotoUrls: deityPhotoUrls ?? this.deityPhotoUrls,
+      templeInteriorImagesUrls: templeInteriorImagesUrls ?? this.templeInteriorImagesUrls,
+      templeExteriorImagesUrls: templeExteriorImagesUrls ?? this.templeExteriorImagesUrls,
       favourite: favourite ?? this.favourite,
       joined: joined ?? this.joined,
     );
@@ -88,6 +99,15 @@ class ExploreTempleDataWithAllItems {
       donations: json["donations"] == null ? [] : List<Donation>.from(json["donations"]!.map((x) => Donation.fromJson(x))),
       rating: json["rating"],
       templeThumbnailUrl: json["templeThumbnailUrl"],
+      deityPhotoUrls: json["deityPhotoUrls"] == null
+          ? []
+          : List<String>.from(json["deityPhotoUrls"].map((x) => x.toString())),
+      templeInteriorImagesUrls: json["templeInteriorImagesUrls"] == null
+          ? []
+          : List<String>.from(json["templeInteriorImagesUrls"].map((x) => x.toString())),
+      templeExteriorImagesUrls: json["templeExteriorImagesUrls"] == null
+          ? []
+          : List<String>.from(json["templeExteriorImagesUrls"].map((x) => x.toString())),
       favourite: json["favourite"],
       joined: json["joined"],
     );
@@ -107,6 +127,9 @@ class ExploreTempleDataWithAllItems {
     "donations": donations.map((x) => x?.toJson()).toList(),
     "rating": rating,
     "templeThumbnailUrl": templeThumbnailUrl,
+    "deityPhotoUrls": deityPhotoUrls,
+    "templeInteriorImagesUrls": templeInteriorImagesUrls,
+    "templeExteriorImagesUrls": templeExteriorImagesUrls,
     "favourite": favourite,
     "joined": joined,
   };
