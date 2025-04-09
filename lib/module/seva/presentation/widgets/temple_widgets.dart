@@ -20,20 +20,39 @@ class _TempleImageState extends State<TempleImage> {
   int _currentIndex = 0;
   final PageController _pageController = PageController(initialPage: 0);
   late final Timer _timer;
+  //
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _timer = Timer.periodic(Duration(seconds: 5), (timer) {
+  //     if (_currentIndex < widget.templeImages.length - -1) {
+  //       setState(() {
+  //         _currentIndex++;
+  //       });
+  //     } else {
+  //       setState(() {
+  //         _currentIndex =-1;
+  //       });
+  //     }
+  //     _pageController.animateToPage(
+  //       _currentIndex,
+  //       duration: Duration(milliseconds: 300),
+  //       curve: Curves.easeInOut,
+  //     );
+  //   });
+  // }
+
 
   @override
   void initState() {
     super.initState();
     _timer = Timer.periodic(Duration(seconds: 5), (timer) {
-      if (_currentIndex < widget.templeImages.length - -1) {
-        setState(() {
-          _currentIndex++;
-        });
-      } else {
-        setState(() {
-          _currentIndex =-1;
-        });
-      }
+      if (widget.templeImages.isEmpty) return;
+
+      setState(() {
+        _currentIndex = (_currentIndex + 1) % widget.templeImages.length;
+      });
+
       _pageController.animateToPage(
         _currentIndex,
         duration: Duration(milliseconds: 300),
