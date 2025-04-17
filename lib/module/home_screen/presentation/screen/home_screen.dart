@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/home_screen/domain/home_repository.dart';
+import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
+import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
@@ -15,6 +20,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/size_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
@@ -39,6 +45,12 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
+  final double screenWidth = SizeUtil.mediaQuery.size.width;
+  final ScrollController _scrollController = ScrollController();
+  late Timer _timer;
+
+  final ValueNotifier<int> index = ValueNotifier(0);
+
   String userName = '';
   String profileImage = '';
 
@@ -46,6 +58,27 @@ class _HomeScreenState extends State<HomeScreen> {
     "https://images.pexels.com/photos/29298929/pexels-photo-29298929.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
     "https://images.pexels.com/photos/29298929/pexels-photo-29298929.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
   ];
+
+  void _startAutoScroll() {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (_scrollController.hasClients) {
+        double maxScroll = _scrollController.position.maxScrollExtent;
+        double currentScroll = _scrollController.position.pixels;
+
+        if (currentScroll < maxScroll) {
+          _scrollController.animateTo(
+            currentScroll + 300, // Adjust scroll step
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
+          index.value++;
+        } else {
+          _scrollController.jumpTo(0);
+          index.value = 0;
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -151,10 +184,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         const FlowerWidgets(),
 
-
-
-
-
                         // FlutterCarousel.builder(
                         //   itemCount: bannerList.length,
                         //   itemBuilder: (BuildContext context, int itemIndex, int pageViewIndex) =>
@@ -188,7 +217,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         //     // ),
                         //   ),
                         // )
-
                         // FlutterCarousel.builder(
                         //   itemCount: 2,
                         //   itemBuilder: (BuildContext context, int itemIndex,
@@ -218,6 +246,90 @@ class _HomeScreenState extends State<HomeScreen> {
                         //     ),
                         //   ),
                         // ),
+
+                        BlocProvider(
+                          create: (context) =>
+                              HomeBloc(HomeRepository())..add(GetBanner()),
+                          child: BlocBuilder<HomeBloc, HomeState>(
+                            builder: (context, state) {
+                              if (state is BannerLoading) {
+                                return CircularProgressIndicator();
+                              }
+                              if (state is BannerState) {
+                                return Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        height: 190.h,
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        child: ListView.builder(
+                                          controller: _scrollController,
+                                          scrollDirection: Axis.horizontal,
+                                          physics: const PageScrollPhysics(),
+                                          itemCount: state.banner.length,
+                                          itemBuilder: (context, index) {
+                                            return GestureDetector(
+                                              onTap: () {
+
+                                              },
+                                              child: Image.network(
+                                                width: screenWidth,
+                                                alignment:
+                                                    Alignment.bottomCenter,
+                                                state.banner[index].bannerUrl ??
+                                                    "",
+                                                fit: BoxFit.fill,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                    10.hGap,
+                                    ValueListenableBuilder(
+                                      valueListenable: index,
+                                      builder: (context, val, _) {
+                                        return SizedBox(
+                                          height: 20.h,
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: List.generate(
+                                                bannerList.length, (number) {
+                                              return Container(
+                                                width: (number == val)
+                                                    ? 13.w
+                                                    : 8.w,
+                                                height: (number == val)
+                                                    ? 13.h
+                                                    : 8.w,
+                                                margin: EdgeInsets.symmetric(
+                                                    horizontal: 3.w),
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: (number == val)
+                                                      ? Theme.of(context)
+                                                          .primaryColor
+                                                      : const Color(0xff6C3B3E),
+                                                ),
+                                              );
+                                            }),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                );
+                              }
+                              return SizedBox();
+                            },
+                          ),
+                        ),
 
                         const HomeScreenBannerWidget(),
                         const CreateTempleWidget(),

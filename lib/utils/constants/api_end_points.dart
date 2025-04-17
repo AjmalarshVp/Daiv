@@ -162,4 +162,5 @@ class ApiEndPoints {
   static const getFollowing = 'follower/by-following-id';
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
+  static const homeBanner = 'home/banners/user/all';
 }
