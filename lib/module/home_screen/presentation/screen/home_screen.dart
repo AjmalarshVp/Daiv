@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/banner_widget.dart';
@@ -15,7 +17,9 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/size_util.dart' show SizeUtil;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../store/cart/presentation/bloc/cart_bloc.dart';
@@ -32,13 +36,44 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final double screenWidth = SizeUtil.mediaQuery.size.width;
+  final ScrollController _scrollController = ScrollController();
+  late Timer _timer;
+
   @override
   void initState() {
+    _startAutoScroll();
     super.initState();
   }
 
   String userName = '';
   String profileImage = '';
+  final ValueNotifier<int> index = ValueNotifier(0);
+  List<String> bannerList = [
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIwKMNnQuAaA0AH7ZyoAS7i1KnLQrEDwG-fg&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFmXsm_1vukBGemp5Ffbo5ukEnQW_6C5qnyA&s"
+  ];
+
+  void _startAutoScroll() {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (_scrollController.hasClients) {
+        double maxScroll = _scrollController.position.maxScrollExtent;
+        double currentScroll = _scrollController.position.pixels;
+
+        if (currentScroll < maxScroll) {
+          _scrollController.animateTo(
+            currentScroll + 300, // Adjust scroll step
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
+          index.value++;
+        } else {
+          _scrollController.jumpTo(0);
+          index.value = 0;
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -143,6 +178,92 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
+
+                        // FlutterCarousel.builder(
+                        //   itemCount: 2,
+                        //   itemBuilder: (BuildContext context, int itemIndex,
+                        //           int pageViewIndex) =>
+                        //       Image.network(
+                        //     width: screenWidth,
+                        //     alignment: Alignment.bottomCenter,
+                        //     bannerList[pageViewIndex],
+                        //     fit: BoxFit.fill,
+                        //   ),
+                        //   options: FlutterCarouselOptions(
+                        //     autoPlay: true,
+                        //     slideIndicator: CircularSlideIndicator(
+                        //       slideIndicatorOptions:
+                        //           const SlideIndicatorOptions(
+                        //         alignment: Alignment.bottomCenter,
+                        //         currentIndicatorColor: Colors.green,
+                        //         indicatorBackgroundColor: Colors.blue,
+                        //         indicatorBorderWidth: 1,
+                        //         indicatorRadius: 6,
+                        //         itemSpacing: 20,
+                        //         padding: EdgeInsets.all(8.0),
+                        //         enableAnimation: true,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+                        Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10)),
+                                height: 170.h,
+                                width: MediaQuery.of(context).size.width,
+                                child: ListView.builder(
+                                  controller: _scrollController,
+                                  scrollDirection: Axis.horizontal,
+                                  physics: const PageScrollPhysics(),
+                                  itemCount: bannerList.length,
+                                  itemBuilder: (context, index) {
+                                    return GestureDetector(
+                                      onTap: () {},
+                                      child: Image.network(
+                                        width: screenWidth,
+                                        alignment: Alignment.bottomCenter,
+                                        bannerList[index],
+                                        fit: BoxFit.fill,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                            10.hGap,
+                            ValueListenableBuilder(
+                              valueListenable: index,
+                              builder: (context, val, _) {
+                                return SizedBox(
+                                  height: 20.h,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: List.generate(bannerList.length,
+                                        (number) {
+                                      return Container(
+                                        width: (number == val) ? 13.w : 8.w,
+                                        height: (number == val) ? 13.h : 8.w,
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: 3.w),
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: (number == val)
+                                              ? const Color(0xff926769)
+                                              : const Color(0xff6C3B3E),
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+
                         const HomeScreenBannerWidget(),
                         const CreateTempleWidget(),
                         const SpinnerWidget(),

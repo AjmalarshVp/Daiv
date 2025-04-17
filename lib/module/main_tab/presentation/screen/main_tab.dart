@@ -64,7 +64,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
     checkFcmToken();
 
     notification.permissionRequest();
-    notification.initialize();
+    // notification.initialize();
   }
 
   String homeIcon = SvgIcons.homeIcon;
