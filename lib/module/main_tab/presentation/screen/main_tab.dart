@@ -172,6 +172,10 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                     isLoading = false;
                     banner = state.banner;
                   }
+                  if (state is HomeErrorState) {
+                    isLoading = false;
+                    banner = [];
+                  }
                 },
                 child: BlocBuilder<HomeBloc, HomeState>(
                   builder: (context, state) {

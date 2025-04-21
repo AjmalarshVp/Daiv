@@ -186,8 +186,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         0.2,
                                     child: Center(
                                         child: CircularProgressIndicator(
-                                      color: Theme.of(context).primaryColor,
-                                    )));
+                                          color: Theme.of(context).primaryColor,
+                                        )));
                               }
                               if (state is BannerState) {
                                 _isBannerLoaded = true;
@@ -343,63 +343,66 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: CircularProgressIndicator(
                                   color: Theme.of(context).primaryColor,
                                 )))
-                            : Padding(
-                                padding:
-                                    const EdgeInsets.only(right: 12, left: 12),
-                                child: FlutterCarousel.builder(
-                                  itemCount: widget.banner.length,
-                                  itemBuilder: (BuildContext context,
-                                      int itemIndex, int pageViewIndex) {
-                                    return GestureDetector(
-                                      onTap: widget.banner[itemIndex]
-                                              .redirectUrl!.isNotEmpty
-                                          ? () {
-                                              final Uri _url = Uri.parse(widget
-                                                      .banner[itemIndex]
-                                                      .redirectUrl ??
-                                                  "");
-                                              _launchUrl(_url);
-                                            }
-                                          : () {},
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            image: DecorationImage(
-                                                image: NetworkImage(
-                                                  widget.banner[itemIndex]
-                                                          .bannerUrl ??
-                                                      "",
-                                                ),
-                                                fit: BoxFit.fill)),
-                                      ),
-                                    );
-                                  },
-                                  options: FlutterCarouselOptions(
-                                    onPageChanged: (index, reason) {},
-                                    autoPlay: true,
-                                    viewportFraction: 1,
-                                    floatingIndicator: false,
-                                    indicatorMargin: 0,
-                                    height: MediaQuery.of(context).size.height *
-                                        0.2,
-                                    slideIndicator: CircularSlideIndicator(
-                                      slideIndicatorOptions:
-                                          SlideIndicatorOptions(
-                                        indicatorRadius: 5,
-                                        itemSpacing: 13,
-                                        currentIndicatorColor:
-                                            Theme.of(context).primaryColor,
-                                        indicatorBackgroundColor:
-                                            Theme.of(context)
-                                                .primaryColor
-                                                .withOpacity(0.5),
-                                        enableAnimation: true,
+                            : widget.banner.isNotEmpty
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                        right: 12, left: 12),
+                                    child: FlutterCarousel.builder(
+                                      itemCount: widget.banner.length,
+                                      itemBuilder: (BuildContext context,
+                                          int itemIndex, int pageViewIndex) {
+                                        return GestureDetector(
+                                          onTap: widget.banner[itemIndex]
+                                                  .redirectUrl!.isNotEmpty
+                                              ? () {
+                                                  final Uri _url = Uri.parse(
+                                                      widget.banner[itemIndex]
+                                                              .redirectUrl ??
+                                                          "");
+                                                  _launchUrl(_url);
+                                                }
+                                              : () {},
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                image: DecorationImage(
+                                                    image: NetworkImage(
+                                                      widget.banner[itemIndex]
+                                                              .bannerUrl ??
+                                                          "",
+                                                    ),
+                                                    fit: BoxFit.fill)),
+                                          ),
+                                        );
+                                      },
+                                      options: FlutterCarouselOptions(
+                                        onPageChanged: (index, reason) {},
+                                        autoPlay: true,
+                                        viewportFraction: 1,
+                                        floatingIndicator: false,
+                                        indicatorMargin: 0,
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.2,
+                                        slideIndicator: CircularSlideIndicator(
+                                          slideIndicatorOptions:
+                                              SlideIndicatorOptions(
+                                            indicatorRadius: 5,
+                                            itemSpacing: 13,
+                                            currentIndicatorColor:
+                                                Theme.of(context).primaryColor,
+                                            indicatorBackgroundColor:
+                                                Theme.of(context)
+                                                    .primaryColor
+                                                    .withOpacity(0.5),
+                                            enableAnimation: true,
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ),
+                                  )
+                                : const SizedBox(),
                         const CreateTempleWidget(),
                         const SpinnerWidget(),
                         HomeCategoryWidgets(),
