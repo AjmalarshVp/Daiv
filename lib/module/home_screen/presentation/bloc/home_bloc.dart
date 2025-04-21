@@ -1,0 +1,26 @@
+import 'package:bloc/bloc.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
+import 'package:meta/meta.dart';
+
+part 'home_event.dart';
+
+part 'home_state.dart';
+
+class HomeBloc extends Bloc<HomeEvent, HomeState> {
+  final IHomeRepository repository;
+
+  HomeBloc(this.repository) : super(HomeInitial()) {
+    on<GetBanner>(_getBanner);
+  }
+
+  _getBanner(GetBanner event, emit) async {
+    emit(BannerLoading());
+    try {
+      final res = await repository.getBanner();
+      return emit(BannerState(banner: res));
+    } catch (e) {
+      return emit(HomeErrorState());
+    }
+  }
+}
