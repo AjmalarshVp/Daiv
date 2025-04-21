@@ -53,6 +53,7 @@ import 'package:daiv/module/help_center/presentation/screens/order_related_issue
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -230,6 +231,8 @@ final router = GoRouter(
       path: Routes.homeScreen,
       builder: (context, state) => HomeScreen(
         needBack: state.extra as bool? ?? false,
+        banner: state.extra as List<HomeBanner> ?? [],
+        isLoadingBanner: state.extra as bool ?? false,
       ),
     ),
     GoRoute(

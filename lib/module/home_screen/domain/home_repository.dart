@@ -8,7 +8,7 @@ final class HomeRepository implements IHomeRepository {
   final _networkService = NetworkService();
 
   @override
-  Future<List<Banner>> getBanner() async {
+  Future<List<HomeBanner>> getBanner() async {
     String lang = await LanguageUseCase().checkIfThereAnyLocale();
 
     final res = await _networkService

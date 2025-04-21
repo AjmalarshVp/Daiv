@@ -3,10 +3,10 @@ import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/domain/home_repository.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
-import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
@@ -73,6 +73,8 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
   String homeIcon = SvgIcons.homeIcon;
   String homeIconText = '';
+  List<HomeBanner> banner = [];
+  bool isLoading = true;
 
   @override
   void dispose() {
@@ -140,6 +142,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       body: MultiBlocProvider(
         providers: [
           BlocProvider<MainTabBloc>(create: (BuildContext context) => _bloc),
+          BlocProvider<HomeBloc>(create: (BuildContext context) => _homeBloc),
           BlocProvider<ProfileBloc>(
               create: (BuildContext context) => ProfileBloc(
                     profileRepository: ProfileRepository(),
@@ -162,12 +165,27 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             physics: const NeverScrollableScrollPhysics(),
             // swipe navigation handling is not supported
             controller: _motionTabBarController,
-            children: const [
-              HomeScreen(),
-              AstroLandingScreen(),
-              ReelsLandingPage(),
-              MediaLandingPage(),
-              SevaLandingScreen(),
+            children: [
+              BlocListener<HomeBloc, HomeState>(
+                listener: (context, state) {
+                  if (state is BannerState) {
+                    isLoading = false;
+                    banner = state.banner;
+                  }
+                },
+                child: BlocBuilder<HomeBloc, HomeState>(
+                  builder: (context, state) {
+                    return HomeScreen(
+                      banner: banner,
+                      isLoadingBanner: isLoading,
+                    );
+                  },
+                ),
+              ),
+              const AstroLandingScreen(),
+              const ReelsLandingPage(),
+              const MediaLandingPage(),
+              const SevaLandingScreen(),
               // StoreLandingScreen(),
             ],
           ),
