@@ -1,4 +1,4 @@
-package com.example.daiv;
+package com.daivbharathi.daiv;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
