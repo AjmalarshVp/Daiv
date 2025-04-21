@@ -14,6 +14,7 @@ final class HomeRepository implements IHomeRepository {
     if (res.error) {
       throw res;
     }
+
     HomeBannerModel quizModel = HomeBannerModel.fromJson(
       res.body,
     );

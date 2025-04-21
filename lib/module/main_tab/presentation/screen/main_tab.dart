@@ -3,6 +3,8 @@ import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
+import 'package:daiv/module/home_screen/domain/home_repository.dart';
+import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
@@ -36,6 +38,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
   late MotionTabBarController _motionTabBarController;
   late MainTabBloc _bloc;
+  late HomeBloc _homeBloc;
 
   final SecureStorage prefs = SecureStorage();
   final FireBasePushNotification notification = FireBasePushNotification();
@@ -50,6 +53,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    _homeBloc = HomeBloc(HomeRepository())..add(GetBanner());
     _bloc = MainTabBloc();
 
     appLinks.uriLinkStream
@@ -90,7 +94,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           }
           return MotionTabBar(
             controller: _motionTabBarController,
-            initialSelectedTab:"Home",
+            initialSelectedTab: "Home",
             // appLocalization.home,
             useSafeArea: true,
             labels: const ["Home", "Astro", "Clips", "Media", "Seva"],
