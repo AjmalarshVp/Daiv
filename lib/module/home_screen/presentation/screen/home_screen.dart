@@ -178,62 +178,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
-
-                        // FlutterCarousel.builder(
-                        //   itemCount: 2,
-                        //   itemBuilder: (BuildContext context, int itemIndex,
-                        //           int pageViewIndex) =>
-                        //       Image.network(
-                        //     width: screenWidth,
-                        //     alignment: Alignment.bottomCenter,
-                        //     bannerList[pageViewIndex],
-                        //     fit: BoxFit.fill,
-                        //   ),
-                        //   options: FlutterCarouselOptions(
-                        //     autoPlay: true,
-                        //     slideIndicator: CircularSlideIndicator(
-                        //       slideIndicatorOptions:
-                        //           const SlideIndicatorOptions(
-                        //         alignment: Alignment.bottomCenter,
-                        //         currentIndicatorColor: Colors.green,
-                        //         indicatorBackgroundColor: Colors.blue,
-                        //         indicatorBorderWidth: 1,
-                        //         indicatorRadius: 6,
-                        //         itemSpacing: 20,
-                        //         padding: EdgeInsets.all(8.0),
-                        //         enableAnimation: true,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
                         Column(
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10)),
-                                height: 170.h,
-                                width: MediaQuery.of(context).size.width,
-                                child: ListView.builder(
-                                  controller: _scrollController,
-                                  scrollDirection: Axis.horizontal,
-                                  physics: const PageScrollPhysics(),
-                                  itemCount: bannerList.length,
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                      onTap: () {},
-                                      child: Image.network(
-                                        width: screenWidth,
-                                        alignment: Alignment.bottomCenter,
-                                        bannerList[index],
-                                        fit: BoxFit.fill,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
                             10.hGap,
                             ValueListenableBuilder(
                               valueListenable: index,
