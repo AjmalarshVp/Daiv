@@ -9,14 +9,14 @@ HomeBannerModel homeBannerModelFromJson(String str) => HomeBannerModel.fromJson(
 String homeBannerModelToJson(HomeBannerModel data) => json.encode(data.toJson());
 
 class HomeBannerModel {
-  final List<Banner>? banners;
+  final List<HomeBanner>? banners;
 
   HomeBannerModel({
     this.banners,
   });
 
   factory HomeBannerModel.fromJson(Map<String, dynamic> json) => HomeBannerModel(
-    banners: json["banners"] == null ? [] : List<Banner>.from(json["banners"]!.map((x) => Banner.fromJson(x))),
+    banners: json["banners"] == null ? [] : List<HomeBanner>.from(json["banners"]!.map((x) => HomeBanner.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -24,20 +24,20 @@ class HomeBannerModel {
   };
 }
 
-class Banner {
+class HomeBanner {
   final int? id;
   final String? bannerUrl;
   final String? redirectUrl;
   final bool? redirectAvailable;
 
-  Banner({
+  HomeBanner({
     this.id,
     this.bannerUrl,
     this.redirectUrl,
     this.redirectAvailable,
   });
 
-  factory Banner.fromJson(Map<String, dynamic> json) => Banner(
+  factory HomeBanner.fromJson(Map<String, dynamic> json) => HomeBanner(
     id: json["id"],
     bannerUrl: json["bannerUrl"],
     redirectUrl: json["redirectUrl"],

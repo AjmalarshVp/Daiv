@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/domain/home_repository.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
@@ -24,6 +26,7 @@ import 'package:daiv/utils/size_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../utils/common_widgets/custom_lottie_animation.dart';
 import '../../../store/cart/presentation/bloc/cart_bloc.dart';
@@ -31,9 +34,15 @@ import '../widgets/home_category_widgets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.needBack = false});
+  const HomeScreen(
+      {super.key,
+      this.needBack = false,
+      required this.banner,
+      required this.isLoadingBanner});
 
   final bool needBack;
+  final List<HomeBanner> banner;
+  final bool isLoadingBanner;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -42,7 +51,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
-    _startAutoScroll();
+    print("...........${widget.banner}");
     super.initState();
   }
 
@@ -54,31 +63,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String userName = '';
   String profileImage = '';
+  bool _isBannerLoaded = false;
 
-  List<String> bannerList = [
-    "https://images.pexels.com/photos/29298929/pexels-photo-29298929.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "https://images.pexels.com/photos/29298929/pexels-photo-29298929.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-  ];
-
-  void _startAutoScroll() {
-    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
-      if (_scrollController.hasClients) {
-        double maxScroll = _scrollController.position.maxScrollExtent;
-        double currentScroll = _scrollController.position.pixels;
-
-        if (currentScroll < maxScroll) {
-          _scrollController.animateTo(
-            currentScroll + 300, // Adjust scroll step
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-          );
-          index.value++;
-        } else {
-          _scrollController.jumpTo(0);
-          index.value = 0;
-        }
-      }
-    });
+  Future<void> _launchUrl(Uri url) async {
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
+    }
   }
 
   @override
@@ -184,107 +174,64 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
-
-                        // FlutterCarousel.builder(
-                        //   itemCount: bannerList.length,
-                        //   itemBuilder: (BuildContext context, int itemIndex, int pageViewIndex) =>
-                        //       Image.network(
-                        //         bannerList[pageViewIndex],
-                        //         width: MediaQuery.of(context).size.width,
-                        //         alignment: Alignment.bottomCenter,
-                        //         fit: BoxFit.cover,
-                        //       ),
-                        //   options: FlutterCarouselOptions(
-                        //     autoPlay: true,
-                        //     height: 180, // Reduced the widget height
-                        //     viewportFraction: 1.0,
-                        //     floatingIndicator: false,
-                        //     indicatorMargin: 8,
-                        //     slideIndicator: CircularSlideIndicator(slideIndicatorOptions:SlideIndicatorOptions(indicatorRadius: ) )
-                        //
-                        //     // CustomSlideIndicator(
-                        //     //   builder: (context, index, isCurrent) {
-                        //     //     return AnimatedContainer(
-                        //     //       duration: const Duration(milliseconds: 300),
-                        //     //       margin: const EdgeInsets.symmetric(horizontal: 4),
-                        //     //       height: isCurrent ? 10 : 6,  // Larger height for current
-                        //     //       width: isCurrent ? 10 : 6,   // Larger width for current
-                        //     //       decoration: BoxDecoration(
-                        //     //         color: isCurrent ? Colors.green : Colors.blue,
-                        //     //         shape: BoxShape.circle,
-                        //     //       ),
-                        //     //     );
-                        //     //   },
-                        //     // ),
-                        //   ),
-                        // )
-                        // FlutterCarousel.builder(
-                        //   itemCount: 2,
-                        //   itemBuilder: (BuildContext context, int itemIndex,
-                        //           int pageViewIndex) =>
-                        //       Image.network(
-                        //     bannerList[pageViewIndex],
-                        //     width: MediaQuery.of(context).size.width,
-                        //     alignment: Alignment.bottomCenter,
-                        //     fit: BoxFit.cover,
-                        //   ),
-                        //   options: FlutterCarouselOptions(
-                        //     autoPlay: true,
-                        //     viewportFraction: 1.0,
-                        //     // enlargeCenterPage: false,
-                        //     floatingIndicator: false,
-                        //     indicatorMargin: 8,
-                        //
-                        //     height: 250,
-                        //     slideIndicator: CircularSlideIndicator(
-                        //       slideIndicatorOptions:
-                        //           const SlideIndicatorOptions(
-                        //         alignment: Alignment.bottomCenter,
-                        //         currentIndicatorColor: Colors.green,
-                        //         indicatorBackgroundColor: Colors.blue,
-                        //         enableAnimation: true,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-
                         BlocProvider(
                           create: (context) =>
-                              HomeBloc(HomeRepository())..add(GetBanner()),
+                              // (HomeBloc(HomeRepository())..add(GetBanner())),
+                              (HomeBloc(HomeRepository())),
                           child: BlocBuilder<HomeBloc, HomeState>(
                             builder: (context, state) {
                               if (state is BannerLoading) {
-                                return const SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator());
+                                return SizedBox(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.2,
+                                    child: Center(
+                                        child: CircularProgressIndicator(
+                                          color: Theme.of(context).primaryColor,
+                                        )));
                               }
                               if (state is BannerState) {
+                                _isBannerLoaded = true;
                                 return Padding(
                                   padding: const EdgeInsets.only(
                                       right: 12, left: 12),
                                   child: FlutterCarousel.builder(
-                                    itemCount: state.banner.length,
+                                    itemCount: widget.banner.length,
                                     itemBuilder: (BuildContext context,
-                                            int itemIndex, int pageViewIndex) =>
-                                        Container(
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          image: DecorationImage(
-                                              image: NetworkImage(
-                                                state.banner[itemIndex]
-                                                        .bannerUrl ??
-                                                    "",
-                                              ),
-                                              fit: BoxFit.fill)),
-                                    ),
+                                        int itemIndex, int pageViewIndex) {
+                                      return GestureDetector(
+                                        onTap: widget.banner[itemIndex]
+                                                .redirectUrl!.isNotEmpty
+                                            ? () {
+                                                final Uri _url = Uri.parse(state
+                                                        .banner[itemIndex]
+                                                        .redirectUrl ??
+                                                    "");
+                                                _launchUrl(_url);
+                                              }
+                                            : () {},
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              image: DecorationImage(
+                                                  image: NetworkImage(
+                                                    widget.banner[itemIndex]
+                                                            .bannerUrl ??
+                                                        "",
+                                                  ),
+                                                  fit: BoxFit.fill)),
+                                        ),
+                                      );
+                                    },
                                     options: FlutterCarouselOptions(
+                                      onPageChanged: (index, reason) {},
                                       autoPlay: true,
                                       viewportFraction: 1,
                                       floatingIndicator: false,
                                       indicatorMargin: 0,
-                                      height: 180,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.2,
                                       slideIndicator: CircularSlideIndicator(
                                         slideIndicatorOptions:
                                             SlideIndicatorOptions(
@@ -302,82 +249,160 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                 );
-
-                                //   Column(
-                                //   children: [
-                                //     Padding(
-                                //       padding: const EdgeInsets.all(8.0),
-                                //       child: Container(
-                                //         decoration: BoxDecoration(
-                                //             borderRadius:
-                                //                 BorderRadius.circular(10)),
-                                //         height: 190.h,
-                                //         width:
-                                //             MediaQuery.of(context).size.width -
-                                //                 10,
-                                //         child: ListView.builder(
-                                //           controller: _scrollController,
-                                //           scrollDirection: Axis.horizontal,
-                                //           physics: const PageScrollPhysics(),
-                                //           itemCount: state.banner.length,
-                                //           itemBuilder: (context, index) {
-                                //             return GestureDetector(
-                                //               onTap: () {},
-                                //               child: Image.network(
-                                //                 width: screenWidth,
-                                //                 alignment:
-                                //                     Alignment.bottomCenter,
-                                //                 state.banner[index].bannerUrl ??
-                                //                     "",
-                                //                 fit: BoxFit.fill,
-                                //               ),
-                                //             );
-                                //           },
-                                //         ),
-                                //       ),
-                                //     ),
-                                //     10.hGap,
-                                //     ValueListenableBuilder(
-                                //       valueListenable: index,
-                                //       builder: (context, val, _) {
-                                //         return SizedBox(
-                                //           height: 20.h,
-                                //           child: Row(
-                                //             mainAxisAlignment:
-                                //                 MainAxisAlignment.center,
-                                //             children: List.generate(
-                                //                 bannerList.length, (number) {
-                                //               return Container(
-                                //                 width: (number == val)
-                                //                     ? 13.w
-                                //                     : 8.w,
-                                //                 height: (number == val)
-                                //                     ? 13.h
-                                //                     : 8.w,
-                                //                 margin: EdgeInsets.symmetric(
-                                //                     horizontal: 3.w),
-                                //                 decoration: BoxDecoration(
-                                //                   shape: BoxShape.circle,
-                                //                   color: (number == val)
-                                //                       ? Theme.of(context)
-                                //                           .primaryColor
-                                //                       : const Color(0xff6C3B3E),
-                                //                 ),
-                                //               );
-                                //             }),
-                                //           ),
-                                //         );
-                                //       },
-                                //     ),
-                                //   ],
-                                // );
                               }
-                              return SizedBox();
+                              return const SizedBox();
                             },
                           ),
                         ),
+                        // BlocProvider(
+                        //   create: (context) =>
+                        //   // (HomeBloc(HomeRepository())..add(GetBanner())),
+                        //   (HomeBloc(HomeRepository())),
+                        //   child: BlocBuilder<HomeBloc, HomeState>(
+                        //     builder: (context, state) {
+                        //       if (state is BannerLoading) {
+                        //         return SizedBox(
+                        //             height: MediaQuery.of(context).size.height *
+                        //                 0.2,
+                        //             child: Center(
+                        //                 child: CircularProgressIndicator(
+                        //                   color: Theme.of(context).primaryColor,
+                        //                 )));
+                        //       }
+                        //       if (state is BannerState) {
+                        //         _isBannerLoaded = true;
+                        //         return Padding(
+                        //           padding: const EdgeInsets.only(
+                        //               right: 12, left: 12),
+                        //           child: FlutterCarousel.builder(
+                        //             itemCount: widget.banner.length,
+                        //             itemBuilder: (BuildContext context,
+                        //                 int itemIndex, int pageViewIndex) {
+                        //               return GestureDetector(
+                        //                 onTap: widget.banner[itemIndex]
+                        //                     .redirectUrl!.isNotEmpty
+                        //                     ? () {
+                        //                   final Uri _url = Uri.parse(state
+                        //                       .banner[itemIndex]
+                        //                       .redirectUrl ??
+                        //                       "");
+                        //                   _launchUrl(_url);
+                        //                 }
+                        //                     : () {},
+                        //                 child: Container(
+                        //                   decoration: BoxDecoration(
+                        //                       borderRadius:
+                        //                       BorderRadius.circular(10),
+                        //                       image: DecorationImage(
+                        //                           image: NetworkImage(
+                        //                             widget.banner[itemIndex]
+                        //                                 .bannerUrl ??
+                        //                                 "",
+                        //                           ),
+                        //                           fit: BoxFit.fill)),
+                        //                 ),
+                        //               );
+                        //             },
+                        //             options: FlutterCarouselOptions(
+                        //               onPageChanged: (index, reason) {},
+                        //               autoPlay: true,
+                        //               viewportFraction: 1,
+                        //               floatingIndicator: false,
+                        //               indicatorMargin: 0,
+                        //               height:
+                        //               MediaQuery.of(context).size.height *
+                        //                   0.2,
+                        //               slideIndicator: CircularSlideIndicator(
+                        //                 slideIndicatorOptions:
+                        //                 SlideIndicatorOptions(
+                        //                   indicatorRadius: 5,
+                        //                   itemSpacing: 13,
+                        //                   currentIndicatorColor:
+                        //                   Theme.of(context).primaryColor,
+                        //                   indicatorBackgroundColor:
+                        //                   Theme.of(context)
+                        //                       .primaryColor
+                        //                       .withOpacity(0.5),
+                        //                   enableAnimation: true,
+                        //                 ),
+                        //               ),
+                        //             ),
+                        //           ),
+                        //         );
+                        //       }
+                        //       return const SizedBox();
+                        //     },
+                        //   ),
+                        // ),
 
-                        // const HomeScreenBannerWidget(),
+                        widget.isLoadingBanner
+                            ? SizedBox(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.2,
+                                child: Center(
+                                    child: CircularProgressIndicator(
+                                  color: Theme.of(context).primaryColor,
+                                )))
+                            : widget.banner.isNotEmpty
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                        right: 12, left: 12),
+                                    child: FlutterCarousel.builder(
+                                      itemCount: widget.banner.length,
+                                      itemBuilder: (BuildContext context,
+                                          int itemIndex, int pageViewIndex) {
+                                        return GestureDetector(
+                                          onTap: widget.banner[itemIndex]
+                                                  .redirectUrl!.isNotEmpty
+                                              ? () {
+                                                  final Uri _url = Uri.parse(
+                                                      widget.banner[itemIndex]
+                                                              .redirectUrl ??
+                                                          "");
+                                                  _launchUrl(_url);
+                                                }
+                                              : () {},
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                image: DecorationImage(
+                                                    image: NetworkImage(
+                                                      widget.banner[itemIndex]
+                                                              .bannerUrl ??
+                                                          "",
+                                                    ),
+                                                    fit: BoxFit.fill)),
+                                          ),
+                                        );
+                                      },
+                                      options: FlutterCarouselOptions(
+                                        onPageChanged: (index, reason) {},
+                                        autoPlay: true,
+                                        viewportFraction: 1,
+                                        floatingIndicator: false,
+                                        indicatorMargin: 0,
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.2,
+                                        slideIndicator: CircularSlideIndicator(
+                                          slideIndicatorOptions:
+                                              SlideIndicatorOptions(
+                                            indicatorRadius: 5,
+                                            itemSpacing: 13,
+                                            currentIndicatorColor:
+                                                Theme.of(context).primaryColor,
+                                            indicatorBackgroundColor:
+                                                Theme.of(context)
+                                                    .primaryColor
+                                                    .withOpacity(0.5),
+                                            enableAnimation: true,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : const SizedBox(),
                         const CreateTempleWidget(),
                         const SpinnerWidget(),
                         HomeCategoryWidgets(),
