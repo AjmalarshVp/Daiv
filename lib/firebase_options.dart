@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDzVF42IrlP0H4QupNS-d7ZoTfsYaJk98Y',
-    appId: '1:317067247629:android:fddb1bcf921556b0f89544',
+    appId: '1:317067247629:android:3931e288f80a80cff89544',
     messagingSenderId: '317067247629',
     projectId: 'daiv-877d4',
     storageBucket: 'daiv-877d4.firebasestorage.app',
@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAg0gTdJzqodVnhCua88fLzhgey-aGwT1w',
-    appId: '1:317067247629:ios:0c9cc434062f2d18f89544',
+    appId: '1:317067247629:ios:1df576c82af63af2f89544',
     messagingSenderId: '317067247629',
     projectId: 'daiv-877d4',
     storageBucket: 'daiv-877d4.firebasestorage.app',
-    iosBundleId: 'com.example.daiv',
+    iosBundleId: 'com.daivbharathi.daiv',
   );
+
 }

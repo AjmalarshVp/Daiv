@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:317067247629:android:3931e288f80a80cff89544",
+        "android_client_info": {
+          "package_name": "com.daivbharathi.daiv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzVF42IrlP0H4QupNS-d7ZoTfsYaJk98Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:317067247629:android:fddb1bcf921556b0f89544",
         "android_client_info": {
           "package_name": "com.example.daiv"
