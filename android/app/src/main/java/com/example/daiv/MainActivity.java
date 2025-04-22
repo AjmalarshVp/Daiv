@@ -1,4 +1,4 @@
-package com.daivfoundation.seva.daiv;
+package com.daivbharathi.daiv;
 
 import io.flutter.embedding.android.FlutterActivity;
 

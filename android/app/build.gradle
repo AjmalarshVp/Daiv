@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 
 
 android {
-    namespace = "com.daivfoundation.seva.daiv"
+    namespace = "com.daivbharathi.daiv"
     compileSdk = 35
     //ndkVersion = flutter.ndkVersion
     ndkVersion = "27.2.12479018"
@@ -32,7 +32,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.daivfoundation.seva.daiv"
+        applicationId = "com.daivbharathi.daiv"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

@@ -178,37 +178,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
-                        Column(
-                          children: [
-                            10.hGap,
-                            ValueListenableBuilder(
-                              valueListenable: index,
-                              builder: (context, val, _) {
-                                return SizedBox(
-                                  height: 20.h,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: List.generate(bannerList.length,
-                                        (number) {
-                                      return Container(
-                                        width: (number == val) ? 13.w : 8.w,
-                                        height: (number == val) ? 13.h : 8.w,
-                                        margin: EdgeInsets.symmetric(
-                                            horizontal: 3.w),
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: (number == val)
-                                              ? const Color(0xff926769)
-                                              : const Color(0xff6C3B3E),
-                                        ),
-                                      );
-                                    }),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
 
                         const HomeScreenBannerWidget(),
                         const CreateTempleWidget(),
