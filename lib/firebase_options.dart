@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDzVF42IrlP0H4QupNS-d7ZoTfsYaJk98Y',
-    appId: '1:317067247629:android:3931e288f80a80cff89544',
-    messagingSenderId: '317067247629',
-    projectId: 'daiv-877d4',
-    storageBucket: 'daiv-877d4.firebasestorage.app',
+    apiKey: 'AIzaSyBmIBF5Kt_rpp0HfbiSFEQ3IACtzR9Dk20',
+    appId: '1:95796615735:android:51a8ecb2b6cd4255aebdb2',
+    messagingSenderId: '95796615735',
+    projectId: 'daiv-pro',
+    storageBucket: 'daiv-pro.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAg0gTdJzqodVnhCua88fLzhgey-aGwT1w',
-    appId: '1:317067247629:ios:1df576c82af63af2f89544',
-    messagingSenderId: '317067247629',
-    projectId: 'daiv-877d4',
-    storageBucket: 'daiv-877d4.firebasestorage.app',
+    apiKey: 'AIzaSyCPTWTTYfCuelaGyzIdGheTK8RLOJ8_5dU',
+    appId: '1:95796615735:ios:0ac15e02f96450bbaebdb2',
+    messagingSenderId: '95796615735',
+    projectId: 'daiv-pro',
+    storageBucket: 'daiv-pro.firebasestorage.app',
     iosBundleId: 'com.daivbharathi.daiv',
   );
 
