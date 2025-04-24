@@ -174,6 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
+                        10.hGap,
                         widget.isLoadingBanner
                             ? SizedBox(
                                 height:
@@ -205,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             height: MediaQuery.of(context)
                                                     .size
                                                     .height *
-                                                0.15,
+                                                0.09,
                                             decoration: BoxDecoration(
                                                 // color: Colors.red,
                                                 borderRadius:
@@ -216,7 +217,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                               .bannerUrl ??
                                                           "",
                                                     ),
-                                                    fit: BoxFit.contain)),
+                                                    fit: BoxFit.fill)),
                                           ),
                                         );
                                       },
@@ -225,10 +226,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         autoPlay: true,
                                         viewportFraction: 1,
                                         floatingIndicator: false,
-                                        indicatorMargin: 0,
+                                        indicatorMargin: 6,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.17,
+                                                0.2,
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
