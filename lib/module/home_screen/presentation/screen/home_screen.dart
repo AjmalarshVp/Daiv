@@ -202,16 +202,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 }
                                               : () {},
                                           child: Container(
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                0.15,
                                             decoration: BoxDecoration(
+                                                // color: Colors.red,
                                                 borderRadius:
-                                                    BorderRadius.circular(10),
+                                                    BorderRadius.circular(15),
                                                 image: DecorationImage(
                                                     image: NetworkImage(
                                                       widget.banner[itemIndex]
                                                               .bannerUrl ??
                                                           "",
                                                     ),
-                                                    fit: BoxFit.fill)),
+                                                    fit: BoxFit.contain)),
                                           ),
                                         );
                                       },
@@ -223,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         indicatorMargin: 0,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.2,
+                                                0.17,
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
