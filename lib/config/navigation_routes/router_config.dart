@@ -53,6 +53,7 @@ import 'package:daiv/module/help_center/presentation/screens/order_related_issue
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -168,6 +169,7 @@ import 'package:go_router/go_router.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
@@ -229,6 +231,8 @@ final router = GoRouter(
       path: Routes.homeScreen,
       builder: (context, state) => HomeScreen(
         needBack: state.extra as bool? ?? false,
+        banner: state.extra as List<HomeBanner> ?? [],
+        isLoadingBanner: state.extra as bool ?? false,
       ),
     ),
     GoRoute(
@@ -505,6 +509,7 @@ final router = GoRouter(
         builder: (context, state) => CommunityInfoScreen(
               community: state.extra as Content,
             )),
+
     GoRoute(
         path: Routes.sevaTemple,
         builder: (context, state) => SevaTempleScreen(
@@ -783,6 +788,17 @@ final router = GoRouter(
         temple: state.extra as temp.Content,
       ),
     ),
+
+    GoRoute(
+      path: Routes.seeMoreTempleScreenCommunity,
+      builder: (context, state) {
+        final String templeId = state.extra as String;
+        return SeemoreSingelTempleCommunity(
+          templeId: templeId,
+        );
+      },
+    ),
+
     GoRoute(
       path: Routes.selectDeityScreen,
       builder: (context, state) => DeityListScreen(

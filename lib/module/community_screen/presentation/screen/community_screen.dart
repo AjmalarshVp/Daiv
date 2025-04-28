@@ -123,6 +123,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             return CommunityChannelWidget(
                               community: communityList[index],
                               onTap: () {
+                                print(
+                                    "taped temple  ${communityList[index].toString()} ");
                                 context
                                     .push(
                                   Routes.communityDetailsScreen,
@@ -209,6 +211,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             return ExploreChannelWidget(
                               channel: exploreCommList[index],
                               onTap: () {
+                                print("thsi commatiny  page nvaigation");
+
                                 context
                                     .push(
                                   Routes.communityInfo,
@@ -350,7 +354,7 @@ class ExploreChannelWidget extends StatelessWidget {
             colors: [Color(0xffF2CF66), Color(0xffFFEAAE), Color(0xffCD9738)],
           ),
           onPressed: onJoinTap,
-          child: Text(localization.join, style: TextStyle(fontSize: 15)),
+          child: Text(localization.justjoin, style: TextStyle(fontSize: 15)),
         ),
       ),
     );

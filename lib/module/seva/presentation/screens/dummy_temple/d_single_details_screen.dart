@@ -236,7 +236,7 @@ class _SingleDExploreTempleScreenState
     final theme = Theme.of(context);
 
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final appLocalizations = AppLocalizations.of(context)!;
+    final appLocalization = AppLocalizations.of(context)!;
 
     return CustomScaffold(
       appBar: CustomAppBar(
@@ -276,7 +276,7 @@ class _SingleDExploreTempleScreenState
                   ),
                   const SizedBox(height: 8),
                   TextWidget(
-                    textContent: "Location",
+                    textContent: appLocalization.location,
                     tStyle: style.bold12!.copyWith(
                       color: Colors.black,
                       decoration: TextDecoration.underline,
@@ -291,7 +291,9 @@ class _SingleDExploreTempleScreenState
                   ),
                   const SizedBox(height: 8),
                   TextWidget(
-                    textContent: "About Temple",
+
+                    textContent: appLocalization.aboutTemple,
+
                     tStyle: style.bold12!.copyWith(
                       color: Colors.black,
                       decoration: TextDecoration.underline,
@@ -309,7 +311,7 @@ class _SingleDExploreTempleScreenState
                   ),
                   const SizedBox(height: 08),
               TextWidget(
-                textContent: "Timings",
+                textContent: appLocalization.timings,
                 tStyle: style.bold12!.copyWith(
                   color: Colors.black,
                   decoration: TextDecoration.underline,
@@ -341,7 +343,7 @@ class _SingleDExploreTempleScreenState
                       children: [
                         const SizedBox(height: 8),
                         TextWidget(
-                          textContent: "Website",
+                          textContent: appLocalization.website,
                           tStyle: style.bold12!.copyWith(
                             color: Colors.black,
                             decoration: TextDecoration.underline,

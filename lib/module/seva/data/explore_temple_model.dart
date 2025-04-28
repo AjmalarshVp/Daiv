@@ -93,6 +93,7 @@ class Content {
     required this.address,
     required this.state,
     required this.city,
+    required this.templeHistory,
     required this.rating,
     required this.templeThumbnailUrl,
     required this.favourite,
@@ -104,6 +105,7 @@ class Content {
   final String? address;
   final String? state;
   final String? city;
+  final String? templeHistory;
   final num? rating;
   final String? templeThumbnailUrl;
   final bool? favourite;
@@ -115,6 +117,7 @@ class Content {
     String? address,
     String? state,
     String? city,
+    String? templeHistory,
     num? rating,
     String? templeThumbnailUrl,
     bool? favourite,
@@ -126,6 +129,7 @@ class Content {
       address: address ?? this.address,
       state: state ?? this.state,
       city: city ?? this.city,
+      templeHistory: templeHistory ?? this.templeHistory,
       rating: rating ?? this.rating,
       templeThumbnailUrl: templeThumbnailUrl ?? this.templeThumbnailUrl,
       favourite: favourite ?? this.favourite,
@@ -140,6 +144,7 @@ class Content {
       address: json["address"],
       state: json["state"],
       city: json["city"],
+      templeHistory: json["templeHistory"],
       rating: json["rating"],
       templeThumbnailUrl: json["templeThumbnailUrl"],
       favourite: json["favourite"],
@@ -153,6 +158,7 @@ class Content {
     "address": address,
     "state": state,
     "city": city,
+    "templeHistory": templeHistory,
     "rating": rating,
     "templeThumbnailUrl": templeThumbnailUrl,
     "favourite": favourite,

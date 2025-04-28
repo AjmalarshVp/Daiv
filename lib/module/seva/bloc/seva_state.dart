@@ -137,6 +137,12 @@ final class TempleWithAllItemsFetchedState extends SevaState {
   TempleWithAllItemsFetchedState(this.data);
 }
 
+final class SingleTempleCommunityInfoFetchedState extends SevaState {
+  final SingleTempleCommunityInfoModel data;
+
+  SingleTempleCommunityInfoFetchedState(this.data);
+}
+
 final class AllDeitiesFetchedState extends SevaState {
   final AllDeityModel allDeities;
 

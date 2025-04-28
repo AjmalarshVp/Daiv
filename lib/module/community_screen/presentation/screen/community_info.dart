@@ -90,7 +90,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   child: CommonElevatedButton(
-                    label: appLocalization.leave,
+                    label: appLocalization.leave.replaceAll(' ', '\n'),
                     shadow: true,
                     onPressed: onLeave,
                   ),

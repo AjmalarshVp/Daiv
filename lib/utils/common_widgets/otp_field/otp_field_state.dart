@@ -21,13 +21,22 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
     _focusNode = widget.focusNode;
     otpInput = [];
 
+    // for (var i = 0; i < widget.maxLength; i++) {
+    //   if (widget.preFilledValue != null) {
+    //     otpInput.add(widget.preFilledValue![i]);
+    //   } else {
+    //     otpInput.add('');
+    //   }
+    // }
+
     for (var i = 0; i < widget.maxLength; i++) {
-      if (widget.preFilledValue != null) {
+      if (widget.preFilledValue != null && i < widget.preFilledValue!.length) {
         otpInput.add(widget.preFilledValue![i]);
       } else {
         otpInput.add('');
       }
     }
+
 
     _focusNode.addListener(_focusListener);
     _cursorController = AnimationController(
@@ -296,6 +305,11 @@ class OtpFieldState extends State<OtpField> with TickerProviderStateMixin {
     if (mounted == true) {
       setState(() {
         hasFocus = _focusNode.hasFocus;
+        if (hasFocus) {
+          _cursorController.repeat();
+        } else {
+          _cursorController.stop();
+        }
       });
     }
   }

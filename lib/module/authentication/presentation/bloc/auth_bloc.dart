@@ -74,6 +74,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
               key: SecureStorageEnum.placeSelected.name,
               value: event.languageSelected.toString());
 
+          await Future.delayed(const Duration(milliseconds: 100));
           emit(VerificationSuccessState(
             isOldUser: event.isOldUser,
             phoneNumber: event.phoneNumber,
@@ -86,6 +87,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             ),
           );
 
+          await Future.delayed(const Duration(milliseconds: 100));
           emit(VerificationSuccessState(
             isOldUser: event.isOldUser,
             phoneNumber: event.phoneNumber,

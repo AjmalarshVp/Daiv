@@ -12,6 +12,9 @@ class TempleWithSevasModel {
     required this.rating,
     required this.templeThumbnailUrl,
     required this.favourite,
+    required this.deityPhotoUrls,
+    required this.templeInteriorImagesUrls,
+    required this.templeExteriorImagesUrls,
   });
 
   final num? templeId;
@@ -27,6 +30,10 @@ class TempleWithSevasModel {
   final String? templeThumbnailUrl;
   final bool? favourite;
 
+  final List<String> deityPhotoUrls;
+  final List<String> templeInteriorImagesUrls;
+  final List<String> templeExteriorImagesUrls;
+
   TempleWithSevasModel copyWith({
     num? templeId,
     String? templeName,
@@ -40,6 +47,9 @@ class TempleWithSevasModel {
     num? rating,
     String? templeThumbnailUrl,
     bool? favourite,
+    List<String>? deityPhotoUrls,
+    List<String>? templeInteriorImagesUrls,
+    List<String>? templeExteriorImagesUrls,
   }) {
     return TempleWithSevasModel(
       templeId: templeId ?? this.templeId,
@@ -54,10 +64,15 @@ class TempleWithSevasModel {
       rating: rating ?? this.rating,
       templeThumbnailUrl: templeThumbnailUrl ?? this.templeThumbnailUrl,
       favourite: favourite ?? this.favourite,
+      deityPhotoUrls: deityPhotoUrls ?? this.deityPhotoUrls,
+      templeInteriorImagesUrls:
+      templeInteriorImagesUrls ?? this.templeInteriorImagesUrls,
+      templeExteriorImagesUrls:
+      templeExteriorImagesUrls ?? this.templeExteriorImagesUrls,
     );
   }
 
-  factory TempleWithSevasModel.fromJson(Map<String, dynamic> json){
+  factory TempleWithSevasModel.fromJson(Map<String, dynamic> json) {
     return TempleWithSevasModel(
       templeId: json["templeId"],
       templeName: json["templeName"],
@@ -67,10 +82,17 @@ class TempleWithSevasModel {
       country: json["country"],
       state: json["state"],
       city: json["city"],
-      sevas: json["sevas"] == null ? [] : List<Seva>.from(json["sevas"]!.map((x) => Seva.fromJson(x))),
+      sevas: json["sevas"] == null
+          ? []
+          : List<Seva>.from(json["sevas"]!.map((x) => Seva.fromJson(x))),
       rating: json["rating"],
       templeThumbnailUrl: json["templeThumbnailUrl"],
       favourite: json["favourite"],
+      deityPhotoUrls: List<String>.from(json["deityPhotoUrls"] ?? []),
+      templeInteriorImagesUrls:
+      List<String>.from(json["templeInteriorImagesUrls"] ?? []),
+      templeExteriorImagesUrls:
+      List<String>.from(json["templeExteriorImagesUrls"] ?? []),
     );
   }
 
@@ -83,13 +105,16 @@ class TempleWithSevasModel {
     "country": country,
     "state": state,
     "city": city,
-    "sevas": sevas.map((x) => x?.toJson()).toList(),
+    "sevas": sevas.map((x) => x.toJson()).toList(),
     "rating": rating,
     "templeThumbnailUrl": templeThumbnailUrl,
     "favourite": favourite,
+    "deityPhotoUrls": deityPhotoUrls,
+    "templeInteriorImagesUrls": templeInteriorImagesUrls,
+    "templeExteriorImagesUrls": templeExteriorImagesUrls,
   };
-
 }
+
 
 class Seva {
   Seva({

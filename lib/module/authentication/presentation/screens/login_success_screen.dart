@@ -41,31 +41,34 @@ class LoginSuccessScreen extends StatelessWidget {
               }
             }
           },
-          child: Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                  AssetsPath.signupSuccessBg,
-                ),
-                fit: BoxFit.fill,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+          child:Center(
+            child: Stack(
+              alignment: Alignment.bottomCenter,
               children: [
-                100.hGap,
+                // Background Image
+                Container(
+                  width: 300,
+                  height: 300,
+                  decoration: const BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(AssetsPath.signupSuccessBg2),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+                20.hGap,
+                // Text on top
                 TextWidget(
                   textContent: appLocalizations.congratulationsVerifiySucces,
                   tStyle: theme
                       .extension<TextStyleThemeExtension>()!
                       .bold28PrimaryColor!
-                      .copyWith(
-                        color: Colors.black,
-                      ),
+                      .copyWith(color: Colors.black),
                 ),
               ],
             ),
-          ),
+          )
+
         ),
       ),
     );

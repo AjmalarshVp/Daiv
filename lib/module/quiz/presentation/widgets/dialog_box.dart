@@ -12,7 +12,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../utils/constants/assets_path.dart';
 
 class QuizDialogBox {
-  static showFailureDialog(BuildContext context) {
+  static showFailureDialog(BuildContext context,int correctAnswer, int totalQuestion) {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -26,7 +26,7 @@ class QuizDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 390.h,
             width: 250.w,
             child: Column(
               children: [
@@ -38,6 +38,31 @@ class QuizDialogBox {
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
+
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$correctAnswer',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                      TextSpan(
+                        text: '/$totalQuestion',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+
+
+
+
                 TextWidget(
                   textContent: appLocalization.ohNo,
                   tStyle: theme
@@ -85,7 +110,7 @@ class QuizDialogBox {
     );
   }
 
-  static showNiceJobDialog(BuildContext context) {
+  static showNiceJobDialog(BuildContext context,int correctAnswer, int totalQuestion) {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -111,6 +136,29 @@ class QuizDialogBox {
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
+
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$correctAnswer',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                      TextSpan(
+                        text: '/$totalQuestion',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+
+
                 TextWidget(
                   textContent: appLocalization.niceJob,
                   tStyle: theme
@@ -161,7 +209,7 @@ class QuizDialogBox {
     );
   }
 
-  static showWellPlayedDialog(BuildContext context) {
+  static showWellPlayedDialog(BuildContext context,int correctAnswer, int totalQuestion) {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -175,7 +223,7 @@ class QuizDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 380.h,
             width: 250.w,
             child: Column(
               children: [
@@ -187,6 +235,28 @@ class QuizDialogBox {
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
+
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$correctAnswer',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                      TextSpan(
+                        text: '/$totalQuestion',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+
                 TextWidget(
                   textContent: appLocalization.goodTry,
                   tStyle: theme
@@ -240,7 +310,7 @@ class QuizDialogBox {
     );
   }
 
-  static showWohDialog(BuildContext context) {
+  static showWohDialog(BuildContext context, int correctAnswer, int totalQuestion) {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -254,7 +324,7 @@ class QuizDialogBox {
             decoration: BoxDecoration(
                 color: const Color(0xff878585),
                 borderRadius: BorderRadius.circular(12)),
-            height: 370.h,
+            height: 380.h,
             width: 250.w,
             child: Column(
               children: [
@@ -266,6 +336,29 @@ class QuizDialogBox {
                     icon: SvgIcons.closeCircleIcon,
                   ),
                 ),
+
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$correctAnswer',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                      TextSpan(
+                        text: '/$totalQuestion',
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold28PrimaryColor!
+                            .copyWith(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+
+
                 TextWidget(
                   textContent: appLocalization.wohoooo,
                   tStyle: theme

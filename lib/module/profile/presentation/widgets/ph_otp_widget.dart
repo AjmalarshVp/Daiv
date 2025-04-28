@@ -23,11 +23,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class VerifyOtpWidget extends StatefulWidget {
   const VerifyOtpWidget(
       {super.key,
-      required this.phoneNumber,
-      required this.countryCode,
-      this.isInvalid = '',
-      required this.remainingTime,
-      required this.profileBloc});
+        required this.phoneNumber,
+        required this.countryCode,
+        this.isInvalid = '',
+        required this.remainingTime,
+        required this.profileBloc});
 
   final String phoneNumber;
   final String isInvalid;
@@ -99,9 +99,9 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
 
     // Send OTP event through ProfileBloc
     context.read<ProfileBloc>().add(SendOtpEvent(
-          countryCode: widget.countryCode,
-          phoneNumber: widget.phoneNumber,
-        ));
+      countryCode: widget.countryCode,
+      phoneNumber: widget.phoneNumber,
+    ));
   }
 
   Future<void> _verifyOtp(BuildContext context) async {
@@ -210,7 +210,7 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                         showCursor: true,
                         cursorColor: Colors.black,
                         otpFieldDecoration:
-                            OtpFieldDecoration.defaultPinBoxDecoration,
+                        OtpFieldDecoration.defaultPinBoxDecoration,
                         focusNode: focusNode,
                       ),
                       // if (widget.isInvalid.isNotEmpty) ...[
@@ -260,8 +260,8 @@ class _VerifyOtpWidgetState extends State<VerifyOtpWidget> {
                             .extension<TextStyleThemeExtension>()!
                             .semiBold12!
                             .copyWith(
-                              color: const Color(0xffCD9738),
-                            ),
+                          color: const Color(0xffCD9738),
+                        ),
                       ),
                     );
                   }

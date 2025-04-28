@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/spinning_screen/domain/BhagyaChakraRepoImpl.dart';
 import 'package:daiv/module/spinning_screen/presentation/bloc/spinner_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -31,6 +33,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   late LuckyWheelController _wheelController;
   late SpinnerBloc _spinnerBloc;
   bool isPlayed = false;
+  bool _isWheelStarted = false;
 
   final ValueNotifier<String> leftTime = ValueNotifier<String>('00:00:00');
 
@@ -112,6 +115,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
   }
 
   void _startAndStopWheel() {
+    _isWheelStarted = true;
+
     if (petalTexts.isEmpty) {
       print("Warning: petalTexts is empty. Cannot start wheel.");
       return;
@@ -137,6 +142,43 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
+    TextStyle getBlurryTextStyle(TextStyle baseStyle, bool isHighlighted) {
+      return baseStyle.copyWith(
+        color: isHighlighted ? Colors.black : Colors.black.withOpacity(0.01),
+        shadows: const [
+          Shadow(
+            blurRadius: 5.0,
+            color: Colors.black54,
+            offset: Offset(2, 2),
+          ),
+          Shadow(
+            blurRadius: 25.0,
+            color: Colors.black54,
+            offset: Offset(-2, -2),
+          ),
+        ],
+      );
+    }
+
+    //before the spin for only state 0
+    TextStyle blurryTextStyle(TextStyle baseStyle) {
+      return baseStyle.copyWith(
+        color: Colors.black.withOpacity(0.01), // Always blurred initially
+        shadows: const [
+          Shadow(
+            blurRadius: 5.0,
+            color: Colors.black54,
+            offset: Offset(2, 2),
+          ),
+          Shadow(
+            blurRadius: 25.0,
+            color: Colors.black54,
+            offset: Offset(-2, -2),
+          ),
+        ],
+      );
+    }
+
     return BlocProvider(
       create: (context) => _spinnerBloc,
       child: BlocListener<SpinnerBloc, SpinnerState>(
@@ -161,6 +203,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           }
         },
         child: Scaffold(
+          backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: appLocalization.bhagyaChakra,
             backGroundColor: Colors.white,
@@ -169,6 +212,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
           body: Container(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
+            color: Colors.white,
             // decoration: const BoxDecoration(
             //   image: DecorationImage(
             //     image: AssetImage(
@@ -214,8 +258,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       alignment: Alignment.center,
                       children: [
                         GestureDetector(
-                          // onTap: _startAndStopWheel,
-                          // Start and stop the wheel
+
                           child: Image.asset(
                             'assets/images/wit_ce.png',
                             height: 390.w,
@@ -229,26 +272,40 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             petalTexts[3].isNotEmpty &&
                             petalTexts[4].isNotEmpty &&
                             petalTexts[5].isNotEmpty) ...[
+
                           Positioned(
                             top: 80.h,
                             left: 125.w,
                             child: SizedBox(
                               width: 90.w,
                               height: 50.h,
-                              child: TextWidget(
-                                textContent: petalTexts[0],
-                                maxLines: 3,
-                                tAlign: TextAlign.center,
-                                overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular9!.copyWith(
-                                  color: Colors.black,
-                                ),
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    child: TextWidget(
+                                      textContent: petalTexts[0],
+                                      maxLines: 3,
+                                      tAlign: TextAlign.center,
+                                      overFlow: TextOverflow.ellipsis,
+
+                                      tStyle: !_isWheelStarted
+                                          ? blurryTextStyle(style.regular9!)
+                                          : (_result.value == 0
+                                          ? style.regular9!
+                                          : getBlurryTextStyle(style.regular9!, false)),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
+
+
+
+
                           Positioned(
-                            top: 137.h,
-                            right: 26.w,
+                            top: 138.h,
+                            right: 30.w,
                             child: Transform.rotate(
                               angle: 45,
                               child: SizedBox(
@@ -259,9 +316,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular9!.copyWith(
-                                    color: Colors.black,
-                                  ),
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 1),
                                 ),
                               ),
                             ),
@@ -279,9 +335,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular9!.copyWith(
-                                    color: Colors.black,
-                                  ),
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 2),
                                 ),
                               ),
                             ),
@@ -296,9 +351,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                 maxLines: 3,
                                 tAlign: TextAlign.center,
                                 overFlow: TextOverflow.ellipsis,
-                                tStyle: style.regular9!.copyWith(
-                                  color: Colors.black,
-                                ),
+                                tStyle: getBlurryTextStyle(
+                                    style.regular9!, _result.value == 3),
                               ),
                             ),
                           ),
@@ -315,9 +369,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular9!.copyWith(
-                                    color: Colors.black,
-                                  ),
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 4),
                                 ),
                               ),
                             ),
@@ -335,9 +388,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                   maxLines: 3,
                                   tAlign: TextAlign.center,
                                   overFlow: TextOverflow.ellipsis,
-                                  tStyle: style.regular9!.copyWith(
-                                    color: Colors.black,
-                                  ),
+                                  tStyle: getBlurryTextStyle(
+                                      style.regular9!, _result.value == 5),
                                 ),
                               ),
                             ),
@@ -374,8 +426,8 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       ),
                     ),
 
-                    // const SizedBox(height: 50),
                     const Spacer(),
+
                     if (isPlayed)
                       TextWidget(
                         textContent: appLocalization.nextSpinIn,

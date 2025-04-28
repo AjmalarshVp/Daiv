@@ -14,6 +14,8 @@ import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../data/single_temple_community_info_model.dart';
+
 part 'seva_event.dart';
 part 'seva_state.dart';
 
@@ -36,6 +38,9 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<OrderDonationEvent>(_orderDonationEvent);
     on<GetAllExploreTempleEvent>(_getAllExploreTempleEvent);
     on<GetAllTempleItemsByTempleIdEvent>(_getAllTempleItemsByTempleIdEvent);
+    on<GetSingleTempleCommunityInfoEvent>(
+        _getSingleTempleCommunityInfoEvent); // <-- Add this line
+
     on<GetAllDeitiesEvent>(_getAllDeitiesEvent);
     on<GetTempleByDietyNameEvent>(_getTempleByDietyNameEvent);
     on<AddTempleToFavEvent>(_addTempleToFavEvent);
@@ -117,6 +122,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
         templeId: event.templeId,
         item: event.item,
       );
+      print("Fetched temple Data: $res"); // Print the fetched data
+
       return emit(TempleSevaDataLoadedState(res));
     } catch (e) {
       return emit(TempleSevaDataErrorFetchingState(e.toString()));
@@ -269,7 +276,22 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     emit(SevaLoadingState());
     try {
       final res = await repository.getAllItemsByTempleId(event.templeId);
+print("_getAllTempleItemsByTempleIdEvent print test");
       return emit(TempleWithAllItemsFetchedState(res));
+    } catch (e) {
+      return;
+    }
+  }
+
+  void _getSingleTempleCommunityInfoEvent(
+    GetSingleTempleCommunityInfoEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaLoadingState());
+    try {
+      final res = await repository.getSingleTempleCommunityInfo(event.templeId);
+
+      return emit(SingleTempleCommunityInfoFetchedState(res));
     } catch (e) {
       return;
     }

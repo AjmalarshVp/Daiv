@@ -14,15 +14,16 @@ import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelsPlayer extends StatefulWidget {
-  const ReelsPlayer(
-      {super.key,
-      required this.reelContent,
-      required this.player,
-      required this.index,
-      required this.onLike,
-      required this.favData,
-      required this.isLiked,
-      required this.reelsCount});
+  const ReelsPlayer({
+    super.key,
+    required this.reelContent,
+    required this.player,
+    required this.index,
+    required this.onLike,
+    required this.favData,
+    required this.isLiked,
+    required this.reelsCount,
+  });
 
   final Function(VideoPlayerController contro) player;
   final Function(int id, bool isLike, int count) onLike;
@@ -63,7 +64,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   @override
   void initState() {
     super.initState();
-
     controller = VideoPlayerController.networkUrl(
         Uri.parse(widget.reelContent.reels.reelsVideo.filePath))
       ..initialize();
@@ -111,7 +111,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
       appLocalizations.unwantedContent,
       appLocalizations.scamFraudOrSpam,
     ];
-
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
@@ -119,14 +118,15 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
       child: Stack(
         children: [
           ValueListenableBuilder<bool>(
-              valueListenable: isInitialised,
-              builder: (context, value, _) {
-                if (value) {
-                  return VideoPlayer(controller);
-                } else {
-                  return const SizedBox();
-                }
-              }),
+            valueListenable: isInitialised,
+            builder: (context, value, _) {
+              if (value) {
+                return VideoPlayer(controller);
+              } else {
+                return const SizedBox();
+              }
+            },
+          ),
           Positioned(
             bottom: 20,
             left: 5,

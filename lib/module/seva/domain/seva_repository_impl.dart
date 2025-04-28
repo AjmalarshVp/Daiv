@@ -14,6 +14,8 @@ import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
+import '../data/single_temple_community_info_model.dart';
+
 final class SevaRepositoryImpl implements ISevaRepository {
   final _networkService = NetworkService();
 
@@ -153,6 +155,7 @@ final class SevaRepositoryImpl implements ISevaRepository {
         'itemType': item,
       },
     );
+
     return TempleWithDonationsModel.fromJson(res.body);
   }
 
@@ -201,6 +204,18 @@ final class SevaRepositoryImpl implements ISevaRepository {
       },
     );
     return ExploreTempleDataWithAllItems.fromJson(res.body);
+  }
+
+  @override
+  Future<SingleTempleCommunityInfoModel> getSingleTempleCommunityInfo(
+      String templeId) async {
+    final res = await _networkService.get(
+      endpoint: "${ApiEndPoints.getSingleTempleCommunityInfo}/$templeId",
+    );
+
+    final data = res.body;
+
+    return SingleTempleCommunityInfoModel.fromJson(data);
   }
 
   @override

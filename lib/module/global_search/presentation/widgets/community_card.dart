@@ -38,7 +38,7 @@ class _CommunitySearchCardState extends State<CommunitySearchCard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextWidget(
-          textContent: 'Community channel',
+          textContent: 'Temple Community',
           tStyle: style.bold16!,
         ),
         10.hGap,

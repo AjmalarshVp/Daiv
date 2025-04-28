@@ -122,13 +122,15 @@ class ApiEndPoints {
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
   static const getSevaByItem = 'temple/user/order/booking-items';
+
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
   static const getSevaByTemple = 'temple/user/order/items-list';
+  static const getSingleTempleCommunityInfo = 'temple/user/temple';
+
   static const searchVideo = 'video/search';
   static const searchMusic = 'song/search';
   static const searchBook = 'books/search';
-
   static const getFavVideos = 'video/allFavourite';
   static const getFavMusic = 'song/favourite/all';
   static const getFavBook = 'books/favourites/all';
@@ -136,6 +138,7 @@ class ApiEndPoints {
   static const addTempleFav = 'temple/favourite/toggle';
   static const likeMusic = 'song/favourite/';
   static const likeBook = 'books/favorite/create';
+
   static const orderSeva = 'temple/user/order/seva';
   static const getPujariCategory = 'purohit/puja/categories/all';
   static const getAllOptions = 'purohit/states/caste';
@@ -159,4 +162,5 @@ class ApiEndPoints {
   static const getFollowing = 'follower/by-following-id';
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
+  static const homeBanner = 'home/banners/user/all';
 }

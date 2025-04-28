@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "610247468451",
-    "project_id": "daiv-prod",
-    "storage_bucket": "daiv-prod.firebasestorage.app"
+    "project_number": "95796615735",
+    "project_id": "daiv-pro",
+    "storage_bucket": "daiv-pro.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:610247468451:android:6b5a56ac2de02ec9c66616",
+        "mobilesdk_app_id": "1:95796615735:android:51a8ecb2b6cd4255aebdb2",
         "android_client_info": {
-          "package_name": "com.daivfoundation.seva.daiv"
+          "package_name": "com.daivbharathi.daiv"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA7D7QGCkwi8Tp76Fbu4-Pwpzf5loWfkew"
+          "current_key": "AIzaSyBmIBF5Kt_rpp0HfbiSFEQ3IACtzR9Dk20"
         }
       ],
       "services": {

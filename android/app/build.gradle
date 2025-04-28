@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 
 
 android {
-    namespace = "com.daivfoundation.seva.daiv"
+    namespace = "com.daivbharathi.daiv"
     compileSdk = 35
     //ndkVersion = flutter.ndkVersion
     ndkVersion = "27.2.12479018"
@@ -32,7 +32,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.daivfoundation.seva.daiv"
+        applicationId = "com.daivbharathi.daiv"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24
@@ -59,13 +59,15 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
-            signingConfig = signingConfigs.release
-
+            // Use release signing
+            signingConfig signingConfigs.release
+        }
+        debug {
+            // Use debug signing
+            signingConfig signingConfigs.debug
         }
     }
+
 }
 
 dependencies {
@@ -83,4 +85,3 @@ dependencies {
 flutter {
     source = "../.."
 }
-

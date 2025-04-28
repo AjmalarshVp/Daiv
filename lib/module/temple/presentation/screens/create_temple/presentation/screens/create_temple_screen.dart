@@ -867,14 +867,11 @@ class DietyModel {
 Future<String> getLocalImagePath(String name) async {
   print('inside get Local image Path');
   String data = '';
-  Stopwatch stopwatch = Stopwatch()..start();
   if (appDir == null) {
     final directory = await getApplicationDocumentsDirectory();
     appDir = directory;
-    print('inside if time ${stopwatch.elapsed}');
   } else {
     data = '${appDir?.path}/$name.jpg';
-    print('inside else time ${stopwatch.elapsed}');
   }
   return data;
 }
