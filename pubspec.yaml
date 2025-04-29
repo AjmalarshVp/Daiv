@@ -86,6 +86,7 @@ dependencies:
   smart_auth: ^3.2.0
   flutter_carousel_widget: ^3.1.0
   cached_network_image: ^3.4.1
+  touch_ripple_effect: ^2.5.3
 
 
 

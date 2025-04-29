@@ -1655,6 +1655,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
+  touch_ripple_effect:
+    dependency: "direct main"
+    description:
+      name: touch_ripple_effect
+      sha256: "55bf33ad62a40edc19fa2e25c5d8815a66de36c31cee8748cd73ffce0a4a4569"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.3"
   typed_data:
     dependency: transitive
     description:
