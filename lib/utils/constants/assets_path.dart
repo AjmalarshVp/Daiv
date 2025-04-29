@@ -191,6 +191,7 @@ class AssetsPath {
   static const purohit = "assets/png/purohit_man.png";
   static const bg_new = "assets/png/bg_new.png";
   static const flower_wall = "assets/png/flower_wall.png";
+  static const buttonBg = "assets/images/button_bg.png";
 
   // static const selectedDate = "assets/svg/selected_date.svg";
 

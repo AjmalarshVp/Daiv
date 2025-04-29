@@ -2,6 +2,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:touch_ripple_effect/touch_ripple_effect.dart';
 
@@ -57,87 +58,121 @@ class CommonElevatedButton extends StatelessWidget {
     return TouchRippleEffect(
       rippleColor: Theme.of(context).primaryColor,
       child: GestureDetector(
-        onTap: isDisable ? null : onPressed,
-        child: Container(
-          decoration: const BoxDecoration(
-            borderRadius: _defaultBorderRadius,
-            // color: Color(0xffCD9738),
-            color: Color(0xffFA8128),
+          onTap: isDisable ? null : onPressed,
+          child: Stack(
+            children: [
+
+              Container(
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                height: 70,
+                width: width,
+                decoration: const BoxDecoration(
+                   color: Colors.green,
+                  // image: DecorationImage(
+                  //   image: AssetImage(
+                  //     AssetsPath.buttonBg,
+                  //   ),
+                  //   fit: BoxFit.fitWidth,
+                  //   // alignment: Alignment.center,
+                  //   repeat: ImageRepeat.repeat,
+                  // ),
+                ),
+              ),
+              Image.asset(
+                AssetsPath.buttonBg,
+                fit: BoxFit.cover,
+                height: 70,
+                width: width,
+              ),
+            ],
+          )
+
+          // Container(
+          //   height: height ?? MediaQuery.of(context).size.height * 0.07,
+          //   width: width,
+          //   // padding: EdgeInsets.symmetric(horizontal: 10.w),
+          //   decoration: BoxDecoration(
+          //
+          //     image: const DecorationImage(
+          //       image: AssetImage(
+          //         AssetsPath.buttonBg,
+          //       ),
+          //       fit: BoxFit.cover,
+          //       // alignment: Alignment.center,
+          //       repeat: ImageRepeat.repeat,
+          //     ),
+          //     boxShadow: shadow!
+          //         ? [
+          //             BoxShadow(
+          //               color: Colors.black.withOpacity(0.3),
+          //               spreadRadius: 4,
+          //               blurRadius: 10,
+          //               offset: const Offset(0, 3),
+          //             )
+          //           ]
+          //         : [],
+          //     color:Colors.green,
+          //     // isDisable
+          //     //     ? bgColor ?? themeData.disabledColor
+          //     //     : isBorderEnable
+          //     //         ? const Color(0xff141317)
+          //     //         : bgColor,
+          //     border: isBorderEnable
+          //         ? Border.all(
+          //             color: color != null
+          //                 ? color!
+          //                 : Theme.of(context).disabledColor,
+          //             width: 1)
+          //         : null,
+          //     borderRadius: _defaultBorderRadius,
+          //     gradient: bgColor != null
+          //         ? null
+          //         : isBorderEnable
+          //             ? const LinearGradient(
+          //                 // colors: [Color(0xff141317), Color(0xff141317)])
+          //                 colors: [
+          //                     Color(0xffee953b),
+          //                     Color(0xff7F0000),
+          //                     // Color(0xffee953b),
+          //                     // Color(0xffee953b),
+          //                   ])
+          //             : isDisable
+          //                 ? null
+          //                 : gradient ??
+          //                     themeData
+          //                         .extension<ButtonWithBorder>()!
+          //                         .buttonStyle
+          //                         .backgroundColor,
+          //   ),
+          //   child: isLoading!
+          //       ? const Center(
+          //           child: CircularProgressIndicator(
+          //             color: Colors.white,
+          //           ),
+          //         )
+          //       : buttonWidget ??
+          //           Row(
+          //             mainAxisAlignment: MainAxisAlignment.center,
+          //             children: [
+          //               Text(
+          //                 label.isNotEmpty ? label : "",
+          //                 style: labelTStyle ??
+          //                     Theme.of(context)
+          //                         .extension<TextStyleThemeExtension>()!
+          //                         .bold16!
+          //                         .copyWith(color: textColor ?? Colors.white),
+          //               ),
+          //               if (suffixWidget != null) ...[
+          //                 const SizedBox(
+          //                   width: 10,
+          //                 ),
+          //                 suffixWidget!
+          //               ]
+          //             ],
+          //           ),
+          // ),
           ),
-          child: Container(
-            height: height ?? MediaQuery.of(context).size.height * 0.07,
-            width: width,
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            decoration: BoxDecoration(
-              boxShadow: shadow!
-                  ? [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
-                        spreadRadius: 4,
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      )
-                    ]
-                  : [],
-              color: isDisable
-                  ? bgColor ?? themeData.disabledColor
-                  : isBorderEnable
-                      ? const Color(0xff141317)
-                      : bgColor,
-              border: isBorderEnable
-                  ? Border.all(
-                      color: color != null
-                          ? color!
-                          : Theme.of(context).disabledColor,
-                      width: 1)
-                  : null,
-              borderRadius: _defaultBorderRadius,
-              gradient: bgColor != null
-                  ? null
-                  : isBorderEnable
-                      ? const LinearGradient(
-                          // colors: [Color(0xff141317), Color(0xff141317)])
-                          colors: [
-                              Color(0xffee953b),
-                              Color(0xffee953b),
-                            ])
-                      : isDisable
-                          ? null
-                          : gradient ??
-                              themeData
-                                  .extension<ButtonWithBorder>()!
-                                  .buttonStyle
-                                  .backgroundColor,
-            ),
-            child: isLoading!
-                ? const Center(
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                    ),
-                  )
-                : buttonWidget ??
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          label.isNotEmpty ? label : "",
-                          style: labelTStyle ??
-                              Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()!
-                                  .bold16!
-                                  .copyWith(color: textColor ?? Colors.white),
-                        ),
-                        if (suffixWidget != null) ...[
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          suffixWidget!
-                        ]
-                      ],
-                    ),
-          ),
-        ),
-      ),
     );
   }
 }
