@@ -34,15 +34,33 @@ class _SplashScreenState extends State<SplashScreen>
 
     controller.play();
 
+    // controller.addListener(() {
+    //   if (controller.value.isInitialized) {
+    //     isInitialised.value = true;
+    //
+    //     // if (controller.value.position.inSeconds > 0) {
+    //     //   updateDateDuration.value = controller.value.position.inSeconds /
+    //     //       controller.value.duration.inSeconds;
+    //     // }
+    //   }
+    // });
+
     controller.addListener(() {
       if (controller.value.isInitialized) {
         isInitialised.value = true;
-
-        // if (controller.value.position.inSeconds > 0) {
-        //   updateDateDuration.value = controller.value.position.inSeconds /
-        //       controller.value.duration.inSeconds;
-        // }
       }
+      // Check if video has ended
+      // if ( controller.value.duration ==0.0) {
+
+      if (controller.value.isCompleted) {
+        if (hasNavigated) {
+          context.go(Routes.walkThroughScreen);
+        } else {}
+      }
+      //
+      // // Navigate after video ends
+      // context.go(Routes.walkThroughScreen); // or Routes.mainTab
+      // }
     });
   }
 
@@ -63,18 +81,20 @@ class _SplashScreenState extends State<SplashScreen>
         child: BlocListener<SplashBloc, SplashState>(
           listener: (BuildContext context, SplashState state) async {
             if (state is NoActiveSession) {
-              await Future.delayed(const Duration(seconds: 1), () {
+              await Future.delayed(const Duration(milliseconds: 1300), () {
                 context.go(Routes.walkThroughScreen);
               });
             }
+
             if (state is SessionActive) {
-              await Future.delayed(const Duration(seconds: 1), () {
+              hasNavigated = true;
+              await Future.delayed(const Duration(milliseconds: 1300), () {
                 context.go(Routes.mainTab);
               });
             }
           },
           child: Scaffold(
-            backgroundColor: Colors.red,
+            backgroundColor: Colors.black,
             body: ValueListenableBuilder<bool>(
                 valueListenable: isInitialised,
                 builder: (context, value, _) {
