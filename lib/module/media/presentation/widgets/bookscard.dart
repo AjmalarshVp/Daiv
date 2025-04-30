@@ -39,90 +39,83 @@ class BookButtonCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
         ),
         child: Container(
-          margin: const EdgeInsets.only(top: 1, left: 1, bottom: 1),
+          width: 270.w,
+          // height: 80.h, // Increased height for more space
+          padding: const EdgeInsets.all(4), // Reduced padding to fit content
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
           ),
-          child: Container(
-            width: 270.w,
-            // height: 80.h, // Increased height for more space
-            padding: const EdgeInsets.all(4), // Reduced padding to fit content
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                // Increased height for the image and use BoxFit.cover for good fit
-                Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                        12), // Adjust the radius as needed
-                    child: Image.network(
-                      thumbnail,
-                      height: 260.h, // Further increased height of image
-                      width: 70.w, // Adjusted width for better fit
-                      fit: BoxFit.fitHeight,
-                      errorBuilder: (context, _, __) {
-                        return SizedBox(
-                          height: 260.h,
-                          width: 70.w,
-                        );
-                      }, // Ensures the image fits well
-                    ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              // Increased height for the image and use BoxFit.cover for good fit
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(
+                      12), // Adjust the radius as needed
+                  child: Image.network(
+                    thumbnail,
+                    height: 260.h, // Further increased height of image
+                    width: 70.w, // Adjusted width for better fit
+                    fit: BoxFit.fitHeight,
+                    errorBuilder: (context, _, __) {
+                      return SizedBox(
+                        height: 260.h,
+                        width: 70.w,
+                      );
+                    }, // Ensures the image fits well
                   ),
                 ),
-                SizedBox(
-                  width: 05.w, // Adjusted width for better fit
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    SizedBox(
-                      width: 120.0, // Set a width constraint as needed
-                      child: Text(
-                        bookname,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        softWrap: false,
-                        style: style.medium16!.copyWith(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
+              ),
+              SizedBox(
+                width: 05.w, // Adjusted width for better fit
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  SizedBox(
+                    width: 120.0, // Set a width constraint as needed
+                    child: Text(
+                      bookname,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: style.medium16!.copyWith(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(
-                      width: 120.0, // Set a width constraint as needed
-                      child: Text(
-                        author,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        softWrap: false,
-                        style: style.medium13!.copyWith(
-                          color: theme.disabledColor,
-                        ),
+                  ),
+                  SizedBox(
+                    width: 120.0, // Set a width constraint as needed
+                    child: Text(
+                      author,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: style.medium13!.copyWith(
+                        color: theme.disabledColor,
                       ),
                     ),
-                    SizedBox(
-                      width: 120.0, // Set a width constraint as needed
-                      child: Text(
-                        chapters,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        softWrap: false,
-                        style: style.medium13!.copyWith(
-                          color: theme.disabledColor,
-                        ),
+                  ),
+                  SizedBox(
+                    width: 120.0, // Set a width constraint as needed
+                    child: Text(
+                      chapters,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: style.medium13!.copyWith(
+                        color: theme.disabledColor,
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
