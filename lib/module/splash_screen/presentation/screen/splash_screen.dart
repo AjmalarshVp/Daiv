@@ -49,86 +49,90 @@ class _SplashScreenState extends State<SplashScreen>
         child: BlocListener<SplashBloc, SplashState>(
           listener: (BuildContext context, SplashState state) {
             if (state is NoActiveSession) {
+              Future.delayed(const Duration(seconds: 3));
               context.go(Routes.walkThroughScreen);
             }
             if (state is SessionActive) {
+              Future.delayed(const Duration(seconds: 3));
               context.go(Routes.mainTab);
             }
           },
-          child: Center(
-            child: AspectRatio(
-                aspectRatio: controller.value.aspectRatio,
-                child: VideoPlayer(controller)),
-          ),
+          child:
+              // Center(
+              //   child: AspectRatio(
+              //       aspectRatio: controller.value.aspectRatio,
+              //       child: VideoPlayer(controller)),
+              // ),
 
-          // Stack(
-          //   children: [
-          //     SizedBox(
-          //       height: MediaQuery.of(context).size.height,
-          //       width: MediaQuery.of(context).size.width,
-          //       child: Image.asset(
-          //         AssetsPath.mvpbg,
-          //         // AssetsPath.bg,
-          //         fit: BoxFit.fill,
-          //       ),
-          //     ),
-          //     Align(
-          //       alignment: Alignment.center,
-          //       child: Column(
-          //         mainAxisAlignment: MainAxisAlignment.center,
-          //         children: [
-          //           SizedBox(
-          //             width: MediaQuery.of(context).size.height * 0.25,
-          //             height: MediaQuery.of(context).size.height * 0.25,
-          //             child: CustomLottieAnimation(
-          //               assets: LottieAnimation.splashLogo,
-          //             ),
-          //           ),
-          //           Row(
-          //             mainAxisAlignment: MainAxisAlignment.center,
-          //             children: [
-          //               Transform.rotate(
-          //                 angle: 26.5 * 3.14159 / 180,
-          //                 child: const Text(
-          //                   'दैव',
-          //                   style: TextStyle(
-          //                     fontSize: 30,
-          //                     fontWeight: FontWeight.w700,
-          //                     color: Color(0xFF5E3516),
-          //                   ),
-          //                 ),
-          //               ),
-          //               6.wGap,
-          //               Transform.translate(
-          //                 offset: const Offset(0, 10),  // Move the star image down by 5 units
-          //                 child: Image.asset(
-          //                   AssetsPath.star,
-          //                   width: 30,
-          //                   height: 30,
-          //                 ),
-          //               ),
-          //               6.wGap,
-          //               Transform.translate(
-          //                 offset: const Offset(0, -5),
-          //                 child: Transform.rotate(
-          //                   angle: -26.5 * 3.14159 / 180,
-          //                   child: const Text(
-          //                     'Daiv',
-          //                     style: TextStyle(
-          //                       fontSize: 25,
-          //                       fontWeight: FontWeight.w700,
-          //                       color: Color(0xFF5E3516),
-          //                     ),
-          //                   ),
-          //                 ),
-          //               ),
-          //             ],
-          //           ),
-          //         ],
-          //       ),
-          //     )
-          //   ],
-          // ),
+              Stack(
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                child: Image.asset(
+                  AssetsPath.mvpbg,
+                  // AssetsPath.bg,
+                  fit: BoxFit.fill,
+                ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.height * 0.25,
+                      height: MediaQuery.of(context).size.height * 0.25,
+                      child: CustomLottieAnimation(
+                        assets: LottieAnimation.splashLogo,
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Transform.rotate(
+                          angle: 26.5 * 3.14159 / 180,
+                          child: const Text(
+                            'दैव',
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF5E3516),
+                            ),
+                          ),
+                        ),
+                        6.wGap,
+                        Transform.translate(
+                          offset: const Offset(0, 10),
+                          // Move the star image down by 5 units
+                          child: Image.asset(
+                            AssetsPath.star,
+                            width: 30,
+                            height: 30,
+                          ),
+                        ),
+                        6.wGap,
+                        Transform.translate(
+                          offset: const Offset(0, -5),
+                          child: Transform.rotate(
+                            angle: -26.5 * 3.14159 / 180,
+                            child: const Text(
+                              'Daiv',
+                              style: TextStyle(
+                                fontSize: 25,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF5E3516),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
