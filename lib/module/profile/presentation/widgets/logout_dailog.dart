@@ -32,7 +32,7 @@ class LogoutDailogWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               TextWidget(
-                textContent:  appLocalization.areYouSureLogout,
+                textContent: appLocalization.areYouSureLogout,
                 tAlign: TextAlign.center,
                 tStyle: style.bold16!.copyWith(
                   color: Colors.black,
@@ -58,9 +58,7 @@ class LogoutDailogWidget {
               CommonElevatedButton(
                 bgColor: Colors.white,
                 onPressed: () {
-                  context.pop();
-
-                  HamburgerMenu.show(context);
+                  context.pop(context);
                 },
                 label: appLocalization.cancel,
                 shadow: true,
