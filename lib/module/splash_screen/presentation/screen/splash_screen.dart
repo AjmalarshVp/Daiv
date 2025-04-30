@@ -21,15 +21,26 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController controller;
+  final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
 
   @override
   void initState() {
     super.initState();
 
-    controller = VideoPlayerController.asset("")..initialize();
+    controller = VideoPlayerController.asset("assets/video/daiv_splash.mp4")
+      ..initialize();
 
     controller.play();
-    controller.addListener(() {});
+    controller.addListener(() {
+      if (controller.value.isInitialized) {
+        isInitialised.value = true;
+
+        // if (controller.value.position.inSeconds > 0) {
+        //   updateDateDuration.value = controller.value.position.inSeconds /
+        //       controller.value.duration.inSeconds;
+        // }
+      }
+    });
   }
 
   @override
@@ -55,80 +66,19 @@ class _SplashScreenState extends State<SplashScreen>
               context.go(Routes.mainTab);
             }
           },
-          child: Center(
-            child: AspectRatio(
-                aspectRatio: controller.value.aspectRatio,
-                child: VideoPlayer(controller)),
-          ),
-
-          // Stack(
-          //   children: [
-          //     SizedBox(
-          //       height: MediaQuery.of(context).size.height,
-          //       width: MediaQuery.of(context).size.width,
-          //       child: Image.asset(
-          //         AssetsPath.mvpbg,
-          //         // AssetsPath.bg,
-          //         fit: BoxFit.fill,
-          //       ),
-          //     ),
-          //     Align(
-          //       alignment: Alignment.center,
-          //       child: Column(
-          //         mainAxisAlignment: MainAxisAlignment.center,
-          //         children: [
-          //           SizedBox(
-          //             width: MediaQuery.of(context).size.height * 0.25,
-          //             height: MediaQuery.of(context).size.height * 0.25,
-          //             child: CustomLottieAnimation(
-          //               assets: LottieAnimation.splashLogo,
-          //             ),
-          //           ),
-          //           Row(
-          //             mainAxisAlignment: MainAxisAlignment.center,
-          //             children: [
-          //               Transform.rotate(
-          //                 angle: 26.5 * 3.14159 / 180,
-          //                 child: const Text(
-          //                   'दैव',
-          //                   style: TextStyle(
-          //                     fontSize: 30,
-          //                     fontWeight: FontWeight.w700,
-          //                     color: Color(0xFF5E3516),
-          //                   ),
-          //                 ),
-          //               ),
-          //               6.wGap,
-          //               Transform.translate(
-          //                 offset: const Offset(0, 10),  // Move the star image down by 5 units
-          //                 child: Image.asset(
-          //                   AssetsPath.star,
-          //                   width: 30,
-          //                   height: 30,
-          //                 ),
-          //               ),
-          //               6.wGap,
-          //               Transform.translate(
-          //                 offset: const Offset(0, -5),
-          //                 child: Transform.rotate(
-          //                   angle: -26.5 * 3.14159 / 180,
-          //                   child: const Text(
-          //                     'Daiv',
-          //                     style: TextStyle(
-          //                       fontSize: 25,
-          //                       fontWeight: FontWeight.w700,
-          //                       color: Color(0xFF5E3516),
-          //                     ),
-          //                   ),
-          //                 ),
-          //               ),
-          //             ],
-          //           ),
-          //         ],
-          //       ),
-          //     )
-          //   ],
-          // ),
+          child: ValueListenableBuilder<bool>(
+              valueListenable: isInitialised,
+              builder: (context, value, _) {
+                if (value) {
+                  return SizedBox(
+                    height: MediaQuery.of(context).size.height,
+                    width: MediaQuery.of(context).size.width,
+                    child: VideoPlayer(controller),
+                  );
+                } else {
+                  return const SizedBox();
+                }
+              }),
         ),
       ),
     );
