@@ -21,6 +21,8 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController controller;
+  bool isInitialized = false;
+  bool hasNavigated = false;
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
 
   @override
@@ -31,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen>
       ..initialize();
 
     controller.play();
+
     controller.addListener(() {
       if (controller.value.isInitialized) {
         isInitialised.value = true;
@@ -58,27 +61,40 @@ class _SplashScreenState extends State<SplashScreen>
         create: (BuildContext context) =>
             SplashBloc(RefreshTokenRepositoryImpl())..add(CheckActiveSession()),
         child: BlocListener<SplashBloc, SplashState>(
-          listener: (BuildContext context, SplashState state) {
+          listener: (BuildContext context, SplashState state) async {
             if (state is NoActiveSession) {
-              context.go(Routes.walkThroughScreen);
+              await Future.delayed(const Duration(seconds: 1), () {
+                context.go(Routes.walkThroughScreen);
+              });
             }
             if (state is SessionActive) {
-              context.go(Routes.mainTab);
+              await Future.delayed(const Duration(seconds: 1), () {
+                context.go(Routes.mainTab);
+              });
             }
           },
-          child: ValueListenableBuilder<bool>(
-              valueListenable: isInitialised,
-              builder: (context, value, _) {
-                if (value) {
-                  return SizedBox(
-                    height: MediaQuery.of(context).size.height,
-                    width: MediaQuery.of(context).size.width,
-                    child: VideoPlayer(controller),
-                  );
-                } else {
-                  return const SizedBox();
-                }
-              }),
+          child: Scaffold(
+            backgroundColor: Colors.red,
+            body: ValueListenableBuilder<bool>(
+                valueListenable: isInitialised,
+                builder: (context, value, _) {
+                  if (value) {
+                    return Center(
+                      child: AspectRatio(
+                          aspectRatio: controller.value.aspectRatio,
+                          child: VideoPlayer(controller)),
+                    );
+
+                    // SizedBox(
+                    // height: MediaQuery.of(context).size.height,
+                    // width: MediaQuery.of(context).size.width,
+                    // child: Center(child: VideoPlayer(controller)),
+                    // );
+                  } else {
+                    return const SizedBox();
+                  }
+                }),
+          ),
         ),
       ),
     );
