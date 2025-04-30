@@ -33,13 +33,13 @@ class MediaLandingPage extends StatefulWidget {
 class _MediaLandingPageState extends State<MediaLandingPage> {
   final BooksBloc booksBloc = BooksBloc(BookRepositoryImpl());
 
-
   double getLocalizationsWidth(AppLocalizations appLocalization) {
     String text = appLocalization.unFollow;
     double baseWidth = 100;
     double extraWidth = text.length * 5;
     return baseWidth + extraWidth;
   }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -168,7 +168,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 onPressed: () {
                                   context.push(Routes.communityLandingPage);
                                 },
-                                buttonName: appLocalization.community.replaceAll(" ", "\n"),
+                                buttonName: appLocalization.community
+                                    .replaceAll(" ", "\n"),
                                 buttonIcon: AssetsPath.communityicon,
                               ),
                             ),
@@ -243,11 +244,10 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                 maxLines: 3,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
-
-
                                               CommonElevatedButton(
                                                 // width: 150,
-                                                width: getLocalizationsWidth(appLocalization),
+                                                width: getLocalizationsWidth(
+                                                    appLocalization),
 
                                                 height: 35.h,
                                                 label: appLocalization
@@ -272,8 +272,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                             ],
                                           ))
                                     else
-                                      SizedBox(
-                                        height: 120.h,
+                                      Container(
+                                        height: 128.h,
                                         child: ListView.separated(
                                           shrinkWrap: true,
                                           itemCount: state.continueReadBooks
@@ -282,30 +282,35 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                           itemBuilder: (ctx, idx) {
                                             final item = state.continueReadBooks
                                                 .continueReadingResponses[idx];
-                                            return BookButtonCard(
-                                              onPressed: () {
-                                                context.push(
-                                                  Routes.chapterListScreen,
-                                                  extra: ChapterScreenArgs(
-                                                    bookName:
-                                                        item.book?.bookName ??
-                                                            '',
-                                                    bookId: item.book?.bookId
-                                                            .toString() ??
+                                            return Padding(
+                                              padding:
+                                                  const EdgeInsets.all(5.0),
+                                              child: BookButtonCard(
+                                                onPressed: () {
+                                                  context.push(
+                                                    Routes.chapterListScreen,
+                                                    extra: ChapterScreenArgs(
+                                                      bookName:
+                                                          item.book?.bookName ??
+                                                              '',
+                                                      bookId: item.book?.bookId
+                                                              .toString() ??
+                                                          '',
+                                                      continueChapter:
+                                                          item.chapterId,
+                                                    ),
+                                                  );
+                                                },
+                                                thumbnail:
+                                                    item.book?.thumbnailUrl ??
                                                         '',
-                                                    continueChapter:
-                                                        item.chapterId,
-                                                  ),
-                                                );
-                                              },
-                                              thumbnail:
-                                                  item.book?.thumbnailUrl ?? '',
-                                              bookname:
-                                                  item.book?.bookName ?? '',
-                                              author:
-                                                  item.book?.authorName ?? '',
-                                              chapters:
-                                                  'Chapter ${item.chapterNumber.toString()}',
+                                                bookname:
+                                                    item.book?.bookName ?? '',
+                                                author:
+                                                    item.book?.authorName ?? '',
+                                                chapters:
+                                                    'Chapter ${item.chapterNumber.toString()}',
+                                              ),
                                             );
                                           },
                                           separatorBuilder: (ctx, idx) =>
