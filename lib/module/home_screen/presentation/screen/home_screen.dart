@@ -174,6 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       children: [
                         const FlowerWidgets(),
+                        5.hGap,
                         widget.isLoadingBanner
                             ? SizedBox(
                                 height:
@@ -185,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : widget.banner.isNotEmpty
                                 ? Padding(
                                     padding: const EdgeInsets.only(
-                                        right: 12, left: 12),
+                                        right: 9, left: 9),
                                     child: FlutterCarousel.builder(
                                       itemCount: widget.banner.length,
                                       itemBuilder: (BuildContext context,
@@ -201,22 +202,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   _launchUrl(_url);
                                                 }
                                               : () {},
-                                          child: Container(
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                0.15,
-                                            decoration: BoxDecoration(
-                                                // color: Colors.red,
-                                                borderRadius:
-                                                    BorderRadius.circular(15),
-                                                image: DecorationImage(
-                                                    image: NetworkImage(
-                                                      widget.banner[itemIndex]
-                                                              .bannerUrl ??
-                                                          "",
-                                                    ),
-                                                    fit: BoxFit.contain)),
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Container(
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.2,
+                                              decoration: BoxDecoration(
+                                                  // color: Colors.red,
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                  image: DecorationImage(
+                                                      image: NetworkImage(
+                                                        widget.banner[itemIndex]
+                                                                .bannerUrl ??
+                                                            "",
+                                                      ),
+                                                      fit: BoxFit.fill)),
+                                            ),
                                           ),
                                         );
                                       },
@@ -225,10 +229,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         autoPlay: true,
                                         viewportFraction: 1,
                                         floatingIndicator: false,
-                                        indicatorMargin: 0,
+                                        indicatorMargin: 10,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.17,
+                                                0.2,
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
@@ -247,6 +251,75 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   )
                                 : const SizedBox(),
+
+                        // Column(
+                        // children: [
+                        // Padding(
+                        // padding: const EdgeInsets.all(8.0),
+                        // child: Container(
+                        // decoration: BoxDecoration(
+                        // borderRadius:
+                        // BorderRadius.circular(10)),
+                        // height: 190.h,
+                        // width:
+                        // MediaQuery.of(context).size.width -
+                        // 10,
+                        // child: ListView.builder(
+                        // controller: _scrollController,
+                        // scrollDirection: Axis.horizontal,
+                        // physics: const PageScrollPhysics(),
+                        // itemCount: widget.banner.length,
+                        // itemBuilder: (context, index) {
+                        // return GestureDetector(
+                        // onTap: () {},
+                        // child: Image.network(
+                        // width: screenWidth,
+                        // alignment:
+                        // Alignment.bottomCenter,
+                        // widget.banner[index].bannerUrl ??
+                        // "",
+                        // fit: BoxFit.fill,
+                        // ),
+                        // );
+                        // },
+                        // ),
+                        // ),
+                        // ),
+                        // 10.hGap,
+                        // ValueListenableBuilder(
+                        // valueListenable: index,
+                        // builder: (context, val, _) {
+                        // return SizedBox(
+                        // height: 20.h,
+                        // child: Row(
+                        // mainAxisAlignment:
+                        // MainAxisAlignment.center,
+                        // children: List.generate(
+                        // widget.banner.length, (number) {
+                        // return Container(
+                        // width: (number == val)
+                        // ? 13.w
+                        //     : 8.w,
+                        // height: (number == val)
+                        // ? 13.h
+                        //     : 8.w,
+                        // margin: EdgeInsets.symmetric(
+                        // horizontal: 3.w),
+                        // decoration: BoxDecoration(
+                        // shape: BoxShape.circle,
+                        // color: (number == val)
+                        // ? Theme.of(context)
+                        //     .primaryColor
+                        //     : const Color(0xff6C3B3E),
+                        // ),
+                        // );
+                        // }),
+                        // ),
+                        // );
+                        // },
+                        // ),
+                        // ],
+                        // ),
                         const CreateTempleWidget(),
                         const SpinnerWidget(),
                         HomeCategoryWidgets(),

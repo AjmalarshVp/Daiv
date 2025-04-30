@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:touch_ripple_effect/touch_ripple_effect.dart';
 
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -94,8 +95,10 @@ class CommonElevatedButton extends StatelessWidget {
                 : isBorderEnable
                     ? const LinearGradient(
                         // colors: [Color(0xff141317), Color(0xff141317)])
-                        colors: [Color(0xffee953b), Color(0xffee953b),])
-
+                        colors: [
+                            Color(0xffee953b),
+                            Color(0xffee953b),
+                          ])
                     : isDisable
                         ? null
                         : gradient ??
@@ -135,7 +138,6 @@ class CommonElevatedButton extends StatelessWidget {
     );
   }
 }
-
 
 // import 'package:daiv/common_import.dart';
 // import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
