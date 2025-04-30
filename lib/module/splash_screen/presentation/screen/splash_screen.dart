@@ -9,6 +9,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -19,6 +20,26 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
+  late VideoPlayerController controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = VideoPlayerController.asset("")..initialize();
+
+    controller.play();
+    controller.addListener(() {});
+  }
+
+  @override
+  void dispose() {
+    controller.pause();
+    controller.dispose();
+
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
@@ -28,13 +49,22 @@ class _SplashScreenState extends State<SplashScreen>
         child: BlocListener<SplashBloc, SplashState>(
           listener: (BuildContext context, SplashState state) {
             if (state is NoActiveSession) {
+              Future.delayed(const Duration(seconds: 3));
               context.go(Routes.walkThroughScreen);
             }
             if (state is SessionActive) {
+              Future.delayed(const Duration(seconds: 3));
               context.go(Routes.mainTab);
             }
           },
-          child: Stack(
+          child:
+              // Center(
+              //   child: AspectRatio(
+              //       aspectRatio: controller.value.aspectRatio,
+              //       child: VideoPlayer(controller)),
+              // ),
+
+              Stack(
             children: [
               SizedBox(
                 height: MediaQuery.of(context).size.height,
@@ -73,7 +103,8 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                         6.wGap,
                         Transform.translate(
-                          offset: const Offset(0, 10),  // Move the star image down by 5 units
+                          offset: const Offset(0, 10),
+                          // Move the star image down by 5 units
                           child: Image.asset(
                             AssetsPath.star,
                             width: 30,
