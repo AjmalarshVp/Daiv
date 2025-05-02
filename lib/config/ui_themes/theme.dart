@@ -6,7 +6,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 ThemeData themeData = ThemeData(
-  disabledColor: const Color(0xffACAEC3),
+  disabledColor: const Color(0xffAD8E8E),
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Colors.transparent,
   ),

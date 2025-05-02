@@ -1,11 +1,12 @@
 class AssetsPath {
   static const archivetick = "assets/png/archive-tick.png";
-  static const onBoardingImage = "assets/png/splash_1.png";
-  static const onBoardingImage2 = "assets/png/splash_2.png";
-  static const onBoardingImage3 = "assets/png/splash_3.png";
-  static const onBoardingImage4 = "assets/png/splash_4.png";
+  static const onBoardingImage = "assets/images/onboarding_1.png";
+  static const onBoardingImage2 = "assets/images/Continue_reading-2.png";
+  static const onBoardingImage3 = "assets/images/onboarding_3.png";
+  static const onBoardingImage4 = "assets/images/onboarding_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+
   // static const bg = "assets/png/home_bg.png";
   static const homeBg = "assets/png/home_bg.png";
   static const spiritualImage = "assets/png/spritual_service.png";
@@ -20,8 +21,11 @@ class AssetsPath {
   static const selectedDate = "assets/svg/selected_date.svg";
 
   static const signUpCover = "assets/png/signup_cover.png";
+
   // static const signUpCover = "assets/png/home_bg.png";
   static const daivLogo = "assets/png/daiv_logo.png";
+
+  // static const daivLogo = "assets/png/daiv_2_logo.png";
   static const signupSuccessBg = "assets/png/signup_success_bg.png";
   static const signupSuccessBg2 = "assets/png/signup_success_bg2.png";
   static const domeImg = "assets/png/vishnuji_img.png";
@@ -207,6 +211,10 @@ class AssetsPath {
   static const male_icon = "assets/png/male_icon.png";
   static const other_icon = "assets/png/other_icon.png";
   static const templeFrame = "assets/png/temple_frame.png";
+  static const splashVideo = "assets/video/daiv_splash.mp4";
+  static const loginBg = "assets/images/login_bg.png";
+  static const commonBg = "assets/images/common_bg.png";
+  static const commonButtonBg = "assets/images/button_bg.png";
 }
 
 class GifPath {
