@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    controller = VideoPlayerController.asset("assets/video/daiv_splash.mp4")
+    controller = VideoPlayerController.asset(AssetsPath.splashVideo)
       ..initialize();
 
     controller.play();
@@ -49,18 +49,6 @@ class _SplashScreenState extends State<SplashScreen>
       if (controller.value.isInitialized) {
         isInitialised.value = true;
       }
-      // Check if video has ended
-      // if ( controller.value.duration ==0.0) {
-
-      if (controller.value.isCompleted) {
-        if (hasNavigated) {
-          context.go(Routes.walkThroughScreen);
-        } else {}
-      }
-      //
-      // // Navigate after video ends
-      // context.go(Routes.walkThroughScreen); // or Routes.mainTab
-      // }
     });
   }
 
@@ -87,29 +75,29 @@ class _SplashScreenState extends State<SplashScreen>
             }
 
             if (state is SessionActive) {
-              hasNavigated = true;
               await Future.delayed(const Duration(milliseconds: 1300), () {
                 context.go(Routes.mainTab);
               });
             }
           },
           child: Scaffold(
-            backgroundColor: Colors.black,
+            backgroundColor: Colors.red,
             body: ValueListenableBuilder<bool>(
                 valueListenable: isInitialised,
                 builder: (context, value, _) {
                   if (value) {
-                    return Center(
-                      child: AspectRatio(
-                          aspectRatio: controller.value.aspectRatio,
-                          child: VideoPlayer(controller)),
-                    );
+                    return
+                        //   Center(
+                        //   child: AspectRatio(
+                        //       aspectRatio: controller.value.aspectRatio,
+                        //       child: VideoPlayer(controller)),
+                        // );
 
-                    // SizedBox(
-                    // height: MediaQuery.of(context).size.height,
-                    // width: MediaQuery.of(context).size.width,
-                    // child: Center(child: VideoPlayer(controller)),
-                    // );
+                        SizedBox(
+                      height: MediaQuery.of(context).size.height,
+                      width: MediaQuery.of(context).size.width,
+                      child: Center(child: VideoPlayer(controller)),
+                    );
                   } else {
                     return const SizedBox();
                   }

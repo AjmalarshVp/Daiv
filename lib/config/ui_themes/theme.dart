@@ -131,9 +131,9 @@ ThemeData themeData = ThemeData(
           end: Alignment.bottomRight,
           colors: [
             // const Color(0xffF3F1EB).withOpacity(0),
-            const Color(0xffCD9738).withOpacity(0.21),
-            const Color(0xffAE6F29).withOpacity(0.53),
-            const Color(0xff5E3516).withOpacity(0.82),
+            const Color(0xFFFA6D00).withOpacity(0.21),
+            const Color(0xFFFA6D00).withOpacity(0.53),
+            const Color(0xff7F0000).withOpacity(0.32),
           ],
         ),
       ),

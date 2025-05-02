@@ -207,6 +207,7 @@ class AssetsPath {
   static const male_icon = "assets/png/male_icon.png";
   static const other_icon = "assets/png/other_icon.png";
   static const templeFrame = "assets/png/temple_frame.png";
+  static const splashVideo = "assets/video/daiv_splash.mp4";
 }
 
 class GifPath {
@@ -222,5 +223,6 @@ class GifPath {
   static const moneyIcon = "assets/png/money_icon.png";
   static const careerIcon = "assets/png/career_icon.png";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
+
 // static const meditationGif = "assets/gif/meditation.gif";
 }

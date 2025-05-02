@@ -135,164 +135,167 @@ class OnboardingScreenState extends State<OnboardingScreen> {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: ClipRRect(
-                child: BackdropFilter(
-              filter: ImageFilter.blur(
-                  sigmaX: 10.0, sigmaY: 10.0, tileMode: TileMode.mirror),
-              child: Container(
-                height: 275.h,
-                decoration: BoxDecoration(
-                    color: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.only(
-                        topRight: Radius.circular(20),
-                        topLeft: Radius.circular(20)),
-                    border: const Border(
-                      top: BorderSide(color: Colors.white, width: 1.5),
-                      bottom: BorderSide.none, // No border on bottom
-                    ) // Rounded corners
-                    ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                // Inner padding
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      onboardingData[_currentIndex]["headtext"]!,
-                      style: style.bold18?.copyWith(
-                        color: Color(0xFFF2CF66),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: ClipRRect(
+                  child: BackdropFilter(
+                filter: ImageFilter.blur(
+                    sigmaX: 10.0, sigmaY: 10.0, tileMode: TileMode.mirror),
+                child: Container(
+                  height: 275.h,
+                  decoration: BoxDecoration(
+                      color: Colors.grey.withOpacity(0.2),
+                      borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(20),
+                          topLeft: Radius.circular(20)),
+                      border: const Border(
+                        top: BorderSide(color: Colors.white, width: 1.5),
+                        bottom: BorderSide.none, // No border on bottom
+                      ) // Rounded corners
                       ),
-                    ),
-                    10.hGap,
-                    SizedBox(
-                      width: 343.w,
-                      height: 100.h,
-                      child: Text(
-                        onboardingData[_currentIndex]["title"]!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          shadows: [
-                            Shadow(
-                              offset: Offset(0, 1),
-                              blurRadius: 6.0,
-                              color: Colors.black45,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  // Inner padding
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        onboardingData[_currentIndex]["headtext"]!,
+                        style: style.bold18?.copyWith(
+                          color: Color(0xFFF2CF66),
+                        ),
+                      ),
+                      10.hGap,
+                      SizedBox(
+                        width: 343.w,
+                        height: 100.h,
+                        child: Text(
+                          onboardingData[_currentIndex]["title"]!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            shadows: [
+                              Shadow(
+                                offset: Offset(0, 1),
+                                blurRadius: 6.0,
+                                color: Colors.black45,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      10.hGap,
+                      if (_currentIndex != onboardingData.length - 1)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            // Left Arrow Button
+                            GestureDetector(
+                              onTap: _navigateToPreviousPage,
+                              child: Container(
+                                width: 60.w,
+                                height: 60.h,
+                                decoration: const BoxDecoration(
+                                    color: Colors.black12,
+                                    border: Border(
+                                      top: BorderSide(
+                                          color: Colors.white, width: 0.5),
+                                      // White border on top
+                                      left: BorderSide(
+                                          color: Colors.white, width: 0.5),
+                                      // White border on left
+                                      bottom: BorderSide.none,
+                                    ),
+                                    shape: BoxShape.circle // Rounded corners
+                                    ),
+                                child: const Icon(
+                                  Icons.arrow_back_ios,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                            // Page Indicator Dots
+                            Row(
+                              children:
+                                  List.generate(onboardingData.length, (index) {
+                                return Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  width: 8.w,
+                                  height: 8.h,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: _currentIndex == index
+                                        ? Colors.white
+                                        : Colors.grey.withOpacity(0.6),
+                                  ),
+                                );
+                              }),
+                            ),
+                            // Right Arrow Button
+                            GestureDetector(
+                              onTap: _navigateToNextPage,
+                              child: Container(
+                                width: 60.w,
+                                height: 60.h,
+                                decoration: const BoxDecoration(
+                                    color: Colors.black12,
+                                    border: Border(
+                                      top: BorderSide(
+                                          color: Colors.white, width: 0.5),
+                                      // White border on top
+                                      left: BorderSide(
+                                          color: Colors.white, width: 0.5),
+                                      // White border on left
+                                      bottom:
+                                          BorderSide.none, // No border on bottom
+                                    ),
+                                    shape: BoxShape.circle // Rounded corners
+                                    ),
+                                child: const Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ),
-                    10.hGap,
-                    if (_currentIndex != onboardingData.length - 1)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // Left Arrow Button
-                          GestureDetector(
-                            onTap: _navigateToPreviousPage,
-                            child: Container(
-                              width: 60.w,
-                              height: 60.h,
-                              decoration: const BoxDecoration(
-                                  color: Colors.black12,
-                                  border: Border(
-                                    top: BorderSide(
-                                        color: Colors.white, width: 0.5),
-                                    // White border on top
-                                    left: BorderSide(
-                                        color: Colors.white, width: 0.5),
-                                    // White border on left
-                                    bottom: BorderSide.none,
-                                  ),
-                                  shape: BoxShape.circle // Rounded corners
-                                  ),
-                              child: const Icon(
-                                Icons.arrow_back_ios,
-                                color: Colors.white,
-                                size: 20,
-                              ),
+                      if (_currentIndex == onboardingData.length - 1)
+                        Container(
+                          height: 54.0,
+                          width: MediaQuery.of(context).size.width - 50,
+                          decoration: const BoxDecoration(
+                              borderRadius: BorderRadius.all(Radius.circular(6)),
+                              gradient: LinearGradient(colors: [
+                                Color(0xffCCCCCC),
+                                Color(0xff1E1E1E)
+                              ])),
+                          child: ElevatedButton(
+                            onPressed: () {
+                              context.go(Routes.splashLanguageScreen);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.transparent,
+                              shadowColor: Colors.transparent,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 70, vertical: 17),
+                            ),
+                            child: Text(
+                              localization.getStarted,
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16),
                             ),
                           ),
-                          // Page Indicator Dots
-                          Row(
-                            children:
-                                List.generate(onboardingData.length, (index) {
-                              return Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 4),
-                                width: 8.w,
-                                height: 8.h,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: _currentIndex == index
-                                      ? Colors.white
-                                      : Colors.grey.withOpacity(0.6),
-                                ),
-                              );
-                            }),
-                          ),
-                          // Right Arrow Button
-                          GestureDetector(
-                            onTap: _navigateToNextPage,
-                            child: Container(
-                              width: 60.w,
-                              height: 60.h,
-                              decoration: const BoxDecoration(
-                                  color: Colors.black12,
-                                  border: Border(
-                                    top: BorderSide(
-                                        color: Colors.white, width: 0.5),
-                                    // White border on top
-                                    left: BorderSide(
-                                        color: Colors.white, width: 0.5),
-                                    // White border on left
-                                    bottom:
-                                        BorderSide.none, // No border on bottom
-                                  ),
-                                  shape: BoxShape.circle // Rounded corners
-                                  ),
-                              child: const Icon(
-                                Icons.arrow_forward_ios,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    if (_currentIndex == onboardingData.length - 1)
-                      Container(
-                        height: 54.0,
-                        width: MediaQuery.of(context).size.width - 50,
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(6)),
-                            gradient: LinearGradient(colors: [
-                              Color(0xffCCCCCC),
-                              Color(0xff1E1E1E)
-                            ])),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.go(Routes.splashLanguageScreen);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 70, vertical: 17),
-                          ),
-                          child: Text(
-                            localization.getStarted,
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 16),
-                          ),
-                        ),
-                      )
-                  ],
+                        )
+                    ],
+                  ),
                 ),
-              ),
-            )),
+              )),
+            ),
           ),
         ],
       ),
