@@ -73,14 +73,14 @@ class _SplashScreenState extends State<SplashScreen>
         child: BlocListener<SplashBloc, SplashState>(
           listener: (BuildContext context, SplashState state) async {
             if (state is NoActiveSession) {
-              await Future.delayed(const Duration(milliseconds: 1300), () {
-                // context.go(Routes.walkThroughScreen);
+              await Future.delayed(const Duration(milliseconds: 1100), () {
+                context.go(Routes.walkThroughScreen);
               });
             }
 
             if (state is SessionActive) {
-              await Future.delayed(const Duration(milliseconds: 1300), () {
-                // context.go(Routes.mainTab);
+              await Future.delayed(const Duration(milliseconds: 1100), () {
+                context.go(Routes.mainTab);
               });
             }
           },
@@ -96,13 +96,13 @@ class _SplashScreenState extends State<SplashScreen>
                         SizedBox(
                           height: MediaQuery.of(context).size.height,
                           width: MediaQuery.of(context).size.width,
-                          child: Center(child: VideoPlayer(controller)),
+                          child: Center(child: VideoPlayer(controller2)),
                         ),
-                        Align(
-                          child: AspectRatio(
-                              aspectRatio: controller.value.aspectRatio,
-                              child: VideoPlayer(controller2)),
-                        ),
+                        // Align(
+                        //   child: AspectRatio(
+                        //       aspectRatio: controller.value.aspectRatio,
+                        //       child: VideoPlayer(controller2)),
+                        // ),
                       ],
                     );
                     //
