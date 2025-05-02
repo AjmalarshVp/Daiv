@@ -3,8 +3,6 @@ import 'package:daiv/config/ui_themes/style/custom_button_theme.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:touch_ripple_effect/touch_ripple_effect.dart';
-
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
