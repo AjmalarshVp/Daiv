@@ -15,12 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-
-
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-
 
 class SplashLanguageScreen extends StatefulWidget {
   const SplashLanguageScreen({super.key});
@@ -55,7 +50,9 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
       context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        CustomSnackBar(context: context, message:  appLocalization.thelanguagenotavailable )
+        CustomSnackBar(
+                context: context,
+                message: appLocalization.thelanguagenotavailable)
             .showError();
       }
     }
@@ -82,7 +79,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
     return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
       builder: (context, state) {
         return CustomScaffold(
-          backgroundColor: Colors.white,
+          isLoginBg: true,
           body: SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),

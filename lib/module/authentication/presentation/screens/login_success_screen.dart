@@ -15,6 +15,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginSuccessScreen extends StatelessWidget {
   const LoginSuccessScreen({super.key, required this.args});
+
   final RegistrationScreenArgs args;
 
   @override
@@ -26,50 +27,48 @@ class LoginSuccessScreen extends StatelessWidget {
       body: BlocProvider(
         create: (_) => AuthBloc(signInApi: AuthApiImpl())..add(GoToEvent()),
         child: BlocListener<AuthBloc, AuthState>(
-          listener: (BuildContext context, AuthState state) {
-            if (state is GoToState) {
-              if (args.needRegister) {
-                context.push(Routes.registrationScreen,
-                    extra: RegistrationScreenArgs(
-                      phoneNumber: args.phoneNumber,
-                      needRegister: args.needRegister,
-                    ));
-              } else {
-                context.go(
-                  Routes.mainTab,
-                );
+            listener: (BuildContext context, AuthState state) {
+              if (state is GoToState) {
+                if (args.needRegister) {
+                  context.push(Routes.registrationScreen,
+                      extra: RegistrationScreenArgs(
+                        phoneNumber: args.phoneNumber,
+                        needRegister: args.needRegister,
+                      ));
+                } else {
+                  context.go(
+                    Routes.mainTab,
+                  );
+                }
               }
-            }
-          },
-          child:Center(
-            child: Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                // Background Image
-                Container(
-                  width: 300,
-                  height: 300,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(AssetsPath.signupSuccessBg2),
-                      fit: BoxFit.contain,
+            },
+            child: Center(
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  // Background Image
+                  Container(
+                    width: 300,
+                    height: 300,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(AssetsPath.signupSuccessBg2),
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
-                ),
-                20.hGap,
-                // Text on top
-                TextWidget(
-                  textContent: appLocalizations.congratulationsVerifiySucces,
-                  tStyle: theme
-                      .extension<TextStyleThemeExtension>()!
-                      .bold28PrimaryColor!
-                      .copyWith(color: Colors.black),
-                ),
-              ],
-            ),
-          )
-
-        ),
+                  20.hGap,
+                  // Text on top
+                  TextWidget(
+                    textContent: appLocalizations.congratulationsVerifiySucces,
+                    tStyle: theme
+                        .extension<TextStyleThemeExtension>()!
+                        .bold28PrimaryColor!
+                        .copyWith(color: Colors.black),
+                  ),
+                ],
+              ),
+            )),
       ),
     );
   }

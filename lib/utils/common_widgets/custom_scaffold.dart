@@ -1,3 +1,4 @@
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -28,7 +29,10 @@ class CustomScaffold extends StatefulWidget {
     this.drawerEnableOpenDragGesture = true,
     this.endDrawerEnableOpenDragGesture = true,
     this.restorationId,
+    this.isLoginBg = false,
   });
+
+  final bool isLoginBg;
 
   /// If true, and [bottomNavigationBar] or [persistentFooterButtons]
   /// is specified, then the [body] extends to the bottom of the Scaffold,
@@ -291,13 +295,27 @@ class CustomScaffold extends StatefulWidget {
 class _CustomScaffoldState extends State<CustomScaffold> {
   @override
   Widget build(BuildContext context) {
+
+    print("....bg......${ widget.isLoginBg}");
     return Scaffold(
       key: widget.key,
       appBar: widget.appBar,
-      body: SizedBox(
-        width: double.infinity,
-        height: double.infinity,
-        child: widget.body ?? const SizedBox(),
+      body: Stack(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: Image.asset(
+              widget.isLoginBg ? AssetsPath.loginBg : AssetsPath.commonBg,
+              fit: BoxFit.fill,
+            ),
+          ),
+          SizedBox(
+            width: double.infinity,
+            height: double.infinity,
+            child: widget.body ?? const SizedBox(),
+          ),
+        ],
       ),
       floatingActionButton: widget.floatingActionButton,
       floatingActionButtonLocation: widget.floatingActionButtonLocation,

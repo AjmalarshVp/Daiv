@@ -21,15 +21,39 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController controller;
+  late VideoPlayerController controller2;
+  bool isInitialized = false;
+  bool hasNavigated = false;
+  final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
 
   @override
   void initState() {
     super.initState();
 
-    controller = VideoPlayerController.asset("")..initialize();
+    controller = VideoPlayerController.asset("assets/video/Splash_BG.mp4")
+      ..initialize();
+    controller2 = VideoPlayerController.asset(AssetsPath.splashVideo)
+      ..initialize();
 
     controller.play();
-    controller.addListener(() {});
+    controller2.play();
+
+    // controller.addListener(() {
+    //   if (controller.value.isInitialized) {
+    //     isInitialised.value = true;
+    //
+    //     // if (controller.value.position.inSeconds > 0) {
+    //     //   updateDateDuration.value = controller.value.position.inSeconds /
+    //     //       controller.value.duration.inSeconds;
+    //     // }
+    //   }
+    // });
+
+    controller.addListener(() {
+      if (controller.value.isInitialized) {
+        isInitialised.value = true;
+      }
+    });
   }
 
   @override
@@ -47,91 +71,45 @@ class _SplashScreenState extends State<SplashScreen>
         create: (BuildContext context) =>
             SplashBloc(RefreshTokenRepositoryImpl())..add(CheckActiveSession()),
         child: BlocListener<SplashBloc, SplashState>(
-          listener: (BuildContext context, SplashState state) {
+          listener: (BuildContext context, SplashState state) async {
             if (state is NoActiveSession) {
-              Future.delayed(const Duration(seconds: 3));
-              context.go(Routes.walkThroughScreen);
+              await Future.delayed(const Duration(milliseconds: 1100), () {
+                context.go(Routes.walkThroughScreen);
+              });
             }
+
             if (state is SessionActive) {
-              Future.delayed(const Duration(seconds: 3));
-              context.go(Routes.mainTab);
+              await Future.delayed(const Duration(milliseconds: 1100), () {
+                context.go(Routes.mainTab);
+              });
             }
           },
-          child:
-              // Center(
-              //   child: AspectRatio(
-              //       aspectRatio: controller.value.aspectRatio,
-              //       child: VideoPlayer(controller)),
-              // ),
-
-              Stack(
-            children: [
-              SizedBox(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-                child: Image.asset(
-                  AssetsPath.mvpbg,
-                  // AssetsPath.bg,
-                  fit: BoxFit.fill,
-                ),
-              ),
-              Align(
-                alignment: Alignment.center,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: MediaQuery.of(context).size.height * 0.25,
-                      height: MediaQuery.of(context).size.height * 0.25,
-                      child: CustomLottieAnimation(
-                        assets: LottieAnimation.splashLogo,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+          child: Scaffold(
+            backgroundColor: Colors.red,
+            body: ValueListenableBuilder<bool>(
+                valueListenable: isInitialised,
+                builder: (context, value, _) {
+                  if (value) {
+                    return Stack(
+                      fit: StackFit.loose,
                       children: [
-                        Transform.rotate(
-                          angle: 26.5 * 3.14159 / 180,
-                          child: const Text(
-                            'दैव',
-                            style: TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF5E3516),
-                            ),
-                          ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height,
+                          width: MediaQuery.of(context).size.width,
+                          child: Center(child: VideoPlayer(controller2)),
                         ),
-                        6.wGap,
-                        Transform.translate(
-                          offset: const Offset(0, 10),
-                          // Move the star image down by 5 units
-                          child: Image.asset(
-                            AssetsPath.star,
-                            width: 30,
-                            height: 30,
-                          ),
-                        ),
-                        6.wGap,
-                        Transform.translate(
-                          offset: const Offset(0, -5),
-                          child: Transform.rotate(
-                            angle: -26.5 * 3.14159 / 180,
-                            child: const Text(
-                              'Daiv',
-                              style: TextStyle(
-                                fontSize: 25,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF5E3516),
-                              ),
-                            ),
-                          ),
-                        ),
+                        // Align(
+                        //   child: AspectRatio(
+                        //       aspectRatio: controller.value.aspectRatio,
+                        //       child: VideoPlayer(controller2)),
+                        // ),
                       ],
-                    ),
-                  ],
-                ),
-              )
-            ],
+                    );
+                    //
+                  } else {
+                    return const SizedBox();
+                  }
+                }),
           ),
         ),
       ),

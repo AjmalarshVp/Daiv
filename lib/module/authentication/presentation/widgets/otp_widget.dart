@@ -25,6 +25,7 @@ class OtpWidget extends StatefulWidget {
     this.isInvalid = '',
     required this.remainingTime,
   });
+
   final Function(AuthEvent event, {bool isReverse}) triggerEvent;
   final SignInResModel model;
   final int phoneNumber;
@@ -46,9 +47,12 @@ class _OtpWidgetState extends State<OtpWidget> {
   bool _isAutoFilled = false;
 
   OtpFieldStyle normalStyle = OtpFieldStyle(
+    defaultFieldBackgroundColor: Colors.white,
+    activeFieldBackgroundColor: Colors.white,
     activeFieldBorderColor: const Color(0xffCD9738),
-    filledFieldBorderColor: const Color(0xffCD9738),
-    defaultFieldBorderColor: const Color(0xffCD9738),
+    filledFieldBorderColor: Colors.white,
+    defaultFieldBorderColor: const Color(0xffACAEC3).withOpacity(0.3),
+    filledFieldBackgroundColor: Colors.white,
     filledFieldBorderGradient: LinearGradient(
       colors: [
         const Color(0xffAE6F29).withOpacity(0.10),
@@ -164,42 +168,52 @@ class _OtpWidgetState extends State<OtpWidget> {
     final ThemeData themeData = Theme.of(context);
     final appLocalizations = AppLocalizations.of(context)!;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        10.hGap,
         TextWidget(
           textContent: appLocalizations.otpVerification,
           tStyle:
-              themeData.extension<TextStyleThemeExtension>()!.bold22!.copyWith(
+              themeData.extension<TextStyleThemeExtension>()!.bold16!.copyWith(
                     color: Colors.black,
                   ),
         ),
-        (MediaQuery.of(context).size.height * 0.02).hGap,
-        TextWidget(
-          textContent: appLocalizations.enterOtpReceived(
-            widget.countryCode,
-            widget.phoneNumber,
-          ),
-          tStyle: themeData
-              .extension<TextStyleThemeExtension>()!
-              .regular16Gray!
-              .copyWith(
-                color: const Color(0xff2C2C39),
-                fontWeight: FontWeight.w700,
-              ),
-        ),
+        (MediaQuery.of(context).size.height * 0.01).hGap,
         10.hGap,
+        Padding(
+          padding: const EdgeInsets.only(left: 10),
+          child: Row(
+            children: [
+              TextWidget(
+                textContent: appLocalizations.enterOtpReceived(
+                  widget.countryCode,
+                  widget.phoneNumber,
+                ),
+                tStyle: themeData
+                    .extension<TextStyleThemeExtension>()!
+                    .regular13!
+                    .copyWith(
+                      color: const Color(0xff2C2C39),
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+            ],
+          ),
+        ),
+        1.hGap,
         SizedBox(
           height: (widget.isInvalid != '' && !_isVerified) ? 90.h : 75.h,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              10.hGap,
               OtpField(
                 key: _isAutoFilled
                     ? ValueKey(_otp)
                     : const ValueKey('otp_field'),
                 preFilledValue: _otp,
                 fieldWidth: 73.w,
-                fieldHeight: 56.h,
+                fieldHeight: 58.h,
                 onSubmit: (text) async {
                   if (text.length == 4 && !_isDisposed) {
                     _isVerified = true;
@@ -297,7 +311,3 @@ class _OtpWidgetState extends State<OtpWidget> {
     );
   }
 }
-
-
-
-

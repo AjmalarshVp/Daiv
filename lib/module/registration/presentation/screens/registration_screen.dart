@@ -67,9 +67,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
     final appLocalization = AppLocalizations.of(context)!;
 
-
-
-
     final themeData = Theme.of(context);
 
     return BlocProvider(
@@ -93,13 +90,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ),
           body: Container(
             decoration: const BoxDecoration(
-              // image: DecorationImage(
-              //   image: AssetImage(
-              //     AssetsPath.signUpCover,
-              //   ),
-              //   fit: BoxFit.fill,
-              // ),
-            ),
+                // image: DecorationImage(
+                //   image: AssetImage(
+                //     AssetsPath.signUpCover,
+                //   ),
+                //   fit: BoxFit.fill,
+                // ),
+                ),
             child: Scaffold(
               backgroundColor: Colors.transparent,
               body: SafeArea(
@@ -112,7 +109,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         listener:
                             (BuildContext context, RegistrationState state) {
                           if (state is AccountCreated) {
-                            context.push(Routes.mainTab);
+                            context.go(Routes.mainTab);
                           } else if (state is Error) {
                             CustomSnackBar(
                                     context: context,
@@ -142,7 +139,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   textContent: 'Please enter your information',
                                   tStyle: themeData
                                       .extension<TextStyleThemeExtension>()!
-                                      .bold22!,
+                                      .bold18!,
                                 ),
                               ),
 
@@ -338,20 +335,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   onPressed: () {
                     bool isValid = _formKey.currentState!.validate();
 
-
-
                     final appLocalization = AppLocalizations.of(context)!;
 
-
-
-
-
-
-
-
-
                     if (selectedGender.value.isEmpty) {
-                      CustomSnackBar(context: context, message:  appLocalization.selectGender   )
+                      CustomSnackBar(
+                              context: context,
+                              message: appLocalization.selectGender)
                           .showError();
                     } else {
                       if (isValid) {
