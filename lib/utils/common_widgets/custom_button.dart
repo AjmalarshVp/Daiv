@@ -61,7 +61,7 @@ class CommonElevatedButton extends StatelessWidget {
         width: width,
         // padding: EdgeInsets.symmetric(horizontal: 10.w),
         decoration: BoxDecoration(
-          image: isDisable
+          image: isDisable || gradient != null || bgColor != null
               ? null
               : const DecorationImage(
                   image: AssetImage(

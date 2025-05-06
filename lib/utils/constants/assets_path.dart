@@ -215,6 +215,15 @@ class AssetsPath {
   static const loginBg = "assets/images/login_bg.png";
   static const commonBg = "assets/images/common_bg.png";
   static const commonButtonBg = "assets/images/button_bg.png";
+  static const daily_right_top = "assets/images/right_top.png";
+  static const daily_right_bottom = "assets/images/right_bottom.png";
+  static const daily_left_top = "assets/images/left_top.png";
+  static const daily_left_bottom = "assets/images/left_bottom.png";
+  static const ohm_bg = "assets/images/ohm.png";
+  static const bhagya_Chakra_Icon = "assets/icon/bhagya_chakra_icon.png";
+  static const calender_icon = "assets/icon/calender_icon.png";
+  static const pathra_icon = "assets/icon/pathra_icon.png";
+  static const qustion_icon = "assets/icon/qustion_icon.png";
 }
 
 class GifPath {
