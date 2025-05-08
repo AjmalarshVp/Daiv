@@ -1,0 +1,243 @@
+import 'dart:async';
+
+import 'package:daiv/common_import.dart';
+import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
+import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
+import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
+import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+
+class GreetingHeader extends StatefulWidget {
+  final String? userName;
+
+  const GreetingHeader({super.key, this.userName});
+
+  @override
+  State<GreetingHeader> createState() => _GreetingHeaderState();
+}
+
+class _GreetingHeaderState extends State<GreetingHeader> {
+  final List<String> messages = [
+    "Good Morning!",
+    "Hope you have a great day!",
+    "Stay positive and productive!",
+    "Today’s news: Stay informed 📰"
+  ];
+
+  int _messageIndex = 0;
+  late Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+      setState(() {
+        _messageIndex = (_messageIndex + 1) % messages.length;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+
+    final appLocalization = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                context.push(Routes.profileLandingPage).then((v) {
+                  if (context.mounted) {
+                    context.read<ProfileBloc>().add(FetchUserProfileEvent());
+                  }
+                });
+              },
+              child: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is UserProfileLoadedState) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        10.wGap,
+                        if (state.userProfile.profilePicturePath != null)
+                          CircleAvatar(
+                            radius: size.width * 0.07,
+                            backgroundImage: NetworkImage(
+                                state.userProfile.profilePicturePath),
+                          )
+                        else
+                          const CircleAvatar(
+                            radius: 26,
+                            backgroundImage: AssetImage(AssetsPath.daivLogo),
+                          ),
+                        10.wGap,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${appLocalization.hi}, ${widget.userName ?? 'User'}",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 4),
+                              AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 500),
+                                child: Text(
+                                  messages[_messageIndex],
+                                  key: ValueKey(_messageIndex),
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // SizedBox(
+                        //   width: 125,
+                        //   child: Text(
+                        //     "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
+                        //     overflow: TextOverflow.ellipsis,
+                        //     style: Theme.of(context)
+                        //         .extension<TextStyleThemeExtension>()
+                        //         ?.medium16!
+                        //         .copyWith(
+                        //           color: Colors.black,
+                        //         ),
+                        //   ),
+                        // )
+                      ],
+                    );
+                  }
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      10.wGap,
+                      const CircleAvatar(
+                        radius: 23,
+                        backgroundImage: AssetImage(AssetsPath.daivLogo),
+                      ),
+                      10.wGap,
+                      Text(
+                        "${appLocalization.hi}, ",
+                        style: Theme.of(context)
+                            .extension<TextStyleThemeExtension>()
+                            ?.medium16!
+                            .copyWith(
+                              color: Colors.black,
+                            ),
+                      )
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+          Row(
+            children: [
+              15.wGap,
+              BlocProvider(
+                create: (context) => NotificationBloc(NotificationRepoImpl())
+                  ..add(GetNotification(type: '')),
+                child: BlocBuilder<NotificationBloc, NotificationState>(
+                  builder: (context, state) {
+                    if (state is AllNotificationState) {
+                      return CustomSvgIcons(
+                        icon: (state.data.today.isEmpty)
+                            ? SvgIcons.notificationIcon
+                            : SvgIcons.notificationdot,
+                        onTap: () => context.push(Routes.notificationAllPage),
+                      );
+                    } else {
+                      return CustomSvgIcons(
+                        icon: SvgIcons.notificationIcon,
+                        onTap: () => context.push(Routes.notificationAllPage),
+                      );
+                    }
+                  },
+                ),
+              ),
+              Row(
+                children: [
+                  15.wGap,
+                  BlocProvider(
+                    create: (BuildContext context) =>
+                        CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                    child: const CartIcon(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+
+      //     Row(
+      //   children: [
+      //     GestureDetector(
+      //       onTap: () {
+      //         context.push(Routes.profileLandingPage).then((v) {
+      //           if (context.mounted) {
+      //             context.read<ProfileBloc>().add(FetchUserProfileEvent());
+      //           }
+      //         });
+      //       },
+      //       child: const CircleAvatar(
+      //         radius: 25,
+      //         backgroundColor: Colors.grey,
+      //         child: Icon(Icons.person, size: 35),
+      //       ),
+      //     ),
+      //     const SizedBox(width: 12),
+      //     Expanded(
+      //       child: Column(
+      //         crossAxisAlignment: CrossAxisAlignment.start,
+      //         children: [
+      //           Text(
+      //             "${appLocalization.hi}, ${widget.userName ?? 'User'}",
+      //             style: Theme.of(context)
+      //                 .textTheme
+      //                 .titleMedium
+      //                 ?.copyWith(fontWeight: FontWeight.bold),
+      //           ),
+      //           const SizedBox(height: 4),
+      //           AnimatedSwitcher(
+      //             duration: const Duration(milliseconds: 500),
+      //             child: Text(
+      //               messages[_messageIndex],
+      //               key: ValueKey(_messageIndex),
+      //               style: Theme.of(context).textTheme.bodyMedium,
+      //             ),
+      //           ),
+      //         ],
+      //       ),
+      //     ),
+      //   ],
+      // ),
+    );
+  }
+}
