@@ -26,6 +26,7 @@ class GradientBorderContainer extends StatelessWidget {
         borderRadius: borderRadius,
       ),
       child: Container(
+        color: Colors.white,
         alignment: Alignment.center,
         height: height,
         width: width,

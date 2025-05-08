@@ -360,6 +360,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   value: _sevaBloc,
                                   child: TempleExploreWidget(
                                     temples: exploreTemples!.content,
+                                    exploreTemples: exploreTemples,
                                   ),
                                 ),
                               )

@@ -7,6 +7,10 @@ import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -14,7 +18,10 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../utils/constants/routes_name.dart';
+import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../widgets/daily_dive.dart';
 import '../widgets/greeting_header.dart';
 import '../widgets/home_category_widgets.dart';
@@ -37,6 +44,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
+  late final SevaBloc _sevaBloc;
+  TempleExploreModel? exploreTemples;
 
   @override
   void initState() {
@@ -47,6 +56,9 @@ class _HomeScreenState extends State<HomeScreen> {
         setState(() => isSearchBarPinned = false);
       }
     });
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())
+      ..add(GetAllExploreTempleEvent())
+      ..add(GetAllDeitiesEvent());
     super.initState();
   }
 
@@ -60,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String profileImage = '';
   bool _isBannerLoaded = false;
   int _currentBannerIndex = 0;
+  bool isSevaLoading = true;
 
   Future<void> _launchUrl(Uri url) async {
     if (!await launchUrl(url)) {
@@ -71,177 +84,239 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
-    return CustomScaffold(
-      body: Padding(
-        padding:
-            EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.07),
-        child: CustomScrollView(
-          controller: _scrollController,
-          slivers: [
-            SliverToBoxAdapter(
-              child: BlocBuilder<ProfileBloc, ProfileState>(
-                builder: (context, state) {
-                  final name = state is UserProfileLoadedState
-                      ? state.userProfile.fullName
-                      : null;
-                  return GreetingHeader(userName: name);
-                },
-              ),
-            ),
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: _SearchBarDelegate(isPinned: isSearchBarPinned),
-            ),
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  10.hGap,
-                  widget.isLoadingBanner
-                      ? SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.2,
-                          child: Center(
-                              child: CircularProgressIndicator(
-                            color: Theme.of(context).primaryColor,
-                          )))
-                      : widget.banner.isNotEmpty
-                          ? Padding(
-                              padding: const EdgeInsets.only(right: 9, left: 9),
-                              child: FlutterCarousel.builder(
-                                itemCount: widget.banner.length,
-                                itemBuilder: (BuildContext context,
-                                    int itemIndex, int pageViewIndex) {
-                                  return GestureDetector(
-                                    onTap: widget.banner[itemIndex].redirectUrl!
-                                            .isNotEmpty
-                                        ? () {
-                                            final Uri _url = Uri.parse(widget
-                                                    .banner[itemIndex]
-                                                    .redirectUrl ??
-                                                "");
-                                            _launchUrl(_url);
-                                          }
-                                        : () {},
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(4.0),
-                                      child: Container(
-                                        height:
-                                            MediaQuery.of(context).size.height *
+    return BlocProvider<SevaBloc>(
+      create: (context) => _sevaBloc,
+      child: BlocListener<SevaBloc, SevaState>(
+        listener: (context, state) {
+          if (state is ExploreTempleDataFetchedState) {
+            isSevaLoading = false;
+            exploreTemples = null;
+            exploreTemples = state.templeExplores;
+          }
+          if (state is AllDeitiesFetchedState) {
+            // allDeityResponse = null;
+            // allDeityResponse = state.allDeities;
+          }
+          // findLanguage();
+        },
+        child: CustomScaffold(
+          body: Padding(
+            padding:
+                EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.07),
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: BlocBuilder<ProfileBloc, ProfileState>(
+                    builder: (context, state) {
+                      final name = state is UserProfileLoadedState
+                          ? state.userProfile.fullName
+                          : null;
+                      return GreetingHeader(userName: name);
+                    },
+                  ),
+                ),
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: _SearchBarDelegate(isPinned: isSearchBarPinned),
+                ),
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      10.hGap,
+                      widget.isLoadingBanner
+                          ? SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.2,
+                              child: Center(
+                                  child: CircularProgressIndicator(
+                                color: Theme.of(context).primaryColor,
+                              )))
+                          : widget.banner.isNotEmpty
+                              ? Padding(
+                                  padding:
+                                      const EdgeInsets.only(right: 9, left: 9),
+                                  child: FlutterCarousel.builder(
+                                    itemCount: widget.banner.length,
+                                    itemBuilder: (BuildContext context,
+                                        int itemIndex, int pageViewIndex) {
+                                      return GestureDetector(
+                                        onTap: widget.banner[itemIndex]
+                                                .redirectUrl!.isNotEmpty
+                                            ? () {
+                                                final Uri _url = Uri.parse(
+                                                    widget.banner[itemIndex]
+                                                            .redirectUrl ??
+                                                        "");
+                                                _launchUrl(_url);
+                                              }
+                                            : () {},
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(4.0),
+                                          child: Container(
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
                                                 0.2,
-                                        decoration: BoxDecoration(
-                                            // color: Colors.red,
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            image: DecorationImage(
-                                                image: NetworkImage(
-                                                  widget.banner[itemIndex]
-                                                          .bannerUrl ??
-                                                      "",
-                                                ),
-                                                fit: BoxFit.fill)),
+                                            decoration: BoxDecoration(
+                                                // color: Colors.red,
+                                                borderRadius:
+                                                    BorderRadius.circular(15),
+                                                image: DecorationImage(
+                                                    image: NetworkImage(
+                                                      widget.banner[itemIndex]
+                                                              .bannerUrl ??
+                                                          "",
+                                                    ),
+                                                    fit: BoxFit.fill)),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    options: FlutterCarouselOptions(
+                                      onPageChanged: (index, reason) {
+                                        setState(() {
+                                          _currentBannerIndex = index;
+                                        });
+                                      },
+                                      autoPlay: true,
+                                      viewportFraction: 1,
+                                      floatingIndicator: false,
+                                      // showIndicator: false,
+                                      indicatorMargin: 10,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.2,
+                                      slideIndicator: CircularSlideIndicator(
+                                        slideIndicatorOptions:
+                                            SlideIndicatorOptions(
+                                          indicatorRadius: 5,
+                                          itemSpacing: 13,
+                                          currentIndicatorColor:
+                                              Theme.of(context).primaryColor,
+                                          indicatorBackgroundColor:
+                                              Theme.of(context)
+                                                  .primaryColor
+                                                  .withOpacity(0.5),
+                                          enableAnimation: true,
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
-                                options: FlutterCarouselOptions(
-                                  onPageChanged: (index, reason) {
-                                    setState(() {
-                                      _currentBannerIndex = index;
-                                    });
-                                  },
-                                  autoPlay: true,
-                                  viewportFraction: 1,
-                                  floatingIndicator: false,
-                                  // showIndicator: false,
-                                  indicatorMargin: 10,
-                                  height:
-                                      MediaQuery.of(context).size.height * 0.2,
-                                  slideIndicator: CircularSlideIndicator(
-                                    slideIndicatorOptions:
-                                        SlideIndicatorOptions(
-                                      indicatorRadius: 5,
-                                      itemSpacing: 13,
-                                      currentIndicatorColor:
-                                          Theme.of(context).primaryColor,
-                                      indicatorBackgroundColor:
-                                          Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.5),
-                                      enableAnimation: true,
-                                    ),
                                   ),
-                                ),
-                              ),
-                            )
-                          : const SizedBox(),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: List.generate(
-                  //     widget.banner.length,
-                  //     (index) => AnimatedContainer(
-                  //       duration: const Duration(milliseconds: 300),
-                  //       margin: const EdgeInsets.symmetric(horizontal: 4),
-                  //       width: _currentBannerIndex == index ? 15 : 10,
-                  //       height: _currentBannerIndex == index ? 15 : 10,
-                  //       decoration: BoxDecoration(
-                  //         shape: BoxShape.circle,
-                  //         color: _currentBannerIndex == index
-                  //             ? Theme.of(context).primaryColor
-                  //             : Colors.grey[400],
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
-                  5.hGap,
+                                )
+                              : const SizedBox(),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.center,
+                      //   children: List.generate(
+                      //     widget.banner.length,
+                      //     (index) => AnimatedContainer(
+                      //       duration: const Duration(milliseconds: 300),
+                      //       margin: const EdgeInsets.symmetric(horizontal: 4),
+                      //       width: _currentBannerIndex == index ? 15 : 10,
+                      //       height: _currentBannerIndex == index ? 15 : 10,
+                      //       decoration: BoxDecoration(
+                      //         shape: BoxShape.circle,
+                      //         color: _currentBannerIndex == index
+                      //             ? Theme.of(context).primaryColor
+                      //             : Colors.grey[400],
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
+                      5.hGap,
 
-                  const CreateTempleWidget(),
-                  const SpinnerWidget(),
-                  HomeCategoryWidgets(),
-                  const DivineWidget(),
-                  AstroDashboard(
-                    items: [
-                      DashboardItem(
-                        title: "Panchanga",
-                        description:
-                            "Your daily guide to cosmic timings and rituals!",
-                        iconPath: AssetsPath.calender_icon,
-                        bg: AssetsPath.daily_left_top,
-                        isTopIcon: false,
-                        isRightSide: false,
+                      const CreateTempleWidget(),
+
+                      BlocBuilder<SevaBloc, SevaState>(
+                        builder: (context, state) {
+                          return isSevaLoading
+                              ? const CircularProgressIndicator()
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 15,
+                                        right: 10,
+                                      ),
+                                      child: CommonSeeMoreListTile(
+                                        txt: "Discover & Book Sevas",
+                                        // appLocalization.exploreTemple,
+                                        seeMoreText: appLocalization.showMore,
+                                        isSeeMore: false,
+                                        onTap: () {
+                                          context.push(
+                                            Routes.allExploreTempleScreen,
+                                            extra: exploreTemples,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: size.height * 0.4,
+                                      child: BlocProvider<SevaBloc>.value(
+                                        value: _sevaBloc,
+                                        child: TempleExploreWidget(
+                                          temples: exploreTemples!.content,
+                                          exploreTemples: exploreTemples,
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                );
+                        },
                       ),
-                      DashboardItem(
-                        title: "Daiv Patra",
-                        description:
-                            "Reveal your destiny through ancient wisdom!",
-                        iconPath: AssetsPath.pathra_icon,
-                        bg: AssetsPath.daily_right_top,
-                        isTopIcon: false,
-                        isRightSide: true,
+                      // else
+                      // const Center(child: CircularProgressIndicator()),
+                      const SpinnerWidget(),
+                      HomeCategoryWidgets(),
+                      const DivineWidget(),
+                      AstroDashboard(
+                        items: [
+                          DashboardItem(
+                            title: "Panchanga",
+                            description:
+                                "Your daily guide to cosmic timings and rituals!",
+                            iconPath: AssetsPath.calender_icon,
+                            bg: AssetsPath.daily_left_top,
+                            isTopIcon: false,
+                            isRightSide: false,
+                          ),
+                          DashboardItem(
+                            title: "Daiv Patra",
+                            description:
+                                "Reveal your destiny through ancient wisdom!",
+                            iconPath: AssetsPath.pathra_icon,
+                            bg: AssetsPath.daily_right_top,
+                            isTopIcon: false,
+                            isRightSide: true,
+                          ),
+                          DashboardItem(
+                            title: "Bhagya Chakra",
+                            description:
+                                "Spin the sacred wheel and uncover your future!",
+                            iconPath: AssetsPath.bhagya_Chakra_Icon,
+                            bg: AssetsPath.daily_left_bottom,
+                            isTopIcon: true,
+                            isRightSide: false,
+                          ),
+                          DashboardItem(
+                            title: "Ask a Question",
+                            description:
+                                "Divine answers to life's biggest questions!",
+                            iconPath: AssetsPath.qustion_icon,
+                            bg: AssetsPath.daily_right_bottom,
+                            isTopIcon: true,
+                            isRightSide: true,
+                          ),
+                        ],
                       ),
-                      DashboardItem(
-                        title: "Bhagya Chakra",
-                        description:
-                            "Spin the sacred wheel and uncover your future!",
-                        iconPath: AssetsPath.bhagya_Chakra_Icon,
-                        bg: AssetsPath.daily_left_bottom,
-                        isTopIcon: true,
-                        isRightSide: false,
-                      ),
-                      DashboardItem(
-                        title: "Ask a Question",
-                        description:
-                            "Divine answers to life's biggest questions!",
-                        iconPath: AssetsPath.qustion_icon,
-                        bg: AssetsPath.daily_right_bottom,
-                        isTopIcon: true,
-                        isRightSide: true,
-                      ),
+                      const SpiritualServiceWidget()
                     ],
                   ),
-                  const SpiritualServiceWidget()
-                ],
-              ),
-            )
-          ],
+                )
+              ],
+            ),
+          ),
         ),
       ),
     );
