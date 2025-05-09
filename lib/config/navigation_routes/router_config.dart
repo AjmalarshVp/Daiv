@@ -6,6 +6,7 @@ import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
+import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
@@ -825,6 +826,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaLandingScreen,
       builder: (context, state) => const SevaLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.panchangWidget,
+      builder: (context, state) => const PanchangWidget(),
     ),
   ],
 );

@@ -190,13 +190,21 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                     appLocalization.panchang,
                                                     style: style.bold18,
                                                   ),
-                                                  Text(
-                                                    appLocalization.viewDetails,
-                                                    style: style.medium14
-                                                        ?.copyWith(
-                                                      color: Color(0xffA06329),
-                                                      decorationColor:
-                                                          theme.primaryColor,
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      context.push(Routes
+                                                          .panchangWidget);
+                                                    },
+                                                    child: Text(
+                                                      appLocalization
+                                                          .viewDetails,
+                                                      style: style.medium14
+                                                          ?.copyWith(
+                                                        color:
+                                                            Color(0xffA06329),
+                                                        decorationColor:
+                                                            theme.primaryColor,
+                                                      ),
                                                     ),
                                                   ),
                                                 ],

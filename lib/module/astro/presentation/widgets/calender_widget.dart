@@ -3,6 +3,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -180,178 +181,179 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             ),
           ),
           10.hGap,
-          Container(
-            width: double.maxFinite,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            child: BlocBuilder<AstroBloc, AstroState>(
-              buildWhen: (pre, cur) {
-                return (cur is AstroPanchangLoadedState);
-              },
-              builder: (context, state) {
-                if (state is AstroPanchangLoadedState) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            appLocalization.panchang,
-                            style: style.bold18,
-                          ),
-                        ],
-                      ),
-                      10.hGap,
-                      Text(
-                        appLocalization.today,
-                        style: style.bold14,
-                      ),
-                      // PanchangText(
-                      //   textExtractor: (panchang) => state.panchang.date,
-                      //   style: style.bold14,
-                      //   defaultMessage: "",
-                      // ),
-                      5.hGap,
-                      PanchangText(
-                        textExtractor: (panchang) => state.panchang.paksha,
-                        style: style.regular14?.copyWith(
-                          color: theme.primaryColor,
-                        ),
-                        defaultMessage: "",
-                      ),
-                      10.hGap,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Container(
-                            height: 75.h,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 7.w, vertical: 5.h),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: Colors.white,
-                              border: Border.all(
-                                color: theme.disabledColor.withOpacity(0.3),
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.centerLeft,
-                                end: Alignment.center,
-                                colors: [
-                                  const Color(0xFF63FF14).withOpacity(0.1),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  appLocalization.shubhMuhurat,
-                                  style: style.bold14?.copyWith(
-                                    color: const Color(0xFF009945),
-                                  ),
-                                ),
-                                7.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) {
-                                    final start =
-                                        panchang.amritKaal?.start ?? "";
-                                    final end = panchang.amritKaal?.end ?? "";
 
-                                    // Helper function to format time without seconds
-                                    String formatTime(String time) {
-                                      if (time.isEmpty) return "";
-                                      try {
-                                        final parsedTime =
-                                            DateFormat("hh:mm:ss a").parse(
-                                                time); // Parse time with seconds
-                                        return DateFormat("hh:mm a").format(
-                                            parsedTime); // Format without seconds
-                                      } catch (e) {
-                                        return time; // Return the original if parsing fails
-                                      }
-                                    }
-
-                                    final formattedStart = formatTime(start);
-                                    final formattedEnd = formatTime(end);
-
-                                    return (formattedStart.isNotEmpty &&
-                                            formattedEnd.isNotEmpty)
-                                        ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                        : formattedStart.isNotEmpty
-                                            ? formattedStart
-                                            : formattedEnd;
-                                  },
-                                  style: style.regularGrey14,
-                                  defaultMessage: "",
-                                )
-                              ],
-                            ),
-                          ),
-                          10.wGap,
-                          Container(
-                            height: 75.h,
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: Colors.white,
-                              border: Border.all(
-                                color: theme.disabledColor.withOpacity(0.3),
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.centerLeft,
-                                end: Alignment.center,
-                                colors: [
-                                  Colors.red.withOpacity(0.1),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  appLocalization.rahuKaal,
-                                  style: style.bold14?.copyWith(
-                                    color: Colors.red,
-                                  ),
-                                ),
-                                7.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) {
-                                    final rahuKaal = panchang.rahuKaal ?? "";
-                                    return rahuKaal
-                                        .replaceAll("to", "-")
-                                        .trim();
-                                  },
-                                  style: style.regularGrey14,
-                                  defaultMessage: "",
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  );
-                } else {
-                  return const SizedBox.shrink();
-                }
-              },
-            ),
-          ),
+          // Container(
+          //   width: double.maxFinite,
+          //   padding: const EdgeInsets.all(10),
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(14),
+          //     color: Colors.white,
+          //     boxShadow: [
+          //       BoxShadow(
+          //         color: const Color(0xFF000000).withOpacity(0.14),
+          //         blurRadius: 3,
+          //         spreadRadius: 1,
+          //         offset: const Offset(0, 5),
+          //       ),
+          //     ],
+          //   ),
+          //   child: BlocBuilder<AstroBloc, AstroState>(
+          //     buildWhen: (pre, cur) {
+          //       return (cur is AstroPanchangLoadedState);
+          //     },
+          //     builder: (context, state) {
+          //       if (state is AstroPanchangLoadedState) {
+          //         return Column(
+          //           crossAxisAlignment: CrossAxisAlignment.start,
+          //           children: [
+          //             Row(
+          //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //               children: [
+          //                 Text(
+          //                   appLocalization.panchang,
+          //                   style: style.bold18,
+          //                 ),
+          //               ],
+          //             ),
+          //             10.hGap,
+          //             Text(
+          //               appLocalization.today,
+          //               style: style.bold14,
+          //             ),
+          //             // PanchangText(
+          //             //   textExtractor: (panchang) => state.panchang.date,
+          //             //   style: style.bold14,
+          //             //   defaultMessage: "",
+          //             // ),
+          //             5.hGap,
+          //             PanchangText(
+          //               textExtractor: (panchang) => state.panchang.paksha,
+          //               style: style.regular14?.copyWith(
+          //                 color: theme.primaryColor,
+          //               ),
+          //               defaultMessage: "",
+          //             ),
+          //             10.hGap,
+          //             Row(
+          //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          //               children: [
+          //                 Container(
+          //                   height: 75.h,
+          //                   padding: EdgeInsets.symmetric(
+          //                       horizontal: 7.w, vertical: 5.h),
+          //                   decoration: BoxDecoration(
+          //                     borderRadius: BorderRadius.circular(14),
+          //                     color: Colors.white,
+          //                     border: Border.all(
+          //                       color: theme.disabledColor.withOpacity(0.3),
+          //                     ),
+          //                     gradient: LinearGradient(
+          //                       begin: Alignment.centerLeft,
+          //                       end: Alignment.center,
+          //                       colors: [
+          //                         const Color(0xFF63FF14).withOpacity(0.1),
+          //                         Colors.white.withOpacity(0.1),
+          //                       ],
+          //                     ),
+          //                   ),
+          //                   child: Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(
+          //                         appLocalization.shubhMuhurat,
+          //                         style: style.bold14?.copyWith(
+          //                           color: const Color(0xFF009945),
+          //                         ),
+          //                       ),
+          //                       7.hGap,
+          //                       PanchangText(
+          //                         textExtractor: (panchang) {
+          //                           final start =
+          //                               panchang.amritKaal?.start ?? "";
+          //                           final end = panchang.amritKaal?.end ?? "";
+          //
+          //                           // Helper function to format time without seconds
+          //                           String formatTime(String time) {
+          //                             if (time.isEmpty) return "";
+          //                             try {
+          //                               final parsedTime =
+          //                                   DateFormat("hh:mm:ss a").parse(
+          //                                       time); // Parse time with seconds
+          //                               return DateFormat("hh:mm a").format(
+          //                                   parsedTime); // Format without seconds
+          //                             } catch (e) {
+          //                               return time; // Return the original if parsing fails
+          //                             }
+          //                           }
+          //
+          //                           final formattedStart = formatTime(start);
+          //                           final formattedEnd = formatTime(end);
+          //
+          //                           return (formattedStart.isNotEmpty &&
+          //                                   formattedEnd.isNotEmpty)
+          //                               ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+          //                               : formattedStart.isNotEmpty
+          //                                   ? formattedStart
+          //                                   : formattedEnd;
+          //                         },
+          //                         style: style.regularGrey14,
+          //                         defaultMessage: "",
+          //                       )
+          //                     ],
+          //                   ),
+          //                 ),
+          //                 10.wGap,
+          //                 Container(
+          //                   height: 75.h,
+          //                   padding: const EdgeInsets.all(5),
+          //                   decoration: BoxDecoration(
+          //                     borderRadius: BorderRadius.circular(14),
+          //                     color: Colors.white,
+          //                     border: Border.all(
+          //                       color: theme.disabledColor.withOpacity(0.3),
+          //                     ),
+          //                     gradient: LinearGradient(
+          //                       begin: Alignment.centerLeft,
+          //                       end: Alignment.center,
+          //                       colors: [
+          //                         Colors.red.withOpacity(0.1),
+          //                         Colors.white.withOpacity(0.1),
+          //                       ],
+          //                     ),
+          //                   ),
+          //                   child: Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(
+          //                         appLocalization.rahuKaal,
+          //                         style: style.bold14?.copyWith(
+          //                           color: Colors.red,
+          //                         ),
+          //                       ),
+          //                       7.hGap,
+          //                       PanchangText(
+          //                         textExtractor: (panchang) {
+          //                           final rahuKaal = panchang.rahuKaal ?? "";
+          //                           return rahuKaal
+          //                               .replaceAll("to", "-")
+          //                               .trim();
+          //                         },
+          //                         style: style.regularGrey14,
+          //                         defaultMessage: "",
+          //                       )
+          //                     ],
+          //                   ),
+          //                 ),
+          //               ],
+          //             ),
+          //           ],
+          //         );
+          //       } else {
+          //         return const SizedBox.shrink();
+          //       }
+          //     },
+          //   ),
+          // ),
           10.hGap,
           Row(
             children: [
@@ -558,7 +560,13 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
               },
             ),
-          )
+          ),
+          15.hGap,
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CommonElevatedButton(label: "Check More Details"),
+          ),
+          20.hGap,
         ],
       ),
     );
