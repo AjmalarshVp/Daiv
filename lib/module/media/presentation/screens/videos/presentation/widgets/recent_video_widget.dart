@@ -49,7 +49,7 @@ class RecentVideoWidget extends StatelessWidget {
           ),
           12.hGap,
           SizedBox(
-            height: 168.h,
+            height: 170.h,
             width: MediaQuery.sizeOf(context).width,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
@@ -106,15 +106,13 @@ class RecentVideoWidget extends StatelessWidget {
                         //   ),
                         // ),
                       ),
-                      10.hGap,
+                      2.hGap,
                       SizedBox(
-                        width: 193.w,
+                        width: 194.w,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            SizedBox(
-                              height: 37.h,
-                              width: 157.w,
+                            Expanded(
                               child: TextWidget(
                                 tAlign: TextAlign.left,
                                 overFlow: TextOverflow.ellipsis,

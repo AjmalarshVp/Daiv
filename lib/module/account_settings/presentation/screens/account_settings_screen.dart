@@ -48,15 +48,15 @@ class AccountSettingsScreen extends StatelessWidget {
                   //   },
                   //   title: 'Notifications',
                   // ),
-                  20.hGap,
-                  SettingWidget(
-                    theme: theme,
-                    style: style,
-                    onTap: () {
-                      context.push(Routes.ecommAddressLandingScreen);
-                    },
-                    title: appLocalization.accountSettings,
-                  ),
+                  // 20.hGap,
+                  // SettingWidget(
+                  //   theme: theme,
+                  //   style: style,
+                  //   onTap: () {
+                  //     context.push(Routes.ecommAddressLandingScreen);
+                  //   },
+                  //   title: appLocalization.accountSettings,
+                  // ),
                   20.hGap,
                   SettingWidget(
                     theme: theme,

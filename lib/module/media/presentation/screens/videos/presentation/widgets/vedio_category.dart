@@ -160,14 +160,12 @@ class VideoCategory extends StatelessWidget {
                               ),
                               10.hGap,
                               SizedBox(
-                                width: 193.w,
+                                width: 195.w,
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    SizedBox(
-                                      height: 37.h,
-                                      width: 157.w,
+                                    Expanded(
                                       child: TextWidget(
                                         tAlign: TextAlign.left,
                                         overFlow: TextOverflow.ellipsis,

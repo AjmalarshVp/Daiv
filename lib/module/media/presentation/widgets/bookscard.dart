@@ -25,22 +25,10 @@ class BookButtonCard extends StatelessWidget {
     final style = theme.extension<TextStyleThemeExtension>()!;
     return GestureDetector(
       onTap: onPressed,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
-              spreadRadius: 0,
-              blurRadius: 5,
-              offset: const Offset(0, 5),
-            ),
-          ],
-          gradient: theme.extension<CustomCardTheme>()!.gameCardGradient,
-          borderRadius: BorderRadius.circular(14),
-        ),
+      child: Card(
         child: Container(
           width: 270.w,
-          // height: 80.h, // Increased height for more space
+           height: 90, // Increased height for more space
           padding: const EdgeInsets.all(4), // Reduced padding to fit content
           decoration: BoxDecoration(
             color: Colors.white,

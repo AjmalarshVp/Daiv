@@ -19,7 +19,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class CategoryVideo extends StatefulWidget {
   const CategoryVideo({super.key, required this.argument});
 
@@ -82,7 +81,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                     children: [
                       10.hGap,
                       SizedBox(
-                        height: 690.h,
+                        height: 697.h,
                         child: ListView.separated(
                           separatorBuilder: (context, i) {
                             return 12.hGap;
@@ -103,16 +102,16 @@ class _CategoryVideoState extends State<CategoryVideo> {
                                 );
                               },
                               child: Container(
-                                padding: EdgeInsets.only(right: 10.w),
-                                height: 120.h,
+                                padding: EdgeInsets.only(left: 10.w),
+                                height: 138.h,
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Container(
-                                      height: 120.h,
-                                      width: 164.w,
+                                      // height: 12.h,
+                                      // width: 164.w,
                                       padding: EdgeInsets.only(
                                           top: 82.h,
                                           bottom: 12.h,
@@ -145,9 +144,8 @@ class _CategoryVideoState extends State<CategoryVideo> {
                                     ),
                                     Column(
                                       children: [
-                                        2.hGap,
                                         SizedBox(
-                                          height: 36.h,
+                                          height: 50.h,
                                           width: 126.w,
                                           child: TextWidget(
                                             textContent:
@@ -160,7 +158,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                                             ),
                                           ),
                                         ),
-                                        5.hGap,
+                                        0.hGap,
                                         SizedBox(
                                           width: 126.w,
                                           child: TextWidget(
@@ -224,7 +222,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
         final VideoBloc _videoBloc = VideoBloc(VideoRepoImpl());
         return CustomBottomSheetContent(
           outerPadding: EdgeInsets.zero,
-          height: 120.h,
+          height: 130.h,
           widget: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Column(
@@ -246,12 +244,14 @@ class _CategoryVideoState extends State<CategoryVideo> {
                               if (state.result) {
                                 CustomSnackBar(
                                         context: context,
-                                        message: appLocalizations.addedToFavorites)
+                                        message:
+                                            appLocalizations.addedToFavorites)
                                     .showSuccess();
                               } else {
                                 CustomSnackBar(
                                         context: context,
-                                        message: appLocalizations.removedFromFavorites)
+                                        message: appLocalizations
+                                            .removedFromFavorites)
                                     .showSuccess();
                               }
                               _bloc.add(GetCategoryVideo(
@@ -283,7 +283,9 @@ class _CategoryVideoState extends State<CategoryVideo> {
                       ),
                       10.wGap,
                       TextWidget(
-                        textContent:  isFav ? appLocalizations.removedFromFavorites : appLocalizations.addedToFavorites,
+                        textContent: isFav
+                            ? appLocalizations.removedFromFavorites
+                            : appLocalizations.addedToFavorites,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!
@@ -298,7 +300,7 @@ class _CategoryVideoState extends State<CategoryVideo> {
                 Row(
                   children: [
                     CustomSvgIcons(
-                      onTap: ()async{
+                      onTap: () async {
                         ShareResult result;
                         if (canShare) {
                           canShare = false;

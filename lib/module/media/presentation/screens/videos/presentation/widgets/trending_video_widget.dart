@@ -12,7 +12,6 @@ import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class TrendingVideoWidget extends StatelessWidget {
   const TrendingVideoWidget(
       {super.key,
@@ -86,7 +85,7 @@ class TrendingVideoWidget extends StatelessWidget {
           ),
           12.hGap,
           SizedBox(
-            height: 168.h,
+            height: 180.h,
             width: MediaQuery.sizeOf(context).width,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
@@ -123,7 +122,7 @@ class TrendingVideoWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        height: 120.h,
+                        height: 129.h,
                         width: 193.w,
                         padding: EdgeInsets.only(
                           top: 82.h,
@@ -155,15 +154,13 @@ class TrendingVideoWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-                      10.hGap,
+                      2.hGap,
                       SizedBox(
                         width: 193.w,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            SizedBox(
-                              height: 37.h,
-                              width: 157.w,
+                            Expanded(
                               child: TextWidget(
                                 tAlign: TextAlign.left,
                                 overFlow: TextOverflow.ellipsis,
