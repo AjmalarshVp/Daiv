@@ -33,18 +33,18 @@ class BottomBanner extends StatelessWidget {
                 const Text(
                   'Join the Divine Mission',
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Red Hat Display'
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Red Hat Display'
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   'Register yourself in 2 mins ',
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
+                      color: Colors.white,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                       fontFamily: 'Red Hat Display'
                   ),
@@ -77,7 +77,7 @@ class BottomBanner extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 8.0),
                   child: CommonElevatedButton(
                     shadow: true,
-                    label: 'Quick Registration',
+                    label: appLocalization.quicRegistration,
                     height: 45.h,
                     width: 160.w,
                   ),
