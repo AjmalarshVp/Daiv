@@ -1,0 +1,93 @@
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+class BottomBanner extends StatelessWidget {
+  const BottomBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final double size=MediaQuery.of(context).size.width;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20), // for rounded corners
+      child: Stack(
+        children: [
+          // Background image
+          Image.asset(
+            AssetsPath.battomBannerBackground, // replace with your asset path
+            width: double.infinity,
+            height: 200.h, // adjust height as needed
+            fit: BoxFit.cover,
+          ),
+
+          // Content on top of image
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text(
+                  'Join the Divine Mission',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Red Hat Display'
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Register yourself in 2 mins ',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: 'Red Hat Display'
+                  ),
+                ),
+                const Row(
+                  children: [
+                    Text(
+                      'as',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: 'Red Hat Display'
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    Text(
+                      'Seva Karyakarta',
+                      style: TextStyle(
+                          color: Colors.yellow,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: 'Red Hat Display'
+                      ),
+                    ),
+                  ],
+                ),
+                20.hGap,
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: CommonElevatedButton(
+                    shadow: true,
+                    label: 'Quick Registration',
+                    height: 45.h,
+                    width: 160.w,
+                  ),
+                ),
+
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
