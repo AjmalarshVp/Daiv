@@ -215,6 +215,16 @@ class AssetsPath {
   static const loginBg = "assets/images/login_bg.png";
   static const commonBg = "assets/images/common_bg.png";
   static const commonButtonBg = "assets/images/button_bg.png";
+  static const templeBanner ="assets/png/temple_banner.png";
+  static const category1 ="assets/png/category1.png";
+  static const category2 ="assets/png/category2.png";
+  static const category3 ="assets/png/category3.png";
+  static const category4 ="assets/png/category4.png";
+  static const myDaivMudraIcon ="assets/png/my_daiv_mudra_icon.png";
+  static const battomBannerBackground ="assets/png/bottom_banner_frame.png";
+  static const daivMudraHistory ="assets/png/daiv_mudra_history.png";
+  static const daivCoinImage ="assets/png/daiv_coins_image.png";
+  static const diyaImage ="assets/png/diya_image.png";
 }
 
 class GifPath {

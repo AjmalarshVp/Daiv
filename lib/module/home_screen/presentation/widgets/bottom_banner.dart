@@ -77,7 +77,7 @@ class BottomBanner extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 8.0),
                   child: CommonElevatedButton(
                     shadow: true,
-                    label: appLocalization.quicRegistration,
+                    label: 'Quick Registration',
                     height: 45.h,
                     width: 160.w,
                   ),

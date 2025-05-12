@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
+import 'package:daiv/module/home_screen/data/CreateYourMandirModel.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
 import 'package:meta/meta.dart';
@@ -12,6 +15,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   HomeBloc(this.repository) : super(HomeInitial()) {
     on<GetBanner>(_getBanner);
+    on<GetCreateDaivMandirBannerEvent>(_getCreateDaivMandirBannerEvent);
   }
 
   _getBanner(GetBanner event, emit) async {
@@ -21,6 +25,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       return emit(BannerState(banner: res));
     } catch (e) {
       return emit(HomeErrorState());
+    }
+  }
+
+  Future<void> _getCreateDaivMandirBannerEvent(GetCreateDaivMandirBannerEvent event, Emitter<HomeState> emit) async {
+    try {
+      final res = await repository.getYourTempleBanner();
+      return emit(CreateYourDaivMandirState(res));
+    } catch (e) {
+      return emit(CreateDaivMandirErrorState());
     }
   }
 }
