@@ -8,6 +8,7 @@ import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
+import 'package:daiv/module/tooltip.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -24,6 +25,8 @@ import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 class TempleScreen extends StatefulWidget {
   const TempleScreen({super.key});
@@ -48,9 +51,23 @@ class _TempleScreenState extends State<TempleScreen>
   late AnimationController _bellController;
   late AnimationController _artiController;
   late AnimationController _flowerController;
+  bool isTutorialComplete = false;
+  final GlobalKey _shankKey = GlobalKey();
+  final GlobalKey _aartiKey = GlobalKey();
+  final GlobalKey _flowerKey = GlobalKey();
+  final GlobalKey _bellKey = GlobalKey();
 
   @override
   void initState() {
+    // WidgetsBinding.instance.addPostFrameCallback(
+    //   (_) => ShowCaseWidget.of(context).startShowCase([
+    //     _shankKey,
+    //     _aartiKey,
+    //     _flowerKey,
+    //     _bellKey,
+    //   ]),
+    // );
+
     _bellController = AnimationController(vsync: this);
     _artiController = AnimationController(vsync: this);
     _flowerController = AnimationController(vsync: this);
@@ -58,6 +75,7 @@ class _TempleScreenState extends State<TempleScreen>
     _scrollController.addListener(
       () => indexController.value = (_scrollController.offset / 345.w).round(),
     );
+
     super.initState();
   }
 
@@ -83,71 +101,18 @@ class _TempleScreenState extends State<TempleScreen>
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
     final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
-    return CustomScaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.black,
-      appBar: CustomAppBar(
-        title: appLocalizations.daivMandir,
-        action: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(15),
-            child: Material(
-              color: Colors.white12,
-              child: BackdropFilter(
-                filter: ImageFilter.blur(
-                  sigmaX: 10,
-                  sigmaY: 10,
-                ),
-                child: SizedBox(
-                  height: 40.h,
-                  width: 40.w,
-                  child: CustomSvgIcons(
-                    onTap: () async {
-                      final SecureStorage storage = SecureStorage();
-                      bool val = await storage
-                          .read(key: SecureStorageEnum.templeShowCase.name)
-                          .toBool();
-                      if (!val) {
-                        storage.write(
-                            key: SecureStorageEnum.templeShowCase.name,
-                            value: 'true');
-                      }
-                      if (context.mounted) {
-                        _playerService.stopAudio();
-                        isPlaying.value = false;
-                        sholokaBeej.value = '';
-                        context
-                            .push(Routes.showCaseCreateTempleScreen,
-                                extra: !val)
-                            .then((index) {
-                          _bloc.add(GetTempleGodEvent());
-                        });
-                      }
-                    },
-                    icon: SvgIcons.editIcon,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          15.wGap,
-          ClipRRect(
-            borderRadius: BorderRadius.circular(15),
-            child: Material(
-              color: Colors.white12,
-              child: ValueListenableBuilder(
-                valueListenable: isMute,
-                builder: (context, val, _) {
-                  return GestureDetector(
-                    onTap: () {
-                      if (val) {
-                        _playerService.unMuteAudio();
-                      } else {
-                        _playerService.muteAudio();
-                      }
-                      isMute.value = !isMute.value;
-                    },
+    return ShowCaseWidget(
+      builder: (BuildContext context) {
+        return CustomScaffold(
+            resizeToAvoidBottomInset: false,
+            backgroundColor: Colors.black,
+            appBar: CustomAppBar(
+              title: appLocalizations.daivMandir,
+              action: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Material(
+                    color: Colors.white12,
                     child: BackdropFilter(
                       filter: ImageFilter.blur(
                         sigmaX: 10,
@@ -157,486 +122,718 @@ class _TempleScreenState extends State<TempleScreen>
                         height: 40.h,
                         width: 40.w,
                         child: CustomSvgIcons(
+                          onTap: () async {
+                            final SecureStorage storage = SecureStorage();
+                            bool val = await storage
+                                .read(
+                                    key: SecureStorageEnum.templeShowCase.name)
+                                .toBool();
+                            if (!val) {
+                              storage.write(
+                                  key: SecureStorageEnum.templeShowCase.name,
+                                  value: 'true');
+                            }
+                            if (context.mounted) {
+                              _playerService.stopAudio();
+                              isPlaying.value = false;
+                              sholokaBeej.value = '';
+                              context
+                                  .push(Routes.showCaseCreateTempleScreen,
+                                      extra: !val)
+                                  .then((index) {
+                                _bloc.add(GetTempleGodEvent());
+                              });
+                            }
+                          },
+                          icon: SvgIcons.editIcon,
                           color: Colors.white,
-                          icon: val ? SvgIcons.muteIcon : SvgIcons.speakerIcon,
                         ),
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
-          15.wGap,
-        ],
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              AssetsPath.templeImg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 15.w),
-          child: BlocProvider(
-            create: (_) => _bloc,
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 260.h,
-                  width: 90.w,
-                  child: CustomLottieAnimation(
-                    assets: LottieAnimation.bellAnimation,
-                    controller: _bellController,
-                    onLoaded: (composition) {
-                      _bellController.duration = composition.duration;
-                    },
                   ),
                 ),
+                15.wGap,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Material(
+                    color: Colors.white12,
+                    child: ValueListenableBuilder(
+                      valueListenable: isMute,
+                      builder: (context, val, _) {
+                        return GestureDetector(
+                          onTap: () {
+                            if (val) {
+                              _playerService.unMuteAudio();
+                            } else {
+                              _playerService.muteAudio();
+                            }
+                            isMute.value = !isMute.value;
+                          },
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(
+                              sigmaX: 10,
+                              sigmaY: 10,
+                            ),
+                            child: SizedBox(
+                              height: 40.h,
+                              width: 40.w,
+                              child: CustomSvgIcons(
+                                color: Colors.white,
+                                icon: val
+                                    ? SvgIcons.muteIcon
+                                    : SvgIcons.speakerIcon,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                15.wGap,
+              ],
+            ),
+            body: Container(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(
+                    AssetsPath.templeImg,
+                  ),
+                  fit: BoxFit.fill,
+                ),
+              ),
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: BlocProvider(
+                      create: (_) => _bloc,
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 260.h,
+                            width: 90.w,
+                            child: CustomLottieAnimation(
+                              assets: LottieAnimation.bellAnimation,
+                              controller: _bellController,
+                              onLoaded: (composition) {
+                                _bellController.duration = composition.duration;
+                              },
+                            ),
+                          ),
+                          10.hGap,
+                          SizedBox(
+                            height: 510.h,
+                            child: Stack(
+                              alignment: Alignment.bottomCenter,
+                              children: [
+                                ///up one one
 
-
-
-
-                10.hGap,
-                SizedBox(
-                  height: 510.h,
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-
-                      ///up one one
-
-
-
-
-                      BlocBuilder<TempleBloc, TempleState>(
-                        buildWhen: (pre, cur) {
-                          return (cur is TempleGodState);
-                        },
-                        builder: (context, state) {
-                          if (state is TempleGodState) {
-                            return Positioned(
-                              top: 0,
-                              child: SizedBox(
-                                height: 420.h,
-                                width: 345.w,
-                                child: ListView.builder(
-                                  physics: const PageScrollPhysics(),
-                                  scrollDirection: Axis.horizontal,
-                                  controller: _scrollController,
-                                  itemCount: state.gods.length,
-                                  itemBuilder: (context, index) {
-                                    final item = state.gods[index];
-                                    return SizedBox(
-                                      width: 345.w,
-                                      child: Image.file(
-                                        File(item.dietyUrl),
-                                        fit: BoxFit.contain,
-                                      ),
-                                    );
+                                BlocBuilder<TempleBloc, TempleState>(
+                                  buildWhen: (pre, cur) {
+                                    return (cur is TempleGodState);
+                                  },
+                                  builder: (context, state) {
+                                    if (state is TempleGodState) {
+                                      return Positioned(
+                                        top: 0,
+                                        child: SizedBox(
+                                          height: 420.h,
+                                          width: 345.w,
+                                          child: ListView.builder(
+                                            physics: const PageScrollPhysics(),
+                                            scrollDirection: Axis.horizontal,
+                                            controller: _scrollController,
+                                            itemCount: state.gods.length,
+                                            itemBuilder: (context, index) {
+                                              final item = state.gods[index];
+                                              return SizedBox(
+                                                width: 345.w,
+                                                child: Image.file(
+                                                  File(item.dietyUrl),
+                                                  fit: BoxFit.contain,
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      return const SizedBox.shrink();
+                                    }
                                   },
                                 ),
-                              ),
-                            );
-                          } else {
-                            return const SizedBox.shrink();
-                          }
-                        },
-                      ),
-                      BlocBuilder<TempleBloc, TempleState>(
-                        buildWhen: (prev, cur) {
-                          return (cur is FlowerShowerState);
-                        },
-                        builder: (context, state) {
-                          if (state is FlowerShowerState) {
-                            return Positioned(
-                              top: 260.h,
-                              left: 0.w,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CustomLottieAnimation(
-                                    width: 175.w,
-                                    controller: _flowerController,
-                                    assets: state.leftAssets,
-                                    onLoaded: (composition) {
-                                      _flowerController.duration =
-                                          composition.duration;
-                                    },
-                                  ),
-                                  CustomLottieAnimation(
-                                    width: 175.w,
-                                    controller: _flowerController,
-                                    assets: state.rightAssets,
-                                    onLoaded: (composition) {
-                                      _flowerController.duration =
-                                          composition.duration;
-                                    },
-                                  ),
-                                ],
-                              ),
-                            );
-                          } else {
-                            return Positioned(
-                              top: 70.h,
-                              left: 0.w,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CustomLottieAnimation(
-                                    width: 175.w,
-                                    controller: _flowerController,
-                                    assets: LottieAnimation.hibiscusLeft,
-                                    onLoaded: (composition) {
-                                      _flowerController.duration =
-                                          composition.duration;
-                                    },
-                                  ),
-                                  CustomLottieAnimation(
-                                    width: 175.w,
-                                    controller: _flowerController,
-                                    assets: LottieAnimation.hibiscusRight,
-                                    onLoaded: (composition) {
-                                      _flowerController.duration =
-                                          composition.duration;
-                                    },
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-                        },
-                      ),
-///down one
-                      CustomLottieAnimation(
-                          height: 180.h,
-                          width: 270.w,
-                          controller: _artiController,
-                          assets: LottieAnimation.aartiAnimation,
-                          onLoaded: (composition) {
-                            _artiController.duration = composition.duration;
-                          },
-                        ),
+                                BlocBuilder<TempleBloc, TempleState>(
+                                  buildWhen: (prev, cur) {
+                                    return (cur is FlowerShowerState);
+                                  },
+                                  builder: (context, state) {
+                                    if (state is FlowerShowerState) {
+                                      return Positioned(
+                                        top: 260.h,
+                                        left: 0.w,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            CustomLottieAnimation(
+                                              width: 175.w,
+                                              controller: _flowerController,
+                                              assets: state.leftAssets,
+                                              onLoaded: (composition) {
+                                                _flowerController.duration =
+                                                    composition.duration;
+                                              },
+                                            ),
+                                            CustomLottieAnimation(
+                                              width: 175.w,
+                                              controller: _flowerController,
+                                              assets: state.rightAssets,
+                                              onLoaded: (composition) {
+                                                _flowerController.duration =
+                                                    composition.duration;
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    } else {
+                                      return Positioned(
+                                        top: 70.h,
+                                        left: 0.w,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            CustomLottieAnimation(
+                                              width: 175.w,
+                                              controller: _flowerController,
+                                              assets:
+                                                  LottieAnimation.hibiscusLeft,
+                                              onLoaded: (composition) {
+                                                _flowerController.duration =
+                                                    composition.duration;
+                                              },
+                                            ),
+                                            CustomLottieAnimation(
+                                              width: 175.w,
+                                              controller: _flowerController,
+                                              assets:
+                                                  LottieAnimation.hibiscusRight,
+                                              onLoaded: (composition) {
+                                                _flowerController.duration =
+                                                    composition.duration;
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }
+                                  },
+                                ),
 
-                      // Positioned(
-                      //   bottom: 20.h,
-                      //   child: CustomLottieAnimation(
-                      //     height: 180.h,
-                      //     width: 270.w,
-                      //     controller: _artiController,
-                      //     assets: LottieAnimation.aartiAnimation,
-                      //     onLoaded: (composition) {
-                      //       _artiController.duration = composition.duration;
+                                ///down one
+                                CustomLottieAnimation(
+                                  height: 180.h,
+                                  width: 270.w,
+                                  controller: _artiController,
+                                  assets: LottieAnimation.aartiAnimation,
+                                  onLoaded: (composition) {
+                                    _artiController.duration =
+                                        composition.duration;
+                                  },
+                                ),
+
+                                // Positioned(
+                                //   bottom: 20.h,
+                                //   child: CustomLottieAnimation(
+                                //     height: 180.h,
+                                //     width: 270.w,
+                                //     controller: _artiController,
+                                //     assets: LottieAnimation.aartiAnimation,
+                                //     onLoaded: (composition) {
+                                //       _artiController.duration = composition.duration;
+                                //     },
+                                //   ),
+                                // ),
+                                BlocBuilder<TempleBloc, TempleState>(
+                                  buildWhen: (pre, cur) {
+                                    return (cur is TempleGodState);
+                                  },
+                                  builder: (context, state) {
+                                    if (state is TempleGodState) {
+                                      return ValueListenableBuilder(
+                                          valueListenable: sholokaBeej,
+                                          builder: (context, val, _) {
+                                            return Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    if (_playerService
+                                                        .isPlaying) {
+                                                      _playerService
+                                                          .stopAudio();
+                                                      isPlaying.value = false;
+                                                      sholokaBeej.value = '';
+                                                    } else {
+                                                      _playerService.playAudio(
+                                                        AudioArguments(
+                                                          songsUrl: [
+                                                            state
+                                                                .gods[
+                                                                    indexController
+                                                                        .value]
+                                                                .stotraUrl
+                                                          ],
+                                                          index: 0,
+                                                        ),
+                                                      );
+                                                      isPlaying.value = true;
+                                                      sholokaBeej.value =
+                                                          appLocalizations
+                                                              .shloka;
+                                                    }
+                                                  },
+                                                  child: DecoratedBox(
+                                                    decoration: BoxDecoration(
+                                                      gradient: (val ==
+                                                              appLocalizations
+                                                                  .shloka)
+                                                          ? const LinearGradient(
+                                                              begin: Alignment
+                                                                  .topLeft,
+                                                              end: Alignment
+                                                                  .bottomRight,
+                                                              colors: [
+                                                                Color(
+                                                                    0xffCD9738),
+                                                                Color(
+                                                                    0xffFFEAAE),
+                                                                Color(
+                                                                    0xffF2CF66),
+                                                                Color(
+                                                                    0xffAE6F29),
+                                                              ],
+                                                            )
+                                                          : null,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              15),
+                                                    ),
+                                                    child: Container(
+                                                      margin:
+                                                          const EdgeInsets.all(
+                                                              1.0),
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.black54,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(15),
+                                                      ),
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(15),
+                                                        child: Material(
+                                                          color: Colors.white12,
+                                                          child: BackdropFilter(
+                                                            filter: ImageFilter
+                                                                .blur(
+                                                                    sigmaX: 10,
+                                                                    sigmaY: 10),
+                                                            child: SizedBox(
+                                                              height: 60.h,
+                                                              width: 90.w,
+                                                              child: Column(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceEvenly,
+                                                                children: [
+                                                                  CustomSvgIcons(
+                                                                    icon: SvgIcons
+                                                                        .shlokaIcon,
+                                                                  ),
+                                                                  TextWidget(
+                                                                    textContent:
+                                                                        appLocalizations
+                                                                            .shloka,
+                                                                    tStyle: style
+                                                                        .medium12!
+                                                                        .copyWith(
+                                                                            color:
+                                                                                Colors.white),
+                                                                  )
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    if (_playerService
+                                                        .isPlaying) {
+                                                      _playerService
+                                                          .stopAudio();
+                                                      isPlaying.value = false;
+                                                      sholokaBeej.value = '';
+                                                    } else {
+                                                      _playerService.playAudio(
+                                                        AudioArguments(
+                                                          songsUrl: [
+                                                            state
+                                                                .gods[
+                                                                    indexController
+                                                                        .value]
+                                                                .beejMantraUrl
+                                                          ],
+                                                          index: 0,
+                                                        ),
+                                                      );
+                                                      isPlaying.value = true;
+                                                      sholokaBeej.value =
+                                                          appLocalizations
+                                                              .beejMantra;
+                                                    }
+                                                  },
+                                                  child: DecoratedBox(
+                                                    decoration: BoxDecoration(
+                                                      gradient: (val ==
+                                                              appLocalizations
+                                                                  .beejMantra)
+                                                          ? const LinearGradient(
+                                                              begin: Alignment
+                                                                  .topLeft,
+                                                              end: Alignment
+                                                                  .bottomRight,
+                                                              colors: [
+                                                                Color(
+                                                                    0xffCD9738),
+                                                                Color(
+                                                                    0xffFFEAAE),
+                                                                Color(
+                                                                    0xffF2CF66),
+                                                                Color(
+                                                                    0xffAE6F29),
+                                                              ],
+                                                            )
+                                                          : null,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              15),
+                                                    ),
+                                                    child: Container(
+                                                      margin:
+                                                          const EdgeInsets.all(
+                                                              1.0),
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.black54,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(15),
+                                                      ),
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(15),
+                                                        child: Material(
+                                                          color: Colors.white12,
+                                                          child: BackdropFilter(
+                                                            filter: ImageFilter
+                                                                .blur(
+                                                                    sigmaX: 10,
+                                                                    sigmaY: 10),
+                                                            child: SizedBox(
+                                                              height: 60.h,
+                                                              width: 90.w,
+                                                              child: Column(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceEvenly,
+                                                                children: [
+                                                                  CustomSvgIcons(
+                                                                    icon: SvgIcons
+                                                                        .beejMantraIcon,
+                                                                  ),
+                                                                  TextWidget(
+                                                                    textContent:
+                                                                        appLocalizations
+                                                                            .beejMantra,
+                                                                    tStyle: style
+                                                                        .medium12!
+                                                                        .copyWith(
+                                                                            color:
+                                                                                Colors.white),
+                                                                  )
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          });
+                                    } else {
+                                      return const SizedBox.shrink();
+                                    }
+                                  },
+                                )
+                              ],
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                height: 20.h,
+                                child: BlocBuilder<TempleBloc, TempleState>(
+                                    buildWhen: (pre, cur) {
+                                  return (cur is TempleGodState);
+                                }, builder: (context, state) {
+                                  if (state is TempleGodState) {
+                                    return ValueListenableBuilder(
+                                      valueListenable: indexController,
+                                      builder: (context, val, _) {
+                                        _playerService.stopAudio();
+                                        return Row(
+                                          children: List.generate(
+                                            state.gods.length,
+                                            (index) {
+                                              return Container(
+                                                margin: EdgeInsets.symmetric(
+                                                    horizontal: 2.w),
+                                                height: 8.h,
+                                                width: 8.w,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: val == index
+                                                      ? const Color(0xff5E3516)
+                                                      : Colors.white,
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  } else {
+                                    return const SizedBox.shrink();
+                                  }
+                                }),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                  // !isTutorialComplete
+                  //     ? SwipeTutorialPage(
+                  //         onSwipeUpCompleted: () {
+                  //           ShowCaseWidget.of(context).startShowCase([
+                  //             _shankKey,
+                  //             _aartiKey,
+                  //             _flowerKey,
+                  //             _bellKey,
+                  //           ]);
+                  //           // setState(() {
+                  //           //   isTutorialComplete = true;
+                  //           // });
+                  //         },
+                  //       )
+                  //     : SizedBox(),
+                ],
+              ),
+            ),
+            bottomSheet: Container(
+              height: 100.h,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.grey, Colors.black87],
+                ),
+                borderRadius: BorderRadius.circular(0),
+              ),
+              child: ClipRRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 1),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      // Showcase.withWidget(
+                      //   key: _shankKey,
+                      //   height: 100,
+                      //   width: 160,
+                      //   targetPadding: const EdgeInsets.all(5),
+                      //   container: Padding(
+                      //     padding: const EdgeInsets.all(8.0),
+                      //     child: Column(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       children: [
+                      //         Text("Tap on this to play Shankh",
+                      //             style: TextStyle(color: Colors.white)),
+                      //         SizedBox(height: 10),
+                      //         Lottie.asset(GifPath.swipeUp),
+                      //       ],
+                      //     ),
+                      //   ),
+                      //   child: PngCardButton(
+                      //     buttonIcon: AssetsPath.shankIcon,
+                      //     onPressed: () {
+                      //       // _playerService.playTune(TunePath.shankSound);
                       //     },
                       //   ),
                       // ),
-                      BlocBuilder<TempleBloc, TempleState>(
-                        buildWhen: (pre, cur) {
-                          return (cur is TempleGodState);
+
+                      Showcase(
+                        key: _shankKey,
+                        title: 'Tap on this to play Shankh',
+                        description: '',
+                        disposeOnTap: true,
+                        onTargetClick: () {
+                          // Optional: play sound
+                          //_playerService.playTune(TunePath.shankSound);
                         },
-                        builder: (context, state) {
-                          if (state is TempleGodState) {
-                            return ValueListenableBuilder(
-                                valueListenable: sholokaBeej,
-                                builder: (context, val, _) {
-                                  return Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (_playerService.isPlaying) {
-                                            _playerService.stopAudio();
-                                            isPlaying.value = false;
-                                            sholokaBeej.value = '';
-                                          } else {
-                                            _playerService.playAudio(
-                                              AudioArguments(
-                                                songsUrl: [
-                                                  state
-                                                      .gods[
-                                                          indexController.value]
-                                                      .stotraUrl
-                                                ],
-                                                index: 0,
-                                              ),
-                                            );
-                                            isPlaying.value = true;
-                                            sholokaBeej.value =
-                                                appLocalizations.shloka;
-                                          }
-                                        },
-                                        child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            gradient: (val ==
-                                                    appLocalizations.shloka)
-                                                ? const LinearGradient(
-                                                    begin: Alignment.topLeft,
-                                                    end: Alignment.bottomRight,
-                                                    colors: [
-                                                      Color(0xffCD9738),
-                                                      Color(0xffFFEAAE),
-                                                      Color(0xffF2CF66),
-                                                      Color(0xffAE6F29),
-                                                    ],
-                                                  )
-                                                : null,
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                          ),
-                                          child: Container(
-                                            margin: const EdgeInsets.all(1.0),
-                                            decoration: BoxDecoration(
-                                              color: Colors.black54,
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                              child: Material(
-                                                color: Colors.white12,
-                                                child: BackdropFilter(
-                                                  filter: ImageFilter.blur(
-                                                      sigmaX: 10, sigmaY: 10),
-                                                  child: SizedBox(
-                                                    height: 60.h,
-                                                    width: 90.w,
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceEvenly,
-                                                      children: [
-                                                        CustomSvgIcons(
-                                                          icon: SvgIcons
-                                                              .shlokaIcon,
-                                                        ),
-                                                        TextWidget(
-                                                          textContent:
-                                                              appLocalizations
-                                                                  .shloka,
-                                                          tStyle: style
-                                                              .medium12!
-                                                              .copyWith(
-                                                                  color: Colors
-                                                                      .white),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (_playerService.isPlaying) {
-                                            _playerService.stopAudio();
-                                            isPlaying.value = false;
-                                            sholokaBeej.value = '';
-                                          } else {
-                                            _playerService.playAudio(
-                                              AudioArguments(
-                                                songsUrl: [
-                                                  state
-                                                      .gods[
-                                                          indexController.value]
-                                                      .beejMantraUrl
-                                                ],
-                                                index: 0,
-                                              ),
-                                            );
-                                            isPlaying.value = true;
-                                            sholokaBeej.value =
-                                                appLocalizations.beejMantra;
-                                          }
-                                        },
-                                        child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            gradient: (val ==
-                                                    appLocalizations.beejMantra)
-                                                ? const LinearGradient(
-                                                    begin: Alignment.topLeft,
-                                                    end: Alignment.bottomRight,
-                                                    colors: [
-                                                      Color(0xffCD9738),
-                                                      Color(0xffFFEAAE),
-                                                      Color(0xffF2CF66),
-                                                      Color(0xffAE6F29),
-                                                    ],
-                                                  )
-                                                : null,
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                          ),
-                                          child: Container(
-                                            margin: const EdgeInsets.all(1.0),
-                                            decoration: BoxDecoration(
-                                              color: Colors.black54,
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                              child: Material(
-                                                color: Colors.white12,
-                                                child: BackdropFilter(
-                                                  filter: ImageFilter.blur(
-                                                      sigmaX: 10, sigmaY: 10),
-                                                  child: SizedBox(
-                                                    height: 60.h,
-                                                    width: 90.w,
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceEvenly,
-                                                      children: [
-                                                        CustomSvgIcons(
-                                                          icon: SvgIcons
-                                                              .beejMantraIcon,
-                                                        ),
-                                                        TextWidget(
-                                                          textContent:
-                                                              appLocalizations
-                                                                  .beejMantra,
-                                                          tStyle: style
-                                                              .medium12!
-                                                              .copyWith(
-                                                                  color: Colors
-                                                                      .white),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                });
-                          } else {
-                            return const SizedBox.shrink();
-                          }
+                        child: PngCardButton(
+                          buttonIcon: AssetsPath.shankIcon,
+                          onPressed: () {
+                            _playerService.playTune(TunePath.shankSound);
+                          },
+                        ),
+                      ),
+                      Showcase(
+                        key: _aartiKey,
+                        title: 'Tap on this to do Aarti',
+                        description: '',
+                        disposeOnTap: true,
+                        onTargetClick: () {
+                          // Optional: play sound
+                          //_playerService.playTune(TunePath.shankSound);
                         },
-                      )
+                        child: Stack(
+                          children: [
+                            PngCardButton(
+                              buttonIcon: AssetsPath.diyaIcon,
+                              onPressed: () {
+                                _artiController.reset();
+                                _artiController.forward();
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      Showcase(
+                        key: _flowerKey,
+                        title: 'Tap on this to offer flowers',
+                        description: '',
+                        disposeOnTap: true,
+                        onTargetClick: () {
+                          // Optional: play sound
+                          //_playerService.playTune(TunePath.shankSound);
+                        },
+                        child: PngCardButton(
+                          buttonIcon: AssetsPath.yMari,
+                          onPressed: () {
+                            _showFlowerBottomSheet(context);
+                          },
+                        ),
+                      ),
+                      Showcase(
+                        key: _bellKey,
+                        title: 'Tap on this to play the bell',
+                        description: '',
+                        disposeOnTap: true,
+                        onTargetClick: () {
+                          // Optional: play sound
+                          //_playerService.playTune(TunePath.shankSound);
+                        },
+                        child: PngCardButton(
+                          buttonIcon: AssetsPath.bellIcon,
+                          onPressed: () {
+                            _bellController.reset();
+                            _bellController.forward();
+                            _playerService.playTune(TunePath.bellSound);
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 20.h,
-                      child: BlocBuilder<TempleBloc, TempleState>(
-                          buildWhen: (pre, cur) {
-                        return (cur is TempleGodState);
-                      }, builder: (context, state) {
-                        if (state is TempleGodState) {
-                          return ValueListenableBuilder(
-                            valueListenable: indexController,
-                            builder: (context, val, _) {
-                              _playerService.stopAudio();
-                              return Row(
-                                children: List.generate(
-                                  state.gods.length,
-                                  (index) {
-                                    return Container(
-                                      margin:
-                                          EdgeInsets.symmetric(horizontal: 2.w),
-                                      height: 8.h,
-                                      width: 8.w,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: val == index
-                                            ? const Color(0xff5E3516)
-                                            : Colors.white,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                          );
-                        } else {
-                          return const SizedBox.shrink();
-                        }
-                      }),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        ),
-      ),
-      bottomSheet: Container(
-        height: 100.h,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.grey,
-              Colors.black87,
-            ],
-          ),
-          borderRadius: BorderRadius.circular(0),
-        ),
-        child: ClipRRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 1),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                PngCardButton(
-                  buttonIcon: AssetsPath.shankIcon,
-                  onPressed: () {
-                    _playerService.playTune(TunePath.shankSound);
-                  },
-                ),
-                PngCardButton(
-                  buttonIcon: AssetsPath.diyaIcon,
-                  onPressed: () {
-                    _artiController.reset();
-                    _artiController.forward();
-                  },
-                ),
-                PngCardButton(
-                  buttonIcon: AssetsPath.yMari,
-                  onPressed: () {
-                    _showFlowerBottomSheet(context);
-                  },
-                ),
-                PngCardButton(
-                  buttonIcon: AssetsPath.bellIcon,
-                  onPressed: () {
-                    _bellController.reset();
-                    _bellController.forward();
-                    _playerService.playTune(TunePath.bellSound);
-                  },
-                ),
-                // CardButton(
-                //   buttonIcon: SvgIcons.musicIcon,
-                //   onPressed: () {
-                //     _showMusicBottomSheet(context);
-                //   },
-                // )
-              ],
-            ),
-          ),
-        ),
-      ),
+              ),
+            )
+
+            // isTutorialComplete
+            //     ? Container(
+            //         height: 100.h,
+            //         decoration: BoxDecoration(
+            //           gradient: const LinearGradient(
+            //             begin: Alignment.topCenter,
+            //             end: Alignment.bottomCenter,
+            //             colors: [
+            //               Colors.grey,
+            //               Colors.black87,
+            //             ],
+            //           ),
+            //           borderRadius: BorderRadius.circular(0),
+            //         ),
+            //         child: ClipRRect(
+            //           child: BackdropFilter(
+            //             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 1),
+            //             child: Row(
+            //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            //               children: [
+            //                 PngCardButton(
+            //                   buttonIcon: AssetsPath.shankIcon,
+            //                   onPressed: () {
+            //                     _playerService.playTune(TunePath.shankSound);
+            //                   },
+            //                 ),
+            //                 PngCardButton(
+            //                   buttonIcon: AssetsPath.diyaIcon,
+            //                   onPressed: () {
+            //                     _artiController.reset();
+            //                     _artiController.forward();
+            //                   },
+            //                 ),
+            //                 PngCardButton(
+            //                   buttonIcon: AssetsPath.yMari,
+            //                   onPressed: () {
+            //                     _showFlowerBottomSheet(context);
+            //                   },
+            //                 ),
+            //                 PngCardButton(
+            //                   buttonIcon: AssetsPath.bellIcon,
+            //                   onPressed: () {
+            //                     _bellController.reset();
+            //                     _bellController.forward();
+            //                     _playerService.playTune(TunePath.bellSound);
+            //                   },
+            //                 ),
+            //                 // CardButton(
+            //                 //   buttonIcon: SvgIcons.musicIcon,
+            //                 //   onPressed: () {
+            //                 //     _showMusicBottomSheet(context);
+            //                 //   },
+            //                 // )
+            //               ],
+            //             ),
+            //           ),
+            //         ),
+            //       )
+            //     : SizedBox(),
+            );
+      },
     );
   }
 

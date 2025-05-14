@@ -391,6 +391,12 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             create: (context) => _astroBloc,
             child: BlocBuilder<AstroBloc, AstroState>(
               builder: (context, state) {
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
                 if (state is AstroCalendarLoadedState) {
                   final contentList = state.calendar.content;
 
@@ -449,7 +455,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   return SizedBox(
                     height: upcomingEvents.isEmpty
                         ? 80
-                        : upcomingEvents.length * 110,
+                        : upcomingEvents.length * 130,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
@@ -459,89 +465,123 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                               DateTime date = DateTime.parse(event.date)
                                   .toLocal(); // Convert to local time
 
-                              return SizedBox(
-                                width: double.infinity,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      width: 50,
-                                      height: 80,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: Colors.white,
-                                      ),
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                              return Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Card(
+                                  elevation: 10,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: Row(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            DateFormat('d').format(date),
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20,
+                                          Container(
+                                            width: 100,
+                                            height: 90,
+                                            decoration: BoxDecoration(
+                                              image: DecorationImage(
+                                                  image: AssetImage(
+                                                    AssetsPath.calenderBg,
+                                                  ),
+                                                  fit: BoxFit.fill),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            alignment: Alignment.center,
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                CustomSvgIcons(
+                                                  icon: SvgIcons.calendar2,
+                                                  color: Colors.white,
+                                                ),
+                                                5.hGap,
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      DateFormat('d')
+                                                          .format(date),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 18,
+                                                          color: Colors.white),
+                                                    ),
+                                                    SizedBox(width: 5),
+                                                    Text(
+                                                      DateFormat('MMM')
+                                                          .format(date),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 18,
+                                                          color: Colors.white),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                          SizedBox(height: 10),
-                                          Text(
-                                            DateFormat('MMM').format(date),
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20,
+                                          SizedBox(width: 5),
+                                          // Event details section
+                                          Expanded(
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 8.0),
+                                              child: Container(
+                                                // height: 93,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  color: Colors.white,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.all(10),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    // Event Name
+                                                    Text(
+                                                      event.eventName ??
+                                                          "No event name",
+                                                      style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 16,
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                        height:
+                                                            10), // Add spacing
+
+                                                    // Event Description
+                                                    Text(
+                                                      event.description ??
+                                                          "No description available",
+                                                      style: TextStyle(
+                                                          fontSize: 12),
+                                                      maxLines: 2,
+                                                      overflow: TextOverflow
+                                                          .ellipsis, // Limit text overflow
+                                                    ),
+                                                    // SizedBox(height: 10),
+                                                  ],
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    SizedBox(width: 5),
-                                    // Event details section
-                                    Expanded(
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 8.0),
-                                        child: Container(
-                                          height: 100,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                            color: Colors.white,
-                                          ),
-                                          padding: const EdgeInsets.all(10),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              // Event Name
-                                              Text(
-                                                event.eventName ??
-                                                    "No event name",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                  height: 10), // Add spacing
-
-                                              // Event Description
-                                              Text(
-                                                event.description ??
-                                                    "No description available",
-                                                style: TextStyle(fontSize: 12),
-                                                maxLines: 2,
-                                                overflow: TextOverflow
-                                                    .ellipsis, // Limit text overflow
-                                              ),
-                                              SizedBox(height: 10),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               );
                             },

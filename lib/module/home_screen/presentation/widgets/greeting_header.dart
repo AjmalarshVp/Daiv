@@ -30,10 +30,11 @@ class GreetingHeader extends StatefulWidget {
 
 class _GreetingHeaderState extends State<GreetingHeader> {
   final List<String> messages = [
-    "Good Morning!",
-    "Hope you have a great day!",
-    "Stay positive and productive!",
-    "Today’s news: Stay informed 📰"
+    "Tithi: Dwitiya",
+    "Nakshatra: Anuradha",
+    "Paksha: Krishna Paksha",
+    "Karma: Taitula",
+    "Yoga:Siva"
   ];
 
   int _messageIndex = 0;

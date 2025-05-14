@@ -6,6 +6,7 @@ import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/daily_dive.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -128,7 +129,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 valueListenable: isRashiSelected,
                 builder: (context, val, _) {
                   return Padding(
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(15),
                     child: Column(
                       children: [
                         Container(
@@ -436,24 +437,29 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         Visibility(
                           visible: !val && currSelectedRashi == null,
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color:
-                                          theme.primaryColor.withOpacity(0.1),
-                                      spreadRadius: 1,
-                                      blurRadius: 9,
-                                    ),
-                                  ],
-                                ),
-                                child: CustomSvgIcons(
-                                  icon: SvgIcons.layerIcon,
-                                  height: 65,
-                                ),
-                              ),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color:
+                                            theme.primaryColor.withOpacity(0.1),
+                                        spreadRadius: 1,
+                                        blurRadius: 9,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 7),
+                                    child: Image.asset(AssetsPath.deepImage),
+                                  )
+                                  // CustomSvgIcons(
+                                  //   icon: SvgIcons.layerIcon,
+                                  //   height: 65,
+                                  // ),
+                                  ),
                               Text(
                                 appLocalization.selectYourRashi,
                                 style: style.bold16,
@@ -651,7 +657,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           )
                         else
                           SizedBox(
-                            height: size.height * 0.47,
+                            height: size.height * 0.44,
                             child: GridView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
@@ -725,6 +731,20 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     ),
                   );
                 }),
+
+            Padding(
+              padding: const EdgeInsets.only(
+                left: 15,
+                right: 10,
+              ),
+              child: CommonSeeMoreListTile(
+                txt: "Know your day",
+                // appLocalization.exploreTemple,
+                seeMoreText: appLocalization.showMore,
+                isSeeMore: false,
+                onTap: () {},
+              ),
+            ),
             10.hGap,
             AstroDashboard(
               items: [
@@ -736,6 +756,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                   bg: AssetsPath.daily_left_top,
                   isTopIcon: false,
                   isRightSide: false,
+                  onTap: () {
+                context.push(Routes.panchangWidget);
+                  },
                 ),
                 DashboardItem(
                   title: "Daiv Patra",
@@ -744,6 +767,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                   bg: AssetsPath.daily_right_top,
                   isTopIcon: false,
                   isRightSide: true,
+                  onTap: () {
+                    context.push(Routes.tarotCardScreen);
+                  },
                 ),
                 DashboardItem(
                   title: "Bhagya Chakra",
@@ -752,6 +778,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                   bg: AssetsPath.daily_left_bottom,
                   isTopIcon: true,
                   isRightSide: false,
+                  onTap: () {
+                    context.push(Routes.bhagyaChakraLandingPage);
+                  },
                 ),
                 DashboardItem(
                   title: "Ask a Question",
@@ -760,6 +789,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                   bg: AssetsPath.daily_right_bottom,
                   isTopIcon: true,
                   isRightSide: true,
+                  onTap: () {},
                 ),
               ],
             ),
