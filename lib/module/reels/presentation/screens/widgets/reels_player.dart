@@ -593,7 +593,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
-                                                    .withOpacity(0.3),
+                                                    .withOpacity(0.2),
                                                 spreadRadius: 4,
                                                 blurRadius: 10,
                                                 offset: const Offset(0, 3),

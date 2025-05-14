@@ -2,6 +2,8 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/module/astro/data/models/astro_prediction_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
+import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PredictionText extends StatelessWidget {
@@ -10,15 +12,16 @@ class PredictionText extends StatelessWidget {
   final TextStyle? style;
   final String defaultMessage;
   final Widget? loadingWidget;
+  final bool isLuckyWidget;
 
-  const PredictionText({
-    super.key,
-    required this.textExtractor,
-    this.colorExtractor,
-    this.style,
-    this.defaultMessage = '',
-    this.loadingWidget,
-  });
+  const PredictionText(
+      {super.key,
+      required this.textExtractor,
+      this.colorExtractor,
+      this.style,
+      this.defaultMessage = '',
+      this.loadingWidget,
+      this.isLuckyWidget = false});
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +39,35 @@ class PredictionText extends StatelessWidget {
       builder: (context, state) {
         if (state is AstroPredictionLoadedState) {
           final prediction = state.prediction;
-          return Text(
-            textExtractor(prediction),
-            style: style?.copyWith(
-              color:
-              colorExtractor != null ? colorExtractor!(prediction) : null,
-            ),
-          );
+          return isLuckyWidget
+              ? Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: 10,
+                      backgroundColor: colorExtractor != null
+                          ? colorExtractor!(prediction)
+                          : null,
+                    ),
+                    5.wGap,
+                    Text(
+                      textExtractor(prediction),
+                      style: style?.copyWith(color: Colors.black
+                          // colorExtractor != null
+                          //     ? colorExtractor!(prediction)
+                          //     : null,
+                          ),
+                    )
+                  ],
+                )
+              : Text(
+                  textExtractor(prediction),
+                  style: style?.copyWith(
+                    color: colorExtractor != null
+                        ? colorExtractor!(prediction)
+                        : null,
+                  ),
+                );
         } else if (state is AstroLoadingState) {
           return loadingWidget ??
               const Center(

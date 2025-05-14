@@ -5,6 +5,7 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +161,40 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           notificationIcon: true,
           searchIcon: true,
           cartIcon: false,
+          action: [
+            CustomSvgIcons(
+              icon: SvgIcons.notificationIcon,
+              onTap: () => context.push(Routes.notificationAllPage),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            CustomSvgIcons(
+              icon: SvgIcons.calendar2,
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(16)),
+                  ),
+                  isScrollControlled: true,
+                  // Optional: use if calendar needs full height
+                  builder: (context) {
+                    return const Padding(
+                      padding: EdgeInsets.only(
+                          // bottom: MediaQuery.of(context).viewInsets.bottom,
+                          ),
+                      child: CalenderWidget(),
+                    );
+                  },
+                );
+              },
+            ),
+            SizedBox(
+              width: 15,
+            )
+          ],
         ),
         backgroundColor: Colors.white,
         body: Stack(
@@ -172,7 +207,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             // ),
             SafeArea(
               child: Padding(
-                 padding: const EdgeInsets.all(0.0),
+                padding: const EdgeInsets.all(0.0),
                 child: Column(
                   children: [
                     Container(
@@ -237,14 +272,14 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                     10.hGap,
                     // if (state is AstroPanchangLoadedState ||
                     //     state is AstroPredictionLoadedState)
-                    Expanded(
-                      child:   HeroScopeWidgets(),
+                    const Expanded(
+                      child: HeroScopeWidgets(),
                       // TabBarView(
                       //   controller: _tabController,
                       //   children: const [
                       //
-                      //     // PanchangWidget(),
-                      //     // CalenderWidget()
+                      //    PanchangWidget(),
+                      // CalenderWidget()
                       //   ],
                       // ),
                     )

@@ -251,8 +251,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         },
                                       ),
                                     ),
+                                    10.hGap,
                                     SizedBox(
-                                      height: size.height * 0.4,
+                                      height: size.height * 0.44,
                                       child: BlocProvider<SevaBloc>.value(
                                         value: _sevaBloc,
                                         child: TempleExploreWidget(
@@ -267,20 +268,35 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       // else
                       // const Center(child: CircularProgressIndicator()),
-                      const SpinnerWidget(),
-                      HomeCategoryWidgets(),
-                      const DivineWidget(),
+                      // const SpinnerWidget(),
+                      // HomeCategoryWidgets(),
+                      // const DivineWidget(),
+                      10.hGap,
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: 15,
+                          right: 10,
+                        ),
+                        child: CommonSeeMoreListTile(
+                          txt: "Daily Divine Guidance",
+                          // appLocalization.exploreTemple,
+                          seeMoreText: appLocalization.showMore,
+                          isSeeMore: false,
+                          onTap: () {},
+                        ),
+                      ),
+                      10.hGap,
                       AstroDashboard(
                         items: [
                           DashboardItem(
-                            title: "Panchanga",
-                            description:
-                                "Your daily guide to cosmic timings and rituals!",
-                            iconPath: AssetsPath.calender_icon,
-                            bg: AssetsPath.daily_left_top,
-                            isTopIcon: false,
-                            isRightSide: false,
-                          ),
+                              title: "Panchanga",
+                              description:
+                                  "Your daily guide to cosmic timings and rituals!",
+                              iconPath: AssetsPath.calender_icon,
+                              bg: AssetsPath.daily_left_top,
+                              isTopIcon: false,
+                              isRightSide: false,
+                              onTap: () => context.push(Routes.panchangWidget)),
                           DashboardItem(
                             title: "Daiv Patra",
                             description:
@@ -289,6 +305,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             bg: AssetsPath.daily_right_top,
                             isTopIcon: false,
                             isRightSide: true,
+                            onTap: () {
+                              context.push(Routes.tarotCardScreen);
+                            },
                           ),
                           DashboardItem(
                             title: "Bhagya Chakra",
@@ -298,6 +317,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             bg: AssetsPath.daily_left_bottom,
                             isTopIcon: true,
                             isRightSide: false,
+                            onTap: () {
+                              context.push(Routes.bhagyaChakraLandingPage);
+                            },
                           ),
                           DashboardItem(
                             title: "Ask a Question",
@@ -307,10 +329,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             bg: AssetsPath.daily_right_bottom,
                             isTopIcon: true,
                             isRightSide: true,
+                            onTap: () {
+                              // context.push(Routes.bhagyaChakraLandingPage);
+                            },
                           ),
                         ],
                       ),
-                      const SpiritualServiceWidget()
+                      50.hGap,
+                      // const SpiritualServiceWidget()
                     ],
                   ),
                 )

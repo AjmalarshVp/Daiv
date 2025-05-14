@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/data/models/astro_details_model.dart';
@@ -10,7 +12,10 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:gif/gif.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../utils/common_widgets/custom_border_widget.dart';
 
 class AstroDetailsCard extends StatefulWidget {
   const AstroDetailsCard(
@@ -76,6 +81,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
             width: double.maxFinite,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
+              image: DecorationImage(
+                  image: AssetImage(
+                    AssetsPath.punchanBg,
+                  ),
+                  fit: BoxFit.fill),
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
@@ -86,27 +96,29 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                 ),
               ],
             ),
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(5),
             child: Column(
               children: [
                 Row(
                   children: [
                     Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: theme.primaryColor.withOpacity(0.1),
-                            spreadRadius: 1,
-                            blurRadius: 9,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: theme.primaryColor.withOpacity(0.1),
+                              spreadRadius: 1,
+                              blurRadius: 9,
+                            ),
+                          ],
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Image.asset(
+                            AssetsPath.deepImage,
+                            fit: BoxFit.contain,
                           ),
-                        ],
-                      ),
-                      child: CustomSvgIcons(
-                        icon: SvgIcons.layerIcon,
-                        height: 65,
-                      ),
-                    ),
+                        )),
                     // Text(
                     //   widget.zodiac,
                     //   style: style.bold16,
@@ -118,12 +130,12 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     //       : '',
                     //   style: style.bold16,
                     // ),
-      
+
                     Text(
                       getLocalizedZodiac(widget.zodiac, appLocalization),
                       style: style.bold16,
                     ),
-      
+
                     const Spacer(),
                     GestureDetector(
                       onTap: () => context.pop(),
@@ -146,7 +158,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     //   // icon: SvgIcons.leoIcon,
                     //   height: 40,
                     // ),
-      
+
                     Image.asset(
                       widget.icon ?? 'assets/png/default_icon.png',
                       // Provide a default image path
@@ -157,13 +169,14 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     10.wGap,
                     Expanded(
                       child: PredictionText(
-                        textExtractor: (prediction) => prediction.totalScoreText,
+                        textExtractor: (prediction) =>
+                            prediction.totalScoreText,
                         style: style.medium14,
                       ),
                     ),
                   ],
                 ),
-                10.hGap,
+                15.hGap,
                 Row(
                   children: [
                     Container(
@@ -173,8 +186,10 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(13),
                         gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                           colors: [
-                            const Color(0xFF63FF14).withOpacity(0.1),
+                            const Color(0xFFFFAD25).withOpacity(0.4),
                             Colors.white.withOpacity(0.1),
                           ],
                         ),
@@ -190,8 +205,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                             maxLines: 1,
                             style: style.regular14,
                           ),
+                          4.hGap,
                           PredictionText(
-                            textExtractor: (prediction) => prediction.luckyColor,
+                            isLuckyWidget: true,
+                            textExtractor: (prediction) =>
+                                prediction.luckyColor,
                             // For displaying the text
                             colorExtractor: (prediction) =>
                                 prediction.luckyColorCode.toColor(),
@@ -209,8 +227,10 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(13),
                         gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                           colors: [
-                            const Color(0xFF63FF14).withOpacity(0.1),
+                            const Color(0xFFFFAD25).withOpacity(0.4),
                             Colors.white.withOpacity(0.1),
                           ],
                         ),
@@ -242,8 +262,10 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(13),
                         gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                           colors: [
-                            const Color(0xFF63FF14).withOpacity(0.1),
+                            const Color(0xFFFFAD25).withOpacity(0.4),
                             Colors.white.withOpacity(0.1),
                           ],
                         ),
@@ -259,17 +281,29 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                             maxLines: 1,
                             style: style.regular14,
                           ),
-                          PredictionText(
-                            textExtractor: (prediction) => prediction.luckyGem,
-                            colorExtractor: (prediction) =>
-                                prediction.luckyGemColorCode.toColor(),
-                            style: style.bold14,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                AssetsPath.ruby,
+                                fit: BoxFit.fill,
+                              ),
+                              2.wGap,
+                              PredictionText(
+                                textExtractor: (prediction) =>
+                                    prediction.luckyGem,
+                                colorExtractor: (prediction) =>
+                                    prediction.luckyGemColorCode.toColor(),
+                                style: style.bold14,
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
                   ],
                 ),
+                15.hGap,
               ],
             ),
           ),
@@ -277,6 +311,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
+              image: DecorationImage(
+                  image: AssetImage(
+                    AssetsPath.punchanBg,
+                  ),
+                  fit: BoxFit.fill),
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
@@ -295,7 +334,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     if (state is AstroPredictionLoadedState) {
                       final prediction =
                           state.prediction; // Extract the prediction data
-      
+
                       // Dynamically create astroDetails based on prediction
                       final astroDetails = [
                         AstroDetailsModel(
@@ -315,7 +354,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                             value: prediction.career.score.toDouble(),
                             image: GifPath.careerIcon),
                       ];
-      
+
                       return Row(
                         children: List.generate(
                           astroDetails.length,
@@ -345,8 +384,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                       ],
                                       // Apply gradient border only when selected
                                       gradient: idx == selectedAstro
-                                          ? LinearGradient(
-                                              colors: const [
+                                          ? const LinearGradient(
+                                              colors: [
                                                 Color(0xFFCD9738),
                                                 Color(0xFFFFEAAE),
                                                 Color(0xFFCD9738),
@@ -377,30 +416,74 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                               // Increase width for larger circle
                                               height: 50,
                                               // Increase height for larger circle
-                                              child: CircularProgressIndicator(
-                                                value: astroDetails[idx].value /
-                                                    100.0,
-                                                strokeWidth: 6,
-                                                // Increase stroke width for thicker border
-                                                color: astroDetails[idx].value <
+                                              child: AnimatedGradientProgress(
+                                                targetValue:
+                                                    astroDetails[idx].value /
+                                                        100.0,
+                                                strokeWidth: 5,
+                                                gradientColors: astroDetails[
+                                                                idx]
+                                                            .value <
                                                         25
-                                                    ? Color(0xFFEB3434)
-                                                    : (astroDetails[idx].value >=
-                                                                25 &&
-                                                            astroDetails[idx]
-                                                                    .value <
-                                                                60
-                                                        ? Color(0xFFF2CF66)
-                                                        : Color(0xFF06CC34)),
-                                                strokeCap: StrokeCap.round,
+                                                    ? [
+                                                        const Color(0xFFEB3434),
+                                                        Color(0xFFFF6B6B)
+                                                      ]
+                                                    : (astroDetails[idx].value <
+                                                            60
+                                                        ? [
+                                                            Color(0xFFF2CF66),
+                                                            Color(0xFFF2CF66)
+                                                                .withOpacity(
+                                                                    0.6),
+                                                            Color(0xFFF2CF66),
+                                                          ]
+                                                        : [
+                                                            Color(0xFF06CC34),
+                                                            Color(0xFF06CC34)
+                                                                .withOpacity(
+                                                                    0.6),
+
+                                                            // Color(0xFF9CFFAC)
+                                                          ]),
                                               ),
+
+                                              // GradientCircularProgressIndicator(
+                                              //   value: astroDetails[idx].value / 100.0,
+                                              //   strokeWidth: 6,
+                                              //   gradientColors: astroDetails[idx].value < 25
+                                              //       ? [Colors.red, Colors.redAccent]
+                                              //       : (astroDetails[idx].value < 60
+                                              //       ? [Colors.orange, Colors.yellow]
+                                              //       : [Colors.green, Colors.lightGreenAccent]),
+                                              // ),
+
+                                              // CircularProgressIndicator(
+                                              //   value: astroDetails[idx].value /
+                                              //       100.0,
+                                              //   strokeWidth: 6,
+                                              //   // Increase stroke width for thicker border
+                                              //   color: astroDetails[idx].value <
+                                              //           25
+                                              //       ? Color(0xFFEB3434)
+                                              //       : (astroDetails[idx]
+                                              //                       .value >=
+                                              //                   25 &&
+                                              //               astroDetails[idx]
+                                              //                       .value <
+                                              //                   60
+                                              //           ? Color(0xFFF2CF66)
+                                              //           : Color(0xFF06CC34)),
+                                              //   strokeCap: StrokeCap.round,
+                                              // ),
                                             ),
                                           ),
                                           Positioned(
                                             top: 15,
                                             // Adjust this to ensure the text stays properly positioned
                                             child: Padding(
-                                              padding: const EdgeInsets.all(10.0),
+                                              padding:
+                                                  const EdgeInsets.all(10.0),
                                               child: Text(
                                                 "${astroDetails[idx].value.toInt()}%",
                                                 style: style.boldGrey14,
@@ -410,7 +493,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                         ],
                                       ),
                                     ),
-      
+
                                     // Container(
                                     //
                                     //   decoration: BoxDecoration(
@@ -493,7 +576,15 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                         children: [
                           Text('${currAstroDetail?.name}'),
                           10.hGap,
-                          Image.asset(currAstroDetail?.image ?? ''),
+                          Gif(
+                            autostart: Autostart.loop,
+                            height: 50,
+                            width: 50,
+                            image: AssetImage(
+                              currAstroDetail?.image ?? '',
+                            ),
+                          ),
+                          // Image.asset(currAstroDetail?.image ?? ''),
                         ],
                       ),
                     ),
@@ -503,19 +594,19 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       child: PredictionText(
                         textExtractor: (prediction) {
                           final appLocalization = AppLocalizations.of(context)!;
-      
+
                           final categoryMap = {
                             appLocalization.health.toLowerCase(): 'health',
                             appLocalization.money.toLowerCase(): 'money',
                             appLocalization.love.toLowerCase(): 'love',
                             appLocalization.career.toLowerCase(): 'career',
                           };
-                          final key =
-                              categoryMap[currAstroDetail?.name.toLowerCase()] ??
-                                  '';
-      
+                          final key = categoryMap[
+                                  currAstroDetail?.name.toLowerCase()] ??
+                              '';
+
                           // switch (currAstroDetail?.name.toLowerCase()) {
-      
+
                           switch (key) {
                             case 'health':
                               return prediction.health.splitResponse;
@@ -534,6 +625,32 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                       ),
                     ),
                   ],
+                ),
+                20.hGap,
+                GradientBorderContainer(
+                  padding: EdgeInsets.zero,
+                  width: MediaQuery.of(context).size.width - 50,
+                  height: 55,
+                  borderRadius: 7,
+                  gradientColors: const [Color(0xFFFFEAAE), Color(0xFFCD9738)],
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "See Remedies ",
+                        style: TextStyle(fontSize: 17),
+                      ),
+                      5.wGap,
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: CustomSvgIcons(
+                          icon: SvgIcons.forward_arow,
+                          height: 15,
+                        ),
+                      )
+                    ],
+                  ),
                 ),
                 15.hGap,
                 // CommonElevatedButton(
@@ -562,4 +679,104 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
       ),
     );
   }
+}
+
+class AnimatedGradientProgress extends StatelessWidget {
+  final double targetValue; // Between 0.0 and 1.0
+  final double strokeWidth;
+  final List<Color> gradientColors;
+
+  const AnimatedGradientProgress({
+    super.key,
+    required this.targetValue,
+    required this.strokeWidth,
+    required this.gradientColors,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: targetValue),
+      duration: const Duration(milliseconds: 800),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) {
+        return GradientCircularProgressIndicator(
+          value: value,
+          strokeWidth: strokeWidth,
+          gradientColors: gradientColors,
+        );
+      },
+    );
+  }
+}
+
+class GradientCircularProgressIndicator extends StatelessWidget {
+  final double value;
+  final double strokeWidth;
+  final List<Color> gradientColors;
+
+  const GradientCircularProgressIndicator({
+    super.key,
+    required this.value, // Expected between 0.0 and 1.0
+    required this.strokeWidth,
+    required this.gradientColors,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size(100, 100), // Customize as needed
+      painter: _GradientCircularPainter(
+        value: value,
+        strokeWidth: strokeWidth,
+        gradientColors: gradientColors,
+      ),
+    );
+  }
+}
+
+class _GradientCircularPainter extends CustomPainter {
+  final double value;
+  final double strokeWidth;
+  final List<Color> gradientColors;
+
+  _GradientCircularPainter({
+    required this.value,
+    required this.strokeWidth,
+    required this.gradientColors,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = (min(size.width, size.height) - strokeWidth) / 2;
+
+    // Background circle
+    final backgroundPaint = Paint()
+      ..color = Colors.grey.shade300
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+
+    canvas.drawCircle(center, radius, backgroundPaint);
+
+    // Gradient arc
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    final gradient = SweepGradient(
+      startAngle: -pi / 2,
+      endAngle: 3 * pi / 2,
+      colors: gradientColors,
+    );
+
+    final progressPaint = Paint()
+      ..shader = gradient.createShader(rect)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = strokeWidth;
+
+    final angle = 2 * pi * value;
+    canvas.drawArc(rect, -pi / 2, angle, false, progressPaint);
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) => true;
 }

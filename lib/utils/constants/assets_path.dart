@@ -229,6 +229,9 @@ class AssetsPath {
   static const clipUnLikeIcon = "assets/png/unlik_button.png";
   static const goldenButtonBG = "assets/png/golden_button.png";
   static const punchanBg  = "assets/png/punchanBg.png";
+  static const ruby  = "assets/images/ruby.png";
+  static const tutorial3  = "assets/images/My_temple.png";
+  static const calenderBg  = "assets/images/calender_bg.png";
 }
 
 class GifPath {
@@ -239,11 +242,15 @@ class GifPath {
   static const chakraImage = "assets/png/chakra_image.png";
   static const tarotCard = "assets/png/tarot_card.png";
   static const heartIcon = "assets/png/health_icon.png";
-  static const health = "assets/png/health_icon.png";
-  static const loveIcon = "assets/png/love_icon.png";
-  static const moneyIcon = "assets/png/money_icon.png";
-  static const careerIcon = "assets/png/career_icon.png";
+  static const health = "assets/gif/cardio.gif";
+  static const loveIcon = "assets/gif/valentines-day.gif";
+  static const moneyIcon = "assets/gif/wallet.gif";
+  static const careerIcon = "assets/gif/job.gif";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
   static const clipFavAnimation = "assets/lottie/clip_fav_animation.json";
+  static const tap = "assets/lottie/Tap.json";
+  static const swipeRight = "assets/lottie/swipe_right.json";
+  static const swipeLeft = "assets/lottie/swipe_left.json";
+  static const swipeUp = "assets/lottie/swipe_up.json";
 // static const meditationGif = "assets/gif/meditation.gif";
 }

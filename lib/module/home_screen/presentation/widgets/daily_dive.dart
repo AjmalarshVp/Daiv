@@ -67,65 +67,68 @@ class AstroDashboard extends StatelessWidget {
 
   Widget buildCornerCard(
       BuildContext context, DashboardItem item, double size) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(item.bg),
-          fit: BoxFit.cover,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      padding: EdgeInsets.only(left: 16, top: 15),
-      child: Stack(
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                children: [
-                  item.isTopIcon
-                      ? Align(
-                          alignment: item.isRightSide
-                              ? Alignment.topRight
-                              : Alignment.topLeft,
-                          child: Image.asset(item.iconPath))
-                      : const SizedBox(),
-                ],
-              ),
-              Text(
-                item.title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              SizedBox(height: size * 0.02),
-              Text(
-                item.description,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 12,
-                ),
-              ),
-              Stack(
-                children: [
-                  Align(
-                    alignment: item.isRightSide
-                        ? Alignment.topRight
-                        : Alignment.topLeft,
-                    child: item.isTopIcon
-                        ? const SizedBox()
-                        : Image.asset(item.iconPath),
-                  ),
-                ],
-              ),
-            ],
+    return GestureDetector(
+      onTap: item.onTap,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(item.bg),
+            fit: BoxFit.cover,
           ),
-        ],
+          borderRadius: BorderRadius.circular(16),
+        ),
+        padding: EdgeInsets.only(left: 16, top: 15),
+        child: Stack(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(
+                  children: [
+                    item.isTopIcon
+                        ? Align(
+                            alignment: item.isRightSide
+                                ? Alignment.topRight
+                                : Alignment.topLeft,
+                            child: Image.asset(item.iconPath))
+                        : const SizedBox(),
+                  ],
+                ),
+                Text(
+                  item.title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                SizedBox(height: size * 0.02),
+                Text(
+                  item.description,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                  ),
+                ),
+                Stack(
+                  children: [
+                    Align(
+                      alignment: item.isRightSide
+                          ? Alignment.topRight
+                          : Alignment.topLeft,
+                      child: item.isTopIcon
+                          ? const SizedBox()
+                          : Image.asset(item.iconPath),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -138,6 +141,7 @@ class DashboardItem {
   final String bg;
   final bool isTopIcon;
   final bool isRightSide;
+  final VoidCallback? onTap;
 
   DashboardItem(
       {required this.title,
@@ -145,5 +149,6 @@ class DashboardItem {
       required this.iconPath,
       required this.bg,
       required this.isTopIcon,
+      required this.onTap,
       required this.isRightSide});
 }
