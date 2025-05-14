@@ -61,16 +61,19 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                     child: Card(
                       child: Container(
                         decoration: BoxDecoration(
-                           color: Colors.white.withOpacity(0.6),
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: const [
-                            BoxShadow(
-                              // color: Colors.white,
-                              blurRadius: 3,
-                              spreadRadius: 1,
-                              offset: Offset(0, 5),
-                            ),
+                          color: Colors.white.withOpacity(0.5),
+                          boxShadow: [
+                            // BoxShadow(
+                            //   color: const Color(0xFF000000).withOpacity(0.14),
+                            //   // color: Colors.white,
+                            //   blurRadius: 3,
+                            //   spreadRadius: 1,
+                            //   // offset: const Offset(0, 5),
+                            // ),
                           ],
+                          // color: Colors.white,
+                          // color: Colors.white.withOpacity(0.75),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         width: size.width / 1.9,
                         child: Padding(
@@ -93,16 +96,16 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                     width: size.width / 1.8,
                     decoration: BoxDecoration(
                       boxShadow: [
-                        BoxShadow(
-                           color: const Color(0xFF000000).withOpacity(0.14),
-                          // color: Colors.white,
-                          blurRadius: 3,
-                          spreadRadius: 1,
-                          // offset: const Offset(0, 5),
-                        ),
+                        // BoxShadow(
+                        //   color: const Color(0xFF000000).withOpacity(0.14),
+                        //   // color: Colors.white,
+                        //   blurRadius: 3,
+                        //   spreadRadius: 1,
+                        //   // offset: const Offset(0, 5),
+                        // ),
                       ],
                       // color: Colors.white,
-                       color: Colors.white.withOpacity(0.75),
+                      color: Colors.white.withOpacity(0.5),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Padding(

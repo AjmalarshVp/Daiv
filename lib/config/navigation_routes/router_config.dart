@@ -175,7 +175,7 @@ import '../../module/seva/presentation/screens/single_seemore_temple_community.d
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
-import '../../module/tooltip.dart';
+import '../../module/temple/presentation/screens/tooltip.dart';
 // import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
@@ -183,7 +183,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  SplashScreen()
+      builder: (context, state) =>  const SplashScreen()
           // SwipeTutorialPage(),
     ),
     GoRoute(

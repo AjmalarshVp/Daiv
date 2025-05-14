@@ -8,7 +8,7 @@ import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/temple/presentation/widgets/png_card_button.dart';
-import 'package:daiv/module/tooltip.dart';
+import 'package:daiv/module/temple/presentation/screens/tooltip.dart';
 import 'package:daiv/utils/audio_common_service.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -646,9 +646,9 @@ class _TempleScreenState extends State<TempleScreen>
                   //             _flowerKey,
                   //             _bellKey,
                   //           ]);
-                  //           // setState(() {
-                  //           //   isTutorialComplete = true;
-                  //           // });
+                  //           setState(() {
+                  //             isTutorialComplete = true;
+                  //           });
                   //         },
                   //       )
                   //     : SizedBox(),

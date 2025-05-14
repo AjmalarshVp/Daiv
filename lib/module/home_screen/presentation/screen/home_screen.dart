@@ -253,7 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     10.hGap,
                                     SizedBox(
-                                      height: size.height * 0.4,
+                                      height: size.height * 0.44,
                                       child: BlocProvider<SevaBloc>.value(
                                         value: _sevaBloc,
                                         child: TempleExploreWidget(
@@ -335,6 +335,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
+                      50.hGap,
                       // const SpiritualServiceWidget()
                     ],
                   ),

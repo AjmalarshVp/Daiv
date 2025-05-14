@@ -657,7 +657,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                           )
                         else
                           SizedBox(
-                            height: size.height * 0.44,
+                            height: size.height * 0.45,
                             child: GridView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
@@ -665,9 +665,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 4,
-                                  crossAxisSpacing: 10,
-                                  mainAxisSpacing: 10,
-                                  childAspectRatio: 0.698,
+                                  crossAxisSpacing: 5,
+                                  mainAxisSpacing: 5,
+                                  childAspectRatio: 0.7,
                                 ),
                                 itemBuilder: (ctx, idx) => GestureDetector(
                                       onTap: () {
@@ -695,8 +695,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Container(
-                                            width: 85,
-                                            height: 85,
+                                            width: 75,
+                                            height: 75,
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(15),
@@ -721,7 +721,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                           5.hGap,
                                           Text(
                                             rashiList[idx].rashiName,
-                                            style: style.medium16,
+                                            style: style.medium14,
                                           ),
                                         ],
                                       ),
