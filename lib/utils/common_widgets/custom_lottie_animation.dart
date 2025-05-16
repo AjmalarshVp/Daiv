@@ -69,4 +69,6 @@ class LottieAnimation {
   static String yMariLeft = "assets/lottie/y_mari_left.json";
   static String yMariRight = "assets/lottie/y_mari_right.json";
   static String meditationAnimation = "assets/lottie/meditation_animation.json";
+  static String dietyGlowAnimation = "assets/lottie/glow.json";
+  static String celebrationAnimation = "assets/lottie/celebration.json";
 }

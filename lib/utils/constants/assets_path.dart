@@ -225,6 +225,12 @@ class AssetsPath {
   static const daivMudraHistory ="assets/png/daiv_mudra_history.png";
   static const daivCoinImage ="assets/png/daiv_coins_image.png";
   static const diyaImage ="assets/png/diya_image.png";
+  static const mandirBackground ="assets/png/mandir_background.png";
+  static const lakshmiMata ="assets/png/lakshmi_mata.png";
+  static const shreeRama ="assets/png/shree_rama.png";
+  static const hanumanJi ="assets/png/hanumanji.png";
+  static const poojaCompletedBanner ="assets/png/pooja_completed_banner.png";
+  static const diyaBannerImage ="assets/png/diya_image.png";
 }
 
 class GifPath {

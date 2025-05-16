@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:camera/camera.dart';
 import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/profile/data/model/other_profile_reels_model.dart';
 import 'package:daiv/module/reels/data/model/add_reel_model.dart';
 import 'package:daiv/module/reels/data/model/my_reels_model.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
@@ -22,6 +24,7 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
     on<DeleteReel>(_deleteReels);
     on<FollowUnFollow>(_followUnFollow);
     on<InteractWithReelEvent>(_interactWithReelEvent);
+    on<GetOtherUserReelsEvent>(_getOtherUserReelsEvent);
   }
 
   _addReel(AddReel addReel, Emitter<ReelState> emit) async {
@@ -103,6 +106,15 @@ class ReelBloc extends Bloc<ReelEvent, ReelState> {
       emit(ReelInteractionState(res));
     } catch (e) {
       emit(ReelInteractionState(false));
+    }
+  }
+
+  Future<void> _getOtherUserReelsEvent(GetOtherUserReelsEvent event, Emitter<ReelState> emit) async {
+    try {
+      final res = await reelApi.getOtherUserReels(event.userId);
+      emit(OtherUserReelsFetchedState(res));
+    } catch (e) {
+      return;
     }
   }
 }

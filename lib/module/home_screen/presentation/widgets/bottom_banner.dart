@@ -1,16 +1,46 @@
+import 'dart:async';
+
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-class BottomBanner extends StatelessWidget {
-  const BottomBanner({super.key});
+
+class BottomBanner extends StatefulWidget {
+  BottomBanner({super.key});
+
+  @override
+  State<BottomBanner> createState() => _BottomBannerState();
+}
+
+class _BottomBannerState extends State<BottomBanner> {
+  final List<String> texts = ['Seva Karyakarta','Purohith', 'Vyapari','Temple'];
+
+  int currentIndex = 0;
+
+  late Timer timer;
+
+  @override
+  void initState() {
+    super.initState();
+    timer = Timer.periodic(const Duration(seconds: 2), (Timer t) {
+      setState(() {
+        currentIndex = (currentIndex + 1) % texts.length;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    timer.cancel(); // always cancel timers to avoid memory leaks
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final double size=MediaQuery.of(context).size.width;
+    final double size = MediaQuery.of(context).size.width;
     return ClipRRect(
       borderRadius: BorderRadius.circular(20), // for rounded corners
       child: Stack(
@@ -36,8 +66,7 @@ class BottomBanner extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'Red Hat Display'
-                  ),
+                      fontFamily: 'Red Hat Display'),
                 ),
                 const SizedBox(height: 8),
                 const Text(
@@ -46,30 +75,44 @@ class BottomBanner extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      fontFamily: 'Red Hat Display'
-                  ),
+                      fontFamily: 'Red Hat Display'),
                 ),
-                const Row(
+                Row(
                   children: [
-                    Text(
+                    const Text(
                       'as',
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          fontFamily: 'Red Hat Display'
+                          fontFamily: 'Red Hat Display'),
+                    ),
+                    const SizedBox(width: 4),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 500),
+                      transitionBuilder: (child, animation) {
+                        return FadeTransition(opacity: animation, child: child);
+                      },
+                      child: Text(
+                        texts[currentIndex],
+                        key: ValueKey<String>(
+                            texts[currentIndex]), // important for animation
+                        style: const TextStyle(
+                            color: Colors.yellow,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            fontFamily: 'Red Hat Display'),
                       ),
                     ),
-                    SizedBox(width: 4),
-                    Text(
-                      'Seva Karyakarta',
-                      style: TextStyle(
-                          color: Colors.yellow,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'Red Hat Display'
-                      ),
-                    ),
+                    // Text(
+                    //   'Seva Karyakarta',
+                    //   style: TextStyle(
+                    //       color: Colors.yellow,
+                    //       fontSize: 14,
+                    //       fontWeight: FontWeight.w500,
+                    //       fontFamily: 'Red Hat Display'
+                    //   ),
+                    // ),
                   ],
                 ),
                 20.hGap,
@@ -82,7 +125,6 @@ class BottomBanner extends StatelessWidget {
                     width: 160.w,
                   ),
                 ),
-
               ],
             ),
           ),

@@ -365,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         HomeCategoryWidgets(),
                         const DivineWidget(),
                         const SpiritualServiceWidget(),
-                        const BottomBanner()
+                        BottomBanner()
                         // const BottomBanner();
                         // const HomeProductView(),
                       ],

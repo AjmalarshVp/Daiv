@@ -1,6 +1,7 @@
 import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
+import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 
 import '../model/follower_model.dart';
@@ -35,4 +36,5 @@ abstract class IProfileRepository {
   Future<List<FollowingDataModel>> getAllFollowing();
 
   Future<bool> toggleFollow(int userId);
+  Future<OtherUserProfileModel> getOtherUserProfile(int userId);
 }

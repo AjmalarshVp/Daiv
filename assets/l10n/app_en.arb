@@ -290,7 +290,8 @@
   "total": "Total",
   "downloadReceipt": "Download Receipt.",
   "addClips": "Add Clips",
-  "myMudras": "My Sri Mudras {coinsCount}",
+  "myMudras": "My Daiv Mudras:{coinsCount}",
+  "daivMudras": "Daiv Mudras:{coinsCount}",
   "myFollowers": "Followers",
   "myFollowing": "Following",
   "myDonations": "My Donations",
@@ -701,5 +702,10 @@
   "loading": "Loading...",
   "luckNotInFav": "Luck not in your favour, read your today’s Astro and try again tomorrow..",
   "earned50Coins": "Earned {val} Coins !!",
-  "noReelsMessage": "No reels are there. Please come back later"
+  "noReelsMessage": "No reels are there. Please come back later",
+  "createYourMandir":"Create Your Daiv Mandir",
+  "createYourMandirTagline1":"Begin your day with devotion by building a space of",
+   "createYourMandirTagline2":"your favourite Gods and seek blessings",
+   "noClipsPosted":"No Clips Posted",
+   "following":"Following"
 }

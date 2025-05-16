@@ -1,5 +1,6 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/profile/data/model/other_profile_reels_model.dart';
 import 'package:daiv/module/reels/data/model/add_reel_model.dart';
 import 'package:daiv/module/reels/data/model/my_reels_model.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
@@ -100,5 +101,17 @@ class ReelApiImpl extends ReelApi {
       },
     );
     return res.code == 200 || res.code == 201;
+  }
+
+  @override
+  Future<OtherProfileReelsModel> getOtherUserReels(int userId) async {
+    NetworkResponseModel response = await networkService.get(
+      endpoint: ApiEndPoints.getOtherUserReels.replaceFirst('{targetUserId}', userId.toString()),
+    );
+
+    if (response.error) {
+      throw response;
+    }
+    return OtherProfileReelsModel.fromJson(response.body);
   }
 }

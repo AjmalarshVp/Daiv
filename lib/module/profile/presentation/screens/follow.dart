@@ -5,11 +5,14 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
@@ -373,15 +376,78 @@ class _FollowReportState extends State<FollowReport> {
                                               status: followingData.following ??
                                                   false,
                                               onButtonPressed: () {
-                                                profileBloc.add(ToggleFollow(
-                                                    userId: followingData
-                                                            .followingId ??
-                                                        0,
-                                                    isFollowing: true));
-                                                profileBloc.add(
-                                                    GetAllFollowersEvent());
-                                                profileBloc.add(
-                                                    GetAllFollowingEvent());
+                                                showModalBottomSheet(
+                                                    context: context,
+                                                    builder: (ctx) {
+                                                      final style =
+                                                      Theme.of(context).extension<TextStyleThemeExtension>()!;
+                                                      return CustomBottomSheetContent(
+                                                        outerPadding: EdgeInsets.zero,
+                                                        widget: Column(
+                                                          mainAxisSize: MainAxisSize.min,
+                                                          children: [
+                                                            Container(
+                                                              width: 50,
+                                                              height: 5,
+                                                              decoration: BoxDecoration(
+                                                                borderRadius: BorderRadius.circular(10),
+                                                                color: Colors.grey,
+                                                              ),
+                                                            ),
+                                                            10.hGap,
+                                                            CircleAvatar(
+                                                              backgroundImage: NetworkImage(
+                                                                followingData.followingUrl!,
+                                                              ),
+                                                              radius: 28,
+                                                            ),
+                                                            10.hGap,
+                                                            Text(
+                                                              '${appLocalization.areYouSureYouWantToUnfollow} @${followingData.followingName}?',
+                                                              style: style.bold14,
+                                                            ),
+                                                            20.hGap,
+                                                            Row(
+                                                              children: [
+                                                                Expanded(
+                                                                  child: CommonElevatedButton(
+                                                                    shadow: true,
+                                                                    label: appLocalization.unFollow,
+                                                                    onPressed: () {
+                                                                      profileBloc.add(ToggleFollow(
+                                                                          userId: followingData
+                                                                              .followingId ??
+                                                                              0,
+                                                                          isFollowing: true));
+                                                                      profileBloc.add(
+                                                                          GetAllFollowersEvent());
+                                                                      profileBloc.add(
+                                                                          GetAllFollowingEvent());
+                                                                      Navigator.pop(context);
+                                                                    },
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                            15.hGap,
+                                                            Row(
+                                                              children: [
+                                                                Expanded(
+                                                                  child: CommonElevatedButton(
+                                                                    onPressed: () => context.pop(),
+                                                                    shadow: true,
+                                                                    label: appLocalization.cancel,
+                                                                    bgColor: const Color(0xffFFFFFF),
+                                                                    textColor: Colors.black,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      );
+                                                    });
+
                                               },
                                               isFollowWidget: false,
                                               buttonLoading: userId ==

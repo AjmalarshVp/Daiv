@@ -132,4 +132,5 @@ class Routes {
   static const exploreTempleDietyStateScreen = '/exploreTempleDietyStateScreen';
   static const storeLandingScreen = '/storeLandingScreen';
   static const sevaLandingScreen = '/sevaLandingScreen';
+  static const otherProfileLandingScreen = '/otherProfileLandingScreen';
 }

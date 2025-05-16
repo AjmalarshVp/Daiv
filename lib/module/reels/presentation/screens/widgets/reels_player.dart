@@ -5,6 +5,7 @@ import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -453,11 +454,16 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              CircleAvatar(
-                                backgroundImage: NetworkImage(
-                                  widget.reelContent.reels.profilePicturePath,
+                              GestureDetector(
+                                onTap: () => context.push(
+                                    Routes.otherProfileLandingScreen,
+                                    extra: widget.reelContent.reels.id),
+                                child: CircleAvatar(
+                                  backgroundImage: NetworkImage(
+                                    widget.reelContent.reels.profilePicturePath,
+                                  ),
+                                  radius: 18,
                                 ),
-                                radius: 18,
                               ),
                               const SizedBox(width: 10),
                               Column(

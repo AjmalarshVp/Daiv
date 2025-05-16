@@ -2,6 +2,7 @@
   "hi": [
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
+    "daivMudras",
     "tryAgainF",
     "noAudio",
     "areYouSureDelete",
@@ -16,17 +17,26 @@
     "writeYourReview",
     "shopNow",
     "noDescriptionAvailable",
-    "addQuantity"
+    "addQuantity",
+    "createYourMandir",
+    "createYourMandirTagline1",
+    "createYourMandirTagline2",
+    "noClipsPosted"
   ],
 
   "kn": [
     "enterValidPincode",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
+    "daivMudras",
     "navagrahaShanti",
     "noAudio",
     "areYouSureDelete",
     "delete",
-    "myCoins"
+    "myCoins",
+    "createYourMandir",
+    "createYourMandirTagline1",
+    "createYourMandirTagline2",
+    "noClipsPosted"
   ]
 }
