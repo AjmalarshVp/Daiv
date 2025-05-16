@@ -6,7 +6,6 @@ import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
@@ -21,7 +20,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController controller;
-  late VideoPlayerController controller2;
+  // late VideoPlayerController controller2;
   bool isInitialized = false;
   bool hasNavigated = false;
   final ValueNotifier<bool> isInitialised = ValueNotifier<bool>(false);
@@ -30,13 +29,13 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    controller = VideoPlayerController.asset("assets/video/Splash_BG.mp4")
+    controller = VideoPlayerController.asset(AssetsPath.splashVideo)
       ..initialize();
-    controller2 = VideoPlayerController.asset(AssetsPath.splashVideo)
-      ..initialize();
+    // controller2 = VideoPlayerController.asset(AssetsPath.splashVideo)
+    //   ..initialize();
 
     controller.play();
-    controller2.play();
+    // controller2.play();
 
     // controller.addListener(() {
     //   if (controller.value.isInitialized) {
@@ -96,7 +95,7 @@ class _SplashScreenState extends State<SplashScreen>
                         SizedBox(
                           height: MediaQuery.of(context).size.height,
                           width: MediaQuery.of(context).size.width,
-                          child: Center(child: VideoPlayer(controller2)),
+                          child: Center(child: VideoPlayer(controller)),
                         ),
                         // Align(
                         //   child: AspectRatio(

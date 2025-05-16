@@ -125,128 +125,117 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
         searchIcon: true,
         notificationIcon: true,
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white
-          // image: DecorationImage(
-          //   image: AssetImage(
-          //     AssetsPath.signUpCover,
-          //   ),
-          //   fit: BoxFit.fill,
-          // ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Colors.white54,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                padding: const EdgeInsets.all(3),
+                child: TabBar(
+                  tabAlignment: TabAlignment.fill,
+                  controller: _tabController,
+                  dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
+                  labelColor: theme.primaryColor,
+                  labelStyle:
+                      theme.extension<TextStyleThemeExtension>()!.bold14,
+                  unselectedLabelStyle: theme
+                      .extension<TextStyleThemeExtension>()!
+                      .bold14
+                      ?.copyWith(color: const Color(0xFF8D8E9F)),
+                  unselectedLabelColor: theme
+                      .extension<BottomNavigationBarThemeData>()
+                      ?.unselectedItemColor,
+                  indicator: BoxDecoration(
+                    border: Border.all(color: const Color(0xffF7F7F7)),
                     borderRadius: BorderRadius.circular(10),
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withOpacity(0.14),
+                        blurRadius: 3,
+                        spreadRadius: 1,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
                   ),
-                  padding: const EdgeInsets.all(3),
-                  child: TabBar(
-                    tabAlignment: TabAlignment.fill,
-                    controller: _tabController,
-                    dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
-                    labelColor: theme.primaryColor,
-                    labelStyle:
-                        theme.extension<TextStyleThemeExtension>()!.bold14,
-                    unselectedLabelStyle: theme
-                        .extension<TextStyleThemeExtension>()!
-                        .bold14
-                        ?.copyWith(color: const Color(0xFF8D8E9F)),
-                    unselectedLabelColor: theme
-                        .extension<BottomNavigationBarThemeData>()
-                        ?.unselectedItemColor,
-                    indicator: BoxDecoration(
-                      border: Border.all(color: const Color(0xffF7F7F7)),
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF000000).withOpacity(0.14),
-                          blurRadius: 3,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    onTap: (index) {
-                      // _fetchPredictionForTab(index); // Ensure this is invoked
-                    },
-                    tabs: List.generate(
-                      tabs.length,
-                      (index) => Tab(text: tabs[index]),
-                    ),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  onTap: (index) {
+                    // _fetchPredictionForTab(index); // Ensure this is invoked
+                  },
+                  tabs: List.generate(
+                    tabs.length,
+                    (index) => Tab(text: tabs[index]),
                   ),
                 ),
-                BlocProvider(
-                  create: (context) => _astroBloc,
-                  child: BlocConsumer<AstroBloc, AstroState>(
-                    listener: (context, state) {
-                      if (state is AstroErrorState) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(state.message)),
-                        );
-                      }
-                    },
-                    builder: (context, state) {
-                      if (state is AstroLoadingState) {
-                        return const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+              ),
+              BlocProvider(
+                create: (context) => _astroBloc,
+                child: BlocConsumer<AstroBloc, AstroState>(
+                  listener: (context, state) {
+                    if (state is AstroErrorState) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(state.message)),
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state is AstroLoadingState) {
+                      return const Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircularProgressIndicator(),
+                        ],
+                      );
+                    } else if (state is AstroPredictionLoadedState) {
+                      // Update astroDetails with new state data
+
+                      return Expanded(
+                        child: TabBarView(
+                          controller: _tabController,
                           children: [
-                            CircularProgressIndicator(),
+                            AstroDetailsCard(
+                              zodiac: widget.zodiac,
+                              icon: widget.icon,
+                              firstAstroDetail: astroDetails.first,
+                            ),
+                            AstroDetailsCard(
+                              zodiac: widget.zodiac,
+                              icon: widget.icon,
+                              firstAstroDetail: astroDetails.first,
+                            ),
+                            AstroDetailsCard(
+                              zodiac: widget.zodiac,
+                              icon: widget.icon,
+                              firstAstroDetail: astroDetails.first,
+                            ),
                           ],
-                        );
-                      } else if (state is AstroPredictionLoadedState) {
-                        // Update astroDetails with new state data
-
-                        return Expanded(
-                          child: TabBarView(
-                            controller: _tabController,
-                            children: [
-                              AstroDetailsCard(
-                                zodiac: widget.zodiac,
-                                icon: widget.icon,
-                                firstAstroDetail: astroDetails.first,
-                              ),
-                              AstroDetailsCard(
-                                zodiac: widget.zodiac,
-                                icon: widget.icon,
-                                firstAstroDetail: astroDetails.first,
-                              ),
-                              AstroDetailsCard(
-                                zodiac: widget.zodiac,
-                                icon: widget.icon,
-                                firstAstroDetail: astroDetails.first,
-                              ),
-                            ],
-                          ),
-                        );
-                      } else if (state is AstroErrorState) {
-                        return Center(
-                          child: Text(
-                            'Error: ${state.message}',
-                            style: style.medium14?.copyWith(color: Colors.red),
-                          ),
-                        );
-                      }
-
-                      return Center(
-                        child: Text(
-                          appLocalization.pleaseWait,
-                          style: style.medium14,
                         ),
                       );
-                    },
-                  ),
+                    } else if (state is AstroErrorState) {
+                      return Center(
+                        child: Text(
+                          'Error: ${state.message}',
+                          style: style.medium14?.copyWith(color: Colors.red),
+                        ),
+                      );
+                    }
+
+                    return Center(
+                      child: Text(
+                        appLocalization.pleaseWait,
+                        style: style.medium14,
+                      ),
+                    );
+                  },
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

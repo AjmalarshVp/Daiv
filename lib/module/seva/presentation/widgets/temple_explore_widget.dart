@@ -10,12 +10,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class TempleExploreWidget extends StatefulWidget {
-  const TempleExploreWidget({
+  TempleExploreWidget({
     super.key,
     required this.temples,
+    required this.exploreTemples,
   });
 
   final List<Content> temples;
+  TempleExploreModel? exploreTemples;
 
   @override
   State<TempleExploreWidget> createState() => _TempleExploreWidgetState();
@@ -37,7 +39,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
     final size = MediaQuery.of(context).size;
     return ListView.builder(
       scrollDirection: Axis.horizontal,
-      itemCount: widget.temples.length > 3 ? 3 : widget.temples.length,
+      itemCount: widget.temples.length > 5 ? 5 : widget.temples.length,
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
         final temple = widget.temples[index];
@@ -48,142 +50,190 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
           ),
           child: Padding(
             padding: const EdgeInsets.all(10.0),
-            child: Container(
-              width: size.width / 1.75,
-              decoration: BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF000000).withOpacity(0.14),
-                    blurRadius: 3,
-                    spreadRadius: 1,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Stack(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(
-                              right: 10, left: 1, top: 10, bottom: 10),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              temple.templeThumbnailUrl ?? '',
-                              errorBuilder: (_, __, ___) {
-                                return const SizedBox(
-                                  height: 190,
-                                  width: double.maxFinite,
-                                );
-                              },
-                              fit: BoxFit.cover,
-                              height: 190,
-                              width: double.maxFinite,
-                            ),
-                          ),
+            child: index > 3
+                ? GestureDetector(
+                    onTap: () {
+                      context.push(
+                        Routes.allExploreTempleScreen,
+                        extra: widget.exploreTemples,
+                      );
+                    },
+                    child: Card(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.5),
+                          boxShadow: [
+                            // BoxShadow(
+                            //   color: const Color(0xFF000000).withOpacity(0.14),
+                            //   // color: Colors.white,
+                            //   blurRadius: 3,
+                            //   spreadRadius: 1,
+                            //   // offset: const Offset(0, 5),
+                            // ),
+                          ],
+                          // color: Colors.white,
+                          // color: Colors.white.withOpacity(0.75),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        // Positioned(
-                        //   top: 15,
-                        //   right: 15,
-                        //   child: GestureDetector(
-                        //     onTap: () {
-                        //       context.read<SevaBloc>().add(
-                        //             AddTempleToFavEvent(
-                        //               temple.templeId.toString(),
-                        //             ),
-                        //           );
-                        //
-                        //       setState(() {
-                        //         likedList[index] = !likedList[index];
-                        //       });
-                        //
-                        //       String bottomSheetText = likedList[index]
-                        //           ? "Added to Favorites"
-                        //           : "Removed from Favorites";
-                        //
-                        //       String bottomSheetIcon = likedList[index]
-                        //           ? SvgIcons.checkicon
-                        //           : SvgIcons.cross_icon;
-                        //
-                        //       showModalBottomSheet(
-                        //         context: context,
-                        //         isDismissible: false,
-                        //         shape: const RoundedRectangleBorder(
-                        //           borderRadius: BorderRadius.vertical(
-                        //             top: Radius.circular(20),
-                        //           ),
-                        //         ),
-                        //         builder: (context) {
-                        //           Future.delayed(Duration(seconds: 2), () {
-                        //             Navigator.of(context).pop();
-                        //           });
-                        //
-                        //           return Container(
-                        //             height: 110.h,
-                        //             alignment: Alignment.center,
-                        //             child: Row(
-                        //               mainAxisAlignment:
-                        //                   MainAxisAlignment.center,
-                        //               children: [
-                        //                 CustomSvgIcons(
-                        //                   icon: bottomSheetIcon,
-                        //                   height: 25.h,
-                        //                   width: 25.w,
-                        //                 ),
-                        //                 10.wGap,
-                        //                 Text(
-                        //                   bottomSheetText,
-                        //                   style: Theme.of(context)
-                        //                       .extension<
-                        //                           TextStyleThemeExtension>()
-                        //                       ?.bold18!,
-                        //                 ),
-                        //               ],
-                        //             ),
-                        //           );
-                        //         },
-                        //       );
-                        //     },
-                        //     child: CustomSvgIcons(
-                        //       icon: likedList[index]
-                        //           ? SvgIcons.favFilledIcon
-                        //           : SvgIcons.favIcon,
-                        //     ),
-                        //   ),
-                        // ),
-                      ],
-                    ),
-                    5.hGap,
-                    Padding(
-                      padding: const EdgeInsets.only(left: 0),
-                      child: Text(
-                        temple.templeName ?? '',
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.bold14!,
-                      ),
-                    ),
-                    5.hGap,
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            temple.mainDeityName ?? '',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                        width: size.width / 1.9,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Center(
+                              child: Text(
+                            "See More All Temples Offering Seva's",
+                            textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
-                                ?.bold14!,
-                          ),
+                                ?.bold16!
+                                .copyWith(
+                                    color: Theme.of(context).primaryColor),
+                          )),
                         ),
-                        5.wGap,
-                        /* CustomSvgIcons(
+                      ),
+                    ),
+                  )
+                : Container(
+                    width: size.width / 1.8,
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        // BoxShadow(
+                        //   color: const Color(0xFF000000).withOpacity(0.14),
+                        //   // color: Colors.white,
+                        //   blurRadius: 3,
+                        //   spreadRadius: 1,
+                        //   // offset: const Offset(0, 5),
+                        // ),
+                      ],
+                      // color: Colors.white,
+                      color: Colors.white.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Stack(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    right: 10, left: 1, top: 10, bottom: 10),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    temple.templeThumbnailUrl ?? '',
+                                    errorBuilder: (_, __, ___) {
+                                      return const SizedBox(
+                                        height: 190,
+                                        width: double.maxFinite,
+                                      );
+                                    },
+                                    fit: BoxFit.cover,
+                                    height: 190,
+                                    width: double.maxFinite,
+                                  ),
+                                ),
+                              ),
+                              // Positioned(
+                              //   top: 15,
+                              //   right: 15,
+                              //   child: GestureDetector(
+                              //     onTap: () {
+                              //       context.read<SevaBloc>().add(
+                              //             AddTempleToFavEvent(
+                              //               temple.templeId.toString(),
+                              //             ),
+                              //           );
+                              //
+                              //       setState(() {
+                              //         likedList[index] = !likedList[index];
+                              //       });
+                              //
+                              //       String bottomSheetText = likedList[index]
+                              //           ? "Added to Favorites"
+                              //           : "Removed from Favorites";
+                              //
+                              //       String bottomSheetIcon = likedList[index]
+                              //           ? SvgIcons.checkicon
+                              //           : SvgIcons.cross_icon;
+                              //
+                              //       showModalBottomSheet(
+                              //         context: context,
+                              //         isDismissible: false,
+                              //         shape: const RoundedRectangleBorder(
+                              //           borderRadius: BorderRadius.vertical(
+                              //             top: Radius.circular(20),
+                              //           ),
+                              //         ),
+                              //         builder: (context) {
+                              //           Future.delayed(Duration(seconds: 2), () {
+                              //             Navigator.of(context).pop();
+                              //           });
+                              //
+                              //           return Container(
+                              //             height: 110.h,
+                              //             alignment: Alignment.center,
+                              //             child: Row(
+                              //               mainAxisAlignment:
+                              //                   MainAxisAlignment.center,
+                              //               children: [
+                              //                 CustomSvgIcons(
+                              //                   icon: bottomSheetIcon,
+                              //                   height: 25.h,
+                              //                   width: 25.w,
+                              //                 ),
+                              //                 10.wGap,
+                              //                 Text(
+                              //                   bottomSheetText,
+                              //                   style: Theme.of(context)
+                              //                       .extension<
+                              //                           TextStyleThemeExtension>()
+                              //                       ?.bold18!,
+                              //                 ),
+                              //               ],
+                              //             ),
+                              //           );
+                              //         },
+                              //       );
+                              //     },
+                              //     child: CustomSvgIcons(
+                              //       icon: likedList[index]
+                              //           ? SvgIcons.favFilledIcon
+                              //           : SvgIcons.favIcon,
+                              //     ),
+                              //   ),
+                              // ),
+                            ],
+                          ),
+                          5.hGap,
+                          Padding(
+                            padding: const EdgeInsets.only(left: 0),
+                            child: Text(
+                              temple.templeName ?? '',
+                              maxLines: 1,
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.bold12!
+                                  .copyWith(),
+                            ),
+                          ),
+                          5.hGap,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  temple.mainDeityName ?? '',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .extension<TextStyleThemeExtension>()
+                                      ?.bold14!
+                                      .copyWith(
+                                          color: Colors.grey, fontSize: 13),
+                                ),
+                              ),
+                              5.wGap,
+                              /* CustomSvgIcons(
                           icon: SvgIcons.starIcon,
                           height: 15,
                         ),
@@ -206,32 +256,32 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                               ?.greyRegular10!
                               .copyWith(fontSize: 14),
                         ),*/
-                      ],
-                    ),
-                    5.hGap,
-                    Row(
-                      children: [
-                        CustomSvgIcons(icon: SvgIcons.locationIcon),
-                        5.wGap,
-                        Expanded(
-                          child: Text(
-                            temple.address ?? '',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context)
-                                .extension<TextStyleThemeExtension>()
-                                ?.medium13!
-                                .copyWith(
-                                  color: Colors.black,
-                                ),
+                            ],
                           ),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            ),
+                          5.hGap,
+                          Row(
+                            children: [
+                              CustomSvgIcons(icon: SvgIcons.locationIcon),
+                              5.wGap,
+                              Expanded(
+                                child: Text(
+                                  temple.address ?? '',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .extension<TextStyleThemeExtension>()
+                                      ?.medium13!
+                                      .copyWith(
+                                        color: Colors.black,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
           ),
         );
       },

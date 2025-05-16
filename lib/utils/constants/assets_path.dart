@@ -215,6 +215,7 @@ class AssetsPath {
   static const loginBg = "assets/images/login_bg.png";
   static const commonBg = "assets/images/common_bg.png";
   static const commonButtonBg = "assets/images/button_bg.png";
+
   static const templeBanner ="assets/png/temple_banner.png";
   static const category1 ="assets/png/category1.png";
   static const category2 ="assets/png/category2.png";
@@ -231,6 +232,25 @@ class AssetsPath {
   static const hanumanJi ="assets/png/hanumanji.png";
   static const poojaCompletedBanner ="assets/png/pooja_completed_banner.png";
   static const diyaBannerImage ="assets/png/diya_image.png";
+
+  static const daily_right_top = "assets/images/right_top.png";
+  static const daily_right_bottom = "assets/images/right_bottom.png";
+  static const daily_left_top = "assets/images/left_top.png";
+  static const daily_left_bottom = "assets/images/left_bottom.png";
+  static const ohm_bg = "assets/images/ohm.png";
+  static const bhagya_Chakra_Icon = "assets/icon/bhagya_chakra_icon.png";
+  static const calender_icon = "assets/icon/calender_icon.png";
+  static const pathra_icon = "assets/icon/pathra_icon.png";
+  static const qustion_icon = "assets/icon/qustion_icon.png";
+  static const deepImage = "assets/png/deep_img.png";
+  static const clipLikeIcon = "assets/png/like_button.png";
+  static const clipUnLikeIcon = "assets/png/unlik_button.png";
+  static const goldenButtonBG = "assets/png/golden_button.png";
+  static const punchanBg  = "assets/png/punchanBg.png";
+  static const ruby  = "assets/images/ruby.png";
+  static const tutorial3  = "assets/images/My_temple.png";
+  static const calenderBg  = "assets/images/calender_bg.png";
+
 }
 
 class GifPath {
@@ -241,10 +261,15 @@ class GifPath {
   static const chakraImage = "assets/png/chakra_image.png";
   static const tarotCard = "assets/png/tarot_card.png";
   static const heartIcon = "assets/png/health_icon.png";
-  static const health = "assets/png/health_icon.png";
-  static const loveIcon = "assets/png/love_icon.png";
-  static const moneyIcon = "assets/png/money_icon.png";
-  static const careerIcon = "assets/png/career_icon.png";
+  static const health = "assets/gif/cardio.gif";
+  static const loveIcon = "assets/gif/valentines-day.gif";
+  static const moneyIcon = "assets/gif/wallet.gif";
+  static const careerIcon = "assets/gif/job.gif";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
+  static const clipFavAnimation = "assets/lottie/clip_fav_animation.json";
+  static const tap = "assets/lottie/Tap.json";
+  static const swipeRight = "assets/lottie/swipe_right.json";
+  static const swipeLeft = "assets/lottie/swipe_left.json";
+  static const swipeUp = "assets/lottie/swipe_up.json";
 // static const meditationGif = "assets/gif/meditation.gif";
 }

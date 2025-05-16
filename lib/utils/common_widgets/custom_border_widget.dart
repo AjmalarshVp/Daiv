@@ -25,14 +25,18 @@ class GradientBorderContainer extends StatelessWidget {
         colors: gradientColors,
         borderRadius: borderRadius,
       ),
-      child: Container(
-        alignment: Alignment.center,
-        height: height,
-        width: width,
-        padding: padding ?? EdgeInsets.all(
-          12,
+      child: Padding(
+        padding: const EdgeInsets.all(2.0),
+        child: Container(
+          color: Colors.white,
+          alignment: Alignment.center,
+          height: height,
+          width: width,
+          padding: padding ?? EdgeInsets.all(
+            12,
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
   }

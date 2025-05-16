@@ -5,6 +5,7 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +161,40 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           notificationIcon: true,
           searchIcon: true,
           cartIcon: false,
+          action: [
+            CustomSvgIcons(
+              icon: SvgIcons.notificationIcon,
+              onTap: () => context.push(Routes.notificationAllPage),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            CustomSvgIcons(
+              icon: SvgIcons.calendar2,
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(16)),
+                  ),
+                  isScrollControlled: true,
+                  // Optional: use if calendar needs full height
+                  builder: (context) {
+                    return const Padding(
+                      padding: EdgeInsets.only(
+                          // bottom: MediaQuery.of(context).viewInsets.bottom,
+                          ),
+                      child: CalenderWidget(),
+                    );
+                  },
+                );
+              },
+            ),
+            SizedBox(
+              width: 15,
+            )
+          ],
         ),
         backgroundColor: Colors.white,
         body: Stack(
@@ -172,7 +207,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
             // ),
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(0.0),
                 child: Column(
                   children: [
                     Container(
@@ -181,71 +216,72 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                         color: Colors.white54,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      padding: const EdgeInsets.all(3),
-                      child: TabBar(
-                        tabAlignment: TabAlignment.fill,
-                        controller: _tabController,
-                        dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
-                        labelColor: theme.primaryColor,
-                        labelStyle:
-                            theme.extension<TextStyleThemeExtension>()!.bold14,
-                        unselectedLabelStyle: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .bold14
-                            ?.copyWith(color: const Color(0xFF8D8E9F)),
-                        unselectedLabelColor: theme
-                            .extension<BottomNavigationBarThemeData>()
-                            ?.unselectedItemColor,
-                        indicatorWeight: 0,
-                        indicator: BoxDecoration(
-                          border: Border.all(color: const Color(0xffF7F7F7)),
-                          borderRadius: BorderRadius.circular(10),
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF000000).withOpacity(0.14),
-                              blurRadius: 3,
-                              spreadRadius: 1,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        indicatorColor: Colors.grey,
-                        indicatorPadding: EdgeInsets.zero,
-                        padding: EdgeInsets.zero,
-                        labelPadding: EdgeInsets.zero,
-                        onTap: (index) {
-                          if (index == 1) {
-                            // Check if the second tab is selected
-                            final date =
-                                selectedDate; // Ensure this is available in the scope
-                            print("Fetching Panchang data for date: $date");
-
-                            // Dispatch event to AstroBloc for fetching Panchang data
-                            _bloc.add(FetchAstroPanchangEvent(date));
-                          }
-                        },
-                        tabs: List.generate(
-                          tabs.length,
-                          (index) => Tab(
-                            text: tabs[index],
-                          ),
-                        ),
-                      ),
+                      // padding: const EdgeInsets.all(3),
+                      // child: TabBar(
+                      //   tabAlignment: TabAlignment.fill,
+                      //   controller: _tabController,
+                      //   dividerColor: const Color(0xffF7F7F7).withOpacity(0.02),
+                      //   labelColor: theme.primaryColor,
+                      //   labelStyle:
+                      //       theme.extension<TextStyleThemeExtension>()!.bold14,
+                      //   unselectedLabelStyle: theme
+                      //       .extension<TextStyleThemeExtension>()!
+                      //       .bold14
+                      //       ?.copyWith(color: const Color(0xFF8D8E9F)),
+                      //   unselectedLabelColor: theme
+                      //       .extension<BottomNavigationBarThemeData>()
+                      //       ?.unselectedItemColor,
+                      //   indicatorWeight: 0,
+                      //   indicator: BoxDecoration(
+                      //     border: Border.all(color: const Color(0xffF7F7F7)),
+                      //     borderRadius: BorderRadius.circular(10),
+                      //     color: Colors.white,
+                      //     boxShadow: [
+                      //       BoxShadow(
+                      //         color: const Color(0xFF000000).withOpacity(0.14),
+                      //         blurRadius: 3,
+                      //         spreadRadius: 1,
+                      //         offset: const Offset(0, 5),
+                      //       ),
+                      //     ],
+                      //   ),
+                      //   indicatorSize: TabBarIndicatorSize.tab,
+                      //   indicatorColor: Colors.grey,
+                      //   indicatorPadding: EdgeInsets.zero,
+                      //   padding: EdgeInsets.zero,
+                      //   labelPadding: EdgeInsets.zero,
+                      //   onTap: (index) {
+                      //     if (index == 1) {
+                      //       // Check if the second tab is selected
+                      //       final date =
+                      //           selectedDate; // Ensure this is available in the scope
+                      //       print("Fetching Panchang data for date: $date");
+                      //
+                      //       // Dispatch event to AstroBloc for fetching Panchang data
+                      //       _bloc.add(FetchAstroPanchangEvent(date));
+                      //     }
+                      //   },
+                      //   tabs: List.generate(
+                      //     tabs.length,
+                      //     (index) => Tab(
+                      //       text: tabs[index],
+                      //     ),
+                      //   ),
+                      // ),
                     ),
                     10.hGap,
                     // if (state is AstroPanchangLoadedState ||
                     //     state is AstroPredictionLoadedState)
-                    Expanded(
-                      child: TabBarView(
-                        controller: _tabController,
-                        children: const [
-                          HeroScopeWidgets(),
-                          PanchangWidget(),
-                          CalenderWidget()
-                        ],
-                      ),
+                    const Expanded(
+                      child: HeroScopeWidgets(),
+                      // TabBarView(
+                      //   controller: _tabController,
+                      //   children: const [
+                      //
+                      //    PanchangWidget(),
+                      // CalenderWidget()
+                      //   ],
+                      // ),
                     )
                     // else
                     //   const CircularProgressIndicator(),

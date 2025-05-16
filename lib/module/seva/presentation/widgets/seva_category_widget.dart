@@ -222,16 +222,18 @@ class CommonSeeMoreListTile extends StatelessWidget {
     return Row(
       children: [
         Container(
+            // color: Colors.red,
             width: 30,
+            height: 30,
             child: Image.asset(
-              "assets/png/Group 3.png",
-              fit: BoxFit.contain,
+              AssetsPath.deepImage,
+              fit: BoxFit.cover,
             )),
         8.wGap,
         SizedBox(
           width: MediaQuery.of(context).size.width * 0.55,
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(top: 5),
             child: Text(
               txt,
               overflow: TextOverflow.ellipsis,

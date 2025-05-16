@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:fvp/fvp.dart' as fvp;
+// import 'package:fvp/fvp.dart' as fvp;
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'firebase_options.dart';
@@ -30,7 +30,7 @@ Future<void> main() async {
   ]);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  fvp.registerWith();
+  // fvp.registerWith();
   await Hive.initFlutter();
   Hive.registerAdapter(LocalTempleAdapter());
   await Hive.openBox<LocalTemple>('localTemple');

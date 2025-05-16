@@ -6,6 +6,7 @@ import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
+import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
@@ -167,6 +168,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/home_screen/presentation/widgets/search_widget.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
@@ -174,6 +176,7 @@ import '../../module/seva/presentation/screens/single_seemore_temple_community.d
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
+import '../../module/temple/presentation/screens/tooltip.dart';
 // import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
@@ -181,7 +184,8 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
+      builder: (context, state) =>  const SplashScreen()
+          // SwipeTutorialPage(),
     ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -827,10 +831,15 @@ final router = GoRouter(
       builder: (context, state) => const SevaLandingScreen(),
     ),
     GoRoute(
+
       path: Routes.otherProfileLandingScreen,
       builder: (context, state) => OtherProfileLandingPage(
         userId:state.extra as int,
       ),
+
+      path: Routes.panchangWidget,
+      builder: (context, state) => const PanchangWidget(),
+
     ),
   ],
 );

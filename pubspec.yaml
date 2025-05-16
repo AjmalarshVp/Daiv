@@ -73,7 +73,7 @@ dependencies:
   firebase_core: ^3.9.0
   flutter_local_notifications: ^18.0.1
   android_id: ^0.4.0
-  fvp: ^0.29.0
+#  fvp: ^0.29.0
   app_links: ^6.3.3
   permission_handler: ^11.4.0
   geocoding: ^3.0.0
@@ -127,6 +127,7 @@ flutter:
     - assets/pdf/
     - assets/templeimage/
     - assets/video/
+    - assets/icon/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
