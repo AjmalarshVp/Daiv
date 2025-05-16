@@ -67,13 +67,14 @@ class _TempleScreenState extends State<TempleScreen>
   late PageController _horizontalController = PageController(initialPage: 2);
 
   int currentHorizontalPage = 2;
-  final List<String> avatarImages = [
-    AssetsPath.god1,
-    AssetsPath.god2,
-    AssetsPath.god3,
-    AssetsPath.god1,
-    AssetsPath.god2,
-  ];
+
+  // final List<String> avatarImages = [
+  //   AssetsPath.god1,
+  //   AssetsPath.god2,
+  //   AssetsPath.god3,
+  //   AssetsPath.god1,
+  //   AssetsPath.god2,
+  // ];
   final List<List<String>> verticalImages = [
     [AssetsPath.god1, AssetsPath.god2],
     [
@@ -184,12 +185,12 @@ class _TempleScreenState extends State<TempleScreen>
     final screenWidth = MediaQuery.of(context).size.width;
     final avatarSpacing = 40.0;
 
-    List<int> sortedIndices = List.generate(avatarImages.length, (i) => i);
-    sortedIndices.sort((a, b) {
-      double da = (a - currentPage).abs();
-      double db = (b - currentPage).abs();
-      return db.compareTo(da);
-    });
+    // List<int> sortedIndices = List.generate(avatarImages.length, (i) => i);
+    // sortedIndices.sort((a, b) {
+    //   double da = (a - currentPage).abs();
+    //   double db = (b - currentPage).abs();
+    //   return db.compareTo(da);
+    // });
     final appLocalizations = AppLocalizations.of(context)!;
     final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
     return BlocProvider(
@@ -255,7 +256,7 @@ class _TempleScreenState extends State<TempleScreen>
                                                     .toDouble();
 
                                         List<int> sortedIndices = List.generate(
-                                            avatarImages.length, (i) => i);
+                                            state.gods.length, (i) => i);
                                         sortedIndices.sort((a, b) =>
                                             ((a - currentPage).abs()).compareTo(
                                                 (b - currentPage).abs()));
@@ -294,7 +295,7 @@ class _TempleScreenState extends State<TempleScreen>
                                     Positioned.fill(
                                       child: PageView.builder(
                                         controller: _pageController,
-                                        itemCount: avatarImages.length,
+                                        itemCount: state.gods.length,
                                         onPageChanged: (int) {
                                           _horizontalController.animateToPage(
                                             int,
@@ -332,26 +333,28 @@ class _TempleScreenState extends State<TempleScreen>
                 child: Stack(
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      padding: EdgeInsets.symmetric(horizontal: 0.w),
                       child: BlocProvider(
                         create: (_) => _bloc,
                         child: Column(
                           children: [
-                            SizedBox(
-                              height: 260.h,
-                              width: 90.w,
-                              child: CustomLottieAnimation(
-                                assets: LottieAnimation.bellAnimation,
-                                controller: _bellController,
-                                onLoaded: (composition) {
-                                  _bellController.duration =
-                                      composition.duration;
-                                },
-                              ),
-                            ),
+                            // SizedBox(
+                            //   height: 260.h,
+                            //   width: 90.w,
+                            //   child: CustomLottieAnimation(
+                            //     assets: LottieAnimation.bellAnimation,
+                            //     controller: _bellController,
+                            //     onLoaded: (composition) {
+                            //       _bellController.duration =
+                            //           composition.duration;
+                            //     },
+                            //   ),
+                            // ),
                             10.hGap,
-                            SizedBox(
-                              height: 510.h,
+                            Container(
+                              color: Colors.transparent,
+                              height: MediaQuery.of(context).size.height - 100,
+                              width: MediaQuery.of(context).size.width,
                               child: Stack(
                                 alignment: Alignment.bottomCenter,
                                 children: [
@@ -369,7 +372,7 @@ class _TempleScreenState extends State<TempleScreen>
                                               child: PageView.builder(
                                                 controller:
                                                     _horizontalController,
-                                                itemCount: avatarImages.length,
+                                                itemCount: state.gods.length,
                                                 itemBuilder: (context, hIndex) {
                                                   final item =
                                                       state.gods[hIndex];
@@ -382,8 +385,10 @@ class _TempleScreenState extends State<TempleScreen>
                                                   return PageView.builder(
                                                     scrollDirection:
                                                         Axis.vertical,
-                                                    itemCount:
-                                                        state.gods.length,
+                                                    itemCount: state
+                                                        .gods[hIndex]
+                                                        .deityData
+                                                        .length,
                                                     // verticalImages[hIndex]
                                                     //     .length,
                                                     itemBuilder:
@@ -395,8 +400,12 @@ class _TempleScreenState extends State<TempleScreen>
                                                             const EdgeInsets
                                                                 .all(0),
                                                         child: Image.file(
-                                                          File(item.parentDietyUrl),
-                                                          fit: BoxFit.contain,
+                                                          File(vIndex == 0
+                                                              ? item
+                                                                  .parentDietyUrl
+                                                              : item.deityData[
+                                                                  vIndex]),
+                                                          fit: BoxFit.cover,
                                                         ),
                                                       );
                                                     },

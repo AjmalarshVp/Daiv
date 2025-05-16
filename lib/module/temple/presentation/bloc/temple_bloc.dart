@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
 import 'package:daiv/module/temple/model/arti_search_model.dart';
@@ -106,7 +107,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
                       beejMantraUrl: e.beejMantraPath,
                       stotraUrl: e.stotraPath,
                       parentDietyUrl: e.imagePath,
-                      deityData: [],
+                      deityData: e.extraImagePaths??[],
                       stotraId: e.id,
                       isCurrent: false,
                     ))
@@ -118,17 +119,17 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
         GetConfiguredTempleModel data = await repository.getConfiguredTemple();
         for (var item in data.frameDietyUrlMapList) {
           await downloadAndSaveFile(
-            item.beejMantraUrl,
-            '${item.parentId}-beejMantra.mp3',
-            item.parentId,
-            item.parentDietyUrl,
-          );
+              item.beejMantraUrl,
+              '${item.parentId}-beejMantra.mp3',
+              item.parentId,
+              item.parentDietyUrl,
+              item.deityData);
           await downloadAndSaveFile(
-            item.stotraUrl,
-            '${item.parentId}-stotra.mp3',
-            item.parentId,
-            item.parentDietyUrl,
-          );
+              item.stotraUrl,
+              '${item.parentId}-stotra.mp3',
+              item.parentId,
+              item.parentDietyUrl,
+              item.deityData);
         }
         emit(TempleGodState(gods: data.frameDietyUrlMapList));
       }
@@ -176,6 +177,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     String fileName,
     int deityId,
     String imageUrl,
+    List<String> listOfImages,
   ) async {
     LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
 
@@ -209,6 +211,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
               ? path
               : (existingFile?.stotraPath ?? ""),
           imagePath: imagePath,
+          extraImagePaths: imageList,
         );
         await HiveHelper.saveFile(newFile);
 

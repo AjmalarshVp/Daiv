@@ -402,8 +402,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                 state.allDeity[index]
                                                     .beejMantraUrl,
                                                 state.allDeity[index].stotraUrl,
-                                                state.allDeity[index].deityData
-                                            ),
+                                                state
+                                                    .allDeity[index].deityData),
                                           );
                                           print('removed at $index');
                                         } else {
@@ -413,16 +413,18 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                 .toString());
                                             tempList.add(
                                               DietyModel(
-                                                state.allDeity[index].parentId,
-                                                state.allDeity[index]
-                                                    .parentDietyUrl,
-                                                state.allDeity[index].parentId
-                                                    .toString(),
-                                                state.allDeity[index]
-                                                    .beejMantraUrl,
-                                                state.allDeity[index].stotraUrl,
-                                                state.allDeity[index].deityData
-                                              ),
+                                                  state
+                                                      .allDeity[index].parentId,
+                                                  state.allDeity[index]
+                                                      .parentDietyUrl,
+                                                  state.allDeity[index].parentId
+                                                      .toString(),
+                                                  state.allDeity[index]
+                                                      .beejMantraUrl,
+                                                  state.allDeity[index]
+                                                      .stotraUrl,
+                                                  state.allDeity[index]
+                                                      .deityData),
                                             );
                                             print('added $index');
                                           } else {
@@ -447,7 +449,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                             borderRadius:
                                                 BorderRadius.circular(12),
                                             gradient: selectedIndex.contains(
-                                                    state.allDeity[index].parentId
+                                                    state.allDeity[index]
+                                                        .parentId
                                                         .toString())
                                                 ? theme
                                                     .extension<
@@ -542,18 +545,17 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                     if (selectedIndex.isNotEmpty) {
                       for (var i in tempList) {
                         await downloadAndSaveFile(
-                          i.beejMantraUrl,
-                          '${i.name}-beejMantra.mp3',
-                          int.parse(i.name),
-                          i.imageUrl,
-                          i.imageList
-                        );
+                            i.beejMantraUrl,
+                            '${i.name}-beejMantra.mp3',
+                            int.parse(i.name),
+                            i.imageUrl,
+                            i.imageList);
                         await downloadAndSaveFile(
-                          i.stotraUrl,
-                          '${i.name}-stotra.mp3',
-                          int.parse(i.name),
-                          i.imageUrl,i.imageList
-                        );
+                            i.stotraUrl,
+                            '${i.name}-stotra.mp3',
+                            int.parse(i.name),
+                            i.imageUrl,
+                            i.imageList);
                       }
                       HiveHelper.saveSelectedDeities(
                           selectedIndex.map((e) => int.parse(e)).toList());
@@ -573,19 +575,107 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     );
   }
 
-
+  // Future<(String, String)> downloadAndSaveFile(
+  //     String audioUrl,
+  //     String fileName,
+  //     int deityId,
+  //     String imageUrl,
+  //     List<String> imageList,
+  //     ) async {
+  //   LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
+  //
+  //   if (existingFile != null &&
+  //       ((fileName.contains("beejMantra") &&
+  //           existingFile.beejMantraPath.isNotEmpty) ||
+  //           (fileName.contains("stotra") &&
+  //               existingFile.stotraPath.isNotEmpty))) {
+  //     print("$fileName already exists in Hive. Skipping download.");
+  //     return fileName.contains("beejMantra")
+  //         ? (existingFile.beejMantraPath, existingFile.imagePath)
+  //         : (existingFile.stotraPath, existingFile.imagePath);
+  //   }
+  //
+  //   Directory appDocDir = await getApplicationDocumentsDirectory();
+  //   String audioPath = "${appDocDir.path}/$fileName";
+  //   String imagePath = '${appDocDir.path}/$deityId.jpg';
+  //
+  //   try {
+  //     // Download audio
+  //     var response = await Dio().download(audioUrl, audioPath,
+  //         onReceiveProgress: (received, total) {
+  //           if (total <= 0) {
+  //             downloadPercentageWithMessage = '';
+  //             return;
+  //           }
+  //           final percentage = (received / total * 100).toStringAsFixed(0);
+  //           print('percentage: $percentage');
+  //           setState(() {
+  //             if (fileName.contains('beejMantra')) {
+  //               downloadPercentageWithMessage =
+  //               'Setting up Beej Mantra $percentage%';
+  //             } else if (fileName.contains('stotra')) {
+  //               downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
+  //             } else {
+  //               downloadPercentageWithMessage = 'Creating your temple $percentage%';
+  //             }
+  //           });
+  //         });
+  //
+  //     // Download main image
+  //     var imageRes = await Dio().download(imageUrl, imagePath);
+  //
+  //     // Download additional images
+  //     for (int i = 0; i < imageList.length; i++) {
+  //       String imageUrl = imageList[i];
+  //       String imageSavePath = "${appDocDir.path}/$deityId\_extra_$i.jpg";
+  //
+  //       try {
+  //         var extraImageRes = await Dio().download(imageUrl, imageSavePath);
+  //         if (extraImageRes.statusCode == 200) {
+  //           print("Downloaded extra image $i for deityId $deityId");
+  //         } else {
+  //           print("Failed to download extra image $i");
+  //         }
+  //       } catch (e) {
+  //         print("Error downloading extra image $i: $e");
+  //       }
+  //     }
+  //
+  //     if (response.statusCode == 200 && imageRes.statusCode == 200) {
+  //       print("$fileName downloaded successfully!");
+  //
+  //       LocalTemple newFile = LocalTemple(
+  //         id: deityId,
+  //         beejMantraPath: fileName.contains("beejMantra")
+  //             ? audioPath
+  //             : (existingFile?.beejMantraPath ?? ""),
+  //         stotraPath: fileName.contains("stotra")
+  //             ? audioPath
+  //             : (existingFile?.stotraPath ?? ""),
+  //         imagePath: imagePath, extraImagePaths: ,
+  //       );
+  //       await HiveHelper.saveFile(newFile);
+  //       return (audioPath, imagePath);
+  //     } else {
+  //       throw Exception("Failed to download $fileName");
+  //     }
+  //   } catch (e) {
+  //     print("Error downloading $fileName: $e");
+  //     return ("", "");
+  //   }
+  // }
   Future<(String, String)> downloadAndSaveFile(
-      String audioUrl,
-      String fileName,
-      int deityId,
-      String imageUrl,
-      List<String> imageList,
-      ) async {
+    String audioUrl,
+    String fileName,
+    int deityId,
+    String imageUrl,
+    List<String> imageList,
+  ) async {
     LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
 
     if (existingFile != null &&
         ((fileName.contains("beejMantra") &&
-            existingFile.beejMantraPath.isNotEmpty) ||
+                existingFile.beejMantraPath.isNotEmpty) ||
             (fileName.contains("stotra") &&
                 existingFile.stotraPath.isNotEmpty))) {
       print("$fileName already exists in Hive. Skipping download.");
@@ -596,53 +686,52 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
 
     Directory appDocDir = await getApplicationDocumentsDirectory();
     String audioPath = "${appDocDir.path}/$fileName";
-    String imagePath = '${appDocDir.path}/$deityId.jpg';
+    String mainImagePath = '${appDocDir.path}/$deityId.jpg';
+    List<String> downloadedImagePaths = [];
 
     try {
-      // Download audio
+      // Download audio file
       var response = await Dio().download(audioUrl, audioPath,
           onReceiveProgress: (received, total) {
-            if (total <= 0) {
-              downloadPercentageWithMessage = '';
-              return;
-            }
-            final percentage = (received / total * 100).toStringAsFixed(0);
-            print('percentage: $percentage');
-            setState(() {
-              if (fileName.contains('beejMantra')) {
-                downloadPercentageWithMessage =
+        if (total <= 0) {
+          downloadPercentageWithMessage = '';
+          return;
+        }
+        final percentage = (received / total * 100).toStringAsFixed(0);
+        print('percentage: $percentage');
+        setState(() {
+          if (fileName.contains('beejMantra')) {
+            downloadPercentageWithMessage =
                 'Setting up Beej Mantra $percentage%';
-              } else if (fileName.contains('stotra')) {
-                downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
-              } else {
-                downloadPercentageWithMessage = 'Creating your temple $percentage%';
-              }
-            });
-          });
+          } else if (fileName.contains('stotra')) {
+            downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
+          } else {
+            downloadPercentageWithMessage = 'Creating your temple $percentage%';
+          }
+        });
+      });
 
       // Download main image
-      var imageRes = await Dio().download(imageUrl, imagePath);
+      var imageRes = await Dio().download(imageUrl, mainImagePath);
 
       // Download additional images
       for (int i = 0; i < imageList.length; i++) {
-        String imageUrl = imageList[i];
-        String imageSavePath = "${appDocDir.path}/$deityId\_extra_$i.jpg";
-
-        try {
-          var extraImageRes = await Dio().download(imageUrl, imageSavePath);
-          if (extraImageRes.statusCode == 200) {
-            print("Downloaded extra image $i for deityId $deityId");
-          } else {
-            print("Failed to download extra image $i");
-          }
-        } catch (e) {
-          print("Error downloading extra image $i: $e");
+        final imageUrl = imageList[i];
+        final localPath = '${appDocDir.path}/$deityId-extra-$i.jpg';
+        final extraRes = await Dio().download(imageUrl, localPath);
+        if (extraRes.statusCode == 200) {
+          downloadedImagePaths.add(localPath);
+        } else {
+          print('Failed to download extra image: $imageUrl');
         }
       }
 
       if (response.statusCode == 200 && imageRes.statusCode == 200) {
         print("$fileName downloaded successfully!");
-
+        print("downloadedImagePaths");
+        print(downloadedImagePaths.length);
+        print(downloadedImagePaths.first);
+        print(downloadedImagePaths);
         LocalTemple newFile = LocalTemple(
           id: deityId,
           beejMantraPath: fileName.contains("beejMantra")
@@ -651,12 +740,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
           stotraPath: fileName.contains("stotra")
               ? audioPath
               : (existingFile?.stotraPath ?? ""),
-          imagePath: imagePath,
+          imagePath: mainImagePath,
+          extraImagePaths: downloadedImagePaths,
         );
         await HiveHelper.saveFile(newFile);
-        return (audioPath, imagePath);
+        return (audioPath, mainImagePath);
       } else {
-        throw Exception("Failed to download $fileName");
+        throw Exception("Failed to download $fileName or image");
       }
     } catch (e) {
       print("Error downloading $fileName: $e");
@@ -664,14 +754,12 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     }
   }
 
-
   // Future<(String, String)> downloadAndSaveFile(
   //   String audioUrl,
   //   String fileName,
   //   int deityId,
-  //    String imageUrl,
-  //     List<String> imageList,
-  //
+  //   String imageUrl,
+  //   List<String> imageList,
   // ) async {
   //   LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
   //
@@ -726,6 +814,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   //             ? path
   //             : (existingFile?.stotraPath ?? ""),
   //         imagePath: imagePath,
+  //         extraImagePaths: [],
   //       );
   //       await HiveHelper.saveFile(newFile);
   //       return (path, imagePath);
@@ -951,16 +1040,15 @@ class DietyModel {
   final String stotraUrl;
   final List<String> imageList;
 
-  const DietyModel(
-      this.id,
-      this.imageUrl, this.name, this.beejMantraUrl, this.stotraUrl,this.imageList);
+  const DietyModel(this.id, this.imageUrl, this.name, this.beejMantraUrl,
+      this.stotraUrl, this.imageList);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! DietyModel) return false;
     return other.imageUrl == imageUrl;
-        // && other.i == name;
+    // && other.i == name;
   }
 
   @override
