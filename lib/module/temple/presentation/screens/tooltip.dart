@@ -1,10 +1,6 @@
-
-
-import 'package:daiv/module/favourites/presentation/screens/book_seemore_screen.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:gif/gif.dart';
 import 'package:lottie/lottie.dart';
 
 class SwipeTutorialPage extends StatefulWidget {
@@ -30,24 +26,6 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
-
-  final List<Map<String, String>> deities = [
-    {
-      'name': 'Ganesha',
-      'image':
-          'https://i.pinimg.com/736x/c3/a1/05/c3a105435a7f016b34ec83820ffea930.jpg'
-    },
-    {
-      'name': 'Lakshmi',
-      'image':
-          'https://thumbs.dreamstime.com/b/lord-radha-krishna-beautiful-wallpaper-hindu-god-radha-krishna-wallpaper-colorful-background-163714569.jpg',
-    },
-    {
-      'name': 'Shiva',
-      'image':
-          'https://i.pinimg.com/736x/c3/a1/05/c3a105435a7f016b34ec83820ffea930.jpg'
-    },
-  ];
 
   @override
   void initState() {
@@ -75,102 +53,8 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // PageView.builder(
-        //   controller: _pageController,
-        //   itemCount: deities.length,
-        //   onPageChanged: (index) {
-        //     setState(() {
-        //       currentIndex = index;
-        //     });
-        //   },
-        //   itemBuilder: (context, index) {
-        //     final deity = deities[index];
-        //     return Padding(
-        //       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
-        //       child: Card(
-        //         elevation: 8,
-        //         shape: RoundedRectangleBorder(
-        //             borderRadius: BorderRadius.circular(20)),
-        //         clipBehavior: Clip.hardEdge,
-        //         child: Stack(
-        //           fit: StackFit.expand,
-        //           children: [
-        //             Image.network(
-        //               deity['image']!,
-        //               fit: BoxFit.fill,
-        //               width: MediaQuery.of(context).size.width,
-        //             ),
-        //             Container(
-        //               alignment: Alignment.bottomCenter,
-        //               padding: EdgeInsets.all(16),
-        //               decoration: BoxDecoration(
-        //                 gradient: LinearGradient(
-        //                   colors: [
-        //                     Colors.transparent,
-        //                     Colors.black.withOpacity(0.7)
-        //                   ],
-        //                   begin: Alignment.topCenter,
-        //                   end: Alignment.bottomCenter,
-        //                 ),
-        //               ),
-        //               child: Text(
-        //                 deity['name']!,
-        //                 style: const TextStyle(
-        //                     fontSize: 24,
-        //                     color: Colors.white,
-        //                     fontWeight: FontWeight.bold),
-        //               ),
-        //             )
-        //           ],
-        //         ),
-        //       ),
-        //     );
-        //   },
-        // ),
-
-        // Horizontal CircleAvatar list
-        Positioned(
-          top: 70,
-          left: 0,
-          right: 0,
-          child: Align(
-            child: SizedBox(
-              height: 80,
-              child: ListView.builder(
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: deities.length,
-                itemBuilder: (context, index) {
-                  final deity = deities[index];
-                  return GestureDetector(
-                    onTap: () {
-                      _pageController.animateToPage(index,
-                          duration: const Duration(milliseconds: 400),
-                          curve: Curves.easeInOut);
-                      setState(() {
-                        hasTappedAvatar = true;
-                      });
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 10),
-                      child: CircleAvatar(
-                        radius: 30,
-                        backgroundImage: NetworkImage(deity['image']!),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
-
-        // Tooltip 0: Tap on God avatar
-        if (hasSwipedLeft && hasSwipedLeft)
+        if (hasSwipedLeft && hasSwipedLeft && !isSwipeUp)
           Positioned(
-            // top: 160,
-            // left: MediaQuery.of(context).size.width / 2 - 120,
             child: GestureDetector(
               onTap: () {
                 setState(() {
@@ -179,32 +63,18 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
               },
               child: TooltipCard(
                 isThired: true,
-                isSwipeUp: isSwipeUp,
-                message: isSwipeUp
-                    ? "Swipe Up"
-                    : hasTappedAvatar
-                        ? "Swipe the carousel to \n change the God in the \n screen"
-                        : "Tap on the God in center\n to Replace it",
-                onSwiped: isSwipeDown
-                    ? (v) {
-                        // widget.onSwipeUpCompleted();
-                      }
-                    : isSwipeUp
-                        ? (v) {
-                            setState(() {
-                              isSwipeDown = true;
-                            });
-                            widget.onSwipeUpCompleted();
-                          }
-                        : !hasTappedAvatar
-                            ? (v) {}
-                            : (di) {
-                                if (di == SwipeDirection.left) {
-                                  setState(() {
-                                    isSwipeUp = true;
-                                  });
-                                }
-                              },
+                message: hasTappedAvatar
+                    ? "Swipe the carousel to \n change the God in the \n screen"
+                    : "Tap on the God in center\n to Replace it",
+                onSwiped: !hasTappedAvatar
+                    ? (v) {}
+                    : (di) {
+                        if (di == SwipeDirection.left) {
+                          setState(() {
+                            isSwipeUp = true;
+                          });
+                        }
+                      },
                 isLeft: false,
                 tappedAvtar: hasTappedAvatar,
               ),
@@ -229,10 +99,6 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
                   }
                 },
               ),
-              // ScaleTransition(
-              //           scale: _pulseAnimation,
-              //           child:
-              //           ),
             ),
           ),
 
@@ -274,12 +140,46 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
                   },
                 ),
               )),
+
+        if (isSwipeUp && !isSwipeDown)
+          Positioned(
+              child: TooltipCard(
+            isSwipeUp: true,
+            isLeft: false,
+            isThired: true,
+            message: isSwipeDown ? "SwipeUp" : "Swipe Up",
+            onSwiped: (direction) {
+              if (direction == SwipeDirection.up) {
+                setState(() {
+                  isSwipeDown = true;
+                });
+              }
+            },
+          )),
+        if (isSwipeUp && isSwipeDown)
+          TooltipCard(
+            isSwipeUp: true,
+            isLeft: false,
+            isThired: true,
+            message: "Swipe Down",
+            onSwiped: (direction) {
+              if (direction == SwipeDirection.down) {
+                widget.onSwipeUpCompleted();
+                setState(() {});
+              }
+            },
+          ),
       ],
     );
   }
 }
 
-enum SwipeDirection { left, right }
+enum SwipeDirection {
+  left,
+  right,
+  up,
+  down,
+}
 
 class TooltipCard extends StatefulWidget {
   final String message;
@@ -288,6 +188,7 @@ class TooltipCard extends StatefulWidget {
   final bool tappedAvtar;
   final void Function(SwipeDirection direction) onSwiped;
   final bool isSwipeUp;
+  final bool isSwipeDpwn;
 
   const TooltipCard(
       {required this.message,
@@ -295,6 +196,7 @@ class TooltipCard extends StatefulWidget {
       this.isThired = false,
       this.tappedAvtar = false,
       this.isSwipeUp = false,
+      this.isSwipeDpwn = false,
       required this.isLeft});
 
   @override
@@ -306,22 +208,49 @@ class _TooltipCardState extends State<TooltipCard>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
   double dragStartX = 0;
+  double dragStartY = 0;
 
   void _handleDragStart(DragStartDetails details) {
     dragStartX = details.globalPosition.dx;
+    dragStartY = details.globalPosition.dy;
   }
 
   void _handleDragEnd(DragEndDetails details) {
     dragStartX = 0;
+    dragStartY = 0;
   }
 
-  void _handleDragUpdate(DragUpdateDetails details) {
-    double delta = details.globalPosition.dx - dragStartX;
+  // void _handleDragUpdate(DragUpdateDetails details) {
+  //   double delta = details.globalPosition.dx - dragStartX;
+  //   double deltaY = details.globalPosition.dy - dragStartY;
+  //
+  //
+  //   if (delta > 80) {
+  //     widget.onSwiped(SwipeDirection.right);
+  //   } else if (delta < -80) {
+  //     widget.onSwiped(SwipeDirection.left);
+  //   }
+  // }
 
-    if (delta > 80) {
-      widget.onSwiped(SwipeDirection.right);
-    } else if (delta < -80) {
-      widget.onSwiped(SwipeDirection.left);
+  void _handleDragUpdate(DragUpdateDetails details) {
+    double deltaX = details.globalPosition.dx - dragStartX;
+    double deltaY = details.globalPosition.dy - dragStartY;
+
+    // Prioritize the dominant direction
+    if (deltaX.abs() > deltaY.abs()) {
+      // Horizontal swipe
+      if (deltaX > 80) {
+        widget.onSwiped(SwipeDirection.right);
+      } else if (deltaX < -80) {
+        widget.onSwiped(SwipeDirection.left);
+      }
+    } else {
+      // Vertical swipe
+      if (deltaY > 80) {
+        widget.onSwiped(SwipeDirection.down);
+      } else if (deltaY < -80) {
+        widget.onSwiped(SwipeDirection.up);
+      }
     }
   }
 
@@ -387,11 +316,13 @@ class _TooltipCardState extends State<TooltipCard>
                     children: [
                       widget.tappedAvtar ? 110.hGap : 30.hGap,
                       Lottie.asset(
-                          widget.isSwipeUp
-                              ? GifPath.swipeUp
-                              : widget.tappedAvtar
-                                  ? GifPath.swipeLeft
-                                  : GifPath.tap,
+                          widget.isSwipeDpwn
+                              ? GifPath.swipeLeft
+                              : widget.isSwipeUp
+                                  ? GifPath.swipeUp
+                                  : widget.tappedAvtar
+                                      ? GifPath.swipeLeft
+                                      : GifPath.tap,
                           height: widget.tappedAvtar ? 120 : 170,
                           width: widget.tappedAvtar ? 150 : 170),
                       const SizedBox(height: 8),
@@ -437,3 +368,97 @@ class _TooltipCardState extends State<TooltipCard>
     );
   }
 }
+
+// class SwipeTutorialPage extends StatefulWidget {
+//   final VoidCallback onSwipeUpCompleted;
+//
+//   const SwipeTutorialPage({Key? key, required this.onSwipeUpCompleted})
+//       : super(key: key);
+//
+//   @override
+//   State<SwipeTutorialPage> createState() => _SwipeTutorialPageState();
+// }
+//
+// class _SwipeTutorialPageState extends State<SwipeTutorialPage> {
+//   int _currentIndex = 0;
+//
+//   final List<String> _cardImages = [
+//     AssetsPath.tutorial3,
+//     AssetsPath.tutorial3,
+//     AssetsPath.tutorial3
+//   ];
+//
+//   Offset _startSwipeOffset = Offset.zero;
+//
+//   void _onSwipe(DragUpdateDetails details) {
+//     final dx = details.delta.dx;
+//     final dy = details.delta.dy;
+//
+//     if (dx.abs() > dy.abs()) {
+//       // Horizontal swipe
+//       if (dx > 10 && _currentIndex > 0) {
+//         setState(() => _currentIndex--); // Swipe right
+//       } else if (dx < -10 && _currentIndex < _cardImages.length - 1) {
+//         setState(() => _currentIndex++); // Swipe left
+//       }
+//     } else {
+//       // Vertical swipe
+//       if (dy < -10) {
+//         // Swipe up
+//         widget.onSwipeUpCompleted();
+//       } else if (dy > 10) {
+//         // Swipe down
+//         ScaffoldMessenger.of(context).showSnackBar(
+//           const SnackBar(content: Text("Swiped Down")),
+//         );
+//       }
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return GestureDetector(
+//       onPanUpdate: _onSwipe,
+//       child: Center(
+//         child: AnimatedSwitcher(
+//           duration: const Duration(milliseconds: 400),
+//           transitionBuilder: (Widget child, Animation<double> animation) {
+//             return ScaleTransition(scale: animation, child: child);
+//             // Try SlideTransition for slide effect
+//             // return SlideTransition(
+//             //   position: Tween<Offset>(
+//             //     begin: const Offset(1.0, 0.0),
+//             //     end: Offset.zero,
+//             //   ).animate(animation),
+//             //   child: child,
+//             // );
+//           },
+//           child: _buildCard(_cardImages[_currentIndex], _currentIndex),
+//         ),
+//       ),
+//     );
+//   }
+//
+//   Widget _buildCard(String imagePath, int key) {
+//     return Container(
+//       key: ValueKey(key),
+//       width: 300,
+//       height: 400,
+//       margin: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+//       decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(20),
+//         image: DecorationImage(
+//           image: AssetImage(imagePath),
+//           fit: BoxFit.cover,
+//         ),
+//         boxShadow: [
+//           BoxShadow(
+//             color: Colors.black.withOpacity(0.3),
+//             blurRadius: 10,
+//             offset: const Offset(0, 4),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

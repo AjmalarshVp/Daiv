@@ -330,6 +330,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             isTopIcon: true,
                             isRightSide: true,
                             onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (_) => const CreateMandirBottomSheet(),
+                              );
                               // context.push(Routes.bhagyaChakraLandingPage);
                             },
                           ),
@@ -346,201 +352,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-
-    //   CustomScaffold(
-    //   appBar: CustomAppBar(
-    //     title: widget.needBack ? appLocalization.home : '',
-    //     leadingWidth: widget.needBack ? null : 200.w,
-    //     leadingWidget: widget.needBack
-    //         ? null
-    //         : GestureDetector(
-    //             onTap: () {
-    //               context.push(Routes.profileLandingPage).then((v) {
-    //                 if (context.mounted) {
-    //                   context.read<ProfileBloc>().add(FetchUserProfileEvent());
-    //                 }
-    //               });
-    //             },
-    //             child:
-    //             BlocBuilder<ProfileBloc, ProfileState>(
-    //               builder: (context, state) {
-    //                 if (state is UserProfileLoadedState) {
-    //                   return Row(
-    //                     mainAxisAlignment: MainAxisAlignment.start,
-    //                     children: [
-    //                       10.wGap,
-    //                       if (state.userProfile.profilePicturePath != null)
-    //                         CircleAvatar(
-    //                           radius: 23,
-    //                           backgroundImage: NetworkImage(
-    //                               state.userProfile.profilePicturePath),
-    //                         )
-    //                       else
-    //                         const CircleAvatar(
-    //                           radius: 23,
-    //                           backgroundImage: AssetImage(AssetsPath.daivLogo),
-    //                         ),
-    //                       10.wGap,
-    //                       SizedBox(
-    //                         width: 125,
-    //                         child: Text(
-    //                           "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: Theme.of(context)
-    //                               .extension<TextStyleThemeExtension>()
-    //                               ?.medium16!
-    //                               .copyWith(
-    //                                 color: Colors.black,
-    //                               ),
-    //                         ),
-    //                       )
-    //                     ],
-    //                   );
-    //                 }
-    //                 return Row(
-    //                   mainAxisAlignment: MainAxisAlignment.start,
-    //                   children: [
-    //                     10.wGap,
-    //                     const CircleAvatar(
-    //                       radius: 23,
-    //                       backgroundImage: AssetImage(AssetsPath.daivLogo),
-    //                     ),
-    //                     10.wGap,
-    //                     Text(
-    //                       "${appLocalization.hi}, ",
-    //                       style: Theme.of(context)
-    //                           .extension<TextStyleThemeExtension>()
-    //                           ?.medium16!
-    //                           .copyWith(
-    //                             color: Colors.black,
-    //                           ),
-    //                     )
-    //                   ],
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //     notificationIcon: true,
-    //     searchIcon: true,
-    //     cartIcon: false,
-    //   ),
-    //   body: SafeArea(
-    //     child: Stack(
-    //       children: [
-    //         Container(
-    //           height: size.height,
-    //           width: size.width,
-    //           decoration: const BoxDecoration(
-    //             image: DecorationImage(
-    //                 image: AssetImage(
-    //                   AssetsPath.homeBg,
-    //                 ),
-    //                 fit: BoxFit.fill),
-    //           ),
-    //         ),
-    //         SingleChildScrollView(
-    //           child: BlocProvider(
-    //             create: (BuildContext context) =>
-    //                 CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-    //             child: BlocBuilder<CartBloc, CartState>(
-    //               builder: (context, state) {
-    //                 return Column(
-    //                   children: [
-    //                     const FlowerWidgets(),
-    //                     5.hGap,
-    //                     widget.isLoadingBanner
-    //                         ? SizedBox(
-    //                             height:
-    //                                 MediaQuery.of(context).size.height * 0.2,
-    //                             child: Center(
-    //                                 child: CircularProgressIndicator(
-    //                               color: Theme.of(context).primaryColor,
-    //                             )))
-    //                         : widget.banner.isNotEmpty
-    //                             ? Padding(
-    //                                 padding: const EdgeInsets.only(
-    //                                     right: 9, left: 9),
-    //                                 child: FlutterCarousel.builder(
-    //                                   itemCount: widget.banner.length,
-    //                                   itemBuilder: (BuildContext context,
-    //                                       int itemIndex, int pageViewIndex) {
-    //                                     return GestureDetector(
-    //                                       onTap: widget.banner[itemIndex]
-    //                                               .redirectUrl!.isNotEmpty
-    //                                           ? () {
-    //                                               final Uri _url = Uri.parse(
-    //                                                   widget.banner[itemIndex]
-    //                                                           .redirectUrl ??
-    //                                                       "");
-    //                                               _launchUrl(_url);
-    //                                             }
-    //                                           : () {},
-    //                                       child: Padding(
-    //                                         padding: const EdgeInsets.all(4.0),
-    //                                         child: Container(
-    //                                           height: MediaQuery.of(context)
-    //                                                   .size
-    //                                                   .height *
-    //                                               0.2,
-    //                                           decoration: BoxDecoration(
-    //                                               // color: Colors.red,
-    //                                               borderRadius:
-    //                                                   BorderRadius.circular(15),
-    //                                               image: DecorationImage(
-    //                                                   image: NetworkImage(
-    //                                                     widget.banner[itemIndex]
-    //                                                             .bannerUrl ??
-    //                                                         "",
-    //                                                   ),
-    //                                                   fit: BoxFit.fill)),
-    //                                         ),
-    //                                       ),
-    //                                     );
-    //                                   },
-    //                                   options: FlutterCarouselOptions(
-    //                                     onPageChanged: (index, reason) {},
-    //                                     autoPlay: true,
-    //                                     viewportFraction: 1,
-    //                                     floatingIndicator: false,
-    //                                     indicatorMargin: 10,
-    //                                     height:
-    //                                         MediaQuery.of(context).size.height *
-    //                                             0.2,
-    //                                     slideIndicator: CircularSlideIndicator(
-    //                                       slideIndicatorOptions:
-    //                                           SlideIndicatorOptions(
-    //                                         indicatorRadius: 5,
-    //                                         itemSpacing: 13,
-    //                                         currentIndicatorColor:
-    //                                             Theme.of(context).primaryColor,
-    //                                         indicatorBackgroundColor:
-    //                                             Theme.of(context)
-    //                                                 .primaryColor
-    //                                                 .withOpacity(0.5),
-    //                                         enableAnimation: true,
-    //                                       ),
-    //                                     ),
-    //                                   ),
-    //                                 ),
-    //                               )
-    //                             : const SizedBox(),
-    //
-    //                     const CreateTempleWidget(),
-    //                     const SpinnerWidget(),
-    //                     HomeCategoryWidgets(),
-    //                     const DivineWidget(),
-    //                     const SpiritualServiceWidget()
-    //                     // const HomeProductView(),
-    //                   ],
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 }
 
@@ -558,22 +369,26 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: isPinned ? Colors.white : Colors.transparent,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
-          child: Card(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search',
-                prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide.none,
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        color: isPinned ? Colors.white : Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
+            child: Card(
+              child: TextField(
+                readOnly: true,
+                decoration: InputDecoration(
+                  hintText: 'Search',
+                  prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
               ),
             ),
@@ -586,4 +401,78 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
       false;
+}
+
+class CreateMandirBottomSheet extends StatelessWidget {
+  const CreateMandirBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 92, right: 12, left: 12),
+      child: Container(
+        height: 90,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF001F3F), Color(0xFF003366)],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+        ),
+        child: Stack(
+          children: [
+            Row(
+              children: [
+                const SizedBox(width: 16),
+                Image.asset(
+                  AssetsPath.godlakshmi,
+                  height: 100,
+                  width: 100,
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Create your Daiv mandir',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'Begin your day with prayer and blessings, anywhere.',
+                        style: TextStyle(
+                          color: Colors.yellowAccent,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
+            Positioned(
+              top: 8,
+              right: 12,
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: const CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.close, color: Colors.black, size: 15),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

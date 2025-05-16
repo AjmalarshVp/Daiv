@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
 part 'temple_event.dart';
+
 part 'temple_state.dart';
 
 class TempleBloc extends Bloc<TempleEvent, TempleState> {
@@ -100,13 +101,14 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
           TempleGodState(
             gods: selectedData
                 .map((e) => FrameDietyUrlMapList(
-                      deityId: e.id,
-                      beejMantraName: '${e.id}-beejMantra',
+                      parentId: e.id,
+                      beejMantraId: e.id,
                       beejMantraUrl: e.beejMantraPath,
-                      stotraName: '${e.id}-stotra',
                       stotraUrl: e.stotraPath,
-                      framePosition: 0,
-                      dietyUrl: e.imagePath,
+                      parentDietyUrl: e.imagePath,
+                      deityData: [],
+                      stotraId: e.id,
+                      isCurrent: false,
                     ))
                 .toList(),
           ),
@@ -117,15 +119,15 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
         for (var item in data.frameDietyUrlMapList) {
           await downloadAndSaveFile(
             item.beejMantraUrl,
-            '${item.deityId}-beejMantra.mp3',
-            item.deityId,
-            item.dietyUrl,
+            '${item.parentId}-beejMantra.mp3',
+            item.parentId,
+            item.parentDietyUrl,
           );
           await downloadAndSaveFile(
             item.stotraUrl,
-            '${item.deityId}-stotra.mp3',
-            item.deityId,
-            item.dietyUrl,
+            '${item.parentId}-stotra.mp3',
+            item.parentId,
+            item.parentDietyUrl,
           );
         }
         emit(TempleGodState(gods: data.frameDietyUrlMapList));

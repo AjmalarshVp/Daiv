@@ -167,6 +167,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../custom_avathar.dart';
 import '../../module/home_screen/presentation/widgets/search_widget.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
@@ -174,6 +175,7 @@ import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
+import '../../module/temple/presentation/screens/create_temple/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
 import '../../module/temple/presentation/screens/tooltip.dart';
 // import '../../module/store/address/presentation/screens/add_address_screen.dart';
@@ -183,7 +185,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>  const SplashScreen()
+      builder: (context, state) =>   SplashScreen()
           // SwipeTutorialPage(),
     ),
     GoRoute(

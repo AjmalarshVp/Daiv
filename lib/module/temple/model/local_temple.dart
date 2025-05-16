@@ -1,7 +1,5 @@
 import 'package:hive/hive.dart';
 
-part 'local_temple.g.dart';
-
 @HiveType(typeId: 0)
 class LocalTemple extends HiveObject {
   @HiveField(0)
