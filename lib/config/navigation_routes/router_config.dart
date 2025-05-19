@@ -182,11 +182,9 @@ import '../../module/temple/presentation/screens/tooltip.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(
-      path: Routes.root,
-      builder: (context, state) =>  const SplashScreen()
-          // SwipeTutorialPage(),
-    ),
+    GoRoute(path: Routes.root, builder: (context, state) => const SplashScreen()
+        // SwipeTutorialPage(),
+        ),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
@@ -831,15 +829,14 @@ final router = GoRouter(
       builder: (context, state) => const SevaLandingScreen(),
     ),
     GoRoute(
-
       path: Routes.otherProfileLandingScreen,
       builder: (context, state) => OtherProfileLandingPage(
-        userId:state.extra as int,
+        userId: state.extra as int,
       ),
-
+    ),
+    GoRoute(
       path: Routes.panchangWidget,
       builder: (context, state) => const PanchangWidget(),
-
     ),
   ],
 );
