@@ -186,7 +186,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>   AvatarCarousel2()
+      builder: (context, state) =>   SplashScreen()
           // SwipeTutorialPage(),
     ),
     GoRoute(

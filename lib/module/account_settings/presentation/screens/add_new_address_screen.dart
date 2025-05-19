@@ -10,7 +10,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:geolocator/geolocator.dart';
+// import 'package:geolocator/geolocator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddNewAddressScreen extends StatefulWidget {
@@ -44,31 +44,31 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
     super.dispose();
   }
 
-  Future<void> getCurrentLocation() async {
-    LocationPermission permission = await Geolocator.checkPermission();
-
-    if (permission == LocationPermission.denied ||
-        permission == LocationPermission.deniedForever) {
-      LocationPermission ask = await Geolocator.requestPermission();
-
-      if (ask == LocationPermission.whileInUse ||
-          ask == LocationPermission.always) {
-        Position currentPosition = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.best,
-        );
-        log("Latitude=${currentPosition.latitude}");
-        log("Longitude=${currentPosition.longitude}");
-      } else {
-        log("Location permission denied");
-      }
-    } else {
-      Position currentPosition = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.best,
-      );
-      log("Latitude=${currentPosition.latitude}");
-      log("Longitude=${currentPosition.longitude}");
-    }
-  }
+  // Future<void> getCurrentLocation() async {
+  //   LocationPermission permission = await Geolocator.checkPermission();
+  //
+  //   if (permission == LocationPermission.denied ||
+  //       permission == LocationPermission.deniedForever) {
+  //     LocationPermission ask = await Geolocator.requestPermission();
+  //
+  //     if (ask == LocationPermission.whileInUse ||
+  //         ask == LocationPermission.always) {
+  //       Position currentPosition = await Geolocator.getCurrentPosition(
+  //         desiredAccuracy: LocationAccuracy.best,
+  //       );
+  //       log("Latitude=${currentPosition.latitude}");
+  //       log("Longitude=${currentPosition.longitude}");
+  //     } else {
+  //       log("Location permission denied");
+  //     }
+  //   } else {
+  //     Position currentPosition = await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.best,
+  //     );
+  //     log("Latitude=${currentPosition.latitude}");
+  //     log("Longitude=${currentPosition.longitude}");
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +96,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     GestureDetector(
-                      onTap: getCurrentLocation,
+                      // onTap: getCurrentLocation,
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white,

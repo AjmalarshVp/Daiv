@@ -62,44 +62,18 @@ class _TempleScreenState extends State<TempleScreen>
   final GlobalKey _flowerKey = GlobalKey();
   final GlobalKey _bellKey = GlobalKey();
 
-  late PageController _pageController;
-  double currentPage = 2.0;
-  late PageController _horizontalController = PageController(initialPage: 2);
+  // late PageController _pageController;
+  // double currentPage = 2.0;
+  int _currentPage = 1000;
 
-  int currentHorizontalPage = 2;
+  int currentHorizontalPage = 1000;
+  static const int initialPage = 1000;
+  final PageController _pageController = PageController(
+    viewportFraction: 1,
+    initialPage: 1000,
+  );
 
-  // final List<String> avatarImages = [
-  //   AssetsPath.god1,
-  //   AssetsPath.god2,
-  //   AssetsPath.god3,
-  //   AssetsPath.god1,
-  //   AssetsPath.god2,
-  // ];
-  final List<List<String>> verticalImages = [
-    [AssetsPath.god1, AssetsPath.god2],
-    [
-      AssetsPath.god2,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-  ];
+  late PageController _horizontalController = PageController(initialPage: 1000);
 
   @override
   void initState() {
@@ -126,16 +100,24 @@ class _TempleScreenState extends State<TempleScreen>
         // _verticalController.jumpToPage(0);
       }
     });
-    _pageController = PageController(
-      initialPage: currentPage.toInt(),
-      viewportFraction: 0.35, // Show some of left/right
-    );
-    _pageController.addListener(() {
-      setState(() {
-        currentPage = _pageController.page ?? currentPage;
+    // _pageController = PageController(
+    //   initialPage: currentPage.toInt(),
+    //   viewportFraction: 0.35, // Show some of left/right
+    // );
+    // _pageController.addListener(() {
+    //   setState(() {
+    //     currentPage = _pageController.page ?? currentPage;
+    //   });
+    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _pageController.addListener(() {
+        if (_pageController.page != null) {
+          setState(() {
+            _currentPage = _pageController.page!.round();
+          });
+        }
       });
     });
-
     super.initState();
   }
 
@@ -149,16 +131,16 @@ class _TempleScreenState extends State<TempleScreen>
     final maxScroll = _pageController.position.maxScrollExtent;
     if (offset > maxScroll) offset = maxScroll;
 
-    // .animateTo(
-    //   offset,
-    //   duration: const Duration(milliseconds: 300),
-    //   curve: Curves.easeInOut,
-    // );
     _pageController.animateToPage(
       index,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
+  }
+
+  int _getWrappedIndex(int index, int imageLength) {
+    final int len = imageLength;
+    return (index % len + len) % len;
   }
 
   @override
@@ -200,127 +182,211 @@ class _TempleScreenState extends State<TempleScreen>
           return CustomScaffold(
               resizeToAvoidBottomInset: false,
               backgroundColor: Colors.black,
-              appBar: PreferredSize(
-                preferredSize: const Size.fromHeight(90),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    return Material(
-                      elevation: 0,
-                      color: Colors.transparent,
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final screenWidth = constraints.maxWidth;
+              appBar:
+                  // PreferredSize(
+                  //   preferredSize: const Size.fromHeight(90),
+                  //   child: LayoutBuilder(
+                  //     builder: (context, constraints) {
+                  //       return Material(
+                  //         elevation: 0,
+                  //         color: Colors.transparent,
+                  //         child: LayoutBuilder(
+                  //           builder: (context, constraints) {
+                  //             final screenWidth = constraints.maxWidth;
+                  //
+                  //             return GestureDetector(
+                  //               // hoverColor: Colors.transparent,
+                  //               onTap: () async {
+                  //                 final SecureStorage storage = SecureStorage();
+                  //                 bool val = await storage
+                  //                     .read(
+                  //                         key:
+                  //                             SecureStorageEnum.templeShowCase.name)
+                  //                     .toBool();
+                  //                 if (!val) {
+                  //                   storage.write(
+                  //                       key: SecureStorageEnum.templeShowCase.name,
+                  //                       value: 'true');
+                  //                 }
+                  //                 if (context.mounted) {
+                  //                   _playerService.stopAudio();
+                  //                   isPlaying.value = false;
+                  //                   sholokaBeej.value = '';
+                  //                   context
+                  //                       .push(Routes.showCaseCreateTempleScreen,
+                  //                           extra: !val)
+                  //                       .then((index) {
+                  //                     _bloc.add(GetTempleGodEvent());
+                  //                   });
+                  //                 }
+                  //               },
+                  //               child: BlocBuilder<TempleBloc, TempleState>(
+                  //                   buildWhen: (pre, cur) {
+                  //                 return (cur is TempleGodState);
+                  //               }, builder: (context, state) {
+                  //                 if (state is TempleGodState) {
+                  //                   return Stack(
+                  //                     clipBehavior: Clip.none,
+                  //                     children: [
+                  //                       AnimatedBuilder(
+                  //                         animation: _pageController,
+                  //                         builder: (context, child) {
+                  //                           double currentPage =
+                  //                               _pageController.hasClients &&
+                  //                                       _pageController.page != null
+                  //                                   ? _pageController.page!
+                  //                                   : _pageController.initialPage
+                  //                                       .toDouble();
+                  //
+                  //                           List<int> sortedIndices = List.generate(
+                  //                               state.gods.length, (i) => i);
+                  //                           sortedIndices.sort((a, b) =>
+                  //                               ((a - currentPage).abs()).compareTo(
+                  //                                   (b - currentPage).abs()));
+                  //
+                  //                           return Stack(
+                  //                             children: sortedIndices.map((index) {
+                  //                               double dx = (index - currentPage) *
+                  //                                   avatarSpacing;
+                  //                               double scale = 1 -
+                  //                                   (0.2 *
+                  //                                           (index - currentPage)
+                  //                                               .abs())
+                  //                                       .clamp(0.0, 0.2);
+                  //                               double opacity = 1 -
+                  //                                   (0.5 *
+                  //                                           (index - currentPage)
+                  //                                               .abs())
+                  //                                       .clamp(0.0, 0.5);
+                  //
+                  //                               return Positioned(
+                  //                                 top: 50,
+                  //                                 left: screenWidth / 2 - 40 + dx,
+                  //                                 child: Opacity(
+                  //                                   opacity: opacity,
+                  //                                   child: Transform.scale(
+                  //                                     scale: scale,
+                  //                                     child: _buildAvatar(
+                  //                                         index, state.gods),
+                  //                                   ),
+                  //                                 ),
+                  //                               );
+                  //                             }).toList(),
+                  //                           );
+                  //                         },
+                  //                       ),
+                  //                       Positioned.fill(
+                  //                         child: PageView.builder(
+                  //                           controller: _pageController,
+                  //                           itemCount: state.gods.length,
+                  //                           onPageChanged: (int) {
+                  //                             _horizontalController.animateToPage(
+                  //                               int,
+                  //                               duration: const Duration(
+                  //                                   milliseconds: 300),
+                  //                               curve: Curves.easeInOut,
+                  //                             );
+                  //                           },
+                  //                           itemBuilder: (context, index) =>
+                  //                               const SizedBox(),
+                  //                         ),
+                  //                       ),
+                  //                     ],
+                  //                   );
+                  //                 } else {
+                  //                   return const SizedBox.shrink();
+                  //                 }
+                  //               }),
+                  //             );
+                  //           },
+                  //         ),
+                  //       );
+                  //     },
+                  //   ),
+                  // ),
 
-                          return GestureDetector(
-                            // hoverColor: Colors.transparent,
-                            onTap: () async {
-                              final SecureStorage storage = SecureStorage();
-                              bool val = await storage
-                                  .read(
-                                      key:
-                                          SecureStorageEnum.templeShowCase.name)
-                                  .toBool();
-                              if (!val) {
-                                storage.write(
-                                    key: SecureStorageEnum.templeShowCase.name,
-                                    value: 'true');
-                              }
-                              if (context.mounted) {
-                                _playerService.stopAudio();
-                                isPlaying.value = false;
-                                sholokaBeej.value = '';
-                                context
-                                    .push(Routes.showCaseCreateTempleScreen,
-                                        extra: !val)
-                                    .then((index) {
-                                  _bloc.add(GetTempleGodEvent());
-                                });
-                              }
-                            },
-                            child: BlocBuilder<TempleBloc, TempleState>(
-                                buildWhen: (pre, cur) {
-                              return (cur is TempleGodState);
-                            }, builder: (context, state) {
-                              if (state is TempleGodState) {
-                                return Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    AnimatedBuilder(
-                                      animation: _pageController,
-                                      builder: (context, child) {
-                                        double currentPage =
-                                            _pageController.hasClients &&
-                                                    _pageController.page != null
-                                                ? _pageController.page!
-                                                : _pageController.initialPage
-                                                    .toDouble();
+                  PreferredSize(
+                      preferredSize: const Size.fromHeight(120),
+                      child: BlocBuilder<TempleBloc, TempleState>(
+                          buildWhen: (pre, cur) {
+                        return (cur is TempleGodState);
+                      }, builder: (context, state) {
+                        if (state is TempleGodState) {
+                          return LayoutBuilder(builder: (context, constraints) {
+                            final screenWidth = constraints.maxWidth;
+                            final double currentPage =
+                                _pageController.hasClients &&
+                                        _pageController.page != null
+                                    ? _pageController.page!
+                                    : initialPage.toDouble();
 
-                                        List<int> sortedIndices = List.generate(
-                                            state.gods.length, (i) => i);
-                                        sortedIndices.sort((a, b) =>
-                                            ((a - currentPage).abs()).compareTo(
-                                                (b - currentPage).abs()));
+                            int centerIndex = currentPage.round();
 
-                                        return Stack(
-                                          children: sortedIndices.map((index) {
-                                            double dx = (index - currentPage) *
-                                                avatarSpacing;
-                                            double scale = 1 -
-                                                (0.2 *
-                                                        (index - currentPage)
-                                                            .abs())
-                                                    .clamp(0.0, 0.2);
-                                            double opacity = 1 -
-                                                (0.5 *
-                                                        (index - currentPage)
-                                                            .abs())
-                                                    .clamp(0.0, 0.5);
+                            List<Widget> avatarWidgets = [];
 
-                                            return Positioned(
-                                              top: 50,
-                                              left: screenWidth / 2 - 40 + dx,
-                                              child: Opacity(
-                                                opacity: opacity,
-                                                child: Transform.scale(
-                                                  scale: scale,
-                                                  child: _buildAvatar(
-                                                      index, state.gods),
-                                                ),
-                                              ),
-                                            );
-                                          }).toList(),
-                                        );
-                                      },
-                                    ),
-                                    Positioned.fill(
-                                      child: PageView.builder(
-                                        controller: _pageController,
-                                        itemCount: state.gods.length,
-                                        onPageChanged: (int) {
-                                          _horizontalController.animateToPage(
-                                            int,
-                                            duration: const Duration(
-                                                milliseconds: 300),
-                                            curve: Curves.easeInOut,
-                                          );
-                                        },
-                                        itemBuilder: (context, index) =>
-                                            const SizedBox(),
-                                      ),
-                                    ),
-                                  ],
-                                );
+                            for (int i = -2; i <= 2; i++) {
+                              int offsetFromCenter = i;
+                              int actualIndex = _getWrappedIndex(
+                                  centerIndex + offsetFromCenter,
+                                  state.gods.length);
+
+                              double dx = offsetFromCenter * avatarSpacing;
+                              double scale = 1 -
+                                  (0.2 * offsetFromCenter.abs())
+                                      .clamp(0.0, 0.2);
+                              double opacity = 1 -
+                                  (0.5 * offsetFromCenter.abs())
+                                      .clamp(0.0, 0.5);
+
+                              Widget avatar = Positioned(
+                                top: 50,
+                                left: screenWidth / 2 - 40 + dx,
+                                child: Opacity(
+                                  opacity: opacity,
+                                  child: Transform.scale(
+                                    scale: scale,
+                                    child: _buildAvatar(actualIndex,
+                                        offsetFromCenter == 0, state.gods),
+                                  ),
+                                ),
+                              );
+
+                              if (offsetFromCenter == 0) {
+                                avatarWidgets.add(avatar); // center on top
                               } else {
-                                return const SizedBox.shrink();
+                                avatarWidgets.insert(0, avatar); // behind
                               }
-                            }),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
+                            }
+
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Stack(children: avatarWidgets),
+                                Positioned.fill(
+                                  child: PageView.builder(
+                                    controller: _pageController,
+                                    onPageChanged: (int) {
+                                      _horizontalController.animateToPage(
+                                        int,
+                                        duration:
+                                            const Duration(milliseconds: 300),
+                                        curve: Curves.easeInOut,
+                                      );
+                                    },
+                                    itemBuilder: (_, __) => GestureDetector(
+                                      behavior: HitTestBehavior.translucent,
+                                      child: Container(),
+                                      // Placeholder, invisible but interactive
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          });
+                        } else {
+                          return SizedBox();
+                        }
+                      })),
               body: Container(
                 decoration: const BoxDecoration(
                     // image: DecorationImage(
@@ -360,89 +426,134 @@ class _TempleScreenState extends State<TempleScreen>
                                 children: [
                                   ///up one one
 
+                                  // BlocBuilder<TempleBloc, TempleState>(
+                                  //   buildWhen: (pre, cur) {
+                                  //     return (cur is TempleGodState);
+                                  //   },
+                                  //   builder: (context, state) {
+                                  //     if (state is TempleGodState) {
+                                  //
+                                  //       return Column(
+                                  //         children: [
+                                  //           Expanded(
+                                  //             child: PageView.builder(
+                                  //               controller:
+                                  //                   _horizontalController,
+                                  //               // itemCount: state.gods.length,
+                                  //               itemBuilder: (context, hIndex) {
+                                  //                 final item =
+                                  //                     state.gods[hIndex];
+                                  //                 if (hIndex !=
+                                  //                     currentHorizontalPage) {
+                                  //                   return const SizedBox
+                                  //                       .shrink(); // Render empty widget for other pages
+                                  //                 }
+                                  //                 final length = state.gods.length;
+                                  //
+                                  //
+                                  //                 int currentWrappedPage = currentHorizontalPage % length.toInt();
+                                  //
+                                  //
+                                  //                 return PageView.builder(
+                                  //                   scrollDirection:
+                                  //                       Axis.vertical,
+                                  //                   itemCount: state
+                                  //                       .gods[hIndex]
+                                  //                       .deityData
+                                  //                       .length,
+                                  //                   // verticalImages[hIndex]
+                                  //                   //     .length,
+                                  //                   itemBuilder:
+                                  //                       (context, vIndex) {
+                                  //                     final item =
+                                  //                         state.gods[hIndex];
+                                  //                     return Padding(
+                                  //                       padding:
+                                  //                           const EdgeInsets
+                                  //                               .all(0),
+                                  //                       child: Image.file(
+                                  //                         File(vIndex == 0
+                                  //                             ? item
+                                  //                                 .parentDietyUrl
+                                  //                             : item.deityData[
+                                  //                                 vIndex]),
+                                  //                         fit: BoxFit.cover,
+                                  //                       ),
+                                  //                     );
+                                  //                   },
+                                  //                   onPageChanged: (vPage) {},
+                                  //                 );
+                                  //               },
+                                  //             ),
+                                  //           )
+                                  //         ],
+                                  //       );
+                                  //
+                                  //       //   Positioned(
+                                  //       //   top: 0,
+                                  //       //   child: SizedBox(
+                                  //       //     height: 420.h,
+                                  //       //     width: 345.w,
+                                  //       //     child: ListView.builder(
+                                  //       //       physics: const PageScrollPhysics(),
+                                  //       //       scrollDirection: Axis.horizontal,
+                                  //       //       controller: _scrollController,
+                                  //       //       itemCount: state.gods.length,
+                                  //       //       itemBuilder: (context, index) {
+                                  //       //         final item = state.gods[index];
+                                  //       //         return SizedBox(
+                                  //       //           width: 345.w,
+                                  //       //           child: Image.file(
+                                  //       //             File(item.dietyUrl),
+                                  //       //             fit: BoxFit.contain,
+                                  //       //           ),
+                                  //       //         );
+                                  //       //       },
+                                  //       //     ),
+                                  //       //   ),
+                                  //       // );
+                                  //     } else {
+                                  //       return const SizedBox.shrink();
+                                  //     }
+                                  //   },
+                                  // ),
+
                                   BlocBuilder<TempleBloc, TempleState>(
-                                    buildWhen: (pre, cur) {
-                                      return (cur is TempleGodState);
-                                    },
                                     builder: (context, state) {
                                       if (state is TempleGodState) {
-                                        return Column(
-                                          children: [
-                                            Expanded(
-                                              child: PageView.builder(
-                                                controller:
-                                                    _horizontalController,
-                                                itemCount: state.gods.length,
-                                                itemBuilder: (context, hIndex) {
-                                                  final item =
-                                                      state.gods[hIndex];
-                                                  if (hIndex !=
-                                                      currentHorizontalPage) {
-                                                    return const SizedBox
-                                                        .shrink(); // Render empty widget for other pages
-                                                  }
+                                        final length = state.gods.length;
+                                        int currentWrappedPage =
+                                            currentHorizontalPage % length;
 
-                                                  return PageView.builder(
-                                                    scrollDirection:
-                                                        Axis.vertical,
-                                                    itemCount: state
-                                                        .gods[hIndex]
-                                                        .deityData
-                                                        .length,
-                                                    // verticalImages[hIndex]
-                                                    //     .length,
-                                                    itemBuilder:
-                                                        (context, vIndex) {
-                                                      final item =
-                                                          state.gods[hIndex];
-                                                      return Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(0),
-                                                        child: Image.file(
-                                                          File(vIndex == 0
-                                                              ? item
-                                                                  .parentDietyUrl
-                                                              : item.deityData[
-                                                                  vIndex]),
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      );
-                                                    },
-                                                    onPageChanged: (vPage) {},
-                                                  );
-                                                },
-                                              ),
-                                            )
-                                          ],
+                                        return PageView.builder(
+                                          controller: _horizontalController,
+                                          itemCount: null,
+                                          // Or a very large number for infinite effect
+                                          itemBuilder: (context, hIndex) {
+                                            int wrappedIndex = hIndex % length;
+
+                                            if (wrappedIndex !=
+                                                currentWrappedPage) {
+                                              return SizedBox.shrink();
+                                            }
+
+                                            final item =
+                                                state.gods[wrappedIndex];
+
+                                            return PageView.builder(
+                                              scrollDirection: Axis.vertical,
+                                              itemCount: item.deityData.length,
+                                              itemBuilder: (context, vIndex) {
+                                                return Image.file(File(vIndex ==
+                                                        0
+                                                    ? item.parentDietyUrl
+                                                    : item.deityData[vIndex]));
+                                              },
+                                            );
+                                          },
                                         );
-
-                                        //   Positioned(
-                                        //   top: 0,
-                                        //   child: SizedBox(
-                                        //     height: 420.h,
-                                        //     width: 345.w,
-                                        //     child: ListView.builder(
-                                        //       physics: const PageScrollPhysics(),
-                                        //       scrollDirection: Axis.horizontal,
-                                        //       controller: _scrollController,
-                                        //       itemCount: state.gods.length,
-                                        //       itemBuilder: (context, index) {
-                                        //         final item = state.gods[index];
-                                        //         return SizedBox(
-                                        //           width: 345.w,
-                                        //           child: Image.file(
-                                        //             File(item.dietyUrl),
-                                        //             fit: BoxFit.contain,
-                                        //           ),
-                                        //         );
-                                        //       },
-                                        //     ),
-                                        //   ),
-                                        // );
-                                      } else {
-                                        return const SizedBox.shrink();
                                       }
+                                      return const SizedBox.shrink();
                                     },
                                   ),
                                   BlocBuilder<TempleBloc, TempleState>(
@@ -785,6 +896,8 @@ class _TempleScreenState extends State<TempleScreen>
                         ),
                       ),
                     ),
+
+
                   ],
                 ),
               ),
@@ -1027,325 +1140,31 @@ class _TempleScreenState extends State<TempleScreen>
     );
   }
 
-  Widget _buildAvatar(int index, List<FrameDietyUrlMapList> images) {
-    final double diff = index - currentPage;
-    final bool isCenter = diff.abs() < 0.5;
-    final double scale = 1.0 - min(diff.abs() * 0.3, 0.3);
-    final double radius = isCenter ? 34 : 46;
-
-    return Transform.scale(
-      scale: scale,
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          print('Tapped $index');
-        },
-        child: AnimatedContainer(
-          duration: Duration(milliseconds: 200),
-          padding: EdgeInsets.all(isCenter ? 3 : 1),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: isCenter ? Border.all(color: Colors.amber, width: 3) : null,
-            boxShadow: isCenter
-                ? [
-                    BoxShadow(
-                      color: Colors.amber.withOpacity(0.6),
-                      blurRadius: 10,
-                      spreadRadius: 2,
-                    )
-                  ]
-                : [],
-          ),
-          child: CircleAvatar(
-            radius: isCenter ? 35 : 40,
-            backgroundImage: FileImage(File(images[index].parentDietyUrl)),
-          ),
+  Widget _buildAvatar(
+      int index, bool isCenter, List<FrameDietyUrlMapList> images) {
+    return GestureDetector(
+      onTap: () {},
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.all(isCenter ? 3 : 1),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: isCenter ? Border.all(color: Colors.amber, width: 3) : null,
+          boxShadow: isCenter
+              ? [
+                  BoxShadow(
+                    color: Colors.amber.withOpacity(0.6),
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                  )
+                ]
+              : [],
+        ),
+        child: CircleAvatar(
+          radius: isCenter ? 30 : 35,
+          backgroundImage: FileImage(File(images[index].parentDietyUrl)),
         ),
       ),
     );
   }
-}
-
-class HorizontalVerticalSyncPage extends StatefulWidget {
-  const HorizontalVerticalSyncPage({super.key});
-
-  @override
-  State<HorizontalVerticalSyncPage> createState() =>
-      _HorizontalVerticalSyncPageState();
-}
-
-class _HorizontalVerticalSyncPageState
-    extends State<HorizontalVerticalSyncPage> {
-  late PageController _horizontalController = PageController(initialPage: 2);
-  final ScrollController _avatarScrollController = ScrollController();
-
-  final List<String> avatarImages = [
-    AssetsPath.god1,
-    AssetsPath.god2,
-    AssetsPath.god3,
-    AssetsPath.god1,
-    AssetsPath.god2,
-  ];
-
-  final List<List<String>> verticalImages = [
-    [AssetsPath.god1, AssetsPath.god2],
-    [
-      AssetsPath.god2,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-    [
-      AssetsPath.god2,
-      AssetsPath.god3,
-      AssetsPath.god1,
-      AssetsPath.god2,
-    ],
-  ];
-
-  int currentHorizontalPage = 2;
-  late PageController _pageController;
-  double currentPage = 2.0;
-
-  @override
-  void initState() {
-    super.initState();
-    // _horizontalController = PageController(
-    //   initialPage: currentPage.toInt(),
-    //   viewportFraction: 0.35, // Show some of left/right
-    // );
-    _horizontalController.addListener(() {
-      final page = _horizontalController.page?.round() ?? 0;
-      if (page != currentHorizontalPage) {
-        setState(() {
-          currentHorizontalPage = page;
-        });
-
-        // Delay scroll until the frame has rendered
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          _scrollToAvatar(page);
-        });
-
-        // _verticalController.jumpToPage(0);
-      }
-    });
-
-    _pageController = PageController(
-      initialPage: currentPage.toInt(),
-      viewportFraction: 0.35, // Show some of left/right
-    );
-    _pageController.addListener(() {
-      setState(() {
-        currentPage = _pageController.page ?? currentPage;
-      });
-    });
-  }
-
-  void _scrollToAvatar(int index) {
-    if (!_pageController.hasClients) return;
-
-    double offset =
-        (index * 80.0) - (MediaQuery.of(context).size.width / 2) + 40;
-    if (offset < 0) offset = 0;
-
-    final maxScroll = _pageController.position.maxScrollExtent;
-    if (offset > maxScroll) offset = maxScroll;
-
-    // .animateTo(
-    //   offset,
-    //   duration: const Duration(milliseconds: 300),
-    //   curve: Curves.easeInOut,
-    // );
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  @override
-  void dispose() {
-    _horizontalController.dispose();
-    _avatarScrollController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final avatarSpacing = 40.0;
-
-    List<int> sortedIndices = List.generate(avatarImages.length, (i) => i);
-    sortedIndices.sort((a, b) {
-      double da = (a - currentPage).abs();
-      double db = (b - currentPage).abs();
-      return db.compareTo(da);
-    });
-    return CustomScaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(90),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Material(
-              elevation: 0,
-              color: Colors.transparent,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final screenWidth = constraints.maxWidth;
-
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      AnimatedBuilder(
-                        animation: _pageController,
-                        builder: (context, child) {
-                          double currentPage = _pageController.hasClients &&
-                                  _pageController.page != null
-                              ? _pageController.page!
-                              : _pageController.initialPage.toDouble();
-
-                          List<int> sortedIndices =
-                              List.generate(avatarImages.length, (i) => i);
-                          sortedIndices.sort((a, b) => ((a - currentPage).abs())
-                              .compareTo((b - currentPage).abs()));
-
-                          return Stack(
-                            children: sortedIndices.map((index) {
-                              double dx = (index - currentPage) * avatarSpacing;
-                              double scale = 1 -
-                                  (0.2 * (index - currentPage).abs())
-                                      .clamp(0.0, 0.2);
-                              double opacity = 1 -
-                                  (0.5 * (index - currentPage).abs())
-                                      .clamp(0.0, 0.5);
-
-                              return Positioned(
-                                top: 50,
-                                left: screenWidth / 2 - 40 + dx,
-                                child: Opacity(
-                                  opacity: opacity,
-                                  child: Transform.scale(
-                                    scale: scale,
-                                    child: _buildAvatar(index),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          );
-                        },
-                      ),
-                      Positioned.fill(
-                        child: PageView.builder(
-                          controller: _pageController,
-                          itemCount: avatarImages.length,
-                          onPageChanged: (int) {
-                            _horizontalController.animateToPage(
-                              int,
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                          itemBuilder: (context, index) => const SizedBox(),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            );
-          },
-        ),
-      ),
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Container(
-              color: Colors.red,
-              child: Expanded(
-                child: PageView.builder(
-                  controller: _horizontalController,
-                  itemCount: avatarImages.length,
-                  itemBuilder: (context, hIndex) {
-                    if (hIndex != currentHorizontalPage) {
-                      return const SizedBox
-                          .shrink(); // Render empty widget for other pages
-                    }
-
-                    return PageView.builder(
-                      scrollDirection: Axis.vertical,
-                      itemCount: verticalImages[hIndex].length,
-                      itemBuilder: (context, vIndex) {
-                        return Padding(
-                          padding: const EdgeInsets.all(0),
-                          child: Image.asset(
-                            verticalImages[hIndex][vIndex],
-                            fit: BoxFit.fill,
-                          ),
-                        );
-                      },
-                      onPageChanged: (vPage) {},
-                    );
-                  },
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAvatar(int index) {
-    final double diff = index - currentPage;
-    final bool isCenter = diff.abs() < 0.5;
-    final double scale = 1.0 - min(diff.abs() * 0.3, 0.3);
-    final double radius = isCenter ? 34 : 46;
-
-    return Transform.scale(
-      scale: scale,
-      child: GestureDetector(
-        onTap: () {
-          _horizontalController.animateToPage(
-            index,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-          );
-          HapticFeedback.selectionClick();
-          print('Tapped $index');
-        },
-        child: AnimatedContainer(
-          duration: Duration(milliseconds: 200),
-          padding: EdgeInsets.all(isCenter ? 3 : 1),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: isCenter ? Border.all(color: Colors.amber, width: 3) : null,
-            boxShadow: isCenter
-                ? [
-                    BoxShadow(
-                      color: Colors.amber.withOpacity(0.6),
-                      blurRadius: 10,
-                      spreadRadius: 2,
-                    )
-                  ]
-                : [],
-          ),
-          child: CircleAvatar(
-            radius: isCenter ? 35 : 40,
-          ),
-        ),
-      ),
-    );
-  }
-
 }
