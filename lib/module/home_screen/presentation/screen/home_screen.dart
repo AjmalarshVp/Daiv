@@ -378,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
 
                       BottomBanner(),
-                      50.hGap,
+                      // 50.hGap,
                       // const SpiritualServiceWidget()
                     ],
                   ),

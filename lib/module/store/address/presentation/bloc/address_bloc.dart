@@ -5,7 +5,7 @@ import 'package:daiv/module/store/address/domain/address_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
+// import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 part 'address_event.dart';
@@ -92,33 +92,33 @@ Future<void> fetchUserLocation(FetchCurrentLocation event, emit) async {
   _address = "";
   initialPlace = "";
   PermissionStatus status = await Permission.location.request();
-  if (status == PermissionStatus.granted) {
-    try {
-      Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-          position.latitude, position.longitude);
-
-      initialPlace = placemarks.isNotEmpty
-          ? "No #${placemarks[0].subThoroughfare}"
-          : 'No address available';
-      if (placemarks.isNotEmpty && placemarks[0].subLocality != null) {
-        _address +=
-            '${placemarks[0].thoroughfare} ${placemarks[0].subLocality} ${placemarks[0].locality},';
-      }
-
-      emit(UserCurrentLocation(
-          address: _address,
-          pinCode: placemarks[0].postalCode ??
-              placemarks[1].postalCode ??
-              placemarks[2].postalCode ??
-              "",
-          hNo: initialPlace ?? ""));
-    } catch (e) {
-      emit(HideLocationLoading());
-    }
-  } else {
-    // emit(UserLocationPermission());
-  }
+  // if (status == PermissionStatus.granted) {
+  //   try {
+  //     Position position = await Geolocator.getCurrentPosition(
+  //         desiredAccuracy: LocationAccuracy.high);
+  //     List<Placemark> placemarks = await placemarkFromCoordinates(
+  //         position.latitude, position.longitude);
+  //
+  //     initialPlace = placemarks.isNotEmpty
+  //         ? "No #${placemarks[0].subThoroughfare}"
+  //         : 'No address available';
+  //     if (placemarks.isNotEmpty && placemarks[0].subLocality != null) {
+  //       _address +=
+  //           '${placemarks[0].thoroughfare} ${placemarks[0].subLocality} ${placemarks[0].locality},';
+  //     }
+  //
+  //     emit(UserCurrentLocation(
+  //         address: _address,
+  //         pinCode: placemarks[0].postalCode ??
+  //             placemarks[1].postalCode ??
+  //             placemarks[2].postalCode ??
+  //             "",
+  //         hNo: initialPlace ?? ""));
+  //   } catch (e) {
+  //     emit(HideLocationLoading());
+  //   }
+  // } else {
+  //   // emit(UserLocationPermission());
+  // }
 }
 }
