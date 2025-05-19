@@ -178,6 +178,7 @@ import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/temple/presentation/screens/create_temple/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
 import '../../module/temple/presentation/screens/tooltip.dart';
+import '../../test_carousel.dart';
 // import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
@@ -185,7 +186,7 @@ final router = GoRouter(
   routes: [
     GoRoute(
       path: Routes.root,
-      builder: (context, state) =>   SplashScreen()
+      builder: (context, state) =>   AvatarCarousel2()
           // SwipeTutorialPage(),
     ),
     GoRoute(
