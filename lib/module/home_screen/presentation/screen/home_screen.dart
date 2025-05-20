@@ -253,41 +253,62 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                       children: [
                                         GestureDetector(
-                                          onTap: () => context
-                                              .push(Routes.sevaLandingScreen),
-                                          child: Image.asset(
-                                            AssetsPath.category1,
-                                            fit: BoxFit.contain,
-                                            // width: 600.w,
-                                            // height: 300.h,
+                                          onTap: () => context.push(Routes.sevaLandingScreen),
+                                          child: Container(
+                                            decoration: const BoxDecoration(
+                                              border: Border(
+                                                right: BorderSide(
+                                                  color: Color(0xFFCD9738), // Hex color
+                                                  width: 1.2, // Border width
+                                                ),
+                                              ),
+                                            ),
+                                            child: Image.asset(
+                                              AssetsPath.category1,
+                                              fit: BoxFit.contain,
+                                            ),
                                           ),
                                         ),
                                         GestureDetector(
-                                          child: Image.asset(
-                                            AssetsPath.category2,
-                                            fit: BoxFit.contain,
-                                            // width: 600.w,
-                                            // height: 300.h,
+                                          child: Container(
+                                            decoration: const BoxDecoration(
+                                              border: Border(
+                                                right: BorderSide(
+                                                  color: Color(0xFFCD9738),
+                                                  width: 1.2,
+                                                ),
+                                              ),
+                                            ),
+                                            child: Image.asset(
+                                              AssetsPath.category2,
+                                              fit: BoxFit.contain,
+                                            ),
                                           ),
                                         ),
-                                        Image.asset(
-                                          AssetsPath.category3,
-                                          fit: BoxFit.contain,
-                                          // width: 600.w,
-                                          // height: 300.h,
+                                        Container(
+                                          decoration: const BoxDecoration(
+                                            border: Border(
+                                              right: BorderSide(
+                                                color: Color(0xFFCD9738),
+                                                width: 1.2,
+                                              ),
+                                            ),
+                                          ),
+                                          child: Image.asset(
+                                            AssetsPath.category3,
+                                            fit: BoxFit.contain,
+                                          ),
                                         ),
                                         GestureDetector(
-                                          onTap: () => context
-                                              .push(Routes.gameLandingPage),
-                                          child: Image.asset(
-                                            AssetsPath.category4,
-                                            fit: BoxFit.contain,
-                                            // width: 600.w,
-                                            // height: 300.h,
+                                          onTap: () => context.push(Routes.gameLandingPage),
+                                          child: Container(
+                                            child: Image.asset(
+                                              AssetsPath.category4,
+                                              fit: BoxFit.contain,
+                                            ),
                                           ),
                                         ),
                                       ],

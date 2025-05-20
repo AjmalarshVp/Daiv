@@ -112,7 +112,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                           // Positioned Lottie animation on the left-middle
                                           Positioned(
                                             left: 5, // Align to left edge
-                                            top: 50, // Adjust to vertically center (~height/2 - animation height/2)
+                                            top:
+                                                50, // Adjust to vertically center (~height/2 - animation height/2)
                                             child: Lottie.asset(
                                               LottieAnimation.jasmineLeft,
                                               width: 60,
@@ -132,7 +133,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                     ))
                               : Container(
                                   width: 400.w,
-                                  height: 230.h,
+                                  height: 260.h,
                                   child: Stack(
                                     children: [
                                       // Background Mandir Image
@@ -141,7 +142,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         child: Image.asset(
                                           AssetsPath.mandirBackground,
                                           width: 400.w,
-                                          height: 230.h,
+                                          height: 260.h,
                                           fit: BoxFit.cover,
                                         ),
                                       ),
@@ -158,13 +159,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                           children: [
                                             // Lakshmi Mata with Glow
                                             Positioned(
-                                              left: 90,
-                                              top: 80,
+                                              left: 75,
+                                              top: 60,
                                               child: Align(
                                                 alignment: Alignment.centerLeft,
                                                 child: Container(
-                                                  width: 90.w,
-                                                  height: 150.h,
+                                                  width: 100.w,
+                                                  height: 130.h,
                                                   child: Stack(
                                                     alignment:
                                                         Alignment.topCenter,
@@ -172,7 +173,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                     children: [
                                                       // Glow Animation
                                                       Positioned(
-                                                        top: -10.h,
+                                                        top: 5.h,
                                                         child: Lottie.asset(
                                                           LottieAnimation
                                                               .dietyGlowAnimation,
@@ -182,11 +183,14 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                           repeat: true,
                                                         ),
                                                       ),
-                                                      Image.asset(
-                                                        AssetsPath.lakshmiMata,
-                                                        width: 90,
-                                                        height: 97,
-                                                        fit: BoxFit.contain,
+                                                      Positioned(
+                                                        child: Image.asset(
+                                                          AssetsPath
+                                                              .lakshmiMata,
+                                                          width: 100,
+                                                          height: 130,
+                                                          fit: BoxFit.contain,
+                                                        ),
                                                       ),
                                                     ],
                                                   ),
@@ -194,13 +198,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                               ),
                                             ),
                                             Positioned(
-                                              right: 90,
-                                              top: 73,
+                                              right: 73,
+                                              top: 60,
                                               child: Align(
                                                 alignment: Alignment.centerLeft,
                                                 child: Container(
-                                                  width: 90.w,
-                                                  height: 90.h,
+                                                  width: 120.w,
+                                                  height: 110.h,
                                                   child: Stack(
                                                     alignment:
                                                         Alignment.topCenter,
@@ -235,7 +239,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                             Center(
                                               heightFactor: 1.45,
                                               child: Container(
-                                                width: 130.w,
+                                                width: 138.w,
                                                 height: 160.h,
                                                 // color:Colors.blue,
                                                 child: Stack(
