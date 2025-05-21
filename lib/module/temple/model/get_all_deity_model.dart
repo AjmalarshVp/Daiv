@@ -150,14 +150,14 @@
 //       };
 // }
 
-
 // To parse this JSON data, do
 //
 //     final deityModel = deityModelFromJson(jsonString);
 
 import 'dart:convert';
 
-DeityModel deityModelFromJson(String str) => DeityModel.fromJson(json.decode(str));
+DeityModel deityModelFromJson(String str) =>
+    DeityModel.fromJson(json.decode(str));
 
 String deityModelToJson(DeityModel data) => json.encode(data.toJson());
 
@@ -171,56 +171,111 @@ class DeityModel {
   });
 
   factory DeityModel.fromJson(Map<String, dynamic> json) => DeityModel(
-    data: List<Deity>.from(json["data"].map((x) => Deity.fromJson(x))),
-    currentDietyId: json["currentDietyId"],
-  );
+        data: List<Deity>.from(json["data"].map((x) => Deity.fromJson(x))),
+        currentDietyId: json["currentDietyId"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "data": List<dynamic>.from(data.map((x) => x.toJson())),
-    "currentDietyId": currentDietyId,
-  };
+        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+        "currentDietyId": currentDietyId,
+      };
 }
 
 class Deity {
   int parentId;
   String parentDietyUrl;
+  String thumbnailUrl;
   List<String> deityData;
   int beejMantraId;
   String beejMantraUrl;
   int stotraId;
+  String dietyName;
   String stotraUrl;
   bool current;
+  bool alreadySelected;
 
   Deity({
     required this.parentId,
     required this.parentDietyUrl,
+    required this.thumbnailUrl,
     required this.deityData,
     required this.beejMantraId,
     required this.beejMantraUrl,
     required this.stotraId,
+    required this.dietyName,
     required this.stotraUrl,
     required this.current,
+    required this.alreadySelected,
   });
 
   factory Deity.fromJson(Map<String, dynamic> json) => Deity(
-    parentId: json["parentId"],
-    parentDietyUrl: json["parentDietyUrl"],
-    deityData: List<String>.from(json["deityData"].map((x) => x)),
-    beejMantraId: json["beejMantraId"],
-    beejMantraUrl: json["beejMantraUrl"],
-    stotraId: json["stotraId"],
-    stotraUrl: json["stotraUrl"],
-    current: json["current"],
-  );
+        parentId: json["parentId"],
+        parentDietyUrl: json["parentDietyUrl"],
+        thumbnailUrl: json["thumbnailUrl"],
+        deityData: List<String>.from(json["deityData"].map((x) => x)),
+        beejMantraId: json["beejMantraId"],
+        beejMantraUrl: json["beejMantraUrl"],
+        stotraId: json["stotraId"],
+        dietyName: json["dietyName"],
+        stotraUrl: json["stotraUrl"],
+        current: json["current"],
+        alreadySelected: json["alreadySelected"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "parentId": parentId,
-    "parentDietyUrl": parentDietyUrl,
-    "deityData": List<dynamic>.from(deityData.map((x) => x)),
-    "beejMantraId": beejMantraId,
-    "beejMantraUrl": beejMantraUrl,
-    "stotraId": stotraId,
-    "stotraUrl": stotraUrl,
-    "current": current,
-  };
+        "parentId": parentId,
+        "parentDietyUrl": parentDietyUrl,
+        "thumbnailUrl": thumbnailUrl,
+        "deityData": List<dynamic>.from(deityData.map((x) => x)),
+        "beejMantraId": beejMantraId,
+        "beejMantraUrl": beejMantraUrl,
+        "stotraId": stotraId,
+        "dietyName": dietyName,
+        "stotraUrl": stotraUrl,
+        "current": current,
+        "alreadySelected": alreadySelected,
+      };
 }
+// class Deity {
+//   int parentId;
+//   String parentDietyUrl;
+//   List<String> deityData;
+//   int beejMantraId;
+//   String beejMantraUrl;
+//   int stotraId;
+//   String stotraUrl;
+//   bool current;
+//
+//   Deity({
+//     required this.parentId,
+//     required this.parentDietyUrl,
+//     required this.deityData,
+//     required this.beejMantraId,
+//     required this.beejMantraUrl,
+//     required this.stotraId,
+//     required this.stotraUrl,
+//     required this.current,
+//   });
+//
+//   factory Deity.fromJson(Map<String, dynamic> json) => Deity(
+//     parentId: json["parentId"],
+//     parentDietyUrl: json["parentDietyUrl"],
+//     deityData: List<String>.from(json["deityData"].map((x) => x)),
+//     beejMantraId: json["beejMantraId"],
+//     beejMantraUrl: json["beejMantraUrl"],
+//     stotraId: json["stotraId"],
+//     stotraUrl: json["stotraUrl"],
+//     current: json["current"],
+//   );
+//
+//   Map<String, dynamic> toJson() => {
+//     "parentId": parentId,
+//     "parentDietyUrl": parentDietyUrl,
+//     "deityData": List<dynamic>.from(deityData.map((x) => x)),
+//     "beejMantraId": beejMantraId,
+//     "beejMantraUrl": beejMantraUrl,
+//     "stotraId": stotraId,
+//     "stotraUrl": stotraUrl,
+//     "current": current,
+//   };
+// }

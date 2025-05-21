@@ -53,6 +53,16 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
   Widget build(BuildContext context) {
     return Stack(
       children: [
+        Container(
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+              image: DecorationImage(
+                  image: AssetImage(
+                    AssetsPath.daityBg,
+                  ),
+                  fit: BoxFit.fill)),
+        ),
         if (hasSwipedLeft && hasSwipedLeft && !isSwipeUp)
           Positioned(
             child: GestureDetector(
@@ -147,7 +157,7 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
             isSwipeUp: true,
             isLeft: false,
             isThired: true,
-            message: isSwipeDown ? "SwipeUp" : "Swipe Up",
+            message: "Swipe Up to see \ndifferent images of \nthe same God ",
             onSwiped: (direction) {
               if (direction == SwipeDirection.up) {
                 setState(() {
@@ -161,7 +171,8 @@ class _SwipeTutorialPageState extends State<SwipeTutorialPage>
             isSwipeUp: true,
             isLeft: false,
             isThired: true,
-            message: "Swipe Down",
+            isSwipeDpwn: true,
+            message: "Swipe Down to see \nPrevious image of \nthe same God",
             onSwiped: (direction) {
               if (direction == SwipeDirection.down) {
                 widget.onSwipeUpCompleted();
@@ -277,6 +288,7 @@ class _TooltipCardState extends State<TooltipCard>
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return GestureDetector(
       onHorizontalDragStart: _handleDragStart,
       onHorizontalDragUpdate: _handleDragUpdate,
@@ -284,181 +296,93 @@ class _TooltipCardState extends State<TooltipCard>
       child: Material(
         color: Colors.transparent,
         elevation: 6,
-        child: Container(
-          // height:
-          // widget.isThired!
-          //     ? MediaQuery.of(context).size.height
-          //     : MediaQuery.of(context).size.height - 100,
-          width: widget.isThired!
-              ? MediaQuery.of(context).size.width
-              : MediaQuery.of(context).size.width / 1.2,
-          height: widget.isThired!
-              ? MediaQuery.of(context).size.height
-              : MediaQuery.of(context).size.height / 1.5,
-          // padding: EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.85),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: widget.isThired!
-              ? Container(
-                  height: MediaQuery.of(context).size.height,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(widget.isSwipeUp
-                              ? "assets/images/My_temple_hanuman.png"
-                              : AssetsPath.tutorial3),
-                          // image: AssetImage(),
-                          fit: BoxFit.fill)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      widget.tappedAvtar ? 110.hGap : 30.hGap,
-                      Lottie.asset(
-                          widget.isSwipeDpwn
-                              ? GifPath.swipeLeft
-                              : widget.isSwipeUp
-                                  ? GifPath.swipeUp
-                                  : widget.tappedAvtar
-                                      ? GifPath.swipeLeft
-                                      : GifPath.tap,
-                          height: widget.tappedAvtar ? 120 : 170,
-                          width: widget.tappedAvtar ? 150 : 170),
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.message,
-                        textAlign: TextAlign.center,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
+        child: Stack(
+          children: [
+            Container(
+              width: widget.isThired!
+                  ? MediaQuery.of(context).size.width
+                  : MediaQuery.of(context).size.width / 1.2,
+              height: widget.isThired!
+                  ? MediaQuery.of(context).size.height
+                  : MediaQuery.of(context).size.height / 1.5,
+              // padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.85),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: widget.isThired!
+                  ? Container(
+                      height: MediaQuery.of(context).size.height,
+                      width: MediaQuery.of(context).size.width,
+                      decoration: BoxDecoration(
+                          image: DecorationImage(
+                              image: AssetImage(widget.isSwipeUp
+                                  ? "assets/images/My_temple_hanuman.png"
+                                  : AssetsPath.tutorial3),
+                              // image: AssetImage(),
+                              fit: BoxFit.fill)),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            top: widget.isSwipeDpwn || widget.isSwipeUp
+                                ? size.height * 0.14
+                                : 0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            widget.tappedAvtar ? 110.hGap : 30.hGap,
+                            Lottie.asset(
+                                widget.isSwipeDpwn
+                                    ? GifPath.swipeDown
+                                    : widget.isSwipeUp
+                                        ? GifPath.swipeUp
+                                        : widget.tappedAvtar
+                                            ? GifPath.swipeLeft
+                                            : GifPath.tap,
+                                height: widget.tappedAvtar ? 120 : 170,
+                                width: widget.tappedAvtar ? 150 : 170),
+                            const SizedBox(height: 8),
+                            Text(
+                              widget.message,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16),
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
-                )
-              : Container(
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      color: const Color(0xff46494B),
-                      image: const DecorationImage(
-                          image: AssetImage(
-                            "assets/images/Post_card1.png",
+                    )
+                  : Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          color: const Color(0xff46494B),
+                          image: const DecorationImage(
+                              image: AssetImage(
+                                "assets/images/Post_card1.png",
+                              ),
+                              fit: BoxFit.fill)),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Lottie.asset(
+                              widget.isLeft
+                                  ? GifPath.swipeLeft
+                                  : GifPath.swipeRight,
+                              height: 100),
+                          const SizedBox(height: 8),
+                          Text(
+                            widget.message,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16),
                           ),
-                          fit: BoxFit.fill)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Lottie.asset(
-                          widget.isLeft
-                              ? GifPath.swipeLeft
-                              : GifPath.swipeRight,
-                          height: 100),
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.message,
-                        textAlign: TextAlign.center,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
-
-// class SwipeTutorialPage extends StatefulWidget {
-//   final VoidCallback onSwipeUpCompleted;
-//
-//   const SwipeTutorialPage({Key? key, required this.onSwipeUpCompleted})
-//       : super(key: key);
-//
-//   @override
-//   State<SwipeTutorialPage> createState() => _SwipeTutorialPageState();
-// }
-//
-// class _SwipeTutorialPageState extends State<SwipeTutorialPage> {
-//   int _currentIndex = 0;
-//
-//   final List<String> _cardImages = [
-//     AssetsPath.tutorial3,
-//     AssetsPath.tutorial3,
-//     AssetsPath.tutorial3
-//   ];
-//
-//   Offset _startSwipeOffset = Offset.zero;
-//
-//   void _onSwipe(DragUpdateDetails details) {
-//     final dx = details.delta.dx;
-//     final dy = details.delta.dy;
-//
-//     if (dx.abs() > dy.abs()) {
-//       // Horizontal swipe
-//       if (dx > 10 && _currentIndex > 0) {
-//         setState(() => _currentIndex--); // Swipe right
-//       } else if (dx < -10 && _currentIndex < _cardImages.length - 1) {
-//         setState(() => _currentIndex++); // Swipe left
-//       }
-//     } else {
-//       // Vertical swipe
-//       if (dy < -10) {
-//         // Swipe up
-//         widget.onSwipeUpCompleted();
-//       } else if (dy > 10) {
-//         // Swipe down
-//         ScaffoldMessenger.of(context).showSnackBar(
-//           const SnackBar(content: Text("Swiped Down")),
-//         );
-//       }
-//     }
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return GestureDetector(
-//       onPanUpdate: _onSwipe,
-//       child: Center(
-//         child: AnimatedSwitcher(
-//           duration: const Duration(milliseconds: 400),
-//           transitionBuilder: (Widget child, Animation<double> animation) {
-//             return ScaleTransition(scale: animation, child: child);
-//             // Try SlideTransition for slide effect
-//             // return SlideTransition(
-//             //   position: Tween<Offset>(
-//             //     begin: const Offset(1.0, 0.0),
-//             //     end: Offset.zero,
-//             //   ).animate(animation),
-//             //   child: child,
-//             // );
-//           },
-//           child: _buildCard(_cardImages[_currentIndex], _currentIndex),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   Widget _buildCard(String imagePath, int key) {
-//     return Container(
-//       key: ValueKey(key),
-//       width: 300,
-//       height: 400,
-//       margin: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(20),
-//         image: DecorationImage(
-//           image: AssetImage(imagePath),
-//           fit: BoxFit.cover,
-//         ),
-//         boxShadow: [
-//           BoxShadow(
-//             color: Colors.black.withOpacity(0.3),
-//             blurRadius: 10,
-//             offset: const Offset(0, 4),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

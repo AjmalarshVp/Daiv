@@ -64,7 +64,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => ShowCaseWidget.of(context).startShowCase([galleryKey, doneButton]),
     );
-    _bloc = CreateTempleBloc(repository: TempleRepoImpl())..add(GetAllDeity());
+    _bloc = CreateTempleBloc(repository: TempleRepoImpl())
+      ..add(GetAllDeity(isFirst: true));
     super.initState();
   }
 
@@ -174,7 +175,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   }
                   context.pop();
                   _nameController.clear();
-                  _bloc.add(GetAllDeity());
+                  _bloc.add(GetAllDeity(isFirst: false));
                 }
               },
               child: Column(
@@ -472,33 +473,44 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                             ),
                                             child: Column(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.spaceEvenly,
+                                                  MainAxisAlignment.start,
                                               children: [
-                                                Container(
-                                                  height: 128.h,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: Colors.green,
-                                                    image: DecorationImage(
-                                                      image: NetworkImage(
-                                                        state.allDeity[index]
-                                                            .parentDietyUrl,
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          top: 20,
+                                                          left: 8,
+                                                          right: 8),
+                                                  child: Container(
+                                                    height: 158.h,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                      color: Colors.green,
+                                                      image: DecorationImage(
+                                                        image: NetworkImage(
+                                                          state.allDeity[index]
+                                                              .parentDietyUrl,
+                                                        ),
+                                                        fit: BoxFit.fill,
                                                       ),
-                                                      fit: BoxFit.contain,
                                                     ),
                                                   ),
                                                 ),
-                                                // TextWidget(
-                                                //   textContent: state
-                                                //       .allDeity[index].title,
-                                                //   tStyle: theme
-                                                //       .extension<
-                                                //           TextStyleThemeExtension>()!
-                                                //       .medium14!
-                                                //       .copyWith(
-                                                //         color: Colors.black,
-                                                //       ),
-                                                // )
+                                                10.hGap,
+                                                TextWidget(
+                                                  textContent: state
+                                                      .allDeity[index]
+                                                      .dietyName,
+                                                  tStyle: theme
+                                                      .extension<
+                                                          TextStyleThemeExtension>()!
+                                                      .bold14!
+                                                      .copyWith(
+                                                        color: Colors.black,
+                                                      ),
+                                                )
                                               ],
                                             ),
                                           ),

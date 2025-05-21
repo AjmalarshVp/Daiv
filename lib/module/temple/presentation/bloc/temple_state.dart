@@ -8,16 +8,16 @@ sealed class TempleState extends Equatable {
 class TempleInitial extends TempleState {}
 
 class FlowerShowerState extends TempleState {
-  final String leftAssets;
-  final String rightAssets;
+  // final String leftAssets;
+  // final String rightAssets;
 
-  FlowerShowerState({
-    required this.leftAssets,
-    required this.rightAssets,
-  });
+  FlowerShowerState(
+    // required this.leftAssets,
+    // required this.rightAssets,
+  );
 
   @override
-  List<Object> get props => [leftAssets, rightAssets];
+  List<Object> get props => [];
 }
 
 class TempleGodState extends TempleState {
@@ -46,3 +46,13 @@ final class TempleSelectedState extends TempleState {
   @override
   List<Object> get props => [isTempleSelected];
 }
+
+class DownloadState {
+  final bool isDownloading;
+  final String message;
+
+  DownloadState({required this.isDownloading, required this.message});
+
+  factory DownloadState.initial() => DownloadState(isDownloading: false, message: '');
+}
+

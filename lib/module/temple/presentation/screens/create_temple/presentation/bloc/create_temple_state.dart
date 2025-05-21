@@ -51,3 +51,9 @@ class TempleConfigured extends CreateTempleState {
   @override
   List<Object> get props => [len, id];
 }
+
+class DownloadingState extends CreateTempleState {
+  final bool status;
+
+  DownloadingState({required this.status});
+}

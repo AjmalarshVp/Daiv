@@ -13,19 +13,19 @@ class PngCardButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: 56.h,
-        width: 56.w,
+        height: 65.h,
+        width: 70.w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color: const Color(0xffECBBB2),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
-              spreadRadius: 0,
-              blurRadius: 10,
-              offset: const Offset(0, 5),
-            ),
-          ],
+          color: Colors.black26,
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: Colors.grey.withOpacity(0.5),
+          //     spreadRadius: 0,
+          //     blurRadius: 10,
+          //     offset: const Offset(0, 5),
+          //   ),
+          // ],
           image: DecorationImage(
             image: AssetImage(
               buttonIcon,

@@ -295,8 +295,6 @@ class CustomScaffold extends StatefulWidget {
 class _CustomScaffoldState extends State<CustomScaffold> {
   @override
   Widget build(BuildContext context) {
-
-    print("....bg......${ widget.isLoginBg}");
     return Scaffold(
       key: widget.key,
       appBar: widget.appBar,
