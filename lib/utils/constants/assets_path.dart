@@ -232,6 +232,7 @@ class AssetsPath {
   static const ruby  = "assets/images/ruby.png";
   static const tutorial3  = "assets/images/My_temple.png";
   static const calenderBg  = "assets/images/calender_bg.png";
+  static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
 }
 
 class GifPath {

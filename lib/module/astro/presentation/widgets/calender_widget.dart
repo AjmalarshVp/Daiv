@@ -2,13 +2,16 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
+import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -604,7 +607,10 @@ class _CalenderWidgetState extends State<CalenderWidget> {
           15.hGap,
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: CommonElevatedButton(label: "Check More Details"),
+            child: CommonElevatedButton(
+                label: "Check More Details",
+                onPressed:()=>context.push(Routes.panchangWidget),
+            ),
           ),
           20.hGap,
         ],
