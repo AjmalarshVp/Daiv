@@ -87,47 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Widget _buildGradientBorderImage(
-      BuildContext context, {
-      required String imagePath,
-      VoidCallback? onTap,
-    }) {
-      Widget imageWidget = Image.asset(
-        imagePath,
-        fit: BoxFit.contain,
-      );
-      Widget content = Stack(
-        children: [
-          imageWidget,
-          Positioned(
-            top: 0,
-            right: 0,
-            bottom: 0,
-            width: 1.0,
-            // Thickness of the border
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFFFFF7EA),
-                    Color(0xFFCD9738),
-                    Color(0xFFFFF7EA),
-                  ],
-                  stops: [0.0, 0.5, 1.0],
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
-
-      return onTap != null
-          ? GestureDetector(onTap: onTap, child: content)
-          : content;
-    }
-
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
     return MultiBlocProvider(
@@ -196,7 +155,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: Center(
                                   child: CircularProgressIndicator(
                                 color: Theme.of(context).primaryColor,
-                              )))
+                              )),
+                            )
                           : widget.banner.isNotEmpty
                               ? Padding(
                                   padding:
@@ -300,26 +260,81 @@ class _HomeScreenState extends State<HomeScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceEvenly,
                                       children: [
-                                        _buildGradientBorderImage(
-                                          context,
-                                          imagePath: AssetsPath.category1,
-                                          onTap: () => context
-                                              .push(Routes.sevaLandingScreen),
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            _buildGradientBorderImage(
+                                              context,
+                                              imagePath: AssetsPath.category1,
+                                              onTap: () => context.push(
+                                                  Routes.sevaLandingScreen),
+                                            ),
+                                            TextWidget(
+                                              textContent: appLocalization.seva,
+                                              tStyle: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Cabinet Grotesk',
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        _buildGradientBorderImage(
-                                          context,
-                                          imagePath: AssetsPath.category2,
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            _buildGradientBorderImage(context,
+                                                imagePath: AssetsPath.category2,
+                                                onTap: () => {}),
+                                            TextWidget(
+                                              textContent:
+                                                  appLocalization.samagri,
+                                              tStyle: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Cabinet Grotesk',
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        _buildGradientBorderImage(
-                                          context,
-                                          imagePath: AssetsPath.category3,
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            _buildGradientBorderImage(context,
+                                                imagePath: AssetsPath.category3,
+                                                onTap: () => {}),
+                                            TextWidget(
+                                              textContent:
+                                                  appLocalization.purohith,
+                                              tStyle: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Cabinet Grotesk',
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                         GestureDetector(
                                           onTap: () => context
                                               .push(Routes.gameLandingPage),
-                                          child: Image.asset(
-                                            AssetsPath.category4,
-                                            fit: BoxFit.contain,
+                                          child: Column(
+                                            children: [
+                                              Image.asset(
+                                                AssetsPath.category4,
+                                                fit: BoxFit.contain,
+                                              ),
+                                              TextWidget(
+                                                textContent:
+                                                    appLocalization.games,
+                                                tStyle: const TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: 'Cabinet Grotesk',
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ],
@@ -341,10 +356,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                       height: size.height * 0.44,
                                       child: BlocProvider<SevaBloc>.value(
                                         value: _sevaBloc,
-                                        child: TempleExploreWidget(
-                                          temples: exploreTemples!.content,
-                                          exploreTemples: exploreTemples,
-                                        ),
+                                        child: exploreTemples != null &&
+                                                exploreTemples!
+                                                    .content.isNotEmpty
+                                            ? TempleExploreWidget(
+                                                temples:
+                                                    exploreTemples!.content,
+                                                exploreTemples: exploreTemples,
+                                              )
+                                            : const Center(
+                                                child: Text("No Data Found")),
                                       ),
                                     )
                                   ],
@@ -432,6 +453,47 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Widget _buildGradientBorderImage(
+    BuildContext context, {
+    required String imagePath,
+    VoidCallback? onTap,
+  }) {
+    Widget imageWidget = Image.asset(
+      imagePath,
+      fit: BoxFit.fill,
+    );
+    Widget content = Stack(
+      children: [
+        imageWidget,
+        Positioned(
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: 1.0,
+          // Thickness of the border
+          child: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFFFFF7EA),
+                  Color(0xFFCD9738),
+                  Color(0xFFFFF7EA),
+                ],
+                stops: [0.0, 0.5, 1.0],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+
+    return onTap != null
+        ? GestureDetector(onTap: onTap, child: content)
+        : content;
   }
 }
 

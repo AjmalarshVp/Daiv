@@ -121,6 +121,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   height: MediaQuery.of(context).size.height * 0.61,
                   child: BlocConsumer<AuthBloc, AuthState>(
                     builder: (BuildContext context, state) {
+                      print("........$state");
                       if (state is AuthLogInState) {
                         return loadingChild = AuthWidget(
                           triggerEvent: _triggerNewEvent,
