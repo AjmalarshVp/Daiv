@@ -248,7 +248,7 @@ class _TempleScreenState extends State<TempleScreen>
                 appBar: isDownloading && !isTutorialComplete
                     ? null
                     : PreferredSize(
-                        preferredSize: const Size.fromHeight(90),
+                        preferredSize:  Size.fromHeight(90),
                         child: BlocBuilder<TempleBloc, TempleState>(
                             buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
@@ -388,7 +388,7 @@ class _TempleScreenState extends State<TempleScreen>
                                                             .backArrowIcon,
                                                         iconColor: Colors.white,
                                                         onTap: () {
-                                                           context.pop();
+                                                          context.pop();
                                                           // context.push(
                                                           //     Routes.mainTab);
                                                         },
@@ -457,7 +457,10 @@ class _TempleScreenState extends State<TempleScreen>
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    CircularProgressIndicator(),
+                                    const SizedBox(
+                                        height: 25,
+                                        width: 25,
+                                        child: CircularProgressIndicator()),
                                     10.wGap,
                                     Text(
                                       "Loading........",
@@ -594,10 +597,13 @@ class _TempleScreenState extends State<TempleScreen>
                                                       fit: BoxFit.contain,
                                                       height: 320.h,
                                                       width: 320.w,
-                                                      controller: _artiController,
+                                                      controller:
+                                                          _artiController,
                                                       onLoaded: (composition) {
-                                                        _artiController.duration =
-                                                            composition.duration;
+                                                        _artiController
+                                                                .duration =
+                                                            composition
+                                                                .duration;
                                                       },
                                                     ),
                                                   ),

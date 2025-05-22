@@ -20,8 +20,9 @@ class PostNewDeity extends CreateTempleEvent {
 
 class GetAllDeity extends CreateTempleEvent {
   final bool isFirst;
+  final bool? isALl;
 
-  GetAllDeity({required this.isFirst});
+  GetAllDeity({required this.isFirst, this.isALl = true});
 }
 
 class ConfigTemple extends CreateTempleEvent {
