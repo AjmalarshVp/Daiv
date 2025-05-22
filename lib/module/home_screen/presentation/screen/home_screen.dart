@@ -3,6 +3,7 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/custom_border_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
@@ -83,6 +84,46 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Widget _buildGradientBorderImage(
+        BuildContext context, {
+          required String imagePath,
+          VoidCallback? onTap,
+        }) {
+      Widget imageWidget = Image.asset(
+        imagePath,
+        fit: BoxFit.contain,
+      );
+      Widget content = Stack(
+        children: [
+          imageWidget,
+          Positioned(
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: 1.0, // Thickness of the border
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFFFFF7EA),
+                    Color(0xFFCD9738),
+                    Color(0xFFFFF7EA),
+                  ],
+                  stops: [0.0, 0.5, 1.0],
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+
+      return onTap != null
+          ? GestureDetector(onTap: onTap, child: content)
+          : content;
+    }
+
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider<SevaBloc>(
@@ -101,510 +142,270 @@ class _HomeScreenState extends State<HomeScreen> {
           // findLanguage();
         },
         child: CustomScaffold(
-          body: Padding(
-            padding:
-                EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.07),
-            child: CustomScrollView(
-              controller: _scrollController,
-              slivers: [
-                SliverToBoxAdapter(
-                  child: BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      final name = state is UserProfileLoadedState
-                          ? state.userProfile.fullName
-                          : null;
-                      return GreetingHeader(userName: name);
-                    },
-                  ),
+          body: CustomScrollView(
+            controller: _scrollController,
+            slivers: [
+              SliverToBoxAdapter(
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    final name = state is UserProfileLoadedState
+                        ? state.userProfile.fullName
+                        : null;
+                    return GreetingHeader(userName: name);
+                  },
                 ),
-                SliverPersistentHeader(
-                  pinned: true,
-                  delegate: _SearchBarDelegate(isPinned: isSearchBarPinned),
-                ),
-                SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      10.hGap,
-                      widget.isLoadingBanner
-                          ? SizedBox(
-                              height: MediaQuery.of(context).size.height * 0.2,
-                              child: Center(
-                                  child: CircularProgressIndicator(
-                                color: Theme.of(context).primaryColor,
-                              )))
-                          : widget.banner.isNotEmpty
-                              ? Padding(
-                                  padding:
-                                      const EdgeInsets.only(right: 9, left: 9),
-                                  child: FlutterCarousel.builder(
-                                    itemCount: widget.banner.length,
-                                    itemBuilder: (BuildContext context,
-                                        int itemIndex, int pageViewIndex) {
-                                      return GestureDetector(
-                                        onTap: widget.banner[itemIndex]
-                                                .redirectUrl!.isNotEmpty
-                                            ? () {
-                                                final Uri _url = Uri.parse(
-                                                    widget.banner[itemIndex]
-                                                            .redirectUrl ??
-                                                        "");
-                                                _launchUrl(_url);
-                                              }
-                                            : () {},
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(4.0),
-                                          child: Container(
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                0.2,
-                                            decoration: BoxDecoration(
-                                                // color: Colors.red,
-                                                borderRadius:
-                                                    BorderRadius.circular(15),
-                                                image: DecorationImage(
-                                                    image: NetworkImage(
-                                                      widget.banner[itemIndex]
-                                                              .bannerUrl ??
-                                                          "",
-                                                    ),
-                                                    fit: BoxFit.fill)),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                    options: FlutterCarouselOptions(
-                                      onPageChanged: (index, reason) {
-                                        setState(() {
-                                          _currentBannerIndex = index;
-                                        });
-                                      },
-                                      autoPlay: true,
-                                      viewportFraction: 1,
-                                      floatingIndicator: false,
-                                      // showIndicator: false,
-                                      indicatorMargin: 10,
-                                      height:
-                                          MediaQuery.of(context).size.height *
+              ),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _SearchBarDelegate(isPinned: isSearchBarPinned),
+              ),
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    10.hGap,
+                    widget.isLoadingBanner
+                        ? SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.2,
+                            child: Center(
+                                child: CircularProgressIndicator(
+                              color: Theme.of(context).primaryColor,
+                            )))
+                        : widget.banner.isNotEmpty
+                            ? Padding(
+                                padding:
+                                    const EdgeInsets.only(right: 9, left: 9),
+                                child: FlutterCarousel.builder(
+                                  itemCount: widget.banner.length,
+                                  itemBuilder: (BuildContext context,
+                                      int itemIndex, int pageViewIndex) {
+                                    return GestureDetector(
+                                      onTap: widget.banner[itemIndex]
+                                              .redirectUrl!.isNotEmpty
+                                          ? () {
+                                              final Uri _url = Uri.parse(
+                                                  widget.banner[itemIndex]
+                                                          .redirectUrl ??
+                                                      "");
+                                              _launchUrl(_url);
+                                            }
+                                          : () {},
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(4.0),
+                                        child: Container(
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
                                               0.2,
-                                      slideIndicator: CircularSlideIndicator(
-                                        slideIndicatorOptions:
-                                            SlideIndicatorOptions(
-                                          indicatorRadius: 5,
-                                          itemSpacing: 13,
-                                          currentIndicatorColor:
-                                              Theme.of(context).primaryColor,
-                                          indicatorBackgroundColor:
-                                              Theme.of(context)
-                                                  .primaryColor
-                                                  .withOpacity(0.5),
-                                          enableAnimation: true,
+                                          decoration: BoxDecoration(
+                                              // color: Colors.red,
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              image: DecorationImage(
+                                                  image: NetworkImage(
+                                                    widget.banner[itemIndex]
+                                                            .bannerUrl ??
+                                                        "",
+                                                  ),
+                                                  fit: BoxFit.fill)),
                                         ),
+                                      ),
+                                    );
+                                  },
+                                  options: FlutterCarouselOptions(
+                                    onPageChanged: (index, reason) {
+                                      setState(() {
+                                        _currentBannerIndex = index;
+                                      });
+                                    },
+                                    autoPlay: true,
+                                    viewportFraction: 1,
+                                    floatingIndicator: false,
+                                    // showIndicator: false,
+                                    indicatorMargin: 10,
+                                    height:
+                                        MediaQuery.of(context).size.height *
+                                            0.2,
+                                    slideIndicator: CircularSlideIndicator(
+                                      slideIndicatorOptions:
+                                          SlideIndicatorOptions(
+                                        indicatorRadius: 5,
+                                        itemSpacing: 13,
+                                        currentIndicatorColor:
+                                            Theme.of(context).primaryColor,
+                                        indicatorBackgroundColor:
+                                            Theme.of(context)
+                                                .primaryColor
+                                                .withOpacity(0.5),
+                                        enableAnimation: true,
                                       ),
                                     ),
                                   ),
-                                )
-                              : const SizedBox(),
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.center,
-                      //   children: List.generate(
-                      //     widget.banner.length,
-                      //     (index) => AnimatedContainer(
-                      //       duration: const Duration(milliseconds: 300),
-                      //       margin: const EdgeInsets.symmetric(horizontal: 4),
-                      //       width: _currentBannerIndex == index ? 15 : 10,
-                      //       height: _currentBannerIndex == index ? 15 : 10,
-                      //       decoration: BoxDecoration(
-                      //         shape: BoxShape.circle,
-                      //         color: _currentBannerIndex == index
-                      //             ? Theme.of(context).primaryColor
-                      //             : Colors.grey[400],
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      5.hGap,
-
-                      const CreateTempleWidget(),
-
-                      BlocBuilder<SevaBloc, SevaState>(
-                        builder: (context, state) {
-                          return isSevaLoading
-                              ? const CircularProgressIndicator()
-                              : Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        left: 15,
-                                        right: 10,
+                                ),
+                              )
+                            : const SizedBox(),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: List.generate(
+                    //     widget.banner.length,
+                    //     (index) => AnimatedContainer(
+                    //       duration: const Duration(milliseconds: 300),
+                    //       margin: const EdgeInsets.symmetric(horizontal: 4),
+                    //       width: _currentBannerIndex == index ? 15 : 10,
+                    //       height: _currentBannerIndex == index ? 15 : 10,
+                    //       decoration: BoxDecoration(
+                    //         shape: BoxShape.circle,
+                    //         color: _currentBannerIndex == index
+                    //             ? Theme.of(context).primaryColor
+                    //             : Colors.grey[400],
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
+                    // 5.hGap,
+                    BlocBuilder<SevaBloc, SevaState>(
+                      builder: (context, state) {
+                        return isSevaLoading
+                            ? const CircularProgressIndicator()
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category1,
+                                        onTap: () => context.push(Routes.sevaLandingScreen),
                                       ),
-                                      child: CommonSeeMoreListTile(
-                                        txt: "Discover & Book Sevas",
-                                        // appLocalization.exploreTemple,
-                                        seeMoreText: appLocalization.showMore,
-                                        isSeeMore: false,
-                                        onTap: () {
-                                          context.push(
-                                            Routes.allExploreTempleScreen,
-                                            extra: exploreTemples,
-                                          );
-                                        },
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category2,
+                                      ),
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category3,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () => context.push(Routes.gameLandingPage),
+                                        child: Image.asset(
+                                          AssetsPath.category4,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  10.hGap,
+                                  CommonSeeMoreListTile(
+                                    txt: "Discover & Book Sevas",
+                                    // appLocalization.exploreTemple,
+                                    seeMoreText: appLocalization.showMore,
+                                    isSeeMore: false,
+                                    onTap: () {
+                                      context.push(
+                                        Routes.allExploreTempleScreen,
+                                        extra: exploreTemples,
+                                      );
+                                    },
+                                  ),
+                                  SizedBox(
+                                    height: size.height * 0.44,
+                                    child: BlocProvider<SevaBloc>.value(
+                                      value: _sevaBloc,
+                                      child: TempleExploreWidget(
+                                        temples: exploreTemples!.content,
+                                        exploreTemples: exploreTemples,
                                       ),
                                     ),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () => context.push(Routes.sevaLandingScreen),
-                                          child: Container(
-                                            decoration: const BoxDecoration(
-                                              border: Border(
-                                                right: BorderSide(
-                                                  color: Color(0xFFCD9738), // Hex color
-                                                  width: 1.2, // Border width
-                                                ),
-                                              ),
-                                            ),
-                                            child: Image.asset(
-                                              AssetsPath.category1,
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ),
-                                        GestureDetector(
-                                          child: Container(
-                                            decoration: const BoxDecoration(
-                                              border: Border(
-                                                right: BorderSide(
-                                                  color: Color(0xFFCD9738),
-                                                  width: 1.2,
-                                                ),
-                                              ),
-                                            ),
-                                            child: Image.asset(
-                                              AssetsPath.category2,
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          decoration: const BoxDecoration(
-                                            border: Border(
-                                              right: BorderSide(
-                                                color: Color(0xFFCD9738),
-                                                width: 1.2,
-                                              ),
-                                            ),
-                                          ),
-                                          child: Image.asset(
-                                            AssetsPath.category3,
-                                            fit: BoxFit.contain,
-                                          ),
-                                        ),
-                                        GestureDetector(
-                                          onTap: () => context.push(Routes.gameLandingPage),
-                                          child: Container(
-                                            child: Image.asset(
-                                              AssetsPath.category4,
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    10.hGap,
-                                    SizedBox(
-                                      height: size.height * 0.44,
-                                      child: BlocProvider<SevaBloc>.value(
-                                        value: _sevaBloc,
-                                        child: TempleExploreWidget(
-                                          temples: exploreTemples!.content,
-                                          exploreTemples: exploreTemples,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                );
-                        },
+                                  )
+                                ],
+                              );
+                      },
+                    ),
+                    // else
+                    // const Center(child: CircularProgressIndicator()),
+                    // const SpinnerWidget(),
+                    // HomeCategoryWidgets(),
+                    // const DivineWidget(),
+                    10.hGap,
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 10,
                       ),
-                      // else
-                      // const Center(child: CircularProgressIndicator()),
-                      // const SpinnerWidget(),
-                      // HomeCategoryWidgets(),
-                      // const DivineWidget(),
-                      10.hGap,
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 15,
-                          right: 10,
-                        ),
-                        child: CommonSeeMoreListTile(
-                          txt: "Daily Divine Guidance",
-                          // appLocalization.exploreTemple,
-                          seeMoreText: appLocalization.showMore,
-                          isSeeMore: false,
-                          onTap: () {},
-                        ),
+                      child: CommonSeeMoreListTile(
+                        txt: "Daily Divine Guidance",
+                        // appLocalization.exploreTemple,
+                        seeMoreText: appLocalization.showMore,
+                        isSeeMore: false,
+                        onTap: () {},
                       ),
-                      10.hGap,
-                      AstroDashboard(
-                        items: [
-                          DashboardItem(
-                              title: "Panchanga",
-                              description:
-                                  "Your daily guide to cosmic timings and rituals!",
-                              iconPath: AssetsPath.calender_icon,
-                              bg: AssetsPath.daily_left_top,
-                              isTopIcon: false,
-                              isRightSide: false,
-                              onTap: () => context.push(Routes.panchangWidget)),
-                          DashboardItem(
-                            title: "Daiv Patra",
+                    ),
+                    10.hGap,
+                    AstroDashboard(
+                      items: [
+                        DashboardItem(
+                            title: "Panchanga",
                             description:
-                                "Reveal your destiny through ancient wisdom!",
-                            iconPath: AssetsPath.pathra_icon,
-                            bg: AssetsPath.daily_right_top,
+                                "Your daily guide to cosmic timings and rituals!",
+                            iconPath: AssetsPath.calender_icon,
+                            bg: AssetsPath.daily_left_top,
                             isTopIcon: false,
-                            isRightSide: true,
-                            onTap: () {
-                              context.push(Routes.tarotCardScreen);
-                            },
-                          ),
-                          DashboardItem(
-                            title: "Bhagya Chakra",
-                            description:
-                                "Spin the sacred wheel and uncover your future!",
-                            iconPath: AssetsPath.bhagya_Chakra_Icon,
-                            bg: AssetsPath.daily_left_bottom,
-                            isTopIcon: true,
                             isRightSide: false,
-                            onTap: () {
-                              context.push(Routes.bhagyaChakraLandingPage);
-                            },
-                          ),
-                          DashboardItem(
-                            title: "Ask a Question",
-                            description:
-                                "Divine answers to life's biggest questions!",
-                            iconPath: AssetsPath.qustion_icon,
-                            bg: AssetsPath.daily_right_bottom,
-                            isTopIcon: true,
-                            isRightSide: true,
-                            onTap: () {
-                              // context.push(Routes.bhagyaChakraLandingPage);
-                            },
-                          ),
-                        ],
-                      ),
-
-                      BottomBanner(),
-                      // 50.hGap,
-                      // const SpiritualServiceWidget()
-                    ],
-                  ),
-                )
-              ],
-            ),
+                            onTap: () => context.push(Routes.panchangWidget)),
+                        DashboardItem(
+                          title: "Daiv Patra",
+                          description:
+                              "Reveal your destiny through ancient wisdom!",
+                          iconPath: AssetsPath.pathra_icon,
+                          bg: AssetsPath.daily_right_top,
+                          isTopIcon: false,
+                          isRightSide: true,
+                          onTap: () {
+                            context.push(Routes.tarotCardScreen);
+                          },
+                        ),
+                        DashboardItem(
+                          title: "Bhagya Chakra",
+                          description:
+                              "Spin the sacred wheel and uncover your future!",
+                          iconPath: AssetsPath.bhagya_Chakra_Icon,
+                          bg: AssetsPath.daily_left_bottom,
+                          isTopIcon: true,
+                          isRightSide: false,
+                          onTap: () {
+                            context.push(Routes.bhagyaChakraLandingPage);
+                          },
+                        ),
+                        DashboardItem(
+                          title: "Ask a Question",
+                          description:
+                              "Divine answers to life's biggest questions!",
+                          iconPath: AssetsPath.qustion_icon,
+                          bg: AssetsPath.daily_right_bottom,
+                          isTopIcon: true,
+                          isRightSide: true,
+                          onTap: () {
+                            // context.push(Routes.bhagyaChakraLandingPage);
+                          },
+                        ),
+                      ],
+                    ),
+                    const CreateTempleWidget(),
+                    10.hGap,
+                    const BottomBanner(),
+                    // 50.hGap,
+                    // const SpiritualServiceWidget()
+                  ],
+                ),
+              )
+            ],
           ),
         ),
       ),
     );
 
-    //   CustomScaffold(
-    //   appBar: CustomAppBar(
-    //     title: widget.needBack ? appLocalization.home : '',
-    //     leadingWidth: widget.needBack ? null : 200.w,
-    //     leadingWidget: widget.needBack
-    //         ? null
-    //         : GestureDetector(
-    //             onTap: () {
-    //               context.push(Routes.profileLandingPage).then((v) {
-    //                 if (context.mounted) {
-    //                   context.read<ProfileBloc>().add(FetchUserProfileEvent());
-    //                 }
-    //               });
-    //             },
-    //             child:
-    //             BlocBuilder<ProfileBloc, ProfileState>(
-    //               builder: (context, state) {
-    //                 if (state is UserProfileLoadedState) {
-    //                   return Row(
-    //                     mainAxisAlignment: MainAxisAlignment.start,
-    //                     children: [
-    //                       10.wGap,
-    //                       if (state.userProfile.profilePicturePath != null)
-    //                         CircleAvatar(
-    //                           radius: 23,
-    //                           backgroundImage: NetworkImage(
-    //                               state.userProfile.profilePicturePath),
-    //                         )
-    //                       else
-    //                         const CircleAvatar(
-    //                           radius: 23,
-    //                           backgroundImage: AssetImage(AssetsPath.daivLogo),
-    //                         ),
-    //                       10.wGap,
-    //                       SizedBox(
-    //                         width: 125,
-    //                         child: Text(
-    //                           "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: Theme.of(context)
-    //                               .extension<TextStyleThemeExtension>()
-    //                               ?.medium16!
-    //                               .copyWith(
-    //                                 color: Colors.black,
-    //                               ),
-    //                         ),
-    //                       )
-    //                     ],
-    //                   );
-    //                 }
-    //                 return Row(
-    //                   mainAxisAlignment: MainAxisAlignment.start,
-    //                   children: [
-    //                     10.wGap,
-    //                     const CircleAvatar(
-    //                       radius: 23,
-    //                       backgroundImage: AssetImage(AssetsPath.daivLogo),
-    //                     ),
-    //                     10.wGap,
-    //                     Text(
-    //                       "${appLocalization.hi}, ",
-    //                       style: Theme.of(context)
-    //                           .extension<TextStyleThemeExtension>()
-    //                           ?.medium16!
-    //                           .copyWith(
-    //                             color: Colors.black,
-    //                           ),
-    //                     )
-    //                   ],
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //     notificationIcon: true,
-    //     searchIcon: true,
-    //     cartIcon: false,
-    //   ),
-    //   body: SafeArea(
-    //     child: Stack(
-    //       children: [
-    //         Container(
-    //           height: size.height,
-    //           width: size.width,
-    //           decoration: const BoxDecoration(
-    //             image: DecorationImage(
-    //                 image: AssetImage(
-    //                   AssetsPath.homeBg,
-    //                 ),
-    //                 fit: BoxFit.fill),
-    //           ),
-    //         ),
-    //         SingleChildScrollView(
-    //           child: BlocProvider(
-    //             create: (BuildContext context) =>
-    //                 CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-    //             child: BlocBuilder<CartBloc, CartState>(
-    //               builder: (context, state) {
-    //                 return Column(
-    //                   children: [
-    //                     const FlowerWidgets(),
-    //                     5.hGap,
-    //                     widget.isLoadingBanner
-    //                         ? SizedBox(
-    //                             height:
-    //                                 MediaQuery.of(context).size.height * 0.2,
-    //                             child: Center(
-    //                                 child: CircularProgressIndicator(
-    //                               color: Theme.of(context).primaryColor,
-    //                             )))
-    //                         : widget.banner.isNotEmpty
-    //                             ? Padding(
-    //                                 padding: const EdgeInsets.only(
-    //                                     right: 9, left: 9),
-    //                                 child: FlutterCarousel.builder(
-    //                                   itemCount: widget.banner.length,
-    //                                   itemBuilder: (BuildContext context,
-    //                                       int itemIndex, int pageViewIndex) {
-    //                                     return GestureDetector(
-    //                                       onTap: widget.banner[itemIndex]
-    //                                               .redirectUrl!.isNotEmpty
-    //                                           ? () {
-    //                                               final Uri _url = Uri.parse(
-    //                                                   widget.banner[itemIndex]
-    //                                                           .redirectUrl ??
-    //                                                       "");
-    //                                               _launchUrl(_url);
-    //                                             }
-    //                                           : () {},
-    //                                       child: Padding(
-    //                                         padding: const EdgeInsets.all(4.0),
-    //                                         child: Container(
-    //                                           height: MediaQuery.of(context)
-    //                                                   .size
-    //                                                   .height *
-    //                                               0.2,
-    //                                           decoration: BoxDecoration(
-    //                                               // color: Colors.red,
-    //                                               borderRadius:
-    //                                                   BorderRadius.circular(15),
-    //                                               image: DecorationImage(
-    //                                                   image: NetworkImage(
-    //                                                     widget.banner[itemIndex]
-    //                                                             .bannerUrl ??
-    //                                                         "",
-    //                                                   ),
-    //                                                   fit: BoxFit.fill)),
-    //                                         ),
-    //                                       ),
-    //                                     );
-    //                                   },
-    //                                   options: FlutterCarouselOptions(
-    //                                     onPageChanged: (index, reason) {},
-    //                                     autoPlay: true,
-    //                                     viewportFraction: 1,
-    //                                     floatingIndicator: false,
-    //                                     indicatorMargin: 10,
-    //                                     height:
-    //                                         MediaQuery.of(context).size.height *
-    //                                             0.2,
-    //                                     slideIndicator: CircularSlideIndicator(
-    //                                       slideIndicatorOptions:
-    //                                           SlideIndicatorOptions(
-    //                                         indicatorRadius: 5,
-    //                                         itemSpacing: 13,
-    //                                         currentIndicatorColor:
-    //                                             Theme.of(context).primaryColor,
-    //                                         indicatorBackgroundColor:
-    //                                             Theme.of(context)
-    //                                                 .primaryColor
-    //                                                 .withOpacity(0.5),
-    //                                         enableAnimation: true,
-    //                                       ),
-    //                                     ),
-    //                                   ),
-    //                                 ),
-    //                               )
-    //                             : const SizedBox(),
-    //
-    //                     const CreateTempleWidget(),
-    //                     const SpinnerWidget(),
-    //                     HomeCategoryWidgets(),
-    //                     const DivineWidget(),
-    //                     const SpiritualServiceWidget()
-    //                     // const HomeProductView(),
-    //                   ],
-    //                 );
-    //               },
-    //             ),
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
+
+
   }
 }
 

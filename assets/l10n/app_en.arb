@@ -704,8 +704,8 @@
   "earned50Coins": "Earned {val} Coins !!",
   "noReelsMessage": "No reels are there. Please come back later",
   "createYourMandir":"Create Your Daiv Mandir",
-  "createYourMandirTagline1":"Begin your day with devotion by building a space of",
-   "createYourMandirTagline2":"your favourite Gods and seek blessings",
+  "createYourMandirTagline1":"Begin your day with devotion by building a space of your",
+   "createYourMandirTagline2":"favourite Gods and seek blessings",
    "noClipsPosted":"No Clips Posted",
    "following":"Following"
 }

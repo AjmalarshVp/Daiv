@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BottomBanner extends StatefulWidget {
-  BottomBanner({super.key});
+  const BottomBanner({super.key});
 
   @override
   State<BottomBanner> createState() => _BottomBannerState();
@@ -42,17 +42,16 @@ class _BottomBannerState extends State<BottomBanner> {
     final theme = Theme.of(context);
     final double size = MediaQuery.of(context).size.width;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20), // for rounded corners
+      borderRadius: BorderRadius.only(topLeft:Radius.circular(24),topRight: Radius.circular(24)),
       child: Stack(
         children: [
           // Background image
           Image.asset(
-            AssetsPath.battomBannerBackground, // replace with your asset path
-            width: double.infinity,
-            height: 200.h, // adjust height as needed
+            AssetsPath.battomBannerBackground,
+            width: MediaQuery.of(context).size.width,
+            height: 200.h,
             fit: BoxFit.cover,
           ),
-
           // Content on top of image
           Padding(
             padding: const EdgeInsets.all(16.0),
@@ -116,14 +115,11 @@ class _BottomBannerState extends State<BottomBanner> {
                   ],
                 ),
                 20.hGap,
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: CommonElevatedButton(
-                    shadow: true,
-                    label: 'Quick Registration',
-                    height: 45.h,
-                    width: 160.w,
-                  ),
+                CommonElevatedButton(
+                  shadow: true,
+                  label: 'Quick Registration',
+                  height: 45.h,
+                  width: 160.w,
                 ),
               ],
             ),

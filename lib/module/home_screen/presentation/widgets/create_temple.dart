@@ -50,7 +50,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
       // ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
+        children: <Widget>[
           BlocProvider(
             create: (context) => HomeBloc(HomeRepository())
               ..add(GetCreateDaivMandirBannerEvent()),
@@ -59,225 +59,234 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                 print('curr state $state');
                 if (state is CreateYourDaivMandirState) {
                   final resp = state.madir;
-                  return Column(
-                    children: [
-                      TextWidget(
-                        textContent: appLocalization.createYourDaivMandir,
-                        tStyle: style.bold22!,
-                        // style:TextStyle(
-                        //   fontSize: 20,
-                        //   fontWeight:FontWeight.w700,
-                        // ),
-                      ),
-                      Column(
-                        children: [
-                          Text(
-                            appLocalization.createYourMandirTagline1,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      children: [
+                        TextWidget(
+                          textContent: appLocalization.createYourDaivMandir,
+                          // tStyle: style.bold22!,
+                          tStyle:const TextStyle(
+                            fontSize: 20,
+                            fontWeight:FontWeight.w700,
+                            fontFamily: 'Cabinet Grotesk',
                           ),
-                          Text(
-                            appLocalization.createYourMandirTagline2,
-                            style: TextStyle(
-                              fontSize: 12,
-                              // fontWeight:FontWeight.w700,
-                            ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: Column(
+                            children: [
+                              Text(
+                                appLocalization.createYourMandirTagline1,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  fontFamily: 'Manrope',
+                                ),
+                              ),
+                              Text(
+                                appLocalization.createYourMandirTagline2,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight:FontWeight.w500,
+                                  fontFamily: 'Manrope',
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      10.hGap,
-                      GestureDetector(
-                          child: resp.dietyBannerUrl != null
-                              ? (resp.lighted!
-                                  ? SizedBox(
-                                      width: 350.w,
-                                      child: Stack(
-                                        children: [
-                                          // Background image
-                                          Center(
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              child: Image.asset(
-                                                AssetsPath.poojaCompletedBanner,
-                                                fit: BoxFit.cover,
-                                                width: 350.w,
-                                                height: 110.h,
-                                              ),
-                                            ),
-                                          ),
-
-                                          // Positioned Lottie animation on the left-middle
-                                          Positioned(
-                                            left: 5, // Align to left edge
-                                            top:
-                                                50, // Adjust to vertically center (~height/2 - animation height/2)
-                                            child: Lottie.asset(
-                                              LottieAnimation.jasmineLeft,
-                                              width: 60,
-                                              height: 60,
-                                              fit: BoxFit.cover,
-                                              repeat: true,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                  : Image.network(
-                                      resp.dietyBannerUrl!,
-                                      fit: BoxFit.contain,
-                                      width: 343.w,
-                                      height: 110.h,
-                                    ))
-                              : Container(
-                                  width: 400.w,
-                                  height: 260.h,
-                                  child: Stack(
-                                    children: [
-                                      // Background Mandir Image
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
-                                        child: Image.asset(
-                                          AssetsPath.mandirBackground,
-                                          width: 400.w,
-                                          height: 260.h,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-
-                                      // Positioned Row of Diety Containers
-                                      Positioned(
-                                        bottom: -70
-                                            .h, // Adjust to move whole row up/down
-                                        left: 0,
-                                        right: 0,
+                        ),
+                        10.hGap,
+                        GestureDetector(
+                            child: resp.dietyBannerUrl != null
+                                ? (resp.lighted!
+                                    ? SizedBox(
+                                        width: 350.w,
                                         child: Stack(
-                                          // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                          // crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            // Lakshmi Mata with Glow
-                                            Positioned(
-                                              left: 75,
-                                              top: 60,
-                                              child: Align(
-                                                alignment: Alignment.centerLeft,
-                                                child: Container(
-                                                  width: 100.w,
-                                                  height: 130.h,
-                                                  child: Stack(
-                                                    alignment:
-                                                        Alignment.topCenter,
-                                                    clipBehavior: Clip.none,
-                                                    children: [
-                                                      // Glow Animation
-                                                      Positioned(
-                                                        top: 5.h,
-                                                        child: Lottie.asset(
-                                                          LottieAnimation
-                                                              .dietyGlowAnimation,
-                                                          width: 60.w,
-                                                          height: 60.h,
-                                                          fit: BoxFit.cover,
-                                                          repeat: true,
-                                                        ),
-                                                      ),
-                                                      Positioned(
-                                                        child: Image.asset(
-                                                          AssetsPath
-                                                              .lakshmiMata,
-                                                          width: 100,
-                                                          height: 130,
-                                                          fit: BoxFit.contain,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Positioned(
-                                              right: 73,
-                                              top: 60,
-                                              child: Align(
-                                                alignment: Alignment.centerLeft,
-                                                child: Container(
-                                                  width: 120.w,
-                                                  height: 110.h,
-                                                  child: Stack(
-                                                    alignment:
-                                                        Alignment.topCenter,
-                                                    clipBehavior: Clip.none,
-                                                    children: [
-                                                      // Glow Animation
-                                                      Positioned(
-                                                        top: -8.h,
-                                                        child: Lottie.asset(
-                                                          LottieAnimation
-                                                              .dietyGlowAnimation,
-                                                          width: 60.w,
-                                                          height: 60.h,
-                                                          fit: BoxFit.cover,
-                                                          repeat: true,
-                                                        ),
-                                                      ),
-                                                      Positioned(
-                                                        child: Image.asset(
-                                                          AssetsPath.shreeRama,
-                                                          fit: BoxFit.contain,
-                                                          width: 120,
-                                                          height: 110,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            // Hanuman Ji with Glow
+                                            // Background image
                                             Center(
-                                              heightFactor: 1.45,
-                                              child: Container(
-                                                width: 138.w,
-                                                height: 160.h,
-                                                // color:Colors.blue,
-                                                child: Stack(
-                                                  alignment:
-                                                      Alignment.topCenter,
-                                                  clipBehavior: Clip.none,
-                                                  children: [
-                                                    // Glow Animation
-                                                    Positioned(
-                                                      top: -15.h,
-                                                      child: Lottie.asset(
-                                                        LottieAnimation
-                                                            .dietyGlowAnimation,
-                                                        width: 60.w,
-                                                        height: 60.h,
-                                                        fit: BoxFit.cover,
-                                                        repeat: true,
-                                                      ),
-                                                    ),
-                                                    Image.asset(
-                                                      AssetsPath.hanumanJi,
-                                                      fit: BoxFit.contain,
-                                                      width: 138,
-                                                      height: 138,
-                                                    ),
-                                                  ],
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                child: Image.asset(
+                                                  AssetsPath.poojaCompletedBanner,
+                                                  fit: BoxFit.cover,
+                                                  width: 350.w,
+                                                  height: 110.h,
                                                 ),
                                               ),
                                             ),
 
-                                            // Shiva Ji with Glow
+                                            // Positioned Lottie animation on the left-middle
+                                            Positioned(
+                                              left: 5, // Align to left edge
+                                              top:
+                                                  50, // Adjust to vertically center (~height/2 - animation height/2)
+                                              child: Lottie.asset(
+                                                LottieAnimation.jasmineLeft,
+                                                width: 60,
+                                                height: 60,
+                                                fit: BoxFit.cover,
+                                                repeat: true,
+                                              ),
+                                            ),
                                           ],
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                )),
-                    ],
+                                      )
+                                    : Image.network(
+                                        resp.dietyBannerUrl!,
+                                        fit: BoxFit.contain,
+                                        width: 343.w,
+                                        height: 110.h,
+                                      ))
+                                : Container(
+                                    width: 400.w,
+                                    height: 260.h,
+                                    child: Stack(
+                                      children: [
+                                        // Background Mandir Image
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(12),
+                                          child: Image.asset(
+                                            AssetsPath.mandirBackground,
+                                            width: 400.w,
+                                            height: 260.h,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+
+                                        // Positioned Row of Diety Containers
+                                        Positioned(
+                                          bottom: -70
+                                              .h, // Adjust to move whole row up/down
+                                          left: 0,
+                                          right: 0,
+                                          child: Stack(
+                                            // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                            // crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              // Lakshmi Mata with Glow
+                                              Positioned(
+                                                left: 75,
+                                                top: 60,
+                                                child: Align(
+                                                  alignment: Alignment.centerLeft,
+                                                  child: Container(
+                                                    width: 100.w,
+                                                    height: 130.h,
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.topCenter,
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        // Glow Animation
+                                                        Positioned(
+                                                          top: 5.h,
+                                                          child: Lottie.asset(
+                                                            LottieAnimation
+                                                                .dietyGlowAnimation,
+                                                            width: 60.w,
+                                                            height: 60.h,
+                                                            fit: BoxFit.cover,
+                                                            repeat: true,
+                                                          ),
+                                                        ),
+                                                        Positioned(
+                                                          child: Image.asset(
+                                                            AssetsPath
+                                                                .lakshmiMata,
+                                                            width: 100,
+                                                            height: 130,
+                                                            fit: BoxFit.contain,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                right: 73,
+                                                top: 60,
+                                                child: Align(
+                                                  alignment: Alignment.centerLeft,
+                                                  child: Container(
+                                                    width: 120.w,
+                                                    height: 110.h,
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.topCenter,
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        // Glow Animation
+                                                        Positioned(
+                                                          top: -8.h,
+                                                          child: Lottie.asset(
+                                                            LottieAnimation
+                                                                .dietyGlowAnimation,
+                                                            width: 60.w,
+                                                            height: 60.h,
+                                                            fit: BoxFit.cover,
+                                                            repeat: true,
+                                                          ),
+                                                        ),
+                                                        Positioned(
+                                                          child: Image.asset(
+                                                            AssetsPath.shreeRama,
+                                                            fit: BoxFit.contain,
+                                                            width: 120,
+                                                            height: 110,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              // Hanuman Ji with Glow
+                                              Center(
+                                                heightFactor: 1.45,
+                                                child: Container(
+                                                  width: 138.w,
+                                                  height: 160.h,
+                                                  // color:Colors.blue,
+                                                  child: Stack(
+                                                    alignment:
+                                                        Alignment.topCenter,
+                                                    clipBehavior: Clip.none,
+                                                    children: [
+                                                      // Glow Animation
+                                                      Positioned(
+                                                        top: -15.h,
+                                                        child: Lottie.asset(
+                                                          LottieAnimation
+                                                              .dietyGlowAnimation,
+                                                          width: 60.w,
+                                                          height: 60.h,
+                                                          fit: BoxFit.cover,
+                                                          repeat: true,
+                                                        ),
+                                                      ),
+                                                      Image.asset(
+                                                        AssetsPath.hanumanJi,
+                                                        fit: BoxFit.contain,
+                                                        width: 138,
+                                                        height: 138,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+
+                                              // Shiva Ji with Glow
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )),
+                      ],
+                    ),
                   );
                   // return Padding(
                   //   padding: const EdgeInsets.symmetric(

@@ -63,7 +63,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     final appLocalization = AppLocalizations.of(context)!;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 44.0),
       child: Row(
         children: [
           Expanded(
