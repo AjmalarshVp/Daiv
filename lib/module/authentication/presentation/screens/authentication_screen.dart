@@ -143,6 +143,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           isInvalid: appLocalizations.invalidOtp,
                           countryCode: state.countryCode,
                           remainingTime: otpTimeRemaining,
+                          isError: true,
                         );
                       } else {
                         return loadingChild;
@@ -157,7 +158,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                                 needRegister: !state.isOldUser,
                               ));
                         } else {
-                          context.push(
+                          context.go(
                             Routes.loginSuccessScreen,
                             extra: RegistrationScreenArgs(
                               phoneNumber: state.phoneNumber,
@@ -166,7 +167,6 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           );
                           // context.go(Routes.loginSuccessScreen);
                         }
-
                       }
 
                       if (state is GetOtpErrorState) {

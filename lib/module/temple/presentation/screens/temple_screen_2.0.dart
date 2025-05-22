@@ -463,7 +463,7 @@ class _TempleScreenState extends State<TempleScreen>
                                         child: CircularProgressIndicator()),
                                     10.wGap,
                                     Text(
-                                      "Loading........",
+                                      "Setting Up...",
                                       style: themeData
                                           .extension<TextStyleThemeExtension>()!
                                           .medium20!
