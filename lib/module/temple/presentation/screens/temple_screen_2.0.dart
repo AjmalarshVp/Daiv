@@ -458,8 +458,8 @@ class _TempleScreenState extends State<TempleScreen>
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     const SizedBox(
-                                        height: 10,
-                                        width: 10,
+                                        height: 25,
+                                        width: 25,
                                         child: CircularProgressIndicator()),
                                     10.wGap,
                                     Text(

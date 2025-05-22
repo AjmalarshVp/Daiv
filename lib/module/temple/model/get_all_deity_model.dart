@@ -163,21 +163,21 @@ String deityModelToJson(DeityModel data) => json.encode(data.toJson());
 
 class DeityModel {
   List<Deity> data;
-  int currentDietyId;
+  // int? currentDietyId;
 
   DeityModel({
     required this.data,
-    required this.currentDietyId,
+    // required this.currentDietyId,
   });
 
   factory DeityModel.fromJson(Map<String, dynamic> json) => DeityModel(
         data: List<Deity>.from(json["data"].map((x) => Deity.fromJson(x))),
-        currentDietyId: json["currentDietyId"],
+        // currentDietyId: json["currentDietyId"],
       );
 
   Map<String, dynamic> toJson() => {
         "data": List<dynamic>.from(data.map((x) => x.toJson())),
-        "currentDietyId": currentDietyId,
+        // "currentDietyId": currentDietyId,
       };
 }
 
