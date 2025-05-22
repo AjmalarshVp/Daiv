@@ -164,7 +164,7 @@ class _OtpWidgetState extends State<OtpWidget> {
     if (_isDisposed)
       return const SizedBox.shrink(); // Prevent build after disposal
     otpFieldStyle =
-        (widget.isInvalid != '' && !_isVerified) ? errorStyle : normalStyle;
+    (widget.isInvalid != '' && !_isVerified) ? errorStyle : normalStyle;
     final ThemeData themeData = Theme.of(context);
     final appLocalizations = AppLocalizations.of(context)!;
     return Column(
@@ -174,9 +174,9 @@ class _OtpWidgetState extends State<OtpWidget> {
         TextWidget(
           textContent: appLocalizations.otpVerification,
           tStyle:
-              themeData.extension<TextStyleThemeExtension>()!.bold16!.copyWith(
-                    color: Colors.black,
-                  ),
+          themeData.extension<TextStyleThemeExtension>()!.bold16!.copyWith(
+            color: Colors.black,
+          ),
         ),
         (MediaQuery.of(context).size.height * 0.01).hGap,
         10.hGap,
@@ -193,9 +193,9 @@ class _OtpWidgetState extends State<OtpWidget> {
                     .extension<TextStyleThemeExtension>()!
                     .regular13!
                     .copyWith(
-                      color: const Color(0xff2C2C39),
-                      fontWeight: FontWeight.w700,
-                    ),
+                  color: const Color(0xff2C2C39),
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
@@ -298,10 +298,10 @@ class _OtpWidgetState extends State<OtpWidget> {
                       .extension<TextStyleThemeExtension>()!
                       .semiBold12!
                       .copyWith(
-                        color: const Color(0xffCD9738),
-                        decoration: TextDecoration.underline,
-                        decorationColor: const Color(0xffCD9738),
-                      ),
+                    color: const Color(0xffCD9738),
+                    decoration: TextDecoration.underline,
+                    decorationColor: const Color(0xffCD9738),
+                  ),
                 ),
               );
             }

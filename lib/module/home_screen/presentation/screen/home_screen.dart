@@ -379,7 +379,7 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
             padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
             child: Card(
               child: TextField(
-                readOnly: true,
+                // readOnly: true,
                 decoration: InputDecoration(
                   hintText: 'Search',
                   prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
