@@ -353,7 +353,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       },
                                     ),
                                     SizedBox(
-                                      height: size.height * 0.44,
+                                      height: size.height * 0.42,
                                       child: BlocProvider<SevaBloc>.value(
                                         value: _sevaBloc,
                                         child: exploreTemples != null &&
