@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 part 'create_temple_event.dart';
+
 part 'create_temple_state.dart';
 
 class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
@@ -58,13 +59,14 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
 
       List<Deity> userGod = [];
 
-      for (var action in deity.deity) {
-        if (action.userUploaded) {
+      for (var action in deity.data) {
+        if (action.current) {
           userGod.add(action);
         }
       }
-      if (deity.deity.isNotEmpty) {
-        emit(GetDeityState(allDeity: deity.deity));
+      if (deity.data.isNotEmpty) {
+        print("....God...ajmal");
+        emit(GetDeityState(allDeity: deity.data));
         emit(GetUserDeityState(allDeity: userGod));
       } else {
         emit(GetDeityState(allDeity: const []));

@@ -1,6 +1,8 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'local_temple.dart';
+import 'package:hive/hive.dart';
+
+import 'local_temple.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
@@ -21,13 +23,14 @@ class LocalTempleAdapter extends TypeAdapter<LocalTemple> {
       beejMantraPath: fields[1] as String,
       stotraPath: fields[2] as String,
       imagePath: fields[3] as String,
+      extraImagePaths: fields[4] as List<String>,
     );
   }
 
   @override
   void write(BinaryWriter writer, LocalTemple obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -35,7 +38,9 @@ class LocalTempleAdapter extends TypeAdapter<LocalTemple> {
       ..writeByte(2)
       ..write(obj.stotraPath)
       ..writeByte(3)
-      ..write(obj.imagePath);
+      ..write(obj.imagePath)
+      ..writeByte(4)
+      ..write(obj.extraImagePaths);
   }
 
   @override

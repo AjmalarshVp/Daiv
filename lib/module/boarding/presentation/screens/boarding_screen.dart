@@ -52,22 +52,22 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       {
         "image": AssetsPath.onBoardingImage,
         "headtext": localization.exploreTempleSeva,
-        "title": '"${localization.experienceArchanaPooja}"',
+        "title": '${localization.experienceArchanaPooja}',
       },
       {
         "image": "assets/images/onBoardingImage_2.png",
         "headtext": localization.findPurohit,
-        "title": '"${localization.shareDetailsPurohit}"',
+        "title": '${localization.shareDetailsPurohit}',
       },
       {
         "image": AssetsPath.onBoardingImage3,
         "headtext": localization.createYourDaivMandir,
-        "title": '"${localization.craftDevotionSpace}"',
+        "title": '${localization.craftDevotionSpace}',
       },
       {
         "image": AssetsPath.onBoardingImage4,
         "headtext": localization.getPujaSamagri,
-        "title": '"${localization.findPoojaNeeds}"',
+        "title": '${localization.findPoojaNeeds}',
       },
     ];
 

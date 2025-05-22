@@ -351,61 +351,41 @@ class _HomeScreenState extends State<HomeScreen> {
                             bg: AssetsPath.daily_left_top,
                             isTopIcon: false,
                             isRightSide: false,
-                            onTap: () => context.push(Routes.panchangWidget)),
-                        DashboardItem(
-                          title: "Daiv Patra",
-                          description:
-                              "Reveal your destiny through ancient wisdom!",
-                          iconPath: AssetsPath.pathra_icon,
-                          bg: AssetsPath.daily_right_top,
-                          isTopIcon: false,
-                          isRightSide: true,
-                          onTap: () {
-                            context.push(Routes.tarotCardScreen);
-                          },
-                        ),
-                        DashboardItem(
-                          title: "Bhagya Chakra",
-                          description:
-                              "Spin the sacred wheel and uncover your future!",
-                          iconPath: AssetsPath.bhagya_Chakra_Icon,
-                          bg: AssetsPath.daily_left_bottom,
-                          isTopIcon: true,
-                          isRightSide: false,
-                          onTap: () {
-                            context.push(Routes.bhagyaChakraLandingPage);
-                          },
-                        ),
-                        DashboardItem(
-                          title: "Ask a Question",
-                          description:
-                              "Divine answers to life's biggest questions!",
-                          iconPath: AssetsPath.qustion_icon,
-                          bg: AssetsPath.daily_right_bottom,
-                          isTopIcon: true,
-                          isRightSide: true,
-                          onTap: () {
-                            // context.push(Routes.bhagyaChakraLandingPage);
-                          },
-                        ),
-                      ],
-                    ),
-                    const CreateTempleWidget(),
-                    10.hGap,
-                    const BottomBanner(),
-                    // 50.hGap,
-                    // const SpiritualServiceWidget()
-                  ],
-                ),
-              )
-            ],
+                            onTap: () {
+                              context.push(Routes.bhagyaChakraLandingPage);
+                            },
+                          ),
+                          DashboardItem(
+                            title: "Ask a Question",
+                            description:
+                                "Divine answers to life's biggest questions!",
+                            iconPath: AssetsPath.qustion_icon,
+                            bg: AssetsPath.daily_right_bottom,
+                            isTopIcon: true,
+                            isRightSide: true,
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (_) => const CreateMandirBottomSheet(),
+                              );
+                              // context.push(Routes.bhagyaChakraLandingPage);
+                            },
+                          ),
+                        ],
+                      ),
+                      50.hGap,
+                      // const SpiritualServiceWidget()
+                    ],
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),
     );
-
-
-
   }
 }
 
@@ -423,22 +403,26 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: isPinned ? Colors.white : Colors.transparent,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
-          child: Card(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search',
-                prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide.none,
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        color: isPinned ? Colors.white : Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
+            child: Card(
+              child: TextField(
+                // readOnly: true,
+                decoration: InputDecoration(
+                  hintText: 'Search',
+                  prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
               ),
             ),
@@ -451,4 +435,78 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
       false;
+}
+
+class CreateMandirBottomSheet extends StatelessWidget {
+  const CreateMandirBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 92, right: 12, left: 12),
+      child: Container(
+        height: 90,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF001F3F), Color(0xFF003366)],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+        ),
+        child: Stack(
+          children: [
+            Row(
+              children: [
+                const SizedBox(width: 16),
+                Image.asset(
+                  AssetsPath.godlakshmi,
+                  height: 100,
+                  width: 100,
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Create your Daiv mandir',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'Begin your day with prayer and blessings, anywhere.',
+                        style: TextStyle(
+                          color: Colors.yellowAccent,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
+            Positioned(
+              top: 8,
+              right: 12,
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: const CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.close, color: Colors.black, size: 15),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
