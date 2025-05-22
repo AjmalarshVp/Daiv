@@ -11,6 +11,7 @@ class PickImageEvent extends CreateTempleEvent {
 class PostNewDeity extends CreateTempleEvent {
   final String imagePath;
   final String nameOfDeity;
+
   PostNewDeity({
     required this.imagePath,
     required this.nameOfDeity,
@@ -18,15 +19,31 @@ class PostNewDeity extends CreateTempleEvent {
 }
 
 class GetAllDeity extends CreateTempleEvent {
-  GetAllDeity();
+  final bool isFirst;
+
+  GetAllDeity({required this.isFirst});
 }
 
 class ConfigTemple extends CreateTempleEvent {
   final List<String> ids;
+
   ConfigTemple({required this.ids});
 }
 
 class SearchEvent extends CreateTempleEvent {
   final String query;
+
   SearchEvent({required this.query});
+}
+
+class Downloaded extends CreateTempleEvent {}
+
+class Downloading extends CreateTempleEvent {
+  Downloading({
+    required String audioUrl,
+    required String fileName,
+    required int deityId,
+    required String imageUrl,
+    required List<String> imageList,
+  });
 }

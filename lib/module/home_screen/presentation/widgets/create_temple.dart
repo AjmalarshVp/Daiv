@@ -97,6 +97,33 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                         ),
                         10.hGap,
                         GestureDetector(
+ onTap:(){
+                            context.push(Routes.templeScreen);
+                            // if (!state.isTempleSelected) {
+                            //   final SecureStorage storage = SecureStorage();
+                              // bool val = await storage
+                              //     .read(
+                              //         key:
+                              //             SecureStorageEnum.templeShowCase.name)
+                              //     .toBool();
+                              // if (!val) {
+                              //   storage.write(
+                              //       key: SecureStorageEnum.templeShowCase.name,
+                              //       value: 'true');
+                              // }
+                              // if (context.mounted) {
+                              //   context
+                              //       .push(Routes.showCaseCreateTempleScreen,
+                              //           extra: !val)
+                              //       .then((index) =>
+                              //           _bloc.add(CheckIfMandirSelected()));
+                              // }
+                            // } else {
+                              // context.push(Routes.templeScreen).then((v) {
+                              //   _bloc.add(CheckIfMandirSelected());
+                              // });
+                            // }
+                          },
                             child: resp.dietyBannerUrl != null
                                 ? (resp.lighted!
                                     ? SizedBox(

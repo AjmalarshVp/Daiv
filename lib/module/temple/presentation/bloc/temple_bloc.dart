@@ -31,66 +31,67 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
   }
 
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
-    String flowerLeftAnimation = '';
-    String flowerRightAnimation = '';
-
-    switch (event.assetName) {
-      case AssetsPath.wRose:
-        flowerLeftAnimation = LottieAnimation.wRoseLeft;
-        flowerRightAnimation = LottieAnimation.wRoseRight;
-
-      case AssetsPath.hibiscus:
-        flowerLeftAnimation = LottieAnimation.hibiscusLeft;
-        flowerRightAnimation = LottieAnimation.hibiscusRight;
-      // Example placeholder
-      case AssetsPath.lotus:
-        flowerLeftAnimation = LottieAnimation.lotusLeft;
-        flowerRightAnimation = LottieAnimation.lotusRight;
-
-      case AssetsPath.rLily:
-        flowerLeftAnimation = LottieAnimation.rLilyLeft;
-        flowerRightAnimation = LottieAnimation.rLilyRight;
-
-      case AssetsPath.spring:
-        flowerLeftAnimation = LottieAnimation.springLeft;
-        flowerRightAnimation = LottieAnimation.springRight;
-
-      case AssetsPath.neriuem:
-        flowerLeftAnimation = LottieAnimation.neriuemLeft;
-        flowerRightAnimation = LottieAnimation.neriuemRight;
-
-      case AssetsPath.lavender:
-        flowerLeftAnimation = LottieAnimation.lavenderLeft;
-        flowerRightAnimation = LottieAnimation.lavenderRight;
-
-      case AssetsPath.rMari:
-        flowerLeftAnimation = LottieAnimation.rMariLeft;
-        flowerRightAnimation = LottieAnimation.rMariRight;
-
-      case AssetsPath.yMari:
-        flowerLeftAnimation = LottieAnimation.yMariLeft;
-        flowerRightAnimation = LottieAnimation.yMariRight;
-
-      case AssetsPath.wLily:
-        flowerLeftAnimation = LottieAnimation.wLilyLeft;
-        flowerRightAnimation = LottieAnimation.wLilyRight;
-
-      case AssetsPath.jasmine:
-        flowerLeftAnimation = LottieAnimation.jasmineLeft;
-        flowerRightAnimation = LottieAnimation.jasmineRight;
-
-      case AssetsPath.rRose:
-        flowerLeftAnimation = LottieAnimation.rRoseLeft;
-        flowerRightAnimation = LottieAnimation.rRoseRight;
-
-      default:
-        flowerLeftAnimation = '';
-        flowerRightAnimation = '';
-    }
-    if (flowerLeftAnimation != '' && flowerRightAnimation != '') {
-      emit(FlowerShowerState(
-          leftAssets: flowerLeftAnimation, rightAssets: flowerRightAnimation));
-    }
+    emit(FlowerShowerState());
+    // String flowerLeftAnimation = '';
+    // String flowerRightAnimation = '';
+    //
+    // switch (event.assetName) {
+    //   case AssetsPath.wRose:
+    //     flowerLeftAnimation = LottieAnimation.wRoseLeft;
+    //     flowerRightAnimation = LottieAnimation.wRoseRight;
+    //
+    //   case AssetsPath.hibiscus:
+    //     flowerLeftAnimation = LottieAnimation.hibiscusLeft;
+    //     flowerRightAnimation = LottieAnimation.hibiscusRight;
+    //   // Example placeholder
+    //   case AssetsPath.lotus:
+    //     flowerLeftAnimation = LottieAnimation.lotusLeft;
+    //     flowerRightAnimation = LottieAnimation.lotusRight;
+    //
+    //   case AssetsPath.rLily:
+    //     flowerLeftAnimation = LottieAnimation.rLilyLeft;
+    //     flowerRightAnimation = LottieAnimation.rLilyRight;
+    //
+    //   case AssetsPath.spring:
+    //     flowerLeftAnimation = LottieAnimation.springLeft;
+    //     flowerRightAnimation = LottieAnimation.springRight;
+    //
+    //   case AssetsPath.neriuem:
+    //     flowerLeftAnimation = LottieAnimation.neriuemLeft;
+    //     flowerRightAnimation = LottieAnimation.neriuemRight;
+    //
+    //   case AssetsPath.lavender:
+    //     flowerLeftAnimation = LottieAnimation.lavenderLeft;
+    //     flowerRightAnimation = LottieAnimation.lavenderRight;
+    //
+    //   case AssetsPath.rMari:
+    //     flowerLeftAnimation = LottieAnimation.rMariLeft;
+    //     flowerRightAnimation = LottieAnimation.rMariRight;
+    //
+    //   case AssetsPath.yMari:
+    //     flowerLeftAnimation = LottieAnimation.yMariLeft;
+    //     flowerRightAnimation = LottieAnimation.yMariRight;
+    //
+    //   case AssetsPath.wLily:
+    //     flowerLeftAnimation = LottieAnimation.wLilyLeft;
+    //     flowerRightAnimation = LottieAnimation.wLilyRight;
+    //
+    //   case AssetsPath.jasmine:
+    //     flowerLeftAnimation = LottieAnimation.jasmineLeft;
+    //     flowerRightAnimation = LottieAnimation.jasmineRight;
+    //
+    //   case AssetsPath.rRose:
+    //     flowerLeftAnimation = LottieAnimation.rRoseLeft;
+    //     flowerRightAnimation = LottieAnimation.rRoseRight;
+    //
+    //   default:
+    //     flowerLeftAnimation = '';
+    //     flowerRightAnimation = '';
+    // }
+    // if (flowerLeftAnimation != '' && flowerRightAnimation != '') {
+    //   emit(FlowerShowerState(
+    //       leftAssets: flowerLeftAnimation, rightAssets: flowerRightAnimation));
+    // }
   }
 
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
@@ -107,7 +108,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
                       beejMantraUrl: e.beejMantraPath,
                       stotraUrl: e.stotraPath,
                       parentDietyUrl: e.imagePath,
-                      deityData: e.extraImagePaths??[],
+                      deityData: e.extraImagePaths ?? [],
                       stotraId: e.id,
                       isCurrent: false,
                     ))

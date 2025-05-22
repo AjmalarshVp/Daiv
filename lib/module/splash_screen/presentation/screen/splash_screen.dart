@@ -20,6 +20,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late VideoPlayerController controller;
+
   // late VideoPlayerController controller2;
   bool isInitialized = false;
   bool hasNavigated = false;
@@ -84,7 +85,6 @@ class _SplashScreenState extends State<SplashScreen>
             }
           },
           child: Scaffold(
-            backgroundColor: Colors.red,
             body: ValueListenableBuilder<bool>(
                 valueListenable: isInitialised,
                 builder: (context, value, _) {

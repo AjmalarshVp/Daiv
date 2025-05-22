@@ -250,6 +250,7 @@ class AssetsPath {
   static const ruby  = "assets/images/ruby.png";
   static const tutorial3  = "assets/images/My_temple.png";
   static const calenderBg  = "assets/images/calender_bg.png";
+  static const daityBg  = "assets/images/My_temple_hanuman.png";
   static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
 }
 
@@ -271,5 +272,5 @@ class GifPath {
   static const swipeRight = "assets/lottie/swipe_right.json";
   static const swipeLeft = "assets/lottie/swipe_left.json";
   static const swipeUp = "assets/lottie/swipe_up.json";
-// static const meditationGif = "assets/gif/meditation.gif";
+  static const swipeDown = "assets/lottie/swip_down.json";
 }
