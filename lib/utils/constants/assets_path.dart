@@ -215,6 +215,24 @@ class AssetsPath {
   static const loginBg = "assets/images/login_bg.png";
   static const commonBg = "assets/images/common_bg.png";
   static const commonButtonBg = "assets/images/button_bg.png";
+
+  static const templeBanner ="assets/png/temple_banner.png";
+  static const category1 ="assets/png/category1.png";
+  static const category2 ="assets/png/category2.png";
+  static const category3 ="assets/png/category3.png";
+  static const category4 ="assets/png/category4.png";
+  static const myDaivMudraIcon ="assets/png/my_daiv_mudra_icon.png";
+  static const battomBannerBackground ="assets/png/bottom_banner_frame.png";
+  static const daivMudraHistory ="assets/png/daiv_mudra_history.png";
+  static const daivCoinImage ="assets/png/daiv_coins_image.png";
+  static const diyaImage ="assets/png/diya_image.png";
+  static const mandirBackground ="assets/png/mandir_background.png";
+  static const lakshmiMata ="assets/png/lakshmi_mata.png";
+  static const shreeRama ="assets/png/shree_rama.png";
+  static const hanumanJi ="assets/png/hanumanji.png";
+  static const poojaCompletedBanner ="assets/png/pooja_completed_banner.png";
+  static const diyaBannerImage ="assets/png/diya_image.png";
+
   static const daily_right_top = "assets/images/right_top.png";
   static const daily_right_bottom = "assets/images/right_bottom.png";
   static const daily_left_top = "assets/images/left_top.png";
@@ -233,6 +251,7 @@ class AssetsPath {
   static const tutorial3  = "assets/images/My_temple.png";
   static const calenderBg  = "assets/images/calender_bg.png";
   static const daityBg  = "assets/images/My_temple_hanuman.png";
+  static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
 }
 
 class GifPath {

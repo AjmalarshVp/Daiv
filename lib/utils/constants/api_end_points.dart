@@ -163,4 +163,7 @@ class ApiEndPoints {
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
   static const homeBanner = 'home/banners/user/all';
+  static const createYourMandirBanner = '/worship/temple/config';
+  static const getOtherUsers = '/user/profiles/getprofile/{targetId}';
+  static const getOtherUserReels = '/reels/{targetUserId}';
 }

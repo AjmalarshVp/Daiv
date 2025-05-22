@@ -33,7 +33,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     "Tithi: Dwitiya",
     "Nakshatra: Anuradha",
     "Paksha: Krishna Paksha",
-    "Karma: Taitula",
     "Yoga:Siva"
   ];
 
@@ -43,7 +42,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       setState(() {
         _messageIndex = (_messageIndex + 1) % messages.length;
       });
@@ -61,9 +60,21 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     final size = MediaQuery.sizeOf(context);
 
     final appLocalization = AppLocalizations.of(context)!;
+    String getGreeting(BuildContext context) {
+      final hour = DateTime.now().hour;
+      final loc = AppLocalizations.of(context)!;
+      if (hour >= 0 && hour < 12) {
+        return loc.goodMorning;
+      } else if (hour >= 12 && hour < 17) {
+        return loc.goodAfternoon;
+      } else {
+        return loc.goodEvening;
+      }
+    }
+
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 44.0),
       child: Row(
         children: [
           Expanded(
@@ -99,7 +110,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "${appLocalization.hi}, ${widget.userName ?? 'User'}",
+                                "${getGreeting(context)}, ${widget.userName ?? 'User'}",
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium

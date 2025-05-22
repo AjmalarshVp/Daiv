@@ -23,6 +23,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<ToggleFollow>(_toggleFollow);
     on<GetAllFollowersEvent>(_getAllFollowersEvent);
     on<GetAllFollowingEvent>(_getAllFollowingEvent);
+    on<GetOtherUserProfileEvent>(_getOtherUserProfileEvent);
   }
 
   Future<void> _onProfileEvent(
@@ -199,6 +200,15 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           isFollower: event.isFollower));
     } catch (e) {
       emit(ToggleHideLoading());
+    }
+  }
+
+  Future<void> _getOtherUserProfileEvent(GetOtherUserProfileEvent event, Emitter<ProfileState> emit) async {
+    try {
+      final res = await profileRepository.getOtherUserProfile(event.id);
+      emit(OtherProfileFetchedState(others: res));
+    } catch (e) {
+      return;
     }
   }
 }

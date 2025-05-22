@@ -5,7 +5,6 @@ import 'package:daiv/module/store/address/domain/address_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart';
-
 // import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -42,7 +41,7 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
     try {
       AddressModel response = await addressRepo.getAllAddress();
       Address defaultAddress = response.addresses.firstWhere(
-          (address) => address.isDefault,
+              (address) => address.isDefault,
           orElse: () => response.addresses.first);
       emit(DefaultAddressState(address: defaultAddress));
     } catch (e) {

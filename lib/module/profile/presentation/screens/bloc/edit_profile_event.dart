@@ -57,3 +57,9 @@ final class ToggleFollow extends ProfileEvent {
       this.isFollower = false,
       this.isFollowing = false});
 }
+
+
+final class GetOtherUserProfileEvent extends ProfileEvent {
+  final int id;
+  GetOtherUserProfileEvent(this.id);
+}

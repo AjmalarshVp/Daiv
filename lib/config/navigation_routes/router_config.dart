@@ -82,6 +82,7 @@ import 'package:daiv/module/profile/presentation/screens/follow.dart';
 import 'package:daiv/module/profile/presentation/screens/general_users_screen.dart';
 import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/module/profile/presentation/screens/other_profile_lp.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart';
@@ -177,8 +178,8 @@ import '../../module/terms_conditions/test_mandir/mandir.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(path: Routes.root, builder: (context, state) => SplashScreen()
-        // SwipeTutorialPage(),
+    GoRoute(path: Routes.root, builder: (context, state) => const SplashScreen()
+     
         ),
     GoRoute(
       path: Routes.walkThroughScreen,
@@ -822,6 +823,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaLandingScreen,
       builder: (context, state) => const SevaLandingScreen(),
+    ),
+    GoRoute(
+      path: Routes.otherProfileLandingScreen,
+      builder: (context, state) => OtherProfileLandingPage(
+        userId: state.extra as int,
+      ),
     ),
     GoRoute(
       path: Routes.panchangWidget,

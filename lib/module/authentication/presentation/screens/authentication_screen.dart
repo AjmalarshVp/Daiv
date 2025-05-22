@@ -156,15 +156,16 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                                 needRegister: !state.isOldUser,
                               ));
                         } else {
-                          context.go(Routes.mainTab);
+                          context.push(
+                            Routes.loginSuccessScreen,
+                            extra: RegistrationScreenArgs(
+                              phoneNumber: state.phoneNumber,
+                              needRegister: !state.isOldUser,
+                            ),
+                          );
+                          // context.go(Routes.loginSuccessScreen);
                         }
-                        // context.push(
-                        //   Routes.loginSuccessScreen,
-                        //   extra: RegistrationScreenArgs(
-                        //     phoneNumber: state.phoneNumber,
-                        //     needRegister: !state.isOldUser,
-                        //   ),
-                        // );
+
                       }
 
                       if (state is GetOtpErrorState) {

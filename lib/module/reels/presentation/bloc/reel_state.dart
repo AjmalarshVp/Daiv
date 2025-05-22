@@ -51,3 +51,7 @@ final class ReelInteractionState extends ReelState {
 final class ReelsLoadingState extends ReelState{
 
 }
+final class OtherUserReelsFetchedState extends ReelState{
+  OtherProfileReelsModel reels;
+  OtherUserReelsFetchedState(this.reels);
+}
