@@ -123,7 +123,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                               //   _bloc.add(CheckIfMandirSelected());
                               // });
                             // }
-                          }
+                          },
                             child: resp.dietyBannerUrl != null
                                 ? (resp.lighted!
                                     ? SizedBox(

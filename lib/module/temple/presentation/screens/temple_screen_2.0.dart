@@ -929,7 +929,7 @@ class _TempleScreenState extends State<TempleScreen>
                     return !isTutorialComplete
                         ? const SizedBox()
                         : Container(
-                            height: 100.h,
+                            height: 105.h,
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 begin: Alignment.topCenter,
