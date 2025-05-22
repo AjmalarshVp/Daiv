@@ -13,3 +13,10 @@ final class BannerState extends HomeState {
 
 final class BannerLoading extends HomeState {}
 final class HomeErrorState extends HomeState {}
+
+final class CreateYourDaivMandirState extends HomeState{
+  CreateYourMandirModel madir;
+  CreateYourDaivMandirState(this.madir);
+}
+
+final class CreateDaivMandirErrorState extends HomeState{}

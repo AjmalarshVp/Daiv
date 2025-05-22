@@ -48,3 +48,10 @@ final class InteractWithReelEvent extends ReelEvent {
     this.isShared = false,
   });
 }
+
+class GetOtherUserReelsEvent extends ReelEvent {
+  final int userId;
+  GetOtherUserReelsEvent({required this.userId});
+}
+
+

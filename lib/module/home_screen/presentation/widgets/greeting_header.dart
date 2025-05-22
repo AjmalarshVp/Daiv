@@ -74,7 +74,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 44.0),
       child: Row(
         children: [
           Expanded(

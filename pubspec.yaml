@@ -72,12 +72,12 @@ dependencies:
   firebase_core: ^3.9.0
   flutter_local_notifications: ^18.0.1
   android_id: ^0.4.0
-#  fvp: ^0.29.0
+  #  fvp: ^0.29.0
   app_links: ^6.3.3
   permission_handler: ^11.4.0
   geocoding: ^3.0.0
   url_launcher: ^6.3.1
-  pdfx: ^2.8.0
+  pdfx: 2.8.0
   sakura_blizzard: ^5.0.0
   util_simple_3d: ^11.0.0
   flutter_speed_dial: ^7.0.0

@@ -1,0 +1,2 @@
+C:/Daiv App/daiv_app/android/app/.cxx/Debug/2x3x6g1m/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Daiv App/daiv_app/android/app/.cxx/Debug/2x3x6g1m/armeabi-v7a/CMakeFiles/rebuild_cache.dir

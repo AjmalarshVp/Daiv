@@ -1,9 +1,13 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/module/home_screen/domain/home_repository.dart';
+import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -12,6 +16,7 @@ import 'package:daiv/utils/extensions/string_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 
 class CreateTempleWidget extends StatefulWidget {
   const CreateTempleWidget({super.key});
@@ -25,100 +30,428 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
 
   @override
   void initState() {
-    _bloc = TempleBloc(TempleRepoImpl())..add(CheckIfMandirSelected());
+    // _bloc = TempleBloc(TempleRepoImpl())..add(CheckIfMandirSelected());
+
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xffAE6F29),
-        ),
-      ),
+      // decoration: BoxDecoration(
+      //   borderRadius: BorderRadius.circular(20),
+      //   border: Border.all(
+      //     color: const Color(0xffAE6F29),
+      //   ),
+      // ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(20), // Adjust the radius as needed
-              topRight: Radius.circular(20),
-            ),
-            child: Image.asset(
-              AssetsPath.templeFrame,
-              fit: BoxFit.fill,
-            ),
-          ),
+        children: <Widget>[
           BlocProvider(
-            create: (context) => _bloc,
-            child: BlocBuilder<TempleBloc, TempleState>(
+            create: (context) => HomeBloc(HomeRepository())
+              ..add(GetCreateDaivMandirBannerEvent()),
+            child: BlocBuilder<HomeBloc, HomeState>(
               builder: (context, state) {
                 print('curr state $state');
-                if (state is TempleSelectedState) {
+                if (state is CreateYourDaivMandirState) {
+                  final resp = state.madir;
                   return Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18.0, vertical: 8),
+                    padding: const EdgeInsets.all(8.0),
                     child: Column(
                       children: [
+                        TextWidget(
+                          textContent: appLocalization.createYourDaivMandir,
+                          // tStyle: style.bold22!,
+                          tStyle:const TextStyle(
+                            fontSize: 20,
+                            fontWeight:FontWeight.w700,
+                            fontFamily: 'Cabinet Grotesk',
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: Column(
+                            children: [
+                              Text(
+                                appLocalization.createYourMandirTagline1,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  fontFamily: 'Manrope',
+                                ),
+                              ),
+                              Text(
+                                appLocalization.createYourMandirTagline2,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight:FontWeight.w500,
+                                  fontFamily: 'Manrope',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                         10.hGap,
-                        Text(
-                          '"${appLocalization.dontLetDistanceStopDevotion}"',
-                          style: theme
-                              .extension<TextStyleThemeExtension>()
-                              ?.bold16!
-                              .copyWith(color: const Color(0xff904D1E)),
-                        ),
-                        20.hGap,
-                        CommonElevatedButton(
-                          onPressed: () async {
-                            if (!state.isTempleSelected) {
-                              final SecureStorage storage = SecureStorage();
-                              bool val = await storage
-                                  .read(
-                                      key:
-                                          SecureStorageEnum.templeShowCase.name)
-                                  .toBool();
-                              if (!val) {
-                                storage.write(
-                                    key: SecureStorageEnum.templeShowCase.name,
-                                    value: 'true');
-                              }
-                              if (context.mounted) {
-                                context
-                                    .push(Routes.showCaseCreateTempleScreen,
-                                        extra: !val)
-                                    .then((index) =>
-                                        _bloc.add(CheckIfMandirSelected()));
-                              }
-                            } else {
-                              context.push(Routes.templeScreen).then((v) {
-                                _bloc.add(CheckIfMandirSelected());
-                              });
-                            }
-                          },
-                          shadow: true,
-                          label: state.isTempleSelected
-                              ? appLocalization.viewYourDaivMandir
-                              : appLocalization.createDaivMandir,
-                          width: 200.w,
-                          height: 45.h,
-                          labelTStyle: const TextStyle(
-                              color: Colors.white, fontSize: 12),
-                        ),
+                        GestureDetector(
+                            child: resp.dietyBannerUrl != null
+                                ? (resp.lighted!
+                                    ? SizedBox(
+                                        width: 350.w,
+                                        child: Stack(
+                                          children: [
+                                            // Background image
+                                            Center(
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                child: Image.asset(
+                                                  AssetsPath.poojaCompletedBanner,
+                                                  fit: BoxFit.cover,
+                                                  width: 350.w,
+                                                  height: 110.h,
+                                                ),
+                                              ),
+                                            ),
+
+                                            // Positioned Lottie animation on the left-middle
+                                            Positioned(
+                                              left: 5, // Align to left edge
+                                              top:
+                                                  50, // Adjust to vertically center (~height/2 - animation height/2)
+                                              child: Lottie.asset(
+                                                LottieAnimation.jasmineLeft,
+                                                width: 60,
+                                                height: 60,
+                                                fit: BoxFit.cover,
+                                                repeat: true,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )
+                                    : Image.network(
+                                        resp.dietyBannerUrl!,
+                                        fit: BoxFit.contain,
+                                        width: 343.w,
+                                        height: 110.h,
+                                      ))
+                                : Container(
+                                    width: 400.w,
+                                    height: 260.h,
+                                    child: Stack(
+                                      children: [
+                                        // Background Mandir Image
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(12),
+                                          child: Image.asset(
+                                            AssetsPath.mandirBackground,
+                                            width: 400.w,
+                                            height: 260.h,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+
+                                        // Positioned Row of Diety Containers
+                                        Positioned(
+                                          bottom: -70
+                                              .h, // Adjust to move whole row up/down
+                                          left: 0,
+                                          right: 0,
+                                          child: Stack(
+                                            // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                            // crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              // Lakshmi Mata with Glow
+                                              Positioned(
+                                                left: 75,
+                                                top: 60,
+                                                child: Align(
+                                                  alignment: Alignment.centerLeft,
+                                                  child: Container(
+                                                    width: 100.w,
+                                                    height: 130.h,
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.topCenter,
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        // Glow Animation
+                                                        Positioned(
+                                                          top: 5.h,
+                                                          child: Lottie.asset(
+                                                            LottieAnimation
+                                                                .dietyGlowAnimation,
+                                                            width: 60.w,
+                                                            height: 60.h,
+                                                            fit: BoxFit.cover,
+                                                            repeat: true,
+                                                          ),
+                                                        ),
+                                                        Positioned(
+                                                          child: Image.asset(
+                                                            AssetsPath
+                                                                .lakshmiMata,
+                                                            width: 100,
+                                                            height: 130,
+                                                            fit: BoxFit.contain,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                right: 73,
+                                                top: 60,
+                                                child: Align(
+                                                  alignment: Alignment.centerLeft,
+                                                  child: Container(
+                                                    width: 120.w,
+                                                    height: 110.h,
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.topCenter,
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        // Glow Animation
+                                                        Positioned(
+                                                          top: -8.h,
+                                                          child: Lottie.asset(
+                                                            LottieAnimation
+                                                                .dietyGlowAnimation,
+                                                            width: 60.w,
+                                                            height: 60.h,
+                                                            fit: BoxFit.cover,
+                                                            repeat: true,
+                                                          ),
+                                                        ),
+                                                        Positioned(
+                                                          child: Image.asset(
+                                                            AssetsPath.shreeRama,
+                                                            fit: BoxFit.contain,
+                                                            width: 120,
+                                                            height: 110,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              // Hanuman Ji with Glow
+                                              Center(
+                                                heightFactor: 1.45,
+                                                child: Container(
+                                                  width: 138.w,
+                                                  height: 160.h,
+                                                  // color:Colors.blue,
+                                                  child: Stack(
+                                                    alignment:
+                                                        Alignment.topCenter,
+                                                    clipBehavior: Clip.none,
+                                                    children: [
+                                                      // Glow Animation
+                                                      Positioned(
+                                                        top: -15.h,
+                                                        child: Lottie.asset(
+                                                          LottieAnimation
+                                                              .dietyGlowAnimation,
+                                                          width: 60.w,
+                                                          height: 60.h,
+                                                          fit: BoxFit.cover,
+                                                          repeat: true,
+                                                        ),
+                                                      ),
+                                                      Image.asset(
+                                                        AssetsPath.hanumanJi,
+                                                        fit: BoxFit.contain,
+                                                        width: 138,
+                                                        height: 138,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+
+                                              // Shiva Ji with Glow
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )),
                       ],
                     ),
                   );
+                  // return Padding(
+                  //   padding: const EdgeInsets.symmetric(
+                  //       horizontal: 18.0, vertical: 8),
+                  //   child: Column(
+                  //     children: [
+                  //       10.hGap,
+                  //       Text(
+                  //         '"${appLocalization.dontLetDistanceStopDevotion}"',
+                  //         style: theme
+                  //             .extension<TextStyleThemeExtension>()
+                  //             ?.bold16!
+                  //             .copyWith(color: const Color(0xff904D1E)),
+                  //       ),
+                  //       20.hGap,
+                  //       CommonElevatedButton(
+                  //         onPressed: () async {
+                  //           if (!state.isTempleSelected) {
+                  //             final SecureStorage storage = SecureStorage();
+                  //             bool val = await storage
+                  //                 .read(
+                  //                     key:
+                  //                         SecureStorageEnum.templeShowCase.name)
+                  //                 .toBool();
+                  //             if (!val) {
+                  //               storage.write(
+                  //                   key: SecureStorageEnum.templeShowCase.name,
+                  //                   value: 'true');
+                  //             }
+                  //             if (context.mounted) {
+                  //               context
+                  //                   .push(Routes.showCaseCreateTempleScreen,
+                  //                       extra: !val)
+                  //                   .then((index) =>
+                  //                       _bloc.add(CheckIfMandirSelected()));
+                  //             }
+                  //           } else {
+                  //             context.push(Routes.templeScreen).then((v) {
+                  //               _bloc.add(CheckIfMandirSelected());
+                  //             });
+                  //           }
+                  //         },
+                  //         shadow: true,
+                  //         label: state.isTempleSelected
+                  //             ? appLocalization.viewYourDaivMandir
+                  //             : appLocalization.createDaivMandir,
+                  //         width: 200.w,
+                  //         height: 45.h,
+                  //         labelTStyle: const TextStyle(
+                  //             color: Colors.white, fontSize: 12),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // );
                 } else {
                   return const SizedBox.shrink();
                 }
               },
             ),
           ),
+          // BlocProvider(
+          //   create: (context) => _bloc,
+          //   child: BlocBuilder<TempleBloc, TempleState>(
+          //     builder: (context, state) {
+          //       print('curr state $state');
+          //       if (state is TempleSelectedState) {
+          //         return Column(
+          //           children: [
+          //              TextWidget(
+          //              textContent: 'Create Your Daiv Mandir',
+          //               tStyle: style.bold22!,
+          //               // style:TextStyle(
+          //               //   fontSize: 20,
+          //               //   fontWeight:FontWeight.w700,
+          //               // ),
+          //             ),
+          //             const Column(
+          //               children: [
+          //                 Text(
+          //                   'Begin your day with devotion by building a space of',
+          //                   style:TextStyle(
+          //                     fontSize: 12,
+          //                     fontWeight:FontWeight.w500,
+          //                   ),
+          //                 ),
+          //                 Text(
+          //                   'your favourite Gods and seek blessings',
+          //                   style:TextStyle(
+          //                     fontSize: 12,
+          //                     // fontWeight:FontWeight.w700,
+          //                   ),
+          //                 ),
+          //
+          //               ],
+          //             ),
+          //             GestureDetector(
+          //               child: Image.asset(
+          //                 AssetsPath.templeBanner,
+          //                 fit: BoxFit.contain,
+          //                 width: 600.w,
+          //                 height: 300.h,
+          //               ),
+          //             ),
+          //
+          //           ],
+          //         );
+          //         // return Padding(
+          //         //   padding: const EdgeInsets.symmetric(
+          //         //       horizontal: 18.0, vertical: 8),
+          //         //   child: Column(
+          //         //     children: [
+          //         //       10.hGap,
+          //         //       Text(
+          //         //         '"${appLocalization.dontLetDistanceStopDevotion}"',
+          //         //         style: theme
+          //         //             .extension<TextStyleThemeExtension>()
+          //         //             ?.bold16!
+          //         //             .copyWith(color: const Color(0xff904D1E)),
+          //         //       ),
+          //         //       20.hGap,
+          //         //       CommonElevatedButton(
+          //         //         onPressed: () async {
+          //         //           if (!state.isTempleSelected) {
+          //         //             final SecureStorage storage = SecureStorage();
+          //         //             bool val = await storage
+          //         //                 .read(
+          //         //                     key:
+          //         //                         SecureStorageEnum.templeShowCase.name)
+          //         //                 .toBool();
+          //         //             if (!val) {
+          //         //               storage.write(
+          //         //                   key: SecureStorageEnum.templeShowCase.name,
+          //         //                   value: 'true');
+          //         //             }
+          //         //             if (context.mounted) {
+          //         //               context
+          //         //                   .push(Routes.showCaseCreateTempleScreen,
+          //         //                       extra: !val)
+          //         //                   .then((index) =>
+          //         //                       _bloc.add(CheckIfMandirSelected()));
+          //         //             }
+          //         //           } else {
+          //         //             context.push(Routes.templeScreen).then((v) {
+          //         //               _bloc.add(CheckIfMandirSelected());
+          //         //             });
+          //         //           }
+          //         //         },
+          //         //         shadow: true,
+          //         //         label: state.isTempleSelected
+          //         //             ? appLocalization.viewYourDaivMandir
+          //         //             : appLocalization.createDaivMandir,
+          //         //         width: 200.w,
+          //         //         height: 45.h,
+          //         //         labelTStyle: const TextStyle(
+          //         //             color: Colors.white, fontSize: 12),
+          //         //       ),
+          //         //     ],
+          //         //   ),
+          //         // );
+          //       } else {
+          //         return const SizedBox.shrink();
+          //       }
+          //     },
+          //   ),
+          // ),
         ],
       ),
     );

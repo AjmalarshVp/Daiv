@@ -205,7 +205,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Expanded(
                           child: CustomTextFormField(
                             textEditingController:
-                                _localityStreetAreaController,
+                            _localityStreetAreaController,
                           ),
                         ),
                       ],
