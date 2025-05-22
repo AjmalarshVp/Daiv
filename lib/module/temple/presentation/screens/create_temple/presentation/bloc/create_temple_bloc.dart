@@ -157,7 +157,7 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
     }
 
     try {
-      DeityModel deity = await repository.getAllDeities();
+      DeityModel deity = await repository.getAllDeities(event.isALl ?? true);
 
       List<Deity> userGod = [];
 

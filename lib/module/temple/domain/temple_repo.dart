@@ -7,7 +7,7 @@ import 'package:daiv/module/temple/model/temple_config_model.dart';
 import 'package:dio/dio.dart';
 
 abstract class TempleRepo {
-  Future<DeityModel> getAllDeities();
+  Future<DeityModel> getAllDeities(bool isAll);
   Future<GetConfiguredTempleModel> getConfiguredTemple();
 
   Future<bool> postTempleConfig(TempleConfig config);

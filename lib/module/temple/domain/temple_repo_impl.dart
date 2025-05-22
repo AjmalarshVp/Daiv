@@ -14,14 +14,16 @@ import '../../language/domain/use_case.dart';
 
 class TempleRepoImpl extends TempleRepo {
   final NetworkService _service = NetworkService();
+
   @override
-  Future<DeityModel> getAllDeities() async {
+  Future<DeityModel> getAllDeities(bool isAll) async {
     NetworkResponseModel responseModel = await _service.get(
       endpoint: ApiEndPoints.getAllDeity,
       queryParameters: {
         'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
         "size": 1000,
-        "page": 0
+        "page": 0,
+        "isDefaultDieties": isAll
       },
     );
     if (responseModel.error) {
