@@ -272,5 +272,5 @@ class GifPath {
   static const swipeRight = "assets/lottie/swipe_right.json";
   static const swipeLeft = "assets/lottie/swipe_left.json";
   static const swipeUp = "assets/lottie/swipe_up.json";
-  static const swipeDown = "assets/lottie/swip_down.json";
+  static const swipeDown = "assets/lottie/swipe_down.json";
 }

@@ -32,9 +32,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen(
       {super.key,
-        this.needBack = false,
-        required this.banner,
-        required this.isLoadingBanner});
+      this.needBack = false,
+      required this.banner,
+      required this.isLoadingBanner});
 
   final bool needBack;
   final List<HomeBanner> banner;
@@ -85,10 +85,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     Widget _buildGradientBorderImage(
-        BuildContext context, {
-          required String imagePath,
-          VoidCallback? onTap,
-        }) {
+      BuildContext context, {
+      required String imagePath,
+      VoidCallback? onTap,
+    }) {
       Widget imageWidget = Image.asset(
         imagePath,
         fit: BoxFit.contain,
@@ -100,7 +100,8 @@ class _HomeScreenState extends State<HomeScreen> {
             top: 0,
             right: 0,
             bottom: 0,
-            width: 1.0, // Thickness of the border
+            width: 1.0,
+            // Thickness of the border
             child: Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -165,84 +166,83 @@ class _HomeScreenState extends State<HomeScreen> {
                     10.hGap,
                     widget.isLoadingBanner
                         ? SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.2,
-                        child: Center(
-                            child: CircularProgressIndicator(
+                            height: MediaQuery.of(context).size.height * 0.2,
+                            child: Center(
+                                child: CircularProgressIndicator(
                               color: Theme.of(context).primaryColor,
                             )))
                         : widget.banner.isNotEmpty
-                        ? Padding(
-                      padding:
-                      const EdgeInsets.only(right: 9, left: 9),
-                      child: FlutterCarousel.builder(
-                        itemCount: widget.banner.length,
-                        itemBuilder: (BuildContext context,
-                            int itemIndex, int pageViewIndex) {
-                          return GestureDetector(
-                            onTap: widget.banner[itemIndex]
-                                .redirectUrl!.isNotEmpty
-                                ? () {
-                              final Uri _url = Uri.parse(
-                                  widget.banner[itemIndex]
-                                      .redirectUrl ??
-                                      "");
-                              _launchUrl(_url);
-                            }
-                                : () {},
-                            child: Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: Container(
-                                height: MediaQuery.of(context)
-                                    .size
-                                    .height *
-                                    0.2,
-                                decoration: BoxDecoration(
-                                  // color: Colors.red,
-                                    borderRadius:
-                                    BorderRadius.circular(15),
-                                    image: DecorationImage(
-                                        image: NetworkImage(
-                                          widget.banner[itemIndex]
-                                              .bannerUrl ??
-                                              "",
+                            ? Padding(
+                                padding:
+                                    const EdgeInsets.only(right: 9, left: 9),
+                                child: FlutterCarousel.builder(
+                                  itemCount: widget.banner.length,
+                                  itemBuilder: (BuildContext context,
+                                      int itemIndex, int pageViewIndex) {
+                                    return GestureDetector(
+                                      onTap: widget.banner[itemIndex]
+                                              .redirectUrl!.isNotEmpty
+                                          ? () {
+                                              final Uri _url = Uri.parse(widget
+                                                      .banner[itemIndex]
+                                                      .redirectUrl ??
+                                                  "");
+                                              _launchUrl(_url);
+                                            }
+                                          : () {},
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(4.0),
+                                        child: Container(
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.2,
+                                          decoration: BoxDecoration(
+                                              // color: Colors.red,
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                              image: DecorationImage(
+                                                  image: NetworkImage(
+                                                    widget.banner[itemIndex]
+                                                            .bannerUrl ??
+                                                        "",
+                                                  ),
+                                                  fit: BoxFit.fill)),
                                         ),
-                                        fit: BoxFit.fill)),
-                              ),
-                            ),
-                          );
-                        },
-                        options: FlutterCarouselOptions(
-                          onPageChanged: (index, reason) {
-                            setState(() {
-                              _currentBannerIndex = index;
-                            });
-                          },
-                          autoPlay: true,
-                          viewportFraction: 1,
-                          floatingIndicator: false,
-                          // showIndicator: false,
-                          indicatorMargin: 10,
-                          height:
-                          MediaQuery.of(context).size.height *
-                              0.2,
-                          slideIndicator: CircularSlideIndicator(
-                            slideIndicatorOptions:
-                            SlideIndicatorOptions(
-                              indicatorRadius: 5,
-                              itemSpacing: 13,
-                              currentIndicatorColor:
-                              Theme.of(context).primaryColor,
-                              indicatorBackgroundColor:
-                              Theme.of(context)
-                                  .primaryColor
-                                  .withOpacity(0.5),
-                              enableAnimation: true,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
-                        : const SizedBox(),
+                                      ),
+                                    );
+                                  },
+                                  options: FlutterCarouselOptions(
+                                    onPageChanged: (index, reason) {
+                                      setState(() {
+                                        _currentBannerIndex = index;
+                                      });
+                                    },
+                                    autoPlay: true,
+                                    viewportFraction: 1,
+                                    floatingIndicator: false,
+                                    // showIndicator: false,
+                                    indicatorMargin: 10,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.2,
+                                    slideIndicator: CircularSlideIndicator(
+                                      slideIndicatorOptions:
+                                          SlideIndicatorOptions(
+                                        indicatorRadius: 5,
+                                        itemSpacing: 13,
+                                        currentIndicatorColor:
+                                            Theme.of(context).primaryColor,
+                                        indicatorBackgroundColor:
+                                            Theme.of(context)
+                                                .primaryColor
+                                                .withOpacity(0.5),
+                                        enableAnimation: true,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            : const SizedBox(),
                     // Row(
                     //   mainAxisAlignment: MainAxisAlignment.center,
                     //   children: List.generate(
@@ -267,58 +267,61 @@ class _HomeScreenState extends State<HomeScreen> {
                         return isSevaLoading
                             ? const CircularProgressIndicator()
                             : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category1,
-                                  onTap: () => context.push(Routes.sevaLandingScreen),
-                                ),
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category2,
-                                ),
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category3,
-                                ),
-                                GestureDetector(
-                                  onTap: () => context.push(Routes.gameLandingPage),
-                                  child: Image.asset(
-                                    AssetsPath.category4,
-                                    fit: BoxFit.contain,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category1,
+                                        onTap: () => context
+                                            .push(Routes.sevaLandingScreen),
+                                      ),
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category2,
+                                      ),
+                                      _buildGradientBorderImage(
+                                        context,
+                                        imagePath: AssetsPath.category3,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () => context
+                                            .push(Routes.gameLandingPage),
+                                        child: Image.asset(
+                                          AssetsPath.category4,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
-                            ),
-                            10.hGap,
-                            CommonSeeMoreListTile(
-                              txt: "Discover & Book Sevas",
-                              // appLocalization.exploreTemple,
-                              seeMoreText: appLocalization.showMore,
-                              isSeeMore: false,
-                              onTap: () {
-                                context.push(
-                                  Routes.allExploreTempleScreen,
-                                  extra: exploreTemples,
-                                );
-                              },
-                            ),
-                            SizedBox(
-                              height: size.height * 0.44,
-                              child: BlocProvider<SevaBloc>.value(
-                                value: _sevaBloc,
-                                child: TempleExploreWidget(
-                                  temples: exploreTemples!.content,
-                                  exploreTemples: exploreTemples,
-                                ),
-                              ),
-                            )
-                          ],
-                        );
+                                  10.hGap,
+                                  CommonSeeMoreListTile(
+                                    txt: "Discover & Book Sevas",
+                                    // appLocalization.exploreTemple,
+                                    seeMoreText: appLocalization.showMore,
+                                    isSeeMore: false,
+                                    onTap: () {
+                                      context.push(
+                                        Routes.allExploreTempleScreen,
+                                        extra: exploreTemples,
+                                      );
+                                    },
+                                  ),
+                                  SizedBox(
+                                    height: size.height * 0.44,
+                                    child: BlocProvider<SevaBloc>.value(
+                                      value: _sevaBloc,
+                                      child: TempleExploreWidget(
+                                        temples: exploreTemples!.content,
+                                        exploreTemples: exploreTemples,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              );
                       },
                     ),
                     // else
@@ -346,7 +349,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         DashboardItem(
                             title: "Panchanga",
                             description:
-                            "Your daily guide to cosmic timings and rituals!",
+                                "Your daily guide to cosmic timings and rituals!",
                             iconPath: AssetsPath.calender_icon,
                             bg: AssetsPath.daily_left_top,
                             isTopIcon: false,
@@ -355,7 +358,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         DashboardItem(
                           title: "Daiv Patra",
                           description:
-                          "Reveal your destiny through ancient wisdom!",
+                              "Reveal your destiny through ancient wisdom!",
                           iconPath: AssetsPath.pathra_icon,
                           bg: AssetsPath.daily_right_top,
                           isTopIcon: false,
@@ -367,7 +370,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         DashboardItem(
                           title: "Bhagya Chakra",
                           description:
-                          "Spin the sacred wheel and uncover your future!",
+                              "Spin the sacred wheel and uncover your future!",
                           iconPath: AssetsPath.bhagya_Chakra_Icon,
                           bg: AssetsPath.daily_left_bottom,
                           isTopIcon: true,
@@ -379,7 +382,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         DashboardItem(
                           title: "Ask a Question",
                           description:
-                          "Divine answers to life's biggest questions!",
+                              "Divine answers to life's biggest questions!",
                           iconPath: AssetsPath.qustion_icon,
                           bg: AssetsPath.daily_right_bottom,
                           isTopIcon: true,
@@ -403,9 +406,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-
-
-
   }
 }
 
@@ -423,24 +423,36 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: isPinned ? Colors.white : Colors.transparent,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
-          child: Card(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search',
-                prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide.none,
-                ),
-              ),
+    return GestureDetector(
+      onTap: () {
+        context.push(Routes.globalSearchScreen);
+      },
+      child: Container(
+        color: isPinned ? Colors.white : Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
+            child: Card(
+              child: GestureDetector(
+                  onTap: () {
+                    context.push(Routes.globalSearchScreen);
+                  },
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 50,
+                    decoration: BoxDecoration(
+                        color: Colors.white10,
+                        borderRadius: BorderRadius.circular(10)),
+                    child: Row(
+                      children: [
+                        15.wGap,
+                        CustomSvgIcons(icon: SvgIcons.searchIcon),
+                        10.wGap,
+                        const Text("Search..")
+                      ],
+                    ),
+                  )),
             ),
           ),
         ),
