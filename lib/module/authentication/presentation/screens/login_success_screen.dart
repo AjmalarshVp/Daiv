@@ -29,13 +29,13 @@ class _LoginSuccessScreenState extends State<LoginSuccessScreen> {
   // <-- nullable type
   @override
   Widget build(BuildContext context) {
-    Future.delayed(const Duration(seconds: 2)).then((onValue) {
-      if (context.mounted) {
-        context.push(
-          // Routes.homeScreen,
-          Routes.mainTab,
-        );
-      }});
+    // Future.delayed(const Duration(seconds: 2)).then((onValue) {
+    //   if (context.mounted) {
+    //     context.push(
+    //       // Routes.homeScreen,
+    //       Routes.mainTab,
+    //     );
+    //   }});
 
     final theme = Theme.of(context);
     final AppLocalizations appLocalizations = AppLocalizations.of(context)!;
