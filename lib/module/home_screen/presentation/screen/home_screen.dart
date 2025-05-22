@@ -292,7 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       BlocBuilder<SevaBloc, SevaState>(
                         builder: (context, state) {
                           return isSevaLoading
-                              ? const CircularProgressIndicator()
+                              ? const SizedBox()
                               : Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -419,7 +419,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                       const CreateTempleWidget(),
-                      10.hGap,
+                      20.hGap,
                       const BottomBanner(),
                       // 50.hGap,
                       // const SpiritualServiceWidget()

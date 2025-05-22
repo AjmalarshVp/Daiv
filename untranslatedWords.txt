@@ -24,7 +24,9 @@
     "createYourMandir",
     "createYourMandirTagline1",
     "createYourMandirTagline2",
-    "noClipsPosted"
+    "noClipsPosted",
+    "purohith",
+    "games"
   ],
 
   "kn": [
@@ -43,6 +45,8 @@
     "createYourMandir",
     "createYourMandirTagline1",
     "createYourMandirTagline2",
-    "noClipsPosted"
+    "noClipsPosted",
+    "purohith",
+    "games"
   ]
 }
