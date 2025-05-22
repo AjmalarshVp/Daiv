@@ -65,7 +65,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       (_) => ShowCaseWidget.of(context).startShowCase([galleryKey, doneButton]),
     );
     _bloc = CreateTempleBloc(repository: TempleRepoImpl())
-      ..add(GetAllDeity(isFirst: true,isALl: false));
+      ..add(GetAllDeity(isFirst: false,isALl: false));
     super.initState();
   }
 
@@ -491,7 +491,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                                       image: DecorationImage(
                                                         image: NetworkImage(
                                                           state.allDeity[index]
-                                                              .thumbnailUrl,
+                                                              .parentDietyUrl,
                                                         ),
                                                         fit: BoxFit.fill,
                                                       ),

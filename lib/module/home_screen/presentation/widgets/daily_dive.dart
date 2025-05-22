@@ -79,7 +79,7 @@ class AstroDashboard extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(16),
         ),
-        padding: EdgeInsets.only(left: 16, top: 15),
+        padding: const EdgeInsets.only(left: 16, top: 15),
         child: Stack(
           children: [
             Column(

@@ -121,6 +121,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   height: MediaQuery.of(context).size.height * 0.61,
                   child: BlocConsumer<AuthBloc, AuthState>(
                     builder: (BuildContext context, state) {
+                      print("........$state");
                       if (state is AuthLogInState) {
                         return loadingChild = AuthWidget(
                           triggerEvent: _triggerNewEvent,
@@ -142,6 +143,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           isInvalid: appLocalizations.invalidOtp,
                           countryCode: state.countryCode,
                           remainingTime: otpTimeRemaining,
+                          isError: true,
                         );
                       } else {
                         return loadingChild;
@@ -156,7 +158,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                                 needRegister: !state.isOldUser,
                               ));
                         } else {
-                          context.push(
+                          context.go(
                             Routes.loginSuccessScreen,
                             extra: RegistrationScreenArgs(
                               phoneNumber: state.phoneNumber,
@@ -165,7 +167,6 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           );
                           // context.go(Routes.loginSuccessScreen);
                         }
-
                       }
 
                       if (state is GetOtpErrorState) {
