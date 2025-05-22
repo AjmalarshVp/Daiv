@@ -32,9 +32,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen(
       {super.key,
-      this.needBack = false,
-      required this.banner,
-      required this.isLoadingBanner});
+        this.needBack = false,
+        required this.banner,
+        required this.isLoadingBanner});
 
   final bool needBack;
   final List<HomeBanner> banner;
@@ -165,84 +165,84 @@ class _HomeScreenState extends State<HomeScreen> {
                     10.hGap,
                     widget.isLoadingBanner
                         ? SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.2,
-                            child: Center(
-                                child: CircularProgressIndicator(
+                        height: MediaQuery.of(context).size.height * 0.2,
+                        child: Center(
+                            child: CircularProgressIndicator(
                               color: Theme.of(context).primaryColor,
                             )))
                         : widget.banner.isNotEmpty
-                            ? Padding(
-                                padding:
-                                    const EdgeInsets.only(right: 9, left: 9),
-                                child: FlutterCarousel.builder(
-                                  itemCount: widget.banner.length,
-                                  itemBuilder: (BuildContext context,
-                                      int itemIndex, int pageViewIndex) {
-                                    return GestureDetector(
-                                      onTap: widget.banner[itemIndex]
-                                              .redirectUrl!.isNotEmpty
-                                          ? () {
-                                              final Uri _url = Uri.parse(
-                                                  widget.banner[itemIndex]
-                                                          .redirectUrl ??
-                                                      "");
-                                              _launchUrl(_url);
-                                            }
-                                          : () {},
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(4.0),
-                                        child: Container(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              0.2,
-                                          decoration: BoxDecoration(
-                                              // color: Colors.red,
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                              image: DecorationImage(
-                                                  image: NetworkImage(
-                                                    widget.banner[itemIndex]
-                                                            .bannerUrl ??
-                                                        "",
-                                                  ),
-                                                  fit: BoxFit.fill)),
+                        ? Padding(
+                      padding:
+                      const EdgeInsets.only(right: 9, left: 9),
+                      child: FlutterCarousel.builder(
+                        itemCount: widget.banner.length,
+                        itemBuilder: (BuildContext context,
+                            int itemIndex, int pageViewIndex) {
+                          return GestureDetector(
+                            onTap: widget.banner[itemIndex]
+                                .redirectUrl!.isNotEmpty
+                                ? () {
+                              final Uri _url = Uri.parse(
+                                  widget.banner[itemIndex]
+                                      .redirectUrl ??
+                                      "");
+                              _launchUrl(_url);
+                            }
+                                : () {},
+                            child: Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: Container(
+                                height: MediaQuery.of(context)
+                                    .size
+                                    .height *
+                                    0.2,
+                                decoration: BoxDecoration(
+                                  // color: Colors.red,
+                                    borderRadius:
+                                    BorderRadius.circular(15),
+                                    image: DecorationImage(
+                                        image: NetworkImage(
+                                          widget.banner[itemIndex]
+                                              .bannerUrl ??
+                                              "",
                                         ),
-                                      ),
-                                    );
-                                  },
-                                  options: FlutterCarouselOptions(
-                                    onPageChanged: (index, reason) {
-                                      setState(() {
-                                        _currentBannerIndex = index;
-                                      });
-                                    },
-                                    autoPlay: true,
-                                    viewportFraction: 1,
-                                    floatingIndicator: false,
-                                    // showIndicator: false,
-                                    indicatorMargin: 10,
-                                    height:
-                                        MediaQuery.of(context).size.height *
-                                            0.2,
-                                    slideIndicator: CircularSlideIndicator(
-                                      slideIndicatorOptions:
-                                          SlideIndicatorOptions(
-                                        indicatorRadius: 5,
-                                        itemSpacing: 13,
-                                        currentIndicatorColor:
-                                            Theme.of(context).primaryColor,
-                                        indicatorBackgroundColor:
-                                            Theme.of(context)
-                                                .primaryColor
-                                                .withOpacity(0.5),
-                                        enableAnimation: true,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            : const SizedBox(),
+                                        fit: BoxFit.fill)),
+                              ),
+                            ),
+                          );
+                        },
+                        options: FlutterCarouselOptions(
+                          onPageChanged: (index, reason) {
+                            setState(() {
+                              _currentBannerIndex = index;
+                            });
+                          },
+                          autoPlay: true,
+                          viewportFraction: 1,
+                          floatingIndicator: false,
+                          // showIndicator: false,
+                          indicatorMargin: 10,
+                          height:
+                          MediaQuery.of(context).size.height *
+                              0.2,
+                          slideIndicator: CircularSlideIndicator(
+                            slideIndicatorOptions:
+                            SlideIndicatorOptions(
+                              indicatorRadius: 5,
+                              itemSpacing: 13,
+                              currentIndicatorColor:
+                              Theme.of(context).primaryColor,
+                              indicatorBackgroundColor:
+                              Theme.of(context)
+                                  .primaryColor
+                                  .withOpacity(0.5),
+                              enableAnimation: true,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                        : const SizedBox(),
                     // Row(
                     //   mainAxisAlignment: MainAxisAlignment.center,
                     //   children: List.generate(
@@ -267,58 +267,58 @@ class _HomeScreenState extends State<HomeScreen> {
                         return isSevaLoading
                             ? const CircularProgressIndicator()
                             : Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      _buildGradientBorderImage(
-                                        context,
-                                        imagePath: AssetsPath.category1,
-                                        onTap: () => context.push(Routes.sevaLandingScreen),
-                                      ),
-                                      _buildGradientBorderImage(
-                                        context,
-                                        imagePath: AssetsPath.category2,
-                                      ),
-                                      _buildGradientBorderImage(
-                                        context,
-                                        imagePath: AssetsPath.category3,
-                                      ),
-                                      GestureDetector(
-                                        onTap: () => context.push(Routes.gameLandingPage),
-                                        child: Image.asset(
-                                          AssetsPath.category4,
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ],
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                _buildGradientBorderImage(
+                                  context,
+                                  imagePath: AssetsPath.category1,
+                                  onTap: () => context.push(Routes.sevaLandingScreen),
+                                ),
+                                _buildGradientBorderImage(
+                                  context,
+                                  imagePath: AssetsPath.category2,
+                                ),
+                                _buildGradientBorderImage(
+                                  context,
+                                  imagePath: AssetsPath.category3,
+                                ),
+                                GestureDetector(
+                                  onTap: () => context.push(Routes.gameLandingPage),
+                                  child: Image.asset(
+                                    AssetsPath.category4,
+                                    fit: BoxFit.contain,
                                   ),
-                                  10.hGap,
-                                  CommonSeeMoreListTile(
-                                    txt: "Discover & Book Sevas",
-                                    // appLocalization.exploreTemple,
-                                    seeMoreText: appLocalization.showMore,
-                                    isSeeMore: false,
-                                    onTap: () {
-                                      context.push(
-                                        Routes.allExploreTempleScreen,
-                                        extra: exploreTemples,
-                                      );
-                                    },
-                                  ),
-                                  SizedBox(
-                                    height: size.height * 0.44,
-                                    child: BlocProvider<SevaBloc>.value(
-                                      value: _sevaBloc,
-                                      child: TempleExploreWidget(
-                                        temples: exploreTemples!.content,
-                                        exploreTemples: exploreTemples,
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              );
+                                ),
+                              ],
+                            ),
+                            10.hGap,
+                            CommonSeeMoreListTile(
+                              txt: "Discover & Book Sevas",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: appLocalization.showMore,
+                              isSeeMore: false,
+                              onTap: () {
+                                context.push(
+                                  Routes.allExploreTempleScreen,
+                                  extra: exploreTemples,
+                                );
+                              },
+                            ),
+                            SizedBox(
+                              height: size.height * 0.44,
+                              child: BlocProvider<SevaBloc>.value(
+                                value: _sevaBloc,
+                                child: TempleExploreWidget(
+                                  temples: exploreTemples!.content,
+                                  exploreTemples: exploreTemples,
+                                ),
+                              ),
+                            )
+                          ],
+                        );
                       },
                     ),
                     // else
@@ -346,46 +346,66 @@ class _HomeScreenState extends State<HomeScreen> {
                         DashboardItem(
                             title: "Panchanga",
                             description:
-                                "Your daily guide to cosmic timings and rituals!",
+                            "Your daily guide to cosmic timings and rituals!",
                             iconPath: AssetsPath.calender_icon,
                             bg: AssetsPath.daily_left_top,
                             isTopIcon: false,
                             isRightSide: false,
-                            onTap: () {
-                              context.push(Routes.bhagyaChakraLandingPage);
-                            },
-                          ),
-                          DashboardItem(
-                            title: "Ask a Question",
-                            description:
-                                "Divine answers to life's biggest questions!",
-                            iconPath: AssetsPath.qustion_icon,
-                            bg: AssetsPath.daily_right_bottom,
-                            isTopIcon: true,
-                            isRightSide: true,
-                            onTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                backgroundColor: Colors.transparent,
-                                builder: (_) => const CreateMandirBottomSheet(),
-                              );
-                              // context.push(Routes.bhagyaChakraLandingPage);
-                            },
-                          ),
-                        ],
-                      ),
-                      50.hGap,
-                      // const SpiritualServiceWidget()
-                    ],
-                  ),
-                )
-              ],
-            ),
+                            onTap: () => context.push(Routes.panchangWidget)),
+                        DashboardItem(
+                          title: "Daiv Patra",
+                          description:
+                          "Reveal your destiny through ancient wisdom!",
+                          iconPath: AssetsPath.pathra_icon,
+                          bg: AssetsPath.daily_right_top,
+                          isTopIcon: false,
+                          isRightSide: true,
+                          onTap: () {
+                            context.push(Routes.tarotCardScreen);
+                          },
+                        ),
+                        DashboardItem(
+                          title: "Bhagya Chakra",
+                          description:
+                          "Spin the sacred wheel and uncover your future!",
+                          iconPath: AssetsPath.bhagya_Chakra_Icon,
+                          bg: AssetsPath.daily_left_bottom,
+                          isTopIcon: true,
+                          isRightSide: false,
+                          onTap: () {
+                            context.push(Routes.bhagyaChakraLandingPage);
+                          },
+                        ),
+                        DashboardItem(
+                          title: "Ask a Question",
+                          description:
+                          "Divine answers to life's biggest questions!",
+                          iconPath: AssetsPath.qustion_icon,
+                          bg: AssetsPath.daily_right_bottom,
+                          isTopIcon: true,
+                          isRightSide: true,
+                          onTap: () {
+                            // context.push(Routes.bhagyaChakraLandingPage);
+                          },
+                        ),
+                      ],
+                    ),
+                    const CreateTempleWidget(),
+                    10.hGap,
+                    const BottomBanner(),
+                    // 50.hGap,
+                    // const SpiritualServiceWidget()
+                  ],
+                ),
+              )
+            ],
           ),
         ),
       ),
     );
+
+
+
   }
 }
 
@@ -403,26 +423,22 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return GestureDetector(
-      onTap: () {},
-      child: Container(
-        color: isPinned ? Colors.white : Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
-            child: Card(
-              child: TextField(
-                // readOnly: true,
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none,
-                  ),
+    return Container(
+      color: isPinned ? Colors.white : Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
+          child: Card(
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: 'Search',
+                prefixIcon: CustomSvgIcons(icon: SvgIcons.searchIcon),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide.none,
                 ),
               ),
             ),
@@ -435,78 +451,4 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
       false;
-}
-
-class CreateMandirBottomSheet extends StatelessWidget {
-  const CreateMandirBottomSheet({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 92, right: 12, left: 12),
-      child: Container(
-        height: 90,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: const LinearGradient(
-            colors: [Color(0xFF001F3F), Color(0xFF003366)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
-        ),
-        child: Stack(
-          children: [
-            Row(
-              children: [
-                const SizedBox(width: 16),
-                Image.asset(
-                  AssetsPath.godlakshmi,
-                  height: 100,
-                  width: 100,
-                ),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Create your Daiv mandir',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Begin your day with prayer and blessings, anywhere.',
-                        style: TextStyle(
-                          color: Colors.yellowAccent,
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-              ],
-            ),
-            Positioned(
-              top: 8,
-              right: 12,
-              child: GestureDetector(
-                onTap: () => Navigator.of(context).pop(),
-                child: const CircleAvatar(
-                  radius: 10,
-                  backgroundColor: Colors.white,
-                  child: Icon(Icons.close, color: Colors.black, size: 15),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
