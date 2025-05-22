@@ -15,6 +15,7 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
@@ -272,24 +273,77 @@ class _HomeScreenState extends State<HomeScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category1,
-                                  onTap: () => context.push(Routes.sevaLandingScreen),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    _buildGradientBorderImage(
+                                      context,
+                                      imagePath: AssetsPath.category1,
+                                      onTap: () => context.push(Routes.sevaLandingScreen),
+                                    ),
+                                    TextWidget(
+                                      textContent: appLocalization.seva,
+                                      tStyle: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: 'Cabinet Grotesk',
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category2,
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    _buildGradientBorderImage(
+                                      context,
+                                      imagePath: AssetsPath.category2,
+                                      onTap: () => {}
+                                    ),
+                                    TextWidget(
+                                      textContent: appLocalization.samagri,
+                                      tStyle: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: 'Cabinet Grotesk',
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                _buildGradientBorderImage(
-                                  context,
-                                  imagePath: AssetsPath.category3,
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    _buildGradientBorderImage(
+                                      context,
+                                      imagePath: AssetsPath.category3,
+                                      onTap: () => {}
+                                    ),
+                                    TextWidget(
+                                      textContent: appLocalization.purohith,
+                                      tStyle: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: 'Cabinet Grotesk',
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 GestureDetector(
                                   onTap: () => context.push(Routes.gameLandingPage),
-                                  child: Image.asset(
-                                    AssetsPath.category4,
-                                    fit: BoxFit.contain,
+                                  child: Column(
+                                    children: [
+                                      Image.asset(
+                                        AssetsPath.category4,
+                                        fit: BoxFit.contain,
+                                      ),
+                                      TextWidget(
+                                        textContent: appLocalization.games,
+                                        tStyle: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: 'Cabinet Grotesk',
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],

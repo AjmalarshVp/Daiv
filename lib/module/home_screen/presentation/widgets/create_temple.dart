@@ -63,41 +63,9 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                     padding: const EdgeInsets.all(8.0),
                     child: Column(
                       children: [
-                        TextWidget(
-                          textContent: appLocalization.createYourDaivMandir,
-                          // tStyle: style.bold22!,
-                          tStyle:const TextStyle(
-                            fontSize: 20,
-                            fontWeight:FontWeight.w700,
-                            fontFamily: 'Cabinet Grotesk',
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: Column(
-                            children: [
-                              Text(
-                                appLocalization.createYourMandirTagline1,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: 'Manrope',
-                                ),
-                              ),
-                              Text(
-                                appLocalization.createYourMandirTagline2,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight:FontWeight.w500,
-                                  fontFamily: 'Manrope',
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                         10.hGap,
                         GestureDetector(
- onTap:(){
+                          onTap:(){
                             context.push(Routes.templeScreen);
                             // if (!state.isTempleSelected) {
                             //   final SecureStorage storage = SecureStorage();
@@ -160,15 +128,60 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                           ],
                                         ),
                                       )
-                                    : Image.network(
-                                        resp.dietyBannerUrl!,
-                                        fit: BoxFit.contain,
-                                        width: 343.w,
-                                        height: 110.h,
-                                      ))
+                                    : ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                          resp.dietyBannerUrl!,
+                                          fit: BoxFit.cover,
+                                          width: 343.w,
+                                          height: 110.h,
+                                        ),
+                                    ))
                                 : Container(
-                                    width: 400.w,
-                                    height: 260.h,
+                              width: 400.w,
+                              height: 260.h,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Added TextWidget at the top
+                                  TextWidget(
+                                    textContent: appLocalization.createYourDaivMandir,
+                                    tStyle: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700,
+                                      fontFamily: 'Cabinet Grotesk',
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8.0),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          appLocalization.createYourMandirTagline1,
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Manrope',
+                                          ),
+                                        ),
+                                        Text(
+                                          appLocalization.createYourMandirTagline2,
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Manrope',
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  // Spacer or SizedBox to push Stack content if needed
+                                  const SizedBox(height: 10),
+
+                                  // Now include the Stack as it is
+                                  Expanded(
                                     child: Stack(
                                       children: [
                                         // Background Mandir Image
@@ -182,17 +195,14 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                           ),
                                         ),
 
-                                        // Positioned Row of Diety Containers
+                                        // Positioned Row of Deity Containers
                                         Positioned(
-                                          bottom: -70
-                                              .h, // Adjust to move whole row up/down
+                                          bottom: -70.h,
                                           left: 0,
                                           right: 0,
                                           child: Stack(
-                                            // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                            // crossAxisAlignment: CrossAxisAlignment.end,
                                             children: [
-                                              // Lakshmi Mata with Glow
+                                              // Lakshmi Mata
                                               Positioned(
                                                 left: 75,
                                                 top: 60,
@@ -202,16 +212,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                     width: 100.w,
                                                     height: 130.h,
                                                     child: Stack(
-                                                      alignment:
-                                                          Alignment.topCenter,
+                                                      alignment: Alignment.topCenter,
                                                       clipBehavior: Clip.none,
                                                       children: [
-                                                        // Glow Animation
                                                         Positioned(
                                                           top: 5.h,
                                                           child: Lottie.asset(
-                                                            LottieAnimation
-                                                                .dietyGlowAnimation,
+                                                            LottieAnimation.dietyGlowAnimation,
                                                             width: 60.w,
                                                             height: 60.h,
                                                             fit: BoxFit.cover,
@@ -220,8 +227,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                         ),
                                                         Positioned(
                                                           child: Image.asset(
-                                                            AssetsPath
-                                                                .lakshmiMata,
+                                                            AssetsPath.lakshmiMata,
                                                             width: 100,
                                                             height: 130,
                                                             fit: BoxFit.contain,
@@ -232,6 +238,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                   ),
                                                 ),
                                               ),
+
+                                              // Shree Rama
                                               Positioned(
                                                 right: 73,
                                                 top: 60,
@@ -241,16 +249,13 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                     width: 120.w,
                                                     height: 110.h,
                                                     child: Stack(
-                                                      alignment:
-                                                          Alignment.topCenter,
+                                                      alignment: Alignment.topCenter,
                                                       clipBehavior: Clip.none,
                                                       children: [
-                                                        // Glow Animation
                                                         Positioned(
                                                           top: -8.h,
                                                           child: Lottie.asset(
-                                                            LottieAnimation
-                                                                .dietyGlowAnimation,
+                                                            LottieAnimation.dietyGlowAnimation,
                                                             width: 60.w,
                                                             height: 60.h,
                                                             fit: BoxFit.cover,
@@ -270,24 +275,21 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                   ),
                                                 ),
                                               ),
-                                              // Hanuman Ji with Glow
+
+                                              // Hanuman Ji
                                               Center(
                                                 heightFactor: 1.45,
                                                 child: Container(
                                                   width: 138.w,
                                                   height: 160.h,
-                                                  // color:Colors.blue,
                                                   child: Stack(
-                                                    alignment:
-                                                        Alignment.topCenter,
+                                                    alignment: Alignment.topCenter,
                                                     clipBehavior: Clip.none,
                                                     children: [
-                                                      // Glow Animation
                                                       Positioned(
                                                         top: -15.h,
                                                         child: Lottie.asset(
-                                                          LottieAnimation
-                                                              .dietyGlowAnimation,
+                                                          LottieAnimation.dietyGlowAnimation,
                                                           width: 60.w,
                                                           height: 60.h,
                                                           fit: BoxFit.cover,
@@ -304,14 +306,16 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                   ),
                                                 ),
                                               ),
-
-                                              // Shiva Ji with Glow
                                             ],
                                           ),
                                         ),
                                       ],
                                     ),
-                                  )),
+                                  ),
+                                ],
+                              ),
+                            )
+                        ),
                       ],
                     ),
                   );
