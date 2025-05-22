@@ -69,6 +69,7 @@ class _TempleScreenState extends State<TempleScreen>
   bool _showFlowerAnimation = false;
   bool _isLottieLoaded = false;
   int _currentPage = 1000;
+  bool isBell = false;
 
   int currentHorizontalPage = 1000;
   static const int initialPage = 1000;
@@ -94,14 +95,23 @@ class _TempleScreenState extends State<TempleScreen>
     return isTutorialComplete;
   }
 
+  List<LocalTemple> selectedData = [];
+
   @override
   void initState() {
+    selectedData = HiveHelper.getSelectedFiles();
     checkOnboard();
-    _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl())
-      ..add(GetAllDeity(isFirst: true));
+
+    _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl());
+    if (selectedData.isEmpty && selectedData.length != 5) {
+      _createTempleBloc
+          .add(GetAllDeity(isFirst: selectedData.isNotEmpty ? false : true));
+    }
+    // ..add(GetAllDeity(isFirst: selectedData.isNotEmpty ? false : true));
     _bellController = AnimationController(vsync: this);
     _artiController = AnimationController(vsync: this);
     _flowerController = AnimationController(vsync: this);
+    _bloc = TempleBloc(TempleRepoImpl());
     _bloc = TempleBloc(TempleRepoImpl())..add(GetTempleGodEvent());
     _scrollController.addListener(
       () => indexController.value = (_scrollController.offset / 345.w).round(),
@@ -195,14 +205,24 @@ class _TempleScreenState extends State<TempleScreen>
       ],
       child: BlocListener<CreateTempleBloc, CreateTempleState>(
         listener: (context, state) async {
-          if (state is DownloadingState) {}
+          print("........state.......$state");
+          if (state is DownloadingState) {
+            print("........state.......${state.status}");
+            if (state.status) {
+              isDownloading = true;
+            } else {
+              isDownloading = false;
+              context.pop();
+              context.push(Routes.templeScreen);
+            }
+          }
           if (state is GetDeityState) {
             isDownloading = false;
             for (var i in state.allDeity) {
               // isDownloading = true;
-              //
-              // selectedIndex
-              //     .addAll(state.allDeity.map((e) => e.parentId.toString()));
+
+              selectedIndex
+                  .addAll(state.allDeity.map((e) => e.parentId.toString()));
               // await downloadAndSaveFile(
               //     i.beejMantraUrl,
               //     '${i.parentId}-beejMantra.mp3',
@@ -225,7 +245,7 @@ class _TempleScreenState extends State<TempleScreen>
             return CustomScaffold(
                 resizeToAvoidBottomInset: false,
                 backgroundColor: Colors.black,
-                appBar: isDownloading
+                appBar: isDownloading && !isTutorialComplete
                     ? null
                     : PreferredSize(
                         preferredSize: const Size.fromHeight(90),
@@ -368,7 +388,9 @@ class _TempleScreenState extends State<TempleScreen>
                                                             .backArrowIcon,
                                                         iconColor: Colors.white,
                                                         onTap: () {
-                                                          context.pop();
+                                                           context.pop();
+                                                          // context.push(
+                                                          //     Routes.mainTab);
                                                         },
                                                       ),
                                                       ValueListenableBuilder<
@@ -417,478 +439,491 @@ class _TempleScreenState extends State<TempleScreen>
                             return const SizedBox();
                           }
                         })),
-                body:
-                // isDownloading
-                //     ? CustomScaffold(
-                //         body: Container(
-                //           height: MediaQuery.of(context).size.height,
-                //           width: MediaQuery.of(context).size.width,
-                //           decoration: const BoxDecoration(
-                //               image: DecorationImage(
-                //                   image: AssetImage(AssetsPath.daityBg),
-                //                   fit: BoxFit.fill)),
-                //           child: Center(
-                //             child: Text(
-                //               downloadPercentageWithMessage,
-                //               style: themeData
-                //                   .extension<TextStyleThemeExtension>()!
-                //                   .bold26!
-                //                   .copyWith(
-                //                     color: Colors.white,
-                //                   ),
-                //             ),
-                //           ),
-                //         ),
-                //       )
-                //     :
-                Stack(
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 0.w),
-                            child: BlocProvider(
-                              create: (_) => _bloc,
-                              child: Stack(
-                                children: [
-                                  Column(
+                body: BlocBuilder<CreateTempleBloc, CreateTempleState>(
+                  builder: (context, state) {
+                    return selectedData.isEmpty &&
+                            isDownloading &&
+                            isTutorialComplete
+                        ? CustomScaffold(
+                            body: Container(
+                              height: MediaQuery.of(context).size.height,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                      image: AssetImage(AssetsPath.daityBg),
+                                      fit: BoxFit.fill)),
+                              child: Center(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CircularProgressIndicator(),
+                                    10.wGap,
+                                    Text(
+                                      "Loading........",
+                                      style: themeData
+                                          .extension<TextStyleThemeExtension>()!
+                                          .medium20!
+                                          .copyWith(
+                                            color: Colors.white,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          )
+                        : Stack(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 0.w),
+                                child: BlocProvider(
+                                  create: (_) => _bloc,
+                                  child: Stack(
                                     children: [
-                                      10.hGap,
-                                      Container(
-                                        color: Colors.transparent,
-                                        height:
-                                            MediaQuery.of(context).size.height -
+                                      Column(
+                                        children: [
+                                          10.hGap,
+                                          Container(
+                                            color: Colors.transparent,
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height -
                                                 100,
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        child: Stack(
-                                          alignment: Alignment.bottomCenter,
-                                          children: [
-                                            BlocBuilder<TempleBloc,
-                                                TempleState>(
-                                              builder: (context, state) {
-                                                if (state is TempleGodState) {
-                                                  final length =
-                                                      state.gods.length;
-                                                  int currentWrappedPage =
-                                                      currentHorizontalPage %
-                                                          length;
-                                                  return SizedBox.expand(
-                                                    child: PageView.builder(
-                                                      controller:
-                                                          _horizontalController,
-                                                      itemCount: null,
-                                                      itemBuilder:
-                                                          (context, hIndex) {
-                                                        int wrappedIndex =
-                                                            hIndex % length;
-                                                        final isActive =
-                                                            wrappedIndex ==
-                                                                currentWrappedPage;
-                                                        final item = state
-                                                            .gods[wrappedIndex];
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            child: Stack(
+                                              alignment: Alignment.bottomCenter,
+                                              children: [
+                                                BlocBuilder<TempleBloc,
+                                                    TempleState>(
+                                                  builder: (context, state) {
+                                                    if (state
+                                                        is TempleGodState) {
+                                                      final length =
+                                                          state.gods.length;
+                                                      int currentWrappedPage =
+                                                          currentHorizontalPage %
+                                                              length;
+                                                      return SizedBox.expand(
+                                                        child: PageView.builder(
+                                                          controller:
+                                                              _horizontalController,
+                                                          itemCount: null,
+                                                          itemBuilder: (context,
+                                                              hIndex) {
+                                                            int wrappedIndex =
+                                                                hIndex % length;
+                                                            final isActive =
+                                                                wrappedIndex ==
+                                                                    currentWrappedPage;
+                                                            final item = state
+                                                                    .gods[
+                                                                wrappedIndex];
 
-                                                        return SizedBox.expand(
-                                                          child: Stack(
-                                                            children: [
-                                                              Offstage(
-                                                                offstage:
-                                                                    !isActive,
-                                                                child: PageView
-                                                                    .builder(
-                                                                  scrollDirection:
-                                                                      Axis.vertical,
-                                                                  itemCount: item
-                                                                      .deityData
-                                                                      .length,
-                                                                  itemBuilder:
-                                                                      (context,
-                                                                          vIndex) {
-                                                                    final imagePath = vIndex == 0
-                                                                        ? item
-                                                                            .parentDietyUrl
-                                                                        : item.deityData[
-                                                                            vIndex];
+                                                            return SizedBox
+                                                                .expand(
+                                                              child: Stack(
+                                                                children: [
+                                                                  Offstage(
+                                                                    offstage:
+                                                                        !isActive,
+                                                                    child: PageView
+                                                                        .builder(
+                                                                      scrollDirection:
+                                                                          Axis.vertical,
+                                                                      itemCount: item
+                                                                          .deityData
+                                                                          .length,
+                                                                      itemBuilder:
+                                                                          (context,
+                                                                              vIndex) {
+                                                                        final imagePath = vIndex ==
+                                                                                0
+                                                                            ? item.parentDietyUrl
+                                                                            : item.deityData[vIndex];
 
-                                                                    return Container(
+                                                                        return Container(
+                                                                          width:
+                                                                              double.infinity,
+                                                                          height:
+                                                                              double.infinity,
+                                                                          color:
+                                                                              Colors.black,
+                                                                          child:
+                                                                              Image.file(
+                                                                            File(imagePath),
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          ),
+                                                                        );
+                                                                      },
+                                                                    ),
+                                                                  ),
+                                                                  if (!isActive)
+                                                                    Container(
                                                                       width: double
                                                                           .infinity,
                                                                       height: double
                                                                           .infinity,
                                                                       color: Colors
-                                                                          .black,
-                                                                      child: Image
-                                                                          .file(
-                                                                        File(
-                                                                            imagePath),
-                                                                        fit: BoxFit
-                                                                            .cover,
-                                                                      ),
-                                                                    );
-                                                                  },
-                                                                ),
+                                                                          .transparent,
+                                                                    ),
+                                                                ],
                                                               ),
-                                                              if (!isActive)
-                                                                Container(
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: double
-                                                                      .infinity,
-                                                                  color: Colors
-                                                                      .transparent,
-                                                                ),
-                                                            ],
-                                                          ),
-                                                        );
+                                                            );
+                                                          },
+                                                        ),
+                                                      );
+                                                    }
+                                                    return const SizedBox
+                                                        .shrink();
+                                                  },
+                                                ),
+
+                                                ///down one
+                                                IgnorePointer(
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            bottom: 20),
+                                                    child: Lottie.asset(
+                                                      LottieAnimation
+                                                          .aartiAnimation,
+                                                      fit: BoxFit.contain,
+                                                      height: 320.h,
+                                                      width: 320.w,
+                                                      controller: _artiController,
+                                                      onLoaded: (composition) {
+                                                        _artiController.duration =
+                                                            composition.duration;
                                                       },
                                                     ),
-                                                  );
-                                                }
-                                                return const SizedBox.shrink();
-                                              },
-                                            ),
+                                                  ),
+                                                ),
+                                                // CustomLottieAnimation(
+                                                //   height: 300.h,
+                                                //   width: 230.w,
+                                                //   controller: _artiController,
+                                                //   assets: LottieAnimation
+                                                //       .aartiAnimation,
+                                                //
+                                                //   onLoaded: (composition) {
+                                                //     _artiController.duration =
+                                                //         composition.duration;
+                                                //   },
+                                                // ),
 
-                                            ///down one
-
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 20),
-                                              child: CustomLottieAnimation(
-                                                // height: 400.h,
-                                                // width: 290.w,
-                                                controller: _artiController,
-                                                assets: LottieAnimation
-                                                    .aartiAnimation,
-                                                onLoaded: (composition) {
-                                                  _artiController.duration =
-                                                      composition.duration;
-                                                },
-                                              ),
-                                            ),
-
-                                            BlocBuilder<TempleBloc,
-                                                TempleState>(
-                                              buildWhen: (pre, cur) {
-                                                return (cur is TempleGodState);
-                                              },
-                                              builder: (context, state) {
-                                                if (state is TempleGodState) {
-                                                  return ValueListenableBuilder(
-                                                      valueListenable:
-                                                          sholokaBeej,
-                                                      builder:
-                                                          (context, val, _) {
-                                                        return Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .only(
-                                                                  bottom: 25,
-                                                                  right: 5,
-                                                                  left: 5),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            children: [
-                                                              GestureDetector(
-                                                                onTap: () {
-                                                                  if (_playerService
-                                                                      .isPlaying) {
-                                                                    _playerService
-                                                                        .stopAudio();
-                                                                    isPlaying
-                                                                            .value =
-                                                                        false;
-                                                                    sholokaBeej
-                                                                        .value = '';
-                                                                  } else {
-                                                                    _playerService
-                                                                        .playAudio(
-                                                                      AudioArguments(
-                                                                        songsUrl: [
-                                                                          state
-                                                                              .gods[indexController.value]
-                                                                              .stotraUrl
-                                                                        ],
-                                                                        index:
-                                                                            0,
+                                                BlocBuilder<TempleBloc,
+                                                    TempleState>(
+                                                  buildWhen: (pre, cur) {
+                                                    return (cur
+                                                        is TempleGodState);
+                                                  },
+                                                  builder: (context, state) {
+                                                    if (state
+                                                        is TempleGodState) {
+                                                      return ValueListenableBuilder(
+                                                          valueListenable:
+                                                              sholokaBeej,
+                                                          builder: (context,
+                                                              val, _) {
+                                                            return Padding(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .only(
+                                                                      bottom:
+                                                                          25,
+                                                                      right: 5,
+                                                                      left: 5),
+                                                              child: Row(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
+                                                                children: [
+                                                                  GestureDetector(
+                                                                    onTap: () {
+                                                                      if (_playerService
+                                                                          .isPlaying) {
+                                                                        _playerService
+                                                                            .stopAudio();
+                                                                        isPlaying.value =
+                                                                            false;
+                                                                        sholokaBeej.value =
+                                                                            '';
+                                                                      } else {
+                                                                        _playerService
+                                                                            .playAudio(
+                                                                          AudioArguments(
+                                                                            songsUrl: [
+                                                                              state.gods[indexController.value].stotraUrl
+                                                                            ],
+                                                                            index:
+                                                                                0,
+                                                                          ),
+                                                                        );
+                                                                        isPlaying.value =
+                                                                            true;
+                                                                        sholokaBeej.value =
+                                                                            appLocalizations.shloka;
+                                                                      }
+                                                                    },
+                                                                    child:
+                                                                        DecoratedBox(
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        border: Border.all(
+                                                                            color: (val == appLocalizations.shloka)
+                                                                                ? const Color(0xffCD9738)
+                                                                                : Colors.transparent),
+                                                                        gradient:
+                                                                            const LinearGradient(
+                                                                          begin:
+                                                                              Alignment.topLeft,
+                                                                          end: Alignment
+                                                                              .bottomRight,
+                                                                          colors: [
+                                                                            Colors.black54,
+                                                                            Colors.black87,
+                                                                            Colors.black,
+                                                                          ],
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(15),
                                                                       ),
-                                                                    );
-                                                                    isPlaying
-                                                                            .value =
-                                                                        true;
-                                                                    sholokaBeej
-                                                                            .value =
-                                                                        appLocalizations
-                                                                            .shloka;
-                                                                  }
-                                                                },
-                                                                child:
-                                                                    DecoratedBox(
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    border: Border.all(
-                                                                        color: (val ==
-                                                                                appLocalizations.shloka)
-                                                                            ? const Color(0xffCD9738)
-                                                                            : Colors.transparent),
-                                                                    gradient:
-                                                                        const LinearGradient(
-                                                                      begin: Alignment
-                                                                          .topLeft,
-                                                                      end: Alignment
-                                                                          .bottomRight,
-                                                                      colors: [
-                                                                        Colors
-                                                                            .black54,
-                                                                        Colors
-                                                                            .black87,
-                                                                        Colors
-                                                                            .black,
-                                                                      ],
-                                                                    ),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            15),
-                                                                  ),
-                                                                  child:
-                                                                      Container(
-                                                                    margin:
-                                                                        const EdgeInsets
+                                                                      child:
+                                                                          Container(
+                                                                        margin: const EdgeInsets
                                                                             .all(
                                                                             1.0),
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      color: Colors
-                                                                          .black54,
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              15),
-                                                                    ),
-                                                                    child:
-                                                                        ClipRRect(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              15),
-                                                                      child:
-                                                                          Material(
-                                                                        color: Colors
-                                                                            .white12,
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          color:
+                                                                              Colors.black54,
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(15),
+                                                                        ),
                                                                         child:
-                                                                            BackdropFilter(
-                                                                          filter: ImageFilter.blur(
-                                                                              sigmaX: 10,
-                                                                              sigmaY: 10),
+                                                                            ClipRRect(
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(15),
                                                                           child:
-                                                                              SizedBox(
-                                                                            height:
-                                                                                60.h,
-                                                                            width:
-                                                                                90.w,
+                                                                              Material(
+                                                                            color:
+                                                                                Colors.white12,
                                                                             child:
-                                                                                Column(
-                                                                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                                                              children: [
-                                                                                CustomSvgIcons(
-                                                                                  icon: SvgIcons.shlokaIcon,
+                                                                                BackdropFilter(
+                                                                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                                                                              child: SizedBox(
+                                                                                height: 60.h,
+                                                                                width: 90.w,
+                                                                                child: Column(
+                                                                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                                                  children: [
+                                                                                    CustomSvgIcons(
+                                                                                      icon: SvgIcons.shlokaIcon,
+                                                                                    ),
+                                                                                    TextWidget(
+                                                                                      textContent: appLocalizations.shloka,
+                                                                                      tStyle: style.medium12!.copyWith(color: Colors.white),
+                                                                                    )
+                                                                                  ],
                                                                                 ),
-                                                                                TextWidget(
-                                                                                  textContent: appLocalizations.shloka,
-                                                                                  tStyle: style.medium12!.copyWith(color: Colors.white),
-                                                                                )
-                                                                              ],
+                                                                              ),
                                                                             ),
                                                                           ),
                                                                         ),
                                                                       ),
                                                                     ),
                                                                   ),
-                                                                ),
-                                                              ),
-                                                              GestureDetector(
-                                                                onTap: () {
-                                                                  if (_playerService
-                                                                      .isPlaying) {
-                                                                    _playerService
-                                                                        .stopAudio();
-                                                                    isPlaying
-                                                                            .value =
-                                                                        false;
-                                                                    sholokaBeej
-                                                                        .value = '';
-                                                                  } else {
-                                                                    _playerService
-                                                                        .playAudio(
-                                                                      AudioArguments(
-                                                                        songsUrl: [
-                                                                          state
-                                                                              .gods[indexController.value]
-                                                                              .beejMantraUrl
-                                                                        ],
-                                                                        index:
-                                                                            0,
+                                                                  GestureDetector(
+                                                                    onTap: () {
+                                                                      if (_playerService
+                                                                          .isPlaying) {
+                                                                        _playerService
+                                                                            .stopAudio();
+                                                                        isPlaying.value =
+                                                                            false;
+                                                                        sholokaBeej.value =
+                                                                            '';
+                                                                      } else {
+                                                                        _playerService
+                                                                            .playAudio(
+                                                                          AudioArguments(
+                                                                            songsUrl: [
+                                                                              state.gods[indexController.value].beejMantraUrl
+                                                                            ],
+                                                                            index:
+                                                                                0,
+                                                                          ),
+                                                                        );
+                                                                        isPlaying.value =
+                                                                            true;
+                                                                        sholokaBeej.value =
+                                                                            appLocalizations.beejMantra;
+                                                                      }
+                                                                    },
+                                                                    child:
+                                                                        DecoratedBox(
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        border: Border.all(
+                                                                            color: (val == appLocalizations.beejMantra)
+                                                                                ? const Color(0xffCD9738)
+                                                                                : Colors.transparent),
+                                                                        gradient:
+                                                                            const LinearGradient(
+                                                                          begin:
+                                                                              Alignment.topLeft,
+                                                                          end: Alignment
+                                                                              .bottomRight,
+                                                                          colors: [
+                                                                            Colors.black54,
+                                                                            Colors.black87,
+                                                                            Colors.black,
+                                                                          ],
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(15),
                                                                       ),
-                                                                    );
-                                                                    isPlaying
-                                                                            .value =
-                                                                        true;
-                                                                    sholokaBeej
-                                                                            .value =
-                                                                        appLocalizations
-                                                                            .beejMantra;
-                                                                  }
-                                                                },
-                                                                child:
-                                                                    DecoratedBox(
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    border: Border.all(
-                                                                        color: (val ==
-                                                                                appLocalizations.beejMantra)
-                                                                            ? const Color(0xffCD9738)
-                                                                            : Colors.transparent),
-                                                                    gradient:
-                                                                        const LinearGradient(
-                                                                      begin: Alignment
-                                                                          .topLeft,
-                                                                      end: Alignment
-                                                                          .bottomRight,
-                                                                      colors: [
-                                                                        Colors
-                                                                            .black54,
-                                                                        Colors
-                                                                            .black87,
-                                                                        Colors
-                                                                            .black,
-                                                                      ],
-                                                                    ),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            15),
-                                                                  ),
-                                                                  child:
-                                                                      Container(
-                                                                    margin:
-                                                                        const EdgeInsets
+                                                                      child:
+                                                                          Container(
+                                                                        margin: const EdgeInsets
                                                                             .all(
                                                                             1.0),
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      color: Colors
-                                                                          .black54,
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              15),
-                                                                    ),
-                                                                    child:
-                                                                        ClipRRect(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              15),
-                                                                      child:
-                                                                          Material(
-                                                                        color: Colors
-                                                                            .white12,
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          color:
+                                                                              Colors.black54,
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(15),
+                                                                        ),
                                                                         child:
-                                                                            BackdropFilter(
-                                                                          filter: ImageFilter.blur(
-                                                                              sigmaX: 10,
-                                                                              sigmaY: 10),
+                                                                            ClipRRect(
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(15),
                                                                           child:
-                                                                              SizedBox(
-                                                                            height:
-                                                                                60.h,
-                                                                            width:
-                                                                                90.w,
+                                                                              Material(
+                                                                            color:
+                                                                                Colors.white12,
                                                                             child:
-                                                                                Column(
-                                                                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                                                              children: [
-                                                                                CustomSvgIcons(
-                                                                                  icon: SvgIcons.beejMantraIcon,
+                                                                                BackdropFilter(
+                                                                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                                                                              child: SizedBox(
+                                                                                height: 60.h,
+                                                                                width: 90.w,
+                                                                                child: Column(
+                                                                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                                                  children: [
+                                                                                    CustomSvgIcons(
+                                                                                      icon: SvgIcons.beejMantraIcon,
+                                                                                    ),
+                                                                                    TextWidget(
+                                                                                      textContent: appLocalizations.beejMantra,
+                                                                                      tStyle: style.medium12!.copyWith(color: Colors.white),
+                                                                                    )
+                                                                                  ],
                                                                                 ),
-                                                                                TextWidget(
-                                                                                  textContent: appLocalizations.beejMantra,
-                                                                                  tStyle: style.medium12!.copyWith(color: Colors.white),
-                                                                                )
-                                                                              ],
+                                                                              ),
                                                                             ),
                                                                           ),
                                                                         ),
                                                                       ),
                                                                     ),
                                                                   ),
-                                                                ),
+                                                                ],
                                                               ),
-                                                            ],
-                                                          ),
-                                                        );
-                                                      });
-                                                } else {
-                                                  return const SizedBox
-                                                      .shrink();
-                                                }
-                                              },
-                                            )
-                                          ],
-                                        ),
+                                                            );
+                                                          });
+                                                    } else {
+                                                      return const SizedBox
+                                                          .shrink();
+                                                    }
+                                                  },
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
+                                      Positioned(
+                                          top: 90.h,
+                                          left: 0,
+                                          right: 0,
+                                          child: Lottie.asset(
+                                            LottieAnimation.bellAnimation,
+                                            height: 220,
+                                            fit: BoxFit.contain,
+                                            // repeat: isBell,
+                                            controller: _bellController,
+                                            onLoaded: (composition) {
+                                              print("........ajmalllllll");
+                                              print(composition.duration);
+                                              // _bellController.repeat(period: Duration(seconds: 10));
+                                              _bellController.duration =
+                                                  Duration(seconds: 4);
+                                              // composition.duration;
+                                            },
+                                          )
+                                          // SizedBox(
+                                          //   // height: 200.h,
+                                          //   // width: 290.w,
+                                          //   child: CustomLottieAnimation(
+                                          //     assets:
+                                          //         LottieAnimation.bellAnimation,
+                                          //     controller: _bellController,
+                                          //     onLoaded: (composition) {
+                                          //       _bellController.duration =
+                                          //           composition.duration;
+                                          //     },
+                                          //   ),
+                                          // ),
+                                          ),
                                     ],
                                   ),
-                                  Positioned(
-                                    top: 110,
-                                    child: SizedBox(
-                                      height: 250.h,
-                                      // width: 290.w,
-                                      child: CustomLottieAnimation(
-                                        assets: LottieAnimation.bellAnimation,
-                                        controller: _bellController,
-                                        onLoaded: (composition) {
-                                          _bellController.duration =
-                                              composition.duration;
-                                        },
-                                      ),
-                                    ),
+                                ),
+                              ),
+                              !isTutorialComplete
+                                  ? SwipeTutorialPage(
+                                      onSwipeUpCompleted: () {
+                                        ShowCaseWidget.of(context)
+                                            .startShowCase([
+                                          _shankKey,
+                                          _aartiKey,
+                                          _flowerKey,
+                                          _bellKey,
+                                        ]);
+                                        setState(() {
+                                          isTutorialComplete = true;
+                                        });
+                                      },
+                                    )
+                                  : const SizedBox(),
+                              Visibility(
+                                visible: _showFlowerAnimation,
+                                child: Padding(
+                                  padding: EdgeInsets.zero,
+                                  child: Lottie.asset(
+                                    "assets/lottie/Flower-2.json",
+                                    fit: BoxFit.contain,
+                                    controller: _flowerController,
+                                    onLoaded: (composition) {
+                                      _flowerController.duration =
+                                          composition.duration;
+                                      _isLottieLoaded = true;
+                                      if (_showFlowerAnimation) {
+                                        _flowerController.reset();
+                                        _flowerController.forward();
+                                      }
+                                    },
                                   ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          !isTutorialComplete
-                              ? SwipeTutorialPage(
-                                  onSwipeUpCompleted: () {
-                                    ShowCaseWidget.of(context).startShowCase([
-                                      _shankKey,
-                                      _aartiKey,
-                                      _flowerKey,
-                                      _bellKey,
-                                    ]);
-                                    setState(() {
-                                      isTutorialComplete = true;
-                                    });
-                                  },
-                                )
-                              : const SizedBox(),
-                          Visibility(
-                            visible: _showFlowerAnimation,
-                            child: Padding(
-                              padding: EdgeInsets.zero,
-                              child: Lottie.asset(
-                                "assets/lottie/Flower-2.json",
-                                fit: BoxFit.contain,
-                                controller: _flowerController,
-                                onLoaded: (composition) {
-                                  _flowerController.duration =
-                                      composition.duration;
-                                  _isLottieLoaded = true;
-                                  if (_showFlowerAnimation) {
-                                    _flowerController.reset();
-                                    _flowerController.forward();
-                                  }
-                                },
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
+                                ),
+                              )
+                            ],
+                          );
+                  },
+                ),
                 bottomSheet: BlocBuilder<CreateTempleBloc, CreateTempleState>(
                   builder: (context, state) {
                     return !isTutorialComplete
@@ -1007,10 +1042,22 @@ class _TempleScreenState extends State<TempleScreen>
                                       child: PngCardButton(
                                         buttonIcon: AssetsPath.bellIcon,
                                         onPressed: () {
+                                          // setState(() {
+                                          //   isBell=true;
+                                          // });
+
                                           _bellController.reset();
                                           _bellController.forward();
                                           _playerService
                                               .playTune(TunePath.bellSound);
+                                          Future.delayed(Duration(seconds: 4),
+                                              () {
+                                            // setState(() {
+                                            _bellController.reset();
+                                            _bellController.forward();
+                                            // isBell=false;
+                                            // });
+                                          });
                                         },
                                       ),
                                     ),

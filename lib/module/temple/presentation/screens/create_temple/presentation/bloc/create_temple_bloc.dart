@@ -166,7 +166,6 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
           userGod.add(action);
         }
       }
-
       if (event.isFirst) {
         for (var i in deity.data) {
           emit(DownloadingState(status: true));
@@ -180,12 +179,12 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
           await downloadAndSaveFile(i.stotraUrl, '${i.parentId}-stotra.mp3',
               i.parentId, i.parentDietyUrl, i.deityData);
         }
-        emit(DownloadingState(status: false));
       }
 
       if (deity.data.isNotEmpty) {
         emit(GetDeityState(allDeity: deity.data));
         emit(GetUserDeityState(allDeity: userGod));
+        emit(DownloadingState(status: false));
       } else {
         emit(GetDeityState(allDeity: const []));
       }

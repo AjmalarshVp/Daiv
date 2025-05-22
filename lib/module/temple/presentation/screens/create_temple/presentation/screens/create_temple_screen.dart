@@ -149,10 +149,10 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   selectedIndex.clear();
                   selectedDev.value = selectedIndex.length;
                   if (state.isConfigured) {
-                    CustomSnackBar(
-                            context: context,
-                            message: appLocalization.uploadedSuccessfully)
-                        .showSuccess();
+                    // CustomSnackBar(
+                    //         context: context,
+                    //         message: appLocalization.uploadedSuccessfully)
+                    //     .showSuccess();
                     // showSuccess(context, 'Uploaded Successfully');
                     Future.delayed(const Duration(seconds: 2), () {
                       if (context.mounted) {
@@ -572,7 +572,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                       HiveHelper.saveSelectedDeities(
                           selectedIndex.map((e) => int.parse(e)).toList());
                       _bloc.add(ConfigTemple(ids: selectedIndex));
-                      // if (context.mounted) context.pop();
+                       if (context.mounted) context.pop();
                     }
                   },
                   label: downloadPercentageWithMessage.isNotEmpty
