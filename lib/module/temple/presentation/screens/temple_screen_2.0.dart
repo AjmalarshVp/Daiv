@@ -248,7 +248,7 @@ class _TempleScreenState extends State<TempleScreen>
                 appBar: isDownloading && !isTutorialComplete
                     ? null
                     : PreferredSize(
-                        preferredSize:  Size.fromHeight(90),
+                        preferredSize:  Size.fromHeight(115.h),
                         child: BlocBuilder<TempleBloc, TempleState>(
                             buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
@@ -558,7 +558,7 @@ class _TempleScreenState extends State<TempleScreen>
                                                                               Image.file(
                                                                             File(imagePath),
                                                                             fit:
-                                                                                BoxFit.cover,
+                                                                                BoxFit.fill,
                                                                           ),
                                                                         );
                                                                       },

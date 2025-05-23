@@ -34,11 +34,21 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
     getDefaultSelectedLanguage();
   }
 
+  // void getDefaultSelectedLanguage() async {
+  //   final locale = await SecureStorage()
+  //           .read(key: SecureStorageEnum.selectedLocale.name) ??
+  //       'en_US';
+  //   selectedLanguage.value = LanguageUseCase.getLanguage(locale);
+  // }
+
   void getDefaultSelectedLanguage() async {
-    final locale = await SecureStorage()
-            .read(key: SecureStorageEnum.selectedLocale.name) ??
-        'en_US';
-    selectedLanguage.value = LanguageUseCase.getLanguage(locale);
+    selectedLanguage.value = "";
+    // final storedLocale = await SecureStorage().read(key: SecureStorageEnum.selectedLocale.name);
+    // if (storedLocale != null && getLocale.containsValue(storedLocale)) {
+    //   selectedLanguage.value = LanguageUseCase.getLanguage(storedLocale);
+    // } else {
+    //   selectedLanguage.value = ""; // Explicitly show nothing is selected
+    // }
   }
 
   void _handleTap(int index, BuildContext context, String item) async {

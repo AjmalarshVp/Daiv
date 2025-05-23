@@ -67,8 +67,13 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl())
-      ..add(GetAllDeity(isFirst: true));
+    if (HiveHelper.getSelectedFiles().length < 5) {
+      _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl())
+        ..add(GetAllDeity(isFirst: true));
+    } else {
+      _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl());
+    }
+
     _homeBloc = HomeBloc(HomeRepository())..add(GetBanner());
     _bloc = MainTabBloc();
 

@@ -140,11 +140,6 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                         );
                       } else if (state is InvalidOtp &&
                           _previousState is! VerificationSuccessState) {
-
-                        print("......$_previousState.....wrong.......");
-                        print("......$isSuccess.....wrong.......");
-                        print("......$isSuccess.....wrong.......");
-                        print("...........wrong.......");
                         return loadingChild = OtpWidget(
                           triggerEvent: _triggerNewEvent,
                           model: state.data,

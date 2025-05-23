@@ -65,7 +65,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       (_) => ShowCaseWidget.of(context).startShowCase([galleryKey, doneButton]),
     );
     _bloc = CreateTempleBloc(repository: TempleRepoImpl())
-      ..add(GetAllDeity(isFirst: false,isALl: false));
+      ..add(GetAllDeity(isFirst: false, isALl: false));
     super.initState();
   }
 
@@ -429,7 +429,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                             );
                                             print('added $index');
                                           } else {
-                                            _showCustomBottomSheet(context);
+                                            _showCustomBottomSheet(
+                                                context, false);
                                           }
                                         }
                                         selectedDev.value =
@@ -553,28 +554,41 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
               valueListenable: selectedDev,
               builder: (context, val, _) {
                 return CommonElevatedButton(
-                  onPressed: () async {
-                    if (selectedIndex.isNotEmpty) {
-                      for (var i in tempList) {
-                        await downloadAndSaveFile(
-                            i.beejMantraUrl,
-                            '${i.name}-beejMantra.mp3',
-                            int.parse(i.name),
-                            i.imageUrl,
-                            i.imageList);
-                        await downloadAndSaveFile(
-                            i.stotraUrl,
-                            '${i.name}-stotra.mp3',
-                            int.parse(i.name),
-                            i.imageUrl,
-                            i.imageList);
-                      }
-                      HiveHelper.saveSelectedDeities(
-                          selectedIndex.map((e) => int.parse(e)).toList());
-                      _bloc.add(ConfigTemple(ids: selectedIndex));
-                       if (context.mounted) context.pop();
-                    }
-                  },
+                  onPressed:
+                  selectedIndex.length < 5
+                      ? () {
+                          _showCustomBottomSheet(context, true);
+                        }
+                      :
+                      () async {
+                          if (selectedIndex.isNotEmpty) {
+                            for (var i in tempList) {
+                              await downloadAndSaveFile(
+                                  i.beejMantraUrl,
+                                  '${i.name}-beejMantra.mp3',
+                                  int.parse(i.name),
+                                  i.imageUrl,
+                                  i.imageList);
+                              await downloadAndSaveFile(
+                                  i.stotraUrl,
+                                  '${i.name}-stotra.mp3',
+                                  int.parse(i.name),
+                                  i.imageUrl,
+                                  i.imageList);
+                            }
+
+                            print("......selectedIndex..........$selectedIndex");
+                            HiveHelper.saveSelectedDeities(selectedIndex
+                                .map((e) => int.parse(e))
+                                .toList()).then((v){
+                              List<LocalTemple> selectedData = HiveHelper.getSelectedFiles();
+                              print("........ceking.......${selectedData.map((e) => e.id,)}");
+
+                            });
+                            _bloc.add(ConfigTemple(ids: selectedIndex));
+                            // if (context.mounted) context.pop();
+                          }
+                        },
                   label: downloadPercentageWithMessage.isNotEmpty
                       ? downloadPercentageWithMessage
                       : appLocalization.done,
@@ -677,17 +691,17 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   //   }
   // }
   Future<(String, String)> downloadAndSaveFile(
-    String audioUrl,
-    String fileName,
-    int deityId,
-    String imageUrl,
-    List<String> imageList,
-  ) async {
+      String audioUrl,
+      String fileName,
+      int deityId,
+      String imageUrl,
+      List<String> imageList,
+      ) async {
     LocalTemple? existingFile = HiveHelper.getFileByDeityId(deityId);
 
     if (existingFile != null &&
         ((fileName.contains("beejMantra") &&
-                existingFile.beejMantraPath.isNotEmpty) ||
+            existingFile.beejMantraPath.isNotEmpty) ||
             (fileName.contains("stotra") &&
                 existingFile.stotraPath.isNotEmpty))) {
       print("$fileName already exists in Hive. Skipping download.");
@@ -705,23 +719,23 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
       // Download audio file
       var response = await Dio().download(audioUrl, audioPath,
           onReceiveProgress: (received, total) {
-        if (total <= 0) {
-          downloadPercentageWithMessage = '';
-          return;
-        }
-        final percentage = (received / total * 100).toStringAsFixed(0);
-        print('percentage: $percentage');
-        setState(() {
-          if (fileName.contains('beejMantra')) {
-            downloadPercentageWithMessage =
+            if (total <= 0) {
+              downloadPercentageWithMessage = '';
+              return;
+            }
+            final percentage = (received / total * 100).toStringAsFixed(0);
+            print('percentage: $percentage');
+            setState(() {
+              if (fileName.contains('beejMantra')) {
+                downloadPercentageWithMessage =
                 'Setting up Beej Mantra $percentage%';
-          } else if (fileName.contains('stotra')) {
-            downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
-          } else {
-            downloadPercentageWithMessage = 'Creating your temple $percentage%';
-          }
-        });
-      });
+              } else if (fileName.contains('stotra')) {
+                downloadPercentageWithMessage = 'Setting up Stotra $percentage%';
+              } else {
+                downloadPercentageWithMessage = 'Creating your temple $percentage%';
+              }
+            });
+          });
 
       // Download main image
       var imageRes = await Dio().download(imageUrl, mainImagePath);
@@ -839,7 +853,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   //   }
   // }
 
-  _showCustomBottomSheet(BuildContext context) {
+  _showCustomBottomSheet(BuildContext context, bool isMinimum) {
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -860,7 +874,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
               ),
               10.wGap,
               TextWidget(
-                textContent: 'Limit exceeded (maximum 5).',
+                textContent:
+                    isMinimum ? 'Minimum 5' : 'Limit exceeded (maximum 5).',
                 tStyle: theme
                     .extension<TextStyleThemeExtension>()!
                     .semiBold16!
@@ -1096,3 +1111,5 @@ Future<File> downloadAndSaveImage(String imageUrl, String name) async {
     rethrow;
   }
 }
+
+

@@ -99,9 +99,14 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
       List<LocalTemple> selectedData = HiveHelper.getSelectedFiles();
       if (selectedData.isNotEmpty) {
         print("Using stored selected data from Hive");
+        print(selectedData.length);
+        print(selectedData.map((e) => e.id,));
+        print(selectedData.map((e) => e.stotraPath,));
+        print("AJmal reversed");
+        print(selectedData.reversed.map((e) => e.id,));
         emit(
           TempleGodState(
-            gods: selectedData
+            gods: selectedData.reversed
                 .map((e) => FrameDietyUrlMapList(
                       parentId: e.id,
                       beejMantraId: e.id,
