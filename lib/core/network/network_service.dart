@@ -21,9 +21,7 @@ class NetworkService {
   final int outOfScopeErrorCode = 998;
 
   final _dio = Dio(BaseOptions(
-    // baseUrl: "https://adminapi.daiv.co.in/",
     baseUrl: AppConfig.baseUrl,
-    //  baseUrl: "http://13.233.123.69:9095/",
     connectTimeout: const Duration(seconds: 60),
     receiveTimeout: const Duration(seconds: 60),
     sendTimeout: const Duration(seconds: 60),
