@@ -53,8 +53,8 @@ class OtpSendingState extends AuthState {
   OtpSendingState();
 }
 
-class OtpVerifyingState extends AuthState {
-  OtpVerifyingState();
-}
+// class OtpVerifyingState extends AuthState {
+//   OtpVerifyingState();
+// }
 
 class GoToState extends AuthState {}

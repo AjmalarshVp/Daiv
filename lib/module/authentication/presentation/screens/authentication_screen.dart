@@ -32,6 +32,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
 
   final ValueNotifier<bool> backArrow = ValueNotifier<bool>(true);
 
+  bool isSuccess = false;
+  AuthState? _previousState;
+
   @override
   void initState() {
     super.initState();
@@ -121,7 +124,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   height: MediaQuery.of(context).size.height * 0.61,
                   child: BlocConsumer<AuthBloc, AuthState>(
                     builder: (BuildContext context, state) {
-                      print("........$state");
+
                       if (state is AuthLogInState) {
                         return loadingChild = AuthWidget(
                           triggerEvent: _triggerNewEvent,
@@ -135,7 +138,13 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           countryCode: state.countryCode,
                           remainingTime: otpTimeRemaining,
                         );
-                      } else if (state is InvalidOtp) {
+                      } else if (state is InvalidOtp &&
+                          _previousState is! VerificationSuccessState) {
+
+                        print("......$_previousState.....wrong.......");
+                        print("......$isSuccess.....wrong.......");
+                        print("......$isSuccess.....wrong.......");
+                        print("...........wrong.......");
                         return loadingChild = OtpWidget(
                           triggerEvent: _triggerNewEvent,
                           model: state.data,
@@ -149,8 +158,15 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                         return loadingChild;
                       }
                     },
+                    listenWhen: (previousState, currentState) {
+                      _previousState=previousState;
+                      return true;
+                    },
                     listener: (BuildContext context, AuthState state) {
+                      //
+                      // _previousState = state;
                       if (state is VerificationSuccessState) {
+                        isSuccess = true;
                         if (!state.isOldUser) {
                           context.push(Routes.registrationScreen,
                               extra: RegistrationScreenArgs(

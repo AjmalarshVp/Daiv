@@ -149,6 +149,7 @@ class _OtpWidgetState extends State<OtpWidget> {
   }
 
   void _verifyOtp(String otp) {
+
     if (!_isDisposed) {
       widget.triggerEvent(
         VerifyOtpEvent(

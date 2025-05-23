@@ -11,6 +11,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'auth_event.dart';
+
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
@@ -23,6 +24,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<VerifyOtpEvent>(_verifyOtp);
     on<GoToEvent>(_goTo);
   }
+
   _initiate(InitiateAuthEvent event, Emitter<AuthState> emit) {
     emit(AuthLogInState());
   }
@@ -51,9 +53,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   _verifyOtp(VerifyOtpEvent event, Emitter<AuthState> emit) async {
-    if (event.otp.length == 4) {
+    bool isChecking = true;
+    if (event.otp.length == 4 && isChecking) {
+      isChecking = false;
       try {
-        emit(OtpVerifyingState());
+        // emit(OtpVerifyingState());
+
         if (event.isOldUser) {
           VerifyOtpOldUserResModel response = await signInApi.verifyOtpOldUser(
               VerifyOtpOldUserReqModel(
@@ -95,29 +100,34 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         }
       } on NetworkResponseModel catch (e) {
         if (e.code == 417) {
-          emit(
-            InvalidOtp(
-              data: SignInResModel(
-                userExists: event.isOldUser,
-                languageCode: event.languageSelected,
+          String? token =
+              await SecureStorage().read(key: SecureStorageEnum.token.name);
+          if (token == null || token.isEmpty) {
+            emit(
+              InvalidOtp(
+                data: SignInResModel(
+                  userExists: event.isOldUser,
+                  languageCode: event.languageSelected,
+                ),
+                phoneNumber: event.phoneNumber,
+                otp: event.otp,
+                countryCode: event.countryCode,
               ),
-              phoneNumber: event.phoneNumber,
-              otp: event.otp,
-              countryCode: event.countryCode,
-            ),
-          );
+            );
+          }
         } else {
           emit(TryAgainState(errorMessage: e.message));
         }
       }
+      isChecking = false;
     } else {
-      emit(InvalidOtp(
-          data: SignInResModel(
-              userExists: event.isOldUser,
-              languageCode: event.languageSelected),
-          phoneNumber: event.phoneNumber,
-          otp: event.otp,
-          countryCode: event.countryCode));
+      // emit(InvalidOtp(
+      //     data: SignInResModel(
+      //         userExists: event.isOldUser,
+      //         languageCode: event.languageSelected),
+      //     phoneNumber: event.phoneNumber,
+      //     otp: event.otp,
+      //     countryCode: event.countryCode));
     }
   }
 
