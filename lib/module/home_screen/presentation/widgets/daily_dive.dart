@@ -40,7 +40,7 @@ class AstroDashboard extends StatelessWidget {
               ),
               // Bottom Left
               Positioned(
-                bottom: 20.h,
+                bottom: 17.h,
                 left: 0,
                 child: buildCornerCard(context, items[2], cardSize),
               ),
@@ -82,8 +82,10 @@ class AstroDashboard extends StatelessWidget {
     return GestureDetector(
       onTap: item.onTap,
       child: Container(
-        width: size,
-        height: size,
+        width: 180,
+        height: item.isTopIcon && !item.isRightSide ? 183 : 180,
+        // width: size,
+        // height: size,
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage(item.bg),
@@ -111,10 +113,10 @@ class AstroDashboard extends StatelessWidget {
                 ),
                 Text(
                   item.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: item.isTopIcon && !item.isRightSide ? 15 : 16,
                   ),
                 ),
                 SizedBox(height: size * 0.02),
