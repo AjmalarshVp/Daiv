@@ -13,9 +13,9 @@ class AstroDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double size = MediaQuery.of(context).size.width * 0.97;
-    final double cardSize = size / 2; // account for some spacing
-    final double omSize = size * 0.25;
+    final double size = MediaQuery.of(context).size.width * 0.98;
+    final double cardSize = size / 2.1; // account for some spacing
+    final double omSize = size * 0.20;
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -40,22 +40,31 @@ class AstroDashboard extends StatelessWidget {
               ),
               // Bottom Left
               Positioned(
-                bottom: 0,
+                bottom: 20.h,
                 left: 0,
                 child: buildCornerCard(context, items[2], cardSize),
               ),
               // Bottom Right
               Positioned(
-                bottom: -4,
+                bottom: 15.h,
                 right: -4,
                 child: buildCornerCard(context, items[3], cardSize),
               ),
               // Center Om symbol
-              Container(
-                width: omSize,
-                height: omSize,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(image: AssetImage(AssetsPath.ohm_bg)),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                bottom: 15.h,
+                child: Container(
+                  width: 80,
+                  height: 80,
+                  decoration: const BoxDecoration(
+                    image: DecorationImage(
+                        image: AssetImage(
+                      AssetsPath.ohm_bg,
+                    )),
+                  ),
                 ),
               ),
             ],
@@ -66,7 +75,10 @@ class AstroDashboard extends StatelessWidget {
   }
 
   Widget buildCornerCard(
-      BuildContext context, DashboardItem item, double size) {
+    BuildContext context,
+    DashboardItem item,
+    double size,
+  ) {
     return GestureDetector(
       onTap: item.onTap,
       child: Container(
@@ -75,7 +87,7 @@ class AstroDashboard extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage(item.bg),
-            fit: BoxFit.cover,
+            fit: BoxFit.fill,
           ),
           borderRadius: BorderRadius.circular(16),
         ),

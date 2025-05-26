@@ -251,7 +251,9 @@ final router = GoRouter(
       pageBuilder: (_, state) {
         return CustomTransitionPage(
           key: state.pageKey,
-          child: const TempleScreen(),
+          child: TempleScreen(
+            isPujaDone: state.extra as bool,
+          ),
           transitionDuration: const Duration(milliseconds: 450),
           transitionsBuilder: (_, animation, __, child) {
             // Smooth fade animation

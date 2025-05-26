@@ -166,7 +166,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
               icon: SvgIcons.notificationIcon,
               onTap: () => context.push(Routes.notificationAllPage),
             ),
-            SizedBox(
+            const SizedBox(
               width: 10,
             ),
             CustomSvgIcons(
@@ -191,7 +191,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                 );
               },
             ),
-            SizedBox(
+            const SizedBox(
               width: 15,
             )
           ],
@@ -269,7 +269,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                       //   ),
                       // ),
                     ),
-                    10.hGap,
+                    // 10.hGap,
                     // if (state is AstroPanchangLoadedState ||
                     //     state is AstroPredictionLoadedState)
                     const Expanded(

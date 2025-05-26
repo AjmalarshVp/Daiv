@@ -353,7 +353,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       },
                                     ),
                                     SizedBox(
-                                      height: size.height * 0.42,
+                                      height: size.height * 0.39,
                                       child: BlocProvider<SevaBloc>.value(
                                         value: _sevaBloc,
                                         child: exploreTemples != null &&
@@ -392,52 +392,56 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       10.hGap,
-                      AstroDashboard(
-                        items: [
-                          DashboardItem(
-                              title: "Panchanga",
+                      Padding(
+                        padding: EdgeInsets.only(right: 8, left: 8),
+                        child: AstroDashboard(
+                          items: [
+                            DashboardItem(
+                                title: "Panchanga",
+                                description:
+                                    "Your daily guide to cosmic timings and rituals!",
+                                iconPath: AssetsPath.calender_icon,
+                                bg: AssetsPath.daily_left_top,
+                                isTopIcon: false,
+                                isRightSide: false,
+                                onTap: () =>
+                                    context.push(Routes.panchangWidget)),
+                            DashboardItem(
+                              title: "Daiv Patra",
                               description:
-                                  "Your daily guide to cosmic timings and rituals!",
-                              iconPath: AssetsPath.calender_icon,
-                              bg: AssetsPath.daily_left_top,
+                                  "Reveal your destiny through ancient wisdom!",
+                              iconPath: AssetsPath.pathra_icon,
+                              bg: AssetsPath.daily_right_top,
                               isTopIcon: false,
+                              isRightSide: true,
+                              onTap: () {
+                                context.push(Routes.tarotCardScreen);
+                              },
+                            ),
+                            DashboardItem(
+                              title: "Bhagya Chakra",
+                              description:
+                                  "Spin the sacred wheel and uncover your future!",
+                              iconPath: AssetsPath.bhagya_Chakra_Icon,
+                              bg: AssetsPath.daily_left_bottom,
+                              isTopIcon: true,
                               isRightSide: false,
-                              onTap: () => context.push(Routes.panchangWidget)),
-                          DashboardItem(
-                            title: "Daiv Patra",
-                            description:
-                                "Reveal your destiny through ancient wisdom!",
-                            iconPath: AssetsPath.pathra_icon,
-                            bg: AssetsPath.daily_right_top,
-                            isTopIcon: false,
-                            isRightSide: true,
-                            onTap: () {
-                              context.push(Routes.tarotCardScreen);
-                            },
-                          ),
-                          DashboardItem(
-                            title: "Bhagya Chakra",
-                            description:
-                                "Spin the sacred wheel and uncover your future!",
-                            iconPath: AssetsPath.bhagya_Chakra_Icon,
-                            bg: AssetsPath.daily_left_bottom,
-                            isTopIcon: true,
-                            isRightSide: false,
-                            onTap: () {
-                              context.push(Routes.bhagyaChakraLandingPage);
-                            },
-                          ),
-                          DashboardItem(
-                            title: "Ask a Question",
-                            description:
-                                "Divine answers to life's biggest questions!",
-                            iconPath: AssetsPath.qustion_icon,
-                            bg: AssetsPath.daily_right_bottom,
-                            isTopIcon: true,
-                            isRightSide: true,
-                            onTap: () {},
-                          ),
-                        ],
+                              onTap: () {
+                                context.push(Routes.bhagyaChakraLandingPage);
+                              },
+                            ),
+                            DashboardItem(
+                              title: "Ask a Question",
+                              description:
+                                  "Divine answers to life's biggest questions!",
+                              iconPath: AssetsPath.qustion_icon,
+                              bg: AssetsPath.daily_right_bottom,
+                              isTopIcon: true,
+                              isRightSide: true,
+                              onTap: () {},
+                            ),
+                          ],
+                        ),
                       ),
                       const CreateTempleWidget(),
                       20.hGap,

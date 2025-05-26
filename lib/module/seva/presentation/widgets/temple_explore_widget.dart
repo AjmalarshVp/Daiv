@@ -62,7 +62,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.5),
-                          boxShadow: [
+                          boxShadow: const [
                             // BoxShadow(
                             //   color: const Color(0xFF000000).withOpacity(0.14),
                             //   // color: Colors.white,
@@ -95,7 +95,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                 : Container(
                     width: size.width / 1.8,
                     decoration: BoxDecoration(
-                      boxShadow: [
+                      boxShadow: const [
                         // BoxShadow(
                         //   color: const Color(0xFF000000).withOpacity(0.14),
                         //   // color: Colors.white,
@@ -123,13 +123,13 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   child: Image.network(
                                     temple.templeThumbnailUrl ?? '',
                                     errorBuilder: (_, __, ___) {
-                                      return const SizedBox(
-                                        height: 190,
+                                      return  SizedBox(
+                                        height: 190.h,
                                         width: double.maxFinite,
                                       );
                                     },
                                     fit: BoxFit.cover,
-                                    height: 190,
+                                    height: 190.h,
                                     width: double.maxFinite,
                                   ),
                                 ),
@@ -266,7 +266,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                               Expanded(
                                 child: Text(
                                   temple.address ?? '',
-                                  maxLines: 2,
+                                  maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context)
                                       .extension<TextStyleThemeExtension>()

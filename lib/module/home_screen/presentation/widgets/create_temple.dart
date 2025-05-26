@@ -63,10 +63,17 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                     padding: const EdgeInsets.all(0.0),
                     child: Column(
                       children: [
-                        10.hGap,
+                        // 10.hGap,
                         GestureDetector(
                             onTap: () {
-                              context.push(Routes.templeScreen);
+                              context
+                                  .push(Routes.templeScreen,
+                                      extra: resp.lighted ?? false)
+                                  .then(
+                                    (value) =>
+                                        BlocProvider.of<HomeBloc>(context).add(
+                                            GetCreateDaivMandirBannerEvent()),
+                                  );
                               // if (!state.isTempleSelected) {
                               //   final SecureStorage storage = SecureStorage();
                               // bool val = await storage

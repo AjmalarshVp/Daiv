@@ -40,7 +40,9 @@ import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'create_temple/presentation/screens/create_temple_screen2.dart';
 
 class TempleScreen extends StatefulWidget {
-  const TempleScreen({super.key});
+  final bool isPujaDone;
+
+  const TempleScreen({super.key, required this.isPujaDone});
 
   @override
   State<TempleScreen> createState() => _TempleScreenState();
@@ -991,8 +993,9 @@ class _TempleScreenState extends State<TempleScreen>
                                             onPressed: () {
                                               _artiController.reset();
                                               _artiController.forward();
-
-                                              _bloc.add(PujaEvent());
+                                              if (!widget.isPujaDone) {
+                                                _bloc.add(PujaEvent());
+                                              }
                                             },
                                           ),
                                         ],

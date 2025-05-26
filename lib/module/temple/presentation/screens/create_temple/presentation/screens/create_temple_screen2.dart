@@ -97,16 +97,20 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 if (state is GetDeityState) {
                   allDeity = state.allDeity
                       .map((e) => DietyModel(
-                            e.parentId,
-                            e.parentDietyUrl,
-                            e.dietyName,
-                            e.beejMantraUrl,
-                            e.stotraUrl,
-                            e.deityData,
-                          ))
+                          e.parentId,
+                          e.parentDietyUrl,
+                          e.dietyName,
+                          e.beejMantraUrl,
+                          e.stotraUrl,
+                          e.deityData,
+                          e.alreadySelected))
                       .toList();
                   filteredDeity = List.from(allDeity);
                   setState(() {});
+
+                  selectedIndex.addAll(filteredDeity
+                      .where((e) => e.isSelected == true)
+                      .map((e) => e.id.toString()));
                 }
 
                 if (state is PickedImageState) {
@@ -1098,9 +1102,10 @@ class DietyModel {
   final String beejMantraUrl;
   final String stotraUrl;
   final List<String> imageList;
+  final bool isSelected;
 
   const DietyModel(this.id, this.imageUrl, this.name, this.beejMantraUrl,
-      this.stotraUrl, this.imageList);
+      this.stotraUrl, this.imageList, this.isSelected);
 
   @override
   bool operator ==(Object other) {
