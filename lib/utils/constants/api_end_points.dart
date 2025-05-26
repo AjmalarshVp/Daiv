@@ -19,6 +19,7 @@ class ApiEndPoints {
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
+  static const userPerformPuja = "worship/perform/puja";
 
   // static const getCalendarEvents = "calendar/get/all";
   // static const getCalendarEventsdates = "calendar/get/by-month";

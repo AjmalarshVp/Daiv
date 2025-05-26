@@ -26,7 +26,7 @@ class SearchArtiEvent extends TempleEvent {
 
 final class CheckIfMandirSelected extends TempleEvent{}
 
-
+class PujaEvent extends TempleEvent {}
 abstract class DownloadEvent {}
 
 class StartDownload extends DownloadEvent {
@@ -40,3 +40,4 @@ class UpdateDownloadProgress extends DownloadEvent {
 }
 
 class CompleteDownload extends DownloadEvent {}
+

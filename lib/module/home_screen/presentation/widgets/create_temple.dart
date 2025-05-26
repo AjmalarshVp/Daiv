@@ -94,7 +94,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                             },
                             child: resp.dietyBannerUrl != null
                                 ? (resp.lighted!
-                                    ? SizedBox(
+                                    ? Container(
+                                        height: 130.h,
                                         width: 350.w,
                                         child: Stack(
                                           children: [
@@ -107,21 +108,23 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                   AssetsPath
                                                       .poojaCompletedBanner,
                                                   fit: BoxFit.cover,
-                                                  width: 350.w,
-                                                  height: 110.h,
+                                                  width: MediaQuery.of(context)
+                                                      .size
+                                                      .width,
+                                                  height: 130.h,
                                                 ),
                                               ),
                                             ),
 
                                             // Positioned Lottie animation on the left-middle
                                             Positioned(
-                                              left: 5,
+                                              left: 10,
                                               // Align to left edge
-                                              top: 50,
+                                              bottom: 3,
                                               // Adjust to vertically center (~height/2 - animation height/2)
                                               child: Lottie.asset(
                                                 LottieAnimation.jasmineLeft,
-                                                width: 60,
+                                                // width: 60,
                                                 height: 60,
                                                 fit: BoxFit.cover,
                                                 repeat: true,
@@ -141,7 +144,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         ),
                                       ))
                                 : SizedBox(
-                                     // width: 420.w,
+                                    // width: 420.w,
                                     height: 260.h,
                                     child: Column(
                                       crossAxisAlignment:
