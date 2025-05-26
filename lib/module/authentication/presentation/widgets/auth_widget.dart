@@ -197,6 +197,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                               width: 160.w,
                               padding: const EdgeInsets.only(bottom: 10.0),
                               child: TextField(
+                                enableInteractiveSelection: false,
                                 onChanged: (number) {
                                   if (number.length < 10) {
                                     effect.value = 0;

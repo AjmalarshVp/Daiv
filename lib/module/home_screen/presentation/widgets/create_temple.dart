@@ -140,8 +140,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                           height: 130.h,
                                         ),
                                       ))
-                                : Container(
-                                    width: 400.w,
+                                : SizedBox(
+                                     // width: 420.w,
                                     height: 260.h,
                                     child: Column(
                                       crossAxisAlignment:
@@ -168,7 +168,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                 appLocalization
                                                     .createYourMandirTagline1,
                                                 style: const TextStyle(
-                                                  fontSize: 13,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                   fontFamily: 'Manrope',
                                                 ),
@@ -177,7 +177,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                 appLocalization
                                                     .createYourMandirTagline2,
                                                 style: const TextStyle(
-                                                  fontSize: 13,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                   fontFamily: 'Manrope',
                                                 ),
