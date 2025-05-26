@@ -393,7 +393,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       10.hGap,
                       Padding(
-                        padding: EdgeInsets.only(right: 8, left: 8),
+                        padding: EdgeInsets.only(right: 8.w, left: 8.w),
                         child: AstroDashboard(
                           items: [
                             DashboardItem(
