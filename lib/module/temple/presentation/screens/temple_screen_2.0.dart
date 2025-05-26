@@ -5,6 +5,7 @@ import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/model/get_configured_temple.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
@@ -36,8 +37,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 
+import 'create_temple/presentation/screens/create_temple_screen2.dart';
+
 class TempleScreen extends StatefulWidget {
-  const TempleScreen({super.key});
+  final bool isPujaDone;
+
+  const TempleScreen({super.key, required this.isPujaDone});
 
   @override
   State<TempleScreen> createState() => _TempleScreenState();
@@ -248,7 +253,7 @@ class _TempleScreenState extends State<TempleScreen>
                 appBar: isDownloading && !isTutorialComplete
                     ? null
                     : PreferredSize(
-                        preferredSize:  Size.fromHeight(115.h),
+                        preferredSize: Size.fromHeight(115.h),
                         child: BlocBuilder<TempleBloc, TempleState>(
                             buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
@@ -389,8 +394,6 @@ class _TempleScreenState extends State<TempleScreen>
                                                         iconColor: Colors.white,
                                                         onTap: () {
                                                           context.pop();
-                                                          // context.push(
-                                                          //     Routes.mainTab);
                                                         },
                                                       ),
                                                       ValueListenableBuilder<
@@ -966,6 +969,7 @@ class _TempleScreenState extends State<TempleScreen>
                                       child: PngCardButton(
                                         buttonIcon: AssetsPath.shankIcon,
                                         onPressed: () {
+                                          sholokaBeej.value = '';
                                           _playerService
                                               .playTune(TunePath.shankSound);
                                         },
@@ -989,6 +993,9 @@ class _TempleScreenState extends State<TempleScreen>
                                             onPressed: () {
                                               _artiController.reset();
                                               _artiController.forward();
+                                              if (!widget.isPujaDone) {
+                                                _bloc.add(PujaEvent());
+                                              }
                                             },
                                           ),
                                         ],
@@ -1051,13 +1058,13 @@ class _TempleScreenState extends State<TempleScreen>
                                           // setState(() {
                                           //   isBell=true;
                                           // });
-
+                                          sholokaBeej.value = '';
                                           _bellController.reset();
                                           _bellController.forward();
                                           _playerService
                                               .playTune(TunePath.bellSound);
-                                          Future.delayed(Duration(seconds: 4),
-                                              () {
+                                          Future.delayed(
+                                              const Duration(seconds: 4), () {
                                             // setState(() {
                                             _bellController.reset();
                                             _bellController.forward();

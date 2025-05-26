@@ -63,10 +63,17 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                     padding: const EdgeInsets.all(0.0),
                     child: Column(
                       children: [
-                        10.hGap,
+                        // 10.hGap,
                         GestureDetector(
                             onTap: () {
-                              context.push(Routes.templeScreen);
+                              context
+                                  .push(Routes.templeScreen,
+                                      extra: resp.lighted ?? false)
+                                  .then(
+                                    (value) =>
+                                        BlocProvider.of<HomeBloc>(context).add(
+                                            GetCreateDaivMandirBannerEvent()),
+                                  );
                               // if (!state.isTempleSelected) {
                               //   final SecureStorage storage = SecureStorage();
                               // bool val = await storage
@@ -94,7 +101,8 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                             },
                             child: resp.dietyBannerUrl != null
                                 ? (resp.lighted!
-                                    ? SizedBox(
+                                    ? Container(
+                                        height: 130.h,
                                         width: 350.w,
                                         child: Stack(
                                           children: [
@@ -107,21 +115,23 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                                   AssetsPath
                                                       .poojaCompletedBanner,
                                                   fit: BoxFit.cover,
-                                                  width: 350.w,
-                                                  height: 110.h,
+                                                  width: MediaQuery.of(context)
+                                                      .size
+                                                      .width,
+                                                  height: 130.h,
                                                 ),
                                               ),
                                             ),
 
                                             // Positioned Lottie animation on the left-middle
                                             Positioned(
-                                              left: 5,
+                                              left: 10,
                                               // Align to left edge
-                                              top: 50,
+                                              bottom: 3,
                                               // Adjust to vertically center (~height/2 - animation height/2)
                                               child: Lottie.asset(
                                                 LottieAnimation.jasmineLeft,
-                                                width: 60,
+                                                // width: 60,
                                                 height: 60,
                                                 fit: BoxFit.cover,
                                                 repeat: true,
@@ -141,7 +151,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
                                         ),
                                       ))
                                 : SizedBox(
-                                     // width: 420.w,
+                                    // width: 420.w,
                                     height: 260.h,
                                     child: Column(
                                       crossAxisAlignment:

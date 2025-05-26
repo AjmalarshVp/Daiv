@@ -124,7 +124,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
         child: Column(
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            10.hGap,
+            // 10.hGap,
             ValueListenableBuilder(
                 valueListenable: isRashiSelected,
                 builder: (context, val, _) {

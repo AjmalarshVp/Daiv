@@ -15,4 +15,5 @@ abstract class TempleRepo {
   Future<ArtiModel> getAllArti();
   Future<ArtiSearchModel> searchArti(String query);
   Future<bool> postNewDeity(FormData query);
+  Future<bool> userPerformPuja();
 }

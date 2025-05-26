@@ -172,15 +172,15 @@ import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
+import '../../module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 import '../../module/temple/presentation/screens/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(path: Routes.root, builder: (context, state) => const SplashScreen()
-     
-        ),
+    GoRoute(
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
@@ -251,7 +251,9 @@ final router = GoRouter(
       pageBuilder: (_, state) {
         return CustomTransitionPage(
           key: state.pageKey,
-          child: const TempleScreen(),
+          child: TempleScreen(
+            isPujaDone: state.extra as bool,
+          ),
           transitionDuration: const Duration(milliseconds: 450),
           transitionsBuilder: (_, animation, __, child) {
             // Smooth fade animation

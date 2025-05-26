@@ -28,6 +28,7 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     on<GetAllArtiSongEvent>(_getAllArtiSongEvent);
     on<SearchArtiEvent>(_searchArtiEvent);
     on<CheckIfMandirSelected>(_checkIfMandirSelected);
+    on<PujaEvent>(_PerformPuja);
   }
 
   _flowerShowerEvent(FlowerShowerEvent event, Emitter<TempleState> emit) {
@@ -100,10 +101,16 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
       if (selectedData.isNotEmpty) {
         print("Using stored selected data from Hive");
         print(selectedData.length);
-        print(selectedData.map((e) => e.id,));
-        print(selectedData.map((e) => e.stotraPath,));
+        print(selectedData.map(
+          (e) => e.id,
+        ));
+        print(selectedData.map(
+          (e) => e.stotraPath,
+        ));
         print("AJmal reversed");
-        print(selectedData.reversed.map((e) => e.id,));
+        print(selectedData.reversed.map(
+          (e) => e.id,
+        ));
         emit(
           TempleGodState(
             gods: selectedData.reversed
@@ -228,6 +235,14 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
     } catch (e) {
       print("Error downloading $fileName: $e");
       return ("", "");
+    }
+  }
+
+  _PerformPuja(PujaEvent event, Emitter<TempleState> emit) async {
+    try {
+      bool model = await repository.userPerformPuja();
+    } catch (e) {
+      emit(AllArtiStata(songs: []));
     }
   }
 }

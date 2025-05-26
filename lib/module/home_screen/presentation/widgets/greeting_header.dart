@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
+import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
@@ -38,6 +39,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   int _messageIndex = 0;
   late Timer _timer;
+  UserProfileModel? userData;
+  bool isLoading = true;
 
   @override
   void initState() {
@@ -72,7 +75,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
       }
     }
 
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 44.0),
       child: Row(
@@ -86,35 +88,56 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                   }
                 });
               },
-              child: BlocBuilder<ProfileBloc, ProfileState>(
-                builder: (context, state) {
+              child: BlocListener<ProfileBloc, ProfileState>(
+                listener: (context, state) {
                   if (state is UserProfileLoadedState) {
+                    isLoading = false;
+                    userData = state.userProfile;
+                  }
+                },
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         10.wGap,
-                        if (state.userProfile.profilePicturePath != null)
-                          CircleAvatar(
-                            radius: size.width * 0.07,
-                            backgroundImage: NetworkImage(
-                                state.userProfile.profilePicturePath),
-                          )
-                        else
-                          const CircleAvatar(
-                            radius: 26,
-                            backgroundImage: AssetImage(AssetsPath.daivLogo),
-                          ),
+                        userData != null && userData!.profilePicturePath != null
+                            ? CircleAvatar(
+                                radius: size.width * 0.07,
+                                backgroundImage:
+                                    NetworkImage(userData!.profilePicturePath),
+                              )
+                            : const CircleAvatar(
+                                radius: 26,
+                                backgroundImage:
+                                    AssetImage(AssetsPath.daivLogo),
+                              ),
                         10.wGap,
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                "${getGreeting(context)}, ${widget.userName ?? 'User'}",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              Row(
+                                children: [
+                                  Text(
+                                    "${getGreeting(context)}",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                  3.wGap,
+                                  isLoading
+                                      ? SizedBox()
+                                      : Text(
+                                          widget.userName ?? 'User',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.bold),
+                                        ),
+                                ],
                               ),
                               const SizedBox(height: 4),
                               AnimatedSwitcher(
@@ -144,28 +167,87 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                         // )
                       ],
                     );
-                  }
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      10.wGap,
-                      const CircleAvatar(
-                        radius: 23,
-                        backgroundImage: AssetImage(AssetsPath.daivLogo),
-                      ),
-                      10.wGap,
-                      Text(
-                        "${appLocalization.hi}, ",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      )
-                    ],
-                  );
-                },
+
+                    // if (state is UserProfileLoadedState) {
+                    //   return Row(
+                    //     mainAxisAlignment: MainAxisAlignment.start,
+                    //     children: [
+                    //       10.wGap,
+                    //       if (state.userProfile.profilePicturePath != null)
+                    //         CircleAvatar(
+                    //           radius: size.width * 0.07,
+                    //           backgroundImage: NetworkImage(
+                    //               state.userProfile.profilePicturePath),
+                    //         )
+                    //       else
+                    //         const CircleAvatar(
+                    //           radius: 26,
+                    //           backgroundImage: AssetImage(AssetsPath.daivLogo),
+                    //         ),
+                    //       10.wGap,
+                    //       Expanded(
+                    //         child: Column(
+                    //           crossAxisAlignment: CrossAxisAlignment.start,
+                    //           children: [
+                    //             Text(
+                    //               "${getGreeting(context)}, ${widget.userName ?? 'User'}",
+                    //               style: Theme.of(context)
+                    //                   .textTheme
+                    //                   .titleMedium
+                    //                   ?.copyWith(fontWeight: FontWeight.bold),
+                    //             ),
+                    //             const SizedBox(height: 4),
+                    //             AnimatedSwitcher(
+                    //               duration: const Duration(milliseconds: 500),
+                    //               child: Text(
+                    //                 messages[_messageIndex],
+                    //                 key: ValueKey(_messageIndex),
+                    //                 style:
+                    //                     Theme.of(context).textTheme.bodyMedium,
+                    //               ),
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ),
+                    //
+                    //       // SizedBox(
+                    //       //   width: 125,
+                    //       //   child: Text(
+                    //       //     "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
+                    //       //     overflow: TextOverflow.ellipsis,
+                    //       //     style: Theme.of(context)
+                    //       //         .extension<TextStyleThemeExtension>()
+                    //       //         ?.medium16!
+                    //       //         .copyWith(
+                    //       //           color: Colors.black,
+                    //       //         ),
+                    //       //   ),
+                    //       // )
+                    //     ],
+                    //   );
+                    // }
+                    // return Row(
+                    //   mainAxisAlignment: MainAxisAlignment.start,
+                    //   children: [
+                    //     10.wGap,
+                    //     const CircleAvatar(
+                    //       radius: 23,
+                    //       backgroundImage: AssetImage(AssetsPath.daivLogo),
+                    //     ),
+                    //     10.wGap,
+                    //     Text(
+                    //       "${appLocalization.hi}, ",
+                    //       style: Theme.of(context)
+                    //           .extension<TextStyleThemeExtension>()
+                    //           ?.medium16!
+                    //           .copyWith(
+                    //             color: Colors.black,
+                    //           ),
+                    //     )
+                    //   ],
+                    // );
+                  },
+                ),
               ),
             ),
           ),

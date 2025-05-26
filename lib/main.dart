@@ -17,6 +17,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'firebase_options.dart';
 import 'module/temple/model/local_temple.g.dart';
+import 'module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {

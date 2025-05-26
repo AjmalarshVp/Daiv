@@ -109,4 +109,15 @@ class TempleRepoImpl extends TempleRepo {
     }
     return false;
   }
+
+  @override
+  Future<bool> userPerformPuja() async {
+    NetworkResponseModel responseModel = await _service.put(
+      endpoint: ApiEndPoints.userPerformPuja,
+    );
+    if (responseModel.code == 200) {
+      return true;
+    }
+    return false;
+  }
 }
