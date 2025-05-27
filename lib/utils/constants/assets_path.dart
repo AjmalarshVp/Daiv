@@ -252,6 +252,8 @@ class AssetsPath {
   static const calenderBg  = "assets/images/calender_bg.png";
   static const daityBg  = "assets/images/My_temple_hanuman.png";
   static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
+  static const daitydDeepImage  = "assets/images/deep_image.png";
+  static const daitydDeepImage2  = "assets/images/deep_image2.png";
 }
 
 class GifPath {

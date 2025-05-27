@@ -10,7 +10,7 @@ abstract class TempleRepo {
   Future<DeityModel> getAllDeities(bool isAll);
   Future<GetConfiguredTempleModel> getConfiguredTemple();
 
-  Future<bool> postTempleConfig(TempleConfig config);
+  Future<bool> postTempleConfig(List<int> selectedList);
   Future<SearchModel> search(String query);
   Future<ArtiModel> getAllArti();
   Future<ArtiSearchModel> searchArti(String query);

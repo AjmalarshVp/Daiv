@@ -195,23 +195,23 @@ class CreateTempleBloc extends Bloc<CreateTempleEvent, CreateTempleState> {
 
   _configTemple(ConfigTemple event, Emitter<CreateTempleState> emit) async {
     List<Configuration> configData = [];
-    for (int i = 0; i < event.ids.length; i++) {
-      configData.add(
-        Configuration(
-          framePosition: i,
-          dietyId: int.parse(
-            event.ids[i],
-          ),
-        ),
-      );
-    }
+    // for (int i = 0; i < event.ids.length; i++) {
+    //   configData.add(
+    //     Configuration(
+    //       framePosition: i,
+    //       dietyId: int.parse(
+    //         event.ids[i],
+    //       ),
+    //     ),
+    //   );
+    // }
+    List<int> intList = event.ids.map(int.parse).toList();
 
-    bool done = await repository
-        .postTempleConfig(TempleConfig(frameDietyMapList: configData));
+    bool done = await repository.postTempleConfig(intList);
     emit(TempleConfigured(
       isConfigured: done,
-      len: configData.length,
-      id: configData.first.dietyId,
+      // len: configData.length,
+      // id: configData.first.dietyId,
     ));
   }
 

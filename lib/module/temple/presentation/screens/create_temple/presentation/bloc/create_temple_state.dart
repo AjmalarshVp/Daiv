@@ -38,18 +38,18 @@ class GetUserDeityState extends CreateTempleState {
 }
 
 class TempleConfigured extends CreateTempleState {
-  final bool isConfigured;
-  final int len;
-  final int id;
+   final bool isConfigured;
+  // final int len;
+  // final int id;
 
   TempleConfigured({
     required this.isConfigured,
-    required this.len,
-    required this.id,
+    // required this.len,
+    // required this.id,
   });
 
   @override
-  List<Object> get props => [len, id];
+  List<Object> get props => [];
 }
 
 class DownloadingState extends CreateTempleState {

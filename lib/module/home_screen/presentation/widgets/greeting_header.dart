@@ -34,7 +34,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     "Tithi: Dwitiya",
     "Nakshatra: Anuradha",
     "Paksha: Krishna Paksha",
-    "Yoga:Siva"
+    "Yoga:Siva              "
   ];
 
   int _messageIndex = 0;
@@ -99,6 +99,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                   builder: (context, state) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.start,
+
                       children: [
                         10.wGap,
                         userData != null && userData!.profilePicturePath != null
@@ -115,9 +116,11 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                         10.wGap,
                         Expanded(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            // crossAxisAlignment: CrossAxisAlignment.start,
+                            // mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Row(
+                                // mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
                                     "${getGreeting(context)}",
@@ -140,13 +143,21 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                 ],
                               ),
                               const SizedBox(height: 4),
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 500),
-                                child: Text(
-                                  messages[_messageIndex],
-                                  key: ValueKey(_messageIndex),
-                                  style: Theme.of(context).textTheme.bodyMedium,
-                                ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  AnimatedSwitcher(
+                                    duration: const Duration(milliseconds: 500),
+                                    child: Center(
+                                      child: Text(
+                                        messages[_messageIndex],
+                                        key: ValueKey(_messageIndex),
+                                        style: Theme.of(context).textTheme.bodyMedium,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

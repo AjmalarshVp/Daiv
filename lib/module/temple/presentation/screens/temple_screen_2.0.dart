@@ -517,6 +517,17 @@ class _TempleScreenState extends State<TempleScreen>
                                                           controller:
                                                               _horizontalController,
                                                           itemCount: null,
+                                                          onPageChanged: (int) {
+                                                            if (_playerService
+                                                                .isPlaying) {
+                                                              _playerService
+                                                                  .stopAudio();
+                                                              isPlaying.value =
+                                                                  false;
+                                                              sholokaBeej
+                                                                  .value = '';
+                                                            }
+                                                          },
                                                           itemBuilder: (context,
                                                               hIndex) {
                                                             int wrappedIndex =
@@ -527,6 +538,10 @@ class _TempleScreenState extends State<TempleScreen>
                                                             final item = state
                                                                     .gods[
                                                                 wrappedIndex];
+
+                                                            indexController
+                                                                    .value =
+                                                                wrappedIndex;
 
                                                             return SizedBox
                                                                 .expand(
@@ -748,6 +763,12 @@ class _TempleScreenState extends State<TempleScreen>
                                                                   ),
                                                                   GestureDetector(
                                                                     onTap: () {
+                                                                      print(
+                                                                          "...................indexController");
+                                                                      print(
+                                                                          "...................indexController");
+                                                                      print(
+                                                                          "...................${indexController.value}");
                                                                       if (_playerService
                                                                           .isPlaying) {
                                                                         _playerService
@@ -874,21 +895,21 @@ class _TempleScreenState extends State<TempleScreen>
                                                   Duration(seconds: 4);
                                               // composition.duration;
                                             },
-                                          )
-                                          // SizedBox(
-                                          //   // height: 200.h,
-                                          //   // width: 290.w,
-                                          //   child: CustomLottieAnimation(
-                                          //     assets:
-                                          //         LottieAnimation.bellAnimation,
-                                          //     controller: _bellController,
-                                          //     onLoaded: (composition) {
-                                          //       _bellController.duration =
-                                          //           composition.duration;
-                                          //     },
-                                          //   ),
-                                          // ),
-                                          ),
+                                          )),
+                                      Positioned(
+                                          top: 90.h,
+                                          left: 0,
+                                          child: Image.asset(
+                                            AssetsPath.daitydDeepImage,
+                                            height: 300.h,
+                                          )),
+                                      Positioned(
+                                          top: 90.h,
+                                          right: 0,
+                                          child: Image.asset(
+                                            AssetsPath.daitydDeepImage2,
+                                            height: 300.h,
+                                          )),
                                     ],
                                   ),
                                 ),
@@ -909,23 +930,26 @@ class _TempleScreenState extends State<TempleScreen>
                                       },
                                     )
                                   : const SizedBox(),
-                              Visibility(
-                                visible: _showFlowerAnimation,
-                                child: Padding(
-                                  padding: EdgeInsets.zero,
-                                  child: Lottie.asset(
-                                    "assets/lottie/Flower-2.json",
-                                    fit: BoxFit.contain,
-                                    controller: _flowerController,
-                                    onLoaded: (composition) {
-                                      _flowerController.duration =
-                                          composition.duration;
-                                      _isLottieLoaded = true;
-                                      if (_showFlowerAnimation) {
-                                        _flowerController.reset();
-                                        _flowerController.forward();
-                                      }
-                                    },
+                              Positioned(
+                                top: 350.h,
+                                child: Visibility(
+                                  visible: _showFlowerAnimation,
+                                  child: Padding(
+                                    padding: EdgeInsets.zero,
+                                    child: Lottie.asset(
+                                      "assets/lottie/Flower-2.json",
+                                      fit: BoxFit.contain,
+                                      controller: _flowerController,
+                                      onLoaded: (composition) {
+                                        _flowerController.duration =
+                                            composition.duration;
+                                        _isLottieLoaded = true;
+                                        if (_showFlowerAnimation) {
+                                          _flowerController.reset();
+                                          _flowerController.forward();
+                                        }
+                                      },
+                                    ),
                                   ),
                                 ),
                               )
@@ -938,7 +962,7 @@ class _TempleScreenState extends State<TempleScreen>
                     return !isTutorialComplete
                         ? const SizedBox()
                         : Container(
-                            height: 105.h,
+                            height: 108.h,
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 begin: Alignment.topCenter,

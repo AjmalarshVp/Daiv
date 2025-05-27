@@ -34,11 +34,10 @@ class TempleRepoImpl extends TempleRepo {
   }
 
   @override
-  Future<bool> postTempleConfig(TempleConfig config) async {
+  Future<bool> postTempleConfig(List<int> selectedIndex) async {
     NetworkResponseModel responseModel = await _service.put(
-      endpoint: ApiEndPoints.userTempleConfig,
-      data: config.toJson(),
-    );
+        endpoint: ApiEndPoints.dietyReplace,
+        data: {"parentIds": selectedIndex});
     if (responseModel.code == 200) {
       return true;
     }

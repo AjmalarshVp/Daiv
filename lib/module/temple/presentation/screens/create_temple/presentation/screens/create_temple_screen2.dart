@@ -207,6 +207,20 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                                         tempList.removeWhere(
                                             (e) => e.id == item.id);
                                       } else {
+                                        print(
+                                            ".......ajmal..22222......$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
+                                        print(
+                                            ".......ajmal........$selectedIndex");
                                         if (selectedIndex.length < 5) {
                                           selectedIndex.add(item.id.toString());
                                           tempList.add(item);
@@ -311,6 +325,9 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                 onPressed: selectedIndex.length < 5
                     ? () => _showCustomBottomSheet(context, true)
                     : () async {
+                        // selectedIndex.addAll(filteredDeity
+                        //     .where((e) => e.isSelected == true)
+                        //     .map((e) => e.id.toString()));
                         if (selectedIndex.isNotEmpty) {
                           for (var i in tempList) {
                             await downloadAndSaveFile(
