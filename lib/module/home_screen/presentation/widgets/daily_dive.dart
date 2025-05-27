@@ -14,11 +14,11 @@ class AstroDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double size = MediaQuery.of(context).size.width * 0.98;
-    final double cardSize = size / 2.1.w; // account for some spacing
+    final double cardSize = size / 2.12; // account for some spacing
     final double omSize = size * 0.20;
 
     return Padding(
-      padding: EdgeInsets.all(8.w),
+      padding: const EdgeInsets.all(8),
       child: Center(
         child: SizedBox(
           width: size,
@@ -86,7 +86,7 @@ class AstroDashboard extends StatelessWidget {
         // height: item.isTopIcon && !item.isRightSide ? 183.h : 180.h,
         width: size,
         height: item.isTopIcon && !item.isRightSide
-            ? MediaQuery.of(context).size.width * 0.98 / 2.01.w
+            ? MediaQuery.of(context).size.width * 0.98 / 2.01
             : size,
         decoration: BoxDecoration(
           image: DecorationImage(

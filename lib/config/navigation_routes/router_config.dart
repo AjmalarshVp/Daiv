@@ -169,6 +169,7 @@ import 'package:go_router/go_router.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
@@ -232,6 +233,8 @@ final router = GoRouter(
         needBack: state.extra as bool? ?? false,
         banner: state.extra as List<HomeBanner> ?? [],
         isLoadingBanner: state.extra as bool ?? false,
+        exploreTemple: state.extra as exploretemple.TempleExploreModel,
+        sevaLoading: state.extra as bool ?? false,
       ),
     ),
     GoRoute(
@@ -252,7 +255,7 @@ final router = GoRouter(
         return CustomTransitionPage(
           key: state.pageKey,
           child: TempleScreen(
-            isPujaDone: state.extra as bool,
+            isPujaDone: (state.extra as bool?) ?? false,
           ),
           transitionDuration: const Duration(milliseconds: 450),
           transitionsBuilder: (_, animation, __, child) {

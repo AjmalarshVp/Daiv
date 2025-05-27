@@ -18,6 +18,8 @@ import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
+import 'package:daiv/module/seva/bloc/seva_bloc.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_explore_model.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
@@ -33,6 +35,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../seva/domain/seva_repository_impl.dart';
 import '../../../temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
 
 class MainTab extends StatefulWidget {
@@ -96,6 +99,8 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   String homeIconText = '';
   List<HomeBanner> banner = [];
   bool isLoading = true;
+  bool isSevaLoading = true;
+  TempleExploreModel? exploreTemples;
 
   @override
   void dispose() {
@@ -112,8 +117,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
           if (state is NewLanguageSelectedState) {
             homeIcon = SvgIcons.astroIcon;
             homeIconText = appLocalization.astro;
-            print(homeIconText);
-            print(homeIconText);
           }
           return MotionTabBar(
             controller: _motionTabBarController,
@@ -162,6 +165,11 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       ),
       body: MultiBlocProvider(
         providers: [
+          BlocProvider<SevaBloc>(
+            create: (context) => SevaBloc(SevaRepositoryImpl())
+              ..add(GetAllExploreTempleEvent())
+              ..add(GetAllDeitiesEvent()),
+          ),
           BlocProvider<CreateTempleBloc>(
               create: (BuildContext context) => _createTempleBloc),
           BlocProvider<MainTabBloc>(create: (BuildContext context) => _bloc),
@@ -221,22 +229,47 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             // swipe navigation handling is not supported
             controller: _motionTabBarController,
             children: [
-              BlocListener<HomeBloc, HomeState>(
-                listener: (context, state) {
-                  if (state is BannerState) {
-                    isLoading = false;
-                    banner = state.banner;
-                  }
-                  if (state is HomeErrorState) {
-                    isLoading = false;
-                    banner = [];
-                  }
-                },
+              MultiBlocListener(
+                listeners: [
+                  BlocListener<HomeBloc, HomeState>(
+                    listener: (context, state) {
+                      if (state is BannerState) {
+                        isLoading = false;
+                        banner = state.banner;
+                      }
+                      if (state is HomeErrorState) {
+                        isLoading = false;
+                        banner = [];
+                      }
+                    },
+                  ),
+                  BlocListener<SevaBloc, SevaState>(
+                    listener: (context, state) {
+                      if (state is ExploreTempleDataFetchedState) {
+                        isSevaLoading = false;
+                        exploreTemples = null;
+                        exploreTemples = state.templeExplores;
+                      }
+                      if (state is AllDeitiesFetchedState) {
+                        // allDeityResponse = null;
+                        // allDeityResponse = state.allDeities;
+                      }
+
+                      // findLanguage();
+                    },
+                  ),
+                ],
                 child: BlocBuilder<HomeBloc, HomeState>(
                   builder: (context, state) {
-                    return HomeScreen(
-                      banner: banner,
-                      isLoadingBanner: isLoading,
+                    return BlocBuilder<SevaBloc, SevaState>(
+                      builder: (context, state) {
+                        return HomeScreen(
+                          banner: banner,
+                          isLoadingBanner: isLoading,
+                          exploreTemple: exploreTemples,
+                          sevaLoading: isSevaLoading,
+                        );
+                      },
                     );
                   },
                 ),

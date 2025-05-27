@@ -33,15 +33,20 @@ import '../widgets/home_category_widgets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen(
-      {super.key,
-      this.needBack = false,
-      required this.banner,
-      required this.isLoadingBanner});
+  const HomeScreen({
+    super.key,
+    this.needBack = false,
+    required this.banner,
+    required this.isLoadingBanner,
+    required this.exploreTemple,
+    required this.sevaLoading,
+  });
 
   final bool needBack;
   final List<HomeBanner> banner;
   final bool isLoadingBanner;
+  final TempleExploreModel? exploreTemple;
+  final bool sevaLoading;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -49,7 +54,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
-  late final SevaBloc _sevaBloc;
+
+  // late final SevaBloc _sevaBloc;
   TempleExploreModel? exploreTemples;
 
   @override
@@ -61,9 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
         setState(() => isSearchBarPinned = false);
       }
     });
-    _sevaBloc = SevaBloc(SevaRepositoryImpl())
-      ..add(GetAllExploreTempleEvent())
-      ..add(GetAllDeitiesEvent());
+    // _sevaBloc = SevaBloc(SevaRepositoryImpl())
+    //   ..add(GetAllExploreTempleEvent())
+    //   ..add(GetAllDeitiesEvent());
     super.initState();
   }
 
@@ -91,9 +97,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     return MultiBlocProvider(
       providers: [
-        BlocProvider<SevaBloc>(
-          create: (context) => _sevaBloc,
-        ),
+        // BlocProvider<SevaBloc>(
+        //   create: (context) => _sevaBloc,
+        // ),
         BlocProvider(
           create: (context) =>
               HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent()),
@@ -249,128 +255,117 @@ class _HomeScreenState extends State<HomeScreen> {
                       //   ),
                       // ),
                       // 5.hGap,
-                      BlocBuilder<SevaBloc, SevaState>(
-                        builder: (context, state) {
-                          return isSevaLoading
-                              ? const SizedBox()
-                              : Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  _buildGradientBorderImage(
+                                    context,
+                                    imagePath: AssetsPath.category1,
+                                    onTap: () =>
+                                        context.push(Routes.sevaLandingScreen),
+                                  ),
+                                  TextWidget(
+                                    textContent: appLocalization.seva,
+                                    tStyle: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: 'Cabinet Grotesk',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  _buildGradientBorderImage(context,
+                                      imagePath: AssetsPath.category2,
+                                      onTap: () => {}),
+                                  TextWidget(
+                                    textContent: appLocalization.samagri,
+                                    tStyle: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: 'Cabinet Grotesk',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  _buildGradientBorderImage(context,
+                                      imagePath: AssetsPath.category3,
+                                      onTap: () => {}),
+                                  TextWidget(
+                                    textContent: appLocalization.purohith,
+                                    tStyle: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: 'Cabinet Grotesk',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              GestureDetector(
+                                onTap: () =>
+                                    context.push(Routes.gameLandingPage),
+                                child: Column(
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            _buildGradientBorderImage(
-                                              context,
-                                              imagePath: AssetsPath.category1,
-                                              onTap: () => context.push(
-                                                  Routes.sevaLandingScreen),
-                                            ),
-                                            TextWidget(
-                                              textContent: appLocalization.seva,
-                                              tStyle: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: 'Cabinet Grotesk',
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            _buildGradientBorderImage(context,
-                                                imagePath: AssetsPath.category2,
-                                                onTap: () => {}),
-                                            TextWidget(
-                                              textContent:
-                                                  appLocalization.samagri,
-                                              tStyle: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: 'Cabinet Grotesk',
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            _buildGradientBorderImage(context,
-                                                imagePath: AssetsPath.category3,
-                                                onTap: () => {}),
-                                            TextWidget(
-                                              textContent:
-                                                  appLocalization.purohith,
-                                              tStyle: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: 'Cabinet Grotesk',
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        GestureDetector(
-                                          onTap: () => context
-                                              .push(Routes.gameLandingPage),
-                                          child: Column(
-                                            children: [
-                                              Image.asset(
-                                                AssetsPath.category4,
-                                                fit: BoxFit.contain,
-                                              ),
-                                              TextWidget(
-                                                textContent:
-                                                    appLocalization.games,
-                                                tStyle: const TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: 'Cabinet Grotesk',
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                    Image.asset(
+                                      AssetsPath.category4,
+                                      fit: BoxFit.contain,
                                     ),
-                                    10.hGap,
-                                    CommonSeeMoreListTile(
-                                      txt: "Discover & Book Sevas",
-                                      // appLocalization.exploreTemple,
-                                      seeMoreText: appLocalization.showMore,
-                                      isSeeMore: false,
-                                      onTap: () {
-                                        context.push(
-                                          Routes.allExploreTempleScreen,
-                                          extra: exploreTemples,
-                                        );
-                                      },
-                                    ),
-                                    SizedBox(
-                                      height: size.height * 0.39,
-                                      child: BlocProvider<SevaBloc>.value(
-                                        value: _sevaBloc,
-                                        child: exploreTemples != null &&
-                                                exploreTemples!
-                                                    .content.isNotEmpty
-                                            ? TempleExploreWidget(
-                                                temples:
-                                                    exploreTemples!.content,
-                                                exploreTemples: exploreTemples,
-                                              )
-                                            : const Center(
-                                                child: Text("No Data Found")),
+                                    TextWidget(
+                                      textContent: appLocalization.games,
+                                      tStyle: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: 'Cabinet Grotesk',
                                       ),
-                                    )
+                                    ),
                                   ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          10.hGap,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: CommonSeeMoreListTile(
+                              txt: "Discover & Book Sevas",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: appLocalization.showMore,
+                              isSeeMore: false,
+                              onTap: () {
+                                context.push(
+                                  Routes.allExploreTempleScreen,
+                                  extra: exploreTemples,
                                 );
-                        },
+                              },
+                            ),
+                          ),
+                          widget.sevaLoading
+                              ? const CircularProgressIndicator()
+                              : SizedBox(
+                                  height: size.height * 0.39,
+                                  child: widget.exploreTemple != null &&
+                                          widget
+                                              .exploreTemple!.content.isNotEmpty
+                                      ? TempleExploreWidget(
+                                          temples:
+                                              widget.exploreTemple!.content,
+                                          exploreTemples: widget.exploreTemple,
+                                        )
+                                      : const Center(
+                                          child: Text("No Data Found")),
+                                )
+                        ],
                       ),
                       // else
                       // const Center(child: CircularProgressIndicator()),
