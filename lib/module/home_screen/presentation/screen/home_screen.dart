@@ -351,7 +351,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           widget.sevaLoading
-                              ? const CircularProgressIndicator()
+                              ? SizedBox(
+                                  height: size.height * 0.39,
+                                  child: const Center(
+                                      child: CircularProgressIndicator()))
                               : SizedBox(
                                   height: size.height * 0.39,
                                   child: widget.exploreTemple != null &&
@@ -388,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       10.hGap,
                       Padding(
-                        padding: EdgeInsets.only(right: 8.w, left: 8.w),
+                        padding: EdgeInsets.only(right: 17.w, left: 17.w),
                         child: AstroDashboard(
                           items: [
                             DashboardItem(

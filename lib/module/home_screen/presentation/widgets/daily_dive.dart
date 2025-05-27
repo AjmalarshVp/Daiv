@@ -13,62 +13,59 @@ class AstroDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double size = MediaQuery.of(context).size.width * 0.98;
-    final double cardSize = size / 2.12; // account for some spacing
-    final double omSize = size * 0.20;
+    // final double size = MediaQuery.of(context).size.width * 0.98;
+    final double cardSize = MediaQuery.of(context).size.width / 2.21; // account for some spacing
+    // final double omSize = size * 0.20;
 
-    return Padding(
-      padding: const EdgeInsets.all(8),
-      child: Center(
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              // Top Left
-              Positioned(
-                top: 0,
-                left: 0,
-                child: buildCornerCard(context, items[0], cardSize),
-              ),
-              // Top Right
-              Positioned(
-                top: 0,
-                right: 0,
-                child: buildCornerCard(context, items[1], cardSize),
-              ),
-              // Bottom Left
-              Positioned(
-                bottom: 13.h,
-                left: 0,
-                child: buildCornerCard(context, items[2], cardSize),
-              ),
-              // Bottom Right
-              Positioned(
-                bottom: 15.h,
-                right: -4,
-                child: buildCornerCard(context, items[3], cardSize),
-              ),
-              // Center Om symbol
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                bottom: 15.h,
-                child: Container(
-                  width: 80,
-                  height: 80,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage(
-                      AssetsPath.ohm_bg,
-                    )),
-                  ),
+    return Center(
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width ,
+        height: MediaQuery.of(context).size.width ,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // Top Left
+            Positioned(
+              top: 0,
+              left: 0,
+              child: buildCornerCard(context, items[0], cardSize),
+            ),
+            // Top Right
+            Positioned(
+              top: 0,
+              right: 0,
+              child: buildCornerCard(context, items[1], cardSize),
+            ),
+            // Bottom Left
+            Positioned(
+              bottom: 13.h,
+              left: 0,
+              child: buildCornerCard(context, items[2], cardSize),
+            ),
+            // Bottom Right
+            Positioned(
+              bottom: 18.h,
+              right: -4.w,
+              child: buildCornerCard(context, items[3], cardSize),
+            ),
+            // Center Om symbol
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: 15.h,
+              child: Container(
+                width: 75.w,
+                height: 75.w,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                      image: AssetImage(
+                    AssetsPath.ohm_bg,
+                  )),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -95,7 +92,7 @@ class AstroDashboard extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(16),
         ),
-        padding: const EdgeInsets.only(left: 16, top: 15),
+        padding: EdgeInsets.only(left: 15, top: item.isTopIcon ? 6 : 10),
         child: Stack(
           children: [
             Column(
@@ -118,15 +115,15 @@ class AstroDashboard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: item.isTopIcon && !item.isRightSide ? 15 : 16,
+                    fontSize: item.isTopIcon && !item.isRightSide ? 14 : 15,
                   ),
                 ),
-                SizedBox(height: size * 0.02),
+                SizedBox(height: size * 0.01.h),
                 Text(
                   item.description,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 11,
                   ),
                 ),
                 Stack(
