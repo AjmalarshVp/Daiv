@@ -283,9 +283,10 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                   Color(0xff1E1E1E)
                                 ])),
                             child: CommonElevatedButton(
-                              onPressed: (){
-                                context.go(Routes.splashLanguageScreen);
-                              },
+                                onPressed: () {
+                                  context.go(Routes.mainTab);
+                                  // context.go(Routes.splashLanguageScreen);
+                                },
                                 label: localization.getStarted)
 
                             // ElevatedButton(

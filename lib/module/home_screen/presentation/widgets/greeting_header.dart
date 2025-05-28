@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:daiv/common_import.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
@@ -11,6 +12,7 @@ import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -41,16 +43,22 @@ class _GreetingHeaderState extends State<GreetingHeader> {
   late Timer _timer;
   UserProfileModel? userData;
   bool isLoading = true;
+  bool isLogin = true;
 
   @override
   void initState() {
     super.initState();
+    // checkSession();
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       setState(() {
         _messageIndex = (_messageIndex + 1) % messages.length;
       });
     });
   }
+
+  // void checkSession() async {
+  //   isLogin = await AuthService.isLoggedIn();
+  // }
 
   @override
   void dispose() {
@@ -81,13 +89,19 @@ class _GreetingHeaderState extends State<GreetingHeader> {
         children: [
           Expanded(
             child: GestureDetector(
-              onTap: () {
-                context.push(Routes.profileLandingPage).then((v) {
-                  if (context.mounted) {
-                    context.read<ProfileBloc>().add(FetchUserProfileEvent());
-                  }
-                });
-              },
+              onTap: !AuthService.isLoggedIn
+                  ? () {
+                      showLoginPromptDialog(context);
+                    }
+                  : () {
+                      context.push(Routes.profileLandingPage).then((v) {
+                        if (context.mounted) {
+                          context
+                              .read<ProfileBloc>()
+                              .add(FetchUserProfileEvent());
+                        }
+                      });
+                    },
               child: BlocListener<ProfileBloc, ProfileState>(
                 listener: (context, state) {
                   if (state is UserProfileLoadedState) {
@@ -99,7 +113,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                   builder: (context, state) {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.start,
-
                       children: [
                         10.wGap,
                         userData != null && userData!.profilePicturePath != null
@@ -152,7 +165,9 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                       child: Text(
                                         messages[_messageIndex],
                                         key: ValueKey(_messageIndex),
-                                        style: Theme.of(context).textTheme.bodyMedium,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
                                         textAlign: TextAlign.center,
                                       ),
                                     ),
