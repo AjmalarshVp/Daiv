@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/trending_argu.dart';
@@ -12,6 +13,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -378,7 +380,9 @@ class _TrendingVidState extends State<TrendingVideo> {
             child: Column(
               children: [
                 GestureDetector(
-                  onTap: () => _videoBloc.add(DoFavEvent(id: id.toString())),
+                  onTap: () => !AuthService.isLoggedIn
+                      ? showLoginPromptDialog(context)
+                      : _videoBloc.add(DoFavEvent(id: id.toString())),
                   child: Row(
                     children: [
                       BlocProvider(

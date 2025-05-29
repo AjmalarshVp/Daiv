@@ -84,7 +84,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 44.0),
+      padding: EdgeInsets.only(top: 10.h, bottom: 4.h),
       child: Row(
         children: [
           Expanded(
@@ -290,12 +290,18 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                         icon: (state.data.today.isEmpty)
                             ? SvgIcons.notificationIcon
                             : SvgIcons.notificationdot,
-                        onTap: () => context.push(Routes.notificationAllPage),
+                        onTap: () => !AuthService.isLoggedIn
+                            ? () {
+                                showLoginPromptDialog(context);
+                              }
+                            : context.push(Routes.notificationAllPage),
                       );
                     } else {
                       return CustomSvgIcons(
                         icon: SvgIcons.notificationIcon,
-                        onTap: () => context.push(Routes.notificationAllPage),
+                        onTap: () => !AuthService.isLoggedIn
+                            ? showLoginPromptDialog(context)
+                            : context.push(Routes.notificationAllPage),
                       );
                     }
                   },
@@ -311,6 +317,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                   ),
                 ],
               ),
+              8.wGap,
             ],
           ),
         ],

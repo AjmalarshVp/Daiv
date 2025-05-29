@@ -11,8 +11,7 @@ void showLoginPromptDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierDismissible: false,
-    barrierColor: Colors.transparent.withOpacity(0.8), // Darker background
-
+    barrierColor: Colors.transparent.withOpacity(0.7),
     builder: (context) {
       return Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

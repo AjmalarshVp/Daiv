@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/temple/domain/temple_repo.dart';
 import 'package:daiv/module/temple/model/arti_model.dart';
@@ -10,6 +11,7 @@ import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_lottie_animation.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -98,35 +100,98 @@ class TempleBloc extends Bloc<TempleEvent, TempleState> {
   _getTempleGod(GetTempleGodEvent event, Emitter<TempleState> emit) async {
     try {
       List<LocalTemple> selectedData = HiveHelper.getSelectedFiles();
+      // in here if the templeid is not null then check the templeid and if in selecteddata parentid is same like templeid then make that one in last of this list
       if (selectedData.isNotEmpty) {
+        int? templeIdDate;
         print("Using stored selected data from Hive");
-        print(selectedData.length);
-        print(selectedData.map(
-          (e) => e.id,
-        ));
-        print(selectedData.map(
-          (e) => e.stotraPath,
-        ));
-        print("AJmal reversed");
-        print(selectedData.reversed.map(
-          (e) => e.id,
-        ));
+        String? templeId = await SecureStorage()
+            .read(key: SecureStorageEnum.isLastTempleId.name);
+        if (templeId != null && templeId.isNotEmpty) {
+          templeIdDate = int.parse(templeId);
+          print("..........StoretempleId......${templeIdDate}");
+        }
+        List<FrameDietyUrlMapList> deityList = selectedData
+            .map((e) => FrameDietyUrlMapList(
+                  parentId: e.id,
+                  beejMantraId: e.id,
+                  beejMantraUrl: e.beejMantraPath,
+                  stotraUrl: e.stotraPath,
+                  parentDietyUrl: e.imagePath,
+                  deityData: e.extraImagePaths ?? [],
+                  stotraId: e.id,
+                  isCurrent: false,
+                ))
+            .toList();
+        //
+        // if (templeIdDate != null) {
+        //   final matchingIndex =
+        //       deityList.indexWhere((e) => e.parentId == templeIdDate);
+        //   if (matchingIndex != -1) {
+        //     final matchingItem = deityList.removeAt(matchingIndex);
+        //     deityList.add(matchingItem);
+        //   }
+        //   print("........notNull............$matchingIndex");
+        // }
+        print(
+            "Original deity list IDs: ${deityList.map((e) => e.parentId).toList()}");
+        print(
+            "Original deity list IDs: ${deityList.map((e) => e.parentId).toList()}");
+
+        if (templeIdDate != null) {
+          final matchingIndex =
+              deityList.indexWhere((e) => e.parentId == templeIdDate);
+          print("Matching index: $matchingIndex");
+
+          if (matchingIndex != -1) {
+            final matchingItem = deityList.removeAt(matchingIndex);
+            print(
+                "Moving item with parentId: ${matchingItem.parentId} to front");
+            deityList.insert(0, matchingItem); // Move to start
+          }
+        }
+
+        // if (templeIdDate != null) {
+        //   final matchingIndex =
+        //   deityList.indexWhere((e) => e.parentId == templeIdDate);
+        //   print("Matching index: $matchingIndex");
+        //
+        //   if (matchingIndex != -1) {
+        //     final matchingItem = deityList.removeAt(matchingIndex);
+        //     print("Moving item with parentId: ${matchingItem.parentId} to end");
+        //     deityList.add(matchingItem);
+        //   }
+        //
+        //
+        //
+        //
+        //
+        // }
+
+        print(
+            "Final deity list IDs: ${deityList.map((e) => e.parentId).toList()}");
+
         emit(
           TempleGodState(
-            gods: selectedData.reversed
-                .map((e) => FrameDietyUrlMapList(
-                      parentId: e.id,
-                      beejMantraId: e.id,
-                      beejMantraUrl: e.beejMantraPath,
-                      stotraUrl: e.stotraPath,
-                      parentDietyUrl: e.imagePath,
-                      deityData: e.extraImagePaths ?? [],
-                      stotraId: e.id,
-                      isCurrent: false,
-                    ))
-                .toList(),
+            gods: deityList,
           ),
         );
+
+        // emit(
+        //   TempleGodState(
+        //     gods: selectedData
+        //         .map((e) => FrameDietyUrlMapList(
+        //               parentId: e.id,
+        //               beejMantraId: e.id,
+        //               beejMantraUrl: e.beejMantraPath,
+        //               stotraUrl: e.stotraPath,
+        //               parentDietyUrl: e.imagePath,
+        //               deityData: e.extraImagePaths ?? [],
+        //               stotraId: e.id,
+        //               isCurrent: false,
+        //             ))
+        //         .toList(),
+        //   ),
+        // );
       } else {
         print("No stored data found. Fetching from API...");
         GetConfiguredTempleModel data = await repository.getConfiguredTemple();

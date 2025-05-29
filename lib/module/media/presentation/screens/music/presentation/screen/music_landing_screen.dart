@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
@@ -12,6 +13,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/widget
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -153,10 +155,12 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                         child: playlist.isNotEmpty
                             ? PlayListWidget(playlist: playlist)
                             : GestureDetector(
-                                onTap: () {
-                                  context.push(Routes.createPlayList,
-                                      extra: PlayListArgs());
-                                },
+                                onTap: !AuthService.isLoggedIn
+                                    ? () => showLoginPromptDialog(context)
+                                    : () {
+                                        context.push(Routes.createPlayList,
+                                            extra: PlayListArgs());
+                                      },
                                 child: const CreatePlaylistWidget()),
                       ),
                       Padding(
@@ -180,9 +184,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                               horizontal: 20, vertical: 20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-
                             children: [
-
                               CommonSeeMoreListTile(
                                 txt: appLocalization.popularArtist,
                                 isSeeMore: true,

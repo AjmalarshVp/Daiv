@@ -2,11 +2,13 @@
 
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
@@ -18,7 +20,6 @@ import 'custom_svg_icons.dart';
 import 'custom_text_widget.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-
   final String title;
   final bool leading;
   final List<Widget>? action; // Corrected here
@@ -131,14 +132,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                             icon: (state.data.today.isEmpty)
                                 ? SvgIcons.notificationIcon
                                 : SvgIcons.notificationdot,
-                            onTap: () =>
-                                context.push(Routes.notificationAllPage),
+                            onTap: () => !AuthService.isLoggedIn
+                                ? showLoginPromptDialog(context)
+                                : context.push(Routes.notificationAllPage),
                           );
                         } else {
                           return CustomSvgIcons(
                             icon: SvgIcons.notificationIcon,
-                            onTap: () =>
-                                context.push(Routes.notificationAllPage),
+                            onTap: () => !AuthService.isLoggedIn
+                                ? showLoginPromptDialog(context)
+                                : context.push(Routes.notificationAllPage),
                           );
                         }
                       },
@@ -152,7 +155,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   15.wGap,
                   CustomSvgIcons(
                     icon: SvgIcons.heart,
-                    onTap: () => context.push(Routes.savedItemsScreen),
+                    onTap: () => !AuthService.isLoggedIn
+                        ? showLoginPromptDialog(context)
+                        : context.push(Routes.savedItemsScreen),
                   ),
                 ],
               ),

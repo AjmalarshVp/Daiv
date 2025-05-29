@@ -104,9 +104,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   @override
   void initState() {
     super.initState();
-    _sevaBloc = SevaBloc(SevaRepositoryImpl())
-      ..add(GetAllExploreTempleEvent())
-      ..add(GetAllDeitiesEvent());
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+    // ..add(GetAllDeitiesEvent());
     findLanguage();
   }
 
@@ -116,7 +115,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     language = await SecureStorage().read(
       key: SecureStorageEnum.selectedLocale.name,
     );
-    print("....language........$language");
   }
 
   @override
@@ -355,7 +353,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                 ),
                               ),
                               SizedBox(
-                                height: size.height * 0.487,
+                                height: size.height * 0.437,
                                 child: BlocProvider<SevaBloc>.value(
                                   value: _sevaBloc,
                                   child: TempleExploreWidget(
@@ -369,38 +367,38 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                         else
                           const Center(child: CircularProgressIndicator()),
                         10.hGap,
-                        if (allDeityResponse != null)
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Padding(
-                              //   padding:
-                              //       EdgeInsets.only(left: 15, right: 10),
-                              //   child: CommonSeeMoreListTile(
-                              //     txt: 'God of Your Choice',
-                              //     isSeeMore: true,
-                              //     onTap: () {
-                              //       context.push(
-                              //         Routes.selectDeityScreen,
-                              //         extra: allDeityResponse,
-                              //       );
-                              //     },
-                              //   ),
-                              // ),
-                              // Padding(
-                              //   padding: const EdgeInsets.only(left: 5),
-                              //   child: SizedBox(
-                              //     height: 130,
-                              //     child: SevaCircleAvatarWidget(
-                              //       allDeitiesList:
-                              //           allDeityResponse!.content,
-                              //     ),
-                              //   ),
-                              // ),
-                            ],
-                          )
-                        else
-                          const Center(child: CircularProgressIndicator()),
+                        // if (allDeityResponse != null)
+                        //   Column(
+                        //     crossAxisAlignment: CrossAxisAlignment.start,
+                        //     children: [
+                        // Padding(
+                        //   padding:
+                        //       EdgeInsets.only(left: 15, right: 10),
+                        //   child: CommonSeeMoreListTile(
+                        //     txt: 'God of Your Choice',
+                        //     isSeeMore: true,
+                        //     onTap: () {
+                        //       context.push(
+                        //         Routes.selectDeityScreen,
+                        //         extra: allDeityResponse,
+                        //       );
+                        //     },
+                        //   ),
+                        // ),
+                        // Padding(
+                        //   padding: const EdgeInsets.only(left: 5),
+                        //   child: SizedBox(
+                        //     height: 130,
+                        //     child: SevaCircleAvatarWidget(
+                        //       allDeitiesList:
+                        //           allDeityResponse!.content,
+                        //     ),
+                        //   ),
+                        // ),
+                        //   ],
+                        // )
+                        // else
+                        //   const Center(child: CircularProgressIndicator()),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

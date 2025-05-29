@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 import 'package:daiv/utils/audio_common_service.dart';
@@ -7,6 +8,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -186,22 +188,32 @@ class _SongPlayerState extends State<SongPlayer>
                                     touchableHeight: 40.h,
                                     touchableWidth: 30.w,
                                     icon: SvgIcons.menuThreeDot,
-                                    onTap: () async {
-                                      bool? value = await FavouritesHamburger()
-                                          .show(
-                                              context,
-                                              widget
-                                                  .songs.songs[index.value].id,
+                                    onTap: !AuthService.isLoggedIn
+                                        ? () => showLoginPromptDialog(context)
+                                        : () async {
+                                            bool? value =
+                                                await FavouritesHamburger()
+                                                    .show(
+                                                        context,
+                                                        widget
+                                                            .songs
+                                                            .songs[index.value]
+                                                            .id,
+                                                        widget
+                                                                .songs
+                                                                .songs[
+                                                                    index.value]
+                                                                .favourite ??
+                                                            false,
+                                                        widget
+                                                            .songs
+                                                            .songs[index.value]
+                                                            .songName);
+                                            if (value != null) {
                                               widget.songs.songs[index.value]
-                                                      .favourite ??
-                                                  false,
-                                              widget.songs.songs[index.value]
-                                                  .songName);
-                                      if (value != null) {
-                                        widget.songs.songs[index.value]
-                                            .favourite = value;
-                                      }
-                                    },
+                                                  .favourite = value;
+                                            }
+                                          },
                                   ),
                                 ],
                               ),
