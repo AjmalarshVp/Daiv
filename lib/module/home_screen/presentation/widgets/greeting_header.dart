@@ -154,14 +154,17 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                   3.wGap,
                                   isLoading
                                       ? SizedBox()
-                                      : Text(
-                                          userData?.fullName ?? "User",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium
-                                              ?.copyWith(
-                                                  fontWeight: FontWeight.bold),
-                                          overflow: TextOverflow.ellipsis,
+                                      : Expanded(
+                                          child: Text(
+                                            userData?.fullName ?? "User",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         ),
                                 ],
                               ),

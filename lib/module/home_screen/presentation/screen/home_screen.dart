@@ -104,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
         listener: (context, state) {
           if (state is CreateYourDaivMandirState) {
             final resp = state.madir;
-            if (resp.dietyBannerUrl == null) {
+            if (resp.dietyBannerUrl != null) {
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
@@ -133,21 +133,20 @@ class _HomeScreenState extends State<HomeScreen> {
               child: CustomScrollView(
                 controller: _scrollController,
                 slivers: [
-                  SliverToBoxAdapter(
-                    child: GreetingHeader(userName: "....")
+                  const SliverToBoxAdapter(child: GreetingHeader(userName: "....")
 
-                    // BlocBuilder<ProfileBloc, ProfileState>(
-                    //   builder: (context, state) {
-                    //     final name = state is UserProfileLoadedState
-                    //         ? state.userProfile.fullName
-                    //         : "User";
-                    //     return GreetingHeader(userName: name);
-                    //   },
-                    // ),
-                  ),
+                      // BlocBuilder<ProfileBloc, ProfileState>(
+                      //   builder: (context, state) {
+                      //     final name = state is UserProfileLoadedState
+                      //         ? state.userProfile.fullName
+                      //         : "User";
+                      //     return GreetingHeader(userName: name);
+                      //   },
+                      // ),
+                      ),
                   SliverPersistentHeader(
                     pinned: true,
-                    delegate: _SearchBarDelegate(isPinned: isSearchBarPinned),
+                    delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
                   ),
                   SliverToBoxAdapter(
                     child: Column(
@@ -165,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : widget.banner.isNotEmpty
                                 ? Padding(
                                     padding: EdgeInsets.only(
-                                        right: 10.w, left: 10.w),
+                                        right: 10.w, left: 10.w, bottom: 12.h),
                                     child: FlutterCarousel.builder(
                                       itemCount: widget.banner.length,
                                       itemBuilder: (BuildContext context,
@@ -235,6 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   )
                                 : const SizedBox(),
+
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: List.generate(
@@ -558,10 +558,10 @@ class _HomeScreenState extends State<HomeScreen> {
 //       false;
 // }
 
-class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
+class SearchBarDelegate extends SliverPersistentHeaderDelegate {
   final bool isPinned;
 
-  _SearchBarDelegate({required this.isPinned});
+  SearchBarDelegate({required this.isPinned});
 
   @override
   double get minExtent => 75;
@@ -579,7 +579,7 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
       child: Container(
         color: isPinned ? Colors.white : Colors.transparent,
         child: Padding(
-          padding: EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(8.0),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
             child: Card(
@@ -633,41 +633,47 @@ class CreateMandirBottomSheet extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            Row(
-              children: [
-                const SizedBox(width: 16),
-                Image.asset(
-                  AssetsPath.godlakshmi,
-                  height: 100,
-                  width: 100,
-                ),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Create your Daiv mandir',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Begin your day with prayer and blessings, anywhere.',
-                        style: TextStyle(
-                          color: Colors.yellowAccent,
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
+            GestureDetector(
+              onTap: ()  {
+                context.pop();
+                context.push(Routes.templeScreen);
+              },
+              child: Row(
+                children: [
+                  const SizedBox(width: 16),
+                  Image.asset(
+                    AssetsPath.godlakshmi,
+                    height: 100,
+                    width: 100,
                   ),
-                ),
-                const SizedBox(width: 16),
-              ],
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Create your Daiv mandir',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Begin your day with prayer and blessings, anywhere.',
+                          style: TextStyle(
+                            color: Colors.yellowAccent,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                ],
+              ),
             ),
             Positioned(
               top: 8,

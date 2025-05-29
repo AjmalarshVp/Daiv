@@ -100,20 +100,19 @@ class AstroDashboard extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(16),
           ),
-          padding: EdgeInsets.all(18.w),
+          padding: EdgeInsets.only(top: 18.w, left: 18.w,right: 10.w),
           child: Stack(
             children: [
               Positioned(
                 bottom: item.isTopIcon ? 0 : null,
                 top: item.isTopIcon ? null : 0,
-                // alignment: Alignment.bottomRight,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       item.title,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -122,7 +121,7 @@ class AstroDashboard extends StatelessWidget {
                     SizedBox(height: size * 0.01.h),
                     Container(
                       width: size - 20.w,
-                      height: 30.w,
+                      height: 45,
                       child: Text(
                         item.description,
                         style: const TextStyle(
