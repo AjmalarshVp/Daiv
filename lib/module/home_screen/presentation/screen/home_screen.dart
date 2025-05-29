@@ -134,14 +134,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 controller: _scrollController,
                 slivers: [
                   SliverToBoxAdapter(
-                    child: BlocBuilder<ProfileBloc, ProfileState>(
-                      builder: (context, state) {
-                        final name = state is UserProfileLoadedState
-                            ? state.userProfile.fullName
-                            : null;
-                        return GreetingHeader(userName: name);
-                      },
-                    ),
+                    child: GreetingHeader(userName: "....")
+
+                    // BlocBuilder<ProfileBloc, ProfileState>(
+                    //   builder: (context, state) {
+                    //     final name = state is UserProfileLoadedState
+                    //         ? state.userProfile.fullName
+                    //         : "User";
+                    //     return GreetingHeader(userName: name);
+                    //   },
+                    // ),
                   ),
                   SliverPersistentHeader(
                     pinned: true,
@@ -445,7 +447,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         const CreateTempleWidget(),
-                        20.hGap,
+                        32.hGap,
                         const BottomBanner(),
                         // 50.hGap,
                         // const SpiritualServiceWidget()

@@ -43,7 +43,7 @@ class _CreateTempleWidgetState extends State<CreateTempleWidget> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+      margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 0.h),
       // decoration: BoxDecoration(
       //   borderRadius: BorderRadius.circular(20),
       //   border: Border.all(

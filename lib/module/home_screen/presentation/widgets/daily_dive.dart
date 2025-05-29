@@ -121,12 +121,13 @@ class AstroDashboard extends StatelessWidget {
                     ),
                     SizedBox(height: size * 0.01.h),
                     Container(
-                      width: size - 20,
+                      width: size - 20.w,
+                      height: 30.w,
                       child: Text(
                         item.description,
                         style: const TextStyle(
                           color: Colors.white70,
-                          fontSize: 13,
+                          fontSize: 12,
                         ),
                       ),
                     ),
