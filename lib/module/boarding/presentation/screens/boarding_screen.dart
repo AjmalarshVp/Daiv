@@ -103,7 +103,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                           },
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Color(0xff86421E).withOpacity(0.3),
+                              color: const Color(0xff86421E).withOpacity(0.3),
                               border: const Border(
                                 top: BorderSide.none,
                                 right:
@@ -163,7 +163,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                       Text(
                         onboardingData[_currentIndex]["headtext"]!,
                         style: style.bold18?.copyWith(
-                          color: Color(0xFFF2CF66),
+                          color: const Color(0xFFF2CF66),
                         ),
                       ),
                       10.hGap,
@@ -203,7 +203,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 decoration: BoxDecoration(
                                     color: _currentIndex == 0
                                         ? Colors.transparent
-                                        : Color(0xffBB3900).withOpacity(0.5),
+                                        : const Color(0xffBB3900)
+                                            .withOpacity(0.5),
                                     border: const Border(
                                       top: BorderSide(
                                           color: Colors.white, width: 0.5),
@@ -249,14 +250,13 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 width: 60.w,
                                 height: 60.h,
                                 decoration: BoxDecoration(
-                                    color: Color(0xffBB3900).withOpacity(0.5),
-                                    border: Border(
+                                    color: const Color(0xffBB3900)
+                                        .withOpacity(0.5),
+                                    border: const Border(
                                       top: BorderSide(
                                           color: Colors.white, width: 0.5),
-                                      // White border on top
                                       left: BorderSide(
                                           color: Colors.white, width: 0.5),
-                                      // White border on left
                                       bottom: BorderSide
                                           .none, // No border on bottom
                                     ),
@@ -284,8 +284,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                                 ])),
                             child: CommonElevatedButton(
                                 onPressed: () {
-                                  context.go(Routes.mainTab);
-                                  // context.go(Routes.splashLanguageScreen);
+                                  // context.go(Routes.mainTab);
+                                  context.go(Routes.splashLanguageScreen);
                                 },
                                 label: localization.getStarted)
 
