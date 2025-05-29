@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:daiv/common_import.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
@@ -17,6 +18,7 @@ import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart'
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
@@ -160,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               )
                             : widget.banner.isNotEmpty
                                 ? Padding(
-                                    padding:  EdgeInsets.only(
+                                    padding: EdgeInsets.only(
                                         right: 10.w, left: 10.w),
                                     child: FlutterCarousel.builder(
                                       itemCount: widget.banner.length,
@@ -178,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 }
                                               : () {},
                                           child: Padding(
-                                            padding:  EdgeInsets.all(4.0.w),
+                                            padding: EdgeInsets.all(4.0.w),
                                             child: Container(
                                               height: MediaQuery.of(context)
                                                       .size
@@ -331,8 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             20.hGap,
                             Padding(
-                              padding:
-                                   EdgeInsets.symmetric(horizontal: 17.w),
+                              padding: EdgeInsets.symmetric(horizontal: 17.w),
                               child: CommonSeeMoreListTile(
                                 txt: "Discover & Book Sevas",
                                 // appLocalization.exploreTemple,
@@ -357,14 +358,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                             widget.exploreTemple!.content
                                                 .isNotEmpty
                                         ? Padding(
-                                          padding:  EdgeInsets.only(left: 10.w,top: 10.h),
-                                          child: TempleExploreWidget(
+                                            padding: EdgeInsets.only(
+                                                left: 10.w, top: 10.h),
+                                            child: TempleExploreWidget(
                                               temples:
                                                   widget.exploreTemple!.content,
                                               exploreTemples:
                                                   widget.exploreTemple,
                                             ),
-                                        )
+                                          )
                                         : const Center(
                                             child: Text("No Data Found")),
                                   )
@@ -412,9 +414,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_right_top,
                                 isTopIcon: false,
                                 isRightSide: true,
-                                onTap: () {
-                                  context.push(Routes.tarotCardScreen);
-                                },
+                                onTap: () => !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : context.push(Routes.tarotCardScreen),
                               ),
                               DashboardItem(
                                 title: "Bhagya Chakra",
@@ -424,9 +426,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_left_bottom,
                                 isTopIcon: true,
                                 isRightSide: false,
-                                onTap: () {
-                                  context.push(Routes.bhagyaChakraLandingPage);
-                                },
+                                onTap: () => !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : context
+                                        .push(Routes.bhagyaChakraLandingPage),
                               ),
                               DashboardItem(
                                 title: "Ask a Question",
