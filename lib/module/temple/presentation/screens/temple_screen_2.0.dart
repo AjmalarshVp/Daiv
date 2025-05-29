@@ -101,11 +101,13 @@ class _TempleScreenState extends State<TempleScreen>
   }
 
   List<LocalTemple> selectedData = [];
+  int storeIndex = 0;
 
   @override
   void initState() {
     selectedData = HiveHelper.getSelectedFiles();
     checkOnboard();
+    getTempleId();
 
     _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl());
     if (selectedData.isEmpty && selectedData.length != 5) {
@@ -193,6 +195,18 @@ class _TempleScreenState extends State<TempleScreen>
     return file.existsSync() ? file : null;
   }
 
+  storeTempleId(int index) async {
+    await prefs.write(
+        key: SecureStorageEnum.isLastTempleId.name, value: index.toString());
+
+    print("......storindex......$index");
+  }
+
+  getTempleId() async {
+    String? templeId =
+        await SecureStorage().read(key: SecureStorageEnum.isLastTempleId.name);
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -210,9 +224,7 @@ class _TempleScreenState extends State<TempleScreen>
       ],
       child: BlocListener<CreateTempleBloc, CreateTempleState>(
         listener: (context, state) async {
-          print("........state.......$state");
           if (state is DownloadingState) {
-            print("........state.......${state.status}");
             if (state.status) {
               isDownloading = true;
             } else {
@@ -517,7 +529,12 @@ class _TempleScreenState extends State<TempleScreen>
                                                           controller:
                                                               _horizontalController,
                                                           itemCount: null,
-                                                          onPageChanged: (int) {
+                                                          onPageChanged:
+                                                              (index) {
+                                                            storeTempleId(state
+                                                                .gods[
+                                                                    storeIndex]
+                                                                .parentId);
                                                             if (_playerService
                                                                 .isPlaying) {
                                                               _playerService
@@ -532,9 +549,17 @@ class _TempleScreenState extends State<TempleScreen>
                                                               hIndex) {
                                                             int wrappedIndex =
                                                                 hIndex % length;
+                                                            storeIndex =
+                                                                wrappedIndex;
                                                             final isActive =
                                                                 wrappedIndex ==
                                                                     currentWrappedPage;
+
+                                                            // storeIndex = state
+                                                            //     .gods[
+                                                            //         wrappedIndex]
+                                                            //     .parentId;
+
                                                             final item = state
                                                                     .gods[
                                                                 wrappedIndex];
@@ -552,6 +577,8 @@ class _TempleScreenState extends State<TempleScreen>
                                                                         !isActive,
                                                                     child: PageView
                                                                         .builder(
+                                                                      onPageChanged:
+                                                                          (v) {},
                                                                       scrollDirection:
                                                                           Axis.vertical,
                                                                       itemCount: item
@@ -763,12 +790,6 @@ class _TempleScreenState extends State<TempleScreen>
                                                                   ),
                                                                   GestureDetector(
                                                                     onTap: () {
-                                                                      print(
-                                                                          "...................indexController");
-                                                                      print(
-                                                                          "...................indexController");
-                                                                      print(
-                                                                          "...................${indexController.value}");
                                                                       if (_playerService
                                                                           .isPlaying) {
                                                                         _playerService
@@ -888,11 +909,8 @@ class _TempleScreenState extends State<TempleScreen>
                                             // repeat: isBell,
                                             controller: _bellController,
                                             onLoaded: (composition) {
-                                              print("........ajmalllllll");
-                                              print(composition.duration);
-                                              // _bellController.repeat(period: Duration(seconds: 10));
                                               _bellController.duration =
-                                                  Duration(seconds: 4);
+                                                  const Duration(seconds: 4);
                                               // composition.duration;
                                             },
                                           )),
@@ -1377,9 +1395,6 @@ class _TempleScreenState extends State<TempleScreen>
       if (response.statusCode == 200 && imageRes.statusCode == 200) {
         print("$fileName downloaded successfully!");
         print("downloadedImagePaths");
-        print(downloadedImagePaths.length);
-        print(downloadedImagePaths.first);
-        print(downloadedImagePaths);
         LocalTemple newFile = LocalTemple(
           id: deityId,
           beejMantraPath: fileName.contains("beejMantra")

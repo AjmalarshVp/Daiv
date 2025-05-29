@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/book_screen/domain/book_repository_impl.dart';
 import 'package:daiv/module/book_screen/presentation/bloc/books_bloc.dart';
 import 'package:daiv/module/book_screen/presentation/screen/arguments/chapter_list_screen_args.dart';
@@ -16,6 +17,7 @@ import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -151,13 +153,19 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                             5.wGap,
                             Expanded(
                               child: CardButton(
-                                onPressed: () {
-                                  context.push(Routes.booksScreen).then((_) {
-                                    booksBloc.add(
-                                      GetContinueReadBooksEvent(),
-                                    );
-                                  });
-                                },
+                                onPressed: !AuthService.isLoggedIn
+                                    ? () {
+                                        showLoginPromptDialog(context);
+                                      }
+                                    : () {
+                                        context
+                                            .push(Routes.booksScreen)
+                                            .then((_) {
+                                          booksBloc.add(
+                                            GetContinueReadBooksEvent(),
+                                          );
+                                        });
+                                      },
                                 buttonName: appLocalization.books,
                                 buttonIcon: AssetsPath.booksicon,
                               ),
@@ -165,9 +173,14 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                             5.wGap,
                             Expanded(
                               child: CardButton(
-                                onPressed: () {
-                                  context.push(Routes.communityLandingPage);
-                                },
+                                onPressed: !AuthService.isLoggedIn
+                                    ? () {
+                                        showLoginPromptDialog(context);
+                                      }
+                                    : () {
+                                        context
+                                            .push(Routes.communityLandingPage);
+                                      },
                                 buttonName: appLocalization.community
                                     .replaceAll(" ", "\n"),
                                 buttonIcon: AssetsPath.communityicon,

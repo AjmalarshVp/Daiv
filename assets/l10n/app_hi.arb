@@ -687,6 +687,10 @@
   "earned50Coins": "50 सिक्के अर्जित किये!!",
   "noRewardsThisTime": "इस बार कोई पुरस्कार नहीं! आज का राशिफल पढ़ें, कल वापस आएं और फिर से स्पिन करें।",
   "comeAgainToTryLuckAfter": "अपने भाग्य को आज़माने के लिए फिर से आएं।",
-  "noReelsMessage": "कोई रील्स नहीं हैं। कृपया बाद में वापस आएं।"
+  "noReelsMessage": "कोई रील्स नहीं हैं। कृपया बाद में वापस आएं।",
+  "loginDialogText1": "You''re just one step away,\nLog in to unlock this experience.",
+  "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
+  "doItLater": "I''ll do it Later!",
+  "loginNow": "Login Now"
 }
 

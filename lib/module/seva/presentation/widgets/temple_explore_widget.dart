@@ -1,9 +1,11 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,10 +46,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
       itemBuilder: (BuildContext context, int index) {
         final temple = widget.temples[index];
         return GestureDetector(
-          onTap: () => context.push(
-            Routes.singleExploreTempleScreen,
-            extra: temple,
-          ),
+          onTap: () => !AuthService.isLoggedIn
+              ? showLoginPromptDialog(context)
+              : context.push(
+                  Routes.singleExploreTempleScreen,
+                  extra: temple,
+                ),
           child: Padding(
             padding: const EdgeInsets.all(10.0),
             child: index > 3
@@ -123,7 +127,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   child: Image.network(
                                     temple.templeThumbnailUrl ?? '',
                                     errorBuilder: (_, __, ___) {
-                                      return  SizedBox(
+                                      return SizedBox(
                                         height: 190.h,
                                         width: double.maxFinite,
                                       );

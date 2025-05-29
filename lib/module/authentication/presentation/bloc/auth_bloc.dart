@@ -1,4 +1,5 @@
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/authentication/domain/auth_repository.dart';
 import 'package:daiv/module/authentication/model/sign_in_req_model.dart';
@@ -78,6 +79,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           await prefs.write(
               key: SecureStorageEnum.placeSelected.name,
               value: event.languageSelected.toString());
+          AuthService.setLoginStatus(true);
 
           await Future.delayed(const Duration(milliseconds: 100));
           emit(VerificationSuccessState(

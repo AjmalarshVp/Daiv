@@ -1,6 +1,8 @@
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -13,10 +15,10 @@ class CartIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        context.push(Routes.cartScreen,
-            extra: CartScreenArgs(context: context));
-      },
+      onTap: () => !AuthService.isLoggedIn
+          ? showLoginPromptDialog(context)
+          : context.push(Routes.cartScreen,
+              extra: CartScreenArgs(context: context)),
       child: SizedBox(
         height: 32.h,
         width: 32.w,

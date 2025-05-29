@@ -66,9 +66,6 @@
   "aboutTemple": "About Temple",
   "timings": "Timings",
   "website": "Website",
-
-
-
   "love": "Love",
   "career": "Career",
   "astroDetails": "Astro Details",
@@ -77,9 +74,9 @@
   "panchang": "Panchang",
   "calendar": "Calendar",
   "hi": "Namaste!",
-  "goodMorning":"Good Morning",
-  "goodAfternoon":"Good Afternoon",
-  "goodEvening":"Good Evening",
+  "goodMorning": "Good Morning",
+  "goodAfternoon": "Good Afternoon",
+  "goodEvening": "Good Evening",
   "sacredSolutions": "Sacred Solutions",
   "templeSeva": "Temple Seva",
   "prasadham": "Prasadham",
@@ -501,7 +498,6 @@
   "reviews": "Reviews",
   "join": "Join Community",
   "justjoin": "Join",
-
   "prasadam": "Prasadam",
   "daan": "Daan",
   "dosha": "Dosha",
@@ -706,11 +702,15 @@
   "luckNotInFav": "Luck not in your favour, read your today’s Astro and try again tomorrow..",
   "earned50Coins": "Earned {val} Coins !!",
   "noReelsMessage": "No reels are there. Please come back later",
-  "createYourMandir":"Create Your Daiv Mandir",
-  "createYourMandirTagline1":"Begin your day with devotion by building a space of your",
-   "createYourMandirTagline2":"favourite Gods and seek blessings",
-   "noClipsPosted":"No Clips Posted",
-   "following":"Following",
-   "purohith":"Purohit",
-   "games":"Games"
+  "createYourMandir": "Create Your Daiv Mandir",
+  "createYourMandirTagline1": "Begin your day with devotion by building a space of your",
+  "createYourMandirTagline2": "favourite Gods and seek blessings",
+  "noClipsPosted": "No Clips Posted",
+  "following": "Following",
+  "purohith": "Purohit",
+  "games": "Games",
+  "loginDialogText1": "You''re just one step away,\nLog in to unlock this experience.",
+  "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
+  "doItLater": "I''ll do it Later!",
+  "loginNow": "Login Now"
 }

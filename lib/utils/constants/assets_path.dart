@@ -254,6 +254,7 @@ class AssetsPath {
   static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
   static const daitydDeepImage  = "assets/images/deep_image.png";
   static const daitydDeepImage2  = "assets/images/deep_image2.png";
+  static const dialogeBg  = "assets/images/dialoge_bg.png";
 }
 
 class GifPath {

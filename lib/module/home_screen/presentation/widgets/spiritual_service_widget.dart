@@ -51,6 +51,7 @@ class SpiritualServiceWidget extends StatelessWidget {
                 shadow: true,
                 label: appLocalization.registerNow,
                 height: 45.h,
+                width: 120.w,
               ),
             ],
           ),
