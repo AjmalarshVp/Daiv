@@ -63,16 +63,14 @@ class PredictionText extends StatelessWidget {
                     )
                   ],
                 )
-              : Expanded(
-                  child: Text(
-                    textExtractor(prediction),
-                    style: style?.copyWith(color: Colors.black
-                        // colorExtractor != null
-                        //     ? colorExtractor!(prediction)
-                        //     : null,
-                        ),
-                  ),
-                );
+              : Text(
+                textExtractor(prediction),
+                style: style?.copyWith(color: Colors.black
+                    // colorExtractor != null
+                    //     ? colorExtractor!(prediction)
+                    //     : null,
+                    ),
+              );
         } else if (state is AstroLoadingState) {
           return loadingWidget ??
               const Center(

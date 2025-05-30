@@ -179,6 +179,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                   ),
                   15.hGap,
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Container(
                         width: 110.w,
@@ -242,7 +243,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            13.hGap,
+                            10.hGap,
                             Text(
                               appLocalization.luckyNumber,
                               maxLines: 1,
@@ -360,6 +361,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                         ];
 
                         return Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: List.generate(
                             astroDetails.length,
                             (idx) => GestureDetector(
@@ -371,172 +373,182 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                 });
                               },
                               child: Padding(
-                                padding: const EdgeInsets.only(left: 4,top: 10),
+                                padding: EdgeInsets.only(left: 4.w, top: 10),
                                 child: Column(
                                   children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(
-                                          2), // Space for the border
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withOpacity(0.1),
-                                            blurRadius: 10,
-                                            spreadRadius: 2,
-                                            offset: const Offset(0, 4),
-                                          ),
-                                        ],
-                                        // Apply gradient border only when selected
-                                        gradient: idx == selectedAstro
-                                            ? const LinearGradient(
-                                                colors: [
-                                                  Color(0xFFCD9738),
-                                                  Color(0xFFFFEAAE),
-                                                  Color(0xFFCD9738),
-                                                  Color(0xFFFFEAAE),
-                                                  Color(0xFFFFEAAE),
-                                                  Color(0xFFCD9738),
-                                                ],
-                                                begin: Alignment.topLeft,
-                                                end: Alignment.bottomRight,
-                                              )
-                                            : null, // No gradient if not selected
-                                      ),
-                                      child:
-                                          // Container(
-                                          //   decoration: BoxDecoration(
-                                          //     borderRadius: BorderRadius.circular(20),
-                                          //     color: Colors
-                                          //         .white, // Inner content background color
-                                          //   ),
-                                          //   padding: const EdgeInsets.all(10),
-                                          //   child: Stack(
-                                          //     alignment: Alignment.center,
-                                          //     children: [
-                                          //       // Increased size of the CircularProgressIndicator
-                                          //       Padding(
-                                          //         padding: const EdgeInsets.all(8),
-                                          //         child: SizedBox(
-                                          //           width: 50,
-                                          //           // Increase width for larger circle
-                                          //           height: 50,
-                                          //           // Increase height for larger circle
-                                          //           child: AnimatedGradientProgress(
-                                          //             targetValue:
-                                          //                 astroDetails[idx].value /
-                                          //                     100.0,
-                                          //             strokeWidth: 5,
-                                          //             gradientColors: astroDetails[
-                                          //                             idx]
-                                          //                         .value <
-                                          //                     25
-                                          //                 ? [
-                                          //                     const Color(0xFFEB3434),
-                                          //                     Color(0xFFFF6B6B)
-                                          //                   ]
-                                          //                 : (astroDetails[idx].value <
-                                          //                         60
-                                          //                     ? [
-                                          //                         Color(0xFFF2CF66),
-                                          //                         Color(0xFFF2CF66)
-                                          //                             .withOpacity(
-                                          //                                 0.6),
-                                          //                         Color(0xFFF2CF66),
-                                          //                       ]
-                                          //                     : [
-                                          //                         Color(0xFF06CC34),
-                                          //                         Color(0xFF06CC34)
-                                          //                             .withOpacity(
-                                          //                                 0.6),
-                                          //
-                                          //                         // Color(0xFF9CFFAC)
-                                          //                       ]),
-                                          //           ),
-                                          //
-                                          //           // GradientCircularProgressIndicator(
-                                          //           //   value: astroDetails[idx].value / 100.0,
-                                          //           //   strokeWidth: 6,
-                                          //           //   gradientColors: astroDetails[idx].value < 25
-                                          //           //       ? [Colors.red, Colors.redAccent]
-                                          //           //       : (astroDetails[idx].value < 60
-                                          //           //       ? [Colors.orange, Colors.yellow]
-                                          //           //       : [Colors.green, Colors.lightGreenAccent]),
-                                          //           // ),
-                                          //
-                                          //           // CircularProgressIndicator(
-                                          //           //   value: astroDetails[idx].value /
-                                          //           //       100.0,
-                                          //           //   strokeWidth: 6,
-                                          //           //   // Increase stroke width for thicker border
-                                          //           //   color: astroDetails[idx].value <
-                                          //           //           25
-                                          //           //       ? Color(0xFFEB3434)
-                                          //           //       : (astroDetails[idx]
-                                          //           //                       .value >=
-                                          //           //                   25 &&
-                                          //           //               astroDetails[idx]
-                                          //           //                       .value <
-                                          //           //                   60
-                                          //           //           ? Color(0xFFF2CF66)
-                                          //           //           : Color(0xFF06CC34)),
-                                          //           //   strokeCap: StrokeCap.round,
-                                          //           // ),
-                                          //         ),
-                                          //       ),
-                                          //       Positioned(
-                                          //         top: 15,
-                                          //         // Adjust this to ensure the text stays properly positioned
-                                          //         child: Padding(
-                                          //           padding:
-                                          //               const EdgeInsets.all(10.0),
-                                          //           child: Text(
-                                          //             "${astroDetails[idx].value.toInt()}%",
-                                          //             style: style.boldGrey14,
-                                          //           ),
-                                          //         ),
-                                          //       ),
-                                          //     ],
-                                          //   ),
-                                          // ),
-
-                                          Container(
+                                    Card(
+                                      child: Container(
+                                        padding: const EdgeInsets.all(
+                                            2), // Space for the border
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(20),
-                                          color: Colors
-                                              .white, // Inner content background color
-                                        ),
-                                        padding: const EdgeInsets.all(10),
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.all(8),
-                                              child: CircularProgressIndicator(
-                                                value: astroDetails[idx].value /
-                                                    100.0,
-                                                strokeWidth: 5,
-                                                color: astroDetails[idx].value <
-                                                        25
-                                                    ? Color(0xFFEB3434)
-                                                    : (astroDetails[idx].value >=
-                                                                25 &&
-                                                            astroDetails[idx]
-                                                                    .value <
-                                                                60
-                                                        ? Color(0xFFF2CF66)
-                                                        : Color(0xFF06CC34)),
-                                                strokeCap: StrokeCap.round,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.all(10.0),
-                                              child: Text(
-                                                "${astroDetails[idx].value.toInt()}%",
-                                                style: style.boldGrey14,
-                                              ),
-                                            ),
+                                          borderRadius:
+                                              BorderRadius.circular(15),
+                                          boxShadow: [
+                                            // BoxShadow(
+                                            //   color: Colors.black.withOpacity(0.1),
+                                            //   blurRadius: 10,
+                                            //   spreadRadius: 2,
+                                            //   offset: const Offset(0, 4),
+                                            // ),
                                           ],
+                                          // Apply gradient border only when selected
+                                          gradient: idx == selectedAstro
+                                              ? const LinearGradient(
+                                                  colors: [
+                                                    Color(0xFFCD9738),
+                                                    Color(0xFFFFEAAE),
+                                                    Color(0xFFCD9738),
+                                                    Color(0xFFFFEAAE),
+                                                    Color(0xFFFFEAAE),
+                                                    Color(0xFFCD9738),
+                                                  ],
+                                                  begin: Alignment.topLeft,
+                                                  end: Alignment.bottomRight,
+                                                )
+                                              : null, // No gradient if not selected
+                                        ),
+                                        child:
+                                            // Container(
+                                            //   decoration: BoxDecoration(
+                                            //     borderRadius: BorderRadius.circular(20),
+                                            //     color: Colors
+                                            //         .white, // Inner content background color
+                                            //   ),
+                                            //   padding: const EdgeInsets.all(10),
+                                            //   child: Stack(
+                                            //     alignment: Alignment.center,
+                                            //     children: [
+                                            //       // Increased size of the CircularProgressIndicator
+                                            //       Padding(
+                                            //         padding: const EdgeInsets.all(8),
+                                            //         child: SizedBox(
+                                            //           width: 50,
+                                            //           // Increase width for larger circle
+                                            //           height: 50,
+                                            //           // Increase height for larger circle
+                                            //           child: AnimatedGradientProgress(
+                                            //             targetValue:
+                                            //                 astroDetails[idx].value /
+                                            //                     100.0,
+                                            //             strokeWidth: 5,
+                                            //             gradientColors: astroDetails[
+                                            //                             idx]
+                                            //                         .value <
+                                            //                     25
+                                            //                 ? [
+                                            //                     const Color(0xFFEB3434),
+                                            //                     Color(0xFFFF6B6B)
+                                            //                   ]
+                                            //                 : (astroDetails[idx].value <
+                                            //                         60
+                                            //                     ? [
+                                            //                         Color(0xFFF2CF66),
+                                            //                         Color(0xFFF2CF66)
+                                            //                             .withOpacity(
+                                            //                                 0.6),
+                                            //                         Color(0xFFF2CF66),
+                                            //                       ]
+                                            //                     : [
+                                            //                         Color(0xFF06CC34),
+                                            //                         Color(0xFF06CC34)
+                                            //                             .withOpacity(
+                                            //                                 0.6),
+                                            //
+                                            //                         // Color(0xFF9CFFAC)
+                                            //                       ]),
+                                            //           ),
+                                            //
+                                            //           // GradientCircularProgressIndicator(
+                                            //           //   value: astroDetails[idx].value / 100.0,
+                                            //           //   strokeWidth: 6,
+                                            //           //   gradientColors: astroDetails[idx].value < 25
+                                            //           //       ? [Colors.red, Colors.redAccent]
+                                            //           //       : (astroDetails[idx].value < 60
+                                            //           //       ? [Colors.orange, Colors.yellow]
+                                            //           //       : [Colors.green, Colors.lightGreenAccent]),
+                                            //           // ),
+                                            //
+                                            //           // CircularProgressIndicator(
+                                            //           //   value: astroDetails[idx].value /
+                                            //           //       100.0,
+                                            //           //   strokeWidth: 6,
+                                            //           //   // Increase stroke width for thicker border
+                                            //           //   color: astroDetails[idx].value <
+                                            //           //           25
+                                            //           //       ? Color(0xFFEB3434)
+                                            //           //       : (astroDetails[idx]
+                                            //           //                       .value >=
+                                            //           //                   25 &&
+                                            //           //               astroDetails[idx]
+                                            //           //                       .value <
+                                            //           //                   60
+                                            //           //           ? Color(0xFFF2CF66)
+                                            //           //           : Color(0xFF06CC34)),
+                                            //           //   strokeCap: StrokeCap.round,
+                                            //           // ),
+                                            //         ),
+                                            //       ),
+                                            //       Positioned(
+                                            //         top: 15,
+                                            //         // Adjust this to ensure the text stays properly positioned
+                                            //         child: Padding(
+                                            //           padding:
+                                            //               const EdgeInsets.all(10.0),
+                                            //           child: Text(
+                                            //             "${astroDetails[idx].value.toInt()}%",
+                                            //             style: style.boldGrey14,
+                                            //           ),
+                                            //         ),
+                                            //       ),
+                                            //     ],
+                                            //   ),
+                                            // ),
+
+                                            Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                            color: Colors
+                                                .white, // Inner content background color
+                                          ),
+                                          padding: const EdgeInsets.all(10),
+                                          child: Stack(
+                                            alignment: Alignment.center,
+                                            children: [
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8),
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  value:
+                                                      astroDetails[idx].value /
+                                                          100.0,
+                                                  strokeWidth: 5,
+                                                  color: astroDetails[idx]
+                                                              .value <
+                                                          25
+                                                      ? Color(0xFFEB3434)
+                                                      : (astroDetails[idx]
+                                                                      .value >=
+                                                                  25 &&
+                                                              astroDetails[idx]
+                                                                      .value <
+                                                                  60
+                                                          ? Color(0xFFF2CF66)
+                                                          : Color(0xFF06CC34)),
+                                                  strokeCap: StrokeCap.round,
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(10.0),
+                                                child: Text(
+                                                  "${astroDetails[idx].value.toInt()}%",
+                                                  style: style.boldGrey14,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -598,7 +610,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                         width: 237.w,
                         child: PredictionText(
                           textExtractor: (prediction) {
-                            final appLocalization = AppLocalizations.of(context)!;
+                            final appLocalization =
+                                AppLocalizations.of(context)!;
 
                             final categoryMap = {
                               appLocalization.health.toLowerCase(): 'health',
@@ -637,7 +650,10 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     width: MediaQuery.of(context).size.width - 50,
                     height: 55,
                     borderRadius: 7,
-                    gradientColors: const [Color(0xFFFFEAAE), Color(0xFFCD9738)],
+                    gradientColors: const [
+                      Color(0xFFFFEAAE),
+                      Color(0xFFCD9738)
+                    ],
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
