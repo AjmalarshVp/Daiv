@@ -6,7 +6,7 @@ enum Environment {
 
 
 class AppConfig {
-  static const Environment _env = Environment.staging;
+  static const Environment _env = Environment.development;
 
   static String get baseUrl {
     switch (_env) {
