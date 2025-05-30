@@ -492,7 +492,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                       height: 40,
                                       width: 40,
                                       child: CustomSvgIcons(
-                                        icon: !isFav
+                                        icon: isFav
                                             ? SvgIcons.favFilledIcon
                                             : SvgIcons.favIcon,
                                       ),
