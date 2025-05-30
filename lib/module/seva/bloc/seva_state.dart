@@ -157,6 +157,9 @@ final class AllTempleByDeitiesNameFetchedState extends SevaState {
 
 final class TempleAddedFavState extends SevaState {
   final bool isAdded;
+  final int id;
 
-  TempleAddedFavState(this.isAdded);
+  TempleAddedFavState(this.isAdded,this.id);
 }
+
+final class FavLoading extends SevaState {}

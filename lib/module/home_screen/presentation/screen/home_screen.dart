@@ -58,6 +58,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
   TempleExploreModel? exploreTemples;
+  late SevaBloc sevaBloc;
 
   @override
   void initState() {
@@ -71,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
       //   setState(() => isSearchBarPinned = false);
       // }
     });
+    sevaBloc = SevaBloc(SevaRepositoryImpl());
 
     super.initState();
   }
@@ -133,7 +135,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: CustomScrollView(
                 controller: _scrollController,
                 slivers: [
-                  const SliverToBoxAdapter(child: GreetingHeader(userName: "....")
+                  const SliverToBoxAdapter(
+                      child: GreetingHeader(userName: "....")
 
                       // BlocBuilder<ProfileBloc, ProfileState>(
                       //   builder: (context, state) {
@@ -367,6 +370,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   widget.exploreTemple!.content,
                                               exploreTemples:
                                                   widget.exploreTemple,
+                                              // onFavTap: () {},
                                             ),
                                           )
                                         : const Center(
@@ -634,7 +638,7 @@ class CreateMandirBottomSheet extends StatelessWidget {
         child: Stack(
           children: [
             GestureDetector(
-              onTap: ()  {
+              onTap: () {
                 context.pop();
                 context.push(Routes.templeScreen);
               },
