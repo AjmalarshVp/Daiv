@@ -77,289 +77,292 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
       child: Column(
         children: [
           10.hGap,
-          Container(
-            width: double.maxFinite,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              image: DecorationImage(
-                  image: AssetImage(
-                    AssetsPath.punchanBg,
-                  ),
-                  fit: BoxFit.fill),
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            padding: const EdgeInsets.all(5),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: theme.primaryColor.withOpacity(0.1),
-                              spreadRadius: 1,
-                              blurRadius: 9,
-                            ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: Image.asset(
-                            AssetsPath.deepImage,
-                            fit: BoxFit.contain,
-                          ),
-                        )),
-                    // Text(
-                    //   widget.zodiac,
-                    //   style: style.bold16,
-                    // ),
-                    // Text(
-                    //   widget.zodiac.length > 0
-                    //       ? widget.zodiac[0].toUpperCase() +
-                    //           widget.zodiac.substring(1).toLowerCase()
-                    //       : '',
-                    //   style: style.bold16,
-                    // ),
-
-                    Text(
-                      getLocalizedZodiac(widget.zodiac, appLocalization),
-                      style: style.bold16,
+          Card(
+            child: Container(
+              width: double.maxFinite,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                image: DecorationImage(
+                    image: AssetImage(
+                      AssetsPath.punchanBg,
                     ),
-
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: () => context.pop(),
-                      child: Text(
-                        appLocalization.wantToChangeRashi,
-                        style: style.medium14?.copyWith(
-                          color: theme.primaryColor,
-                          decoration: TextDecoration.underline,
-                          decorationColor: theme.primaryColor,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // CustomSvgIcons(
-                    //   icon: widget.icon,
-                    //   // icon: SvgIcons.leoIcon,
-                    //   height: 40,
-                    // ),
-
-                    Image.asset(
-                      widget.icon ?? 'assets/png/default_icon.png',
-                      // Provide a default image path
-                      height: 100,
-                      width: 100,
-                      fit: BoxFit.contain,
-                    ),
-                    10.wGap,
-                    Expanded(
-                      child: PredictionText(
-                        textExtractor: (prediction) =>
-                            prediction.totalScoreText,
-                        style: style.medium14,
-                      ),
-                    ),
-                  ],
-                ),
-                15.hGap,
-                Row(
-                  children: [
-                    Container(
-                      width: 110.w,
-                      height: 85.h,
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(13),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            const Color(0xFFFFAD25).withOpacity(0.4),
-                            Colors.white.withOpacity(0.1),
-                          ],
-                        ),
-                        border: Border.all(
-                          color: theme.disabledColor.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            appLocalization.luckyColor,
-                            maxLines: 1,
-                            style: style.regular14,
-                          ),
-                          4.hGap,
-                          PredictionText(
-                            isLuckyWidget: true,
-                            textExtractor: (prediction) =>
-                                prediction.luckyColor,
-                            // For displaying the text
-                            colorExtractor: (prediction) =>
-                                prediction.luckyColorCode.toColor(),
-                            // Extract color from color code
-                            style: style.bold14,
-                          ),
-                        ],
-                      ),
-                    ),
-                    5.wGap,
-                    Container(
-                      width: 110.w,
-                      height: 85.h,
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(13),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            const Color(0xFFFFAD25).withOpacity(0.4),
-                            Colors.white.withOpacity(0.1),
-                          ],
-                        ),
-                        border: Border.all(
-                          color: theme.disabledColor.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            appLocalization.luckyNumber,
-                            maxLines: 1,
-                            style: style.regular14,
-                          ),
-                          PredictionText(
-                            textExtractor: (prediction) =>
-                                prediction.luckyNumbers.join(','),
-                            style: style.bold18,
-                          ),
-                        ],
-                      ),
-                    ),
-                    5.wGap,
-                    Container(
-                      width: 110.w,
-                      height: 85.h,
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(13),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            const Color(0xFFFFAD25).withOpacity(0.4),
-                            Colors.white.withOpacity(0.1),
-                          ],
-                        ),
-                        border: Border.all(
-                          color: theme.disabledColor.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            appLocalization.luckyGem,
-                            maxLines: 1,
-                            style: style.regular14,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                AssetsPath.ruby,
-                                fit: BoxFit.fill,
-                              ),
-                              2.wGap,
-                              PredictionText(
-                                textExtractor: (prediction) =>
-                                    prediction.luckyGem,
-                                colorExtractor: (prediction) =>
-                                    prediction.luckyGemColorCode.toColor(),
-                                style: style.bold14,
+                    fit: BoxFit.fill),
+                color: Colors.white,
+                boxShadow: [
+                  // BoxShadow(
+                  //   color: const Color(0xFF000000).withOpacity(0.14),
+                  //   blurRadius: 3,
+                  //   spreadRadius: 1,
+                  //   offset: const Offset(0, 5),
+                  // ),
+                ],
+              ),
+              padding: const EdgeInsets.all(5),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: theme.primaryColor.withOpacity(0.1),
+                                spreadRadius: 1,
+                                blurRadius: 9,
                               ),
                             ],
                           ),
-                        ],
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Image.asset(
+                              AssetsPath.deepImage,
+                              fit: BoxFit.contain,
+                            ),
+                          )),
+                      // Text(
+                      //   widget.zodiac,
+                      //   style: style.bold16,
+                      // ),
+                      // Text(
+                      //   widget.zodiac.length > 0
+                      //       ? widget.zodiac[0].toUpperCase() +
+                      //           widget.zodiac.substring(1).toLowerCase()
+                      //       : '',
+                      //   style: style.bold16,
+                      // ),
+
+                      Text(
+                        getLocalizedZodiac(widget.zodiac, appLocalization),
+                        style: style.bold16,
                       ),
-                    ),
-                  ],
-                ),
-                15.hGap,
-              ],
+
+                      const Spacer(),
+                      GestureDetector(
+                        onTap: () => context.pop(),
+                        child: Text(
+                          appLocalization.wantToChangeRashi,
+                          style: style.medium14?.copyWith(
+                            color: theme.primaryColor,
+                            decoration: TextDecoration.underline,
+                            decorationColor: theme.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // CustomSvgIcons(
+                      //   icon: widget.icon,
+                      //   // icon: SvgIcons.leoIcon,
+                      //   height: 40,
+                      // ),
+
+                      Image.asset(
+                        widget.icon ?? 'assets/png/default_icon.png',
+                        // Provide a default image path
+                        height: 75.w,
+                        width: 75.w,
+                        fit: BoxFit.contain,
+                      ),
+                      20.wGap,
+                      Expanded(
+                        child: PredictionText(
+                          textExtractor: (prediction) =>
+                              prediction.totalScoreText,
+                          style: style.medium12,
+                        ),
+                      ),
+                    ],
+                  ),
+                  15.hGap,
+                  Row(
+                    children: [
+                      Container(
+                        width: 110.w,
+                        height: 85.h,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(13),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              const Color(0xFFFFAD25).withOpacity(0.4),
+                              Colors.white.withOpacity(0.1),
+                            ],
+                          ),
+                          // border: Border.all(
+                          //   color: theme.disabledColor.withOpacity(0.3),
+                          // ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              appLocalization.luckyColor,
+                              maxLines: 1,
+                              style: style.regular12,
+                            ),
+                            4.hGap,
+                            PredictionText(
+                              isLuckyWidget: true,
+                              textExtractor: (prediction) =>
+                                  prediction.luckyColor,
+                              // For displaying the text
+                              colorExtractor: (prediction) =>
+                                  prediction.luckyColorCode.toColor(),
+                              // Extract color from color code
+                              style: style.bold10!.copyWith(fontSize: 11),
+                            ),
+                          ],
+                        ),
+                      ),
+                      5.wGap,
+                      Container(
+                        width: 110.w,
+                        height: 85.h,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(13),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              const Color(0xFFFFAD25).withOpacity(0.4),
+                              Colors.white.withOpacity(0.1),
+                            ],
+                          ),
+                          // border: Border.all(
+                          //   color: theme.disabledColor.withOpacity(0.3),
+                          // ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            13.hGap,
+                            Text(
+                              appLocalization.luckyNumber,
+                              maxLines: 1,
+                              style: style.regular12,
+                            ),
+                            PredictionText(
+                              textExtractor: (prediction) =>
+                                  prediction.luckyNumbers.join(','),
+                              style: style.bold14,
+                            ),
+                          ],
+                        ),
+                      ),
+                      5.wGap,
+                      Container(
+                        width: 105.w,
+                        height: 85.h,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(13),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              const Color(0xFFFFAD25).withOpacity(0.4),
+                              Colors.white.withOpacity(0.1),
+                            ],
+                          ),
+                          // border: Border.all(
+                          //   color: theme.disabledColor.withOpacity(0.3),
+                          // ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              appLocalization.luckyGem,
+                              maxLines: 1,
+                              style: style.regular12,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  AssetsPath.ruby,
+                                  fit: BoxFit.fill,
+                                ),
+                                2.wGap,
+                                PredictionText(
+                                  textExtractor: (prediction) =>
+                                      prediction.luckyGem,
+                                  colorExtractor: (prediction) =>
+                                      prediction.luckyGemColorCode.toColor(),
+                                  style: style.bold10,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  15.hGap,
+                ],
+              ),
             ),
           ),
           10.hGap,
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: AssetImage(
-                    AssetsPath.punchanBg,
-                  ),
-                  fit: BoxFit.fill),
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                BlocBuilder<AstroBloc, AstroState>(
-                  builder: (context, state) {
-                    if (state is AstroPredictionLoadedState) {
-                      final prediction =
-                          state.prediction; // Extract the prediction data
+          Card(
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                    image: AssetImage(
+                      AssetsPath.punchanBg,
+                    ),
+                    fit: BoxFit.fill),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  // BoxShadow(
+                  //   color: const Color(0xFF000000).withOpacity(0.14),
+                  //   blurRadius: 3,
+                  //   spreadRadius: 1,
+                  //   offset: const Offset(0, 5),
+                  // ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  BlocBuilder<AstroBloc, AstroState>(
+                    builder: (context, state) {
+                      if (state is AstroPredictionLoadedState) {
+                        final prediction =
+                            state.prediction; // Extract the prediction data
 
-                      // Dynamically create astroDetails based on prediction
-                      final astroDetails = [
-                        AstroDetailsModel(
-                            name: appLocalization.health,
-                            value: prediction.health.score.toDouble(),
-                            image: GifPath.health),
-                        AstroDetailsModel(
-                            name: appLocalization.money,
-                            value: prediction.money.score.toDouble(),
-                            image: GifPath.moneyIcon),
-                        AstroDetailsModel(
-                            name: appLocalization.love,
-                            value: prediction.love.score.toDouble(),
-                            image: GifPath.loveIcon),
-                        AstroDetailsModel(
-                            name: appLocalization.career,
-                            value: prediction.career.score.toDouble(),
-                            image: GifPath.careerIcon),
-                      ];
+                        // Dynamically create astroDetails based on prediction
+                        final astroDetails = [
+                          AstroDetailsModel(
+                              name: appLocalization.health,
+                              value: prediction.health.score.toDouble(),
+                              image: GifPath.health),
+                          AstroDetailsModel(
+                              name: appLocalization.money,
+                              value: prediction.money.score.toDouble(),
+                              image: GifPath.moneyIcon),
+                          AstroDetailsModel(
+                              name: appLocalization.love,
+                              value: prediction.love.score.toDouble(),
+                              image: GifPath.loveIcon),
+                          AstroDetailsModel(
+                              name: appLocalization.career,
+                              value: prediction.career.score.toDouble(),
+                              image: GifPath.careerIcon),
+                        ];
 
-                      return Row(
-                        children: List.generate(
-                          astroDetails.length,
-                          (idx) => Expanded(
-                            child: GestureDetector(
+                        return Row(
+                          children: List.generate(
+                            astroDetails.length,
+                            (idx) => GestureDetector(
                               onTap: () {
                                 // Update selected details
                                 setState(() {
@@ -367,312 +370,315 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                   selectedAstro = idx;
                                 });
                               },
-                              child: Column(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(
-                                        1.5), // Space for the border
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 10,
-                                          spreadRadius: 2,
-                                          offset: const Offset(0, 4),
-                                        ),
-                                      ],
-                                      // Apply gradient border only when selected
-                                      gradient: idx == selectedAstro
-                                          ? const LinearGradient(
-                                              colors: [
-                                                Color(0xFFCD9738),
-                                                Color(0xFFFFEAAE),
-                                                Color(0xFFCD9738),
-                                                Color(0xFFFFEAAE),
-                                                Color(0xFFFFEAAE),
-                                                Color(0xFFCD9738),
-                                              ],
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                            )
-                                          : null, // No gradient if not selected
-                                    ),
-                                    child: Container(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 4,top: 10),
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(
+                                          2), // Space for the border
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(20),
-                                        color: Colors
-                                            .white, // Inner content background color
-                                      ),
-                                      padding: const EdgeInsets.all(10),
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          // Increased size of the CircularProgressIndicator
-                                          Padding(
-                                            padding: const EdgeInsets.all(8),
-                                            child: SizedBox(
-                                              width: 50,
-                                              // Increase width for larger circle
-                                              height: 50,
-                                              // Increase height for larger circle
-                                              child: AnimatedGradientProgress(
-                                                targetValue:
-                                                    astroDetails[idx].value /
-                                                        100.0,
-                                                strokeWidth: 5,
-                                                gradientColors: astroDetails[
-                                                                idx]
-                                                            .value <
-                                                        25
-                                                    ? [
-                                                        const Color(0xFFEB3434),
-                                                        Color(0xFFFF6B6B)
-                                                      ]
-                                                    : (astroDetails[idx].value <
-                                                            60
-                                                        ? [
-                                                            Color(0xFFF2CF66),
-                                                            Color(0xFFF2CF66)
-                                                                .withOpacity(
-                                                                    0.6),
-                                                            Color(0xFFF2CF66),
-                                                          ]
-                                                        : [
-                                                            Color(0xFF06CC34),
-                                                            Color(0xFF06CC34)
-                                                                .withOpacity(
-                                                                    0.6),
-
-                                                            // Color(0xFF9CFFAC)
-                                                          ]),
-                                              ),
-
-                                              // GradientCircularProgressIndicator(
-                                              //   value: astroDetails[idx].value / 100.0,
-                                              //   strokeWidth: 6,
-                                              //   gradientColors: astroDetails[idx].value < 25
-                                              //       ? [Colors.red, Colors.redAccent]
-                                              //       : (astroDetails[idx].value < 60
-                                              //       ? [Colors.orange, Colors.yellow]
-                                              //       : [Colors.green, Colors.lightGreenAccent]),
-                                              // ),
-
-                                              // CircularProgressIndicator(
-                                              //   value: astroDetails[idx].value /
-                                              //       100.0,
-                                              //   strokeWidth: 6,
-                                              //   // Increase stroke width for thicker border
-                                              //   color: astroDetails[idx].value <
-                                              //           25
-                                              //       ? Color(0xFFEB3434)
-                                              //       : (astroDetails[idx]
-                                              //                       .value >=
-                                              //                   25 &&
-                                              //               astroDetails[idx]
-                                              //                       .value <
-                                              //                   60
-                                              //           ? Color(0xFFF2CF66)
-                                              //           : Color(0xFF06CC34)),
-                                              //   strokeCap: StrokeCap.round,
-                                              // ),
-                                            ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.1),
+                                            blurRadius: 10,
+                                            spreadRadius: 2,
+                                            offset: const Offset(0, 4),
                                           ),
-                                          Positioned(
-                                            top: 15,
-                                            // Adjust this to ensure the text stays properly positioned
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(10.0),
+                                        ],
+                                        // Apply gradient border only when selected
+                                        gradient: idx == selectedAstro
+                                            ? const LinearGradient(
+                                                colors: [
+                                                  Color(0xFFCD9738),
+                                                  Color(0xFFFFEAAE),
+                                                  Color(0xFFCD9738),
+                                                  Color(0xFFFFEAAE),
+                                                  Color(0xFFFFEAAE),
+                                                  Color(0xFFCD9738),
+                                                ],
+                                                begin: Alignment.topLeft,
+                                                end: Alignment.bottomRight,
+                                              )
+                                            : null, // No gradient if not selected
+                                      ),
+                                      child:
+                                          // Container(
+                                          //   decoration: BoxDecoration(
+                                          //     borderRadius: BorderRadius.circular(20),
+                                          //     color: Colors
+                                          //         .white, // Inner content background color
+                                          //   ),
+                                          //   padding: const EdgeInsets.all(10),
+                                          //   child: Stack(
+                                          //     alignment: Alignment.center,
+                                          //     children: [
+                                          //       // Increased size of the CircularProgressIndicator
+                                          //       Padding(
+                                          //         padding: const EdgeInsets.all(8),
+                                          //         child: SizedBox(
+                                          //           width: 50,
+                                          //           // Increase width for larger circle
+                                          //           height: 50,
+                                          //           // Increase height for larger circle
+                                          //           child: AnimatedGradientProgress(
+                                          //             targetValue:
+                                          //                 astroDetails[idx].value /
+                                          //                     100.0,
+                                          //             strokeWidth: 5,
+                                          //             gradientColors: astroDetails[
+                                          //                             idx]
+                                          //                         .value <
+                                          //                     25
+                                          //                 ? [
+                                          //                     const Color(0xFFEB3434),
+                                          //                     Color(0xFFFF6B6B)
+                                          //                   ]
+                                          //                 : (astroDetails[idx].value <
+                                          //                         60
+                                          //                     ? [
+                                          //                         Color(0xFFF2CF66),
+                                          //                         Color(0xFFF2CF66)
+                                          //                             .withOpacity(
+                                          //                                 0.6),
+                                          //                         Color(0xFFF2CF66),
+                                          //                       ]
+                                          //                     : [
+                                          //                         Color(0xFF06CC34),
+                                          //                         Color(0xFF06CC34)
+                                          //                             .withOpacity(
+                                          //                                 0.6),
+                                          //
+                                          //                         // Color(0xFF9CFFAC)
+                                          //                       ]),
+                                          //           ),
+                                          //
+                                          //           // GradientCircularProgressIndicator(
+                                          //           //   value: astroDetails[idx].value / 100.0,
+                                          //           //   strokeWidth: 6,
+                                          //           //   gradientColors: astroDetails[idx].value < 25
+                                          //           //       ? [Colors.red, Colors.redAccent]
+                                          //           //       : (astroDetails[idx].value < 60
+                                          //           //       ? [Colors.orange, Colors.yellow]
+                                          //           //       : [Colors.green, Colors.lightGreenAccent]),
+                                          //           // ),
+                                          //
+                                          //           // CircularProgressIndicator(
+                                          //           //   value: astroDetails[idx].value /
+                                          //           //       100.0,
+                                          //           //   strokeWidth: 6,
+                                          //           //   // Increase stroke width for thicker border
+                                          //           //   color: astroDetails[idx].value <
+                                          //           //           25
+                                          //           //       ? Color(0xFFEB3434)
+                                          //           //       : (astroDetails[idx]
+                                          //           //                       .value >=
+                                          //           //                   25 &&
+                                          //           //               astroDetails[idx]
+                                          //           //                       .value <
+                                          //           //                   60
+                                          //           //           ? Color(0xFFF2CF66)
+                                          //           //           : Color(0xFF06CC34)),
+                                          //           //   strokeCap: StrokeCap.round,
+                                          //           // ),
+                                          //         ),
+                                          //       ),
+                                          //       Positioned(
+                                          //         top: 15,
+                                          //         // Adjust this to ensure the text stays properly positioned
+                                          //         child: Padding(
+                                          //           padding:
+                                          //               const EdgeInsets.all(10.0),
+                                          //           child: Text(
+                                          //             "${astroDetails[idx].value.toInt()}%",
+                                          //             style: style.boldGrey14,
+                                          //           ),
+                                          //         ),
+                                          //       ),
+                                          //     ],
+                                          //   ),
+                                          // ),
+
+                                          Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(20),
+                                          color: Colors
+                                              .white, // Inner content background color
+                                        ),
+                                        padding: const EdgeInsets.all(10),
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.all(8),
+                                              child: CircularProgressIndicator(
+                                                value: astroDetails[idx].value /
+                                                    100.0,
+                                                strokeWidth: 5,
+                                                color: astroDetails[idx].value <
+                                                        25
+                                                    ? Color(0xFFEB3434)
+                                                    : (astroDetails[idx].value >=
+                                                                25 &&
+                                                            astroDetails[idx]
+                                                                    .value <
+                                                                60
+                                                        ? Color(0xFFF2CF66)
+                                                        : Color(0xFF06CC34)),
+                                                strokeCap: StrokeCap.round,
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.all(10.0),
                                               child: Text(
                                                 "${astroDetails[idx].value.toInt()}%",
                                                 style: style.boldGrey14,
                                               ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ),
-
-                                    // Container(
-                                    //
-                                    //   decoration: BoxDecoration(
-                                    //     borderRadius: BorderRadius.circular(
-                                    //         20),
-                                    //     color: Colors
-                                    //         .white, // Inner content background color
-                                    //   ),
-                                    //   padding: const EdgeInsets.all(10),
-                                    //   child: Stack(
-                                    //     alignment: Alignment.center,
-                                    //     children: [
-                                    //       Padding(
-                                    //         padding: const EdgeInsets.all(8),
-                                    //         child: CircularProgressIndicator(
-                                    //           value:
-                                    //               astroDetails[idx].value / 100.0,
-                                    //           strokeWidth: 5,
-                                    //           color: astroDetails[idx].value < 25
-                                    //               ? Color(0xFFEB3434)
-                                    //               : (astroDetails[idx].value >=
-                                    //                           25 &&
-                                    //                       astroDetails[idx]
-                                    //                               .value <
-                                    //                           60
-                                    //                   ? Color(0xFFF2CF66)
-                                    //                   : Color(0xFF06CC34)),
-                                    //           strokeCap: StrokeCap.round,
-                                    //         ),
-                                    //       ),
-                                    //       Padding(
-                                    //         padding: const EdgeInsets.all(10.0),
-                                    //         child: Text(
-                                    //           "${astroDetails[idx].value.toInt()}%",
-                                    //           style: style.boldGrey14,
-                                    //         ),
-                                    //       ),
-                                    //     ],
-                                    //   ),
-                                    // ),
-                                  ),
-                                  5.hGap,
-                                  Text(astroDetails[idx].name),
-                                ],
+                                    5.hGap,
+                                    Text(astroDetails[idx].name),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    } else if (state is AstroLoadingState) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state is AstroErrorState) {
-                      return Center(
-                          child: Text(
-                              '${appLocalization.error}: ${state.message}',
-                              style: style.medium14));
-                    } else {
-                      return Center(
-                          child: Text(appLocalization.selectRashi,
-                              style: style.medium14));
-                    }
-                  },
-                ),
-                25.hGap,
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(
-                          color: theme.disabledColor,
-                        ),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 10,
-                        horizontal: 15,
-                      ),
-                      child: Column(
-                        children: [
-                          Text('${currAstroDetail?.name}'),
-                          10.hGap,
-                          Gif(
-                            autostart: Autostart.loop,
-                            height: 50,
-                            width: 50,
-                            image: AssetImage(
-                              currAstroDetail?.image ?? '',
-                            ),
-                          ),
-                          // Image.asset(currAstroDetail?.image ?? ''),
-                        ],
-                      ),
-                    ),
-                    10.wGap,
-                    SizedBox(
-                      width: 245.w,
-                      child: PredictionText(
-                        textExtractor: (prediction) {
-                          final appLocalization = AppLocalizations.of(context)!;
-
-                          final categoryMap = {
-                            appLocalization.health.toLowerCase(): 'health',
-                            appLocalization.money.toLowerCase(): 'money',
-                            appLocalization.love.toLowerCase(): 'love',
-                            appLocalization.career.toLowerCase(): 'career',
-                          };
-                          final key = categoryMap[
-                                  currAstroDetail?.name.toLowerCase()] ??
-                              '';
-
-                          // switch (currAstroDetail?.name.toLowerCase()) {
-
-                          switch (key) {
-                            case 'health':
-                              return prediction.health.splitResponse;
-                            case 'money':
-                              return prediction.money.splitResponse;
-                            case 'love':
-                              return prediction.love.splitResponse;
-                            case 'career':
-                              return prediction.career.splitResponse;
-                            default:
-                              // Fetch the localized fallback message for 'no prediction available'
-                              return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
-                          }
-                        },
-                        style: style.medium14,
-                      ),
-                    ),
-                  ],
-                ),
-                20.hGap,
-                GradientBorderContainer(
-                  padding: EdgeInsets.zero,
-                  width: MediaQuery.of(context).size.width - 50,
-                  height: 55,
-                  borderRadius: 7,
-                  gradientColors: const [Color(0xFFFFEAAE), Color(0xFFCD9738)],
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
+                        );
+                      } else if (state is AstroLoadingState) {
+                        return const Center(child: CircularProgressIndicator());
+                      } else if (state is AstroErrorState) {
+                        return Center(
+                            child: Text(
+                                '${appLocalization.error}: ${state.message}',
+                                style: style.medium14));
+                      } else {
+                        return Center(
+                            child: Text(appLocalization.selectRashi,
+                                style: style.medium14));
+                      }
+                    },
+                  ),
+                  25.hGap,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "See Remedies ",
-                        style: TextStyle(fontSize: 17),
-                      ),
-                      5.wGap,
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: CustomSvgIcons(
-                          icon: SvgIcons.forward_arow,
-                          height: 15,
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
                         ),
-                      )
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: 15,
+                        ),
+                        child: Column(
+                          children: [
+                            Text('${currAstroDetail?.name}'),
+                            10.hGap,
+                            Gif(
+                              autostart: Autostart.loop,
+                              height: 50,
+                              width: 50,
+                              image: AssetImage(
+                                currAstroDetail?.image ?? '',
+                              ),
+                            ),
+                            // Image.asset(currAstroDetail?.image ?? ''),
+                          ],
+                        ),
+                      ),
+                      10.wGap,
+                      SizedBox(
+                        width: 237.w,
+                        child: PredictionText(
+                          textExtractor: (prediction) {
+                            final appLocalization = AppLocalizations.of(context)!;
+
+                            final categoryMap = {
+                              appLocalization.health.toLowerCase(): 'health',
+                              appLocalization.money.toLowerCase(): 'money',
+                              appLocalization.love.toLowerCase(): 'love',
+                              appLocalization.career.toLowerCase(): 'career',
+                            };
+                            final key = categoryMap[
+                                    currAstroDetail?.name.toLowerCase()] ??
+                                '';
+
+                            // switch (currAstroDetail?.name.toLowerCase()) {
+
+                            switch (key) {
+                              case 'health':
+                                return prediction.health.splitResponse;
+                              case 'money':
+                                return prediction.money.splitResponse;
+                              case 'love':
+                                return prediction.love.splitResponse;
+                              case 'career':
+                                return prediction.career.splitResponse;
+                              default:
+                                // Fetch the localized fallback message for 'no prediction available'
+                                return '${AppLocalizations.of(context)?.noPrediction ?? 'No prediction available for'} ${currAstroDetail?.name}.';
+                            }
+                          },
+                          style: style.medium12,
+                        ),
+                      ),
                     ],
                   ),
-                ),
-                15.hGap,
-                // CommonElevatedButton(
-                //   label: 'S',
-                //   bgColor: Colors.white,
-                //   shadow: true,
-                //   buttonWidget: Padding(
-                //     padding: const EdgeInsets.symmetric(horizontal: 15),
-                //     child: Row(
-                //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //       children: [
-                //         const Text('See remedies'),
-                //         CustomSvgIcons(icon: SvgIcons.forward_arow),
-                //
-                //     // context.push(Routes.profileLandingPage);
-                //
-                //     ],
-                //     ),
-                //   ),
-                //     onPressed: () => context.push(Routes.sacredSolutionsScreen),
-                // )
-              ],
+                  20.hGap,
+                  GradientBorderContainer(
+                    padding: EdgeInsets.zero,
+                    width: MediaQuery.of(context).size.width - 50,
+                    height: 55,
+                    borderRadius: 7,
+                    gradientColors: const [Color(0xFFFFEAAE), Color(0xFFCD9738)],
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          "See Remedies ",
+                          style: TextStyle(fontSize: 17),
+                        ),
+                        5.wGap,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: CustomSvgIcons(
+                            icon: SvgIcons.forward_arow,
+                            height: 15,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  15.hGap,
+                  // CommonElevatedButton(
+                  //   label: 'S',
+                  //   bgColor: Colors.white,
+                  //   shadow: true,
+                  //   buttonWidget: Padding(
+                  //     padding: const EdgeInsets.symmetric(horizontal: 15),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         const Text('See remedies'),
+                  //         CustomSvgIcons(icon: SvgIcons.forward_arow),
+                  //
+                  //     // context.push(Routes.profileLandingPage);
+                  //
+                  //     ],
+                  //     ),
+                  //   ),
+                  //     onPressed: () => context.push(Routes.sacredSolutionsScreen),
+                  // )
+                ],
+              ),
             ),
           ),
         ],

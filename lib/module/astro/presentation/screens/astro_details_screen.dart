@@ -186,12 +186,13 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                   },
                   builder: (context, state) {
                     if (state is AstroLoadingState) {
-                      return const Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CircularProgressIndicator(),
-                        ],
-                      );
+                      return const Center(child: CircularProgressIndicator(),);
+                      //   const Column(
+                      //   mainAxisAlignment: MainAxisAlignment.center,
+                      //   children: [
+                      //     CircularProgressIndicator(),
+                      //   ],
+                      // );
                     } else if (state is AstroPredictionLoadedState) {
                       // Update astroDetails with new state data
 

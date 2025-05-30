@@ -36,7 +36,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     "Tithi: Dwitiya",
     "Nakshatra: Anuradha",
     "Paksha: Krishna Paksha",
-    "Yoga:Siva              "
+    // "Yoga:Siva              "
   ];
 
   int _messageIndex = 0;
