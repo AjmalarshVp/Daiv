@@ -210,7 +210,7 @@ class _TempleScreenState extends State<TempleScreen>
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    const avatarSpacing = 40.0;
+    double avatarSpacing = 40.w;
     final appLocalizations = AppLocalizations.of(context)!;
     final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
     return MultiBlocProvider(
@@ -265,7 +265,7 @@ class _TempleScreenState extends State<TempleScreen>
                 appBar: isDownloading && !isTutorialComplete
                     ? null
                     : PreferredSize(
-                        preferredSize: Size.fromHeight(115.h),
+                        preferredSize: Size.fromHeight(115.w),
                         child: BlocBuilder<TempleBloc, TempleState>(
                             buildWhen: (pre, cur) {
                           return (cur is TempleGodState);
