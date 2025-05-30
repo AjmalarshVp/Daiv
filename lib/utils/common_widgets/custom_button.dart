@@ -4,6 +4,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:touch_ripple_effect/touch_ripple_effect.dart';
 
 class CommonElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -54,85 +55,106 @@ class CommonElevatedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: isDisable ? null : onPressed,
-      child: Container(
-        height: height ?? MediaQuery.of(context).size.height * 0.07,
-        width: width,
-        // padding: EdgeInsets.symmetric(horizontal: 10.w),
-        decoration: BoxDecoration(
-          image: isDisable || gradient != null || bgColor != null
-              ? null
-              : const DecorationImage(
-                  image: AssetImage(
-                    AssetsPath.commonButtonBg,
-                  ),
-                  fit: BoxFit.fill),
-          boxShadow: shadow!
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
-                    spreadRadius: 4,
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  )
-                ]
-              : [],
-          color: isDisable
-              ? bgColor ?? themeData.disabledColor
-              : isBorderEnable
-                  ? const Color(0xff141317)
-                  : bgColor,
-          border: isBorderEnable
-              ? Border.all(
-                  color:
-                      color != null ? color! : Theme.of(context).disabledColor,
-                  width: 1)
-              : null,
-          borderRadius: _defaultBorderRadius,
-          gradient: bgColor != null
-              ? null
-              : isBorderEnable
-                  ? const LinearGradient(
-                      // colors: [Color(0xff141317), Color(0xff141317)])
-                      colors: [
-                          Color(0xffee953b),
-                          Color(0xffee953b),
-                        ])
-                  : isDisable
-                      ? null
-                      : gradient ??
-                          themeData
-                              .extension<ButtonWithBorder>()!
-                              .buttonStyle
-                              .backgroundColor,
-        ),
-        child: isLoading!
-            ? const Center(
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                ),
+    return TouchRippleEffect(
+      rippleColor:
+          isDisable ? Colors.grey : bgColor ?? Theme.of(context).primaryColor,
+      height: height ?? MediaQuery.of(context).size.height * 0.07,
+      width: width,
+      shadow: shadow!
+          ? [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.3),
+                spreadRadius: 4,
+                blurRadius: 10,
+                offset: const Offset(0, 3),
               )
-            : buttonWidget ??
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      label.isNotEmpty ? label : "",
-                      style: labelTStyle ??
-                          Theme.of(context)
-                              .extension<TextStyleThemeExtension>()!
-                              .bold16!
-                              .copyWith(color: textColor ?? Colors.white),
-                    ),
-                    if (suffixWidget != null) ...[
-                      const SizedBox(
-                        width: 10,
+            ]
+          : [],
+      borderRadius: _defaultBorderRadius,
+      child: Padding(
+        padding: const EdgeInsets.all(0),
+        child: GestureDetector(
+          onTap: isDisable ? null : onPressed,
+          child: Container(
+            height: height ?? MediaQuery.of(context).size.height * 0.07,
+            width: width,
+            // padding: EdgeInsets.symmetric(horizontal: 10.w),
+            decoration: BoxDecoration(
+              image: isDisable || gradient != null || bgColor != null
+                  ? null
+                  : const DecorationImage(
+                      image: AssetImage(
+                        AssetsPath.commonButtonBg,
                       ),
-                      suffixWidget!
+                      fit: BoxFit.fill),
+              boxShadow: shadow!
+                  ? [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.3),
+                        spreadRadius: 4,
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
+                      )
                     ]
-                  ],
-                ),
+                  : [],
+              color: isDisable
+                  ? bgColor ?? themeData.disabledColor
+                  : isBorderEnable
+                      ? const Color(0xff141317)
+                      : bgColor,
+              border: isBorderEnable
+                  ? Border.all(
+                      color: color != null
+                          ? color!
+                          : Theme.of(context).disabledColor,
+                      width: 1)
+                  : null,
+              borderRadius: _defaultBorderRadius,
+              gradient: bgColor != null
+                  ? null
+                  : isBorderEnable
+                      ? const LinearGradient(
+                          // colors: [Color(0xff141317), Color(0xff141317)])
+                          colors: [
+                              Color(0xffee953b),
+                              Color(0xffee953b),
+                            ])
+                      : isDisable
+                          ? null
+                          : gradient ??
+                              themeData
+                                  .extension<ButtonWithBorder>()!
+                                  .buttonStyle
+                                  .backgroundColor,
+            ),
+            child: isLoading!
+                ? const Center(
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                    ),
+                  )
+                : buttonWidget ??
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          label.isNotEmpty ? label : "",
+                          style: labelTStyle ??
+                              Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()!
+                                  .bold16!
+                                  .copyWith(color: textColor ?? Colors.white),
+                        ),
+                        if (suffixWidget != null) ...[
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          suffixWidget!
+                        ]
+                      ],
+                    ),
+          ),
+        ),
       ),
     );
   }

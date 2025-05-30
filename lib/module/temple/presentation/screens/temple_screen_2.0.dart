@@ -1323,7 +1323,7 @@ class _TempleScreenState extends State<TempleScreen>
               : [],
         ),
         child: CircleAvatar(
-          radius: isCenter ? 25 : 27,
+          radius: isCenter ? 25.w : 27.w,
           backgroundImage: FileImage(File(images[index].parentDietyUrl)),
         ),
       ),
