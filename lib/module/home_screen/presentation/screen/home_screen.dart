@@ -106,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
         listener: (context, state) {
           if (state is CreateYourDaivMandirState) {
             final resp = state.madir;
-            if (resp.dietyBannerUrl != null) {
+            if (resp.dietyBannerUrl == null) {
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
