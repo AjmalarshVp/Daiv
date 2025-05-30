@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AuthWidget extends StatefulWidget {
   const AuthWidget(
@@ -242,6 +243,18 @@ class _AuthWidgetState extends State<AuthWidget> {
                       label: appLocalizations.generateOTP,
                       isLoading: value == 3,
                       isDisable: (value == 0 || value == 2) ? true : false,
+                    ),
+                    10.hGap,
+                    TextButton(
+                      onPressed: () => context.push(Routes.mainTab),
+                      child: Text(
+                        appLocalizations.doItLater,
+                        style: theme
+                            .extension<TextStyleThemeExtension>()!
+                            .bold14!
+                            .copyWith(
+                                color: const Color(0xff8C5E26), fontSize: 15),
+                      ),
                     )
                   ],
                 );

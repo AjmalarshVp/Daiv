@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_card_gradients.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
@@ -13,6 +14,7 @@ import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,6 +61,7 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
   List<DietyModel> allDeity = [];
   List<DietyModel> filteredDeity = [];
   String downloadPercentageWithMessage = '';
+  final SecureStorage prefs = SecureStorage();
 
   @override
   void initState() {
@@ -77,6 +80,13 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
           .where((deity) => deity.name.toLowerCase().contains(lowerQuery))
           .toList();
     });
+  }
+
+  storeTempleId(int index) async {
+    await prefs.write(
+        key: SecureStorageEnum.isLastTempleId.name, value: index.toString());
+
+    print("......storindex......$index");
   }
 
   @override
@@ -345,6 +355,8 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                               i.imageList,
                             );
                           }
+
+                          storeTempleId(int.parse(selectedIndex.last));
                           HiveHelper.saveSelectedDeities(
                             selectedIndex.map((e) => int.parse(e)).toList(),
                           ).then((v) {

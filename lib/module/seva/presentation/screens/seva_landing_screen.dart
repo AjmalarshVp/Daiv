@@ -359,6 +359,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   child: TempleExploreWidget(
                                     temples: exploreTemples!.content,
                                     exploreTemples: exploreTemples,
+                                    // onFavTap: () {
+                                    //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
+                                    // },
                                   ),
                                 ),
                               )

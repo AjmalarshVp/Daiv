@@ -48,6 +48,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
   @override
   void initState() {
     super.initState();
+    context.read<ProfileBloc>().add(FetchUserProfileEvent());
+
     // checkSession();
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       setState(() {
@@ -136,22 +138,33 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                 // mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${getGreeting(context)}",
+                                    "Hi, ",
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleMedium
                                         ?.copyWith(fontWeight: FontWeight.bold),
                                   ),
+                                  // Text(
+                                  //   "${getGreeting(context)}",
+                                  //   style: Theme.of(context)
+                                  //       .textTheme
+                                  //       .titleMedium
+                                  //       ?.copyWith(fontWeight: FontWeight.bold),
+                                  // ),
                                   3.wGap,
                                   isLoading
                                       ? SizedBox()
-                                      : Text(
-                                          widget.userName ?? 'User',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium
-                                              ?.copyWith(
-                                                  fontWeight: FontWeight.bold),
+                                      : Expanded(
+                                          child: Text(
+                                            userData?.fullName ?? "User",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         ),
                                 ],
                               ),
