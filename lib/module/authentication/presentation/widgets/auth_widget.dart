@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -246,7 +247,10 @@ class _AuthWidgetState extends State<AuthWidget> {
                     ),
                     10.hGap,
                     TextButton(
-                      onPressed: () => context.push(Routes.mainTab),
+                      onPressed: () {
+                        AuthService.setLoginStatus(false);
+                        context.push(Routes.mainTab);
+                      },
                       child: Text(
                         appLocalizations.doItLater,
                         style: theme
