@@ -351,7 +351,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       extra: temple,
                     ),
               child: Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: EdgeInsets.only(right: 15.w),
                 child: index > 3
                     ? GestureDetector(
                         onTap: () {
@@ -398,7 +398,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                     : Stack(
                         children: [
                           Container(
-                            width: size.width / 1.8,
+                            width: size.width / 2.4,
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(1),
                               borderRadius: BorderRadius.circular(12),
@@ -420,11 +420,11 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                             temple.templeThumbnailUrl ?? '',
                                             errorBuilder: (_, __, ___) =>
                                                 SizedBox(
-                                              height: 190.h,
+                                              height: 150.h,
                                               width: double.maxFinite,
                                             ),
                                             fit: BoxFit.cover,
-                                            height: 190.h,
+                                            height: 150.h,
                                             width: double.maxFinite,
                                           ),
                                         ),
@@ -491,8 +491,8 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           BlocBuilder<SevaBloc, SevaState>(
                             builder: (context, state) {
                               return Positioned(
-                                right: 25.w,
-                                top: 25.w,
+                                right: 13.w,
+                                top: 20.w,
                                 // right: firstFavLoading ||
                                 //         isFavLoading &&
                                 //             loadingTempleId == temple.templeId
