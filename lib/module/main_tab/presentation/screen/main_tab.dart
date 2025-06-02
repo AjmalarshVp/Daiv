@@ -4,6 +4,7 @@ import 'package:app_links/app_links.dart';
 import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/domain/home_repository.dart';
@@ -70,6 +71,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    authCheck();
     if (HiveHelper.getSelectedFiles().length < 5) {
       _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl())
         ..add(GetAllDeity(isFirst: true));
@@ -93,6 +95,10 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     notification.permissionRequest();
     notification.initialize();
+  }
+
+  authCheck() async {
+    await AuthService.initialize();
   }
 
   String homeIcon = SvgIcons.homeIcon;
