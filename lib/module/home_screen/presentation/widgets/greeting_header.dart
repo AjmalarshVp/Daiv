@@ -8,6 +8,7 @@ import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/widgets/profile_card.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
@@ -123,11 +124,25 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                 backgroundImage:
                                     NetworkImage(userData!.profilePicturePath),
                               )
-                            : const CircleAvatar(
-                                radius: 26,
-                                backgroundImage:
-                                    AssetImage(AssetsPath.daivLogo),
-                              ),
+                            : CircleAvatar(
+                                 radius: 22.w,
+                                backgroundColor: Colors.transparent,
+                                child: ProfileImageWidget(
+                                  isHome: true,
+                                  profilepic:
+                                      userData?.profilePicturePath ?? '',
+                                  gender: userData?.gender ?? '',
+                                )
+
+                                // userData!.gender != null
+                                //     ? CustomSvgIcons(
+                                //         icon: userData!.gender.toUpperCase == "MALE"
+                                //             ? SvgIcons.maleIcon
+                                //             : SvgIcons.femaleIcon,
+                                //         height: 60,
+                                //       )
+                                //     : Image.asset(AssetsPath.daivLogo),
+                                ),
                         10.wGap,
                         Expanded(
                           child: Column(

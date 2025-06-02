@@ -89,7 +89,6 @@ dependencies:
   touch_ripple_effect: ^2.5.3
 
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

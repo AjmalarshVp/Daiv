@@ -6,6 +6,7 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -326,6 +327,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
             isFavLoading = true;
           } else if (state is TempleAddedFavState) {
             isFavLoading = false;
+            if (!state.isAdded) {
+              setState(() {
+                final current = favMap[state.id] ?? false;
+                favMap[state.id] = !current;
+              });
+            }
           }
         },
         child: ListView.builder(
@@ -484,8 +491,18 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           BlocBuilder<SevaBloc, SevaState>(
                             builder: (context, state) {
                               return Positioned(
-                                right: 25,
-                                top: 25,
+                                right: 25.w,
+                                top: 25.w,
+                                // right: firstFavLoading ||
+                                //         isFavLoading &&
+                                //             loadingTempleId == temple.templeId
+                                //     ? 45
+                                //     : 25,
+                                // top: firstFavLoading ||
+                                //         isFavLoading &&
+                                //             loadingTempleId == temple.templeId
+                                //     ? 35
+                                //     : 25,
                                 child: GestureDetector(
                                   onTap: !AuthService.isLoggedIn
                                       ? () {
@@ -506,23 +523,25 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                                 temple.templeId.toString()),
                                           );
                                         },
-                                  child: firstFavLoading ||
-                                          isFavLoading &&
-                                              loadingTempleId == temple.templeId
-                                      ? const SizedBox(
-                                          height: 10,
-                                          width: 10,
-                                          child: CircularProgressIndicator(),
-                                        )
-                                      : SizedBox(
-                                          height: 40,
-                                          width: 40,
-                                          child: CustomSvgIcons(
-                                            icon: isFav
-                                                ? SvgIcons.favFilledIcon
-                                                : SvgIcons.heartIcon,
-                                          ),
-                                        ),
+                                  child:
+                                      // firstFavLoading ||
+                                      //         isFavLoading &&
+                                      //             loadingTempleId == temple.templeId
+                                      //     ? const SizedBox(
+                                      //         height: 10,
+                                      //         width: 10,
+                                      //         child: CircularProgressIndicator(),
+                                      //       )
+                                      //     :
+                                      SizedBox(
+                                    height: 40,
+                                    width: 40,
+                                    child: CustomSvgIcons(
+                                      icon: isFav
+                                          ? SvgIcons.favFilledIcon
+                                          : SvgIcons.heartIcon,
+                                    ),
+                                  ),
                                 ),
                               );
                             },

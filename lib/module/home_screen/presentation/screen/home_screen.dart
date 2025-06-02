@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : widget.banner.isNotEmpty
                                 ? Padding(
                                     padding: EdgeInsets.only(
-                                        right: 10.w, left: 10.w, bottom: 12.h),
+                                        right: 10.w, left: 10.w, bottom: 5.h),
                                     child: FlutterCarousel.builder(
                                       itemCount: widget.banner.length,
                                       itemBuilder: (BuildContext context,
@@ -225,6 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             _currentBannerIndex = index;
                                           });
                                         },
+                                        showIndicator: false,
                                         autoPlay: true,
                                         viewportFraction: 1,
                                         floatingIndicator: false,
@@ -232,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         indicatorMargin: 10,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.2,
+                                                0.178,
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
@@ -251,26 +252,32 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   )
                                 : const SizedBox(),
-
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: List.generate(
-                        //     widget.banner.length,
-                        //     (index) => AnimatedContainer(
-                        //       duration: const Duration(milliseconds: 300),
-                        //       margin: const EdgeInsets.symmetric(horizontal: 4),
-                        //       width: _currentBannerIndex == index ? 15 : 10,
-                        //       height: _currentBannerIndex == index ? 15 : 10,
-                        //       decoration: BoxDecoration(
-                        //         shape: BoxShape.circle,
-                        //         color: _currentBannerIndex == index
-                        //             ? Theme.of(context).primaryColor
-                        //             : Colors.grey[400],
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-                        9.hGap,
+                        SizedBox(
+                          height: 15.h,
+                          child: Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(
+                                widget.banner.length,
+                                (index) => AnimatedContainer(
+                                  duration: const Duration(milliseconds: 300),
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  width: _currentBannerIndex == index ? 9 : 6,
+                                  height: _currentBannerIndex == index ? 9 : 6,
+                                  decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: _currentBannerIndex == index
+                                          ? Theme.of(context).primaryColor
+                                          : Theme.of(context)
+                                              .primaryColor
+                                              .withOpacity(0.4)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        20.hGap,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -621,8 +628,8 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
                   onTap: !AuthService.isLoggedIn
                       ? () => showLoginPromptDialog(context)
                       : () {
-                    context.push(Routes.globalSearchScreen);
-                  },
+                          context.push(Routes.globalSearchScreen);
+                        },
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     height: 60,
