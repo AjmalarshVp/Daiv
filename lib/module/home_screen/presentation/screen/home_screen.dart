@@ -259,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         //     ),
                         //   ),
                         // ),
-                         9.hGap,
+                        9.hGap,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -460,7 +460,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_right_bottom,
                                 isTopIcon: true,
                                 isRightSide: true,
-                                onTap: () {},
+                                onTap: () => !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : null,
                               ),
                             ],
                           ),
