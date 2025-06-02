@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
@@ -9,6 +10,7 @@ import 'package:daiv/module/home_screen/presentation/widgets/daily_dive.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -842,22 +844,21 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     bg: AssetsPath.daily_right_top,
                     isTopIcon: false,
                     isRightSide: true,
-                    onTap: () {
-                      context.push(Routes.tarotCardScreen);
-                    },
+                    onTap: () => !AuthService.isLoggedIn
+                        ? showLoginPromptDialog(context)
+                        : context.push(Routes.tarotCardScreen),
                   ),
                   DashboardItem(
-                    title: "Bhagya Chakra",
-                    description:
-                        "Spin the sacred wheel and uncover your future!",
-                    iconPath: AssetsPath.bhagya_Chakra_Icon,
-                    bg: AssetsPath.daily_left_bottom,
-                    isTopIcon: true,
-                    isRightSide: false,
-                    onTap: () {
-                      context.push(Routes.bhagyaChakraLandingPage);
-                    },
-                  ),
+                      title: "Bhagya Chakra",
+                      description:
+                          "Spin the sacred wheel and uncover your future!",
+                      iconPath: AssetsPath.bhagya_Chakra_Icon,
+                      bg: AssetsPath.daily_left_bottom,
+                      isTopIcon: true,
+                      isRightSide: false,
+                      onTap: () => !AuthService.isLoggedIn
+                          ? showLoginPromptDialog(context)
+                          : context.push(Routes.bhagyaChakraLandingPage)),
                   DashboardItem(
                     title: "Ask a Question",
                     description: "Divine answers to life's biggest questions!",
@@ -865,7 +866,9 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     bg: AssetsPath.daily_right_bottom,
                     isTopIcon: true,
                     isRightSide: true,
-                    onTap: () {},
+                    onTap: () => !AuthService.isLoggedIn
+                        ? showLoginPromptDialog(context)
+                        : null,
                   ),
                 ],
               ),

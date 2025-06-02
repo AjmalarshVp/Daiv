@@ -378,8 +378,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                   children: [
                                     Card(
                                       child: Container(
-                                        padding: const EdgeInsets.all(
-                                            2), // Space for the border
+                                        padding:  EdgeInsets.all(
+                                            0.w), // Space for the border
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(15),
@@ -511,7 +511,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                             color: Colors
                                                 .white, // Inner content background color
                                           ),
-                                          padding: const EdgeInsets.all(10),
+                                          padding:  EdgeInsets.all(8.w),
                                           child: Stack(
                                             alignment: Alignment.center,
                                             children: [
