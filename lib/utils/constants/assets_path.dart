@@ -266,7 +266,7 @@ class GifPath {
   static const tarotCard = "assets/png/tarot_card.png";
   static const heartIcon = "assets/png/health_icon.png";
   static const health = "assets/gif/cardio.gif";
-  static const loveIcon = "assets/gif/valentines-day.gif";
+  static const loveIcon = "assets/gif/valentines.gif";
   static const moneyIcon = "assets/gif/wallet.gif";
   static const careerIcon = "assets/gif/job.gif";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";

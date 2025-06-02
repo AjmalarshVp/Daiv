@@ -653,9 +653,10 @@ class MandirHeaderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8,left: 8),
-      child: SizedBox(
-        height: 360.h,
+      padding: const EdgeInsets.only(right: 8, left: 8),
+      child: Container(
+        // color: Colors.red,
+        height: 370.h,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -698,34 +699,38 @@ class MandirHeaderSection extends StatelessWidget {
             const SizedBox(height: 10),
 
             // Stack with Mandir image and Deity Row
-            Expanded(
+            SizedBox(
+              height: 250.h,
               child: Stack(
                 children: [
                   // Mandir Background
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      AssetsPath.mandirBackground,
-                      width: 400.w,
-                      height:360.h,
-                      fit: BoxFit.fill,
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        AssetsPath.mandirBackground,
+                        width: 400.w,
+                        // height:400.h,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
 
                   // Deities Positioned Row
                   Positioned(
-                    bottom: -70.h,
+                    bottom: -55.h,
                     left: 0,
                     right: 0,
                     child: Stack(
                       children: [
                         // Lakshmi Mata
                         Positioned(
-                          left: 75,
+                          left: 65.w,
                           top: 60,
                           child: deityAvatar(
                             image: AssetsPath.lakshmiMata,
-                            width: 100,
+                            width: 100.w,
                             height: 130,
                             glowTop: 5.h,
                           ),
@@ -733,11 +738,11 @@ class MandirHeaderSection extends StatelessWidget {
 
                         // Shree Rama
                         Positioned(
-                          right: 73,
+                          right: 53.w,
                           top: 60,
                           child: deityAvatar(
                             image: AssetsPath.shreeRama,
-                            width: 120,
+                            width: 120.w,
                             height: 110,
                             glowTop: -8.h,
                           ),

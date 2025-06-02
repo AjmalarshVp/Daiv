@@ -1,3 +1,4 @@
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/language/domain/use_case.dart';
@@ -11,6 +12,7 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 
 class VideoRepoImpl extends VideoRepo {
   final NetworkService _networkService = NetworkService();
+
   @override
   Future<List<VideoCategoryModel>> getAllCategory() async {
     try {
@@ -37,12 +39,19 @@ class VideoRepoImpl extends VideoRepo {
     try {
       String lang = await LanguageUseCase().checkIfThereAnyLocale();
 
-      NetworkResponseModel responseModel = await _networkService
-          .get(endpoint: ApiEndPoints.getCategoryVideos(id), queryParameters: {
-        'page': 0,
-        'size': 100,
-        'languageCode': lang,
-      });
+      NetworkResponseModel responseModel = await _networkService.get(
+          endpoint: "video/category/id",
+          // !AuthService.isLoggedIn
+          //     ?
+          // "video/category/id"
+          // : ApiEndPoints.getCategoryVideos(id),
+          queryParameters: {
+            "categoryId": id,
+            'page': 0,
+            'size': 1000,
+            'languageCode': lang,
+          });
+
       if (responseModel.error) {
         throw responseModel;
       }

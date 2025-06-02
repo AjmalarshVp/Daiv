@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
@@ -17,6 +18,7 @@ import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart'
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -140,15 +142,19 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
               title: '',
               leadingWidth: 200.w,
               leadingWidget: GestureDetector(
-                onTap: () {
-                  context.push(Routes.profileLandingPage).then((v) {
-                    if (context.mounted) {
-                      context.read<ProfileBloc>().add(FetchUserProfileEvent());
-                      _sevaBloc.add(GetAllExploreTempleEvent());
-                      _sevaBloc.add(GetAllDeitiesEvent());
-                    }
-                  });
-                },
+                onTap: () => !AuthService.isLoggedIn
+                    ? showLoginPromptDialog(context)
+                    : () {
+                        context.push(Routes.profileLandingPage).then((v) {
+                          if (context.mounted) {
+                            context
+                                .read<ProfileBloc>()
+                                .add(FetchUserProfileEvent());
+                            _sevaBloc.add(GetAllExploreTempleEvent());
+                            _sevaBloc.add(GetAllDeitiesEvent());
+                          }
+                        });
+                      },
                 child: BlocBuilder<ProfileBloc, ProfileState>(
                   builder: (context, state) {
                     if (state is UserProfileLoadedState) {

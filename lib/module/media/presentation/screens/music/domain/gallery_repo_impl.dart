@@ -1,3 +1,4 @@
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart'
@@ -37,10 +38,10 @@ class MusicRepositoryImpl extends MusicRepository {
   @override
   Future<List<SongResponseList>> getMusicCategoryById(int id) async {
     NetworkResponseModel response = await networkService.get(
-        endpoint: "${ApiEndPoints.musicCategoryById}/$id",
-        queryParameters: {"page": 10, "size": 10000});
+        endpoint: "${ApiEndPoints.musicCategoryById}",
+        // : "${ApiEndPoints.musicCategoryById}/$id",
+        queryParameters: {"categoryId": id, "page": 10, "size": 10000});
     print('getMusicCategoryById Response Body: ${response.body}');
-
 
     if (response.error) {
       return [];

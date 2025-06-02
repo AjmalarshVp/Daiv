@@ -110,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
         listener: (context, state) {
           if (state is CreateYourDaivMandirState) {
             final resp = state.madir;
-            if (resp.dietyBannerUrl != null) {
+            if (resp.dietyBannerUrl == null) {
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
@@ -177,7 +177,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                           int itemIndex, int pageViewIndex) {
                                         return GestureDetector(
                                           onTap: widget.banner[itemIndex]
-                                                  .redirectUrl!.isNotEmpty
+                                                          .redirectUrl !=
+                                                      null &&
+                                                  widget.banner[itemIndex]
+                                                      .redirectUrl!.isNotEmpty
                                               ? () {
                                                   final Uri _url = Uri.parse(
                                                       widget.banner[itemIndex]
@@ -225,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
-                                            indicatorRadius: 5,
+                                            indicatorRadius: 4,
                                             itemSpacing: 13,
                                             currentIndicatorColor:
                                                 Theme.of(context).primaryColor,
@@ -259,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         //     ),
                         //   ),
                         // ),
-                        // 5.hGap,
+                        9.hGap,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -271,10 +274,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                   children: [
                                     _buildGradientBorderImage(context,
                                         imagePath: AssetsPath.category1,
-                                        onTap: () => context.push(
-                                              Routes.allExploreTempleScreen,
-                                              extra: widget.exploreTemple,
-                                            )),
+                                        onTap: () => !AuthService.isLoggedIn
+                                            ? showLoginPromptDialog(context)
+                                            : context
+                                                .push(
+                                                  Routes.allExploreTempleScreen,
+                                                  extra: widget.exploreTemple,
+                                                )
+                                                .then(
+                                                  (value) => sevaBloc.add(
+                                                      GetAllExploreTempleEvent()),
+                                                )),
                                     TextWidget(
                                       textContent: appLocalization.seva,
                                       tStyle: const TextStyle(
@@ -290,7 +300,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   children: [
                                     _buildGradientBorderImage(context,
                                         imagePath: AssetsPath.category2,
-                                        onTap: () => {}),
+                                        onTap: () => !AuthService.isLoggedIn
+                                            ? showLoginPromptDialog(context)
+                                            : null),
                                     TextWidget(
                                       textContent: appLocalization.samagri,
                                       tStyle: const TextStyle(
@@ -306,7 +318,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   children: [
                                     _buildGradientBorderImage(context,
                                         imagePath: AssetsPath.category3,
-                                        onTap: () => {}),
+                                        onTap: () => !AuthService.isLoggedIn
+                                            ? showLoginPromptDialog(context)
+                                            : null),
                                     TextWidget(
                                       textContent: appLocalization.purohith,
                                       tStyle: const TextStyle(
@@ -318,8 +332,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ],
                                 ),
                                 GestureDetector(
-                                  onTap: () =>
-                                      context.push(Routes.gameLandingPage),
+                                  onTap: () => !AuthService.isLoggedIn
+                                      ? showLoginPromptDialog(context)
+                                      : context.push(Routes.gameLandingPage),
                                   child: Column(
                                     children: [
                                       Image.asset(
@@ -448,7 +463,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_right_bottom,
                                 isTopIcon: true,
                                 isRightSide: true,
-                                onTap: () {},
+                                onTap: () => !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : null,
                               ),
                             ],
                           ),

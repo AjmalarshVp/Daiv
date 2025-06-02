@@ -281,39 +281,51 @@ class TempleExploreWidget extends StatefulWidget {
 class _TempleExploreWidgetState extends State<TempleExploreWidget> {
   late SevaBloc sevaBloc;
   bool isFavLoading = false;
+  bool firstFavLoading = true;
   num? loadingTempleId;
 
-  Map<num, bool> favMap = {}; // Replaces favList
+  Map<num, bool> favMap = {};
+  TempleExploreModel? exploreTemples;
 
   @override
   void initState() {
     super.initState();
-    sevaBloc = SevaBloc(SevaRepositoryImpl());
+    sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
 
     // Initialize favMap from widget.temples
-    for (var temple in widget.temples) {
-      if (temple.templeId != null) {
-        favMap[temple.templeId!] = temple.favourite ?? false;
-      }
-    }
+    // for (var temple in widget.temples) {
+    //   if (temple.templeId != null) {
+    //     favMap[temple.templeId!] = temple.favourite ?? false;
+    //   }
+    // }
   }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return BlocProvider.value(
-      value: sevaBloc,
+    return BlocProvider(
+      // value: sevaBloc,
+      create: (context) => sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
+          print("..........seva.......$state");
+          if (state is ExploreTempleDataFetchedState) {
+            setState(() {
+              firstFavLoading = false;
+              exploreTemples = state.templeExplores;
+              for (var temple in exploreTemples!.content) {
+                if (temple.templeId != null) {
+                  favMap[temple.templeId!] = temple.favourite ?? false;
+                }
+              }
+            });
+            // firstFavLoading = false;
+          }
           if (state is FavLoading) {
-            setState(() {
-              isFavLoading = true;
-            });
+            isFavLoading = true;
           } else if (state is TempleAddedFavState) {
-            setState(() {
-              isFavLoading = false;
-            });
+            isFavLoading = false;
           }
         },
         child: ListView.builder(
@@ -336,10 +348,15 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                 child: index > 3
                     ? GestureDetector(
                         onTap: () {
-                          context.push(
-                            Routes.allExploreTempleScreen,
-                            extra: widget.exploreTemples,
-                          );
+                          context
+                              .push(
+                                Routes.allExploreTempleScreen,
+                                extra: widget.exploreTemples,
+                              )
+                              .then(
+                                (value) =>
+                                    sevaBloc.add(GetAllExploreTempleEvent()),
+                              );
                         },
                         child: Card(
                           child: Stack(
@@ -376,7 +393,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           Container(
                             width: size.width / 1.8,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.5),
+                              color: Colors.white.withOpacity(1),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Padding(
@@ -464,40 +481,51 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                             ),
                           ),
                           // Favorite button (top-right)
-                          Positioned(
-                            right: 25,
-                            top: 25,
-                            child: GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  loadingTempleId = temple.templeId;
+                          BlocBuilder<SevaBloc, SevaState>(
+                            builder: (context, state) {
+                              return Positioned(
+                                right: 25,
+                                top: 25,
+                                child: GestureDetector(
+                                  onTap: !AuthService.isLoggedIn
+                                      ? () {
+                                          showLoginPromptDialog(context);
+                                        }
+                                      : () {
+                                          setState(() {
+                                            loadingTempleId = temple.templeId;
 
-                                  final current =
-                                      favMap[temple.templeId] ?? false;
-                                  favMap[temple.templeId!] = !current;
-                                });
+                                            final current =
+                                                favMap[temple.templeId] ??
+                                                    false;
+                                            favMap[temple.templeId!] = !current;
+                                          });
 
-                                sevaBloc.add(
-                                  AddTempleToFavEvent(
-                                      temple.templeId.toString()),
-                                );
-                              },
-                              child: isFavLoading &&
-                                      loadingTempleId == temple.templeId
-                                  ? const SizedBox(
-                                      height: 10,
-                                      width: 10,
-                                    )
-                                  : SizedBox(
-                                      height: 40,
-                                      width: 40,
-                                      child: CustomSvgIcons(
-                                        icon: !isFav
-                                            ? SvgIcons.favFilledIcon
-                                            : SvgIcons.favIcon,
-                                      ),
-                                    ),
-                            ),
+                                          sevaBloc.add(
+                                            AddTempleToFavEvent(
+                                                temple.templeId.toString()),
+                                          );
+                                        },
+                                  child: firstFavLoading ||
+                                          isFavLoading &&
+                                              loadingTempleId == temple.templeId
+                                      ? const SizedBox(
+                                          height: 10,
+                                          width: 10,
+                                          child: CircularProgressIndicator(),
+                                        )
+                                      : SizedBox(
+                                          height: 40,
+                                          width: 40,
+                                          child: CustomSvgIcons(
+                                            icon: isFav
+                                                ? SvgIcons.favFilledIcon
+                                                : SvgIcons.heartIcon,
+                                          ),
+                                        ),
+                                ),
+                              );
+                            },
                           ),
                         ],
                       ),

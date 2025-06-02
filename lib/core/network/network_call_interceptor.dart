@@ -15,6 +15,9 @@ class NetworkCallInterceptors extends Interceptor {
         (options.path != ApiEndPoints.otpLogin) ||
         (options.path != ApiEndPoints.registerUser)) {
       options.headers.addAll({"Authorization": "Bearer $token"});
+      // if (AuthService.isLoggedIn) {
+      //   options.headers.addAll({"Authorization": "Bearer $token"});
+      // }
     }
 
     printRequest(

@@ -11,8 +11,8 @@ ThemeData themeData = ThemeData(
     color: Colors.transparent,
   ),
   fontFamily:
-  // 'Cabinet Grotesk',
-   GoogleFonts.manrope().fontFamily,
+    'Cabinet Grotesk',
+  // GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
     onPrimary: Colors.black,

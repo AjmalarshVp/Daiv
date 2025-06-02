@@ -555,7 +555,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                                                     Text(
                                                       event.eventName ??
                                                           "No event name",
-                                                      style: TextStyle(
+                                                      style: const TextStyle(
                                                         fontWeight:
                                                             FontWeight.bold,
                                                         fontSize: 16,

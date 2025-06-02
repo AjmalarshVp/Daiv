@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -96,6 +97,8 @@ class _AuthWidgetState extends State<AuthWidget> {
               style:
                   theme.extension<TextStyleThemeExtension>()!.bold22?.copyWith(
                         color: Colors.black,
+                    fontFamily:
+                    'Cabinet Grotesk',
                       ),
             ),
             38.hGap,
@@ -106,6 +109,8 @@ class _AuthWidgetState extends State<AuthWidget> {
                 tStyle: const TextStyle(
                     color: Color(0xff2C2C39),
                     fontSize: 14,
+                    fontFamily:
+                    'Cabinet Grotesk',
                     fontWeight: FontWeight.w700),
               ),
             ),
@@ -246,14 +251,30 @@ class _AuthWidgetState extends State<AuthWidget> {
                     ),
                     10.hGap,
                     TextButton(
-                      onPressed: () => context.push(Routes.mainTab),
-                      child: Text(
-                        appLocalizations.doItLater,
-                        style: theme
-                            .extension<TextStyleThemeExtension>()!
-                            .bold14!
-                            .copyWith(
-                                color: const Color(0xff8C5E26), fontSize: 15),
+                      onPressed: () {
+                        AuthService.setLoginStatus(false);
+                        context.push(Routes.mainTab);
+                      },
+                      child: Column(
+                        children: [
+                          Text(
+                            appLocalizations.doItLater,
+                            style: theme
+                                .extension<TextStyleThemeExtension>()!
+                                .bold14!
+                                .copyWith(
+                                  color: const Color(0xff8C5E26),
+                                  fontSize: 15,
+                                  // decoration: TextDecoration.underline,
+                                  // decorationColor: Color(0xff8C5E26),
+                                ),
+                          ),
+                          Container(
+                            height: 1.w,
+                            width: 76.w,
+                            color: const Color(0xff8C5E26),
+                          )
+                        ],
                       ),
                     )
                   ],
