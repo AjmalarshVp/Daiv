@@ -8,8 +8,10 @@ import '../../../../utils/constants/assets_path.dart';
 class ProfileImageWidget extends StatefulWidget {
   final String gender;
   final String? profilepic;
+  final bool isHome;
 
-  const ProfileImageWidget({Key? key, required this.gender, this.profilepic})
+  const ProfileImageWidget(
+      {Key? key, required this.gender, this.profilepic, this.isHome = false})
       : super(key: key);
 
   @override
@@ -50,7 +52,8 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           );
         }
       } else {
-        print("No profile picture provided. Using default image based on gender...");
+        print(
+            "No profile picture provided. Using default image based on gender...");
         print("Gender (lowercased): '${widget.gender.toLowerCase()}'");
 
         switch (widget.gender.trim().toLowerCase()) {
@@ -60,7 +63,7 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
               height: 67.h,
               width: 67.w,
             );
-            case 'female':
+          case 'female':
             return Image.asset(
               AssetsPath.female_icon,
               height: 67.h,
@@ -79,22 +82,23 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
               width: 67.w,
             );
         }
-
       }
     }
 
-
-    return Container(
+    return CircleAvatar(
+      backgroundColor: Colors.grey.shade300,
+      radius: widget.isHome ? 30 : 30,
       // height: 100.h,
       // width: 100.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Colors.grey.shade300,
-          width: 6,
-        ),
-      ),
-      child: ClipOval(
+      // decoration: BoxDecoration(
+      //   shape: BoxShape.circle,
+      //   // border: Border.all(
+      //   //   color: Colors.grey.shade300,
+      //   //   width: 6,
+      //   // ),
+      // ),
+      child: Padding(
+        padding:  EdgeInsets.all(4.w),
         child: getImage(),
       ),
     );

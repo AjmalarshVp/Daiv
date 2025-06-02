@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
@@ -14,6 +15,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -385,9 +387,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                     builder: (context, state) {
                                       if (state is FavState) {
                                         return CustomSvgIcons(
-                                          onTap: () => _bloc.add(DoFavEvent(
-                                              id: widget.videoArguments.id
-                                                  .toString())),
+                                          onTap: () => !AuthService.isLoggedIn
+                                              ? showLoginPromptDialog(context)
+                                              : _bloc.add(DoFavEvent(
+                                                  id: widget.videoArguments.id
+                                                      .toString())),
                                           icon: widget.videoArguments.id ==
                                                       state.id &&
                                                   state.result
@@ -396,9 +400,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                                         );
                                       } else {
                                         return CustomSvgIcons(
-                                          onTap: () => _bloc.add(DoFavEvent(
-                                              id: widget.videoArguments.id
-                                                  .toString())),
+                                          onTap: () => !AuthService.isLoggedIn
+                                              ? showLoginPromptDialog(context)
+                                              : _bloc.add(DoFavEvent(
+                                                  id: widget.videoArguments.id
+                                                      .toString())),
                                           icon: widget.videoArguments.isFav
                                               ? SvgIcons.filledFav
                                               : SvgIcons.heart,
@@ -687,9 +693,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
                 child: Column(
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        _bloc.add(DoFavEvent(id: id.toString()));
-                      },
+                      onTap: AuthService.isLoggedIn
+                          ? () => showLoginPromptDialog(context)
+                          : () {
+                              _bloc.add(DoFavEvent(id: id.toString()));
+                            },
                       child: Row(
                         children: [
                           CustomSvgIcons(

@@ -645,35 +645,39 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     ],
                   ),
                   20.hGap,
-                  GradientBorderContainer(
-                    padding: EdgeInsets.zero,
-                    width: MediaQuery.of(context).size.width - 50,
-                    height: 55,
-                    borderRadius: 7,
-                    gradientColors: const [
-                      Color(0xFFFFEAAE),
-                      Color(0xFFCD9738)
-                    ],
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          "See Remedies ",
-                          style: TextStyle(fontSize: 17),
-                        ),
-                        5.wGap,
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: CustomSvgIcons(
-                            icon: SvgIcons.forward_arow,
-                            height: 15,
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                  15.hGap,
+
+                  /// keep this for next build
+                  // GradientBorderContainer(
+                  //   padding: EdgeInsets.zero,
+                  //   width: MediaQuery.of(context).size.width - 50,
+                  //   height: 55,
+                  //   borderRadius: 7,
+                  //   gradientColors: const [
+                  //     Color(0xFFFFEAAE),
+                  //     Color(0xFFCD9738)
+                  //   ],
+                  //   child: Row(
+                  //     crossAxisAlignment: CrossAxisAlignment.center,
+                  //     mainAxisAlignment: MainAxisAlignment.center,
+                  //     children: [
+                  //       const Text(
+                  //         "See Remedies ",
+                  //         style: TextStyle(fontSize: 17),
+                  //       ),
+                  //       5.wGap,
+                  //       Padding(
+                  //         padding: const EdgeInsets.only(top: 4),
+                  //         child: CustomSvgIcons(
+                  //           icon: SvgIcons.forward_arow,
+                  //           height: 15,
+                  //         ),
+                  //       )
+                  //     ],
+                  //   ),
+                  // ),
+                  // 15.hGap,
+
+                  //////////
                   // CommonElevatedButton(
                   //   label: 'S',
                   //   bgColor: Colors.white,

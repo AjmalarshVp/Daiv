@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:daiv/common_import.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
@@ -20,6 +21,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -84,11 +86,17 @@ class _HomeScreenState extends State<HomeScreen> {
   String profileImage = '';
   int _currentBannerIndex = 0;
   bool isSevaLoading = true;
+  final SecureStorage prefs = SecureStorage();
 
   Future<void> _launchUrl(Uri url) async {
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
+  }
+
+  storeIsTempleOnboard() async {
+    await prefs.write(
+        key: SecureStorageEnum.isTempleOnboard.name, value: "true");
   }
 
   @override
@@ -114,6 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (_) => const CreateMandirBottomSheet(),
               );
             }
+            // else {
+            //   storeIsTempleOnboard();
+            // }
           }
         },
         child: BlocListener<SevaBloc, SevaState>(
@@ -167,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : widget.banner.isNotEmpty
                                 ? Padding(
                                     padding: EdgeInsets.only(
-                                        right: 10.w, left: 10.w, bottom: 12.h),
+                                        right: 10.w, left: 10.w, bottom: 5.h),
                                     child: FlutterCarousel.builder(
                                       itemCount: widget.banner.length,
                                       itemBuilder: (BuildContext context,
@@ -214,6 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             _currentBannerIndex = index;
                                           });
                                         },
+                                        showIndicator: false,
                                         autoPlay: true,
                                         viewportFraction: 1,
                                         floatingIndicator: false,
@@ -221,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         indicatorMargin: 10,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.2,
+                                                0.178,
                                         slideIndicator: CircularSlideIndicator(
                                           slideIndicatorOptions:
                                               SlideIndicatorOptions(
@@ -240,26 +252,32 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   )
                                 : const SizedBox(),
-
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: List.generate(
-                        //     widget.banner.length,
-                        //     (index) => AnimatedContainer(
-                        //       duration: const Duration(milliseconds: 300),
-                        //       margin: const EdgeInsets.symmetric(horizontal: 4),
-                        //       width: _currentBannerIndex == index ? 15 : 10,
-                        //       height: _currentBannerIndex == index ? 15 : 10,
-                        //       decoration: BoxDecoration(
-                        //         shape: BoxShape.circle,
-                        //         color: _currentBannerIndex == index
-                        //             ? Theme.of(context).primaryColor
-                        //             : Colors.grey[400],
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-                        9.hGap,
+                        SizedBox(
+                          height: 15.h,
+                          child: Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(
+                                widget.banner.length,
+                                (index) => AnimatedContainer(
+                                  duration: const Duration(milliseconds: 300),
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  width: _currentBannerIndex == index ? 9 : 6,
+                                  height: _currentBannerIndex == index ? 9 : 6,
+                                  decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: _currentBannerIndex == index
+                                          ? Theme.of(context).primaryColor
+                                          : Theme.of(context)
+                                              .primaryColor
+                                              .withOpacity(0.4)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        20.hGap,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -594,9 +612,11 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
     return GestureDetector(
-      onTap: () {
-        context.push(Routes.globalSearchScreen);
-      },
+      onTap: !AuthService.isLoggedIn
+          ? () => showLoginPromptDialog(context)
+          : () {
+              context.push(Routes.globalSearchScreen);
+            },
       child: Container(
         color: isPinned ? Colors.white : Colors.transparent,
         child: Padding(
@@ -605,9 +625,11 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
             padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
             child: Card(
               child: GestureDetector(
-                  onTap: () {
-                    context.push(Routes.globalSearchScreen);
-                  },
+                  onTap: !AuthService.isLoggedIn
+                      ? () => showLoginPromptDialog(context)
+                      : () {
+                          context.push(Routes.globalSearchScreen);
+                        },
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     height: 60,

@@ -258,7 +258,6 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       alignment: Alignment.center,
                       children: [
                         GestureDetector(
-
                           child: Image.asset(
                             'assets/images/wit_ce.png',
                             height: 390.w,
@@ -272,7 +271,6 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                             petalTexts[3].isNotEmpty &&
                             petalTexts[4].isNotEmpty &&
                             petalTexts[5].isNotEmpty) ...[
-
                           Positioned(
                             top: 80.h,
                             left: 125.w,
@@ -287,22 +285,18 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                                       maxLines: 3,
                                       tAlign: TextAlign.center,
                                       overFlow: TextOverflow.ellipsis,
-
                                       tStyle: !_isWheelStarted
                                           ? blurryTextStyle(style.regular9!)
                                           : (_result.value == 0
-                                          ? style.regular9!
-                                          : getBlurryTextStyle(style.regular9!, false)),
+                                              ? style.regular9!
+                                              : getBlurryTextStyle(
+                                                  style.regular9!, false)),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                           ),
-
-
-
-
                           Positioned(
                             top: 138.h,
                             right: 30.w,
@@ -442,7 +436,7 @@ class _BhagyaChakraSpinnerState extends State<BhagyaChakraSpinner>
                       child: ValueListenableBuilder<String>(
                           valueListenable: leftTime,
                           builder: (context, time, _) {
-                            return CommonElevatedButton(
+                            return CommonElevatedButtonWithoutEffect(
                               label:
                                   isPlayed ? time : appLocalization.luckySpin,
                               width: size.width - 50,
