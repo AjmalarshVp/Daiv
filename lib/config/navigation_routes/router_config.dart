@@ -2,6 +2,7 @@ import 'package:daiv/module/account_settings/presentation/screens/account_settin
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
@@ -235,6 +236,7 @@ final router = GoRouter(
         isLoadingBanner: state.extra as bool ?? false,
         exploreTemple: state.extra as exploretemple.TempleExploreModel,
         sevaLoading: state.extra as bool ?? false,
+        panchangData: state.extra as AstroPanchang,
       ),
     ),
     GoRoute(

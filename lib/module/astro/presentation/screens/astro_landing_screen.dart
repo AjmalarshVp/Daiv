@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
@@ -36,8 +37,9 @@ class AstroLandingScreen extends StatefulWidget {
   const AstroLandingScreen({
     super.key,
     this.params,
+    this.panchangData,
   });
-
+  final AstroPanchang? panchangData;
   final AstroPram? params;
 
   @override
@@ -86,6 +88,8 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
 
   @override
   Widget build(BuildContext context) {
+    print('----------panchang data in astro page--------');
+    print(widget.panchangData);
     final theme = Theme.of(context);
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;

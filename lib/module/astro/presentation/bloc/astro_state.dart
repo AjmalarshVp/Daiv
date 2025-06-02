@@ -17,7 +17,6 @@ class AstroPanchangLoadingState extends AstroState {}
 
 class AstroPanchangLoadedState extends AstroState {
   final AstroPanchang panchang;
-
   AstroPanchangLoadedState({required this.panchang});
 
   @override
