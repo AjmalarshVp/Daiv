@@ -311,13 +311,15 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
         listener: (context, state) {
           print("..........seva.......$state");
           if (state is ExploreTempleDataFetchedState) {
-            firstFavLoading = false;
-            exploreTemples = state.templeExplores;
-            for (var temple in exploreTemples!.content) {
-              if (temple.templeId != null) {
-                favMap[temple.templeId!] = temple.favourite ?? false;
+            setState(() {
+              firstFavLoading = false;
+              exploreTemples = state.templeExplores;
+              for (var temple in exploreTemples!.content) {
+                if (temple.templeId != null) {
+                  favMap[temple.templeId!] = temple.favourite ?? false;
+                }
               }
-            }
+            });
             // firstFavLoading = false;
           }
           if (state is FavLoading) {
