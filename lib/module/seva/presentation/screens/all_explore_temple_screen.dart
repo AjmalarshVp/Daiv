@@ -1,10 +1,12 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -81,10 +83,12 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                   itemBuilder: (context, index) {
                     final temple = widget.templeExploreData?.content[index];
                     return GestureDetector(
-                      onTap: () => context.push(
-                        Routes.singleExploreTempleScreen,
-                        extra: temple,
-                      ),
+                      onTap: !AuthService.isLoggedIn
+                          ? () => showLoginPromptDialog(context)
+                          : () => context.push(
+                                Routes.singleExploreTempleScreen,
+                                extra: temple,
+                              ),
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 10),
                         padding: const EdgeInsets.all(10),

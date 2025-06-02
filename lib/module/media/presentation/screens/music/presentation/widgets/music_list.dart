@@ -1,8 +1,10 @@
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/bloc/music_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -134,47 +136,50 @@ class _MusicListState extends State<MusicList> {
                             // }
                           },
                           child: GestureDetector(
-                            onTap: () async {
-                              final value = await showOptions(
-                                songId: music.id,
-                                musicBloc: musicBloc,
-                                musicListCtx: context,
-                                showAddToQueue: true,
-                                isFav: widget.musicData[index].favourite,
-                                onAddToQueueTap: () {},
-                                onShareTap: () async {
-                                  if (!_isSharing) {
-                                    setState(() {
-                                      _isSharing = true;
-                                    });
-                                    await Share.share(
-                                        appLocalizations.songShareTemplates);
-                                    setState(() {
-                                      _isSharing = false;
-                                    });
-                                  }
-                                },
-                                onAddToPlayListTap: () {
-                                  context.push(
-                                    Routes.createPlayList,
-                                    extra: PlayListArgs(
-                                      songId: music.id ?? 0,
-                                    ),
-                                  );
-                                },
-                                onRemoveFromPlayListTap: () {
-                                  musicBloc.add(RemoveSongFromPlayList(
-                                      playListId: widget.playListId!,
-                                      songId: music.id));
-                                },
-                                addToPlaylist: widget.addToPlaylist,
-                              );
-                              if (value != null) {
-                                setState(() {
-                                  widget.musicData[index].favourite = value;
-                                });
-                              }
-                            },
+                            onTap: !AuthService.isLoggedIn
+                                ? () => showLoginPromptDialog(context)
+                                : () async {
+                                    final value = await showOptions(
+                                      songId: music.id,
+                                      musicBloc: musicBloc,
+                                      musicListCtx: context,
+                                      showAddToQueue: true,
+                                      isFav: widget.musicData[index].favourite,
+                                      onAddToQueueTap: () {},
+                                      onShareTap: () async {
+                                        if (!_isSharing) {
+                                          setState(() {
+                                            _isSharing = true;
+                                          });
+                                          await Share.share(appLocalizations
+                                              .songShareTemplates);
+                                          setState(() {
+                                            _isSharing = false;
+                                          });
+                                        }
+                                      },
+                                      onAddToPlayListTap: () {
+                                        context.push(
+                                          Routes.createPlayList,
+                                          extra: PlayListArgs(
+                                            songId: music.id ?? 0,
+                                          ),
+                                        );
+                                      },
+                                      onRemoveFromPlayListTap: () {
+                                        musicBloc.add(RemoveSongFromPlayList(
+                                            playListId: widget.playListId!,
+                                            songId: music.id));
+                                      },
+                                      addToPlaylist: widget.addToPlaylist,
+                                    );
+                                    if (value != null) {
+                                      setState(() {
+                                        widget.musicData[index].favourite =
+                                            value;
+                                      });
+                                    }
+                                  },
                             child: SizedBox(
                               height: 60,
                               width: 40,

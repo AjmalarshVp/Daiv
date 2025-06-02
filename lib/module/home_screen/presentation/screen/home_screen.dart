@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:daiv/common_import.dart';
+import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
@@ -20,6 +21,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -84,11 +86,17 @@ class _HomeScreenState extends State<HomeScreen> {
   String profileImage = '';
   int _currentBannerIndex = 0;
   bool isSevaLoading = true;
+  final SecureStorage prefs = SecureStorage();
 
   Future<void> _launchUrl(Uri url) async {
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
+  }
+
+  storeIsTempleOnboard() async {
+    await prefs.write(
+        key: SecureStorageEnum.isTempleOnboard.name, value: "true");
   }
 
   @override
@@ -114,6 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (_) => const CreateMandirBottomSheet(),
               );
             }
+            // else {
+            //   storeIsTempleOnboard();
+            // }
           }
         },
         child: BlocListener<SevaBloc, SevaState>(
@@ -594,9 +605,11 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
     return GestureDetector(
-      onTap: () {
-        context.push(Routes.globalSearchScreen);
-      },
+      onTap: !AuthService.isLoggedIn
+          ? () => showLoginPromptDialog(context)
+          : () {
+              context.push(Routes.globalSearchScreen);
+            },
       child: Container(
         color: isPinned ? Colors.white : Colors.transparent,
         child: Padding(
@@ -605,7 +618,9 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
             padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
             child: Card(
               child: GestureDetector(
-                  onTap: () {
+                  onTap: !AuthService.isLoggedIn
+                      ? () => showLoginPromptDialog(context)
+                      : () {
                     context.push(Routes.globalSearchScreen);
                   },
                   child: Container(

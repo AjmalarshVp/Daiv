@@ -113,7 +113,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   15.wGap,
                   CustomSvgIcons(
                     icon: SvgIcons.searchIcon,
-                    onTap: () => context.push(Routes.globalSearchScreen),
+                    onTap:!AuthService.isLoggedIn
+                        ? () => showLoginPromptDialog(context)
+                        :  () => context.push(Routes.globalSearchScreen),
                   ),
                 ],
               ),

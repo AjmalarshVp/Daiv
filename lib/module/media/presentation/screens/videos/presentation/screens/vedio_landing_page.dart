@@ -74,9 +74,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       return RecentVideoWidget(
                         categoryName: appLocalizations.continueWatching,
                         data: state.model,
-                        onPressedThreeDot: (index) => videoBottomSheet(
-                            context, context, index.favourite, index.videoId,
-                            isRecentlyPlayed: true),
+                        onPressedThreeDot: (index) => !AuthService.isLoggedIn
+                            ? showLoginPromptDialog(context)
+                            : videoBottomSheet(context, context,
+                                index.favourite, index.videoId,
+                                isRecentlyPlayed: true),
                         onPop: () {
                           _bloc.add(GetAllCategory());
                           _bloc.add(GetAllTrendingVideo());
@@ -102,9 +104,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         showMore: true,
                         categoryName: appLocalizations.trendingVideos,
                         data: state.model,
-                        onPressedThreeDot: (index) => videoBottomSheet(
-                            context, context, index.favourite, index.id,
-                            isTrending: true),
+                        onPressedThreeDot: (index) => !AuthService.isLoggedIn
+                            ? showLoginPromptDialog(context)
+                            : videoBottomSheet(
+                                context, context, index.favourite, index.id,
+                                isTrending: true),
                         onPop: () {
                           _bloc.add(GetAllCategory());
                           _bloc.add(GetAllTrendingVideo());
@@ -137,9 +141,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                               _bloc.add(GetAllRecentVideo());
                             },
                             onPressedThreeDot: (index, blocCtx, categoryId) =>
-                                videoBottomSheet(
-                                    context, blocCtx, index.favourite, index.id,
-                                    isAll: true, categoryId: categoryId),
+                                !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : videoBottomSheet(context, blocCtx,
+                                        index.favourite, index.id,
+                                        isAll: true, categoryId: categoryId),
                           );
                         }),
                       );
