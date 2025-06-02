@@ -485,20 +485,25 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                 right: 25,
                                 top: 25,
                                 child: GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      loadingTempleId = temple.templeId;
+                                  onTap: !AuthService.isLoggedIn
+                                      ? () {
+                                          showLoginPromptDialog(context);
+                                        }
+                                      : () {
+                                          setState(() {
+                                            loadingTempleId = temple.templeId;
 
-                                      final current =
-                                          favMap[temple.templeId] ?? false;
-                                      favMap[temple.templeId!] = !current;
-                                    });
+                                            final current =
+                                                favMap[temple.templeId] ??
+                                                    false;
+                                            favMap[temple.templeId!] = !current;
+                                          });
 
-                                    sevaBloc.add(
-                                      AddTempleToFavEvent(
-                                          temple.templeId.toString()),
-                                    );
-                                  },
+                                          sevaBloc.add(
+                                            AddTempleToFavEvent(
+                                                temple.templeId.toString()),
+                                          );
+                                        },
                                   child: firstFavLoading ||
                                           isFavLoading &&
                                               loadingTempleId == temple.templeId
@@ -514,7 +519,6 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                             icon: isFav
                                                 ? SvgIcons.favFilledIcon
                                                 : SvgIcons.heartIcon,
-
                                           ),
                                         ),
                                 ),

@@ -168,4 +168,5 @@ class ApiEndPoints {
   static const createYourMandirBanner = '/worship/temple/config';
   static const getOtherUsers = '/user/profiles/getprofile/{targetId}';
   static const getOtherUserReels = '/reels/{targetUserId}';
+  static const musicCategoryByIdWithoutToken = "song/category/songs";
 }
