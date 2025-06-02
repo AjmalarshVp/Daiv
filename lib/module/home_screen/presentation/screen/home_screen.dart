@@ -369,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-                            20.hGap,
+                            25.hGap,
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 17.w),
                               child: CommonSeeMoreListTile(
@@ -385,19 +385,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                 },
                               ),
                             ),
+                            10.hGap,
                             widget.sevaLoading
                                 ? SizedBox(
-                                    height: size.height * 0.39,
+                                height: size.height * 0.32,
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(
-                                    height: size.height * 0.39,
+                                    height: size.height * 0.32,
                                     child: widget.exploreTemple != null &&
                                             widget.exploreTemple!.content
                                                 .isNotEmpty
                                         ? Padding(
                                             padding: EdgeInsets.only(
-                                                left: 10.w, top: 10.h),
+                                                left: 18.w, top: 10.h),
                                             child: TempleExploreWidget(
                                               temples:
                                                   widget.exploreTemple!.content,
@@ -416,7 +417,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         // const SpinnerWidget(),
                         // HomeCategoryWidgets(),
                         // const DivineWidget(),
-                        10.hGap,
+                        25.hGap,
                         Padding(
                           padding: const EdgeInsets.only(
                             left: 15,
