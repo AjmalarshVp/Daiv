@@ -351,7 +351,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       extra: temple,
                     ),
               child: Padding(
-                padding: EdgeInsets.only(right: 15.w),
+                padding: EdgeInsets.only(right: 5.w),
                 child: index > 3
                     ? GestureDetector(
                         onTap: () {
@@ -397,93 +397,95 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       )
                     : Stack(
                         children: [
-                          Container(
-                            width: size.width / 2.4,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(1),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Stack(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 1, vertical: 10),
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          child: Image.network(
-                                            temple.templeThumbnailUrl ?? '',
-                                            errorBuilder: (_, __, ___) =>
-                                                SizedBox(
+                          Card(
+                            child: Container(
+                              width: size.width / 2.4,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Stack(
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 1, vertical: 10),
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: Image.network(
+                                              temple.templeThumbnailUrl ?? '',
+                                              errorBuilder: (_, __, ___) =>
+                                                  SizedBox(
+                                                height: 150.h,
+                                                width: double.maxFinite,
+                                              ),
+                                              fit: BoxFit.cover,
                                               height: 150.h,
                                               width: double.maxFinite,
                                             ),
-                                            fit: BoxFit.cover,
-                                            height: 150.h,
-                                            width: double.maxFinite,
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  5.hGap,
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 0),
-                                    child: Text(
-                                      temple.templeName ?? '',
-                                      maxLines: 1,
-                                      style: Theme.of(context)
-                                          .extension<TextStyleThemeExtension>()
-                                          ?.bold12,
+                                      ],
                                     ),
-                                  ),
-                                  5.hGap,
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          temple.mainDeityName ?? '',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context)
-                                              .extension<
-                                                  TextStyleThemeExtension>()
-                                              ?.bold14!
-                                              .copyWith(
-                                                color: Colors.grey,
-                                                fontSize: 13,
-                                              ),
-                                        ),
+                                    5.hGap,
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 0),
+                                      child: Text(
+                                        temple.templeName ?? '',
+                                        maxLines: 1,
+                                        style: Theme.of(context)
+                                            .extension<TextStyleThemeExtension>()
+                                            ?.bold12,
                                       ),
-                                      5.wGap,
-                                    ],
-                                  ),
-                                  5.hGap,
-                                  Row(
-                                    children: [
-                                      CustomSvgIcons(
-                                          icon: SvgIcons.locationIcon),
-                                      5.wGap,
-                                      Expanded(
-                                        child: Text(
-                                          temple.address ?? '',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context)
-                                              .extension<
-                                                  TextStyleThemeExtension>()
-                                              ?.medium13!
-                                              .copyWith(color: Colors.black),
+                                    ),
+                                    5.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            temple.mainDeityName ?? '',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .extension<
+                                                    TextStyleThemeExtension>()
+                                                ?.bold14!
+                                                .copyWith(
+                                                  color: Colors.grey,
+                                                  fontSize: 13,
+                                                ),
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  )
-                                ],
+                                        5.wGap,
+                                      ],
+                                    ),
+                                    5.hGap,
+                                    Row(
+                                      children: [
+                                        CustomSvgIcons(
+                                            icon: SvgIcons.locationIcon),
+                                        5.wGap,
+                                        Expanded(
+                                          child: Text(
+                                            temple.address ?? '',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .extension<
+                                                    TextStyleThemeExtension>()
+                                                ?.medium13!
+                                                .copyWith(color: Colors.black),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           ),

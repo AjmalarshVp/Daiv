@@ -10,8 +10,8 @@ ThemeData themeData = ThemeData(
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Colors.transparent,
   ),
-  fontFamily:
-    'Cabinet Grotesk',
+  // fontFamily:
+  //   'Cabinet Grotesk',
   // GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
