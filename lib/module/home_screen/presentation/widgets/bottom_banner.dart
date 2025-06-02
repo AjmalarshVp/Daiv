@@ -114,7 +114,7 @@ class _BottomBannerState extends State<BottomBanner> {
                     // ),
                   ],
                 ),
-                20.hGap,
+                12.hGap,
                 CommonElevatedButton(
                   shadow: true,
                   label: 'Quick Registration',

@@ -126,7 +126,7 @@ class ReelsVideo {
 
 class UserReelInteraction {
   final int id;
-  final int userId;
+  final int? userId;
   final int shareFrequency;
   final int watchFrequency;
   final int watchDuration;
@@ -135,7 +135,7 @@ class UserReelInteraction {
 
   UserReelInteraction({
     required this.id,
-    required this.userId,
+    this.userId,
     required this.shareFrequency,
     required this.watchFrequency,
     required this.watchDuration,
@@ -146,7 +146,7 @@ class UserReelInteraction {
   factory UserReelInteraction.fromJson(Map<String, dynamic> json) =>
       UserReelInteraction(
         id: json["id"] ?? -1,
-        userId: json["userId"],
+        userId: json["userId"] ?? 0,
         shareFrequency: json["shareFrequency"],
         watchFrequency: json["watchFrequency"],
         watchDuration: json["watchDuration"],

@@ -36,7 +36,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     "Tithi: Dwitiya",
     "Nakshatra: Anuradha",
     "Paksha: Krishna Paksha",
-    "Yoga:Siva              "
+    // "Yoga:Siva              "
   ];
 
   int _messageIndex = 0;
@@ -144,6 +144,15 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                         .titleMedium
                                         ?.copyWith(fontWeight: FontWeight.bold),
                                   ),
+                                  if (!AuthService.isLoggedIn)
+                                    Text(
+                                      "Guest, ",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold),
+                                    ),
                                   // Text(
                                   //   "${getGreeting(context)}",
                                   //   style: Theme.of(context)

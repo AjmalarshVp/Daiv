@@ -80,7 +80,7 @@ class MyApp extends StatelessWidget {
           }
           return MediaQuery(
             data: MediaQuery.of(context)
-                .copyWith(textScaler: const TextScaler.linear(1.0)),
+                .copyWith(textScaler: const TextScaler.linear(1.0),),
             child: MaterialApp.router(
               locale: const Locale('en'),
               routerConfig: router,

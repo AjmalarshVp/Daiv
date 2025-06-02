@@ -41,7 +41,7 @@ class PredictionText extends StatelessWidget {
           final prediction = state.prediction;
           return isLuckyWidget
               ? Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircleAvatar(
                       radius: 10,
@@ -50,24 +50,27 @@ class PredictionText extends StatelessWidget {
                           : null,
                     ),
                     5.wGap,
-                    Text(
-                      textExtractor(prediction),
-                      style: style?.copyWith(color: Colors.black
-                          // colorExtractor != null
-                          //     ? colorExtractor!(prediction)
-                          //     : null,
-                          ),
+                    Expanded(
+                      child: Text(
+                        textExtractor(prediction),
+                        overflow: TextOverflow.ellipsis,
+                        style: style?.copyWith(color: Colors.black
+                            //     colorExtractor != null
+                            //         ? colorExtractor!(prediction)
+                            //         : null,
+                            ),
+                      ),
                     )
                   ],
                 )
               : Text(
-                  textExtractor(prediction),
-                  style: style?.copyWith(
-                    color: colorExtractor != null
-                        ? colorExtractor!(prediction)
-                        : null,
-                  ),
-                );
+                textExtractor(prediction),
+                style: style?.copyWith(color: Colors.black
+                    // colorExtractor != null
+                    //     ? colorExtractor!(prediction)
+                    //     : null,
+                    ),
+              );
         } else if (state is AstroLoadingState) {
           return loadingWidget ??
               const Center(

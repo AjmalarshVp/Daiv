@@ -1,11 +1,13 @@
 import 'dart:async'; // Add this
 
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/widgets/reels_player.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -92,15 +94,19 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                   return Visibility(
                     visible: response != null && response!.content.isNotEmpty,
                     child: GestureDetector(
-                      onTap: () {
-                        if (playerController.value.isPlaying) {
-                          playerController.pause();
-                        }
-                        context.push(
-                          Routes.addReelScreen,
-                          extra: AddReelScreenArgs(reelBlocCtx: context),
-                        );
-                      },
+                      onTap: !AuthService.isLoggedIn
+                          ? () {
+                              showLoginPromptDialog(context);
+                            }
+                          : () {
+                              if (playerController.value.isPlaying) {
+                                playerController.pause();
+                              }
+                              context.push(
+                                Routes.addReelScreen,
+                                extra: AddReelScreenArgs(reelBlocCtx: context),
+                              );
+                            },
                       child: const Icon(
                         Icons.camera_alt_outlined,
                         color: Colors.white,
@@ -152,7 +158,9 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                 ),
               );
             }
-            if (!isLoading && response != null && response!.content.isNotEmpty) {
+            if (!isLoading &&
+                response != null &&
+                response!.content.isNotEmpty) {
               return PageView.builder(
                   itemCount: response?.content.length ?? 0,
                   scrollDirection: Axis.vertical,
@@ -171,12 +179,12 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                             },
                             onLike: (int id, bool isLiked, int count) {
                               context.read<ReelBloc>().add(
-                                InteractWithReelEvent(
-                                  reelId: id,
-                                  isLiked: !response!
-                                      .content[idx].userReelInteraction.liked,
-                                ),
-                              );
+                                    InteractWithReelEvent(
+                                      reelId: id,
+                                      isLiked: !response!.content[idx]
+                                          .userReelInteraction.liked,
+                                    ),
+                                  );
                               if (isLiked) {
                                 favData[idx] =
                                     FavData(isLiked: true, reelsCount: count);

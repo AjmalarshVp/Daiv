@@ -93,6 +93,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                 top: 90.h,
                 right: 0,
                 child: AnimatedSwitcher(
+                  switchInCurve: Curves.easeInBack,
+                  switchOutCurve: Curves.easeInBack,
                   duration: const Duration(milliseconds: 300),
                   child: _currentIndex == onboardingData.length - 1
                       ? Container()
@@ -160,23 +162,24 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      4.hGap,
                       Text(
                         onboardingData[_currentIndex]["headtext"]!,
-                        style: style.bold18?.copyWith(
-                          color: const Color(0xFFF2CF66),
-                        ),
+                        style: style.bold24?.copyWith(
+                            color: const Color(0xFFF2CF66), fontSize: 23.w),
                       ),
-                      10.hGap,
+                      13.hGap,
                       SizedBox(
                         width: 343.w,
                         height: 100.h,
                         child: Text(
                           onboardingData[_currentIndex]["title"]!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
+                            fontSize: 20.w,
                             fontWeight: FontWeight.bold,
+                            fontFamily: "Cabinet Grotesk",
                             shadows: [
                               Shadow(
                                 offset: Offset(0, 1),
@@ -193,38 +196,47 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             // Left Arrow Button
-                            GestureDetector(
-                              onTap: _currentIndex == 0
-                                  ? () {}
-                                  : _navigateToPreviousPage,
-                              child: Container(
-                                width: 60.w,
-                                height: 60.h,
-                                decoration: BoxDecoration(
-                                    color: _currentIndex == 0
-                                        ? Colors.transparent
-                                        : const Color(0xffBB3900)
-                                            .withOpacity(0.5),
-                                    border: const Border(
-                                      top: BorderSide(
-                                          color: Colors.white, width: 0.5),
-                                      // White border on top
-                                      left: BorderSide(
-                                          color: Colors.white, width: 0.5),
-                                      // White border on left
-                                      bottom: BorderSide.none,
+                            _currentIndex == 0
+                                ? SizedBox(
+                                    width: 60.w,
+                                    height: 60.h,
+                                  )
+                                : GestureDetector(
+                                    onTap: _currentIndex == 0
+                                        ? () {}
+                                        : _navigateToPreviousPage,
+                                    child: Container(
+                                      width: 60.w,
+                                      height: 60.h,
+                                      decoration: const BoxDecoration(
+                                          color: Colors.transparent,
+                                          // _currentIndex == 0
+                                          //     ? Colors.transparent
+                                          //     : const Color(0xffBB3900)
+                                          //         .withOpacity(0.5),
+                                          border: Border(
+                                            top: BorderSide(
+                                                color: Colors.white,
+                                                width: 0.5),
+                                            // White border on top
+                                            left: BorderSide(
+                                                color: Colors.white,
+                                                width: 0.5),
+                                            // White border on left
+                                            bottom: BorderSide.none,
+                                          ),
+                                          shape:
+                                              BoxShape.circle // Rounded corners
+                                          ),
+                                      child: Icon(
+                                        Icons.arrow_back_ios,
+                                        color: _currentIndex == 0
+                                            ? Colors.grey
+                                            : Colors.white,
+                                        size: 20,
+                                      ),
                                     ),
-                                    shape: BoxShape.circle // Rounded corners
-                                    ),
-                                child: Icon(
-                                  Icons.arrow_back_ios,
-                                  color: _currentIndex == 0
-                                      ? Colors.grey
-                                      : Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                            ),
+                                  ),
                             // Page Indicator Dots
                             Row(
                               children:

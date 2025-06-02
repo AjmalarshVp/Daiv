@@ -55,7 +55,9 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
             title: '',
             leadingWidth: 200.w,
             leadingWidget: GestureDetector(
-              onTap: () {
+              onTap:()=>!AuthService.isLoggedIn
+                  ? showLoginPromptDialog(context)
+                  : () {
                 context.push(Routes.profileLandingPage).then((v) {
                   if (context.mounted) {
                     context.read<ProfileBloc>().add(FetchUserProfileEvent());
