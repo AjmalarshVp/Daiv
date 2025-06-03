@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
@@ -45,6 +46,8 @@ class HomeScreen extends StatefulWidget {
     required this.isLoadingBanner,
     required this.exploreTemple,
     required this.sevaLoading,
+    required this.panchangData,
+    required this.isPanchnagDataLoading,
   });
 
   final bool needBack;
@@ -52,6 +55,8 @@ class HomeScreen extends StatefulWidget {
   final bool isLoadingBanner;
   final TempleExploreModel? exploreTemple;
   final bool sevaLoading;
+  final AstroPanchang? panchangData;
+  final bool isPanchnagDataLoading;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -75,7 +80,6 @@ class _HomeScreenState extends State<HomeScreen> {
       // }
     });
     sevaBloc = SevaBloc(SevaRepositoryImpl());
-
     super.initState();
   }
 
@@ -146,9 +150,13 @@ class _HomeScreenState extends State<HomeScreen> {
               child: CustomScrollView(
                 controller: _scrollController,
                 slivers: [
-                  const SliverToBoxAdapter(
-                      child: GreetingHeader(userName: "....")
-
+                  SliverToBoxAdapter(
+                      child: GreetingHeader(
+                    userName: "....",
+                    panchangData: widget.panchangData,
+                    isLoading: widget.isPanchnagDataLoading,
+                    isGreeting: true,
+                  )
                       // BlocBuilder<ProfileBloc, ProfileState>(
                       //   builder: (context, state) {
                       //     final name = state is UserProfileLoadedState
@@ -388,7 +396,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             10.hGap,
                             widget.sevaLoading
                                 ? SizedBox(
-                                height: size.height * 0.32,
+                                    height: size.height * 0.32,
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(

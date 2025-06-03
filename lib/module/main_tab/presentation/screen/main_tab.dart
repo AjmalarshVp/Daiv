@@ -4,6 +4,12 @@ import 'package:app_links/app_links.dart';
 import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/fcm/notification_service.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
+import 'package:daiv/module/astro/domain/astro_repository_impl.dart';
+import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
+import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
+import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
@@ -27,6 +33,7 @@ import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
 import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:dio/dio.dart';
@@ -34,6 +41,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../seva/domain/seva_repository_impl.dart';
@@ -54,6 +62,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   late MotionTabBarController _motionTabBarController;
   late MainTabBloc _bloc;
   late HomeBloc _homeBloc;
+  late AstroBloc _astroBloc;
+  final NetworkService networkService = NetworkService();
+  String selectedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
 
   final SecureStorage prefs = SecureStorage();
   final FireBasePushNotification notification = FireBasePushNotification();
@@ -107,7 +118,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   bool isLoading = true;
   bool isSevaLoading = true;
   TempleExploreModel? exploreTemples;
-
+  AstroPanchang? panchangData;
+  List<String> panchangList = [];
+  bool isPanchnagDataLoading=false;
   @override
   void dispose() {
     super.dispose();
@@ -184,6 +197,11 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               create: (BuildContext context) => ProfileBloc(
                     profileRepository: ProfileRepository(),
                   )..add(FetchUserProfileEvent())),
+          BlocProvider<AstroBloc>(
+            create: (context) => AstroBloc(
+                astroRepository: AstroRepositoryImpl(NetworkService()))
+              ..add(FetchAstroPanchangEvent(selectedDate)),
+          ),
         ],
         child: MultiBlocListener(
           listeners: [
@@ -264,26 +282,50 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                       // findLanguage();
                     },
                   ),
+                  BlocListener<AstroBloc, AstroState>(
+                      listener: (context, state) {
+                    if (state is AstroPanchangLoadedState) {
+                      panchangData = state.panchang;
+                      isPanchnagDataLoading = true;
+                      print('--------panchang data----------');
+                      print(panchangData);
+                      panchangList.add(panchangData!.tithi);
+                      panchangList.add(panchangData!.nakshatra);
+                      panchangList.add(panchangData!.paksha);
+                      panchangList.add(panchangData!.yoga);
+                    }
+                  })
                 ],
-                child: BlocBuilder<HomeBloc, HomeState>(
-                  builder: (context, state) {
-                    return BlocBuilder<SevaBloc, SevaState>(
-                      builder: (context, state) {
-                        return HomeScreen(
-                          banner: banner,
-                          isLoadingBanner: isLoading,
-                          exploreTemple: exploreTemples,
-                          sevaLoading: isSevaLoading,
-                        );
-                      },
-                    );
-                  },
-                ),
+                child: BlocBuilder<AstroBloc, AstroState>(
+                    builder: (context, state) {
+                  return BlocBuilder<HomeBloc, HomeState>(
+                    builder: (context, state) {
+                      return BlocBuilder<SevaBloc, SevaState>(
+                        builder: (context, state) {
+                          return HomeScreen(
+                            banner: banner,
+                            isLoadingBanner: isLoading,
+                            exploreTemple: exploreTemples,
+                            sevaLoading: isSevaLoading,
+                            panchangData: panchangData,
+                            isPanchnagDataLoading: isPanchnagDataLoading,
+                          );
+                        },
+                      );
+                    },
+                  );
+                }),
               ),
-              const AstroLandingScreen(),
+              AstroLandingScreen(
+                panchangData: panchangData,
+              ),
               const ReelsLandingPage(),
-              const MediaLandingPage(),
-              const SevaLandingScreen(),
+               MediaLandingPage(
+                panchangData: panchangData,
+              ),
+              SevaLandingScreen(
+                panchangData: panchangData,
+              ),
               // StoreLandingScreen(),
             ],
           ),
