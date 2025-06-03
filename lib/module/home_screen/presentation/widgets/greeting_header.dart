@@ -28,16 +28,20 @@ class GreetingHeader extends StatefulWidget {
   final String? userName;
   final AstroPanchang? panchangData;
   final bool isLoading;
+  final bool? isGreeting;
 
   const GreetingHeader(
-      {super.key, this.userName, this.panchangData, required this.isLoading});
+      {super.key,
+      this.userName,
+      this.panchangData,
+      required this.isLoading,
+      this.isGreeting = false});
 
   @override
   State<GreetingHeader> createState() => _GreetingHeaderState();
 }
 
 class _GreetingHeaderState extends State<GreetingHeader> {
-
   final List<String> keys = ["Tithi", "Nakshatra", "Paksha", "Yoga"];
   List<String> messages = [];
   List<List<String>> messagePairs = [];
@@ -47,8 +51,9 @@ class _GreetingHeaderState extends State<GreetingHeader> {
   bool isLoading = true;
   bool showGreeting = true;
   bool showMessages = false;
+  bool isLoaded = false;
 
-   void _panchangAppBar(){
+  void _panchangAppBar() {
     final panchang = widget.panchangData;
     if (panchang != null) {
       final Map<String, String> keyValueMap = {
@@ -68,7 +73,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
-
         setState(() {
           showGreeting = false;
           showMessages = true;
@@ -86,6 +90,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
       }
     });
   }
+
   @override
   void initState() {
     super.initState();
@@ -103,7 +108,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     print("....................ajmal");
     print("....................${widget.isLoading}");
     print("....................${widget.panchangData}");
-    if(isLoading && widget.panchangData!=null){
+    if (isLoading && widget.panchangData != null && !isLoaded) {
+      isLoaded = true;
       _panchangAppBar();
     }
     final size = MediaQuery.sizeOf(context);
@@ -154,7 +160,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                     NetworkImage(userData!.profilePicturePath),
                               )
                             : CircleAvatar(
-                                 radius: 22.w,
+                                radius: 22.w,
                                 backgroundColor: Colors.transparent,
                                 child: ProfileImageWidget(
                                   isHome: true,
@@ -188,6 +194,15 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                           ?.copyWith(
                                               fontWeight: FontWeight.bold),
                                     ),
+                                    if (!AuthService.isLoggedIn)
+                                      Text(
+                                        "Guest, ",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.bold),
+                                      ),
                                     2.wGap,
                                     isLoading
                                         ? const SizedBox()
@@ -214,31 +229,39 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                       ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                               ],
-                              if (widget.isLoading && showMessages && messagePairs.isNotEmpty)
+                              if (widget.isLoading &&
+                                  showMessages &&
+                                  messagePairs.isNotEmpty)
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: messagePairs[_messageIndex]
                                       .map(
                                         (msg) => AnimatedSwitcher(
-                                      duration: const Duration(milliseconds: 2000),
-                                      transitionBuilder: (child, animation) =>
-                                          FadeTransition(opacity: animation, child: child),
-                                      child: SizedBox(
-                                        width: double.infinity,
-                                        child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: Text(
-                                            msg,
-                                            key: ValueKey("$msg-$_messageIndex"),
-                                            style: Theme.of(context).textTheme.bodyMedium,
+                                          duration: const Duration(
+                                              milliseconds: 2000),
+                                          transitionBuilder:
+                                              (child, animation) =>
+                                                  FadeTransition(
+                                                      opacity: animation,
+                                                      child: child),
+                                          child: SizedBox(
+                                            width: double.infinity,
+                                            child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Text(
+                                                msg,
+                                                key: ValueKey(
+                                                    "$msg-$_messageIndex"),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyMedium,
+                                              ),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  )
+                                      )
                                       .toList(),
                                 ),
-
                             ],
                           ),
                         ),

@@ -152,9 +152,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 slivers: [
                   SliverToBoxAdapter(
                       child: GreetingHeader(
-                      userName: "....",
-                      panchangData:widget.panchangData,
-                      isLoading: widget.isPanchnagDataLoading,
+                    userName: "....",
+                    panchangData: widget.panchangData,
+                    isLoading: widget.isPanchnagDataLoading,
+                    isGreeting: true,
                   )
                       // BlocBuilder<ProfileBloc, ProfileState>(
                       //   builder: (context, state) {
@@ -395,7 +396,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             10.hGap,
                             widget.sevaLoading
                                 ? SizedBox(
-                                height: size.height * 0.32,
+                                    height: size.height * 0.32,
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(
