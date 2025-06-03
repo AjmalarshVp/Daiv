@@ -15,14 +15,11 @@ import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 
 class GreetingHeader extends StatefulWidget {
   final String? userName;
@@ -105,9 +102,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   @override
   Widget build(BuildContext context) {
-    print("....................ajmal");
-    print("....................${widget.isLoading}");
-    print("....................${widget.panchangData}");
     if (isLoading && widget.panchangData != null && !isLoaded) {
       isLoaded = true;
       _panchangAppBar();
