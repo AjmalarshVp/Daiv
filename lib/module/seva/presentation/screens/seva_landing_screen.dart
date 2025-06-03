@@ -297,9 +297,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Padding(
-                                      padding: const EdgeInsets.only(
-                                        left: 15,
-                                        right: 10,
+                                      padding:  EdgeInsets.only(
+                                        left: 15.w,
+                                        right: 10.w,
                                       ),
                                       child: CommonSeeMoreListTile(
                                         txt: appLocalization.exploreTemple,
@@ -313,16 +313,19 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                         },
                                       ),
                                     ),
-                                    SizedBox(
-                                      height: size.height * 0.32,
-                                      child: BlocProvider<SevaBloc>.value(
-                                        value: _sevaBloc,
-                                        child: TempleExploreWidget(
-                                          temples: exploreTemples!.content,
-                                          exploreTemples: exploreTemples,
-                                          // onFavTap: () {
-                                          //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
-                                          // },
+                                    Padding(
+                                      padding:  EdgeInsets.only(left: 15.w),
+                                      child: SizedBox(
+                                        height: size.height * 0.32,
+                                        child: BlocProvider<SevaBloc>.value(
+                                          value: _sevaBloc,
+                                          child: TempleExploreWidget(
+                                            temples: exploreTemples!.content,
+                                            exploreTemples: exploreTemples,
+                                            // onFavTap: () {
+                                            //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
+                                            // },
+                                          ),
                                         ),
                                       ),
                                     )

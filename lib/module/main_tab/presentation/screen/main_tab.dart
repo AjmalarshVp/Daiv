@@ -29,6 +29,7 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_explore_model.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
+import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/module/temple/domain/temple_repo_impl.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/module/temple/presentation/bloc/temple_bloc.dart';
@@ -98,7 +99,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     _motionTabBarController = MotionTabBarController(
       initialIndex: widget.index,
-      length: 5,
+      length: 6,
       vsync: this,
     );
 
@@ -142,14 +143,14 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             initialSelectedTab: "Home",
             // appLocalization.home,
             useSafeArea: true,
-            labels: const ["Home", "Astro", "Clips", "Media", "Seva"],
+            labels: const ["Home", "Astro", "Clips", "Media", "Seva","Store"],
             icons: [
               SvgIcons.homeIcon,
               SvgIcons.astroIcon,
               SvgIcons.shanIocn,
               SvgIcons.samajIocn,
               SvgIcons.sevaIcon,
-              // SvgIcons.storeIcon,
+              SvgIcons.storeIcon,
             ],
             badges: const [],
             tabSize: 60,
@@ -178,6 +179,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               appLocalization.clips,
               appLocalization.mesevadia,
               appLocalization.seva,
+              appLocalization.store
             ],
           );
         },
@@ -326,7 +328,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               SevaLandingScreen(
                 panchangData: panchangData,
               ),
-              // StoreLandingScreen(),
+              const StoreLandingScreen(),
             ],
           ),
         ),
