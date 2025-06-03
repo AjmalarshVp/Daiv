@@ -113,7 +113,8 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   bool isSevaLoading = true;
   TempleExploreModel? exploreTemples;
   AstroPanchang? panchangData;
-  List<String> panchangList=[];
+  List<String> panchangList = [];
+  bool isPanchnagDataLoading=false;
   @override
   void dispose() {
     super.dispose();
@@ -275,43 +276,50 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                       // findLanguage();
                     },
                   ),
-                  BlocListener<AstroBloc,AstroState>(
+                  BlocListener<AstroBloc, AstroState>(
                       listener: (context, state) {
-                        if(state is AstroPanchangLoadedState){
-                          panchangData=state.panchang;
-
-                          print('--------panchang data----------');
-                          print(panchangData);
-                          panchangList.add(panchangData!.tithi);
-                          panchangList.add(panchangData!.nakshatra);
-                          panchangList.add(panchangData!.paksha);
-                          panchangList.add(panchangData!.yoga);
-                        }
-                      }
-                  )
+                    if (state is AstroPanchangLoadedState) {
+                      panchangData = state.panchang;
+                      isPanchnagDataLoading = true;
+                      print('--------panchang data----------');
+                      print(panchangData);
+                      panchangList.add(panchangData!.tithi);
+                      panchangList.add(panchangData!.nakshatra);
+                      panchangList.add(panchangData!.paksha);
+                      panchangList.add(panchangData!.yoga);
+                    }
+                  })
                 ],
-                child: BlocBuilder<HomeBloc, HomeState>(
-                  builder: (context, state) {
-                    return BlocBuilder<SevaBloc, SevaState>(
-                      builder: (context, state) {
-                        return HomeScreen(
-                          banner: banner,
-                          isLoadingBanner: isLoading,
-                          exploreTemple: exploreTemples,
-                          sevaLoading: isSevaLoading,
-                          panchangData:panchangData,
-                        );
-                      },
-                    );
-                  },
-                ),
+                child: BlocBuilder<AstroBloc, AstroState>(
+                    builder: (context, state) {
+                  return BlocBuilder<HomeBloc, HomeState>(
+                    builder: (context, state) {
+                      return BlocBuilder<SevaBloc, SevaState>(
+                        builder: (context, state) {
+                          return HomeScreen(
+                            banner: banner,
+                            isLoadingBanner: isLoading,
+                            exploreTemple: exploreTemples,
+                            sevaLoading: isSevaLoading,
+                            panchangData: panchangData,
+                            isPanchnagDataLoading: isPanchnagDataLoading,
+                          );
+                        },
+                      );
+                    },
+                  );
+                }),
               ),
               AstroLandingScreen(
-                panchangData:panchangData,
+                panchangData: panchangData,
               ),
               const ReelsLandingPage(),
-              const MediaLandingPage(),
-              const SevaLandingScreen(),
+               MediaLandingPage(
+                panchangData: panchangData,
+              ),
+              SevaLandingScreen(
+                panchangData: panchangData,
+              ),
               // StoreLandingScreen(),
             ],
           ),

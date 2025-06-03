@@ -45,6 +45,7 @@ class HomeScreen extends StatefulWidget {
     required this.exploreTemple,
     required this.sevaLoading,
     required this.panchangData,
+    required this.isPanchnagDataLoading,
   });
 
   final bool needBack;
@@ -53,7 +54,7 @@ class HomeScreen extends StatefulWidget {
   final TempleExploreModel? exploreTemple;
   final bool sevaLoading;
   final AstroPanchang? panchangData;
-
+  final bool isPanchnagDataLoading;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -77,7 +78,6 @@ class _HomeScreenState extends State<HomeScreen> {
       // }
     });
     sevaBloc = SevaBloc(SevaRepositoryImpl());
-
     super.initState();
   }
 
@@ -140,7 +140,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 controller: _scrollController,
                 slivers: [
                   SliverToBoxAdapter(
-                      child: GreetingHeader(userName: "....",panchangData:widget.panchangData!,)
+                      child: GreetingHeader(
+                      userName: "....",
+                      panchangData:widget.panchangData,
+                      isLoading: widget.isPanchnagDataLoading,
+                  )
                       // BlocBuilder<ProfileBloc, ProfileState>(
                       //   builder: (context, state) {
                       //     final name = state is UserProfileLoadedState

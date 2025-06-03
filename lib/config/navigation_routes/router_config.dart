@@ -237,6 +237,7 @@ final router = GoRouter(
         exploreTemple: state.extra as exploretemple.TempleExploreModel,
         sevaLoading: state.extra as bool ?? false,
         panchangData: state.extra as AstroPanchang,
+        isPanchnagDataLoading:state.extra as bool,
       ),
     ),
     GoRoute(
@@ -829,7 +830,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
-      builder: (context, state) => const SevaLandingScreen(),
+      builder: (context, state) => SevaLandingScreen(),
     ),
     GoRoute(
       path: Routes.otherProfileLandingScreen,

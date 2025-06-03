@@ -26,13 +26,17 @@ import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 class GreetingHeader extends StatefulWidget {
   final String? userName;
   final AstroPanchang? panchangData;
-  const GreetingHeader({super.key, this.userName, this.panchangData});
+  final bool isLoading;
+
+  const GreetingHeader(
+      {super.key, this.userName, this.panchangData, required this.isLoading});
 
   @override
   State<GreetingHeader> createState() => _GreetingHeaderState();
 }
 
 class _GreetingHeaderState extends State<GreetingHeader> {
+
   final List<String> keys = ["Tithi", "Nakshatra", "Paksha", "Yoga"];
   List<String> messages = [];
   List<List<String>> messagePairs = [];
@@ -43,11 +47,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
   bool showGreeting = true;
   bool showMessages = false;
 
-  @override
-  void initState() {
-    super.initState();
-    context.read<ProfileBloc>().add(FetchUserProfileEvent());
-
+   void _panchangAppBar(){
     final panchang = widget.panchangData;
     if (panchang != null) {
       final Map<String, String> keyValueMap = {
@@ -60,30 +60,35 @@ class _GreetingHeaderState extends State<GreetingHeader> {
       messages = keys.map((key) => "$key: ${keyValueMap[key] ?? ''}").toList();
 
       for (int i = 0; i < messages.length; i += 2) {
-        messagePairs.add(
-            messages.sublist(i, (i + 2).clamp(0, messages.length)));
+        messagePairs
+            .add(messages.sublist(i, (i + 2).clamp(0, messages.length)));
       }
     }
 
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
+
         setState(() {
           showGreeting = false;
           showMessages = true;
         });
 
         if (messagePairs.isNotEmpty) {
-          _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+          _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
             if (mounted) {
               setState(() {
-                _messageIndex =
-                    (_messageIndex + 1) % messagePairs.length;
+                _messageIndex = (_messageIndex + 1) % messagePairs.length;
               });
             }
           });
         }
       }
     });
+  }
+  @override
+  void initState() {
+    super.initState();
+    context.read<ProfileBloc>().add(FetchUserProfileEvent());
   }
 
   @override
@@ -94,6 +99,12 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   @override
   Widget build(BuildContext context) {
+    print("....................ajmal");
+    print("....................${widget.isLoading}");
+    print("....................${widget.panchangData}");
+    if(isLoading && widget.panchangData!=null){
+      _panchangAppBar();
+    }
     final size = MediaQuery.sizeOf(context);
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -113,14 +124,14 @@ class _GreetingHeaderState extends State<GreetingHeader> {
               onTap: !AuthService.isLoggedIn
                   ? () => showLoginPromptDialog(context)
                   : () {
-                context.push(Routes.profileLandingPage).then((v) {
-                  if (context.mounted) {
-                    context
-                        .read<ProfileBloc>()
-                        .add(FetchUserProfileEvent());
-                  }
-                });
-              },
+                      context.push(Routes.profileLandingPage).then((v) {
+                        if (context.mounted) {
+                          context
+                              .read<ProfileBloc>()
+                              .add(FetchUserProfileEvent());
+                        }
+                      });
+                    },
               child: BlocListener<ProfileBloc, ProfileState>(
                 listener: (context, state) {
                   if (state is UserProfileLoadedState) {
@@ -135,18 +146,17 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                     return Row(
                       children: [
                         10.wGap,
-                        userData != null &&
-                            userData!.profilePicturePath != null
+                        userData != null && userData!.profilePicturePath != null
                             ? CircleAvatar(
-                          radius: size.width * 0.07,
-                          backgroundImage: NetworkImage(
-                              userData!.profilePicturePath),
-                        )
+                                radius: size.width * 0.07,
+                                backgroundImage:
+                                    NetworkImage(userData!.profilePicturePath),
+                              )
                             : const CircleAvatar(
-                          radius: 26,
-                          backgroundImage:
-                          AssetImage(AssetsPath.daivLogo),
-                        ),
+                                radius: 26,
+                                backgroundImage:
+                                    AssetImage(AssetsPath.daivLogo),
+                              ),
                         10.wGap,
                         Expanded(
                           child: Column(
@@ -161,23 +171,23 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                           .textTheme
                                           .titleMedium
                                           ?.copyWith(
-                                          fontWeight: FontWeight.bold),
+                                              fontWeight: FontWeight.bold),
                                     ),
                                     2.wGap,
                                     isLoading
                                         ? const SizedBox()
                                         : Expanded(
-                                      child: Text(
-                                        userData?.fullName ?? "User",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                            fontWeight:
-                                            FontWeight.bold),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
+                                            child: Text(
+                                              userData?.fullName ?? "User",
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
@@ -186,29 +196,34 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleMedium
-                                      ?.copyWith(
-                                      fontWeight: FontWeight.bold),
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                               ],
-                              if (showMessages && messagePairs.isNotEmpty)
+                              if (widget.isLoading && showMessages && messagePairs.isNotEmpty)
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: messagePairs[_messageIndex]
                                       .map(
                                         (msg) => AnimatedSwitcher(
-                                      duration:
-                                      const Duration(milliseconds: 500),
-                                      child: Text(
-                                        msg,
-                                        key: ValueKey("$msg-$_messageIndex"),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium,
+                                      duration: const Duration(milliseconds: 2000),
+                                      transitionBuilder: (child, animation) =>
+                                          FadeTransition(opacity: animation, child: child),
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            msg,
+                                            key: ValueKey("$msg-$_messageIndex"),
+                                            style: Theme.of(context).textTheme.bodyMedium,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   )
                                       .toList(),
                                 ),
+
                             ],
                           ),
                         ),
@@ -243,7 +258,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
               15.wGap,
               BlocProvider(
                 create: (context) =>
-                CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                    CartBloc(cartApi: CartApiImpl())..add(GetCart()),
                 child: const CartIcon(),
               ),
               8.wGap,
@@ -254,4 +269,3 @@ class _GreetingHeaderState extends State<GreetingHeader> {
     );
   }
 }
-

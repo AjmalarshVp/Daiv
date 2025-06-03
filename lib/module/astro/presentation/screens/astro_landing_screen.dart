@@ -219,8 +219,7 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           child: CustomScrollView(
             controller: _scrollController,
             slivers: [
-              const SliverToBoxAdapter(child: GreetingHeader(userName: "....")
-          
+              SliverToBoxAdapter(child: GreetingHeader(userName: "....", isLoading: true,panchangData:widget.panchangData,)
                 // BlocBuilder<ProfileBloc, ProfileState>(
                 //   builder: (context, state) {
                 //     final name = state is UserProfileLoadedState
