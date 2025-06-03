@@ -373,9 +373,9 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   color: Colors.white.withOpacity(0.5),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                width: size.width / 1.9,
+                                width: size.width / 2.4,
                                 child: Padding(
-                                  padding: const EdgeInsets.all(12.0),
+                                  padding: EdgeInsets.all(8.w),
                                   child: Center(
                                     child: Text(
                                       "See More All Temples Offering Seva's",
@@ -405,15 +405,15 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Padding(
-                                padding: const EdgeInsets.all(12.0),
+                                padding: EdgeInsets.all(8.w),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Stack(
                                       children: [
                                         Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 1, vertical: 10),
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 1.w, vertical: 8.h),
                                           child: ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(8),
@@ -433,15 +433,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                       ],
                                     ),
                                     5.hGap,
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 0),
-                                      child: Text(
-                                        temple.templeName ?? '',
-                                        maxLines: 1,
-                                        style: Theme.of(context)
-                                            .extension<TextStyleThemeExtension>()
-                                            ?.bold12,
-                                      ),
+                                    Text(
+                                      temple.templeName ?? '',
+                                      maxLines: 1,
+                                      style: Theme.of(context)
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.bold12,
                                     ),
                                     5.hGap,
                                     Row(
