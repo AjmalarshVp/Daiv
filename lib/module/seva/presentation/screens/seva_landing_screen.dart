@@ -359,7 +359,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                 ),
                               ),
                               SizedBox(
-                                height: size.height * 0.437,
+                                height: size.height * 0.32,
                                 child: BlocProvider<SevaBloc>.value(
                                   value: _sevaBloc,
                                   child: TempleExploreWidget(
