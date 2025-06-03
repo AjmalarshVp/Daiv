@@ -378,8 +378,8 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                   children: [
                                     Card(
                                       child: Container(
-                                        padding: const EdgeInsets.all(
-                                            2), // Space for the border
+                                        padding:  EdgeInsets.all(
+                                            0.w), // Space for the border
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(15),
@@ -511,7 +511,7 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                             color: Colors
                                                 .white, // Inner content background color
                                           ),
-                                          padding: const EdgeInsets.all(10),
+                                          padding:  EdgeInsets.all(8.w),
                                           child: Stack(
                                             alignment: Alignment.center,
                                             children: [
@@ -645,35 +645,39 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                     ],
                   ),
                   20.hGap,
-                  GradientBorderContainer(
-                    padding: EdgeInsets.zero,
-                    width: MediaQuery.of(context).size.width - 50,
-                    height: 55,
-                    borderRadius: 7,
-                    gradientColors: const [
-                      Color(0xFFFFEAAE),
-                      Color(0xFFCD9738)
-                    ],
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          "See Remedies ",
-                          style: TextStyle(fontSize: 17),
-                        ),
-                        5.wGap,
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: CustomSvgIcons(
-                            icon: SvgIcons.forward_arow,
-                            height: 15,
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                  15.hGap,
+
+                  /// keep this for next build
+                  // GradientBorderContainer(
+                  //   padding: EdgeInsets.zero,
+                  //   width: MediaQuery.of(context).size.width - 50,
+                  //   height: 55,
+                  //   borderRadius: 7,
+                  //   gradientColors: const [
+                  //     Color(0xFFFFEAAE),
+                  //     Color(0xFFCD9738)
+                  //   ],
+                  //   child: Row(
+                  //     crossAxisAlignment: CrossAxisAlignment.center,
+                  //     mainAxisAlignment: MainAxisAlignment.center,
+                  //     children: [
+                  //       const Text(
+                  //         "See Remedies ",
+                  //         style: TextStyle(fontSize: 17),
+                  //       ),
+                  //       5.wGap,
+                  //       Padding(
+                  //         padding: const EdgeInsets.only(top: 4),
+                  //         child: CustomSvgIcons(
+                  //           icon: SvgIcons.forward_arow,
+                  //           height: 15,
+                  //         ),
+                  //       )
+                  //     ],
+                  //   ),
+                  // ),
+                  // 15.hGap,
+
+                  //////////
                   // CommonElevatedButton(
                   //   label: 'S',
                   //   bgColor: Colors.white,

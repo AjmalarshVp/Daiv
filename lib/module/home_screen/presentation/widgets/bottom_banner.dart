@@ -5,6 +5,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BottomBanner extends StatefulWidget {
   const BottomBanner({super.key});
@@ -14,7 +15,12 @@ class BottomBanner extends StatefulWidget {
 }
 
 class _BottomBannerState extends State<BottomBanner> {
-  final List<String> texts = ['Seva Karyakarta','Purohith', 'Vyapari','Temple'];
+  final List<String> texts = [
+    'Seva Karyakarta',
+    'Purohith',
+    'Vyapari',
+    'Temple'
+  ];
 
   int currentIndex = 0;
 
@@ -42,7 +48,8 @@ class _BottomBannerState extends State<BottomBanner> {
     final theme = Theme.of(context);
     final double size = MediaQuery.of(context).size.width;
     return ClipRRect(
-      borderRadius: BorderRadius.only(topLeft:Radius.circular(24),topRight: Radius.circular(24)),
+      borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(24), topRight: Radius.circular(24)),
       child: Stack(
         children: [
           // Background image
@@ -120,6 +127,14 @@ class _BottomBannerState extends State<BottomBanner> {
                   label: 'Quick Registration',
                   height: 45.h,
                   width: 160.w,
+                  onPressed: () async {
+                    final Uri url =
+                        Uri.parse('https://admin.daiv.co.in/welcome');
+
+                    if (!await launchUrl(url)) {
+                      throw Exception('Could not launch $url');
+                    }
+                  },
                 ),
               ],
             ),

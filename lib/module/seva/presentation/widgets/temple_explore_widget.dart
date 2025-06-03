@@ -6,6 +6,7 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -326,6 +327,12 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
             isFavLoading = true;
           } else if (state is TempleAddedFavState) {
             isFavLoading = false;
+            if (!state.isAdded) {
+              setState(() {
+                final current = favMap[state.id] ?? false;
+                favMap[state.id] = !current;
+              });
+            }
           }
         },
         child: ListView.builder(
@@ -344,7 +351,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       extra: temple,
                     ),
               child: Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: EdgeInsets.only(right: 5.w),
                 child: index > 3
                     ? GestureDetector(
                         onTap: () {
@@ -366,9 +373,9 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   color: Colors.white.withOpacity(0.5),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                width: size.width / 1.9,
+                                width: size.width / 2.4,
                                 child: Padding(
-                                  padding: const EdgeInsets.all(12.0),
+                                  padding: EdgeInsets.all(8.w),
                                   child: Center(
                                     child: Text(
                                       "See More All Temples Offering Seva's",
@@ -390,93 +397,92 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                       )
                     : Stack(
                         children: [
-                          Container(
-                            width: size.width / 1.8,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(1),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Stack(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 1, vertical: 10),
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          child: Image.network(
-                                            temple.templeThumbnailUrl ?? '',
-                                            errorBuilder: (_, __, ___) =>
-                                                SizedBox(
-                                              height: 190.h,
+                          Card(
+                            child: Container(
+                              width: size.width / 2.4,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(8.w),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Stack(
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 1.w, vertical: 8.h),
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: Image.network(
+                                              temple.templeThumbnailUrl ?? '',
+                                              errorBuilder: (_, __, ___) =>
+                                                  SizedBox(
+                                                height: 150.h,
+                                                width: double.maxFinite,
+                                              ),
+                                              fit: BoxFit.cover,
+                                              height: 150.h,
                                               width: double.maxFinite,
                                             ),
-                                            fit: BoxFit.cover,
-                                            height: 190.h,
-                                            width: double.maxFinite,
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  5.hGap,
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 0),
-                                    child: Text(
+                                      ],
+                                    ),
+                                    5.hGap,
+                                    Text(
                                       temple.templeName ?? '',
                                       maxLines: 1,
                                       style: Theme.of(context)
                                           .extension<TextStyleThemeExtension>()
                                           ?.bold12,
                                     ),
-                                  ),
-                                  5.hGap,
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          temple.mainDeityName ?? '',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context)
-                                              .extension<
-                                                  TextStyleThemeExtension>()
-                                              ?.bold14!
-                                              .copyWith(
-                                                color: Colors.grey,
-                                                fontSize: 13,
-                                              ),
+                                    5.hGap,
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            temple.mainDeityName ?? '',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .extension<
+                                                    TextStyleThemeExtension>()
+                                                ?.bold14!
+                                                .copyWith(
+                                                  color: Colors.grey,
+                                                  fontSize: 13,
+                                                ),
+                                          ),
                                         ),
-                                      ),
-                                      5.wGap,
-                                    ],
-                                  ),
-                                  5.hGap,
-                                  Row(
-                                    children: [
-                                      CustomSvgIcons(
-                                          icon: SvgIcons.locationIcon),
-                                      5.wGap,
-                                      Expanded(
-                                        child: Text(
-                                          temple.address ?? '',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context)
-                                              .extension<
-                                                  TextStyleThemeExtension>()
-                                              ?.medium13!
-                                              .copyWith(color: Colors.black),
+                                        5.wGap,
+                                      ],
+                                    ),
+                                    5.hGap,
+                                    Row(
+                                      children: [
+                                        CustomSvgIcons(
+                                            icon: SvgIcons.locationIcon),
+                                        5.wGap,
+                                        Expanded(
+                                          child: Text(
+                                            temple.address ?? '',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .extension<
+                                                    TextStyleThemeExtension>()
+                                                ?.medium13!
+                                                .copyWith(color: Colors.black),
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  )
-                                ],
+                                      ],
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -484,8 +490,18 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           BlocBuilder<SevaBloc, SevaState>(
                             builder: (context, state) {
                               return Positioned(
-                                right: 25,
-                                top: 25,
+                                right: 13.w,
+                                top: 20.w,
+                                // right: firstFavLoading ||
+                                //         isFavLoading &&
+                                //             loadingTempleId == temple.templeId
+                                //     ? 45
+                                //     : 25,
+                                // top: firstFavLoading ||
+                                //         isFavLoading &&
+                                //             loadingTempleId == temple.templeId
+                                //     ? 35
+                                //     : 25,
                                 child: GestureDetector(
                                   onTap: !AuthService.isLoggedIn
                                       ? () {
@@ -506,23 +522,25 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                                 temple.templeId.toString()),
                                           );
                                         },
-                                  child: firstFavLoading ||
-                                          isFavLoading &&
-                                              loadingTempleId == temple.templeId
-                                      ? const SizedBox(
-                                          height: 10,
-                                          width: 10,
-                                          child: CircularProgressIndicator(),
-                                        )
-                                      : SizedBox(
-                                          height: 40,
-                                          width: 40,
-                                          child: CustomSvgIcons(
-                                            icon: isFav
-                                                ? SvgIcons.favFilledIcon
-                                                : SvgIcons.heartIcon,
-                                          ),
-                                        ),
+                                  child:
+                                      // firstFavLoading ||
+                                      //         isFavLoading &&
+                                      //             loadingTempleId == temple.templeId
+                                      //     ? const SizedBox(
+                                      //         height: 10,
+                                      //         width: 10,
+                                      //         child: CircularProgressIndicator(),
+                                      //       )
+                                      //     :
+                                      SizedBox(
+                                    height: 40,
+                                    width: 40,
+                                    child: CustomSvgIcons(
+                                      icon: isFav
+                                          ? SvgIcons.favFilledIcon
+                                          : SvgIcons.heartIcon,
+                                    ),
+                                  ),
                                 ),
                               );
                             },
