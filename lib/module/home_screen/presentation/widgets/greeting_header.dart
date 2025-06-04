@@ -35,9 +35,10 @@ class GreetingHeader extends StatefulWidget {
       this.userName,
       this.panchangData,
       required this.isLoading,
-        this.calenderTap,
-        this.showCalender=false,
+      this.calenderTap,
+      this.showCalender = false,
       this.isGreeting = false});
+
   @override
   State<GreetingHeader> createState() => _GreetingHeaderState();
 }
@@ -292,35 +293,40 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
-              widget.showCalender!?CustomSvgIcons(
-                icon: SvgIcons.calendar2,
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius:
-                      BorderRadius.vertical(top: Radius.circular(16)),
-                    ),
-                    isScrollControlled: true,
-                    // Optional: use if calendar needs full height
-                    builder: (context) {
-                      return Padding(
-                        padding:  const EdgeInsets.only(
-                          // bottom: MediaQuery.of(context).viewInsets.bottom,
+              if (widget.showCalender!)
+                Padding(
+                  padding: EdgeInsets.only(right: 15.w),
+                  child: CustomSvgIcons(
+                    icon: SvgIcons.calendar2,
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(16)),
                         ),
-                        child: CalenderWidget(
-                          panchangData: widget.panchangData,
-                        ),
+                        isScrollControlled: true,
+                        // Optional: use if calendar needs full height
+                        builder: (context) {
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                                // bottom: MediaQuery.of(context).viewInsets.bottom,
+                                ),
+                            child: CalenderWidget(
+                              panchangData: widget.panchangData,
+                            ),
+                          );
+                        },
                       );
                     },
-                  );
-                },
-              ):
-              BlocProvider(
-                create: (context) =>
-                    CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-                child: const CartIcon(),
-              ),
+                  ),
+                ),
+              if (!widget.showCalender!)
+                BlocProvider(
+                  create: (context) =>
+                      CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                  child: const CartIcon(),
+                ),
               8.wGap,
             ],
           ),

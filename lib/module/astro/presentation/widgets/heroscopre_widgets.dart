@@ -26,6 +26,7 @@ import '../../domain/astro_repository_impl.dart';
 
 class HeroScopeWidgets extends StatefulWidget {
   HeroScopeWidgets({super.key, this.panchangData});
+
   AstroPanchang? panchangData;
 
   @override
@@ -183,11 +184,10 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                               style: style.bold18,
                                             ),
                                             GestureDetector(
-
                                               onTap: () {
                                                 context.push(
                                                     Routes.panchangWidget,
-                                                extra:widget.panchangData);
+                                                    extra: widget.panchangData);
                                               },
                                               child: Text(
                                                 appLocalization.viewDetails,
@@ -228,8 +228,10 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                             ? Text(
                                                 widget.panchangData!.paksha ??
                                                     "",
-                                                style:style.regular14?.copyWith(
-                                                  color:const Color(0xff8C5E26),
+                                                style:
+                                                    style.regular14?.copyWith(
+                                                  color:
+                                                      const Color(0xff8C5E26),
                                                 ),
                                               )
                                             : const SizedBox.shrink(),
@@ -336,11 +338,11 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                     ),
                                                     7.hGap,
                                                     Text(
-                                                      "${widget.panchangData?.rahuKaal?? ""}",
+                                                      "${widget.panchangData?.rahuKaal ?? ""}",
                                                       style: style
                                                           .regularGrey14!
                                                           .copyWith(
-                                                          fontSize: 10),
+                                                              fontSize: 10),
                                                     ),
                                                   ],
                                                 ),
@@ -700,7 +702,8 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     isTopIcon: false,
                     isRightSide: false,
                     onTap: () {
-                      context.push(Routes.panchangWidget,);
+                      context.push(Routes.panchangWidget,
+                          extra: widget.panchangData);
                     },
                   ),
                   DashboardItem(

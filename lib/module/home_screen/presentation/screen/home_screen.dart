@@ -453,7 +453,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   isTopIcon: false,
                                   isRightSide: false,
                                   onTap: () =>
-                                      context.push(Routes.panchangWidget)),
+                                      context.push(Routes.panchangWidget,extra: widget.panchangData)),
                               DashboardItem(
                                 title: "Daiv Patra",
                                 description:

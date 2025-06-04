@@ -10,23 +10,28 @@ import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/assets_path.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_bloc.dart';
 import '../bloc/astro_event.dart';
 import 'calender_widget.dart';
 
 class PanchangWidget extends StatefulWidget {
-  PanchangWidget({super.key,required this.panchangData});
+  PanchangWidget({super.key, required this.panchangData});
+
   final AstroPanchang? panchangData;
+
   @override
   State<PanchangWidget> createState() => _PanchangWidgetState();
 }
 
 class _PanchangWidgetState extends State<PanchangWidget> {
   late AstroBloc _astroBloc;
+
   @override
   void initState() {
     String selectedDate = DateFormat('2025-05-30').format(DateTime.now());
@@ -37,10 +42,11 @@ class _PanchangWidgetState extends State<PanchangWidget> {
 
     super.initState();
   }
-  bool isLoading=true;
+
+  bool isLoading = true;
+
   @override
   Widget build(BuildContext context) {
-
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
@@ -48,10 +54,14 @@ class _PanchangWidgetState extends State<PanchangWidget> {
 
     return CustomScaffold(
       appBar: CustomAppBar(
+        backGroundColor: Colors.white,
         title: "Panchanga",
         action: [
           CustomSvgIcons(
             icon: SvgIcons.notificationdot,
+            onTap: () {
+              context.push(Routes.notificationAllPage);
+            },
           ),
           20.wGap,
           CustomSvgIcons(
@@ -60,14 +70,13 @@ class _PanchangWidgetState extends State<PanchangWidget> {
               showModalBottomSheet(
                 context: context,
                 shape: const RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.vertical(top: Radius.circular(16)),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 ),
                 isScrollControlled: true,
                 // Optional: use if calendar needs full height
                 builder: (context) {
                   return Padding(
-                    padding:  const EdgeInsets.only(
+                    padding: const EdgeInsets.only(
                         // bottom: MediaQuery.of(context).viewInsets.bottom,
                         ),
                     child: CalenderWidget(
@@ -113,9 +122,9 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                 child: BlocBuilder<AstroBloc, AstroState>(
                   builder: (context, state) {
                     print("......ajmalv2........$state");
-                    if(state is AstroLoadingState){
+                    if (state is AstroLoadingState) {
                       return SizedBox(
-                        height:230.h,
+                        height: 230.h,
                         child: const Center(
                           child: CircularProgressIndicator(),
                         ),
@@ -125,138 +134,155 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                       final contentList = state.calendar.content;
 
                       DateTime currentDate = DateTime.now();
-                      return contentList .isNotEmpty
+                      return contentList.isNotEmpty
                           ? SizedBox(
-                        height:230.h,
-                            child: ListView.builder(
-                                                   //   physics: NeverScrollableScrollPhysics(),
-                                                      itemCount: contentList.length,
-                                                      itemBuilder: (context, index) {
-                            final event = contentList[index];
-                            DateTime date = DateTime.parse(event.date)
-                                .toLocal(); // Convert to local time
-                            return Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Card(
-                                elevation: 10,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(12.0),
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    child: Row(
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          width: 100.w,
-                                          height: 90.h,
-                                          decoration: BoxDecoration(
-                                            image: const DecorationImage(
-                                                image: AssetImage(
-                                                  AssetsPath.calenderBg,
-                                                ),
-                                                fit: BoxFit.fill),
-                                            borderRadius:
-                                            BorderRadius.circular(10),
-                                          ),
-                                          alignment: Alignment.center,
-                                          child: Column(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                            children: [
-                                              CustomSvgIcons(
-                                                icon: SvgIcons.calendar2,
-                                                color: Colors.white,
-                                              ),
-                                              5.hGap,
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    DateFormat('d')
-                                                        .format(date),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                        FontWeight.bold,
-                                                        fontSize: 18,
-                                                        color: Colors.white),
-                                                  ),
-                                                  SizedBox(width: 5),
-                                                  Text(
-                                                    DateFormat('MMM')
-                                                        .format(date),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                        FontWeight.bold,
-                                                        fontSize: 18,
-                                                        color: Colors.white),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        // Event details section
-                                        Expanded(
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                bottom: 8.0),
-                                            child: Container(
-                                              // height: 93,
+                              height: 250.h,
+                              child: ListView.builder(
+                                //   physics: NeverScrollableScrollPhysics(),
+                                itemCount: contentList.length,
+                                itemBuilder: (context, index) {
+                                  final event = contentList[index];
+                                  DateTime date = DateTime.parse(event.date)
+                                      .toLocal(); // Convert to local time
+                                  return Card(
+                                    child: Padding(
+                                      padding: EdgeInsets.all(12.w),
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              width: 100.w,
+                                              height: 90.h,
                                               decoration: BoxDecoration(
-                                                borderRadius:
-                                                BorderRadius.circular(14),
-                                                color: Colors.white,
-                                              ),
-                                              padding:
-                                              const EdgeInsets.all(10),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                                children: [
-                                                  // Event Name
-                                                  Text(
-                                                    event.eventName ??
-                                                        "No event name",
-                                                    style: const TextStyle(
-                                                      fontWeight:
-                                                      FontWeight.bold,
-                                                      fontSize: 16,
+                                                image: const DecorationImage(
+                                                    image: AssetImage(
+                                                      AssetsPath.calenderBg,
                                                     ),
+                                                    fit: BoxFit.fill),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  CustomSvgIcons(
+                                                    icon: SvgIcons.calendar2,
+                                                    color: Colors.white,
                                                   ),
-                                                  const SizedBox(height: 10), // Add spacing
-                                                  // Event Description
-                                                  Text(
-                                                    event.description ??
-                                                        "No description available",
-                                                    style: const TextStyle(
-                                                        fontSize: 12),
-                                                    maxLines: 2,
-                                                    overflow: TextOverflow
-                                                        .ellipsis, // Limit text overflow
+                                                  5.hGap,
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Text(
+                                                        DateFormat('d')
+                                                            .format(date),
+                                                        style:
+                                                            const TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                fontSize: 18,
+                                                                color: Colors
+                                                                    .white),
+                                                      ),
+                                                      SizedBox(width: 5),
+                                                      Text(
+                                                        DateFormat('MMM')
+                                                            .format(date),
+                                                        style:
+                                                            const TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                fontSize: 18,
+                                                                color: Colors
+                                                                    .white),
+                                                      ),
+                                                    ],
                                                   ),
-                                                  // SizedBox(height: 10),
                                                 ],
                                               ),
                                             ),
-                                          ),
+                                            SizedBox(width: 5),
+                                            // Event details section
+                                            Expanded(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.only(
+                                                        bottom: 8.0),
+                                                child: Container(
+                                                  // height: 93,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            14),
+                                                    color: Colors.white,
+                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.all(
+                                                          10),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      // Event Name
+                                                      Text(
+                                                        event.eventName ??
+                                                            "No event name",
+                                                        style:
+                                                            const TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(
+                                                          height: 10),
+                                                      // Add spacing
+                                                      // Event Description
+                                                      Text(
+                                                        event.description ??
+                                                            "No description available",
+                                                        style:
+                                                            const TextStyle(
+                                                                fontSize: 12),
+                                                        maxLines: 2,
+                                                        overflow: TextOverflow
+                                                            .ellipsis, // Limit text overflow
+                                                      ),
+                                                      // SizedBox(height: 10),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ],
+                                      ),
                                     ),
-                                  ),
-                                ),
+                                  );
+                                },
                               ),
+                            )
+                          : SizedBox(
+                              height: 95.h,
                             );
-                                                      },
-                                                    ),
-                          )
-                          : SizedBox(height: 95.h,);
                     } else {
-                      return const Center(child: SizedBox(height: 10,));
+                      return const Center(
+                          child: SizedBox(
+                        height: 10,
+                      ));
                     }
                   },
                 ),
@@ -290,13 +316,12 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                           const Text('-'),
                           10.wGap,
                           Expanded(
-                            child:Text(
-                              widget.panchangData!.tithi ??
-                                  "",
+                            child: Text(
+                              widget.panchangData!.tithi ?? "",
                               style: style.regular14lightGrey!
-                                .copyWith(color: const Color(0xff67687C)),
-                              ),
+                                  .copyWith(color: const Color(0xff67687C)),
                             ),
+                          ),
                         ],
                       ),
                       10.hGap,
@@ -311,12 +336,11 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                           const Text('-'),
                           10.wGap,
                           Expanded(
-                              child:Text(
-                                widget.panchangData!.nakshatra??
-                                    "",
-                                style: style.regular14lightGrey!
-                                    .copyWith(color: const Color(0xff67687C)),
-                              ),
+                            child: Text(
+                              widget.panchangData!.nakshatra ?? "",
+                              style: style.regular14lightGrey!
+                                  .copyWith(color: const Color(0xff67687C)),
+                            ),
                           ),
                         ],
                       ),
@@ -332,12 +356,11 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                           const Text('-'),
                           10.wGap,
                           Expanded(
-                              child:Text(
-                                widget.panchangData!.paksha??
-                                    "",
-                                style: style.regular14lightGrey!
-                                    .copyWith(color: const Color(0xff67687C)),
-                              ),
+                            child: Text(
+                              widget.panchangData!.paksha ?? "",
+                              style: style.regular14lightGrey!
+                                  .copyWith(color: const Color(0xff67687C)),
+                            ),
                           ),
                         ],
                       ),
@@ -353,12 +376,11 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                           const Text('-'),
                           10.wGap,
                           Expanded(
-                              child: Text(
-                                widget.panchangData!.karma??
-                                    "",
-                                style: style.regular14lightGrey!
-                                    .copyWith(color: const Color(0xff67687C)),
-                              ),
+                            child: Text(
+                              widget.panchangData!.karma ?? "",
+                              style: style.regular14lightGrey!
+                                  .copyWith(color: const Color(0xff67687C)),
+                            ),
                           ),
                         ],
                       ),
@@ -374,12 +396,11 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                           const Text('-'),
                           10.wGap,
                           Expanded(
-                              child:Text(
-                                widget.panchangData!.yoga??
-                                    "",
-                                style: style.regular14lightGrey!
-                                    .copyWith(color: const Color(0xff67687C)),
-                              ),
+                            child: Text(
+                              widget.panchangData!.yoga ?? "",
+                              style: style.regular14lightGrey!
+                                  .copyWith(color: const Color(0xff67687C)),
+                            ),
                           ),
                         ],
                       ),
@@ -443,8 +464,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   ],
                                 ),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Card(
                                       child: Container(
@@ -468,7 +488,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          widget.panchangData!.sunPosition.start??
+                                          widget.panchangData!.sunPosition
+                                                  .start ??
                                               "",
                                           style: style.bold14,
                                         ),
@@ -511,8 +532,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     7.hGap,
                                     Container(
@@ -536,7 +556,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          widget.panchangData!.sunPosition.end??
+                                          widget.panchangData!.sunPosition
+                                                  .end ??
                                               "",
                                           style: style.bold14,
                                         ),
@@ -790,7 +811,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     //   defaultMessage: "",
                                     // ),
                                     Text(
-                                      widget.panchangData!.amritKaal!.start??
+                                      widget.panchangData!.amritKaal!.start ??
                                           "",
                                       style: style.medium11,
                                     ),
@@ -801,8 +822,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     ),
                                     4.hGap,
                                     Text(
-                                      widget.panchangData!.amritKaal!.end??
-                                          "",
+                                      widget.panchangData!.amritKaal!.end ?? "",
                                       style: style.medium11,
                                     ),
                                   ],
@@ -831,7 +851,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     ),
                                     7.hGap,
                                     Text(
-                                      widget.panchangData!.brahmaMuhurta?['start']??
+                                      widget.panchangData!
+                                              .brahmaMuhurta?['start'] ??
                                           "",
                                       style: style.medium11,
                                     ),
@@ -842,7 +863,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     ),
                                     4.hGap,
                                     Text(
-                                      widget.panchangData!.brahmaMuhurta?['end']??
+                                      widget.panchangData!
+                                              .brahmaMuhurta?['end'] ??
                                           "",
                                       style: style.medium11,
                                     ),
@@ -863,27 +885,27 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                   width: double.maxFinite,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      // image: DecorationImage(
-                      //     image: AssetImage(AssetsPath.punchanBg),
-                      //     fit: BoxFit.fill)
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
+                    borderRadius: BorderRadius.circular(14),
+                    // image: DecorationImage(
+                    //     image: AssetImage(AssetsPath.punchanBg),
+                    //     fit: BoxFit.fill)
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
                       colors: [
                         const Color(0xFFFF0D0D).withOpacity(0.2),
                         const Color(0xFFFFFFFF).withOpacity(0.2),
                       ],
-                      ),
-                      // boxShadow: [
-                      //   BoxShadow(
-                      //     color: const Color(0xFF000000).withOpacity(0.14),
-                      //     blurRadius: 3,
-                      //     spreadRadius: 1,
-                      //     offset: const Offset(0, 5),
-                      //   ),
-                      // ],
-                      ),
+                    ),
+                    // boxShadow: [
+                    //   BoxShadow(
+                    //     color: const Color(0xFF000000).withOpacity(0.14),
+                    //     blurRadius: 3,
+                    //     spreadRadius: 1,
+                    //     offset: const Offset(0, 5),
+                    //   ),
+                    // ],
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -913,8 +935,9 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     ),
                                     7.hGap,
                                     Text(
-                                          () {
-                                        final timeRange = widget.panchangData!.gulikaKaal;
+                                      () {
+                                        final timeRange =
+                                            widget.panchangData!.gulikaKaal;
                                         if (timeRange.contains(" to ")) {
                                           final parts = timeRange.split(" to ");
                                           return "${parts[0]}\n     To \n${parts[1]}";
@@ -948,8 +971,9 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                     ),
                                     7.hGap,
                                     Text(
-                                          () {
-                                        final timeRange = widget.panchangData!.rahuKaal;
+                                      () {
+                                        final timeRange =
+                                            widget.panchangData!.rahuKaal;
                                         if (timeRange.contains(" to ")) {
                                           final parts = timeRange.split(" to ");
                                           return "${parts[0]}\n     To \n${parts[1]}";
