@@ -373,7 +373,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                   color: Colors.white.withOpacity(0.5),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                width: size.width / 2.4,
+                                width: size.width / 2.6,
                                 child: Padding(
                                   padding: EdgeInsets.all(8.w),
                                   child: Center(
@@ -399,13 +399,13 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                         children: [
                           Card(
                             child: Container(
-                              width: size.width / 2.4,
+                              width: size.width / 2.5,
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Padding(
-                                padding: EdgeInsets.all(8.w),
+                                padding: EdgeInsets.all(7.w),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

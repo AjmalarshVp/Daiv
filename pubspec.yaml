@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 
-version: 1.0.0+15
+version: 1.0.0+16
 
 environment:
   sdk: ^3.5.3
@@ -39,7 +39,7 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   go_router: ^14.6.1
-#  geolocator: 10.1.1
+  #  geolocator: 10.1.1
   google_fonts: ^6.2.1
   dio: ^5.7.0
   firebase_messaging: ^15.1.5
@@ -127,28 +127,22 @@ flutter:
     - assets/video/
     - assets/icon/
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
+  fonts:
+    - family: CabinetGrotesk
+      fonts:
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Thin.otf
+          weight: 200
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Extralight.otf
+          weight: 300
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Light.otf
+          weight: 400
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Regular.otf
+          weight: 500
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Black.otf
+          weight: 600
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Bold.otf
+          weight: 700
+        - asset: assets/fonts/cabinet/CabinetGrotesk-Extrabold.otf
+          weight: 800
 
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
 
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
-  #   fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package
