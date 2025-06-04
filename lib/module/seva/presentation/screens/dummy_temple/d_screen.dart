@@ -52,9 +52,9 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                     SingleDExploreTempleScreen(temple: temple),
               )),
           child: Padding(
-            padding: const EdgeInsets.all(10.0),
+            padding: EdgeInsets.only(right: 12.w),
             child: Container(
-              width: size.width / 1.75,
+              width: size.width / 2.5,
               decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
@@ -68,27 +68,27 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(12.0),
+                padding: EdgeInsets.all(7.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Stack(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(
-                              right: 10, left: 1, top: 10, bottom: 10),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 1.w, vertical: 8.h),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: Image.asset(
                               temple.images[0] ?? '',
                               errorBuilder: (_, __, ___) {
-                                return const SizedBox(
-                                  height: 190,
+                                return SizedBox(
+                                  height: 150.h,
                                   width: double.maxFinite,
                                 );
                               },
                               fit: BoxFit.cover,
-                              height: 190,
+                              height: 150.h,
                               width: double.maxFinite,
                             ),
                           ),
@@ -171,7 +171,7 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                         temple.name ?? '',
                         style: Theme.of(context)
                             .extension<TextStyleThemeExtension>()
-                            ?.bold14!,
+                            ?.bold12!,
                       ),
                     ),
                     5.hGap,
@@ -184,7 +184,11 @@ class _DTempleExploreWidgetState extends State<DTempleExploreWidget> {
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)
                                 .extension<TextStyleThemeExtension>()
-                                ?.bold12!,
+                                ?.bold14!
+                                .copyWith(
+                                  color: Colors.grey,
+                                  fontSize: 13,
+                                ),
                           ),
                         ),
                         5.wGap,

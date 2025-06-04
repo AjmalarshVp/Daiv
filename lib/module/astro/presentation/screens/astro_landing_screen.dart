@@ -39,6 +39,7 @@ class AstroLandingScreen extends StatefulWidget {
     this.params,
     this.panchangData,
   });
+
   final AstroPanchang? panchangData;
   final AstroPram? params;
 
@@ -219,22 +220,30 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
           child: CustomScrollView(
             controller: _scrollController,
             slivers: [
-              SliverToBoxAdapter(child: GreetingHeader(userName: "....", isLoading: true,panchangData:widget.panchangData,)
-                // BlocBuilder<ProfileBloc, ProfileState>(
-                //   builder: (context, state) {
-                //     final name = state is UserProfileLoadedState
-                //         ? state.userProfile.fullName
-                //         : "User";
-                //     return GreetingHeader(userName: name);
-                //   },
-                // ),
-              ),
+              SliverToBoxAdapter(
+                  child: GreetingHeader(
+                userName: "....",
+                isLoading: true,
+                panchangData: widget.panchangData,
+                showCalender: true,
+              )
+                  // BlocBuilder<ProfileBloc, ProfileState>(
+                  //   builder: (context, state) {
+                  //     final name = state is UserProfileLoadedState
+                  //         ? state.userProfile.fullName
+                  //         : "User";
+                  //     return GreetingHeader(userName: name);
+                  //   },
+                  // ),
+                  ),
               SliverPersistentHeader(
                 pinned: true,
                 delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
               ),
-              const SliverToBoxAdapter(
-                child:HeroScopeWidgets(),
+              SliverToBoxAdapter(
+                child: HeroScopeWidgets(
+                  panchangData: widget.panchangData,
+                ),
                 // Stack(
                 //   children: [
                 //     // Image.asset(

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
+import 'package:daiv/module/astro/presentation/widgets/calender_widget.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
@@ -26,12 +27,16 @@ class GreetingHeader extends StatefulWidget {
   final AstroPanchang? panchangData;
   final bool isLoading;
   final bool? isGreeting;
+  final VoidCallback? calenderTap;
+  final bool? showCalender;
 
   const GreetingHeader(
       {super.key,
       this.userName,
       this.panchangData,
       required this.isLoading,
+      this.calenderTap,
+      this.showCalender = false,
       this.isGreeting = false});
 
   @override
@@ -187,7 +192,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                           .titleMedium
                                           ?.copyWith(
                                               fontWeight: FontWeight.w600,
-                                              fontSize: 15),
+                                              fontSize: 14),
                                     ),
                                     if (!AuthService.isLoggedIn)
                                       Text(
@@ -197,7 +202,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                             .titleMedium
                                             ?.copyWith(
                                                 fontWeight: FontWeight.w600,
-                                                fontSize: 15),
+                                                fontSize: 14),
                                       ),
                                     2.wGap,
                                     isLoading
@@ -211,7 +216,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                                   ?.copyWith(
                                                       fontWeight:
                                                           FontWeight.w600,
-                                                      fontSize: 15),
+                                                      fontSize: 14),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
@@ -222,10 +227,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                   getGreeting(context),
                                   style: Theme.of(context)
                                       .textTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 15),
+                                      .bodyMedium,
                                 ),
                               ],
                               if (widget.isLoading &&
@@ -293,11 +295,40 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
-              BlocProvider(
-                create: (context) =>
-                    CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-                child: const CartIcon(),
-              ),
+              if (widget.showCalender!)
+                Padding(
+                  padding: EdgeInsets.only(right: 15.w),
+                  child: CustomSvgIcons(
+                    icon: SvgIcons.calendar2,
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(16)),
+                        ),
+                        isScrollControlled: true,
+                        // Optional: use if calendar needs full height
+                        builder: (context) {
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                                // bottom: MediaQuery.of(context).viewInsets.bottom,
+                                ),
+                            child: CalenderWidget(
+                              panchangData: widget.panchangData,
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              if (!widget.showCalender!)
+                BlocProvider(
+                  create: (context) =>
+                      CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                  child: const CartIcon(),
+                ),
               8.wGap,
             ],
           ),

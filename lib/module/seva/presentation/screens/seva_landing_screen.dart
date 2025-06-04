@@ -92,7 +92,9 @@ import 'dummy_temple/dummy_json.dart';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key, this.panchangData});
+
   final AstroPanchang? panchangData;
+
   @override
   State<SevaLandingScreen> createState() => _SevaLandingScreenState();
 }
@@ -154,26 +156,31 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
         builder: (context, state) {
           return CustomScaffold(
             backgroundColor: Colors.white,
-            body:SafeArea(
+            body: SafeArea(
               child: CustomScrollView(
                 controller: _scrollController,
                 slivers: [
-                  SliverToBoxAdapter(child: GreetingHeader(userName: "....", isLoading: true,panchangData:widget.panchangData,)
-                    // BlocBuilder<ProfileBloc, ProfileState>(
-                    //   builder: (context, state) {
-                    //     final name = state is UserProfileLoadedState
-                    //         ? state.userProfile.fullName
-                    //         : "User";
-                    //     return GreetingHeader(userName: name);
-                    //   },
-                    // ),
-                  ),
+                  SliverToBoxAdapter(
+                      child: GreetingHeader(
+                    userName: "....",
+                    isLoading: true,
+                    panchangData: widget.panchangData,
+                  )
+                      // BlocBuilder<ProfileBloc, ProfileState>(
+                      //   builder: (context, state) {
+                      //     final name = state is UserProfileLoadedState
+                      //         ? state.userProfile.fullName
+                      //         : "User";
+                      //     return GreetingHeader(userName: name);
+                      //   },
+                      // ),
+                      ),
                   SliverPersistentHeader(
                     pinned: true,
                     delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
                   ),
                   SliverToBoxAdapter(
-                    child:Stack(
+                    child: Stack(
                       children: [
                         Container(
                           height: size.height,
@@ -297,7 +304,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Padding(
-                                      padding:  EdgeInsets.only(
+                                      padding: EdgeInsets.only(
                                         left: 15.w,
                                         right: 10.w,
                                       ),
@@ -314,7 +321,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                       ),
                                     ),
                                     Padding(
-                                      padding:  EdgeInsets.only(left: 15.w),
+                                      padding: EdgeInsets.only(left: 15.w),
                                       child: SizedBox(
                                         height: size.height * 0.32,
                                         child: BlocProvider<SevaBloc>.value(
@@ -332,7 +339,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                   ],
                                 )
                               else
-                                const Center(child: CircularProgressIndicator()),
+                                const Center(
+                                    child: CircularProgressIndicator()),
                               10.hGap,
                               // if (allDeityResponse != null)
                               //   Column(
@@ -385,17 +393,25 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                               builder: (context) =>
                                                   AllDExploreTempleScreen(
                                                       templeData: templeData,
-                                                      language: language ?? "en_US"),
+                                                      language:
+                                                          language ?? "en_US"),
                                             ));
                                       },
                                     ),
                                   ),
-                                  SizedBox(
-                                    height: size.height * 0.41,
-                                    child: DTempleExploreWidget(
-                                        templeData: templeData,
-                                        language: language ?? "en_Us"),
-                                  )
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 15,
+                                      right: 10,
+                                    ),
+                                    child: SizedBox(
+                                      height: size.height * 0.30,
+                                      child: DTempleExploreWidget(
+                                          templeData: templeData,
+                                          language: language ?? "en_Us"),
+                                    ),
+                                  ),
+                                  50.hGap,
                                 ],
                               )
                             ],
