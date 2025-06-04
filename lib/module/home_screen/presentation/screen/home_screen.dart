@@ -400,7 +400,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(
-                                    height: size.height * 0.32,
+                                    height: size.height * 0.31 ,
                                     child: widget.exploreTemple != null &&
                                             widget.exploreTemple!.content
                                                 .isNotEmpty

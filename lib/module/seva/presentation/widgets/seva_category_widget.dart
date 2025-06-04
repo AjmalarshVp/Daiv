@@ -237,10 +237,12 @@ class CommonSeeMoreListTile extends StatelessWidget {
             child: Text(
               txt,
               overflow: TextOverflow.ellipsis,
-              style: theme
-                  .extension<TextStyleThemeExtension>()
-                  ?.bold18!
-                  .copyWith(color: Colors.black),
+              style:
+                  theme.extension<TextStyleThemeExtension>()?.bold18!.copyWith(
+                        color: Colors.black,
+                        fontSize: 19,
+                        fontFamily: "CabinetGrotesk",
+                      ),
             ),
           ),
         ),
