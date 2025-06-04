@@ -192,7 +192,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                           .titleMedium
                                           ?.copyWith(
                                               fontWeight: FontWeight.w600,
-                                              fontSize: 15),
+                                              fontSize: 14),
                                     ),
                                     if (!AuthService.isLoggedIn)
                                       Text(
@@ -202,7 +202,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                             .titleMedium
                                             ?.copyWith(
                                                 fontWeight: FontWeight.w600,
-                                                fontSize: 15),
+                                                fontSize: 14),
                                       ),
                                     2.wGap,
                                     isLoading
@@ -216,7 +216,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                                   ?.copyWith(
                                                       fontWeight:
                                                           FontWeight.w600,
-                                                      fontSize: 15),
+                                                      fontSize: 14),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
@@ -227,10 +227,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                   getGreeting(context),
                                   style: Theme.of(context)
                                       .textTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 15),
+                                      .bodyMedium,
                                 ),
                               ],
                               if (widget.isLoading &&
