@@ -166,7 +166,10 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                       Text(
                         onboardingData[_currentIndex]["headtext"]!,
                         style: style.bold24?.copyWith(
-                            color: const Color(0xFFF2CF66), fontSize: 22.w),
+                          color: const Color(0xFFF2CF66),
+                          fontSize: 21.w,
+                          fontFamily: "CabinetGrotesk",
+                        ),
                       ),
                       13.hGap,
                       SizedBox(
@@ -180,7 +183,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                             color: Colors.white,
                             fontSize: 19.w,
                             fontWeight: FontWeight.bold,
-                            fontFamily: "Cabinet Grotesk",
+                            fontFamily: "CabinetGrotesk",
                             shadows: [
                               Shadow(
                                 offset: Offset(0, 1),
