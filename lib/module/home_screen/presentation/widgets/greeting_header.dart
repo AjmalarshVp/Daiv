@@ -191,7 +191,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                           .textTheme
                                           .titleMedium
                                           ?.copyWith(
-                                              fontWeight: FontWeight.bold),
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 15),
                                     ),
                                     if (!AuthService.isLoggedIn)
                                       Text(
@@ -200,7 +201,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                             .textTheme
                                             .titleMedium
                                             ?.copyWith(
-                                                fontWeight: FontWeight.bold),
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 15),
                                       ),
                                     2.wGap,
                                     isLoading
@@ -213,7 +215,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                                   .titleMedium
                                                   ?.copyWith(
                                                       fontWeight:
-                                                          FontWeight.bold),
+                                                          FontWeight.w600,
+                                                      fontSize: 15),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
@@ -225,7 +228,9 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 15),
                                 ),
                               ],
                               if (widget.isLoading &&
