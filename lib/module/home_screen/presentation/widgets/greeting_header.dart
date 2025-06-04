@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
+import 'package:daiv/module/astro/presentation/widgets/calender_widget.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
@@ -26,14 +27,17 @@ class GreetingHeader extends StatefulWidget {
   final AstroPanchang? panchangData;
   final bool isLoading;
   final bool? isGreeting;
+  final VoidCallback? calenderTap;
+  final bool? showCalender;
 
   const GreetingHeader(
       {super.key,
       this.userName,
       this.panchangData,
       required this.isLoading,
+        this.calenderTap,
+        this.showCalender=false,
       this.isGreeting = false});
-
   @override
   State<GreetingHeader> createState() => _GreetingHeaderState();
 }
@@ -288,6 +292,30 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
+              widget.showCalender!?CustomSvgIcons(
+                icon: SvgIcons.calendar2,
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius.vertical(top: Radius.circular(16)),
+                    ),
+                    isScrollControlled: true,
+                    // Optional: use if calendar needs full height
+                    builder: (context) {
+                      return Padding(
+                        padding:  const EdgeInsets.only(
+                          // bottom: MediaQuery.of(context).viewInsets.bottom,
+                        ),
+                        child: CalenderWidget(
+                          panchangData: widget.panchangData,
+                        ),
+                      );
+                    },
+                  );
+                },
+              ):
               BlocProvider(
                 create: (context) =>
                     CartBloc(cartApi: CartApiImpl())..add(GetCart()),

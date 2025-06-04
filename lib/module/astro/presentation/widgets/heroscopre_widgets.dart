@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/network/auth_service.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
@@ -24,7 +25,8 @@ import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../domain/astro_repository_impl.dart';
 
 class HeroScopeWidgets extends StatefulWidget {
-  const HeroScopeWidgets({super.key});
+  HeroScopeWidgets({super.key, this.panchangData});
+  AstroPanchang? panchangData;
 
   @override
   State<HeroScopeWidgets> createState() => _HeroScopeWidgetsState();
@@ -168,321 +170,185 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                         // ),
                                       ],
                                     ),
-                                    child: BlocProvider(
-                                      create: (context) => AstroBloc(
-                                          astroRepository: AstroRepositoryImpl(
-                                              NetworkService()))
-                                        ..add(FetchAstroPanchangEvent(
-                                            selectedDate)),
-                                      child: BlocBuilder<AstroBloc, AstroState>(
-                                        buildWhen: (pre, cur) {
-                                          return (cur
-                                                  is AstroPanchangLoadedState ||
-                                              cur is AstroPanchangLoadingState);
-                                        },
-                                        builder: (context, state) {
-                                          if (state
-                                              is AstroPanchangLoadedState) {
-                                            return Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              appLocalization.panchang,
+                                              style: style.bold18,
+                                            ),
+                                            GestureDetector(
+
+                                              onTap: () {
+                                                context.push(
+                                                    Routes.panchangWidget,
+                                                extra:widget.panchangData);
+                                              },
+                                              child: Text(
+                                                appLocalization.viewDetails,
+                                                style: style.medium14?.copyWith(
+                                                  color:
+                                                      const Color(0xff8C5E26),
+                                                  decorationColor:
+                                                      const Color(0xff8C5E26),
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        10.hGap,
+
+                                        Text(
+                                          appLocalization.today,
+                                          style: style.bold14,
+                                        ),
+                                        // PanchangText(
+                                        //   textExtractor: (panchang) =>
+                                        //       state.panchang.date,
+                                        //   style: style.bold14,
+                                        //   defaultMessage: "",
+                                        // ),
+                                        5.hGap,
+                                        // PanchangText(
+                                        //   textExtractor: (panchang) =>
+                                        //       widget.panchangData!.paksha,
+                                        //   style: style.regular14?.copyWith(
+                                        //     color: const Color(0xff8C5E26),
+                                        //   ),
+                                        //   defaultMessage: "",
+                                        // ),
+                                        widget.panchangData != null
+                                            ? Text(
+                                                widget.panchangData!.paksha ??
+                                                    "",
+                                                style:style.regular14?.copyWith(
+                                                  color:const Color(0xff8C5E26),
+                                                ),
+                                              )
+                                            : const SizedBox.shrink(),
+                                        10.hGap,
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          children: [
+                                            Center(
+                                              child: Container(
+                                                height: 75.h,
+                                                width: 150.w,
+                                                padding:
+                                                    const EdgeInsets.all(5),
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                    color: theme.disabledColor
+                                                        .withOpacity(0.1),
+                                                  ),
+                                                  gradient: LinearGradient(
+                                                    begin: Alignment.topCenter,
+                                                    end: Alignment.bottomCenter,
+                                                    colors: [
+                                                      const Color(0xFF63FF14)
+                                                          .withOpacity(0.1),
+                                                      Colors.white
+                                                          .withOpacity(0.1),
+                                                    ],
+                                                  ),
+                                                ),
+                                                child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 5),
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          appLocalization
+                                                              .shubhMuhurat,
+                                                          style: style.bold14
+                                                              ?.copyWith(
+                                                            color: const Color(
+                                                                0xFF009945),
+                                                            fontSize: 12,
+                                                          ),
+                                                        ),
+                                                        7.hGap,
+                                                        Text(
+                                                          "${widget.panchangData?.amritKaal?.start ?? ""} - ${widget.panchangData?.amritKaal?.end ?? ""}",
+                                                          style: style
+                                                              .regularGrey14!
+                                                              .copyWith(
+                                                                  fontSize: 10),
+                                                        ),
+                                                      ],
+                                                    )),
+                                              ),
+                                            ),
+                                            10.wGap,
+                                            Container(
+                                              height: 75.h,
+                                              width: 150.w,
+                                              padding: const EdgeInsets.all(5),
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(14),
+                                                color: Colors.white,
+                                                border: Border.all(
+                                                  color: theme.disabledColor
+                                                      .withOpacity(0.1),
+                                                ),
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Colors.red.withOpacity(0.1),
+                                                    Colors.white
+                                                        .withOpacity(0.1),
+                                                  ],
+                                                ),
+                                              ),
+                                              child: Center(
+                                                child: Column(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      appLocalization.panchang,
-                                                      style: style.bold18,
+                                                      appLocalization.rahuKaal,
+                                                      style: style.bold14
+                                                          ?.copyWith(
+                                                              color: Colors.red,
+                                                              fontSize: 12),
                                                     ),
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        context.push(Routes
-                                                            .panchangWidget);
-                                                      },
-                                                      child: Text(
-                                                        appLocalization
-                                                            .viewDetails,
-                                                        style: style.medium14
-                                                            ?.copyWith(
-                                                          color: const Color(
-                                                              0xff8C5E26),
-                                                          decorationColor:
-                                                              const Color(
-                                                                  0xff8C5E26),
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                        ),
-                                                      ),
+                                                    7.hGap,
+                                                    Text(
+                                                      "${widget.panchangData?.rahuKaal?? ""}",
+                                                      style: style
+                                                          .regularGrey14!
+                                                          .copyWith(
+                                                          fontSize: 10),
                                                     ),
                                                   ],
                                                 ),
-                                                10.hGap,
-
-                                                Text(
-                                                  appLocalization.today,
-                                                  style: style.bold14,
-                                                ),
-                                                // PanchangText(
-                                                //   textExtractor: (panchang) =>
-                                                //       state.panchang.date,
-                                                //   style: style.bold14,
-                                                //   defaultMessage: "",
-                                                // ),
-                                                5.hGap,
-                                                PanchangText(
-                                                  textExtractor: (panchang) =>
-                                                      state.panchang.paksha,
-                                                  style:
-                                                      style.regular14?.copyWith(
-                                                    color:
-                                                        const Color(0xff8C5E26),
-                                                  ),
-                                                  defaultMessage: "",
-                                                ),
-                                                10.hGap,
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceEvenly,
-                                                  children: [
-                                                    Center(
-                                                      child: Container(
-                                                        height: 75.h,
-                                                        width: 150.w,
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(5),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(14),
-                                                          color: Colors.white,
-                                                          border: Border.all(
-                                                            color: theme
-                                                                .disabledColor
-                                                                .withOpacity(
-                                                                    0.1),
-                                                          ),
-                                                          gradient:
-                                                              LinearGradient(
-                                                            begin: Alignment
-                                                                .topCenter,
-                                                            end: Alignment
-                                                                .bottomCenter,
-                                                            colors: [
-                                                              const Color(
-                                                                      0xFF63FF14)
-                                                                  .withOpacity(
-                                                                      0.1),
-                                                              Colors.white
-                                                                  .withOpacity(
-                                                                      0.1),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        child: Padding(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .only(
-                                                                  left: 5),
-                                                          child: Column(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Text(
-                                                                appLocalization
-                                                                    .shubhMuhurat,
-                                                                style: style
-                                                                    .bold14
-                                                                    ?.copyWith(
-                                                                        color: const Color(
-                                                                            0xFF009945),
-                                                                        fontSize:
-                                                                            12),
-                                                              ),
-                                                              7.hGap,
-                                                              // PanchangText(
-                                                              //   textExtractor: (panchang) {
-                                                              //     final start =
-                                                              //         panchang.amritKaal?.start ??
-                                                              //             "";
-                                                              //     final end =
-                                                              //         panchang.amritKaal?.end ?? "";
-                                                              //     return (start.isNotEmpty &&
-                                                              //             end.isNotEmpty)
-                                                              //         ? "$start $end"
-                                                              //         : start.isNotEmpty
-                                                              //             ? start
-                                                              //             : end;
-                                                              //   },
-                                                              //   style: style.regular14lightGrey,
-                                                              //   defaultMessage: "",
-                                                              // ),
-
-                                                              PanchangText(
-                                                                textExtractor:
-                                                                    (panchang) {
-                                                                  final start = panchang
-                                                                          .amritKaal
-                                                                          ?.start ??
-                                                                      "";
-                                                                  final end = panchang
-                                                                          .amritKaal
-                                                                          ?.end ??
-                                                                      "";
-
-                                                                  // Helper function to format time without seconds
-                                                                  String formatTime(
-                                                                      String
-                                                                          time) {
-                                                                    if (time
-                                                                        .isEmpty)
-                                                                      return "";
-                                                                    try {
-                                                                      final parsedTime = DateFormat(
-                                                                              "hh:mm:ss a")
-                                                                          .parse(
-                                                                              time); // Parse time with seconds
-                                                                      return DateFormat(
-                                                                              "hh:mm a")
-                                                                          .format(
-                                                                              parsedTime); // Format without seconds
-                                                                    } catch (e) {
-                                                                      return time; // Return the original if parsing fails
-                                                                    }
-                                                                  }
-
-                                                                  final formattedStart =
-                                                                      formatTime(
-                                                                          start);
-                                                                  final formattedEnd =
-                                                                      formatTime(
-                                                                          end);
-
-                                                                  return (formattedStart
-                                                                              .isNotEmpty &&
-                                                                          formattedEnd
-                                                                              .isNotEmpty)
-                                                                      ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                                                      : formattedStart
-                                                                              .isNotEmpty
-                                                                          ? formattedStart
-                                                                          : formattedEnd;
-                                                                },
-                                                                style: style
-                                                                    .regularGrey14!
-                                                                    .copyWith(
-                                                                        fontSize:
-                                                                            10),
-                                                                defaultMessage:
-                                                                    "",
-                                                              )
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    10.wGap,
-                                                    Container(
-                                                      height: 75.h,
-                                                      width: 150.w,
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              5),
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(14),
-                                                        color: Colors.white,
-                                                        border: Border.all(
-                                                          color: theme
-                                                              .disabledColor
-                                                              .withOpacity(0.1),
-                                                        ),
-                                                        gradient:
-                                                            LinearGradient(
-                                                          begin: Alignment
-                                                              .topCenter,
-                                                          end: Alignment
-                                                              .bottomCenter,
-                                                          colors: [
-                                                            Colors.red
-                                                                .withOpacity(
-                                                                    0.1),
-                                                            Colors.white
-                                                                .withOpacity(
-                                                                    0.1),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      child: Center(
-                                                        child: Column(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              appLocalization
-                                                                  .rahuKaal,
-                                                              style: style
-                                                                  .bold14
-                                                                  ?.copyWith(
-                                                                      color: Colors
-                                                                          .red,
-                                                                      fontSize:
-                                                                          12),
-                                                            ),
-                                                            7.hGap,
-                                                            // PanchangText(
-                                                            //   textExtractor: (panchang) =>
-                                                            //       panchang.rahuKaal,
-                                                            //   style: style.regularGrey14,
-                                                            //   defaultMessage: "",
-                                                            // ),
-                                                            PanchangText(
-                                                              textExtractor:
-                                                                  (panchang) {
-                                                                final rahuKaal =
-                                                                    panchang.rahuKaal ??
-                                                                        "";
-                                                                return rahuKaal
-                                                                    .replaceAll(
-                                                                        "to",
-                                                                        "-")
-                                                                    .trim();
-                                                              },
-                                                              style: style
-                                                                  .regularGrey14!
-                                                                  .copyWith(
-                                                                      fontSize:
-                                                                          12),
-                                                              defaultMessage:
-                                                                  "",
-                                                            )
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            );
-                                          } else {
-                                            return const SizedBox.shrink();
-                                          }
-                                        },
-                                      ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ),
@@ -834,7 +700,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     isTopIcon: false,
                     isRightSide: false,
                     onTap: () {
-                      context.push(Routes.panchangWidget);
+                      context.push(Routes.panchangWidget,);
                     },
                   ),
                   DashboardItem(

@@ -233,8 +233,10 @@ class _AstroLandingScreenState extends State<AstroLandingScreen>
                 pinned: true,
                 delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
               ),
-              const SliverToBoxAdapter(
-                child:HeroScopeWidgets(),
+              SliverToBoxAdapter(
+                child:HeroScopeWidgets(
+                  panchangData: widget.panchangData,
+                ),
                 // Stack(
                 //   children: [
                 //     // Image.asset(

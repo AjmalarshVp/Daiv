@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
@@ -20,8 +21,8 @@ import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
 
 class CalenderWidget extends StatefulWidget {
-  const CalenderWidget({super.key});
-
+  const CalenderWidget({super.key, this.panchangData});
+  final AstroPanchang? panchangData;
   @override
   State<CalenderWidget> createState() => _CalenderWidgetState();
 }
@@ -104,11 +105,11 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                       _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
                     },
                     calendarStyle: CalendarStyle(
-                      defaultTextStyle: TextStyle(
+                      defaultTextStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      weekendTextStyle: TextStyle(
+                      weekendTextStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
@@ -116,7 +117,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      todayDecoration: BoxDecoration(
+                      todayDecoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.transparent,
                         image: DecorationImage(
@@ -605,11 +606,13 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             ),
           ),
           15.hGap,
-          Padding(
+          if (_selectedDay != null &&
+              DateFormat('yyyy-MM-dd').format(_selectedDay!) == todayCalenderDate)
+            Padding(
             padding: const EdgeInsets.all(8.0),
             child: CommonElevatedButton(
                 label: "Check More Details",
-                onPressed:()=>context.push(Routes.panchangWidget),
+                onPressed:()=>context.push(Routes.panchangWidget,extra: widget.panchangData),
             ),
           ),
           20.hGap,

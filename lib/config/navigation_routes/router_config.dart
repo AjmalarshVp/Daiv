@@ -840,7 +840,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.panchangWidget,
-      builder: (context, state) => const PanchangWidget(),
+      builder: (context, state) {
+        final panchangData = state.extra as AstroPanchang;
+        return PanchangWidget(panchangData: panchangData);
+      },
     ),
+
   ],
 );

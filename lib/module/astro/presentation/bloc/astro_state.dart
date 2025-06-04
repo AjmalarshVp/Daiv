@@ -55,3 +55,4 @@ class AstroErrorState extends AstroState {
 
   AstroErrorState({required this.message});
 }
+class CalenderLoadingState extends AstroState {}
