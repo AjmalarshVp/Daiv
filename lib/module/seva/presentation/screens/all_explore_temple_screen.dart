@@ -227,7 +227,7 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                               : CustomSvgIcons(
                                                   icon: likedList[index]
                                                       ? SvgIcons.favFilledIcon
-                                                      : SvgIcons.favIcon,
+                                                      : SvgIcons.heartIcon,
                                                 ),
                                         ),
                                       );

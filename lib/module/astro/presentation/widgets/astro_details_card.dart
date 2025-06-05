@@ -378,11 +378,11 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                   children: [
                                     Card(
                                       child: Container(
-                                        padding:  EdgeInsets.all(
+                                        padding: EdgeInsets.all(
                                             0.w), // Space for the border
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                              BorderRadius.circular(15),
+                                              BorderRadius.circular(14),
                                           boxShadow: [
                                             // BoxShadow(
                                             //   color: Colors.black.withOpacity(0.1),
@@ -504,50 +504,55 @@ class _AstroDetailsCardState extends State<AstroDetailsCard> {
                                             //   ),
                                             // ),
 
-                                            Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            color: Colors
-                                                .white, // Inner content background color
-                                          ),
-                                          padding:  EdgeInsets.all(8.w),
-                                          child: Stack(
-                                            alignment: Alignment.center,
-                                            children: [
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8),
-                                                child:
-                                                    CircularProgressIndicator(
-                                                  value:
-                                                      astroDetails[idx].value /
-                                                          100.0,
-                                                  strokeWidth: 5,
-                                                  color: astroDetails[idx]
-                                                              .value <
-                                                          25
-                                                      ? Color(0xFFEB3434)
-                                                      : (astroDetails[idx]
-                                                                      .value >=
-                                                                  25 &&
-                                                              astroDetails[idx]
-                                                                      .value <
-                                                                  60
-                                                          ? Color(0xFFF2CF66)
-                                                          : Color(0xFF06CC34)),
-                                                  strokeCap: StrokeCap.round,
+                                            Padding(
+                                          padding: EdgeInsets.all(2.w),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              color: Colors
+                                                  .white, // Inner content background color
+                                            ),
+                                            padding: EdgeInsets.all(8.w),
+                                            child: Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8),
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                    value: astroDetails[idx]
+                                                            .value /
+                                                        100.0,
+                                                    strokeWidth: 5,
+                                                    color: astroDetails[idx]
+                                                                .value <
+                                                            25
+                                                        ? Color(0xFFEB3434)
+                                                        : (astroDetails[idx]
+                                                                        .value >=
+                                                                    25 &&
+                                                                astroDetails[
+                                                                            idx]
+                                                                        .value <
+                                                                    60
+                                                            ? Color(0xFFF2CF66)
+                                                            : Color(
+                                                                0xFF06CC34)),
+                                                    strokeCap: StrokeCap.round,
+                                                  ),
                                                 ),
-                                              ),
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.all(10.0),
-                                                child: Text(
-                                                  "${astroDetails[idx].value.toInt()}%",
-                                                  style: style.boldGrey14,
+                                                Padding(
+                                                  padding: const EdgeInsets.all(
+                                                      10.0),
+                                                  child: Text(
+                                                    "${astroDetails[idx].value.toInt()}%",
+                                                    style: style.boldGrey14,
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),

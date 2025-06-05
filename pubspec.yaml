@@ -126,6 +126,7 @@ flutter:
     - assets/templeimage/
     - assets/video/
     - assets/icon/
+    - assets/video/daiv_splash.mp4
 
   fonts:
     - family: CabinetGrotesk
