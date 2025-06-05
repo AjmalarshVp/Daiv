@@ -276,10 +276,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: _currentBannerIndex == index
-                                          ? Theme.of(context).primaryColor
-                                          : Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.4)),
+                                          ? Color(0xffAE6F29)
+                                          : Colors.grey.shade500),
                                 ),
                               ),
                             ),
@@ -400,7 +398,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(
-                                    height: size.height * 0.31 ,
+                                    height: size.height * 0.31,
                                     child: widget.exploreTemple != null &&
                                             widget.exploreTemple!.content
                                                 .isNotEmpty
@@ -452,8 +450,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   bg: AssetsPath.daily_left_top,
                                   isTopIcon: false,
                                   isRightSide: false,
-                                  onTap: () =>
-                                      context.push(Routes.panchangWidget,extra: widget.panchangData)),
+                                  onTap: () => context.push(
+                                      Routes.panchangWidget,
+                                      extra: widget.panchangData)),
                               DashboardItem(
                                 title: "Daiv Patra",
                                 description:
