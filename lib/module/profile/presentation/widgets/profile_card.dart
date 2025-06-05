@@ -31,9 +31,9 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
         if (isNetworkImage(widget.profilepic!)) {
           return Image.network(
             widget.profilepic!,
-            height: 100,
-            width: 100,
-            fit: BoxFit.cover,
+            // height: 100,
+            // width: 100,
+            fit: BoxFit.fill,
           );
         } else {
           return Image.file(
@@ -73,22 +73,29 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
       }
     }
 
-    return CircleAvatar(
-      backgroundColor: Colors.grey.shade300,
-      radius: widget.isHome ? 30 : 30,
-      // height: 100.h,
-      // width: 100.w,
-      // decoration: BoxDecoration(
-      //   shape: BoxShape.circle,
-      //   // border: Border.all(
-      //   //   color: Colors.grey.shade300,
-      //   //   width: 6,
-      //   // ),
-      // ),
-      child: Padding(
-        padding: EdgeInsets.all(4.w),
-        child: getImage(),
-      ),
-    );
+    return widget.isHome
+        ? CircleAvatar(
+            backgroundColor: Colors.grey.shade300,
+            radius: widget.isHome ? 30 : 30,
+            child: Padding(
+              padding: EdgeInsets.all(4.w),
+              child: getImage(),
+            ),
+          )
+        : Container(
+            height: 80.h,
+            width: 70.w,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.grey.shade300,
+                width: 1,
+              ),
+            ),
+            child: ClipOval(
+              child: getImage(),
+            ),
+          );
+    ;
   }
 }
