@@ -69,17 +69,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
+    exploreTemples = widget.exploreTemple;
     _scrollController.addListener(() {
       if (_scrollController.offset > 60 && !isSearchBarPinned) {
         setState(() => isSearchBarPinned = true);
       } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
         setState(() => isSearchBarPinned = false);
       }
+
       // else {
       //   setState(() => isSearchBarPinned = false);
       // }
     });
-    sevaBloc = SevaBloc(SevaRepositoryImpl());
+    sevaBloc = SevaBlocSingleton.instance.value;
     super.initState();
   }
 
@@ -109,6 +111,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     return MultiBlocProvider(
       providers: [
+        BlocProvider.value(
+          value: sevaBloc,
+        ),
         BlocProvider(
           create: (context) =>
               HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent()),
@@ -134,9 +139,11 @@ class _HomeScreenState extends State<HomeScreen> {
         child: BlocListener<SevaBloc, SevaState>(
           listener: (context, state) {
             if (state is ExploreTempleDataFetchedState) {
-              isSevaLoading = false;
-              exploreTemples = null;
+              // isSevaLoading = false;
+              // exploreTemples = null;
               exploreTemples = state.templeExplores;
+
+              print(".............ststeajmal");
             }
             if (state is AllDeitiesFetchedState) {
               // allDeityResponse = null;
@@ -384,10 +391,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 seeMoreText: appLocalization.showMore,
                                 isSeeMore: false,
                                 onTap: () {
-                                  context.push(
-                                    Routes.allExploreTempleScreen,
-                                    extra: exploreTemples,
-                                  );
+                                  // context.push(
+                                  //   Routes.allExploreTempleScreen,
+                                  //   extra: exploreTemples,
+                                  // );
                                 },
                               ),
                             ),
@@ -405,12 +412,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ? Padding(
                                             padding: EdgeInsets.only(
                                                 left: 18.w, top: 10.h),
-                                            child: TempleExploreWidget(
-                                              temples:
-                                                  widget.exploreTemple!.content,
-                                              exploreTemples:
-                                                  widget.exploreTemple,
-                                              // onFavTap: () {},
+                                            child: BlocBuilder<SevaBloc,
+                                                SevaState>(
+                                              builder: (context, state) {
+                                                return TempleExploreWidget(
+                                                  temples: widget
+                                                      .exploreTemple!.content,
+                                                  exploreTemples:
+                                                      widget.exploreTemple!,
+                                                  // onFavTap: () {},
+                                                );
+                                              },
                                             ),
                                           )
                                         : const Center(
