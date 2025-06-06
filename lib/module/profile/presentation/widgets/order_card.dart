@@ -69,8 +69,7 @@ class MyOrderCard extends StatelessWidget {
     String mudrasSaving = "100";
     String platformFee = "50";
     String totalAmount = "3000";
-    String poojaImage =
-        AssetsPath.mudraTopCoin; // Replace with actual image path
+    String poojaImage = AssetsPath.mudraTopCoin; // Replace with actual image path
 
     // Navigate and pass data
     Navigator.push(
