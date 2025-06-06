@@ -99,7 +99,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     _motionTabBarController = MotionTabBarController(
       initialIndex: widget.index,
-      length: 6,
+      length: 5,
       vsync: this,
     );
 

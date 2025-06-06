@@ -531,6 +531,16 @@ class _TempleScreenState extends State<TempleScreen>
                                                           itemCount: null,
                                                           onPageChanged:
                                                               (index) {
+                                                            final wrappedIndex =
+                                                                ((index % length) +
+                                                                        length) %
+                                                                    length;
+
+                                                            storeIndex =
+                                                                wrappedIndex;
+                                                            indexController
+                                                                    .value =
+                                                                wrappedIndex; // ✅ update here only
                                                             storeTempleId(state
                                                                 .gods[
                                                                     storeIndex]
@@ -564,9 +574,9 @@ class _TempleScreenState extends State<TempleScreen>
                                                                     .gods[
                                                                 wrappedIndex];
 
-                                                            indexController
-                                                                    .value =
-                                                                wrappedIndex;
+                                                            // indexController
+                                                            //         .value =
+                                                            //     wrappedIndex;
 
                                                             return SizedBox
                                                                 .expand(
@@ -704,16 +714,19 @@ class _TempleScreenState extends State<TempleScreen>
                                                                         sholokaBeej.value =
                                                                             '';
                                                                       } else {
-                                                                        _playerService
-                                                                            .playAudio(
-                                                                          AudioArguments(
-                                                                            songsUrl: [
-                                                                              state.gods[indexController.value].stotraUrl
-                                                                            ],
-                                                                            index:
-                                                                                0,
-                                                                          ),
-                                                                        );
+                                                                        _playerService.playTune(state
+                                                                            .gods[indexController.value]
+                                                                            .stotraUrl);
+                                                                        // _playerService
+                                                                        //     .playAudio(
+                                                                        //   AudioArguments(
+                                                                        //     songsUrl: [
+                                                                        //       state.gods[indexController.value].stotraUrl
+                                                                        //     ],
+                                                                        //     index:
+                                                                        //         0,
+                                                                        //   ),
+                                                                        // );
                                                                         isPlaying.value =
                                                                             true;
                                                                         sholokaBeej.value =
@@ -799,16 +812,21 @@ class _TempleScreenState extends State<TempleScreen>
                                                                         sholokaBeej.value =
                                                                             '';
                                                                       } else {
-                                                                        _playerService
-                                                                            .playAudio(
-                                                                          AudioArguments(
-                                                                            songsUrl: [
-                                                                              state.gods[indexController.value].beejMantraUrl
-                                                                            ],
-                                                                            index:
-                                                                                0,
-                                                                          ),
-                                                                        );
+                                                                        _playerService.playTune(state
+                                                                            .gods[indexController.value]
+                                                                            .beejMantraUrl);
+
+
+                                                                        // _playerService
+                                                                        //     .playAudio(
+                                                                        //   AudioArguments(
+                                                                        //     songsUrl: [
+                                                                        //       state.gods[indexController.value].beejMantraUrl
+                                                                        //     ],
+                                                                        //     index:
+                                                                        //         0,
+                                                                        //   ),
+                                                                        // );
                                                                         isPlaying.value =
                                                                             true;
                                                                         sholokaBeej.value =

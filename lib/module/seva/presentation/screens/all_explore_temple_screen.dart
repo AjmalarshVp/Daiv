@@ -37,7 +37,8 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
   @override
   void initState() {
     super.initState();
-    sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+    sevaBloc = SevaBlocSingleton.instance.value
+      ..add(GetAllExploreTempleEvent());
     // for (var i in widget.templeExploreData!.content) {
     //   likedList.add(i.favourite ?? false);
     // }
@@ -49,8 +50,9 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
   Widget build(BuildContext context) {
     final appLocalization = AppLocalizations.of(context)!;
 
-    return BlocProvider(
-      create: (context) => sevaBloc,
+    return BlocProvider.value(
+      value: sevaBloc,
+      // create: (context) => sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
           if (state is ExploreTempleDataFetchedState) {
@@ -72,6 +74,12 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
         child: CustomScaffold(
           appBar: CustomAppBar(
             title: appLocalization.exploreTemple,
+            leadingWidget: BackButton(
+              onPressed: () {
+                sevaBloc.add(GetAllExploreTempleEvent());
+                context.pop();
+              },
+            ),
           ),
           body: SafeArea(
             child: Stack(
@@ -85,9 +93,14 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                     return GestureDetector(
                       onTap: !AuthService.isLoggedIn
                           ? () => showLoginPromptDialog(context)
-                          : () => context.push(
+                          : () => context
+                              .push(
                                 Routes.singleExploreTempleScreen,
                                 extra: temple,
+                              )
+                              .then(
+                                (value) =>
+                                    sevaBloc.add(GetAllExploreTempleEvent()),
                               ),
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 10),
@@ -214,7 +227,7 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                               : CustomSvgIcons(
                                                   icon: likedList[index]
                                                       ? SvgIcons.favFilledIcon
-                                                      : SvgIcons.favIcon,
+                                                      : SvgIcons.heartIcon,
                                                 ),
                                         ),
                                       );

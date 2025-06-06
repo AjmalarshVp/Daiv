@@ -30,8 +30,17 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
+    // controller = VideoPlayerController.asset(AssetsPath.splashVideo)
+    //   ..initialize();
+
     controller = VideoPlayerController.asset(AssetsPath.splashVideo)
-      ..initialize();
+      ..setLooping(false)
+      ..initialize().then((_) {
+        setState(() {
+          controller.play();
+        });
+      });
+
     // controller2 = VideoPlayerController.asset(AssetsPath.splashVideo)
     //   ..initialize();
 

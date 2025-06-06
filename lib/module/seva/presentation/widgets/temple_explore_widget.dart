@@ -291,7 +291,8 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
   @override
   void initState() {
     super.initState();
-    sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+    sevaBloc = SevaBlocSingleton.instance.value
+      ..add(GetAllExploreTempleEvent());
 
     // Initialize favMap from widget.temples
     // for (var temple in widget.temples) {
@@ -305,13 +306,14 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return BlocProvider(
-      // value: sevaBloc,
-      create: (context) => sevaBloc,
+    return BlocProvider.value(
+      value: sevaBloc,
+      // create: (context) => sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
           print("..........seva.......$state");
           if (state is ExploreTempleDataFetchedState) {
+            print("........aaaaaaaaaaaaaaaaaaaaaaaaaa..seva.......$state");
             setState(() {
               firstFavLoading = false;
               exploreTemples = state.templeExplores;

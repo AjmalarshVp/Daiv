@@ -28,6 +28,13 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
+	<!-- ✅ Add background audio mode -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
