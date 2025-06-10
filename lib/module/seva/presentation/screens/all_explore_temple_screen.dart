@@ -139,7 +139,9 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
                                         right: 10,
                                         top: 10,
                                         child: GestureDetector(
-                                          onTap: () {
+                                          onTap:!AuthService.isLoggedIn
+                                              ?()=>  showLoginPromptDialog(context)
+                                              :() {
                                             context.read<SevaBloc>().add(
                                                   AddTempleToFavEvent(
                                                     temple?.templeId
