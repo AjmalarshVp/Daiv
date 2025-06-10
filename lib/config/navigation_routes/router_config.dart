@@ -237,7 +237,7 @@ final router = GoRouter(
         exploreTemple: state.extra as exploretemple.TempleExploreModel,
         sevaLoading: state.extra as bool ?? false,
         panchangData: state.extra as AstroPanchang,
-        isPanchnagDataLoading: state.extra as bool,
+        isPanchnagDataLoading:state.extra as bool,
       ),
     ),
     GoRoute(
@@ -647,12 +647,22 @@ final router = GoRouter(
         argument: state.extra as MeditationArgument,
       ),
     ),
-
+    GoRoute(
+        path: Routes.pujaDetailScreen,
+        builder: (context, state) => PujaDetailScreen(
+              args: state.extra as PoojaDetailArgs,
+            )),
     GoRoute(
         path: Routes.pujariListLandingScreen,
         builder: (context, state) => PujariListLandingScreen(
               args: state.extra as PujaListArgs,
             )),
+    GoRoute(
+      path: Routes.selectPujariScreen,
+      builder: (context, state) => SelectPujariScreen(
+        args: state.extra as PujariScreenArgs,
+      ),
+    ),
     GoRoute(
       path: Routes.myCartPujariScreen,
       builder: (context, state) => MyCartPujariScreen(
@@ -835,5 +845,6 @@ final router = GoRouter(
         return PanchangWidget(panchangData: panchangData);
       },
     ),
+
   ],
 );
