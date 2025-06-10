@@ -1,4 +1,5 @@
 import 'package:daiv/module/media/presentation/screens/music/data/music_category.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class CategoryGrid extends StatefulWidget {
@@ -76,46 +77,48 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: isSelected ? Colors.white : Colors.grey[300],
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-        side: BorderSide(
-          color: isSelected ? const Color(0xFFAE6F29) : Colors.transparent,
-          width: 2,
+    return Container(
+
+      color: Colors.white,
+      // padding:EdgeInsets.only(top: 19.h),
+      child: Card(
+        // color:Colors.blue,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: isSelected ? const Color(0xFFAE6F29) : Colors.transparent,
+            width: 2,
+          ),
         ),
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(8.0),
-        width: 167,
-        height: 40,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Image.network(
-              category.image?.filePath ?? "",
-              width: 35,
-              height: 35,
-              fit: BoxFit.cover,
-              errorBuilder: (ctx, _, __) {
-                return const SizedBox(
-                  width: 35,
-                  height: 35,
-                );
-              },
-            ),
-            const SizedBox(width: 12),
-            Text(
-              category.name ?? "",
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
+        child: Center(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Image.network(
+                category.image?.filePath ?? "",
+                width: 35,
+                height: 35,
+                fit: BoxFit.cover,
+                errorBuilder: (ctx, _, __) {
+                  return const SizedBox(
+                    width: 35,
+                    height: 35,
+                  );
+                },
               ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+              const SizedBox(width: 12),
+              Text(
+                category.name ?? "",
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
         ),
       ),
     );

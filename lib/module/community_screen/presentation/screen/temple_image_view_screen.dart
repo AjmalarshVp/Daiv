@@ -1,5 +1,7 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +16,8 @@ class TempleImageViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       body: Stack(
@@ -58,10 +62,67 @@ class TempleImageViewScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  CustomSvgIcons(
+                    onTap: () {
+
+                    },
+                    icon: SvgIcons.downloadicon,
+                    height: 20.h,
+                    width: 20.w,
+                  ),
+                  8.wGap,
+                  CustomSvgIcons(
+                    onTap: () {
+
+                    },
+                    icon: SvgIcons.shareIcon,
+                    height: 20.h,
+                    width: 20.h,
+                  ),
                 ],
               ),
             ),
           ),
+          // Left Arrow Icon
+          Positioned(
+            bottom: 20,
+            left: 20,
+            child: Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: theme.disabledColor,
+                ),
+              ),
+              child: const Icon(
+                CupertinoIcons.back,
+                color: Colors.black,
+              ),
+            ),
+          ),
+
+// Right Arrow Icon
+          Positioned(
+            bottom: 20,
+            right: 20,
+            child: Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: theme.disabledColor,
+                ),
+              ),
+              child: const Icon(
+                CupertinoIcons.forward,
+                color: Colors.black,
+              ),
+            ),
+          ),
+
         ],
       ),
     );

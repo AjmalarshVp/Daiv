@@ -6,6 +6,7 @@ import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.da
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -59,11 +60,17 @@ class _CommunityScreenState extends State<CommunityScreen> {
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: appLocalization.community,
-        searchIcon: true,
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+        ),
+        searchIcon: false,
         notificationIcon: true,
       ),
       body: SafeArea(
@@ -102,16 +109,16 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             SizedBox(
                                 width: 25,
                                 child: Image.asset(
-                                  "assets/png/Group 3.png",
+                                  AssetsPath.diyaImage,
                                   fit: BoxFit.contain,
                                 )),
                             10.wGap,
                             Text(
                               appLocalization.communityChannels,
-                              style: themeData
-                                  .extension<TextStyleThemeExtension>()
-                                  ?.bold16!
-                                  .copyWith(color: Colors.black),
+                              style:style.bold18?.copyWith(
+                                fontFamily: "CabinetGrotesk",
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ],
                         ),
@@ -149,57 +156,54 @@ class _CommunityScreenState extends State<CommunityScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              10.wGap,
-                              SizedBox(
-                                width: 25,
-                                child: Image.asset(
-                                  "assets/png/Group 3.png",
-                                  fit: BoxFit.contain,
-                                ),
+                        Row(
+                          children: [
+                            10.wGap,
+                            SizedBox(
+                              width: 25,
+                              child: Image.asset(
+                                AssetsPath.diyaImage,
+                                fit: BoxFit.contain,
                               ),
-                              10.wGap,
-                              Text(
-                                appLocalization.exploreChannels,
-                                style: themeData
-                                    .extension<TextStyleThemeExtension>()
-                                    ?.bold16!
-                                    .copyWith(color: Colors.black),
+                            ),
+                            10.wGap,
+                            Text(
+                              appLocalization.exploreChannels,
+                              style:style.bold18?.copyWith(
+                                fontFamily: "CabinetGrotesk",
+                                fontWeight: FontWeight.w700,
                               ),
-                              const Spacer(),
-                              GestureDetector(
-                                onTap: () {
-                                  context
-                                      .push(
-                                    Routes.exploreListScreen,
-                                    extra: exploreCommList,
-                                  )
-                                      .then((v) {
-                                    if (context.mounted) {
-                                      context
-                                          .read<CommunityBloc>()
-                                          .add(GetCommunityEvent());
-                                    }
-                                  });
-                                },
-                                child: Text(
-                                  appLocalization.seeMore,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge!
-                                      .copyWith(
-                                        color: const Color(0xff8C5E26),
-                                        decoration: TextDecoration.underline,
-                                        decorationColor:
-                                            const Color(0xff8C5E26),
-                                      ),
-                                ),
+                            ),
+                            const Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                context
+                                    .push(
+                                  Routes.exploreListScreen,
+                                  extra: exploreCommList,
+                                )
+                                    .then((v) {
+                                  if (context.mounted) {
+                                    context
+                                        .read<CommunityBloc>()
+                                        .add(GetCommunityEvent());
+                                  }
+                                });
+                              },
+                              child: Text(
+                                appLocalization.seeMore,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge!
+                                    .copyWith(
+                                      color: const Color(0xff8C5E26),
+                                      decoration: TextDecoration.underline,
+                                      decorationColor:
+                                          const Color(0xff8C5E26),
+                                    ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                         ListView.builder(
                           shrinkWrap: true,
@@ -277,6 +281,7 @@ class CommunityChannelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
+    final style = themeData.extension<TextStyleThemeExtension>()!;
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(
@@ -284,10 +289,11 @@ class CommunityChannelWidget extends StatelessWidget {
             NetworkImage(community.templeThumbnail?.filePath ?? ''),
       ),
       title: Text(community.templeName ?? '',
-          style: themeData
-              .extension<TextStyleThemeExtension>()!
-              .bold16!
-              .copyWith(color: Colors.black)),
+          style: style.bold16?.copyWith(
+            fontFamily: "CabinetGrotesk",
+            fontWeight: FontWeight.w700,
+          ),
+      ),
       subtitle: Text(
         community.mythology ?? '',
         maxLines: 1,
@@ -315,16 +321,17 @@ class ExploreChannelWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData themeData = Theme.of(context);
     final localization = AppLocalizations.of(context)!;
+    final style = themeData.extension<TextStyleThemeExtension>()!;
     return ListTile(
       onTap: onTap,
       leading: CircleAvatar(
         backgroundImage: NetworkImage(channel.templeThumbnail?.filePath ?? ''),
       ),
       title: Text(channel.templeName ?? '',
-          style: themeData
-              .extension<TextStyleThemeExtension>()!
-              .bold16!
-              .copyWith(color: Colors.black)),
+        style: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w700,
+        ),),
       subtitle: Text(
         '${channel.followerCount?.toInt()} ${localization.followers}',
         style: themeData

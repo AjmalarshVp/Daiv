@@ -93,6 +93,7 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                               height: 65,
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
+                                color: Colors.white,
                                 border: Border.all(
                                   color: Colors.grey,
                                 ),
@@ -142,6 +143,7 @@ class _BookIndexScreenState extends State<ChapterListScreen> {
                                     data[idx].chapterName ?? '',
                                     style: style.regular13?.copyWith(
                                       color: Colors.black,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                 ],

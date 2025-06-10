@@ -1,3 +1,5 @@
+import '../../data/album_model.dart' show SongResponseList;
+
 class MusicListArgs {
   final String appBarName;
   final List<dynamic> songs;

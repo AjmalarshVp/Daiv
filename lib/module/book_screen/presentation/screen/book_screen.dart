@@ -43,8 +43,11 @@ class _BooksState extends State<Books> {
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: appLocalizations.books,
-          titleStyle: style.bold18,
-          searchIcon: true,
+          titleStyle: style.bold16?.copyWith(
+            fontFamily: "CabinetGrotesk",
+            fontWeight: FontWeight.w500,
+          ),
+          searchIcon: false,
           notificationIcon: true,
           favIcon: true,
         ),
@@ -90,7 +93,7 @@ class _BooksState extends State<Books> {
                             Row(
                               children: [
                                 Image.asset(
-                                  AssetsPath.Group3,
+                                  AssetsPath.diyaImage,
                                   height: 20,
                                   width: 20,
                                   fit: BoxFit.cover,
@@ -260,7 +263,7 @@ class BookBannerHoriWidget extends StatelessWidget {
               Row(
                 children: [
                   Image.asset(
-                    AssetsPath.Group3,
+                    AssetsPath.diyaImage,
                     height: 20,
                     width: 20,
                     fit: BoxFit.cover,
@@ -366,9 +369,16 @@ class BookPreviewWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width:263.w,
+        // height:80.h,
+        alignment:Alignment.center,
         margin: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          // color: Colors.white,
+          border: Border.all(
+            color: Colors.white, // or any color
+            width: 1.0,         // 1px border
+          ),
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [
             BoxShadow(
@@ -378,22 +388,22 @@ class BookPreviewWidget extends StatelessWidget {
             ),
           ],
         ),
-        width: 250.w,
         padding: const EdgeInsets.all(10),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               child: Image.network(
                 image,
-                width: 80,
-                height: 80,
+                width: 80.w,
+                height:80.h,
                 fit: BoxFit.cover,
               ),
             ),
             10.wGap,
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   name,

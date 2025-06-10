@@ -1,4 +1,8 @@
 import 'package:daiv/core/network/auth_service.dart';
+import 'package:daiv/module/favourites/data/music_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart';
+import 'package:daiv/module/media/presentation/screens/music/data/artist_model.dart' as artist;
+import 'package:daiv/module/media/presentation/screens/music/data/song_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/domain/gallery_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/song_player_argumets.dart';
@@ -12,7 +16,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
-
+import 'package:daiv/module/media/presentation/screens/music/data/album_model.dart'
+as album;
 import 'bottom_sheet.dart';
 
 class MusicList extends StatefulWidget {
@@ -41,13 +46,13 @@ class _MusicListState extends State<MusicList> {
   bool _isSharing = false;
   late MusicBloc musicBloc;
   List<bool> isFavList = [];
-
+  artist.SingerImage? artists;
   @override
   void initState() {
     musicBloc =
         widget.musicBloc ?? MusicBloc(repository: MusicRepositoryImpl());
     for (var i in widget.musicData) {
-      isFavList.add(i.favourite);
+      isFavList.add(i.favourite!);
     }
     super.initState();
   }
@@ -55,6 +60,8 @@ class _MusicListState extends State<MusicList> {
   @override
   Widget build(BuildContext context) {
     print("..First..........$isFavList");
+    print('sanjay---------');
+    print(widget.musicData);
     final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: musicBloc,
@@ -69,9 +76,12 @@ class _MusicListState extends State<MusicList> {
               itemCount: widget.musicData.length,
               itemBuilder: (context, index) {
                 final music = widget.musicData[index];
+                final album=artist.Content;
                 return GestureDetector(
                   onTap: () {
                     print("try to playing song");
+                    print('--------music data------');
+                    print(music);
                     context.push(
                       Routes.songPlayerScreen,
                       extra: SongPLayerArguments(
@@ -86,7 +96,8 @@ class _MusicListState extends State<MusicList> {
                     padding: const EdgeInsets.all(8.0),
                     margin: const EdgeInsets.symmetric(vertical: 6.0),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(11),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -96,8 +107,9 @@ class _MusicListState extends State<MusicList> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Image.network(artists!.filePath!),
                               Text(
-                                music.songName ?? "",
+                                music.songName?? "",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -105,7 +117,7 @@ class _MusicListState extends State<MusicList> {
                               ),
                               if (widget.showArtistName)
                                 Text(
-                                  'Artist: ${music.singerName}',
+                                  '${music.singerName}',
                                   style: const TextStyle(
                                     fontSize: 14,
                                     color: Colors.grey,
@@ -140,11 +152,11 @@ class _MusicListState extends State<MusicList> {
                                 ? () => showLoginPromptDialog(context)
                                 : () async {
                                     final value = await showOptions(
-                                      songId: music.id,
+                                      songId: music.id!,
                                       musicBloc: musicBloc,
                                       musicListCtx: context,
                                       showAddToQueue: true,
-                                      isFav: widget.musicData[index].favourite,
+                                      isFav: widget.musicData[index].favourite!,
                                       onAddToQueueTap: () {},
                                       onShareTap: () async {
                                         if (!_isSharing) {
@@ -169,7 +181,7 @@ class _MusicListState extends State<MusicList> {
                                       onRemoveFromPlayListTap: () {
                                         musicBloc.add(RemoveSongFromPlayList(
                                             playListId: widget.playListId!,
-                                            songId: music.id));
+                                            songId: music.id!));
                                       },
                                       addToPlaylist: widget.addToPlaylist,
                                     );

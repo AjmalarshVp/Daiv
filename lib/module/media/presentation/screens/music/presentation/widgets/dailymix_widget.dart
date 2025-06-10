@@ -31,7 +31,7 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
                 extra: MusicListArgs(appBarName: appLocalizations.dailyMix, songs: []));
           },
           child: CommonSeeMoreListTile(
-            txt:  appLocalizations.dailyMix,
+            txt:  appLocalizations.dailyDevotion,
             isSeeMore: false,
             onTap: () {},
           ),
@@ -51,57 +51,65 @@ class _DailyMixWidgetState extends State<DailyMixWidget> {
         context.push(Routes.songPlayerScreen,
             extra: SongPLayerArguments(index: index, songs: widget.mixes));
       },
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 8.0),
-        padding: const EdgeInsets.all(12.0),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.4),
-              spreadRadius: 4,
-              blurRadius: 2,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Image.network(
-              mix.songImage?.filePath ?? "",
-              width: 40,
-              height: 40,
-              fit: BoxFit.cover,
-              errorBuilder: (ctx, _, __) {
-                return const SizedBox(
-                  width: 40,
-                  height: 40,
-                );
-              },
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  mix.songName ?? "",
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
+      child: Card(
+        elevation: 2,
+        // color: Colors.transparent,
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.all(12.0),
+          decoration: BoxDecoration(
+            // color: Theme.of(context).primaryColor,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(width: 1,color: Colors.white),
+            // boxShadow: [
+            //   BoxShadow(
+            //     color: Colors.grey.withOpacity(0.1),
+            //     spreadRadius: 1,
+            //     blurRadius: 2,
+            //     offset: const Offset(0, 4),
+            //   ),
+            // ],
+          ),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8.0), // Adjust the radius as needed
+                child: Image.network(
+                  mix.songImage?.filePath ?? "",
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                  errorBuilder: (ctx, _, __) {
+                    return const SizedBox(
+                      width: 40,
+                      height: 40,
+                    );
+                  },
                 ),
-                Text(
-                  mix.singerName ?? "",
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    mix.songName ?? "",
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  Text(
+                    mix.singerName ?? "",
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

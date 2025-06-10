@@ -64,7 +64,7 @@ class _TrendingVidState extends State<TrendingVideo> {
           context.pop();
         },
         title: widget.argument.name,
-        searchIcon: true,
+        searchIcon: false,
         notificationIcon: true,
         favIcon: true,
       ),
@@ -432,6 +432,10 @@ class _TrendingVidState extends State<TrendingVideo> {
                               icon: isFav
                                   ? SvgIcons.favFilledIcon
                                   : SvgIcons.favIcon,
+                              color: theme
+                                  .extension<CustomColors>()!
+                                  .grayColors
+                                  .secondColor,
                             );
                           },
                         ),
@@ -439,8 +443,8 @@ class _TrendingVidState extends State<TrendingVideo> {
                       10.wGap,
                       TextWidget(
                         textContent: isFav
-                            ? appLocalizations.removedFromFavorites
-                            : appLocalizations.addedToFavorites,
+                            ? appLocalizations.removeFromFav
+                            : appLocalizations.addToFav,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!

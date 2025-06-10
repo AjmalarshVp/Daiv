@@ -175,21 +175,25 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Row(
+                                            crossAxisAlignment: CrossAxisAlignment.center,
                                             children: [
                                               SizedBox(
-                                                width: 25,
                                                 child: Image.asset(
-                                                  "assets/png/Group 3.png",
+                                                  AssetsPath.diyaImage,
                                                   fit: BoxFit.contain,
+                                                  width: 30,
+                                                  height: 30,
                                                 ),
                                               ),
-                                              10.wGap,
+                                              5.wGap,
                                               Text(
                                                 appLocalization.continueReading,
                                                 style: themeData
-                                                    .extension<
-                                                    TextStyleThemeExtension>()
-                                                    ?.bold16,
+                                                    .extension<TextStyleThemeExtension>()
+                                                    ?.bold16
+                                                    ?.copyWith(
+                                                  fontFamily:"CabinetGrotesk",
+                                                )
                                               ),
                                             ],
                                           ),
@@ -322,18 +326,20 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                               SizedBox(
                                                 width: 25,
                                                 child: Image.asset(
-                                                  "assets/png/Group 3.png",
+                                                  AssetsPath.diyaImage,
                                                   fit: BoxFit.contain,
                                                 ),
                                               ),
-                                              10.wGap,
+                                              5.wGap,
                                               Text(
-                                                appLocalization.dailyMix,
+                                                appLocalization.dailyDevotion,
                                                 style: themeData
-                                                    .extension<
-                                                    TextStyleThemeExtension>()
-                                                    ?.bold16,
-                                              ),
+                                                    .extension<TextStyleThemeExtension>()
+                                                    ?.bold16
+                                                    ?.copyWith(
+                                                  fontFamily:"CabinetGrotesk",
+                                                ),
+                                              )
                                             ],
                                           ),
                                           10.hGap,

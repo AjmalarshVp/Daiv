@@ -54,6 +54,8 @@ class TrendingVideoWidget extends StatelessWidget {
                 textContent: categoryName,
                 tStyle: style.bold16!.copyWith(
                   color: Colors.black,
+                  fontFamily: "CabinetGrotesk",
+                  fontWeight:FontWeight.w700,
                 ),
               ),
               const Spacer(),

@@ -25,7 +25,7 @@ class _ExploreListScreenState extends State<ExploreListScreen> {
       appBar: CustomAppBar(
         backGroundColor: Colors.white,
         title: appLocalizations.community,
-        searchIcon: true,
+        searchIcon: false,
         notificationIcon: true,
       ),
       body: BlocProvider(
