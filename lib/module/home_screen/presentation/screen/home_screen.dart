@@ -330,7 +330,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category2,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : null),
+                                            : context
+                                                .push(
+                                                  Routes.allExploreTempleScreen,
+                                                  extra: widget.exploreTemple,
+                                                )
+                                                .then(
+                                                  (value) => sevaBloc.add(
+                                                      GetAllExploreTempleEvent()),
+                                                )),
                                     TextWidget(
                                       textContent: appLocalization.samagri,
                                       tStyle: const TextStyle(
@@ -348,7 +356,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category3,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : null),
+                                            : context
+                                                .push(
+                                                  Routes.allExploreTempleScreen,
+                                                  extra: widget.exploreTemple,
+                                                )
+                                                .then(
+                                                  (value) => sevaBloc.add(
+                                                      GetAllExploreTempleEvent()),
+                                                )),
                                     TextWidget(
                                       textContent: appLocalization.purohith,
                                       tStyle: const TextStyle(
@@ -498,9 +514,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_right_bottom,
                                 isTopIcon: true,
                                 isRightSide: true,
-                                onTap: () => !AuthService.isLoggedIn
-                                    ? showLoginPromptDialog(context)
-                                    : null,
+                                onTap: () async {
+                                  final Uri url = Uri.parse(
+                                      'https://api.whatsapp.com/send?phone=918951264763');
+
+                                  if (!await launchUrl(url)) {
+                                    throw Exception('Could not launch $url');
+                                  }
+                                },
                               ),
                             ],
                           ),
