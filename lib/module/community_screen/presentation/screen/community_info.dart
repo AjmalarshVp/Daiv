@@ -1,9 +1,15 @@
+//community_info
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
-import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
+import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart'; // Import this
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
+import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +29,7 @@ class CommunityInfoScreen extends StatefulWidget {
 class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
   bool isJoined = false;
-  bool isMute = true;
+  bool isMute = false;
 
   @override
   void initState() {
@@ -50,15 +56,15 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   void _showLeaveBottomSheet(BuildContext context, VoidCallback? onLeave) {
     showModalBottomSheet(
       context: context,
-      isScrollControlled: true, // Allows custom height for bottom sheet
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (BuildContext context) {
         final appLocalization = AppLocalizations.of(context)!;
 
-        return FractionallySizedBox(
-          heightFactor: 0.35, // 30% of the screen height
+        return SizedBox(
+          // heightFactor: 0.35,
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
@@ -69,13 +75,12 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Gray Rectangle at the top center with rounded corners
                 Container(
-                  width: 60, // Width of the rectangle
-                  height: 5, // Height of the rectangle
+                  width: 60.w,
+                  height: 5.h,
                   decoration: BoxDecoration(
-                    color: Colors.grey, // Gray color
-                    borderRadius: BorderRadius.circular(5), // Add radius here
+                    color: Colors.grey,
+                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -88,25 +93,26 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 const SizedBox(height: 24),
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  child: CommonElevatedButton(
-                    label: appLocalization.leave.replaceAll(' ', '\n'),
-                    shadow: true,
-                    onPressed: onLeave,
+                  EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                  child: Container(
+                    height: 60.h,
+                    child: BorderGradientButton(
+                      txt: appLocalization.leaveChannel,
+                      onTap:onLeave!,
+                      width: 327.w,
+                    ),
                   ),
                 ),
-
                 20.hGap,
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   child: CommonElevatedButton(
                     label: appLocalization.cancel,
-                    bgColor: Colors.white,
                     textColor: Colors.black,
                     shadow: true,
                     onPressed: () {
-                      Navigator.pop(context); // Close the bottom sheet
+                      Navigator.pop(context);
                     },
                   ),
                 )
@@ -121,254 +127,235 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (va, av) {
         context.pop(isJoined);
       },
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: CustomAppBar(
-          title: appLocalizations.communityInfo,
-          onBackPressed: () {
-            context.pop(isJoined);
-          },
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Profile Section
-              Center(
-                child: Column(
-                  children: [
-                    CircleAvatar(
-                      radius: 50,
-                      backgroundImage: NetworkImage(
-                        widget.community.templeThumbnail?.filePath ?? '',
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      widget.community.templeName ?? '',
-                      style: const TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${widget.community.followerCount} ${appLocalizations.members}',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Description Section
-              Visibility(
-                visible: widget.community.mythology?.isNotEmpty ?? false,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      appLocalizations.description,
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      widget.community.mythology ?? '',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        fontFamily: 'Manrope',
-                      ),
-                      textAlign: TextAlign.justify,
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
-              // History Section
-              Visibility(
-                visible: widget.community.templeHistory?.isNotEmpty ?? false,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      appLocalizations.historyOfTemple,
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${widget.community.templeHistory}',
-                      style: TextStyle(fontSize: 16, height: 1.5),
-                      textAlign: TextAlign.justify,
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
+      child: BlocProvider(
+        create: (context) => CommunityBloc(CommunityRepositoryImpl()),
+        child: CustomScaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: appLocalizations.communityInfo,
+            titleStyle: style.bold16?.copyWith(
+              fontFamily: "CabinetGrotesk",
+              fontWeight: FontWeight.w500,
+            ),
+            onBackPressed: () {
+              context.pop(isJoined);
+            },
 
-              // Media Section
-              Text(
-                appLocalizations.media,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  fontFamily: 'Manrope',
-                ),
-              ),
-              const SizedBox(height: 8),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                ),
-                itemCount: templeImages.length,
-                // Number of images
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      context.push(
-                        Routes.viewTempleImageScreen,
-                        extra: TempleImageViewScreenArgs(
-                          image: templeImages[index],
-                          templeThumbImage:
-                              widget.community.templeThumbnail?.filePath ?? '',
-                          templeName: widget.community.templeName ?? '',
+            notificationIcon: true,
+          ),
+          body: Padding(
+            padding: const EdgeInsets.only(top: 80.0),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundImage: NetworkImage(
+                            widget.community.templeThumbnail?.filePath ?? '',
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.community.templeName ?? '',
+                          style: style.bold18?.copyWith(
+                            fontFamily: "CabinetGrotesk",
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${widget.community.followerCount} ${appLocalizations.members}',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Visibility(
+                    visible: widget.community.mythology?.isNotEmpty ?? false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appLocalizations.description,
+                          style: style.bold16?.copyWith(
+                            fontFamily: "CabinetGrotesk",
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.community.mythology ?? '',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: 'Manrope',
+                          ),
+                          textAlign: TextAlign.justify,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: widget.community.templeHistory?.isNotEmpty ?? false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appLocalizations.historyOfTemple,
+                          style: style.bold16?.copyWith(
+                            fontFamily: "CabinetGrotesk",
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.community.templeHistory ?? '',
+                          style: const TextStyle(fontSize: 16, height: 1.5),
+                          textAlign: TextAlign.justify,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    appLocalizations.media,
+                    style: style.bold16?.copyWith(
+                      fontFamily: "CabinetGrotesk",
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 8,
+                      mainAxisSpacing: 8,
+                    ),
+                    itemCount: templeImages.length,
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          context.push(
+                            Routes.viewTempleImageScreen,
+                            extra: TempleImageViewScreenArgs(
+                              image: templeImages[index], // Current image
+                              allImages: templeImages, // All images
+                              templeThumbImage:
+                              widget.community.templeThumbnail?.filePath ??
+                                  '',
+                              templeName: widget.community.templeName ?? '',
+                            ),
+                          );
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            image: DecorationImage(
+                              image: NetworkImage(templeImages[index]),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
                       );
                     },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        image: DecorationImage(
-                          image: NetworkImage(
-                            templeImages[index],
+                  ),
+                  SizedBox(height: 12,),
+                  Container(
+                    width: 364.w,
+                    height: 57.h,
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 1,color: Colors.grey),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            appLocalizations.muteNotification,
+                            style: style.bold16?.copyWith(
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                          fit: BoxFit.cover,
-                        ),
+                          Switch(
+                            value: isMute, // Use the state variable
+                            onChanged: (val) {
+                              setState(() {
+                                isMute = val;
+                              });
+                            },
+                            activeColor: Colors.white,
+                            inactiveTrackColor:const Color(0xFFFFEAAE),
+                            inactiveThumbColor: Colors.white,
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-              ),
-              const SizedBox(height: 16),
+                  ),
+                  const SizedBox(height: 100),
 
-              // Mute Notification Toggle
-              BlocProvider(
-                create: (context) => CommunityBloc(CommunityRepositoryImpl()),
-                child: BlocConsumer<CommunityBloc, CommunityState>(
-                  listener: (context, state) {
-                    if (state is CommunityJoinedState) {
-                      isJoined = state.isJoin;
-                    } else {
-                      isJoined = false;
-                    }
-                  },
-                  builder: (context, state) {
-                    return Column(
-                      children: [
-                        Visibility(
-                          visible: isJoined,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              /*CustomPaint(
-                                painter: GradientBorderPainter(),
-                                child: Container(
-                                  decoration: const BoxDecoration(
-                                      color: Colors.white,
-                                      border: Border(
-                                        top: BorderSide.none,
-                                        right: BorderSide(
-                                            color: Colors.black, width: 0.5),
-                                        left: BorderSide(
-                                            color: Colors.black, width: 0.5),
-                                        bottom: BorderSide(
-                                            color: Colors.black, width: 0.2),
-                                      ),
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(10))),
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 3, left: 6, bottom: 3),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        const Text(
-                                          'Mute Notification',
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Switch(
-                                          activeTrackColor:
-                                              const Color(0xff8C5E26),
-                                          activeColor: Colors.white,
-                                          inactiveThumbColor: Colors.white,
-                                          inactiveTrackColor: Color(0xff8C5E26),
-                                          value: isMute,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              isMute = !isMute;
-                                            });
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 16),*/
-                              // Leave Button
-                              Center(
-                                child: CommonElevatedButton(
-                                  bgColor: Colors.white,
-                                  textColor: Colors.black,
-                                  shadow: true,
-                                  label: appLocalizations.leaveChannel,
-                                  onPressed: () {
-                                    _showLeaveBottomSheet(
-                                      context,
-                                      () {
-                                        context.read<CommunityBloc>().add(
-                                              JoinCommunityEvent(
-                                                widget.community.id.toString(),
-                                              ),
-                                            );
-                                        Navigator.pop(context);
-                                      },
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Visibility(
-                          visible: !isJoined,
-                          child: CommonElevatedButton(
-                            label: appLocalizations.join,
-                            onPressed: () {
-                              context.read<CommunityBloc>().add(
-                                  JoinCommunityEvent(
-                                      widget.community.id.toString()));
-                            },
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
+                ],
               ),
-            ],
+            ),
+          ),
+          bottomNavigationBar: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: BlocConsumer<CommunityBloc, CommunityState>(
+              listener: (context, state) {
+                if (state is CommunityJoinedState) {
+                  setState(() {
+                    isJoined = state.isJoin;
+                  });
+                }
+              },
+              builder: (context, state) {
+                return isJoined
+                    ? Container(
+                  width: 343,
+                  height: 56,
+                  child: GradientButton(
+                    buttonText: appLocalizations.leaveChannel,
+                    onPressed: () {
+                      _showLeaveBottomSheet(
+                        context,
+                            () {
+                          context.read<CommunityBloc>().add(
+                            JoinCommunityEvent(
+                                widget.community.id.toString()),
+                          );
+                          Navigator.pop(context);
+                        },
+                      );
+                    },
+                  ),
+                )
+                    : CommonElevatedButton(
+                  label: appLocalizations.join,
+                  onPressed: () {
+                    context.read<CommunityBloc>().add(JoinCommunityEvent(
+                        widget.community.id.toString()));
+                  },
+                );
+              },
+            ),
           ),
         ),
       ),

@@ -45,7 +45,7 @@ class BookBannerWidgetState extends State<BookBannerWidget> {
               Row(
                 children: [
                   Image.asset(
-                    AssetsPath.Group3,
+                    AssetsPath.diyaImage,
                     height: 20,
                     width: 20,
                     fit: BoxFit.cover,

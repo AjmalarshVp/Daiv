@@ -13,8 +13,10 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/widget
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/play_list_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -107,12 +109,12 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
             artists = state.artists;
           }
         },
-        child: Scaffold(
+        child:Scaffold(
           backgroundColor: Colors.white,
           appBar: CustomAppBar(
             title: appLocalization.music,
             notificationIcon: true,
-            searchIcon: true,
+            searchIcon: false,
             favIcon: true,
           ),
           body: SingleChildScrollView(
@@ -135,7 +137,6 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                               },
                             ),
                           ),
-
                     // CreatePlaylistWidget
                     if (showCategoryMusic) ...[
                       Padding(
@@ -151,7 +152,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                     if (!showCategoryMusic) ...[
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 0.0),
+                            horizontal: 16.0, vertical: 8.0),
                         child: playlist.isNotEmpty
                             ? PlayListWidget(playlist: playlist)
                             : GestureDetector(
@@ -165,7 +166,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 8.0),
+                            horizontal: 16.0, vertical: 0.0),
                         child: isDailyMix
                             ? const Center(
                                 child: CircularProgressIndicator(),
@@ -189,6 +190,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                 txt: appLocalization.popularArtist,
                                 isSeeMore: true,
                                 onTap: () {
+                                  print('popular artist songs');
                                   context.push(Routes.albumsArtistsListScreen,
                                       extra: AlbumsArtistListArgs(
                                         null,
@@ -215,8 +217,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                           extra: MusicListArgs(
                                               appBarName:
                                                   artist?.singerName ?? '',
-                                              songs: artist?.songResponseList ??
-                                                  [],
+                                              songs:artist?.songResponseList ?? [],
                                               showArtistName: false),
                                         );
                                       },

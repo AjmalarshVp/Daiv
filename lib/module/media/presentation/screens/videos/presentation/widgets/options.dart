@@ -122,6 +122,11 @@ class _OptionsState extends State<Options> {
               ),
               const Spacer(),
               CustomSvgIcons(
+                icon: SvgIcons.favIcon,
+                color: Colors.white,
+              ),
+              10.wGap,
+              CustomSvgIcons(
                 icon: SvgIcons.shareIcon,
                 color: Colors.white,
                 onTap: () async {
@@ -137,7 +142,6 @@ class _OptionsState extends State<Options> {
                   }
                 },
               ),
-              20.wGap,
             ],
           ),
         ),

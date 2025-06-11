@@ -1,3 +1,4 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/music/data/getPlayList_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/play_list_args.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
@@ -22,109 +23,114 @@ class _PlayListWidgetState extends State<PlayListWidget> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
 
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          GestureDetector(
-            onTap: () {
-              context.push(Routes.createPlayList, extra: PlayListArgs());
-            },
-            child: Container(
-                margin: const EdgeInsets.only(right: 12.0),
-                width: 115,
-                height: 110,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF000000).withOpacity(0.14),
-                        blurRadius: 3,
-                        spreadRadius: 1,
-                        offset: const Offset(0, 5),
-                      ),
-                    ]),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    10.hGap,
-                    const Icon(Icons.add),
-                    5.hGap,
-                     Text(
-                      appLocalizations.createPlayList,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
-                    )
-                  ],
-                )),
-          ),
-          Expanded(
-            child: SizedBox(
-              height: 110,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: widget.playlist.length,
-                separatorBuilder: (context, index) {
-                  return 12.wGap;
-                },
-                itemBuilder: (context, index) {
-                  return _buildPlaylistContainer(widget.playlist[index]);
-                },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Create Your Playlist Button
+        GestureDetector(
+          onTap: () {
+            context.push(Routes.createPlayList, extra: PlayListArgs());
+          },
+          child: Container(
+            width: 343.w,
+            height:65.h,
+            // padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(width:2,color: Colors.grey.shade300),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Row(
+                children: [
+                  const Icon(Icons.add, color: Color(0xFF67687C)),
+                  SizedBox(width: 12.w),
+                  Text(
+                    appLocalizations.createPlayList,
+                    style:  style.bold18?.copyWith(
+                      fontFamily: "CabinetGrotesk",
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-        ],
-      ),
+        ),
+
+        SizedBox(height: 20.h),
+        // Section Label
+        const Text(
+          "My Playlists",
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+          ),
+        ),
+        15.hGap,
+        // Playlist Items
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.playlist.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            return _buildPlaylistRow(widget.playlist[index]);
+          },
+        ),
+      ],
     );
   }
 
-  Widget _buildPlaylistContainer(PlayListData playlist) {
+  Widget _buildPlaylistRow(PlayListData playlist) {
     return GestureDetector(
       onTap: () {
-        context.push(Routes.playListSongs,
-            extra: PlaySongsListArgs(
-                id: playlist.id ?? 0,
-                appBar: playlist.playlistName ?? "0",
-                songResponseList: playlist.songs ?? []));
+        context.push(
+          Routes.playListSongs,
+          extra: PlaySongsListArgs(
+            id: playlist.id ?? 0,
+            appBar: playlist.playlistName ?? "0",
+            songResponseList: playlist.songs ?? [],
+          ),
+        );
       },
       child: Container(
-        width: 115,
-        height: 110,
+        width: 343.h,
+        height:67.w,
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF000000).withOpacity(0.14),
-              blurRadius: 3,
-              spreadRadius: 1,
-              offset: const Offset(0, 5),
-            ),
-          ],
-          image: const DecorationImage(
-            image: AssetImage(AssetsPath.musicicon),
-            fit: BoxFit.cover,
-          ),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(width:1,color: Colors.grey.shade300),
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: Colors.grey.withOpacity(0.3),
+          //     spreadRadius: 4,
+          //     blurRadius: 2,
+          //     offset: const Offset(0, 4),
+          //   ),
+          // ],
         ),
-        child: Stack(
+        child: Row(
+          mainAxisAlignment:MainAxisAlignment.spaceBetween,
           children: [
-            Positioned(
-              bottom: 8,
-              left: 8,
-              child: Text(
-                playlist.playlistName ?? "",
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
+            // Playlist Name
+            Text(
+              playlist.playlistName ?? "Untitled Playlist",
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
               ),
+            ),
+
+            // More Options
+            const Icon(
+                Icons.more_vert,
+                color:Color(0xFF67687C),
             ),
           ],
         ),
@@ -132,3 +138,4 @@ class _PlayListWidgetState extends State<PlayListWidget> {
     );
   }
 }
+

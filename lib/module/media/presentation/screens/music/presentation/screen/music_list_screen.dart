@@ -1,4 +1,5 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -16,9 +17,15 @@ class MusicListScreen extends StatefulWidget {
 class _MusicListScreenState extends State<MusicListScreen> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.args.appBarName,
+        titleStyle: style.bold18?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+        ),
         backGroundColor: Colors.white,
       ),
       body: MusicList(

@@ -64,7 +64,11 @@ class _CategoryVideoState extends State<CategoryVideo> {
           context.pop();
         },
         title: widget.argument.name,
-        searchIcon: true,
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+        ),
+        searchIcon: false,
         notificationIcon: true,
         favIcon: true,
       ),
@@ -245,7 +249,6 @@ class _CategoryVideoState extends State<CategoryVideo> {
                           listener: (context, state) {
                             if (state is FavState) {
                               context.pop();
-
                               if (state.result) {
                                 CustomSnackBar(
                                         context: context,
@@ -282,6 +285,10 @@ class _CategoryVideoState extends State<CategoryVideo> {
                               icon: isFav
                                   ? SvgIcons.favFilledIcon
                                   : SvgIcons.favIcon,
+                              color: theme
+                                  .extension<CustomColors>()!
+                                  .grayColors
+                                  .secondColor,
                             );
                           },
                         ),
@@ -289,8 +296,8 @@ class _CategoryVideoState extends State<CategoryVideo> {
                       10.wGap,
                       TextWidget(
                         textContent: isFav
-                            ? appLocalizations.removedFromFavorites
-                            : appLocalizations.addedToFavorites,
+                            ? appLocalizations.removeFromFav
+                            : appLocalizations.addToFav,
                         tStyle: theme
                             .extension<TextStyleThemeExtension>()!
                             .bold16!

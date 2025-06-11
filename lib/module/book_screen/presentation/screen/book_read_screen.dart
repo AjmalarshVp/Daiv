@@ -174,7 +174,7 @@ class _BookReadScreenState extends State<BookReadScreen> {
                               ),
                               Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   GestureDetector(
                                     onTap: () {
@@ -186,11 +186,11 @@ class _BookReadScreenState extends State<BookReadScreen> {
                                       }
                                     },
                                     child: Container(
-                                      width: 50,
-                                      height: 50,
+                                      width: 60,
+                                      height: 60,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: Colors.white,
+                                        // color: Colors.white,
                                         border: Border.all(
                                           color: theme.disabledColor,
                                         ),
@@ -241,11 +241,11 @@ class _BookReadScreenState extends State<BookReadScreen> {
                                       }
                                     },
                                     child: Container(
-                                      width: 50,
-                                      height: 50,
+                                      width: 60,
+                                      height: 60,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: Colors.white,
+                                        // color: Colors.white,
                                         border: Border.all(
                                           color: theme.disabledColor,
                                         ),

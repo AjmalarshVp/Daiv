@@ -98,7 +98,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       //   height: size.height,
                       // ),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(16.0),
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
@@ -170,26 +170,32 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                   ),
                                 child: BlocBuilder<BooksBloc, BooksState>(
                                   builder: (context, state) {
+                                    print('-----------continue reading state----------');
+                                    print(state);
                                     if (state is ContinueReadBooksFetchedState) {
                                       return Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Row(
+                                            crossAxisAlignment: CrossAxisAlignment.center,
                                             children: [
                                               SizedBox(
-                                                width: 25,
                                                 child: Image.asset(
-                                                  "assets/png/Group 3.png",
+                                                  AssetsPath.diyaImage,
                                                   fit: BoxFit.contain,
+                                                  width: 30,
+                                                  height: 30,
                                                 ),
                                               ),
-                                              10.wGap,
+                                              5.wGap,
                                               Text(
                                                 appLocalization.continueReading,
                                                 style: themeData
-                                                    .extension<
-                                                    TextStyleThemeExtension>()
-                                                    ?.bold16,
+                                                    .extension<TextStyleThemeExtension>()
+                                                    ?.bold16
+                                                    ?.copyWith(
+                                                  fontFamily:"CabinetGrotesk",
+                                                )
                                               ),
                                             ],
                                           ),
@@ -322,18 +328,20 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                               SizedBox(
                                                 width: 25,
                                                 child: Image.asset(
-                                                  "assets/png/Group 3.png",
+                                                  AssetsPath.diyaImage,
                                                   fit: BoxFit.contain,
                                                 ),
                                               ),
-                                              10.wGap,
+                                              5.wGap,
                                               Text(
-                                                appLocalization.dailyMix,
+                                                appLocalization.dailyDevotion,
                                                 style: themeData
-                                                    .extension<
-                                                    TextStyleThemeExtension>()
-                                                    ?.bold16,
-                                              ),
+                                                    .extension<TextStyleThemeExtension>()
+                                                    ?.bold16
+                                                    ?.copyWith(
+                                                  fontFamily:"CabinetGrotesk",
+                                                ),
+                                              )
                                             ],
                                           ),
                                           10.hGap,

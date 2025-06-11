@@ -1,3 +1,4 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
@@ -25,13 +26,18 @@ class _BooksListScreenState extends State<BooksListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return CustomScaffold(
       appBar: CustomAppBar(
         title: widget.args.categoryName,
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+        ),
         favIcon: true,
         notificationIcon: true,
         cartIcon: false,
-        searchIcon: true,
+        searchIcon: false,
       ),
       body: SafeArea(
         child: widget.args.bookPreview.isNotEmpty

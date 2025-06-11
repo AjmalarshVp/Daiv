@@ -43,8 +43,11 @@ class _BooksState extends State<Books> {
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: appLocalizations.books,
-          titleStyle: style.bold18,
-          searchIcon: true,
+          titleStyle: style.bold16?.copyWith(
+            fontFamily: "CabinetGrotesk",
+            fontWeight: FontWeight.w500,
+          ),
+          searchIcon: false,
           notificationIcon: true,
           favIcon: true,
         ),
@@ -77,149 +80,152 @@ class _BooksState extends State<Books> {
             }
             if (bookCategories != null) {
               final categoryList = bookCategories?.content ?? <Content>[];
-              return SafeArea(
-                child: ListView(
-                  children: [
-                    Visibility(
-                      visible: continueReadBooks != null,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Image.asset(
-                                  AssetsPath.Group3,
-                                  height: 20,
-                                  width: 20,
-                                  fit: BoxFit.cover,
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  appLocalizations.continueReading,
-                                  style: style.bold16,
-                                ),
-                              ],
-                            ),
-                            10.hGap,
-                            if (continueReadBooks
-                                    ?.continueReadingResponses.isNotEmpty ??
-                                false)
-                              SizedBox(
-                                height: size.height * 0.16,
-                                child: ListView.separated(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  itemCount: continueReadBooks!
-                                      .continueReadingResponses.length,
-                                  itemBuilder: (ctx, idx) => BookPreviewWidget(
-                                    style: style,
-                                    name: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.bookName ??
-                                        '',
-                                    image: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.thumbnailUrl ??
-                                        '',
-                                    author: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.authorName ??
-                                        '',
-                                    onTap: () {
-                                      final bookPreview = BooksResponse(
-                                        bookName: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.bookName,
-                                        bookId: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.bookId,
-                                        authorName: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.authorName,
-                                        thumbnailUrl: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.thumbnailUrl,
-                                        favourite: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .book
-                                            ?.favourite,
-                                        continueChapter: continueReadBooks!
-                                            .continueReadingResponses[idx]
-                                            .chapterId,
-                                      );
-                                      context.push(
-                                        Routes.aboutBookScreen,
-                                        extra: bookPreview,
-                                      );
-                                    },
+              return Padding(
+                padding: EdgeInsets.only(left: 8.w),
+                child: SafeArea(
+                  child: ListView(
+                    children: [
+                      Visibility(
+                        visible: continueReadBooks != null,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Image.asset(
+                                    AssetsPath.diyaImage,
+                                    height: 20,
+                                    width: 20,
+                                    fit: BoxFit.cover,
                                   ),
-                                  separatorBuilder: (ctx, idx) => 20.wGap,
-                                ),
-                              )
-                            else
-                              Text(
-                                appLocalizations.noBooksAvailable,
-                                style: style.regular14lightGrey,
-                              )
-                          ],
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    appLocalizations.continueReading,
+                                    style: style.bold16,
+                                  ),
+                                ],
+                              ),
+                              10.hGap,
+                              if (continueReadBooks
+                                      ?.continueReadingResponses.isNotEmpty ??
+                                  false)
+                                SizedBox(
+                                  height: size.height * 0.16,
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    shrinkWrap: true,
+                                    itemCount: continueReadBooks!
+                                        .continueReadingResponses.length,
+                                    itemBuilder: (ctx, idx) => BookPreviewWidget(
+                                      style: style,
+                                      name: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.bookName ??
+                                          '',
+                                      image: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.thumbnailUrl ??
+                                          '',
+                                      author: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.authorName ??
+                                          '',
+                                      onTap: () {
+                                        final bookPreview = BooksResponse(
+                                          bookName: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.bookName,
+                                          bookId: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.bookId,
+                                          authorName: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.authorName,
+                                          thumbnailUrl: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.thumbnailUrl,
+                                          favourite: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .book
+                                              ?.favourite,
+                                          continueChapter: continueReadBooks!
+                                              .continueReadingResponses[idx]
+                                              .chapterId,
+                                        );
+                                        context.push(
+                                          Routes.aboutBookScreen,
+                                          extra: bookPreview,
+                                        );
+                                      },
+                                    ),
+                                    separatorBuilder: (ctx, idx) => 20.wGap,
+                                  ),
+                                )
+                              else
+                                Text(
+                                  appLocalizations.noBooksAvailable,
+                                  style: style.regular14lightGrey,
+                                )
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: categoryList.length,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (ctx, idx) {
-                        final book = booksByCategory[
-                            categoryList[idx].categoryId?.toInt()];
-                        if (idx % 2 == 0) {
-                          return BookBannerWidget(
-                            categoryName: categoryList[idx].categoryName ?? '',
-                            bookPreview: book?.booksResponses ?? [],
-                            onShowAllTap: () {
-                              context
-                                  .push(
-                                Routes.booksListScreen,
-                                extra: BooksListScreenArgs(
-                                  categoryName:
-                                      categoryList[idx].categoryName ?? '',
-                                  bookPreview: book?.booksResponses ?? [],
-                                ),
-                              )
-                                  .then((val) {
-                                if (context.mounted) {
-                                  context
-                                      .read<BooksBloc>()
-                                      .add(GetAllBooksCategoriesEvent());
-                                  context
-                                      .read<BooksBloc>()
-                                      .add(GetContinueReadBooksEvent());
-                                }
-                              });
-                            },
-                            bookBlocContext: context,
-                          );
-                        } else {
-                          return BookBannerHoriWidget(
-                            style: style,
-                            theme: theme,
-                            size: size,
-                            categoryName: categoryList[idx].categoryName ?? '',
-                            bookPreview: book?.booksResponses ?? [],
-                          );
-                        }
-                      },
-                    ),
-                  ],
+                      ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: categoryList.length,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (ctx, idx) {
+                          final book = booksByCategory[
+                              categoryList[idx].categoryId?.toInt()];
+                          if (idx % 2 == 0) {
+                            return BookBannerWidget(
+                              categoryName: categoryList[idx].categoryName ?? '',
+                              bookPreview: book?.booksResponses ?? [],
+                              onShowAllTap: () {
+                                context
+                                    .push(
+                                  Routes.booksListScreen,
+                                  extra: BooksListScreenArgs(
+                                    categoryName:
+                                        categoryList[idx].categoryName ?? '',
+                                    bookPreview: book?.booksResponses ?? [],
+                                  ),
+                                )
+                                    .then((val) {
+                                  if (context.mounted) {
+                                    context
+                                        .read<BooksBloc>()
+                                        .add(GetAllBooksCategoriesEvent());
+                                    context
+                                        .read<BooksBloc>()
+                                        .add(GetContinueReadBooksEvent());
+                                  }
+                                });
+                              },
+                              bookBlocContext: context,
+                            );
+                          } else {
+                            return BookBannerHoriWidget(
+                              style: style,
+                              theme: theme,
+                              size: size,
+                              categoryName: categoryList[idx].categoryName ?? '',
+                              bookPreview: book?.booksResponses ?? [],
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               );
             }
@@ -260,7 +266,7 @@ class BookBannerHoriWidget extends StatelessWidget {
               Row(
                 children: [
                   Image.asset(
-                    AssetsPath.Group3,
+                    AssetsPath.diyaImage,
                     height: 20,
                     width: 20,
                     fit: BoxFit.cover,
@@ -366,9 +372,16 @@ class BookPreviewWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width:263.w,
+        // height:80.h,
+        alignment:Alignment.center,
         margin: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          // color: Colors.white,
+          border: Border.all(
+            color: Colors.white, // or any color
+            width: 1.0,         // 1px border
+          ),
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [
             BoxShadow(
@@ -378,22 +391,22 @@ class BookPreviewWidget extends StatelessWidget {
             ),
           ],
         ),
-        width: 250.w,
         padding: const EdgeInsets.all(10),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               child: Image.network(
                 image,
-                width: 80,
-                height: 80,
+                width: 80.w,
+                height:80.h,
                 fit: BoxFit.cover,
               ),
             ),
             10.wGap,
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   name,

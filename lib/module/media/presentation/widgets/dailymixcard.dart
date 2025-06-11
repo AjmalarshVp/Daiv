@@ -44,79 +44,81 @@ class _DailyMixButtonCardState extends State<DailyMixButtonCard> {
           // Calculate the width based on the available space
           double cardWidth = constraints.maxWidth;
 
-          return DecoratedBox(
+          return Container(
+            width: cardWidth,
+            margin: const EdgeInsets.all(1),
             decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [ Colors.white.withOpacity(0.6),  Colors.white.withOpacity(0.1)], // Your gradient colors// Ending point
+              ),
+              // color: Colors.white.withOpacity(0.6),
+              border: Border.all(width: 1,color: Colors.white.withOpacity(0.5)),
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.5),
-                  spreadRadius: 0,
-                  blurRadius: 10,
-                  offset: const Offset(0, 5),
+                  color: Colors.black.withOpacity(0.1), // shadow color
+                  spreadRadius: 1,                      // how far the shadow spreads
+                  blurRadius: 10,                       // how blurry the shadow is
+                  offset: Offset(0, 4),             // position of the shadow (x, y)
                 ),
               ],
-              gradient: theme.extension<CustomCardTheme>()!.gameCardGradient,
-              borderRadius: BorderRadius.circular(12),
             ),
             child: Container(
               width: cardWidth,
-              margin: const EdgeInsets.all(1),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Container(
-                width: cardWidth,
-                padding: const EdgeInsets.all(4),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    // Thumbnail Image
-                    Padding(
-                      padding: const EdgeInsets.all(5.0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          widget.thumbnail,
-                          height: 50,
-                          width: 50,
-                          fit: BoxFit.cover,
-                        ),
+              padding: const EdgeInsets.all(4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Thumbnail Image
+                  Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(
+                        widget.thumbnail,
+                        height: 50,
+                        width: 50,
+                        fit: BoxFit.cover,
                       ),
                     ),
-                    const SizedBox(width: 5),
-                    // Song name and artist
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Song name with overflow handling
-                        SizedBox(
-                          width: cardWidth -
-                              100, // Adjusting based on available space
-                          child: Text(
-                            widget.songname,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: style.bold12,
+                  ),
+                  const SizedBox(width: 5),
+                  // Song name and artist
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Song name with overflow handling
+                      SizedBox(
+                        width: cardWidth -
+                            100, // Adjusting based on available space
+                        child: Text(
+                          widget.songname,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: style.bold12!.copyWith(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        5.hGap,
-                        SizedBox(
-                          width: cardWidth -
-                              100, // Adjusting based on available space
-                          child: Text(
-                            widget.artist,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: style.regular11Gray!.copyWith(
-                              color: Colors.grey,
-                            ),
+                      ),
+                      5.hGap,
+                      SizedBox(
+                        width: cardWidth -
+                            100, // Adjusting based on available space
+                        child: Text(
+                          widget.artist,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: style.regular11Gray!.copyWith(
+                            color: const Color(0xFF67687C),
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           );

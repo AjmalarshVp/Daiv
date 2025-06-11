@@ -1,3 +1,4 @@
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -14,7 +15,7 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8.0),
+      margin: const EdgeInsets.symmetric(vertical: 0.0),
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -39,8 +40,8 @@ class _CreatePlaylistWidgetState extends State<CreatePlaylistWidget> {
               Text(
                 appLocalizations.createPlayList,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
                   color: Colors.black87,
                 ),
               ),

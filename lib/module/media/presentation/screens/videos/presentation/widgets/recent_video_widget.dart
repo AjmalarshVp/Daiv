@@ -41,6 +41,8 @@ class RecentVideoWidget extends StatelessWidget {
                 textContent: categoryName,
                 tStyle: style.bold16!.copyWith(
                   color: Colors.black,
+                  fontFamily: "CabinetGrotesk",
+                  fontWeight:FontWeight.w700,
                 ),
               ),
               const Spacer(),
@@ -88,7 +90,7 @@ class RecentVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].s3ThumbPath,
                             ),
-                            fit: BoxFit.contain,
+                            fit: BoxFit.fill,
                           ),
                         ),
                         // child: Container(
