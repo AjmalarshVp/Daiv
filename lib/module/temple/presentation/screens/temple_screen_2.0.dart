@@ -719,14 +719,14 @@ class _TempleScreenState extends State<TempleScreen>
                                                                             .isIOS) {
                                                                           _playerService
                                                                               .playTune(
-                                                                            state.gods[indexController.value].beejMantraUrl,
+                                                                            state.gods[indexController.value].stotraUrl,
                                                                           );
                                                                         } else {
                                                                           _playerService
                                                                               .playAudio(
                                                                             AudioArguments(
                                                                               songsUrl: [
-                                                                                state.gods[indexController.value].beejMantraUrl,
+                                                                                state.gods[indexController.value].stotraUrl,
                                                                               ],
                                                                               index: 0,
                                                                             ),
