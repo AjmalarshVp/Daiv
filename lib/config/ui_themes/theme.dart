@@ -6,11 +6,13 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 ThemeData themeData = ThemeData(
-  disabledColor: const Color(0xffACAEC3),
+  disabledColor: const Color(0xffAD8E8E),
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Colors.transparent,
   ),
-  fontFamily: GoogleFonts.manrope().fontFamily,
+  fontFamily:
+   // 'CabinetGrotesk',
+    GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
     onPrimary: Colors.black,
@@ -36,12 +38,12 @@ ThemeData themeData = ThemeData(
   ),
   buttonTheme: ButtonThemeData(
     colorScheme: const ColorScheme.light(),
-    // buttonColor: Color(0xff000000),
-    // hoverColor: Color(0xff222529),
-    // focusColor: Color(0xff000000),
-    // splashColor: Color(0xff38404b),
-    // highlightColor: Color(0xfffdf0d5),
-    // disabledColor: Color(0xffACAEC3),
+// buttonColor: Color(0xff000000),
+// hoverColor: Color(0xff222529),
+// focusColor: Color(0xff000000),
+// splashColor: Color(0xff38404b),
+// highlightColor: Color(0xfffdf0d5),
+// disabledColor: Color(0xffACAEC3),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12), // Adjust the radius
     ),
@@ -64,7 +66,7 @@ ThemeData themeData = ThemeData(
           const Color(0xffF2CF66).withOpacity(1.0),
           const Color(0xffAE6F29).withOpacity(1.0),
         ],
-        // stops: const [0.100, 0.75, 0.39, 0.0],
+// stops: const [0.100, 0.75, 0.39, 0.0],
       ),
       outLineDisableBorderGradient: LinearGradient(
         begin: Alignment.topLeft,
@@ -130,7 +132,7 @@ ThemeData themeData = ThemeData(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            // const Color(0xffF3F1EB).withOpacity(0),
+// const Color(0xffF3F1EB).withOpacity(0),
             const Color(0xffCD9738).withOpacity(0.21),
             const Color(0xffAE6F29).withOpacity(0.53),
             const Color(0xff5E3516).withOpacity(0.82),

@@ -7,7 +7,7 @@ class ApiEndPoints {
   static const profile = 'user/profiles';
   static const addFCMToken = "fcm/notification/mapping";
   static const getNotification = "fcm/messaging/notifications";
-  static const getAllDeity = "worship/dieties";
+  static const getAllDeity = "worship/user/diety";
   static const userTempleConfig = "worship/user/config";
   static const getTempleConfig = "worship/temple/config";
   static const searchDeity = "worship/dieties/search";
@@ -19,6 +19,8 @@ class ApiEndPoints {
   static const getAstroPredictions = "astro/predictions";
   static const getAstroPanchang = "astro/panchang";
   static const getUserProfile = "user/profiles";
+  static const userPerformPuja = "worship/perform/puja";
+  static const dietyReplace = "worship/user/diety/replace";
 
   // static const getCalendarEvents = "calendar/get/all";
   // static const getCalendarEventsdates = "calendar/get/by-month";
@@ -163,4 +165,8 @@ class ApiEndPoints {
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
   static const homeBanner = 'home/banners/user/all';
+  static const createYourMandirBanner = '/worship/temple/config';
+  static const getOtherUsers = '/user/profiles/getprofile/{targetId}';
+  static const getOtherUserReels = '/reels/{targetUserId}';
+  static const musicCategoryByIdWithoutToken = "song/category/songs";
 }

@@ -1,6 +1,7 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/videos/domain/video_repo_impl.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/bloc/video_bloc.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/widgets/recent_video_widget.dart';
@@ -12,14 +13,13 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-
 
 class VideoLandingPage extends StatefulWidget {
   const VideoLandingPage({super.key});
@@ -74,9 +74,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       return RecentVideoWidget(
                         categoryName: appLocalizations.continueWatching,
                         data: state.model,
-                        onPressedThreeDot: (index) => videoBottomSheet(
-                            context, context, index.favourite, index.videoId,
-                            isRecentlyPlayed: true),
+                        onPressedThreeDot: (index) => !AuthService.isLoggedIn
+                            ? showLoginPromptDialog(context)
+                            : videoBottomSheet(context, context,
+                                index.favourite, index.videoId,
+                                isRecentlyPlayed: true),
                         onPop: () {
                           _bloc.add(GetAllCategory());
                           _bloc.add(GetAllTrendingVideo());
@@ -102,9 +104,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                         showMore: true,
                         categoryName: appLocalizations.trendingVideos,
                         data: state.model,
-                        onPressedThreeDot: (index) => videoBottomSheet(
-                            context, context, index.favourite, index.id,
-                            isTrending: true),
+                        onPressedThreeDot: (index) => !AuthService.isLoggedIn
+                            ? showLoginPromptDialog(context)
+                            : videoBottomSheet(
+                                context, context, index.favourite, index.id,
+                                isTrending: true),
                         onPop: () {
                           _bloc.add(GetAllCategory());
                           _bloc.add(GetAllTrendingVideo());
@@ -137,9 +141,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                               _bloc.add(GetAllRecentVideo());
                             },
                             onPressedThreeDot: (index, blocCtx, categoryId) =>
-                                videoBottomSheet(
-                                    context, blocCtx, index.favourite, index.id,
-                                    isAll: true, categoryId: categoryId),
+                                !AuthService.isLoggedIn
+                                    ? showLoginPromptDialog(context)
+                                    : videoBottomSheet(context, blocCtx,
+                                        index.favourite, index.id,
+                                        isAll: true, categoryId: categoryId),
                           );
                         }),
                       );
@@ -182,11 +188,14 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
             listener: (context, state) {
               if (state is FavState) {
                 if (state.result) {
-                  CustomSnackBar(context: context, message: appLocalizations.addedToFavorites)
+                  CustomSnackBar(
+                          context: context,
+                          message: appLocalizations.addedToFavorites)
                       .showSuccess();
                 } else {
                   CustomSnackBar(
-                          context: context, message:appLocalizations.removedFromFavorites)
+                          context: context,
+                          message: appLocalizations.removedFromFavorites)
                       .showSuccess();
                 }
                 if (isAll) {
@@ -212,9 +221,11 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                 child: Column(
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        _bloc.add(DoFavEvent(id: id.toString()));
-                      },
+                      onTap: !AuthService.isLoggedIn
+                          ? () => showLoginPromptDialog(context)
+                          : () {
+                              _bloc.add(DoFavEvent(id: id.toString()));
+                            },
                       child: Row(
                         children: [
                           CustomSvgIcons(

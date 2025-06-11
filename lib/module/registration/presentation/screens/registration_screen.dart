@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/registration/domain/repositories/registration_repository_impl.dart';
 import 'package:daiv/module/registration/presentation/bloc/registration_bloc.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
@@ -36,10 +37,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   late RegistrationBloc _bloc;
   final TextEditingController _nameController = TextEditingController();
   final FocusNode nameFocus = FocusNode();
+
   final DateFormat frontendFormat = DateFormat('dd/MM/yyyy');
   final DateFormat backendFormat = DateFormat('yyyy-MM-dd');
 
   final ValueNotifier<String> selectedGender = ValueNotifier<String>('');
+  final ValueNotifier<bool> isFormValid = ValueNotifier<bool>(false);
 
   final TextEditingController _dateController = TextEditingController();
   final FocusNode dobFocus = FocusNode();
@@ -53,11 +56,33 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   void initState() {
     _bloc = RegistrationBloc(onboardApi: RegistrationApiImpl());
     super.initState();
+
+    _nameController.addListener(_validateForm);
+    _dateController.addListener(_validateForm);
+    _emailController.addListener(_validateForm);
+    selectedGender.addListener(_validateForm);
   }
 
   @override
   void dispose() {
+    _nameController.dispose();
+    _dateController.dispose();
+    _emailController.dispose();
+    nameFocus.dispose();
+    dobFocus.dispose();
+    emailFocus.dispose();
+    selectedGender.dispose();
+    isFormValid.dispose();
     super.dispose();
+  }
+
+  void _validateForm() {
+    bool isValid = _nameController.text.trim().isNotEmpty &&
+        _dateController.text.trim().length == 10 &&
+        _emailController.text.trim().isNotEmpty &&
+        selectedGender.value.isNotEmpty;
+
+    isFormValid.value = isValid;
   }
 
   @override
@@ -66,10 +91,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         TextFieldValidators(context: context);
 
     final appLocalization = AppLocalizations.of(context)!;
-
-
-
-
     final themeData = Theme.of(context);
 
     return BlocProvider(
@@ -92,154 +113,137 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             },
           ),
           body: Container(
-            decoration: const BoxDecoration(
-              // image: DecorationImage(
-              //   image: AssetImage(
-              //     AssetsPath.signUpCover,
-              //   ),
-              //   fit: BoxFit.fill,
-              // ),
-            ),
+            decoration: const BoxDecoration(),
             child: Scaffold(
               backgroundColor: Colors.transparent,
               body: SafeArea(
                 child: SingleChildScrollView(
                   child: SizedBox(
                     height: MediaQuery.of(context).size.height * 0.73,
-                    child: BlocProvider(
-                      create: (context) => _bloc,
-                      child: BlocListener<RegistrationBloc, RegistrationState>(
-                        listener:
-                            (BuildContext context, RegistrationState state) {
-                          if (state is AccountCreated) {
-                            context.push(Routes.mainTab);
-                          } else if (state is Error) {
-                            CustomSnackBar(
-                                    context: context,
-                                    message: state.errorMessage)
-                                .showError();
-                          }
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 15.w),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // 100.hGap,
-                              Align(
-                                // alignment: Alignment.center,
-                                child: Image.asset(
-                                  AssetsPath.daivLogo,
-                                  width: 100.w,
-                                  height: 100.h,
-                                  fit: BoxFit.contain,
-                                ),
+                    child: BlocListener<RegistrationBloc, RegistrationState>(
+                      bloc: _bloc,
+                      listener: (context, state) {
+                        if (state is AccountCreated) {
+                          context.go(
+                            Routes.loginSuccessScreen,
+                            extra: RegistrationScreenArgs(
+                              phoneNumber: widget.args.phoneNumber,
+                              needRegister: false,
+                            ),
+                          );
+                          // context.go(Routes.mainTab);
+                        } else if (state is Error) {
+                          CustomSnackBar(
+                                  context: context, message: state.errorMessage)
+                              .showError();
+                        }
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Align(
+                              child: Image.asset(
+                                AssetsPath.daivLogo,
+                                width: 100.w,
+                                height: 100.h,
+                                fit: BoxFit.contain,
                               ),
-                              16.hGap,
-                              Align(
-                                alignment: Alignment.center,
-                                child: TextWidget(
-                                  textContent: 'Please enter your information',
-                                  tStyle: themeData
-                                      .extension<TextStyleThemeExtension>()!
-                                      .bold22!,
-                                ),
+                            ),
+                            16.hGap,
+                            Align(
+                              alignment: Alignment.center,
+                              child: TextWidget(
+                                textContent: 'Please enter your information',
+                                tStyle: themeData
+                                    .extension<TextStyleThemeExtension>()!
+                                    .bold18!,
                               ),
-
-                              24.hGap,
-                              Form(
-                                key: _formKey,
-                                child: Padding(
-                                  padding: EdgeInsets.only(
-                                      bottom:
-                                          MediaQuery.of(context).size.height *
-                                              0.04),
-                                  child: SingleChildScrollView(
-                                    child: Column(
-                                      children: [
-                                        CustomTextFormField(
-                                          textEditingController:
-                                              _nameController,
-                                          labelText: 'Enter Name*',
-                                          focusNode: nameFocus,
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter.allow(
-                                                RegExp(r'[a-zA-Z\s]')),
-                                          ],
-                                          validator: (value) =>
-                                              textFieldValidators
-                                                  .validateName(value),
+                            ),
+                            24.hGap,
+                            Form(
+                              key: _formKey,
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                    bottom: MediaQuery.of(context).size.height *
+                                        0.04),
+                                child: Column(
+                                  children: [
+                                    CustomTextFormField(
+                                      textEditingController: _nameController,
+                                      labelText: 'Enter Name*',
+                                      focusNode: nameFocus,
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.allow(
+                                            RegExp(r'[a-zA-Z\s]')),
+                                      ],
+                                      validator: (value) => textFieldValidators
+                                          .validateName(value),
+                                    ),
+                                    20.hGap,
+                                    CustomTextFormField(
+                                      textEditingController: _dateController,
+                                      labelText: 'Date of Birth*',
+                                      hintText: 'DD/MM/YYYY',
+                                      focusNode: dobFocus,
+                                      validator: (value) => textFieldValidators
+                                          .validateDob(value),
+                                      textInputType: TextInputType.number,
+                                      inputFormatters: [DateInputFormatter()],
+                                    ),
+                                    20.hGap,
+                                    CustomTextFormField(
+                                      textEditingController: _emailController,
+                                      labelText: 'Email ID*',
+                                      focusNode: emailFocus,
+                                      validator: (value) => textFieldValidators
+                                          .validateEmail(value),
+                                    ),
+                                    20.hGap,
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        'Select Gender*',
+                                        style: TextStyle(
+                                          color: const Color(0xff2C2C39),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w900,
+                                          fontFamily:
+                                              GoogleFonts.plusJakartaSans()
+                                                  .fontFamily,
                                         ),
-                                        20.hGap,
-                                        CustomTextFormField(
-                                          textEditingController:
-                                              _dateController,
-                                          labelText: 'Date of Birth*',
-                                          hintText: 'DD/MM/YYYY',
-                                          focusNode: dobFocus,
-                                          validator: (value) =>
-                                              textFieldValidators
-                                                  .validateDob(value),
-                                          textInputType: TextInputType.number,
-                                          inputFormatters: [
-                                            DateInputFormatter()
-                                          ],
-                                        ),
-                                        20.hGap,
-                                        CustomTextFormField(
-                                          textEditingController:
-                                              _emailController,
-                                          labelText: 'Email ID*',
-                                          focusNode: emailFocus,
-                                          validator: (value) =>
-                                              textFieldValidators
-                                                  .validateEmail(value),
-                                        ),
-                                        20.hGap,
-                                        Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: Text(
-                                            'Select Gender*',
-                                            style: TextStyle(
-                                              color: const Color(0xff2C2C39),
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w900,
-                                              fontFamily:
-                                                  GoogleFonts.plusJakartaSans()
-                                                      .fontFamily,
-                                            ),
-                                          ),
-                                        ),
-                                        12.hGap,
-                                        ValueListenableBuilder(
-                                          valueListenable: selectedGender,
-                                          builder: (context, val, _) {
-                                            return Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: List.generate(
-                                                3,
-                                                (index) => GestureDetector(
-                                                  onTap: () => selectedGender
-                                                      .value = gender[index],
-                                                  child: Container(
-                                                    decoration: BoxDecoration(
-                                                        color: val ==
-                                                                gender[index]
-                                                            ? const Color(
-                                                                0xffAE6F29)
-                                                            : Colors.white10,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(8)),
-                                                    child: DecoratedBox(
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(8),
-                                                        gradient: val ==
-                                                                gender[index]
+                                      ),
+                                    ),
+                                    12.hGap,
+                                    ValueListenableBuilder(
+                                      valueListenable: selectedGender,
+                                      builder: (context, val, _) {
+                                        return Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: List.generate(
+                                            3,
+                                            (index) => GestureDetector(
+                                              onTap: () {
+                                                selectedGender.value =
+                                                    gender[index];
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: val == gender[index]
+                                                      ? const Color(0xffAE6F29)
+                                                      : Colors.white10,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                ),
+                                                child: DecoratedBox(
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                    gradient:
+                                                        val == gender[index]
                                                             ? LinearGradient(
                                                                 begin: Alignment
                                                                     .topLeft,
@@ -261,7 +265,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                                                   const Color(
                                                                           0xffCD9738)
                                                                       .withOpacity(
-                                                                          0.100),
+                                                                          0.10),
                                                                 ],
                                                               )
                                                             : LinearGradient(
@@ -277,55 +281,50 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                                                   const Color(
                                                                           0xff1E1E1E)
                                                                       .withOpacity(
-                                                                          0.100),
+                                                                          0.10),
                                                                   const Color(
                                                                           0xffffffff)
                                                                       .withOpacity(
                                                                           0.10),
                                                                 ],
                                                               ),
-                                                      ),
-                                                      child: Container(
-                                                        width: 100.w,
-                                                        height: 32.h,
-                                                        margin: const EdgeInsets
-                                                            .all(2),
-                                                        decoration: BoxDecoration(
-                                                            color: Colors.white,
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        8)),
-                                                        alignment:
-                                                            Alignment.center,
-                                                        child: Text(
-                                                          gender[index],
-                                                          style: themeData
-                                                              .extension<
-                                                                  TextStyleThemeExtension>()!
-                                                              .medium14!
-                                                              .copyWith(
-                                                                  color: Colors
-                                                                      .black),
-                                                        ),
-                                                      ),
+                                                  ),
+                                                  child: Container(
+                                                    width: 100.w,
+                                                    height: 32.h,
+                                                    margin:
+                                                        const EdgeInsets.all(2),
+                                                    decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8)),
+                                                    alignment: Alignment.center,
+                                                    child: Text(
+                                                      gender[index],
+                                                      style: themeData
+                                                          .extension<
+                                                              TextStyleThemeExtension>()!
+                                                          .medium14!
+                                                          .copyWith(
+                                                              color:
+                                                                  Colors.black),
                                                     ),
                                                   ),
                                                 ),
                                               ),
-                                            );
-                                          },
-                                        ),
-                                      ],
+                                            ),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  ),
+                                  ],
                                 ),
                               ),
-                              const Spacer(),
-
-                              20.hGap,
-                            ],
-                          ),
+                            ),
+                            const Spacer(),
+                            20.hGap,
+                          ],
                         ),
                       ),
                     ),
@@ -334,39 +333,29 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
               bottomNavigationBar: Padding(
                 padding: const EdgeInsets.all(15.0),
-                child: CommonElevatedButton(
-                  onPressed: () {
-                    bool isValid = _formKey.currentState!.validate();
-
-
-
-                    final appLocalization = AppLocalizations.of(context)!;
-
-
-
-
-
-
-
-
-
-                    if (selectedGender.value.isEmpty) {
-                      CustomSnackBar(context: context, message:  appLocalization.selectGender   )
-                          .showError();
-                    } else {
-                      if (isValid) {
-                        _bloc.add(CreateAccount(
-                            name: _nameController.text,
-                            email: _emailController.text,
-                            gender: selectedGender.value.toUpperCase(),
-                            phoneNumber: widget.args.phoneNumber,
-                            dob: backendFormat.format(
-                                frontendFormat.parse(_dateController.text)),
-                            languageCode: "en_US"));
-                      }
-                    }
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: isFormValid,
+                  builder: (context, isEnabled, _) {
+                    return CommonElevatedButton(
+                      onPressed: isEnabled
+                          ? () {
+                              if (_formKey.currentState!.validate()) {
+                                _bloc.add(CreateAccount(
+                                  name: _nameController.text,
+                                  email: _emailController.text,
+                                  gender: selectedGender.value.toUpperCase(),
+                                  phoneNumber: widget.args!.phoneNumber,
+                                  dob: backendFormat.format(frontendFormat
+                                      .parse(_dateController.text)),
+                                  languageCode: "en_US",
+                                ));
+                              }
+                            }
+                          : null,
+                      label: 'Continue',
+                      isDisable: !isEnabled,
+                    );
                   },
-                  label: 'Continue',
                 ),
               ),
             ),

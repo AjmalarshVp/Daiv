@@ -2,10 +2,12 @@ import 'package:daiv/module/account_settings/presentation/screens/account_settin
 import 'package:daiv/module/account_settings/presentation/screens/address_settings_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/delete_account_screen.dart';
 import 'package:daiv/module/account_settings/presentation/screens/notification_settings_screen.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/astro_landing_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/sacred_solutions_screen.dart';
 import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
+import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
 import 'package:daiv/module/authentication/presentation/screens/authentication_screen.dart';
 import 'package:daiv/module/authentication/presentation/screens/login_success_screen.dart';
 import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
@@ -81,6 +83,7 @@ import 'package:daiv/module/profile/presentation/screens/follow.dart';
 import 'package:daiv/module/profile/presentation/screens/general_users_screen.dart';
 import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
+import 'package:daiv/module/profile/presentation/screens/other_profile_lp.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart';
@@ -158,30 +161,28 @@ import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart'
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
 import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
-import 'package:daiv/module/temple/presentation/screens/temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
+import '../../module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
+import '../../module/temple/presentation/screens/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
-// import '../../module/store/address/presentation/screens/add_address_screen.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
-      path: Routes.root,
-      builder: (context, state) => const SplashScreen(),
-    ),
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
@@ -233,6 +234,10 @@ final router = GoRouter(
         needBack: state.extra as bool? ?? false,
         banner: state.extra as List<HomeBanner> ?? [],
         isLoadingBanner: state.extra as bool ?? false,
+        exploreTemple: state.extra as exploretemple.TempleExploreModel,
+        sevaLoading: state.extra as bool ?? false,
+        panchangData: state.extra as AstroPanchang,
+        isPanchnagDataLoading:state.extra as bool,
       ),
     ),
     GoRoute(
@@ -252,7 +257,9 @@ final router = GoRouter(
       pageBuilder: (_, state) {
         return CustomTransitionPage(
           key: state.pageKey,
-          child: const TempleScreen(),
+          child: TempleScreen(
+            isPujaDone: (state.extra as bool?) ?? false,
+          ),
           transitionDuration: const Duration(milliseconds: 450),
           transitionsBuilder: (_, animation, __, child) {
             // Smooth fade animation
@@ -823,7 +830,21 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
-      builder: (context, state) => const SevaLandingScreen(),
+      builder: (context, state) => SevaLandingScreen(),
     ),
+    GoRoute(
+      path: Routes.otherProfileLandingScreen,
+      builder: (context, state) => OtherProfileLandingPage(
+        userId: state.extra as int,
+      ),
+    ),
+    GoRoute(
+      path: Routes.panchangWidget,
+      builder: (context, state) {
+        final panchangData = state.extra as AstroPanchang;
+        return PanchangWidget(panchangData: panchangData);
+      },
+    ),
+
   ],
 );

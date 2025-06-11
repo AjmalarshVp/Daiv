@@ -1,13 +1,18 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
+import 'package:daiv/module/astro/presentation/widgets/panchan_widget.dart';
 import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -16,8 +21,8 @@ import '../../domain/astro_repository_impl.dart';
 import '../bloc/astro_event.dart';
 
 class CalenderWidget extends StatefulWidget {
-  const CalenderWidget({super.key});
-
+  const CalenderWidget({super.key, this.panchangData});
+  final AstroPanchang? panchangData;
   @override
   State<CalenderWidget> createState() => _CalenderWidgetState();
 }
@@ -100,11 +105,11 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                       _astroBloc.add(FetchAstroCalendarEvent(formattedDate));
                     },
                     calendarStyle: CalendarStyle(
-                      defaultTextStyle: TextStyle(
+                      defaultTextStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      weekendTextStyle: TextStyle(
+                      weekendTextStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 16,
                       ),
@@ -112,7 +117,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                         color: Colors.black,
                         fontSize: 16,
                       ),
-                      todayDecoration: BoxDecoration(
+                      todayDecoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.transparent,
                         image: DecorationImage(
@@ -180,178 +185,179 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             ),
           ),
           10.hGap,
-          Container(
-            width: double.maxFinite,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            child: BlocBuilder<AstroBloc, AstroState>(
-              buildWhen: (pre, cur) {
-                return (cur is AstroPanchangLoadedState);
-              },
-              builder: (context, state) {
-                if (state is AstroPanchangLoadedState) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            appLocalization.panchang,
-                            style: style.bold18,
-                          ),
-                        ],
-                      ),
-                      10.hGap,
-                      Text(
-                        appLocalization.today,
-                        style: style.bold14,
-                      ),
-                      // PanchangText(
-                      //   textExtractor: (panchang) => state.panchang.date,
-                      //   style: style.bold14,
-                      //   defaultMessage: "",
-                      // ),
-                      5.hGap,
-                      PanchangText(
-                        textExtractor: (panchang) => state.panchang.paksha,
-                        style: style.regular14?.copyWith(
-                          color: theme.primaryColor,
-                        ),
-                        defaultMessage: "",
-                      ),
-                      10.hGap,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Container(
-                            height: 75.h,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 7.w, vertical: 5.h),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: Colors.white,
-                              border: Border.all(
-                                color: theme.disabledColor.withOpacity(0.3),
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.centerLeft,
-                                end: Alignment.center,
-                                colors: [
-                                  const Color(0xFF63FF14).withOpacity(0.1),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  appLocalization.shubhMuhurat,
-                                  style: style.bold14?.copyWith(
-                                    color: const Color(0xFF009945),
-                                  ),
-                                ),
-                                7.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) {
-                                    final start =
-                                        panchang.amritKaal?.start ?? "";
-                                    final end = panchang.amritKaal?.end ?? "";
 
-                                    // Helper function to format time without seconds
-                                    String formatTime(String time) {
-                                      if (time.isEmpty) return "";
-                                      try {
-                                        final parsedTime =
-                                            DateFormat("hh:mm:ss a").parse(
-                                                time); // Parse time with seconds
-                                        return DateFormat("hh:mm a").format(
-                                            parsedTime); // Format without seconds
-                                      } catch (e) {
-                                        return time; // Return the original if parsing fails
-                                      }
-                                    }
-
-                                    final formattedStart = formatTime(start);
-                                    final formattedEnd = formatTime(end);
-
-                                    return (formattedStart.isNotEmpty &&
-                                            formattedEnd.isNotEmpty)
-                                        ? "$formattedStart - $formattedEnd" // Add "-" between start and end
-                                        : formattedStart.isNotEmpty
-                                            ? formattedStart
-                                            : formattedEnd;
-                                  },
-                                  style: style.regularGrey14,
-                                  defaultMessage: "",
-                                )
-                              ],
-                            ),
-                          ),
-                          10.wGap,
-                          Container(
-                            height: 75.h,
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: Colors.white,
-                              border: Border.all(
-                                color: theme.disabledColor.withOpacity(0.3),
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.centerLeft,
-                                end: Alignment.center,
-                                colors: [
-                                  Colors.red.withOpacity(0.1),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  appLocalization.rahuKaal,
-                                  style: style.bold14?.copyWith(
-                                    color: Colors.red,
-                                  ),
-                                ),
-                                7.hGap,
-                                PanchangText(
-                                  textExtractor: (panchang) {
-                                    final rahuKaal = panchang.rahuKaal ?? "";
-                                    return rahuKaal
-                                        .replaceAll("to", "-")
-                                        .trim();
-                                  },
-                                  style: style.regularGrey14,
-                                  defaultMessage: "",
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  );
-                } else {
-                  return const SizedBox.shrink();
-                }
-              },
-            ),
-          ),
+          // Container(
+          //   width: double.maxFinite,
+          //   padding: const EdgeInsets.all(10),
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(14),
+          //     color: Colors.white,
+          //     boxShadow: [
+          //       BoxShadow(
+          //         color: const Color(0xFF000000).withOpacity(0.14),
+          //         blurRadius: 3,
+          //         spreadRadius: 1,
+          //         offset: const Offset(0, 5),
+          //       ),
+          //     ],
+          //   ),
+          //   child: BlocBuilder<AstroBloc, AstroState>(
+          //     buildWhen: (pre, cur) {
+          //       return (cur is AstroPanchangLoadedState);
+          //     },
+          //     builder: (context, state) {
+          //       if (state is AstroPanchangLoadedState) {
+          //         return Column(
+          //           crossAxisAlignment: CrossAxisAlignment.start,
+          //           children: [
+          //             Row(
+          //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //               children: [
+          //                 Text(
+          //                   appLocalization.panchang,
+          //                   style: style.bold18,
+          //                 ),
+          //               ],
+          //             ),
+          //             10.hGap,
+          //             Text(
+          //               appLocalization.today,
+          //               style: style.bold14,
+          //             ),
+          //             // PanchangText(
+          //             //   textExtractor: (panchang) => state.panchang.date,
+          //             //   style: style.bold14,
+          //             //   defaultMessage: "",
+          //             // ),
+          //             5.hGap,
+          //             PanchangText(
+          //               textExtractor: (panchang) => state.panchang.paksha,
+          //               style: style.regular14?.copyWith(
+          //                 color: theme.primaryColor,
+          //               ),
+          //               defaultMessage: "",
+          //             ),
+          //             10.hGap,
+          //             Row(
+          //               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          //               children: [
+          //                 Container(
+          //                   height: 75.h,
+          //                   padding: EdgeInsets.symmetric(
+          //                       horizontal: 7.w, vertical: 5.h),
+          //                   decoration: BoxDecoration(
+          //                     borderRadius: BorderRadius.circular(14),
+          //                     color: Colors.white,
+          //                     border: Border.all(
+          //                       color: theme.disabledColor.withOpacity(0.3),
+          //                     ),
+          //                     gradient: LinearGradient(
+          //                       begin: Alignment.centerLeft,
+          //                       end: Alignment.center,
+          //                       colors: [
+          //                         const Color(0xFF63FF14).withOpacity(0.1),
+          //                         Colors.white.withOpacity(0.1),
+          //                       ],
+          //                     ),
+          //                   ),
+          //                   child: Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(
+          //                         appLocalization.shubhMuhurat,
+          //                         style: style.bold14?.copyWith(
+          //                           color: const Color(0xFF009945),
+          //                         ),
+          //                       ),
+          //                       7.hGap,
+          //                       PanchangText(
+          //                         textExtractor: (panchang) {
+          //                           final start =
+          //                               panchang.amritKaal?.start ?? "";
+          //                           final end = panchang.amritKaal?.end ?? "";
+          //
+          //                           // Helper function to format time without seconds
+          //                           String formatTime(String time) {
+          //                             if (time.isEmpty) return "";
+          //                             try {
+          //                               final parsedTime =
+          //                                   DateFormat("hh:mm:ss a").parse(
+          //                                       time); // Parse time with seconds
+          //                               return DateFormat("hh:mm a").format(
+          //                                   parsedTime); // Format without seconds
+          //                             } catch (e) {
+          //                               return time; // Return the original if parsing fails
+          //                             }
+          //                           }
+          //
+          //                           final formattedStart = formatTime(start);
+          //                           final formattedEnd = formatTime(end);
+          //
+          //                           return (formattedStart.isNotEmpty &&
+          //                                   formattedEnd.isNotEmpty)
+          //                               ? "$formattedStart - $formattedEnd" // Add "-" between start and end
+          //                               : formattedStart.isNotEmpty
+          //                                   ? formattedStart
+          //                                   : formattedEnd;
+          //                         },
+          //                         style: style.regularGrey14,
+          //                         defaultMessage: "",
+          //                       )
+          //                     ],
+          //                   ),
+          //                 ),
+          //                 10.wGap,
+          //                 Container(
+          //                   height: 75.h,
+          //                   padding: const EdgeInsets.all(5),
+          //                   decoration: BoxDecoration(
+          //                     borderRadius: BorderRadius.circular(14),
+          //                     color: Colors.white,
+          //                     border: Border.all(
+          //                       color: theme.disabledColor.withOpacity(0.3),
+          //                     ),
+          //                     gradient: LinearGradient(
+          //                       begin: Alignment.centerLeft,
+          //                       end: Alignment.center,
+          //                       colors: [
+          //                         Colors.red.withOpacity(0.1),
+          //                         Colors.white.withOpacity(0.1),
+          //                       ],
+          //                     ),
+          //                   ),
+          //                   child: Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(
+          //                         appLocalization.rahuKaal,
+          //                         style: style.bold14?.copyWith(
+          //                           color: Colors.red,
+          //                         ),
+          //                       ),
+          //                       7.hGap,
+          //                       PanchangText(
+          //                         textExtractor: (panchang) {
+          //                           final rahuKaal = panchang.rahuKaal ?? "";
+          //                           return rahuKaal
+          //                               .replaceAll("to", "-")
+          //                               .trim();
+          //                         },
+          //                         style: style.regularGrey14,
+          //                         defaultMessage: "",
+          //                       )
+          //                     ],
+          //                   ),
+          //                 ),
+          //               ],
+          //             ),
+          //           ],
+          //         );
+          //       } else {
+          //         return const SizedBox.shrink();
+          //       }
+          //     },
+          //   ),
+          // ),
           10.hGap,
           Row(
             children: [
@@ -389,6 +395,12 @@ class _CalenderWidgetState extends State<CalenderWidget> {
             create: (context) => _astroBloc,
             child: BlocBuilder<AstroBloc, AstroState>(
               builder: (context, state) {
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
+                print("..............$state");
                 if (state is AstroCalendarLoadedState) {
                   final contentList = state.calendar.content;
 
@@ -447,7 +459,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                   return SizedBox(
                     height: upcomingEvents.isEmpty
                         ? 80
-                        : upcomingEvents.length * 110,
+                        : upcomingEvents.length * 130,
                     child: upcomingEvents.isNotEmpty
                         ? ListView.builder(
                             physics: NeverScrollableScrollPhysics(),
@@ -457,89 +469,123 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                               DateTime date = DateTime.parse(event.date)
                                   .toLocal(); // Convert to local time
 
-                              return SizedBox(
-                                width: double.infinity,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      width: 50,
-                                      height: 80,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: Colors.white,
-                                      ),
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                              return Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Card(
+                                  elevation: 10,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: Row(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            DateFormat('d').format(date),
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20,
+                                          Container(
+                                            width: 100,
+                                            height: 90,
+                                            decoration: BoxDecoration(
+                                              image: DecorationImage(
+                                                  image: AssetImage(
+                                                    AssetsPath.calenderBg,
+                                                  ),
+                                                  fit: BoxFit.fill),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            alignment: Alignment.center,
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                CustomSvgIcons(
+                                                  icon: SvgIcons.calendar2,
+                                                  color: Colors.white,
+                                                ),
+                                                5.hGap,
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      DateFormat('d')
+                                                          .format(date),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 18,
+                                                          color: Colors.white),
+                                                    ),
+                                                    SizedBox(width: 5),
+                                                    Text(
+                                                      DateFormat('MMM')
+                                                          .format(date),
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 18,
+                                                          color: Colors.white),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                          SizedBox(height: 10),
-                                          Text(
-                                            DateFormat('MMM').format(date),
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20,
+                                          SizedBox(width: 5),
+                                          // Event details section
+                                          Expanded(
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 8.0),
+                                              child: Container(
+                                                // height: 93,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  color: Colors.white,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.all(10),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    // Event Name
+                                                    Text(
+                                                      event.eventName ??
+                                                          "No event name",
+                                                      style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 16,
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                        height:
+                                                            10), // Add spacing
+
+                                                    // Event Description
+                                                    Text(
+                                                      event.description ??
+                                                          "No description available",
+                                                      style: TextStyle(
+                                                          fontSize: 12),
+                                                      maxLines: 2,
+                                                      overflow: TextOverflow
+                                                          .ellipsis, // Limit text overflow
+                                                    ),
+                                                    // SizedBox(height: 10),
+                                                  ],
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    SizedBox(width: 5),
-                                    // Event details section
-                                    Expanded(
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 8.0),
-                                        child: Container(
-                                          height: 100,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                            color: Colors.white,
-                                          ),
-                                          padding: const EdgeInsets.all(10),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              // Event Name
-                                              Text(
-                                                event.eventName ??
-                                                    "No event name",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                  height: 10), // Add spacing
-
-                                              // Event Description
-                                              Text(
-                                                event.description ??
-                                                    "No description available",
-                                                style: TextStyle(fontSize: 12),
-                                                maxLines: 2,
-                                                overflow: TextOverflow
-                                                    .ellipsis, // Limit text overflow
-                                              ),
-                                              SizedBox(height: 10),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               );
                             },
@@ -558,7 +604,18 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                 }
               },
             ),
-          )
+          ),
+          15.hGap,
+          if (_selectedDay != null &&
+              DateFormat('yyyy-MM-dd').format(_selectedDay!) == todayCalenderDate)
+            Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CommonElevatedButton(
+                label: "Check More Details",
+                onPressed:()=>context.push(Routes.panchangWidget,extra: widget.panchangData),
+            ),
+          ),
+          20.hGap,
         ],
       ),
     );

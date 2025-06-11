@@ -54,7 +54,7 @@ class MudrasReporteState extends State<MudrasReport> {
     return CustomScaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: appLocalization.coins,
+        title: 'Daiv Mudras',
         favIcon: false,
         notificationIcon: false,
         cartIcon: false,
@@ -73,10 +73,10 @@ class MudrasReporteState extends State<MudrasReport> {
             child: SingleChildScrollView(
               child: BlocProvider(
                 create: (context) =>
-                    ProfileBloc(profileRepository: ProfileRepository())
-                      ..add(
-                        GetAllMudrasHistoryEvent(),
-                      ),
+                ProfileBloc(profileRepository: ProfileRepository())
+                  ..add(
+                    GetAllMudrasHistoryEvent(),
+                  ),
                 child: BlocConsumer<ProfileBloc, ProfileState>(
                   listener: (context, state) {
                     if (state is MudrasHistoryFetchedState) {
@@ -94,16 +94,38 @@ class MudrasReporteState extends State<MudrasReport> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Image.asset(
-                          AssetsPath.mudraTopCoin,
+                          AssetsPath.daivMudraHistory,
                           // Reference AssetsPath constant
                           height: 250,
                           width: 300,
                           fit: BoxFit.contain,
                         ),
                         20.hGap,
-                        CoinsCard(
-                          mudras: totalCoins,
-                          onPressed: () {},
+                        // CoinsCard(
+                        //   mudras: totalCoins,
+                        //   onPressed: () {},
+                        // ),
+                        20.hGap,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            10.wGap,
+                            SizedBox(
+                              width: 25,
+                              child: Image.asset(
+                                AssetsPath.daivCoinImage,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            20.wGap,
+                            TextWidget(
+                              textContent:'My Daiv Mudras:${totalCoins}',
+                              tStyle: style.bold16!.copyWith(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                         20.hGap,
                         Row(
@@ -112,20 +134,21 @@ class MudrasReporteState extends State<MudrasReport> {
                             SizedBox(
                               width: 25,
                               child: Image.asset(
-                                "assets/png/Group 3.png",
+                                AssetsPath.diyaImage,
                                 fit: BoxFit.contain,
                               ),
                             ),
                             20.wGap,
                             TextWidget(
-                              textContent: appLocalization.coinsHistory,
+                              textContent: 'Daiv Mudra History',
                               tStyle: style.bold16!.copyWith(
                                 color: Colors.black,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
                         ),
+
                         10.hGap,
                         if (historyData != null &&
                             historyData!.content.isNotEmpty)

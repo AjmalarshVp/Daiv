@@ -11,12 +11,14 @@ import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
+import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/single_temple_community_info_model.dart';
 
 part 'seva_event.dart';
+
 part 'seva_state.dart';
 
 class SevaBloc extends Bloc<SevaEvent, SevaState> {
@@ -276,7 +278,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     emit(SevaLoadingState());
     try {
       final res = await repository.getAllItemsByTempleId(event.templeId);
-print("_getAllTempleItemsByTempleIdEvent print test");
+      print("_getAllTempleItemsByTempleIdEvent print test");
       return emit(TempleWithAllItemsFetchedState(res));
     } catch (e) {
       return;
@@ -325,11 +327,24 @@ print("_getAllTempleItemsByTempleIdEvent print test");
     AddTempleToFavEvent event,
     Emitter<SevaState> emit,
   ) async {
+    emit(FavLoading());
     try {
       final res = await repository.addTempleToFav(event.templeId);
-      return emit(TempleAddedFavState(res));
+      return emit(TempleAddedFavState(res, int.parse(event.templeId)));
     } catch (e) {
-      return emit(TempleAddedFavState(false));
+      return emit(TempleAddedFavState(false, int.parse(event.templeId)));
     }
   }
+}
+
+
+class SevaBlocSingleton {
+  SevaBloc value = SevaBloc(SevaRepositoryImpl());
+
+  static final SevaBlocSingleton _instance =
+  SevaBlocSingleton._internal();
+
+  static SevaBlocSingleton get instance => _instance;
+
+  SevaBlocSingleton._internal();
 }

@@ -2,6 +2,10 @@
   "hi": [
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
+    "goodMorning",
+    "goodAfternoon",
+    "goodEvening",
+    "daivMudras",
     "tryAgainF",
     "noAudio",
     "areYouSureDelete",
@@ -16,17 +20,33 @@
     "writeYourReview",
     "shopNow",
     "noDescriptionAvailable",
-    "addQuantity"
+    "addQuantity",
+    "createYourMandir",
+    "createYourMandirTagline1",
+    "createYourMandirTagline2",
+    "noClipsPosted",
+    "purohith",
+    "games"
   ],
 
   "kn": [
     "enterValidPincode",
     "failedToUpdateFavouriteStatus",
     "thelanguagenotavailable",
+    "goodMorning",
+    "goodAfternoon",
+    "goodEvening",
+    "daivMudras",
     "navagrahaShanti",
     "noAudio",
     "areYouSureDelete",
     "delete",
-    "myCoins"
+    "myCoins",
+    "createYourMandir",
+    "createYourMandirTagline1",
+    "createYourMandirTagline2",
+    "noClipsPosted",
+    "purohith",
+    "games"
   ]
 }

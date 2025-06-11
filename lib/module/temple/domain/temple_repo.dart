@@ -7,12 +7,13 @@ import 'package:daiv/module/temple/model/temple_config_model.dart';
 import 'package:dio/dio.dart';
 
 abstract class TempleRepo {
-  Future<DeityModel> getAllDeities();
+  Future<DeityModel> getAllDeities(bool isAll);
   Future<GetConfiguredTempleModel> getConfiguredTemple();
 
-  Future<bool> postTempleConfig(TempleConfig config);
+  Future<bool> postTempleConfig(List<int> selectedList);
   Future<SearchModel> search(String query);
   Future<ArtiModel> getAllArti();
   Future<ArtiSearchModel> searchArti(String query);
   Future<bool> postNewDeity(FormData query);
+  Future<bool> userPerformPuja();
 }

@@ -14,14 +14,16 @@ import '../../language/domain/use_case.dart';
 
 class TempleRepoImpl extends TempleRepo {
   final NetworkService _service = NetworkService();
+
   @override
-  Future<DeityModel> getAllDeities() async {
+  Future<DeityModel> getAllDeities(bool isAll) async {
     NetworkResponseModel responseModel = await _service.get(
       endpoint: ApiEndPoints.getAllDeity,
       queryParameters: {
         'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
         "size": 1000,
-        "page": 0
+        "page": 0,
+        "isDefaultDieties": isAll
       },
     );
     if (responseModel.error) {
@@ -32,11 +34,10 @@ class TempleRepoImpl extends TempleRepo {
   }
 
   @override
-  Future<bool> postTempleConfig(TempleConfig config) async {
+  Future<bool> postTempleConfig(List<int> selectedIndex) async {
     NetworkResponseModel responseModel = await _service.put(
-      endpoint: ApiEndPoints.userTempleConfig,
-      data: config.toJson(),
-    );
+        endpoint: ApiEndPoints.dietyReplace,
+        data: {"parentIds": selectedIndex});
     if (responseModel.code == 200) {
       return true;
     }
@@ -101,6 +102,17 @@ class TempleRepoImpl extends TempleRepo {
     NetworkResponseModel responseModel = await _service.post(
       endpoint: ApiEndPoints.postNewDeity,
       formData: query,
+    );
+    if (responseModel.code == 200) {
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  Future<bool> userPerformPuja() async {
+    NetworkResponseModel responseModel = await _service.put(
+      endpoint: ApiEndPoints.userPerformPuja,
     );
     if (responseModel.code == 200) {
       return true;

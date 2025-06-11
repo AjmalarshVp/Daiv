@@ -292,7 +292,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                                                 decoration: BoxDecoration(
                                                   borderRadius:
                                                       BorderRadius.circular(10),
-                                                  color: Colors.grey,
+                                                   color: Colors.grey,
                                                 ),
                                               ),
                                               10.hGap,

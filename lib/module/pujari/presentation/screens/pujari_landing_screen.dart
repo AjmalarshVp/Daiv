@@ -106,15 +106,15 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                         ),
                                         GestureDetector(
                                           onTap: () {
-                                            context.push(
-                                              Routes.pujariListLandingScreen,
-                                              extra: PujaListArgs(
-                                                categoryName: state
-                                                    .data[index].categoryName,
-                                                id: state
-                                                    .data[index].categoryId,
-                                              ),
-                                            );
+                                            // context.push(
+                                            //   Routes.pujariListLandingScreen,
+                                            //   extra: PujaListArgs(
+                                            //     categoryName: state
+                                            //         .data[index].categoryName,
+                                            //     id: state
+                                            //         .data[index].categoryId,
+                                            //   ),
+                                            // );
                                           },
                                           child: const Text(
                                             'See more',
@@ -150,17 +150,17 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                                 buttonName: subData[indexJ]
                                                     .subCategoryName,
                                                 onTap: () {
-                                                  context.push(
-                                                    Routes.pujaDetailScreen,
-                                                    extra: PoojaDetailArgs(
-                                                      pujaType: subData[indexJ]
-                                                          .subCategoryName,
-                                                      imagePath: subData[indexJ]
-                                                          .imageUrl,
-                                                      id: subData[indexJ]
-                                                          .subCategoryId,
-                                                    ),
-                                                  );
+                                                  // context.push(
+                                                  //   Routes.pujaDetailScreen,
+                                                  //   extra: PoojaDetailArgs(
+                                                  //     pujaType: subData[indexJ]
+                                                  //         .subCategoryName,
+                                                  //     imagePath: subData[indexJ]
+                                                  //         .imageUrl,
+                                                  //     id: subData[indexJ]
+                                                  //         .subCategoryId,
+                                                  //   ),
+                                                  // );
                                                 },
                                                 onButtonTap: () {},
                                               );

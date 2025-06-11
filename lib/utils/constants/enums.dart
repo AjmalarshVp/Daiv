@@ -6,5 +6,7 @@ enum SecureStorageEnum {
   selectedLocale,
   fcmToken,
   templeShowCase,
-  meditationShowCase
+  meditationShowCase,
+  isTempleOnboard,
+  isLastTempleId
 }

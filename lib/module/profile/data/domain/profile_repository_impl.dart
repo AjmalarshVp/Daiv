@@ -3,6 +3,7 @@ import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
+import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:dio/dio.dart';
 
@@ -185,5 +186,13 @@ class ProfileRepository implements IProfileRepository {
 
     List<FollowingDataModel>? followingList = followerDetails.content;
     return followingList ?? [];
+  }
+
+
+  @override
+  Future<OtherUserProfileModel> getOtherUserProfile(int userId) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.getOtherUsers.replaceFirst('{targetId}', userId.toString()));
+    return OtherUserProfileModel.fromJson(res.body);
   }
 }

@@ -15,12 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-
-
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-
 
 class SplashLanguageScreen extends StatefulWidget {
   const SplashLanguageScreen({super.key});
@@ -39,11 +34,21 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
     getDefaultSelectedLanguage();
   }
 
+  // void getDefaultSelectedLanguage() async {
+  //   final locale = await SecureStorage()
+  //           .read(key: SecureStorageEnum.selectedLocale.name) ??
+  //       'en_US';
+  //   selectedLanguage.value = LanguageUseCase.getLanguage(locale);
+  // }
+
   void getDefaultSelectedLanguage() async {
-    final locale = await SecureStorage()
-            .read(key: SecureStorageEnum.selectedLocale.name) ??
-        'en_US';
-    selectedLanguage.value = LanguageUseCase.getLanguage(locale);
+    selectedLanguage.value = "";
+    // final storedLocale = await SecureStorage().read(key: SecureStorageEnum.selectedLocale.name);
+    // if (storedLocale != null && getLocale.containsValue(storedLocale)) {
+    //   selectedLanguage.value = LanguageUseCase.getLanguage(storedLocale);
+    // } else {
+    //   selectedLanguage.value = ""; // Explicitly show nothing is selected
+    // }
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
@@ -55,7 +60,9 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
       context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        CustomSnackBar(context: context, message:  appLocalization.thelanguagenotavailable )
+        CustomSnackBar(
+                context: context,
+                message: appLocalization.thelanguagenotavailable)
             .showError();
       }
     }
@@ -82,7 +89,7 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
     return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
       builder: (context, state) {
         return CustomScaffold(
-          backgroundColor: Colors.white,
+          isLoginBg: true,
           body: SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),

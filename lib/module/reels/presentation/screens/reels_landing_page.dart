@@ -1,9 +1,13 @@
+import 'dart:async'; // Add this
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/widgets/reels_player.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -25,8 +29,42 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
   late VideoPlayerController playerController;
   bool isLoading = false;
   ReelsModel? response;
-  List<Map<int, bool>> favDatas = [];
   List<FavData> favData = [];
+
+  bool isMuted = false; // for mute state
+  bool showMuteIcon = false; // for showing icon
+  Timer? _iconTimer; // timer to hide icon
+
+  void _toggleMute() {
+    if (playerController.value.volume == 0) {
+      playerController.setVolume(1);
+      setState(() {
+        isMuted = false;
+        showMuteIcon = true;
+      });
+    } else {
+      playerController.setVolume(0);
+      setState(() {
+        isMuted = true;
+        showMuteIcon = true;
+      });
+    }
+
+    // Cancel any existing timer
+    _iconTimer?.cancel();
+    // Start a new timer to hide icon after 1 second
+    _iconTimer = Timer(const Duration(seconds: 1), () {
+      setState(() {
+        showMuteIcon = false;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _iconTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,15 +94,19 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                   return Visibility(
                     visible: response != null && response!.content.isNotEmpty,
                     child: GestureDetector(
-                      onTap: () {
-                        if (playerController.value.isPlaying) {
-                          playerController.pause();
-                        }
-                        context.push(
-                          Routes.addReelScreen,
-                          extra: AddReelScreenArgs(reelBlocCtx: context),
-                        );
-                      },
+                      onTap: !AuthService.isLoggedIn
+                          ? () {
+                              showLoginPromptDialog(context);
+                            }
+                          : () {
+                              if (playerController.value.isPlaying) {
+                                playerController.pause();
+                              }
+                              context.push(
+                                Routes.addReelScreen,
+                                extra: AddReelScreenArgs(reelBlocCtx: context),
+                              );
+                            },
                       child: const Icon(
                         Icons.camera_alt_outlined,
                         color: Colors.white,
@@ -123,31 +165,54 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                   itemCount: response?.content.length ?? 0,
                   scrollDirection: Axis.vertical,
                   itemBuilder: (ctx, idx) {
-                    return ReelsPlayer(
-                      index: idx,
-                      reelContent: response!.content[idx],
-                      player: (VideoPlayerController controller) {
-                        playerController = controller;
-                      },
-                      onLike: (int id, bool isLiked, int count) {
-                        context.read<ReelBloc>().add(
-                              InteractWithReelEvent(
-                                reelId: id,
-                                isLiked: !response!
-                                    .content[idx].userReelInteraction.liked,
+                    return GestureDetector(
+                      onTap: _toggleMute,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          ReelsPlayer(
+                            index: idx,
+                            reelContent: response!.content[idx],
+                            player: (VideoPlayerController controller) {
+                              playerController = controller;
+                              playerController.setVolume(isMuted ? 0 : 1);
+                            },
+                            onLike: (int id, bool isLiked, int count) {
+                              context.read<ReelBloc>().add(
+                                    InteractWithReelEvent(
+                                      reelId: id,
+                                      isLiked: !response!.content[idx]
+                                          .userReelInteraction.liked,
+                                    ),
+                                  );
+                              if (isLiked) {
+                                favData[idx] =
+                                    FavData(isLiked: true, reelsCount: count);
+                              } else {
+                                favData[idx] =
+                                    FavData(isLiked: false, reelsCount: count);
+                              }
+                            },
+                            favData: [],
+                            isLiked: favData[idx].isLiked,
+                            reelsCount: favData[idx].reelsCount,
+                          ),
+                          // Mute/unmute icon in center
+                          if (showMuteIcon)
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withOpacity(0.5),
+                                shape: BoxShape.circle,
                               ),
-                            );
-                        if (isLiked) {
-                          favData[idx] =
-                              FavData(isLiked: true, reelsCount: count);
-                        } else {
-                          favData[idx] =
-                              FavData(isLiked: false, reelsCount: count);
-                        }
-                      },
-                      favData: favDatas,
-                      isLiked: favData[idx].isLiked,
-                      reelsCount: favData[idx].reelsCount,
+                              padding: const EdgeInsets.all(12),
+                              child: Icon(
+                                isMuted ? Icons.volume_off : Icons.volume_up,
+                                color: Colors.white,
+                                size: 40,
+                              ),
+                            ),
+                        ],
+                      ),
                     );
                   });
             }

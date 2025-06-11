@@ -1,17 +1,18 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/media/presentation/screens/videos/model/video_by_category_model.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/category_video_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/trending_argu.dart';
 import 'package:daiv/module/media/presentation/screens/videos/presentation/arguments/video_argu.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/extensions/sec_to_time.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 
 class TrendingVideoWidget extends StatelessWidget {
   const TrendingVideoWidget(
@@ -180,7 +181,9 @@ class TrendingVideoWidget extends StatelessWidget {
                               touchableHeight: 22.h,
                               touchableWidth: 20.w,
                               icon: SvgIcons.menuThreeDot,
-                              onTap: () => onPressedThreeDot(data[index]),
+                              onTap: () => !AuthService.isLoggedIn
+                                  ? showLoginPromptDialog(context)
+                                  : onPressedThreeDot(data[index]),
                             ),
                             0.wGap,
                           ],

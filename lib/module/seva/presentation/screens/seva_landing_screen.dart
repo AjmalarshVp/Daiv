@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
+import 'package:daiv/core/network/auth_service.dart';
+import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
+import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
@@ -17,6 +21,7 @@ import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart'
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -86,13 +91,17 @@ import 'dummy_temple/dummy_json.dart';
 //   ''';
 
 class SevaLandingScreen extends StatefulWidget {
-  const SevaLandingScreen({super.key});
+  const SevaLandingScreen({super.key, this.panchangData});
+
+  final AstroPanchang? panchangData;
 
   @override
   State<SevaLandingScreen> createState() => _SevaLandingScreenState();
 }
 
 class _SevaLandingScreenState extends State<SevaLandingScreen> {
+  final ScrollController _scrollController = ScrollController();
+  bool isSearchBarPinned = false;
   TempleExploreModel? exploreTemples;
   AllDeityModel? allDeityResponse;
   String userName = '';
@@ -104,10 +113,19 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   @override
   void initState() {
     super.initState();
-    _sevaBloc = SevaBloc(SevaRepositoryImpl())
-      ..add(GetAllExploreTempleEvent())
-      ..add(GetAllDeitiesEvent());
+    _sevaBloc = SevaBloc(SevaRepositoryImpl())..add(GetAllExploreTempleEvent());
+    // ..add(GetAllDeitiesEvent());
     findLanguage();
+    _scrollController.addListener(() {
+      if (_scrollController.offset > 60 && !isSearchBarPinned) {
+        setState(() => isSearchBarPinned = true);
+      } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
+        setState(() => isSearchBarPinned = false);
+      }
+      // else {
+      //   setState(() => isSearchBarPinned = false);
+      // }
+    });
   }
 
   TempleData templeData = TempleData.fromJson(json.decode(jsonDummyTemple));
@@ -116,7 +134,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     language = await SecureStorage().read(
       key: SecureStorageEnum.selectedLocale.name,
     );
-    print("....language........$language");
   }
 
   @override
@@ -138,240 +155,197 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
       }, child: BlocBuilder<SevaBloc, SevaState>(
         builder: (context, state) {
           return CustomScaffold(
-            appBar: CustomAppBar(
-              title: '',
-              leadingWidth: 200.w,
-              leadingWidget: GestureDetector(
-                onTap: () {
-                  context.push(Routes.profileLandingPage).then((v) {
-                    if (context.mounted) {
-                      context.read<ProfileBloc>().add(FetchUserProfileEvent());
-                      _sevaBloc.add(GetAllExploreTempleEvent());
-                      _sevaBloc.add(GetAllDeitiesEvent());
-                    }
-                  });
-                },
-                child: BlocBuilder<ProfileBloc, ProfileState>(
-                  builder: (context, state) {
-                    if (state is UserProfileLoadedState) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          10.wGap,
-                          if (state.userProfile.profilePicturePath != null)
-                            CircleAvatar(
-                              radius: 23,
-                              backgroundImage: NetworkImage(
-                                  state.userProfile.profilePicturePath),
-                            )
-                          else
-                            const CircleAvatar(
-                              radius: 23,
-                              backgroundImage: AssetImage(AssetsPath.daivLogo),
-                            ),
-                          10.wGap,
-                          SizedBox(
-                            width: 125,
-                            child: Text(
-                              "${appLocalization.hi}, ${state.userProfile.fullName ?? ''}",
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()
-                                  ?.medium16!
-                                  .copyWith(
-                                    color: Colors.black,
-                                  ),
-                            ),
-                          )
-                        ],
-                      );
-                    }
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        10.wGap,
-                        const CircleAvatar(
-                          radius: 23,
-                          backgroundImage: AssetImage(AssetsPath.daivLogo),
-                        ),
-                        10.wGap,
-                        Text(
-                          "${appLocalization.hi}, ",
-                          style: Theme.of(context)
-                              .extension<TextStyleThemeExtension>()
-                              ?.medium16!
-                              .copyWith(
-                                color: Colors.black,
-                              ),
-                        )
-                      ],
-                    );
-                  },
-                ),
-              ),
-              notificationIcon: true,
-              searchIcon: true,
-              cartIcon: false,
-            ),
+            backgroundColor: Colors.white,
             body: SafeArea(
-              child: Stack(
-                children: [
-                  Container(
-                    height: size.height,
-                    width: size.width,
-                    // decoration: const BoxDecoration(
-                    //     image: DecorationImage(
-                    //         image: AssetImage(AssetsPath.bg),
-                    //         fit: BoxFit.fill)),
+              child: CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  SliverToBoxAdapter(
+                      child: GreetingHeader(
+                    userName: "....",
+                    isLoading: true,
+                    panchangData: widget.panchangData,
+                  )
+                      // BlocBuilder<ProfileBloc, ProfileState>(
+                      //   builder: (context, state) {
+                      //     final name = state is UserProfileLoadedState
+                      //         ? state.userProfile.fullName
+                      //         : "User";
+                      //     return GreetingHeader(userName: name);
+                      //   },
+                      // ),
+                      ),
+                  SliverPersistentHeader(
+                    pinned: true,
+                    delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
                   ),
-                  SingleChildScrollView(
-                    child: Column(
+                  SliverToBoxAdapter(
+                    child: Stack(
                       children: [
-                        SpiritualServiceWidget(),
-                        // SevaComingsoon(),
-                        // GestureDetector(
-                        //   onTap: () => context.push(Routes.sevaListScreen),
-                        //   child: Padding(
-                        //     padding: const EdgeInsets.all(8.0),
-                        //     child: Container(
-                        //       height: size.height * 0.2,
-                        //       width: size.width,
-                        //       decoration: BoxDecoration(
-                        //           image: const DecorationImage(
-                        //               image: AssetImage(
-                        //                 AssetsPath.sevaBanner,
-                        //               ),
-                        //               fit: BoxFit.fill),
-                        //           color: Colors.black,
-                        //           borderRadius: BorderRadius.circular(12)),
-                        //       child: Padding(
-                        //         padding: const EdgeInsets.all(12.0),
-                        //         child: Stack(
-                        //           children: [
-                        //             SizedBox(
-                        //               width: size.width / 2 - 20,
-                        //               child: Column(
-                        //                 crossAxisAlignment:
-                        //                     CrossAxisAlignment.start,
-                        //                 children: [
-                        //                   Text(
-                        //                     "Book a Seva and ",
-                        //                     style: Theme.of(context)
-                        //                         .extension<
-                        //                             TextStyleThemeExtension>()
-                        //                         ?.bold14!
-                        //                         .copyWith(
-                        //                             color: Colors.white,
-                        //                             fontSize: 22),
-                        //                   ),
-                        //                   RichText(
-                        //                     textAlign: TextAlign.start,
-                        //                     text: TextSpan(
-                        //                       children: [
-                        //                         TextSpan(
-                        //                           text: 'Get ',
-                        //                           style: Theme.of(context)
-                        //                               .extension<
-                        //                                   TextStyleThemeExtension>()
-                        //                               ?.medium20!
-                        //                               .copyWith(
-                        //                                   color:
-                        //                                       Colors.white,
-                        //                                   fontSize: 20),
-                        //                         ),
-                        //                         TextSpan(
-                        //                           text: '20%',
-                        //                           style: Theme.of(context)
-                        //                               .extension<
-                        //                                   TextStyleThemeExtension>()
-                        //                               ?.medium20!
-                        //                               .copyWith(
-                        //                                   color:
-                        //                                       Colors.white,
-                        //                                   fontSize: 24),
-                        //                         ),
-                        //                         TextSpan(
-                        //                           text: ' off ',
-                        //                           style: Theme.of(context)
-                        //                               .extension<
-                        //                                   TextStyleThemeExtension>()
-                        //                               ?.medium20!
-                        //                               .copyWith(
-                        //                                   color:
-                        //                                       Colors.white,
-                        //                                   fontSize: 18),
-                        //                         ),
-                        //                       ],
-                        //                     ),
-                        //                   ),
-                        //                   10.hGap,
-                        //                   Text("Use Code : Daiv20 ",
-                        //                       style: Theme.of(context)
-                        //                           .extension<
-                        //                               TextStyleThemeExtension>()
-                        //                           ?.greyRegular10!
-                        //                           .copyWith(
-                        //                               color: Colors.grey,
-                        //                               fontSize: 12))
-                        //                 ],
-                        //               ),
-                        //             ),
-                        //             Positioned(
-                        //               bottom: 10,
-                        //               right: 20,
-                        //               child: CommonElevatedButton(
-                        //                 label: "Book",
-                        //                 width: 100,
-                        //                 height: 40,
-                        //               ),
-                        //             )
-                        //           ],
-                        //         ),
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
-                        // SevaCategoryWidget(),
-                        10.hGap,
-                        if (exploreTemples != null)
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        Container(
+                          height: size.height,
+                          width: size.width,
+                          // decoration: const BoxDecoration(
+                          //     image: DecorationImage(
+                          //         image: AssetImage(AssetsPath.bg),
+                          //         fit: BoxFit.fill)),
+                        ),
+                        SingleChildScrollView(
+                          child: Column(
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  left: 15,
-                                  right: 10,
-                                ),
-                                child: CommonSeeMoreListTile(
-                                  txt: appLocalization.exploreTemple,
-                                  seeMoreText: appLocalization.showMore,
-                                  isSeeMore: true,
-                                  onTap: () {
-                                    context.push(
-                                      Routes.allExploreTempleScreen,
-                                      extra: exploreTemples,
-                                    );
-                                  },
-                                ),
-                              ),
-                              SizedBox(
-                                height: size.height * 0.487,
-                                child: BlocProvider<SevaBloc>.value(
-                                  value: _sevaBloc,
-                                  child: TempleExploreWidget(
-                                    temples: exploreTemples!.content,
-                                  ),
-                                ),
-                              )
-                            ],
-                          )
-                        else
-                          const Center(child: CircularProgressIndicator()),
-                        10.hGap,
-                        if (allDeityResponse != null)
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
+                              SpiritualServiceWidget(),
+                              // SevaComingsoon(),
+                              // GestureDetector(
+                              //   onTap: () => context.push(Routes.sevaListScreen),
+                              //   child: Padding(
+                              //     padding: const EdgeInsets.all(8.0),
+                              //     child: Container(
+                              //       height: size.height * 0.2,
+                              //       width: size.width,
+                              //       decoration: BoxDecoration(
+                              //           image: const DecorationImage(
+                              //               image: AssetImage(
+                              //                 AssetsPath.sevaBanner,
+                              //               ),
+                              //               fit: BoxFit.fill),
+                              //           color: Colors.black,
+                              //           borderRadius: BorderRadius.circular(12)),
+                              //       child: Padding(
+                              //         padding: const EdgeInsets.all(12.0),
+                              //         child: Stack(
+                              //           children: [
+                              //             SizedBox(
+                              //               width: size.width / 2 - 20,
+                              //               child: Column(
+                              //                 crossAxisAlignment:
+                              //                     CrossAxisAlignment.start,
+                              //                 children: [
+                              //                   Text(
+                              //                     "Book a Seva and ",
+                              //                     style: Theme.of(context)
+                              //                         .extension<
+                              //                             TextStyleThemeExtension>()
+                              //                         ?.bold14!
+                              //                         .copyWith(
+                              //                             color: Colors.white,
+                              //                             fontSize: 22),
+                              //                   ),
+                              //                   RichText(
+                              //                     textAlign: TextAlign.start,
+                              //                     text: TextSpan(
+                              //                       children: [
+                              //                         TextSpan(
+                              //                           text: 'Get ',
+                              //                           style: Theme.of(context)
+                              //                               .extension<
+                              //                                   TextStyleThemeExtension>()
+                              //                               ?.medium20!
+                              //                               .copyWith(
+                              //                                   color:
+                              //                                       Colors.white,
+                              //                                   fontSize: 20),
+                              //                         ),
+                              //                         TextSpan(
+                              //                           text: '20%',
+                              //                           style: Theme.of(context)
+                              //                               .extension<
+                              //                                   TextStyleThemeExtension>()
+                              //                               ?.medium20!
+                              //                               .copyWith(
+                              //                                   color:
+                              //                                       Colors.white,
+                              //                                   fontSize: 24),
+                              //                         ),
+                              //                         TextSpan(
+                              //                           text: ' off ',
+                              //                           style: Theme.of(context)
+                              //                               .extension<
+                              //                                   TextStyleThemeExtension>()
+                              //                               ?.medium20!
+                              //                               .copyWith(
+                              //                                   color:
+                              //                                       Colors.white,
+                              //                                   fontSize: 18),
+                              //                         ),
+                              //                       ],
+                              //                     ),
+                              //                   ),
+                              //                   10.hGap,
+                              //                   Text("Use Code : Daiv20 ",
+                              //                       style: Theme.of(context)
+                              //                           .extension<
+                              //                               TextStyleThemeExtension>()
+                              //                           ?.greyRegular10!
+                              //                           .copyWith(
+                              //                               color: Colors.grey,
+                              //                               fontSize: 12))
+                              //                 ],
+                              //               ),
+                              //             ),
+                              //             Positioned(
+                              //               bottom: 10,
+                              //               right: 20,
+                              //               child: CommonElevatedButton(
+                              //                 label: "Book",
+                              //                 width: 100,
+                              //                 height: 40,
+                              //               ),
+                              //             )
+                              //           ],
+                              //         ),
+                              //       ),
+                              //     ),
+                              //   ),
+                              // ),
+                              // SevaCategoryWidget(),
+                              10.hGap,
+                              if (exploreTemples != null)
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 15.w,
+                                        right: 10.w,
+                                      ),
+                                      child: CommonSeeMoreListTile(
+                                        txt: appLocalization.exploreTemple,
+                                        seeMoreText: appLocalization.showMore,
+                                        isSeeMore: true,
+                                        onTap: () {
+                                          context.push(
+                                            Routes.allExploreTempleScreen,
+                                            extra: exploreTemples,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.only(left: 15.w),
+                                      child: SizedBox(
+                                        height: size.height * 0.32,
+                                        child: BlocProvider<SevaBloc>.value(
+                                          value: _sevaBloc,
+                                          child: TempleExploreWidget(
+                                            temples: exploreTemples!.content,
+                                            exploreTemples: exploreTemples,
+                                            // onFavTap: () {
+                                            //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
+                                            // },
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                )
+                              else
+                                const Center(
+                                    child: CircularProgressIndicator()),
+                              10.hGap,
+                              // if (allDeityResponse != null)
+                              //   Column(
+                              //     crossAxisAlignment: CrossAxisAlignment.start,
+                              //     children: [
                               // Padding(
                               //   padding:
                               //       EdgeInsets.only(left: 15, right: 10),
@@ -396,42 +370,53 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               //     ),
                               //   ),
                               // ),
+                              //   ],
+                              // )
+                              // else
+                              //   const Center(child: CircularProgressIndicator()),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 15,
+                                      right: 10,
+                                    ),
+                                    child: CommonSeeMoreListTile(
+                                      txt: appLocalization.topTemples,
+                                      seeMoreText: appLocalization.showMore,
+                                      isSeeMore: true,
+                                      onTap: () {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  AllDExploreTempleScreen(
+                                                      templeData: templeData,
+                                                      language:
+                                                          language ?? "en_US"),
+                                            ));
+                                      },
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 15,
+                                      right: 10,
+                                    ),
+                                    child: SizedBox(
+                                      height: size.height * 0.30,
+                                      child: DTempleExploreWidget(
+                                          templeData: templeData,
+                                          language: language ?? "en_Us"),
+                                    ),
+                                  ),
+                                  50.hGap,
+                                ],
+                              )
                             ],
-                          )
-                        else
-                          const Center(child: CircularProgressIndicator()),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                left: 15,
-                                right: 10,
-                              ),
-                              child: CommonSeeMoreListTile(
-                                txt: appLocalization.topTemples,
-                                seeMoreText: appLocalization.showMore,
-                                isSeeMore: true,
-                                onTap: () {
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            AllDExploreTempleScreen(
-                                                templeData: templeData,
-                                                language: language ?? "en_US"),
-                                      ));
-                                },
-                              ),
-                            ),
-                            SizedBox(
-                              height: size.height * 0.41,
-                              child: DTempleExploreWidget(
-                                  templeData: templeData,
-                                  language: language ?? "en_Us"),
-                            )
-                          ],
-                        )
+                          ),
+                        ),
                       ],
                     ),
                   ),

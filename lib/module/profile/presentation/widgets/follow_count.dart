@@ -39,7 +39,7 @@ class FollowersContainer extends StatelessWidget {
       child: Column(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               GestureDetector(
                 onTap: () => context.push(
@@ -51,7 +51,7 @@ class FollowersContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       Image.asset(
-                        AssetsPath.coinsIcon,
+                        AssetsPath.myDaivMudraIcon,
                         width: 21,
                         height: 21,
                       ),
@@ -69,33 +69,33 @@ class FollowersContainer extends StatelessWidget {
                   ),
                 ),
               ),
-              Container(
-                width: 1,
-                height: 40,
-                color: Colors.grey.shade300,
-                margin: const EdgeInsets.symmetric(horizontal: 15),
-              ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => context
-                    .push(Routes.generalUsersScreen)
-                    .then((val) => onBackUpdate.call()),
-                child: SizedBox(
-                  width: size.width * 0.36,
-                  child: Row(
-                    children: [
-                      Image.asset(
-                        AssetsPath.usersIcon,
-                        width: 21,
-                        height: 21,
-                      ),
-                      Flexible(
-                          child: Text(appLocalization.generalUsers,
-                              style: style.bold14)),
-                    ],
-                  ),
-                ),
-              ),
+              // Container(
+              //   width: 1,
+              //   height: 40,
+              //   color: Colors.grey.shade300,
+              //   margin: const EdgeInsets.symmetric(horizontal: 15),
+              // ),
+              // GestureDetector(
+              //   behavior: HitTestBehavior.opaque,
+              //   onTap: () => context
+              //       .push(Routes.generalUsersScreen)
+              //       .then((val) => onBackUpdate.call()),
+              //   child: SizedBox(
+              //     width: size.width * 0.36,
+              //     child: Row(
+              //       children: [
+              //         Image.asset(
+              //           AssetsPath.usersIcon,
+              //           width: 21,
+              //           height: 21,
+              //         ),
+              //         Flexible(
+              //             child: Text(appLocalization.generalUsers,
+              //                 style: style.bold14)),
+              //       ],
+              //     ),
+              //   ),
+              // ),
             ],
           ),
           20.hGap,

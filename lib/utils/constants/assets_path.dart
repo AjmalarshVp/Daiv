@@ -1,11 +1,12 @@
 class AssetsPath {
   static const archivetick = "assets/png/archive-tick.png";
-  static const onBoardingImage = "assets/png/splash_1.png";
-  static const onBoardingImage2 = "assets/png/splash_2.png";
-  static const onBoardingImage3 = "assets/png/splash_3.png";
-  static const onBoardingImage4 = "assets/png/splash_4.png";
+  static const onBoardingImage = "assets/images/onboarding_1.png";
+  static const onBoardingImage2 = "assets/images/Continue_reading-2.png";
+  static const onBoardingImage3 = "assets/images/onboarding_3.png";
+  static const onBoardingImage4 = "assets/images/onboarding_4.png";
   static const homeBanner = "assets/png/home_banner.png";
   static const bg = "assets/png/bg.png";
+
   // static const bg = "assets/png/home_bg.png";
   static const homeBg = "assets/png/home_bg.png";
   static const spiritualImage = "assets/png/spritual_service.png";
@@ -20,8 +21,11 @@ class AssetsPath {
   static const selectedDate = "assets/svg/selected_date.svg";
 
   static const signUpCover = "assets/png/signup_cover.png";
+
   // static const signUpCover = "assets/png/home_bg.png";
   static const daivLogo = "assets/png/daiv_logo.png";
+
+  // static const daivLogo = "assets/png/daiv_2_logo.png";
   static const signupSuccessBg = "assets/png/signup_success_bg.png";
   static const signupSuccessBg2 = "assets/png/signup_success_bg2.png";
   static const domeImg = "assets/png/vishnuji_img.png";
@@ -207,6 +211,50 @@ class AssetsPath {
   static const male_icon = "assets/png/male_icon.png";
   static const other_icon = "assets/png/other_icon.png";
   static const templeFrame = "assets/png/temple_frame.png";
+  static const splashVideo = "assets/video/daiv_splash.mp4";
+  static const loginBg = "assets/images/login_bg.png";
+  static const commonBg = "assets/images/common_bg.png";
+  static const commonButtonBg = "assets/images/button_bg.png";
+
+  static const templeBanner ="assets/png/temple_banner.png";
+  static const category1 ="assets/png/category1.png";
+  static const category2 ="assets/png/category2.png";
+  static const category3 ="assets/png/category3.png";
+  static const category4 ="assets/png/category4.png";
+  static const myDaivMudraIcon ="assets/png/my_daiv_mudra_icon.png";
+  static const battomBannerBackground ="assets/png/bottom_banner_frame.png";
+  static const daivMudraHistory ="assets/png/daiv_mudra_history.png";
+  static const daivCoinImage ="assets/png/daiv_coins_image.png";
+  static const diyaImage ="assets/png/diya_image.png";
+  static const mandirBackground ="assets/png/mandir_background.png";
+  static const lakshmiMata ="assets/png/lakshmi_mata.png";
+  static const shreeRama ="assets/png/shree_rama.png";
+  static const hanumanJi ="assets/png/hanumanji.png";
+  static const poojaCompletedBanner ="assets/png/pooja_completed_banner.png";
+  static const diyaBannerImage ="assets/png/diya_image.png";
+
+  static const daily_right_top = "assets/images/right_top.png";
+  static const daily_right_bottom = "assets/images/right_bottom.png";
+  static const daily_left_top = "assets/images/left_top.png";
+  static const daily_left_bottom = "assets/images/left_bottom.png";
+  static const ohm_bg = "assets/images/ohm.png";
+  static const bhagya_Chakra_Icon = "assets/icon/bhagya_chakra_icon.png";
+  static const calender_icon = "assets/icon/calender_icon.png";
+  static const pathra_icon = "assets/icon/pathra_icon.png";
+  static const qustion_icon = "assets/icon/qustion_icon.png";
+  static const deepImage = "assets/png/deep_img.png";
+  static const clipLikeIcon = "assets/png/like_button.png";
+  static const clipUnLikeIcon = "assets/png/unlik_button.png";
+  static const goldenButtonBG = "assets/png/golden_button.png";
+  static const punchanBg  = "assets/png/punchanBg.png";
+  static const ruby  = "assets/images/ruby.png";
+  static const tutorial3  = "assets/images/My_temple.png";
+  static const calenderBg  = "assets/images/calender_bg.png";
+  static const daityBg  = "assets/images/My_temple_hanuman.png";
+  static const signupSuccessBg3  = "assets/png/signup_success_bg3.png";
+  static const daitydDeepImage  = "assets/images/deep_image.png";
+  static const daitydDeepImage2  = "assets/images/deep_image2.png";
+  static const dialogeBg  = "assets/images/dialoge_bg.png";
 }
 
 class GifPath {
@@ -217,10 +265,15 @@ class GifPath {
   static const chakraImage = "assets/png/chakra_image.png";
   static const tarotCard = "assets/png/tarot_card.png";
   static const heartIcon = "assets/png/health_icon.png";
-  static const health = "assets/png/health_icon.png";
-  static const loveIcon = "assets/png/love_icon.png";
-  static const moneyIcon = "assets/png/money_icon.png";
-  static const careerIcon = "assets/png/career_icon.png";
+  static const health = "assets/gif/cardio.gif";
+  static const loveIcon = "assets/gif/valentines.gif";
+  static const moneyIcon = "assets/gif/wallet.gif";
+  static const careerIcon = "assets/gif/job.gif";
   static const memoryGameLPGif = "assets/gif/memory_gif.gif";
-// static const meditationGif = "assets/gif/meditation.gif";
+  static const clipFavAnimation = "assets/lottie/clip_fav_animation.json";
+  static const tap = "assets/lottie/Tap.json";
+  static const swipeRight = "assets/lottie/swipe_right.json";
+  static const swipeLeft = "assets/lottie/swipe_left.json";
+  static const swipeUp = "assets/lottie/swipe_up.json";
+  static const swipeDown = "assets/lottie/swipe_down.json";
 }

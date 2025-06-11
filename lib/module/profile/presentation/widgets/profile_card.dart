@@ -8,8 +8,10 @@ import '../../../../utils/constants/assets_path.dart';
 class ProfileImageWidget extends StatefulWidget {
   final String gender;
   final String? profilepic;
+  final bool isHome;
 
-  const ProfileImageWidget({Key? key, required this.gender, this.profilepic})
+  const ProfileImageWidget(
+      {Key? key, required this.gender, this.profilepic, this.isHome = false})
       : super(key: key);
 
   @override
@@ -19,29 +21,21 @@ class ProfileImageWidget extends StatefulWidget {
 class _ProfileImageWidgetState extends State<ProfileImageWidget> {
   @override
   Widget build(BuildContext context) {
-    print("<================ Building Profile Image Widget ================>");
-    print("ProfilePic: ${widget.profilepic}, Gender: ${widget.gender}");
-
     bool isNetworkImage(String path) {
       return path.startsWith('http://') || path.startsWith('https://');
     }
 
     Widget getImage() {
-      print("ProfilePic: '${widget.profilepic}', Gender: '${widget.gender}'");
-
       // If profile picture is available and it's not empty
       if (widget.profilepic != null && widget.profilepic!.isNotEmpty) {
-        print("Profile picture exists, checking if it's a network image...");
         if (isNetworkImage(widget.profilepic!)) {
-          print("Using network profile image: ${widget.profilepic}");
           return Image.network(
             widget.profilepic!,
-            height: 100,
-            width: 100,
-            fit: BoxFit.cover,
+            // height: 100,
+            // width: 100,
+            fit: BoxFit.fill,
           );
         } else {
-          print("Using local profile image: ${widget.profilepic}");
           return Image.file(
             File(widget.profilepic!),
             height: 100,
@@ -50,9 +44,6 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
           );
         }
       } else {
-        print("No profile picture provided. Using default image based on gender...");
-        print("Gender (lowercased): '${widget.gender.toLowerCase()}'");
-
         switch (widget.gender.trim().toLowerCase()) {
           case 'male':
             return CustomSvgIcons(
@@ -60,7 +51,7 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
               height: 67.h,
               width: 67.w,
             );
-            case 'female':
+          case 'female':
             return Image.asset(
               AssetsPath.female_icon,
               height: 67.h,
@@ -79,24 +70,32 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
               width: 67.w,
             );
         }
-
       }
     }
 
-
-    return Container(
-      // height: 100.h,
-      // width: 100.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Colors.grey.shade300,
-          width: 6,
-        ),
-      ),
-      child: ClipOval(
-        child: getImage(),
-      ),
-    );
+    return widget.isHome
+        ? CircleAvatar(
+            backgroundColor: Colors.grey.shade300,
+            radius: widget.isHome ? 30 : 30,
+            child: Padding(
+              padding: EdgeInsets.all(4.w),
+              child: getImage(),
+            ),
+          )
+        : Container(
+            height: 80.h,
+            width: 70.w,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.grey.shade300,
+                width: 1,
+              ),
+            ),
+            child: ClipOval(
+              child: getImage(),
+            ),
+          );
+    ;
   }
 }

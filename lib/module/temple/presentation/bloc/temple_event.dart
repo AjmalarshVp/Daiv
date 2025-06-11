@@ -25,3 +25,19 @@ class SearchArtiEvent extends TempleEvent {
 }
 
 final class CheckIfMandirSelected extends TempleEvent{}
+
+class PujaEvent extends TempleEvent {}
+abstract class DownloadEvent {}
+
+class StartDownload extends DownloadEvent {
+  final String message;
+  StartDownload(this.message);
+}
+
+class UpdateDownloadProgress extends DownloadEvent {
+  final String message;
+  UpdateDownloadProgress(this.message);
+}
+
+class CompleteDownload extends DownloadEvent {}
+

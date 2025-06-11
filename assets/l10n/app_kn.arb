@@ -61,7 +61,6 @@
   "tomorrow": "ನಾಳೆ",
   "money": "ಹಣ",
   "website": "ವೆಬ್‌ಸೈಟ್",
-
   "aboutTemple": "ದೇವಾಲಯ ಕುರಿತು",
   "timings": "ಸಮಯ",
   "love": "ಪ್ರೀತಿ",
@@ -207,7 +206,6 @@
   "noFaqsAvailable": "ಯಾವುದೇ ಪ್ರಶ್ಣೋತ್ತರಗಳು ಲಭ್ಯವಿಲ್ಲ.",
   "noRaisedIssues": "ಊಹಿಸಿದ ಸಮಸ್ಯೆಗಳು ಲಭ್ಯವಿಲ್ಲ.",
   "lookingForBlessings": "ದೇವರ ಕೃಪೆಗೆ ಪಾತ್ರರಾಗಿ",
-
   "bookASeva": "ನಿಮಗೆ ಬೇಕಾದ ದೇವಾಲಯದಲ್ಲಿ ಬೇಕಾದ ಸಮಯದಲ್ಲಿ ಎಲ್ಲಿಂದಾದರೂ  ಸೇವೆಗಳನ್ನು ಬುಕ್ ಮಾಡಿ.",
   "exploreSevaBooking": "ಸೇವಾ ಬುಕ್ಕಿಂಗ್ ಅನ್ವೇಷಿಸಿ",
   "dontLetDistanceStopDevotion": " ಯಾವುದೇ ಅಂತರ ನಿಮ್ಮ ಮತ್ತು ದೇವರ ಸಂಬಂಧವನ್ನು ದೂರ ಮಾಡುವುದಿಲ್ಲ  – ಪ್ರತಿ ದಿನ ಭಕ್ತಿಯಿಂದ ಪೂಜಿಸಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳನ್ನು ಪಡೆಯಿರಿ.",
@@ -433,8 +431,6 @@
   "selectSevaDate": "ಸೇವಾ ತಾರೀಕು ಆಯ್ಕೆ ಮಾಡಿ",
   "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
   "leave": "ಸಮುದಾಯ ನಿರ್ಗಮಿಸಿ",
-
-
   "channelJoined": "ಚಾನಲ್ ಸೇರಲಾಗಿದೆ.",
   "channelLeft": "ಚಾನಲ್ ನಿರ್ಗಮಿಸಲಾಗಿದೆ",
   "checkDelivery": "ವಿತರಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
@@ -631,7 +627,6 @@
   "goToLevels": "ಹಂತಗಳಿಗೆ ಹೋಗಿ",
   "noLevelsFound": "ಹಂತ ಕಂಡುಬಂದಿಲ್ಲ",
   "congratsLevelledUp": "ಅಭಿನಂದನೆಗಳು, ನೀವು ಈ ಹಂತವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ದಾಟಿದ್ದೀರಿ",
-
   "sharpenMemoryWinAwards": "ನಿಮ್ಮ ನೆನಪನ್ನು ತೀಕ್ಷ್ಣಗೊಳಿಸಿ, ಶ್ರೀ ಮುದ್ರೆಗಳನ್ನು ಪಡೆಯಿರಿ!",
   "coins": "ಶ್ರೀಮುದ್ರೆಗಳ",
   "trendingVideos": "ಪ್ರಚಲಿತ ವಿಡಿಯೋಗಳು",
@@ -640,9 +635,7 @@
   "debit": "ಡೆಬಿಟ್",
   "comeBackForYourNextSpin": "ನಿಮ್ಮ ಮುಂದಿನ ಚಕ್ರಚಾಲನೆಗೆ ಮತ್ತೆ ಬನ್ನಿ:",
   "pairTheDeities": "ದೇವ, ದೇವತೆಯರನ್ನುಅವರ ವಾಹನಗಳೊಂದಿಗೆ ಜೋಡಿಸಿ!",
-
   "reArrangeTheVerse": "ಸ್ತೋತ್ರಗಳನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ ಶ್ರೀ ಮುದ್ರೆಗಳನ್ನು ಗಳಿಸಿ!",
-
   "timeIsUp": "ನಿಮ್ಮ ಸಮಯ ಮುಕ್ತಾಗೊಂಡಿದೆ!",
   "tryAgainMakeItCount": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ!",
   "meditateForTheEntireTimeAndGainRewards": "ಉಸಿರಿನ ಮೇಲೆ ಗಮನ ಹರಿಸಿ, ಮೌನವಾಗಿ ಧ್ಯಾನದಲ್ಲಿ ಸಂಪೂರ್ಣವಾಗಿ ನಿಮ್ಮನ್ನು ತೊಡಗಿಸಿಕೊಳ್ಳಿ",
@@ -698,7 +691,11 @@
   "earned50Coins": "50 ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸಿದಿರಿ !!",
   "tryAgainF": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ!!",
   "noRewardsThisTime": "ಈ ಸಮಯದಲ್ಲಿ ಯಾವುದೂ ಬಹುಮಾನಗಳಿಲ್ಲ! ಇಂದು ನಿಮ್ಮ ರಾಶಿಫಲವನ್ನು ಓದಿ, ನಾಳೆ ಹಿಂತಿರುಗಿ ಮತ್ತೆ ಸ್ಪಿನ್ ಮಾಡಿ",
-  "noReelsMessage": "ರೀಲ್‌ಗಳು ಇಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮರಳಿರಿ."
+  "noReelsMessage": "ರೀಲ್‌ಗಳು ಇಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮರಳಿರಿ.",
+  "loginDialogText1": "You''re just one step away,\nLog in to unlock this experience.",
+  "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
+  "doItLater": "I''ll do it Later!",
+  "loginNow": "Login Now"
 }
 
 

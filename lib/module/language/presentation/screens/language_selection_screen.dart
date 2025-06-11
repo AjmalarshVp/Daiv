@@ -75,7 +75,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     return BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
       builder: (context, state) {
         return CustomScaffold(
-          backgroundColor: Colors.white,
+          isLoginBg: true,
           appBar: CustomAppBar(
             title: appLocalizations.languages,
           ),

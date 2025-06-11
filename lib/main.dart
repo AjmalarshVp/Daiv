@@ -12,10 +12,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:fvp/fvp.dart' as fvp;
+
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
+import 'core/network/auth_service.dart';
 import 'firebase_options.dart';
+import 'module/temple/model/local_temple.g.dart';
+import 'module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -25,12 +28,13 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AuthService.initialize();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  fvp.registerWith();
+  // fvp.registerWith();
   await Hive.initFlutter();
   Hive.registerAdapter(LocalTempleAdapter());
   await Hive.openBox<LocalTemple>('localTemple');
@@ -76,7 +80,7 @@ class MyApp extends StatelessWidget {
           }
           return MediaQuery(
             data: MediaQuery.of(context)
-                .copyWith(textScaler: const TextScaler.linear(1.0)),
+                .copyWith(textScaler: const TextScaler.linear(1.0),),
             child: MaterialApp.router(
               locale: const Locale('en'),
               routerConfig: router,

@@ -95,32 +95,32 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // GestureDetector(
-                    //   onTap: getCurrentLocation,
-                    //   child: Container(
-                    //     decoration: BoxDecoration(
-                    //       color: Colors.white,
-                    //       borderRadius: BorderRadius.circular(13),
-                    //       border: Border.all(
-                    //         color: theme.disabledColor,
-                    //       ),
-                    //     ),
-                    //     padding: EdgeInsets.all(8),
-                    //     child: Row(
-                    //       children: [
-                    //         Icon(
-                    //           Icons.my_location,
-                    //           color: theme.primaryColor,
-                    //         ),
-                    //         5.wGap,
-                    //         Text(
-                    //           appLocalization.useMyCurrentlocation,
-                    //           style: style.bold14,
-                    //         ),
-                    //       ],
-                    //     ),
-                    //   ),
-                    // ),
+                    GestureDetector(
+                      // onTap: getCurrentLocation,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(
+                            color: theme.disabledColor,
+                          ),
+                        ),
+                        padding: EdgeInsets.all(8),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.my_location,
+                              color: theme.primaryColor,
+                            ),
+                            5.wGap,
+                            Text(
+                              appLocalization.useMyCurrentlocation,
+                              style: style.bold14,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     20.hGap,
                     Text(
                       appLocalization.pincode,
@@ -205,7 +205,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         Expanded(
                           child: CustomTextFormField(
                             textEditingController:
-                                _localityStreetAreaController,
+                            _localityStreetAreaController,
                           ),
                         ),
                       ],
