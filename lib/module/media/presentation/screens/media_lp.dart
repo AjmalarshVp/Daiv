@@ -98,7 +98,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                       //   height: size.height,
                       // ),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(16.0),
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
@@ -170,6 +170,8 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                   ),
                                 child: BlocBuilder<BooksBloc, BooksState>(
                                   builder: (context, state) {
+                                    print('-----------continue reading state----------');
+                                    print(state);
                                     if (state is ContinueReadBooksFetchedState) {
                                       return Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,

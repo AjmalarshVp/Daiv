@@ -63,6 +63,10 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: appLocalizations.videos,
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+        ),
         searchIcon: false,
         notificationIcon: true,
         favIcon: true,

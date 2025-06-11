@@ -90,7 +90,7 @@ class RecentVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].s3ThumbPath,
                             ),
-                            fit: BoxFit.contain,
+                            fit: BoxFit.fill,
                           ),
                         ),
                         // child: Container(

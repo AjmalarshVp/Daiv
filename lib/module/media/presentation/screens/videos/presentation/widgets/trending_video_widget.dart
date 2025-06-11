@@ -140,7 +140,7 @@ class TrendingVideoWidget extends StatelessWidget {
                             image: NetworkImage(
                               data[index].thumbNailUrl,
                             ),
-                            fit: BoxFit.contain,
+                            fit: BoxFit.fill,
                           ),
                         ),
                         child: Container(

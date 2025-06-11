@@ -64,6 +64,10 @@ class _CategoryVideoState extends State<CategoryVideo> {
           context.pop();
         },
         title: widget.argument.name,
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+        ),
         searchIcon: false,
         notificationIcon: true,
         favIcon: true,
