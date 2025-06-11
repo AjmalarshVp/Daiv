@@ -250,6 +250,7 @@ class _SeemoreSingelTempleCommunityState
                                       templeData?.templeThumbnail?.filePath ??
                                           '',
                                   templeName: templeData?.templeName ?? '',
+                                  allImages: templeImages,
                                 ),
                               );
                             },

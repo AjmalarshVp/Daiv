@@ -1,6 +1,7 @@
+//community_info
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/data/community_temple_model.dart';
-import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
+import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart'; // Import this
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
@@ -8,6 +9,7 @@ import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dar
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +29,7 @@ class CommunityInfoScreen extends StatefulWidget {
 class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
   bool isJoined = false;
-  bool isMute = true;
+  bool isMute = false;
 
   @override
   void initState() {
@@ -61,8 +63,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
       builder: (BuildContext context) {
         final appLocalization = AppLocalizations.of(context)!;
 
-        return FractionallySizedBox(
-          heightFactor: 0.35,
+        return SizedBox(
+          // heightFactor: 0.35,
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
@@ -91,13 +93,10 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 const SizedBox(height: 24),
                 Padding(
                   padding:
-                       EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                  EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
                   child: Container(
                     height: 60.h,
                     child: BorderGradientButton(
-                      // label: appLocalization.leave,
-                      // shadow: true,
-                      // txt:appLocalization.leave,
                       txt: appLocalization.leaveChannel,
                       onTap:onLeave!,
                       width: 327.w,
@@ -107,10 +106,9 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 20.hGap,
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   child: CommonElevatedButton(
                     label: appLocalization.cancel,
-                    // bgColor: Colors.white,
                     textColor: Colors.black,
                     shadow: true,
                     onPressed: () {
@@ -241,7 +239,6 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  // const SizedBox(height: 8),
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -257,10 +254,11 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                           context.push(
                             Routes.viewTempleImageScreen,
                             extra: TempleImageViewScreenArgs(
-                              image: templeImages[index],
+                              image: templeImages[index], // Current image
+                              allImages: templeImages, // All images
                               templeThumbImage:
-                                  widget.community.templeThumbnail?.filePath ??
-                                      '',
+                              widget.community.templeThumbnail?.filePath ??
+                                  '',
                               templeName: widget.community.templeName ?? '',
                             ),
                           );
@@ -278,46 +276,42 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     },
                   ),
                   SizedBox(height: 12,),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 12.0,right:12.0,top: 18.0,bottom: 18),
-                    child: Container(
-                      width: 344.w,
-                      height: 57.h,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 1,color: Colors.grey),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                             Text(
-                              'Mute Notification',
-                              style: style.bold16?.copyWith(
-                                fontFamily: "CabinetGrotesk",
-                                fontWeight: FontWeight.w700,
-                              ),
+                  Container(
+                    width: 364.w,
+                    height: 57.h,
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 1,color: Colors.grey),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            appLocalizations.muteNotification,
+                            style: style.bold16?.copyWith(
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
                             ),
-                            Switch(
-                              value: false,
-                              onChanged: (val) {
-                                // setState(() {
-                                //   isToggled = val;
-                                // });
-                              },
-                              activeColor: Colors.white,
-                              inactiveTrackColor:const Color(0xFFFFEAAE),
-                              inactiveThumbColor: Colors.white,
-                            ),
-                          ],
-                        ),
+                          ),
+                          Switch(
+                            value: isMute, // Use the state variable
+                            onChanged: (val) {
+                              setState(() {
+                                isMute = val;
+                              });
+                            },
+                            activeColor: Colors.white,
+                            inactiveTrackColor:const Color(0xFFFFEAAE),
+                            inactiveThumbColor: Colors.white,
+                          ),
+                        ],
                       ),
                     ),
                   ),
                   const SizedBox(height: 100),
 
-            // Add space for bottom button
                 ],
               ),
             ),
@@ -335,35 +329,31 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               builder: (context, state) {
                 return isJoined
                     ? Container(
-                        width: 343,
-                        height: 56,
-                        child: GradientButton(
-                          // bgColor: Colors.white,
-                          // textColor: Colors.black,
-                          // shadow: true,
-                          // label: appLocalizations.leaveChannel,
-                          onPressed: () {
-                            _showLeaveBottomSheet(
-                              context,
-                              () {
-                                context.read<CommunityBloc>().add(
-                                      JoinCommunityEvent(
-                                          widget.community.id.toString()),
-                                    );
-                                Navigator.pop(context);
-                              },
-                            );
-                          },
-                          buttonText: appLocalizations.leaveChannel,
-                        ),
-                      )
-                    : CommonElevatedButton(
-                        label: appLocalizations.join,
-                        onPressed: () {
-                          context.read<CommunityBloc>().add(JoinCommunityEvent(
-                              widget.community.id.toString()));
+                  width: 343,
+                  height: 56,
+                  child: GradientButton(
+                    buttonText: appLocalizations.leaveChannel,
+                    onPressed: () {
+                      _showLeaveBottomSheet(
+                        context,
+                            () {
+                          context.read<CommunityBloc>().add(
+                            JoinCommunityEvent(
+                                widget.community.id.toString()),
+                          );
+                          Navigator.pop(context);
                         },
                       );
+                    },
+                  ),
+                )
+                    : CommonElevatedButton(
+                  label: appLocalizations.join,
+                  onPressed: () {
+                    context.read<CommunityBloc>().add(JoinCommunityEvent(
+                        widget.community.id.toString()));
+                  },
+                );
               },
             ),
           ),

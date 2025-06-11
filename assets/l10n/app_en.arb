@@ -713,5 +713,6 @@
   "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
   "doItLater": "I''ll do it Later!",
   "loginNow": "Login Now",
-  "dailyDevotion":"Daily Devotion"
+  "dailyDevotion":"Daily Devotion",
+  "muteNotification":"Mute Notification"
 }
