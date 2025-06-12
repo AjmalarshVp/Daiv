@@ -101,7 +101,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
       child: Container(
         width: 343.h,
         height:67.w,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
+        padding: EdgeInsets.symmetric(horizontal: 8.0.w, vertical: 8.0.h),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -116,9 +116,22 @@ class _PlayListWidgetState extends State<PlayListWidget> {
           // ],
         ),
         child: Row(
-          mainAxisAlignment:MainAxisAlignment.spaceBetween,
+          // mainAxisAlignment:MainAxisAlignment.spaceBetween,
           children: [
             // Playlist Name
+            Container(
+              height: 51.h,
+              width: 51.w,
+              decoration:  BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  image: DecorationImage(
+                      image: NetworkImage(
+                          playlist.songs![0].songImage?.filePath ??   "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
+                      fit: BoxFit
+                          .fill)
+              ),
+            ),
+            8.wGap,
             Text(
               playlist.playlistName ?? "Untitled Playlist",
               style: const TextStyle(
@@ -126,7 +139,7 @@ class _PlayListWidgetState extends State<PlayListWidget> {
                 fontSize: 15,
               ),
             ),
-
+            const Spacer(),
             // More Options
             const Icon(
                 Icons.more_vert,

@@ -1,13 +1,20 @@
 //temple_image_view
+import 'dart:io';
+
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/data/temple_image_view_screen_args.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:glassmorphism_widgets/glassmorphism_widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:share_plus/share_plus.dart';
 
 class TempleImageViewScreen extends StatefulWidget {
   const TempleImageViewScreen({super.key, required this.args});
@@ -21,7 +28,7 @@ class TempleImageViewScreen extends StatefulWidget {
 class _TempleImageViewScreenState extends State<TempleImageViewScreen> {
   late PageController _pageController;
   late int _currentPage;
-
+  bool _isSharing = false;
   @override
   void initState() {
     super.initState();
@@ -48,10 +55,37 @@ class _TempleImageViewScreenState extends State<TempleImageViewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     final size = MediaQuery.sizeOf(context);
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
 
+    Future<void> downloadImage(BuildContext context, String imageUrl) async {
+      try {
+        if (Platform.isAndroid) {
+          if (await Permission.storage.request().isGranted ||
+              await Permission.manageExternalStorage.request().isGranted) {
+            final downloadsPath = "/storage/emulated/0/Download";
+            final filePath =
+                '$downloadsPath/wallpaper_${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+            Dio dio = Dio();
+            await dio.download(imageUrl, filePath);
+
+            CustomSnackBar(
+                context: context,
+                message: 'Image downloaded successfully to Downloads')
+                .showSuccess();
+          } else {
+            CustomSnackBar(context: context, message: 'Storage permission denied')
+                .showError();
+          }
+        }
+      } catch (e) {
+        CustomSnackBar(context: context, message: 'Failed to download image')
+            .showError();
+      }
+    }
     return CustomScaffold(
       backgroundColor: Colors.white,
       body: Stack(
@@ -104,7 +138,8 @@ class _TempleImageViewScreenState extends State<TempleImageViewScreen> {
                   const Spacer(),
                   CustomSvgIcons(
                     onTap: () {
-                      // Handle download
+                      final currentImageUrl = widget.args.allImages[_currentPage];
+                      downloadImage(context, currentImageUrl);
                     },
                     icon: SvgIcons.downloadicon,
                     height: 20.h,
@@ -112,8 +147,17 @@ class _TempleImageViewScreenState extends State<TempleImageViewScreen> {
                   ),
                   10.wGap,
                   CustomSvgIcons(
-                    onTap: () {
-                      // Handle share
+                    onTap: () async {
+                      if (!_isSharing) {
+                        setState(() {
+                          _isSharing = true;
+                        });
+                        await Share.share(appLocalizations
+                            .videoShareTemplates);
+                        setState(() {
+                          _isSharing = false;
+                        });
+                      }
                     },
                     icon: SvgIcons.shareIcon,
                     height: 20.h,
