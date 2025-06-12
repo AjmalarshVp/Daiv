@@ -34,7 +34,7 @@ class _PanchangWidgetState extends State<PanchangWidget> {
 
   @override
   void initState() {
-    String selectedDate = DateFormat('2025-05-30').format(DateTime.now());
+    String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
     final astroRepository = AstroRepositoryImpl(NetworkService());
 
     _astroBloc = AstroBloc(astroRepository: astroRepository)

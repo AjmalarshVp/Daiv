@@ -69,17 +69,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
+    exploreTemples = widget.exploreTemple;
     _scrollController.addListener(() {
       if (_scrollController.offset > 60 && !isSearchBarPinned) {
         setState(() => isSearchBarPinned = true);
       } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
         setState(() => isSearchBarPinned = false);
       }
+
       // else {
       //   setState(() => isSearchBarPinned = false);
       // }
     });
-    sevaBloc = SevaBloc(SevaRepositoryImpl());
+    sevaBloc = SevaBlocSingleton.instance.value;
     super.initState();
   }
 
@@ -109,6 +111,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     return MultiBlocProvider(
       providers: [
+        BlocProvider.value(
+          value: sevaBloc,
+        ),
         BlocProvider(
           create: (context) =>
               HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent()),
@@ -134,9 +139,11 @@ class _HomeScreenState extends State<HomeScreen> {
         child: BlocListener<SevaBloc, SevaState>(
           listener: (context, state) {
             if (state is ExploreTempleDataFetchedState) {
-              isSevaLoading = false;
-              exploreTemples = null;
+              // isSevaLoading = false;
+              // exploreTemples = null;
               exploreTemples = state.templeExplores;
+
+              print(".............ststeajmal");
             }
             if (state is AllDeitiesFetchedState) {
               // allDeityResponse = null;
@@ -276,10 +283,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: _currentBannerIndex == index
-                                          ? Theme.of(context).primaryColor
-                                          : Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.4)),
+                                          ? Color(0xffAE6F29)
+                                          : Colors.grey.shade500),
                                 ),
                               ),
                             ),
@@ -325,7 +330,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category2,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : null),
+                                            : context
+                                                .push(
+                                                  Routes.allExploreTempleScreen,
+                                                  extra: widget.exploreTemple,
+                                                )
+                                                .then(
+                                                  (value) => sevaBloc.add(
+                                                      GetAllExploreTempleEvent()),
+                                                )),
                                     TextWidget(
                                       textContent: appLocalization.samagri,
                                       tStyle: const TextStyle(
@@ -343,7 +356,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category3,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : null),
+                                            : context
+                                                .push(
+                                                  Routes.allExploreTempleScreen,
+                                                  extra: widget.exploreTemple,
+                                                )
+                                                .then(
+                                                  (value) => sevaBloc.add(
+                                                      GetAllExploreTempleEvent()),
+                                                )),
                                     TextWidget(
                                       textContent: appLocalization.purohith,
                                       tStyle: const TextStyle(
@@ -386,10 +407,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 seeMoreText: appLocalization.showMore,
                                 isSeeMore: false,
                                 onTap: () {
-                                  context.push(
-                                    Routes.allExploreTempleScreen,
-                                    extra: exploreTemples,
-                                  );
+                                  // context.push(
+                                  //   Routes.allExploreTempleScreen,
+                                  //   extra: exploreTemples,
+                                  // );
                                 },
                               ),
                             ),
@@ -400,19 +421,24 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: const Center(
                                         child: CircularProgressIndicator()))
                                 : SizedBox(
-                                    height: size.height * 0.31 ,
+                                    height: size.height * 0.31,
                                     child: widget.exploreTemple != null &&
                                             widget.exploreTemple!.content
                                                 .isNotEmpty
                                         ? Padding(
                                             padding: EdgeInsets.only(
                                                 left: 18.w, top: 10.h),
-                                            child: TempleExploreWidget(
-                                              temples:
-                                                  widget.exploreTemple!.content,
-                                              exploreTemples:
-                                                  widget.exploreTemple,
-                                              // onFavTap: () {},
+                                            child: BlocBuilder<SevaBloc,
+                                                SevaState>(
+                                              builder: (context, state) {
+                                                return TempleExploreWidget(
+                                                  temples: widget
+                                                      .exploreTemple!.content,
+                                                  exploreTemples:
+                                                      widget.exploreTemple!,
+                                                  // onFavTap: () {},
+                                                );
+                                              },
                                             ),
                                           )
                                         : const Center(
@@ -452,8 +478,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   bg: AssetsPath.daily_left_top,
                                   isTopIcon: false,
                                   isRightSide: false,
-                                  onTap: () =>
-                                      context.push(Routes.panchangWidget,extra: widget.panchangData)),
+                                  onTap: () => context.push(
+                                      Routes.panchangWidget,
+                                      extra: widget.panchangData)),
                               DashboardItem(
                                 title: "Daiv Patra",
                                 description:
@@ -487,9 +514,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bg: AssetsPath.daily_right_bottom,
                                 isTopIcon: true,
                                 isRightSide: true,
-                                onTap: () => !AuthService.isLoggedIn
-                                    ? showLoginPromptDialog(context)
-                                    : null,
+                                onTap: () async {
+                                  final Uri url = Uri.parse(
+                                      'https://api.whatsapp.com/send?phone=918951264763');
+
+                                  if (!await launchUrl(url)) {
+                                    throw Exception('Could not launch $url');
+                                  }
+                                },
                               ),
                             ],
                           ),
