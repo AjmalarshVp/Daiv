@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../../../utils/constants/assets_path.dart';
 import '../../data/album_model.dart' as album;
 import '../../data/artist_model.dart' as artist;
 import '../widgets/aarti_widget.dart';
@@ -71,205 +72,188 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => _musicBloc),
-        BlocProvider(create: (context) => _musicBloc)
+        BlocProvider(create: (context) => _musicBloc),
       ],
-      child: BlocListener<MusicBloc, MusicState>(
-        listener: (context, state) {
-          if (state is FetchMusicCategoryState) {
-            musicCategory = state.musicCategory;
-          }
-          if (state is ShowLoadingIndicator) {
-            isCategoryLoading = true;
-          }
-          if (state is HideLoadingIndicator) {
-            isCategoryLoading = false;
-          }
-          if (state is FetchMusicCategoryByIdState) {
-            showCategoryMusic = true;
-            songResponseList = state.songResponseList;
-            selectedTab = state.id;
-          }
-          if (state is DailyMixLoadingIndicator) {
-            isDailyMix = true;
-          }
-          if (state is DailyMixHideLoadingIndicator) {
-            isDailyMix = false;
-          }
-          if (state is DailyMixSongListState) {
-            isDailyMix = false;
-            dailyMixSongs = state.songs;
-          }
-          if (state is UserPlaylist) {
-            playlist = state.playList;
-          }
-          if (state is FetchPopularAlbumsState) {
-            albums = state.albums;
-          }
-          if (state is FetchArtistsState) {
-            artists = state.artists;
-          }
-        },
-        child:Scaffold(
-          backgroundColor: Colors.white,
-          appBar: CustomAppBar(
-            title: appLocalization.music,
-            notificationIcon: true,
-            searchIcon: false,
-            favIcon: true,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              AssetsPath.commonBg,
+              fit: BoxFit.cover,
+            ),
           ),
-          body: SingleChildScrollView(
-            child: BlocBuilder<MusicBloc, MusicState>(
-              builder: (context, state) {
-                return Column(
-                  children: [
-                    isCategoryLoading
-                        ? const Center(
-                            child: CircularProgressIndicator(),
-                          )
-                        : Visibility(
-                            visible: musicCategory.isNotEmpty,
-                            child: CategoryGrid(
-                              selectedId: selectedTab,
-                              categories: musicCategory,
-                              onCategorySelected: (categoryName) {
-                                _musicBloc.add(
-                                    FetchMusicCategoryById(id: categoryName));
-                              },
-                            ),
-                          ),
-                    // CreatePlaylistWidget
-                    if (showCategoryMusic) ...[
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 8.0),
-                        child: MusicList(
-                          categoryName: "",
-                          musicData: songResponseList,
+          Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: CustomAppBar(
+              title: appLocalization.music,
+              notificationIcon: true,
+              searchIcon: false,
+              favIcon: true,
+            ),
+            body: SingleChildScrollView(
+              child: BlocBuilder<MusicBloc, MusicState>(
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      SingleChildScrollView(
+                        child: BlocBuilder<MusicBloc, MusicState>(
+                          builder: (context, state) {
+                            return Column(
+                              children: [
+                                isCategoryLoading
+                                    ? const Center(
+                                  child: CircularProgressIndicator(),
+                                )
+                                    : Visibility(
+                                  visible: musicCategory.isNotEmpty,
+                                  child: CategoryGrid(
+                                    selectedId: selectedTab,
+                                    categories: musicCategory,
+                                    onCategorySelected: (categoryName) {
+                                      _musicBloc.add(
+                                          FetchMusicCategoryById(id: categoryName));
+                                    },
+                                  ),
+                                ),
+                                // CreatePlaylistWidget
+                                if (showCategoryMusic) ...[
+                                  MusicList(
+                                    categoryName: "",
+                                    musicData: songResponseList,
+                                  ),
+                                ],
+
+                                if (!showCategoryMusic) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16.0, vertical: 8.0),
+                                    child: playlist.isNotEmpty
+                                        ? PlayListWidget(playlist: playlist)
+                                        : GestureDetector(
+                                        onTap: !AuthService.isLoggedIn
+                                            ? () => showLoginPromptDialog(context)
+                                            : () {
+                                          context.push(Routes.createPlayList,
+                                              extra: PlayListArgs());
+                                        },
+                                        child: const CreatePlaylistWidget()),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16.0, vertical: 0.0),
+                                    child: isDailyMix
+                                        ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                        : DailyMixWidget(mixes: dailyMixSongs),
+                                  ),
+                                  if (albums != null)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8.0, vertical: 8.0),
+                                      child: PopularAlbumsWidget(albums: albums!),
+                                    ),
+                                  if (artists != null)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20, vertical: 20),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          CommonSeeMoreListTile(
+                                            txt: appLocalization.popularArtist,
+                                            isSeeMore: true,
+                                            onTap: () {
+                                              context.push(Routes.albumsArtistsListScreen,
+                                                  extra: AlbumsArtistListArgs(
+                                                    null,
+                                                    artists,
+                                                    appLocalization.popularArtist,
+                                                    false,
+                                                  ));
+                                            },
+                                            seeMoreText: appLocalization.seeMore,
+                                          ),
+                                          const SizedBox(height: 12),
+                                          SizedBox(
+                                            height: 120,
+                                            child: ListView.builder(
+                                              shrinkWrap: true,
+                                              scrollDirection: Axis.horizontal,
+                                              itemCount: artists?.content.length ?? 0,
+                                              itemBuilder: (context, index) {
+                                                final artist = artists?.content[index];
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    context.push(
+                                                      Routes.musicListPage,
+                                                      extra: MusicListArgs(
+                                                          appBarName:
+                                                          artist?.singerName ?? '',
+                                                          songs:artist?.songResponseList ?? [],
+                                                          showArtistName: false),
+                                                    );
+                                                  },
+                                                  child: Container(
+                                                    margin:
+                                                    const EdgeInsets.only(right: 12.0),
+                                                    width: 120,
+                                                    height: 120,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                      BorderRadius.circular(8),
+                                                      image: DecorationImage(
+                                                        image: NetworkImage(
+                                                            artist?.singerImage?.filePath ??
+                                                                ''),
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                    child: Stack(
+                                                      children: [
+                                                        Positioned(
+                                                          bottom: 8,
+                                                          left: 8,
+                                                          child: Text(
+                                                            artist?.singerName ?? '',
+                                                            maxLines: 2,
+                                                            overflow: TextOverflow.ellipsis,
+                                                            style: const TextStyle(
+                                                              color: Colors.white,
+                                                              fontWeight: FontWeight.bold,
+                                                              fontSize: 14,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                ]
+                              ],
+                            );
+                          },
                         ),
                       ),
                     ],
-
-                    if (!showCategoryMusic) ...[
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0, vertical: 8.0),
-                        child: playlist.isNotEmpty
-                            ? PlayListWidget(playlist: playlist)
-                            : GestureDetector(
-                                onTap: !AuthService.isLoggedIn
-                                    ? () => showLoginPromptDialog(context)
-                                    : () {
-                                        context.push(Routes.createPlayList,
-                                            extra: PlayListArgs());
-                                      },
-                                child: const CreatePlaylistWidget()),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0, vertical: 0.0),
-                        child: isDailyMix
-                            ? const Center(
-                                child: CircularProgressIndicator(),
-                              )
-                            : DailyMixWidget(mixes: dailyMixSongs),
-                      ),
-                      if (albums != null)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0, vertical: 8.0),
-                          child: PopularAlbumsWidget(albums: albums!),
-                        ),
-                      if (artists != null)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CommonSeeMoreListTile(
-                                txt: appLocalization.popularArtist,
-                                isSeeMore: true,
-                                onTap: () {
-                                  print('popular artist songs');
-                                  context.push(Routes.albumsArtistsListScreen,
-                                      extra: AlbumsArtistListArgs(
-                                        null,
-                                        artists,
-                                        appLocalization.popularArtist,
-                                        false,
-                                      ));
-                                },
-                                seeMoreText: appLocalization.seeMore,
-                              ),
-                              const SizedBox(height: 12),
-                              SizedBox(
-                                height: 120,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: artists?.content.length ?? 0,
-                                  itemBuilder: (context, index) {
-                                    final artist = artists?.content[index];
-                                    return GestureDetector(
-                                      onTap: () {
-                                        context.push(
-                                          Routes.musicListPage,
-                                          extra: MusicListArgs(
-                                              appBarName:
-                                                  artist?.singerName ?? '',
-                                              songs:artist?.songResponseList ?? [],
-                                              showArtistName: false),
-                                        );
-                                      },
-                                      child: Container(
-                                        margin:
-                                            const EdgeInsets.only(right: 12.0),
-                                        width: 120,
-                                        height: 120,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                                artist?.singerImage?.filePath ??
-                                                    ''),
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                        child: Stack(
-                                          children: [
-                                            Positioned(
-                                              bottom: 8,
-                                              left: 8,
-                                              child: Text(
-                                                artist?.singerName ?? '',
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 14,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ]
-                  ],
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
+
+
+
+
+
