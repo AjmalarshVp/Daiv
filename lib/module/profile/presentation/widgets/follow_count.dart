@@ -51,12 +51,12 @@ class FollowersContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       Image.asset(
-                        AssetsPath.myDaivMudraIcon,
-                        width: 21,
-                        height: 21,
+                        AssetsPath.daivMudraHistory,
+                        width: 25.w,
+                        height: 25.h,
                       ),
                       // Text(appLocalization.myMudras(coinsCount), style: style.bold14),
-
+                      8.wGap,
                       Flexible(
                         child: TextWidget(
                           textContent: appLocalization.myMudras(coinsCount),
@@ -119,13 +119,15 @@ class FollowersContainer extends StatelessWidget {
                       '$followers',
                       style: style.bold18!.copyWith(
                         color: const Color(0xFFAE6F29),
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       appLocalization.followers,
-                      style: style.regular14!.copyWith(
+                      style: style.regular18!.copyWith(
                         color: const Color(0xFFAE6F29),
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
@@ -153,13 +155,15 @@ class FollowersContainer extends StatelessWidget {
                       '$following',
                       style: style.bold18!.copyWith(
                         color: const Color(0xFFAE6F29),
+                        fontWeight:FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       appLocalization.following,
-                      style: style.regular14!.copyWith(
+                      style: style.regular18!.copyWith(
                         color: const Color(0xFFAE6F29),
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],

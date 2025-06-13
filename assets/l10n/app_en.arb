@@ -714,5 +714,7 @@
   "doItLater": "I''ll do it Later!",
   "loginNow": "Login Now",
   "dailyDevotion":"Daily Devotion",
-  "muteNotification":"Mute Notification"
+  "muteNotification":"Mute Notification",
+  "editProfile":"Edit Profile",
+  "unfollowed":"Unfollowed"
 }

@@ -88,7 +88,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                                     const Color(0xFF000000).withOpacity(0.14),
                                 blurRadius: 3,
                                 spreadRadius: 1,
-                                offset: const Offset(0, 5),
+                                offset: const Offset(0, 4),
                               ),
                             ]),
                         child: Padding(
@@ -108,7 +108,7 @@ class _MudraHistoryScreenState extends State<MudraHistoryScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(right: 5),
                                     child: Image.asset(
-                                      AssetsPath.mudraCoin,
+                                      AssetsPath.daivMudraHistory,
                                       height: 30,
                                       width: 35,
                                       fit: BoxFit.cover,
