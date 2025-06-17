@@ -22,7 +22,8 @@ class ProductDetailsBloc
     try {
       response = await productDetailsApi.getProductDetails(event.productId);
 
-      List<String> images = response.imagesUrl;
+      List<String> images =[];
+          // response.imagesUrl;
       num discount = response.mrp - response.sellingPrice;
       bool showOff = discount != 0.0;
       String off =

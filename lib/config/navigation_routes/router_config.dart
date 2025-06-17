@@ -237,7 +237,7 @@ final router = GoRouter(
         exploreTemple: state.extra as exploretemple.TempleExploreModel,
         sevaLoading: state.extra as bool ?? false,
         panchangData: state.extra as AstroPanchang,
-        isPanchnagDataLoading:state.extra as bool,
+        isPanchnagDataLoading: state.extra as bool,
       ),
     ),
     GoRoute(
@@ -826,7 +826,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.storeLandingScreen,
-      builder: (context, state) => const StoreLandingScreen(),
+      builder: (context, state) => StoreLandingScreen(
+        panchangData: state.extra as AstroPanchang,
+      ),
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
@@ -845,6 +847,5 @@ final router = GoRouter(
         return PanchangWidget(panchangData: panchangData);
       },
     ),
-
   ],
 );

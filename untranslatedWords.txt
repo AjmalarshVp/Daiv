@@ -26,7 +26,8 @@
     "createYourMandirTagline2",
     "noClipsPosted",
     "purohith",
-    "games"
+    "games",
+    "dailyDevotion"
   ],
 
   "kn": [
@@ -47,6 +48,7 @@
     "createYourMandirTagline2",
     "noClipsPosted",
     "purohith",
-    "games"
+    "games",
+    "dailyDevotion"
   ]
 }

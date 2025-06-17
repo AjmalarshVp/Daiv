@@ -1,10 +1,20 @@
+import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
-import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/dummy.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
+import 'dart:math' as math;
+
 import 'package:go_router/go_router.dart';
+
+import '../../../store_module/presentation/widget/similar_product_widget.dart';
+import 'choose_preferance_widget.dart';
 
 class SelectPujariWidget extends StatefulWidget {
   final String imagePath;
@@ -17,9 +27,9 @@ class SelectPujariWidget extends StatefulWidget {
     required this.imagePath,
     required this.categoryText,
     required this.productName,
-    super.key,
     required this.experiance,
     required this.place,
+    super.key,
   });
 
   @override
@@ -27,144 +37,391 @@ class SelectPujariWidget extends StatefulWidget {
 }
 
 class _SelectPujariWidgetState extends State<SelectPujariWidget> {
+  String selectedPreference = "Without Samagri";
+  String selectedPrize = '0';
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (dynamicItems.isNotEmpty) {
+      selectedPrize = dynamicItems[1]['prize'] ?? '0';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 178,
-      child: Column(
-        children: [
-          Stack(
-            children: [
-              GradientBorderContainer(
-                child: Container(
-                  width: 162,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: GestureDetector(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          height: 130,
-                          width: 138,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.network(
-                              widget.imagePath,
-                              width: 343,
-                              height: 245,
-                              fit: BoxFit.contain,
-                            ),
+    return Padding(
+      padding: const EdgeInsets.all(5.0),
+      child: ExpandableNotifier(
+          child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: ScrollOnExpand(
+          scrollOnExpand: true,
+          scrollOnCollapse: false,
+          child: ExpandablePanel(
+            theme: const ExpandableThemeData(
+              headerAlignment: ExpandablePanelHeaderAlignment.top,
+              tapBodyToCollapse: false,
+              hasIcon: false,
+              iconSize: 40,
+              iconPadding: EdgeInsets.zero,
+              alignment: Alignment.bottomCenter,
+              // tapBodyToExpand: false,
+              // tapHeaderToExpand: tr
+            ),
+            header: Stack(
+              children: [
+                GestureDetector(
+                  onTap: () {},
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      10.wGap,
+                      CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors.grey[200],
+                        child: ClipOval(
+                          child: Image.network(
+                            widget.imagePath,
+                            fit: BoxFit.cover,
+                            width: 80,
+                            height: 80,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(
+                                Icons.error, // or a placeholder image/icon
+                                color: Colors.red,
+                                size: 40,
+                              );
+                            },
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return const SizedBox(
+                                width: 40,
+                                height: 40,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              );
+                            },
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.productName,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                            fontFamily: 'Cabinet Grotesk',
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          widget.experiance,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: 'Manrope',
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                        const SizedBox(
-                          height: 2,
-                        ),
-                        Text(
-                          widget.place,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'Cabinet Grotesk',
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
+                      ),
+
+                      // CircleAvatar(
+                      //   radius: 40,
+                      //   backgroundImage: NetworkImage(
+                      //     widget.imagePath,
+                      //   ),
+                      // ),
+                      20.wGap,
+                      GestureDetector(
+                        onTap: () {},
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SvgPicture.asset(
-                              SvgIcons.starIcon,
-                              height: 16,
-                              width: 16,
-                              fit: BoxFit.cover,
-                            ),
-                            SizedBox(
-                              width: 2,
-                            ),
+                            const SizedBox(height: 8),
                             Text(
-                              widget.categoryText,
+                              widget.productName,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 19,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black,
+                                fontFamily: 'CabinetGrotesk',
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              "Experience :${widget.experiance}",
+                              style: const TextStyle(
+                                fontSize: 14,
                                 color: Colors.grey,
+                                fontWeight: FontWeight.w400,
                                 fontFamily: 'Manrope',
                               ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
                             ),
+                            const SizedBox(
+                              height: 2,
+                            ),
+                            Text(
+                              widget.place,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: 'Manrope',
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
+
+                            // const SizedBox(height: 4),
+                            // Row(
+                            //   mainAxisAlignment: MainAxisAlignment.start,
+                            //   children: [
+                            //     SvgPicture.asset(
+                            //       SvgIcons.starIcon,
+                            //       height: 16,
+                            //       width: 16,
+                            //       fit: BoxFit.cover,
+                            //     ),
+                            //     const SizedBox(
+                            //       width: 2,
+                            //     ),
+                            //     Text(
+                            //       widget.categoryText,
+                            //       style: const TextStyle(
+                            //         fontSize: 12,
+                            //         color: Colors.grey,
+                            //         fontFamily: 'Manrope',
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
+                            7.hGap,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                CommonElevatedButton(
+                                  label: "Book Now",
+                                  height: 35,
+                                  width: 120,
+                                  onPressed: () {
+                                    showCustomBottomSheet(
+                                      context: context,
+                                      message: 'ajmal',
+                                      isError: true,
+                                    );
+                                  },
+                                ),
+                                70.wGap,
+                              ],
+                            ),
+                            20.hGap,
                           ],
                         ),
-                        const SizedBox(height: 4),
-                        GestureDetector(
-                          onTap: () {
-                            context.push(
-                              Routes.pujariProfileScreen,
-                              extra: SelectPujariArgs(
-                                pujariName: widget.productName,
-                                experiance: widget.experiance,
-                                place: widget.place,
-                                ratings: widget.categoryText,
-                                imagepath: widget.imagePath,
-                              ),
-                            );
-                          },
-                          child: const Text(
-                            "See Profile",
-                            style: TextStyle(
-                              color: Color(0xFFFFA06329),
-                              decoration: TextDecoration.underline,
-                              decorationColor: Color(0xFFFFA06329),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  right: 10,
+                  top: 20,
+                  child: ExpandableIcon(
+                    theme: const ExpandableThemeData(
+                      expandIcon: Icons.keyboard_arrow_down,
+                      collapseIcon: Icons.keyboard_arrow_up,
+                      iconColor: Colors.black87,
+                      iconSize: 28.0,
+                      iconRotationAngle: math.pi / 2,
+                      iconPadding: EdgeInsets.only(right: 5),
+                      hasIcon: true,
+                      tapHeaderToExpand: true,
+                      tapBodyToExpand: true,
                     ),
                   ),
                 ),
+                Positioned(
+                    right: 15,
+                    bottom: 20,
+                    child: CustomSvgIcons(
+                      icon: SvgIcons.favIcon,
+                      onTap: () {},
+                    ))
+              ],
+            ),
+            collapsed: const SizedBox(),
+            expanded: PujariProfileScreen(
+              args: SelectPujariArgs(
+                pujariName: widget.productName,
+                experiance: widget.experiance,
+                place: widget.place,
+                ratings: widget.categoryText,
+                imagepath: widget.imagePath,
               ),
-              Positioned(
-                top: 20,
-                right: 10,
-                child: SvgPicture.asset(
-                  SvgIcons.favIcon,
-                  height: 20,
-                  width: 20,
+            ),
+            builder: (_, collapsed, expanded) {
+              return Padding(
+                padding: const EdgeInsets.only(left: 0, right: 0, bottom: 0),
+                child: Expandable(
+                  collapsed: collapsed,
+                  expanded: expanded,
+                  theme: const ExpandableThemeData(crossFadePoint: 0),
                 ),
-              ),
-            ],
+              );
+            },
           ),
-        ],
+        ),
+      )),
+    );
+  }
+
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required bool isError,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      showDragHandle: false,
+      isDismissible: false,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 300.h,
+        outerPadding: EdgeInsets.zero,
+        widget: StatefulBuilder(builder: (context, StateSetter setState) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              20.hGap,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'Choose Preferance',
+                      style: TextStyle(
+                        fontFamily: 'CabinetGrotesk',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: CustomSvgIcons(
+                      icon: SvgIcons.closeIcon,
+                      height: 15,
+                      color: Colors.black,
+                      onTap: () => context.pop(),
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              Row(
+                children: [
+                  Align(
+                    child: Wrap(
+                      alignment: WrapAlignment.start,
+                      spacing: 18,
+                      runSpacing: 10,
+                      children: dynamicItems.map((item) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 1.0, top: 1.0),
+                          // Vertical padding
+                          child: CreatePreferWidget(
+                            prize: item['prize'] ?? '0',
+                            name: item['name'] ?? '',
+                            isSelected: selectedPreference == item['name'],
+                            onSelected: () {
+                              setState(() {
+                                selectedPreference = item['name']!;
+                                selectedPrize = item['prize']!;
+                              });
+                            },
+                            isDisable: true,
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+
+              // if (selectedPreference == "With Samagri") ...[
+              //   const Padding(
+              //     padding: EdgeInsets.only(left: 16, bottom: 16, top: 16),
+              //     child: Text(
+              //       'Recommended Puja Samagri',
+              //       style: TextStyle(
+              //         fontFamily: 'Cabinet Grotesk',
+              //         fontWeight: FontWeight.w700,
+              //         fontSize: 16,
+              //       ),
+              //     ),
+              //   ),
+              //   SizedBox(
+              //     height: 100,
+              //     child: ListView.builder(
+              //       scrollDirection: Axis.horizontal,
+              //       itemCount: products.length,
+              //       itemBuilder: (context, index) {
+              //         return Padding(
+              //           padding: const EdgeInsets.only(right: 12.0, left: 8),
+              //           child: SimilarProducts(
+              //             productName: products[index]['name']!,
+              //             rating: products[index]['rating']!,
+              //             productPrize: products[index]['price']!,
+              //             image: products[index]['image']!,
+              //             productRating: products[index]['productRating']!,
+              //           ),
+              //         );
+              //       },
+              //     ),
+              //   ),
+              // ],
+              // SizedBox(
+              //   height: 16,
+              // ),
+              Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Container(
+                  //   width: 60.w,
+                  //   height: 46,
+                  //   child: Column(
+                  //     crossAxisAlignment: CrossAxisAlignment.start,
+                  //     children: [
+                  //       const Text(
+                  //         'You Pay',
+                  //         style: TextStyle(
+                  //           fontSize: 16,
+                  //           fontWeight: FontWeight.w500,
+                  //           color: Colors.grey,
+                  //         ),
+                  //       ),
+                  //       Text(
+                  //         selectedPrize,
+                  //         style: const TextStyle(
+                  //           fontSize: 16,
+                  //           fontWeight: FontWeight.bold,
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  Container(
+                    width: MediaQuery.of(context).size.width - 50.w,
+                    height: 55,
+                    child: CommonElevatedButton(
+                      onPressed: () {
+                        context.pop();
+                        context.push(
+                          Routes.myCartPujariScreen,
+                          extra: MyCartPujariArgs(
+                            imagepath: widget.imagePath,
+                            pujariName: widget.productName,
+                            selectedPrize: selectedPrize,
+                            selectedPreference: selectedPreference,
+                          ),
+                        );
+                      },
+                      label: 'Book',
+                    ),
+                  ),
+                ],
+              )
+            ],
+          );
+        }),
       ),
     );
   }

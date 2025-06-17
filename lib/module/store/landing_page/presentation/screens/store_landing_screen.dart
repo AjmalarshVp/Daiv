@@ -1,5 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
@@ -18,10 +21,23 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+// import '../../../../../utils/common_widgets/common_border_widget.dart';
+import '../../../../../utils/common_widgets/custom_border_widget.dart';
+
+// import '../../../../../utils/common_widgets/common_border.dart';
+import '../../../../astro/data/models/astro_panchang_model.dart';
 
 class StoreLandingScreen extends StatefulWidget {
-  const StoreLandingScreen({super.key});
+  const StoreLandingScreen({
+    super.key,
+    required this.panchangData,
+  });
+
+  final AstroPanchang? panchangData;
 
   @override
   StoreLandingScreenState createState() => StoreLandingScreenState();
@@ -29,17 +45,29 @@ class StoreLandingScreen extends StatefulWidget {
 
 class StoreLandingScreenState extends State<StoreLandingScreen> {
   String? selectedCategoryName;
+  final ScrollController _scrollController = ScrollController();
+  bool isSearchBarPinned = false;
+  bool isLoadingBanner = true;
+  List<HomeBanner> banner = [];
+  int _currentBannerIndex = 0;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {});
+    _scrollController.addListener(() {
+      if (_scrollController.offset > 60 && !isSearchBarPinned) {
+        setState(() => isSearchBarPinned = true);
+      } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
+        setState(() => isSearchBarPinned = false);
+      }
+    });
   }
 
   final ValueNotifier<int> _currentIndex = ValueNotifier(0);
 
   final List<Map<String, String>> categories = [
-    {'image': AssetsPath.idols, 'text': 'Pujari'},
+    {'image': AssetsPath.category3, 'text': 'Pujari'},
     {'image': AssetsPath.kit, 'text': 'Samagri'},
     {'image': AssetsPath.more, 'text': 'More'},
   ];
@@ -63,223 +91,449 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
     });
   }
 
+  Future<void> _launchUrl(Uri url) async {
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (BuildContext context) =>
-          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-      child: CustomScaffold(
-        appBar: CustomAppBar(
-          title: '',
-          leadingWidth: 190.w,
-          leadingWidget: GestureDetector(
-            onTap: () {
-              context.push(Routes.profileLandingPage);
-            },
-            child: BlocBuilder<ProfileBloc, ProfileState>(
-              builder: (context, state) {
-                if (state is UserProfileLoadedState ||
-                    state is UserProfileLoadedState) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      10.wGap,
-                      if (state.userProfile.profilePicturePath != null)
-                        CircleAvatar(
-                          radius: 23,
-                          backgroundImage: NetworkImage(
-                              state.userProfile.profilePicturePath),
-                        )
-                      else
-                        const CircleAvatar(
-                          radius: 23,
-                          backgroundImage: AssetImage(AssetsPath.daivLogo),
-                        ),
-                      10.wGap,
-                      Text(
-                        "Hi, ${state.userProfile.fullName ?? ''}",
-                        style: Theme.of(context)
-                            .extension<TextStyleThemeExtension>()
-                            ?.medium16!
-                            .copyWith(
-                              color: Colors.black,
-                            ),
-                      )
-                    ],
-                  );
-                }
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    10.wGap,
-                    const CircleAvatar(
-                      radius: 23,
-                      backgroundImage: AssetImage(AssetsPath.daivLogo),
-                    ),
-                    10.wGap,
-                    Text(
-                      "Hi, ",
-                      style: Theme.of(context)
-                          .extension<TextStyleThemeExtension>()
-                          ?.medium16!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
-                    )
-                  ],
-                );
-              },
-            ),
-          ),
-          notificationIcon: true,
-          searchIcon: true,
-          cartIcon: false,
-        ),
-        body: BlocBuilder<CartBloc, CartState>(builder: (context, state) {
-          return Container(
-            // decoration: const BoxDecoration(
-            //   image: DecorationImage(
-            //     image: AssetImage(AssetsPath.bg),
-            //     fit: BoxFit.cover,
-            //   ),
-            // ),
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: SafeArea(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return CustomScaffold(
+      body: Padding(
+        padding: EdgeInsets.all(10.w),
+        child: SafeArea(
+          child: BlocProvider(
+            create: (BuildContext context) =>
+                CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                SliverToBoxAdapter(
+                    child: GreetingHeader(
+                  userName: "....",
+                  panchangData: widget.panchangData,
+                  isLoading: true,
+                  isGreeting: true,
+                )),
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
+                ),
+
+                SliverToBoxAdapter(
+                  child: BlocBuilder<CartBloc, CartState>(
+                      builder: (context, state) {
+                    return Padding(
+                      padding: EdgeInsets.all(12.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          StoreLandingWidget(
-                            imagePath: categories[0]['image']!,
-                            categoryText: categories[0]['text']!,
-                            onCategorySelected: () {
-                              context.push(Routes.pujariLandingScreen);
-                            },
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              GradientBorderContainer(
+                                padding: EdgeInsets.zero,
+                                // width: MediaQuery.of(context).size.width / 2 -
+                                //     30.w,
+                                height: 63.h,
+                                borderRadius: 7,
+                                gradientColors: const [
+                                  Color(0xFFFFEAAE),
+                                  Color(0xFFCD9738)
+                                ],
+                                child: StoreLandingWidget(
+                                  imagePath: categories[0]['image']!,
+                                  categoryText: categories[0]['text']!,
+                                  onCategorySelected: () {
+                                    context.push(Routes.pujariLandingScreen);
+                                  },
+                                ),
+                              ),
+                              GradientBorderContainer(
+                                padding: EdgeInsets.zero,
+                                height: 63.h,
+                                borderRadius: 7,
+                                // width: MediaQuery.of(context).size.width / 2 -
+                                //     30.w,
+                                gradientColors: const [
+                                  Color(0xFFFFEAAE),
+                                  Color(0xFFCD9738)
+                                ],
+                                child: StoreLandingWidget(
+                                  imagePath: categories[1]['image']!,
+                                  categoryText: categories[1]['text']!,
+                                  onCategorySelected: () {
+                                    context.push(
+                                        Routes.productsAndCategoryScreen,
+                                        extra: ProductsCategoryScreenArgs(
+                                            context: context));
+                                  },
+                                ),
+                              ),
+
+                              // StoreLandingWidget(
+                              //   imagePath: categories[2]['image']!,
+                              //   categoryText: categories[2]['text']!,
+                              //   onCategorySelected: () {
+                              //     context.push(Routes.mainCategoriesScreen,
+                              //         extra: MoreCategoriesScreenArgs(
+                              //             context: context));
+                              //   },
+                              // )
+                            ],
                           ),
-                          StoreLandingWidget(
-                            imagePath: categories[1]['image']!,
-                            categoryText: categories[1]['text']!,
-                            onCategorySelected: () {
-                              context.push(Routes.productsAndCategoryScreen,
-                                  extra: ProductsCategoryScreenArgs(
-                                      context: context));
-                            },
-                          ),
-                          StoreLandingWidget(
-                            imagePath: categories[2]['image']!,
-                            categoryText: categories[2]['text']!,
-                            onCategorySelected: () {
-                              context.push(Routes.mainCategoriesScreen,
-                                  extra: MoreCategoriesScreenArgs(
-                                      context: context));
-                            },
-                          )
+                          isLoadingBanner
+                              ? SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.2,
+                                  child: Center(
+                                      child: CircularProgressIndicator(
+                                    color: Theme.of(context).primaryColor,
+                                  )),
+                                )
+                              : banner.isNotEmpty
+                                  ? Padding(
+                                      padding: EdgeInsets.only(
+                                          right: 10.w, left: 10.w, bottom: 5.h),
+                                      child: FlutterCarousel.builder(
+                                        itemCount: banner.length,
+                                        itemBuilder: (BuildContext context,
+                                            int itemIndex, int pageViewIndex) {
+                                          return GestureDetector(
+                                            onTap: banner[itemIndex]
+                                                            .redirectUrl !=
+                                                        null &&
+                                                    banner[itemIndex]
+                                                        .redirectUrl!
+                                                        .isNotEmpty
+                                                ? () {
+                                                    final Uri _url = Uri.parse(
+                                                        banner[itemIndex]
+                                                                .redirectUrl ??
+                                                            "");
+                                                    _launchUrl(_url);
+                                                  }
+                                                : () {},
+                                            child: Padding(
+                                              padding: EdgeInsets.all(4.0.w),
+                                              child: Container(
+                                                height: MediaQuery.of(context)
+                                                        .size
+                                                        .height *
+                                                    0.2,
+                                                decoration: BoxDecoration(
+                                                    // color: Colors.red,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            15),
+                                                    image: DecorationImage(
+                                                        image: NetworkImage(
+                                                          banner[itemIndex]
+                                                                  .bannerUrl ??
+                                                              "",
+                                                        ),
+                                                        fit: BoxFit.fill)),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        options: FlutterCarouselOptions(
+                                          onPageChanged: (index, reason) {
+                                            setState(() {
+                                              _currentBannerIndex = index;
+                                            });
+                                          },
+                                          showIndicator: false,
+                                          autoPlay: true,
+                                          viewportFraction: 1,
+                                          floatingIndicator: false,
+                                          // showIndicator: false,
+                                          indicatorMargin: 10,
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.178,
+                                          slideIndicator:
+                                              CircularSlideIndicator(
+                                            slideIndicatorOptions:
+                                                SlideIndicatorOptions(
+                                              indicatorRadius: 4,
+                                              itemSpacing: 13,
+                                              currentIndicatorColor:
+                                                  Theme.of(context)
+                                                      .primaryColor,
+                                              indicatorBackgroundColor:
+                                                  Theme.of(context)
+                                                      .primaryColor
+                                                      .withOpacity(0.5),
+                                              enableAnimation: true,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  : const SizedBox(),
+                          20.hGap,
+                          // BlocProvider(
+                          //   create: (BuildContext context) => BannerBloc(
+                          //       storeLandingApi: StoreLandingApiImpl())
+                          //     ..add(GetBanner()),
+                          //   child: BlocBuilder<BannerBloc, BannerState>(
+                          //       builder: (context, state) {
+                          //     if (state is Banners) {
+                          //       return Column(
+                          //         children: [
+                          //           CarouselSlider.builder(
+                          //             itemCount: state.data.banners.length,
+                          //             itemBuilder: (BuildContext context,
+                          //                 int index, int realIndex) {
+                          //               final BannerModel banner =
+                          //                   state.data.banners[index];
+                          //               updateDot(index);
+                          //
+                          //               return GestureDetector(
+                          //                 onTap: () {
+                          //                   if (state.data.banners[index]
+                          //                           .subCategoryId !=
+                          //                       null) {
+                          //                     context.push(
+                          //                       Routes.productsScreen,
+                          //                       extra: ProductsScreenArgs(
+                          //                           context: context,
+                          //                           subCategoryId: state
+                          //                               .data
+                          //                               .banners[index]
+                          //                               .subCategoryId!,
+                          //                           name: 'Products'),
+                          //                     );
+                          //                   }
+                          //                 },
+                          //                 child: Image.network(
+                          //                   banner.image,
+                          //                   errorBuilder: (context, _, __) {
+                          //                     return const SizedBox();
+                          //                   },
+                          //                   loadingBuilder:
+                          //                       (context, child, __) {
+                          //                     return SizedBox(
+                          //                       child: child,
+                          //                     );
+                          //                   },
+                          //                 ),
+                          //               );
+                          //             },
+                          //             options: CarouselOptions(
+                          //               height: 230.h,
+                          //               enlargeCenterPage: true,
+                          //               autoPlay: true,
+                          //               autoPlayInterval:
+                          //                   const Duration(seconds: 3),
+                          //               autoPlayAnimationDuration:
+                          //                   const Duration(
+                          //                       milliseconds: 800),
+                          //               viewportFraction: 1.0,
+                          //               initialPage: 0,
+                          //             ),
+                          //           ),
+                          //           10.hGap,
+                          //           ValueListenableBuilder(
+                          //             valueListenable: _currentIndex,
+                          //             builder: (context, value, _) {
+                          //               return Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.center,
+                          //                 children: List.generate(
+                          //                     state.data.banners.length,
+                          //                     (index) {
+                          //                   return Container(
+                          //                     margin: const EdgeInsets
+                          //                         .symmetric(
+                          //                         horizontal: 4.0),
+                          //                     width: value == index
+                          //                         ? 12.0
+                          //                         : 8.0,
+                          //                     height: 8.0,
+                          //                     decoration: BoxDecoration(
+                          //                       color: value == index
+                          //                           ? const Color(
+                          //                               0xFF8C5E26)
+                          //                           : Colors.grey,
+                          //                       shape: BoxShape.circle,
+                          //                     ),
+                          //                   );
+                          //                 }),
+                          //               );
+                          //             },
+                          //           ),
+                          //         ],
+                          //       );
+                          //     } else {
+                          //       return const StoreCardDiolog();
+                          //     }
+                          //   }),
+                          // )
                         ],
                       ),
-                      20.hGap,
-                      BlocProvider(
-                        create: (BuildContext context) =>
-                            BannerBloc(storeLandingApi: StoreLandingApiImpl())
-                              ..add(GetBanner()),
-                        child: BlocBuilder<BannerBloc, BannerState>(
-                            builder: (context, state) {
-                          if (state is Banners) {
-                            return Column(
-                              children: [
-                                CarouselSlider.builder(
-                                  itemCount: state.data.banners.length,
-                                  itemBuilder: (BuildContext context, int index,
-                                      int realIndex) {
-                                    final BannerModel banner =
-                                        state.data.banners[index];
-                                    updateDot(index);
-
-                                    return GestureDetector(
-                                      onTap: () {
-                                        if (state.data.banners[index]
-                                                .subCategoryId !=
-                                            null) {
-                                          context.push(
-                                            Routes.productsScreen,
-                                            extra: ProductsScreenArgs(
-                                                context: context,
-                                                subCategoryId: state
-                                                    .data
-                                                    .banners[index]
-                                                    .subCategoryId!,
-                                                name: 'Products'),
-                                          );
-                                        }
-                                      },
-                                      child: Image.network(
-                                        banner.image,
-                                        errorBuilder: (context, _, __) {
-                                          return const SizedBox();
-                                        },
-                                        loadingBuilder: (context, child, __) {
-                                          return SizedBox(
-                                            child: child,
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                  options: CarouselOptions(
-                                    height: 230.h,
-                                    enlargeCenterPage: true,
-                                    autoPlay: true,
-                                    autoPlayInterval:
-                                        const Duration(seconds: 3),
-                                    autoPlayAnimationDuration:
-                                        const Duration(milliseconds: 800),
-                                    viewportFraction: 1.0,
-                                    initialPage: 0,
-                                  ),
-                                ),
-                                10.hGap,
-                                ValueListenableBuilder(
-                                  valueListenable: _currentIndex,
-                                  builder: (context, value, _) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: List.generate(
-                                          state.data.banners.length, (index) {
-                                        return Container(
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 4.0),
-                                          width: value == index ? 12.0 : 8.0,
-                                          height: 8.0,
-                                          decoration: BoxDecoration(
-                                            color: value == index
-                                                ? const Color(0xFF8C5E26)
-                                                : Colors.grey,
-                                            shape: BoxShape.circle,
-                                          ),
-                                        );
-                                      }),
-                                    );
-                                  },
-                                ),
-                              ],
-                            );
-                          } else {
-                            return const StoreCardDiolog();
-                          }
-                        }),
-                      )
-                    ],
-                  ),
-                ),
-              ),
+                    );
+                  }),
+                )
+                // CustomScaffold(
+                //   body: BlocBuilder<CartBloc, CartState>(builder: (context, state) {
+                //     return Container(
+                //       // decoration: const BoxDecoration(
+                //       //   image: DecorationImage(
+                //       //     image: AssetImage(AssetsPath.bg),
+                //       //     fit: BoxFit.cover,
+                //       //   ),
+                //       // ),
+                //       child: Padding(
+                //         padding: const EdgeInsets.all(16.0),
+                //         child: SafeArea(
+                //           child: SingleChildScrollView(
+                //             child: Column(
+                //               crossAxisAlignment: CrossAxisAlignment.start,
+                //               mainAxisSize: MainAxisSize.min,
+                //               children: [
+                //                 Row(
+                //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //                   children: [
+                //                     StoreLandingWidget(
+                //                       imagePath: categories[0]['image']!,
+                //                       categoryText: categories[0]['text']!,
+                //                       onCategorySelected: () {
+                //                         context.push(Routes.pujariLandingScreen);
+                //                       },
+                //                     ),
+                //                     StoreLandingWidget(
+                //                       imagePath: categories[1]['image']!,
+                //                       categoryText: categories[1]['text']!,
+                //                       onCategorySelected: () {
+                //                         context.push(Routes.productsAndCategoryScreen,
+                //                             extra: ProductsCategoryScreenArgs(
+                //                                 context: context));
+                //                       },
+                //                     ),
+                //                     StoreLandingWidget(
+                //                       imagePath: categories[2]['image']!,
+                //                       categoryText: categories[2]['text']!,
+                //                       onCategorySelected: () {
+                //                         context.push(Routes.mainCategoriesScreen,
+                //                             extra: MoreCategoriesScreenArgs(
+                //                                 context: context));
+                //                       },
+                //                     )
+                //                   ],
+                //                 ),
+                //                 20.hGap,
+                //                 BlocProvider(
+                //                   create: (BuildContext context) => BannerBloc(
+                //                       storeLandingApi: StoreLandingApiImpl())
+                //                     ..add(GetBanner()),
+                //                   child: BlocBuilder<BannerBloc, BannerState>(
+                //                       builder: (context, state) {
+                //                     if (state is Banners) {
+                //                       return Column(
+                //                         children: [
+                //                           CarouselSlider.builder(
+                //                             itemCount: state.data.banners.length,
+                //                             itemBuilder: (BuildContext context,
+                //                                 int index, int realIndex) {
+                //                               final BannerModel banner =
+                //                                   state.data.banners[index];
+                //                               updateDot(index);
+                //
+                //                               return GestureDetector(
+                //                                 onTap: () {
+                //                                   if (state.data.banners[index]
+                //                                           .subCategoryId !=
+                //                                       null) {
+                //                                     context.push(
+                //                                       Routes.productsScreen,
+                //                                       extra: ProductsScreenArgs(
+                //                                           context: context,
+                //                                           subCategoryId: state
+                //                                               .data
+                //                                               .banners[index]
+                //                                               .subCategoryId!,
+                //                                           name: 'Products'),
+                //                                     );
+                //                                   }
+                //                                 },
+                //                                 child: Image.network(
+                //                                   banner.image,
+                //                                   errorBuilder: (context, _, __) {
+                //                                     return const SizedBox();
+                //                                   },
+                //                                   loadingBuilder:
+                //                                       (context, child, __) {
+                //                                     return SizedBox(
+                //                                       child: child,
+                //                                     );
+                //                                   },
+                //                                 ),
+                //                               );
+                //                             },
+                //                             options: CarouselOptions(
+                //                               height: 230.h,
+                //                               enlargeCenterPage: true,
+                //                               autoPlay: true,
+                //                               autoPlayInterval:
+                //                                   const Duration(seconds: 3),
+                //                               autoPlayAnimationDuration:
+                //                                   const Duration(milliseconds: 800),
+                //                               viewportFraction: 1.0,
+                //                               initialPage: 0,
+                //                             ),
+                //                           ),
+                //                           10.hGap,
+                //                           ValueListenableBuilder(
+                //                             valueListenable: _currentIndex,
+                //                             builder: (context, value, _) {
+                //                               return Row(
+                //                                 mainAxisAlignment:
+                //                                     MainAxisAlignment.center,
+                //                                 children: List.generate(
+                //                                     state.data.banners.length,
+                //                                     (index) {
+                //                                   return Container(
+                //                                     margin:
+                //                                         const EdgeInsets.symmetric(
+                //                                             horizontal: 4.0),
+                //                                     width:
+                //                                         value == index ? 12.0 : 8.0,
+                //                                     height: 8.0,
+                //                                     decoration: BoxDecoration(
+                //                                       color: value == index
+                //                                           ? const Color(0xFF8C5E26)
+                //                                           : Colors.grey,
+                //                                       shape: BoxShape.circle,
+                //                                     ),
+                //                                   );
+                //                                 }),
+                //                               );
+                //                             },
+                //                           ),
+                //                         ],
+                //                       );
+                //                     } else {
+                //                       return const StoreCardDiolog();
+                //                     }
+                //                   }),
+                //                 )
+                //               ],
+                //             ),
+                //           ),
+                //         ),
+                //       ),
+                //     );
+                //   }),
+                // ),
+              ],
             ),
-          );
-        }),
+          ),
+        ),
       ),
     );
   }

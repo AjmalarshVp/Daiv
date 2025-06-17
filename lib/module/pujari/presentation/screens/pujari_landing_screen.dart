@@ -4,6 +4,7 @@ import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart
 import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/pujari/presentation/widgets/pujari_card_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -23,6 +24,7 @@ class PujariLandingScreen extends StatefulWidget {
 
 class PujariLandingScreenState extends State<PujariLandingScreen> {
   late PujariBloc _bloc;
+
   @override
   void initState() {
     _bloc = PujariBloc(PujariRepoImpl())..add(GetAllPujariCategory());
@@ -53,47 +55,56 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
           15.wGap,
         ],
       ),
-      body: Container(
-        width: double.infinity,
-        height: MediaQuery.of(context).size.height,
-        // decoration: const BoxDecoration(
-        //   image: DecorationImage(
-        //     image: AssetImage(AssetsPath.bg),
-        //     fit: BoxFit.cover,
-        //   ),
-        // ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: BlocProvider(
-              create: (context) => _bloc,
-              child: Column(
-                children: [
-                  10.hGap,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Image.asset(
-                        AssetsPath.Group3,
-                        fit: BoxFit.cover,
-                      ),
-                      const SizedBox(width: 5),
-                      const Text(
-                        'Explore puja types and book purohit',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700),
-                      ),
-                    ],
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10.w),
+          child: BlocProvider(
+            create: (context) => _bloc,
+            child: Column(
+              children: [
+                10.hGap,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 0.w),
+                  child: CommonSeeMoreListTile(
+                    txt: "Explore puja types and book purohi",
+                    // appLocalization.exploreTemple,
+                    seeMoreText: "",
+                    isSeeMore: false,
+                    onTap: () {
+                      // context.push(
+                      //   Routes.allExploreTempleScreen,
+                      //   extra: exploreTemples,
+                      // );
+                    },
                   ),
-                  BlocBuilder<PujariBloc, PujariState>(
-                    builder: (context, state) {
-                      if (state is PujariCategoryState) {
-                        return Expanded(
-                          child: ListView.builder(
-                            itemCount: state.data.length,
-                            itemBuilder: (context, index) {
-                              if (state.data[index].subCategories.isNotEmpty) {
-                                return Column(
+                ),
+                10.hGap,
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.start,
+                //   children: [
+                //     Image.asset(
+                //       AssetsPath.Group3,
+                //       fit: BoxFit.cover,
+                //     ),
+                //     const SizedBox(width: 5),
+                //     const Text(
+                //       'Explore puja types and book purohit',
+                //       style: TextStyle(
+                //           fontSize: 16, fontWeight: FontWeight.w700),
+                //     ),
+                //   ],
+                // ),
+                BlocBuilder<PujariBloc, PujariState>(
+                  builder: (context, state) {
+                    if (state is PujariCategoryState) {
+                      return Expanded(
+                        child: ListView.builder(
+                          itemCount: state.data.length,
+                          itemBuilder: (context, index) {
+                            if (state.data[index].subCategories.isNotEmpty) {
+                              return Padding(
+                                padding: EdgeInsets.only(left: 5.w),
+                                child: Column(
                                   children: [
                                     5.hGap,
                                     Row(
@@ -106,15 +117,15 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                         ),
                                         GestureDetector(
                                           onTap: () {
-                                            // context.push(
-                                            //   Routes.pujariListLandingScreen,
-                                            //   extra: PujaListArgs(
-                                            //     categoryName: state
-                                            //         .data[index].categoryName,
-                                            //     id: state
-                                            //         .data[index].categoryId,
-                                            //   ),
-                                            // );
+                                            context.push(
+                                              Routes.pujariListLandingScreen,
+                                              extra: PujaListArgs(
+                                                categoryName: state
+                                                    .data[index].categoryName,
+                                                id: state
+                                                    .data[index].categoryId,
+                                              ),
+                                            );
                                           },
                                           child: const Text(
                                             'See more',
@@ -133,63 +144,58 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                     ),
                                     20.hGap,
                                     SizedBox(
-                                      height: 220.h,
-                                      child: Row(
-                                        children: [
-                                          ListView.separated(
-                                            itemCount: state.data[index]
-                                                .subCategories.length,
-                                            scrollDirection: Axis.horizontal,
-                                            shrinkWrap: true,
-                                            itemBuilder: (context, indexJ) {
-                                              var subData = state
-                                                  .data[index].subCategories;
-                                              return PujariCardWidget(
-                                                assets:
-                                                    subData[indexJ].imageUrl,
-                                                buttonName: subData[indexJ]
-                                                    .subCategoryName,
-                                                onTap: () {
-                                                  // context.push(
-                                                  //   Routes.pujaDetailScreen,
-                                                  //   extra: PoojaDetailArgs(
-                                                  //     pujaType: subData[indexJ]
-                                                  //         .subCategoryName,
-                                                  //     imagePath: subData[indexJ]
-                                                  //         .imageUrl,
-                                                  //     id: subData[indexJ]
-                                                  //         .subCategoryId,
-                                                  //   ),
-                                                  // );
-                                                },
-                                                onButtonTap: () {},
+                                      height: 230.h,
+                                      width: double.infinity,
+                                      child: ListView.separated(
+                                        itemCount: state
+                                            .data[index].subCategories.length,
+                                        scrollDirection: Axis.horizontal,
+                                        shrinkWrap: true,
+                                        itemBuilder: (context, indexJ) {
+                                          var subData =
+                                              state.data[index].subCategories;
+                                          return PujariCardWidget(
+                                            assets: subData[indexJ].imageUrl,
+                                            title:
+                                                subData[indexJ].subCategoryName,
+                                            onTap: () {
+                                              context.push(
+                                                Routes.pujaDetailScreen,
+                                                extra: PoojaDetailArgs(
+                                                  pujaType: subData[indexJ]
+                                                      .subCategoryName,
+                                                  imagePath:
+                                                      subData[indexJ].imageUrl,
+                                                  id: subData[indexJ]
+                                                      .subCategoryId,
+                                                ),
                                               );
                                             },
-                                            separatorBuilder:
-                                                (BuildContext context,
-                                                    int index) {
-                                              return 10.wGap;
-                                            },
-                                          ),
-                                        ],
+                                            onButtonTap: () {},
+                                          );
+                                        },
+                                        separatorBuilder:
+                                            (BuildContext context, int index) {
+                                          return 10.wGap;
+                                        },
                                       ),
                                     ),
                                     5.hGap,
                                   ],
-                                );
-                              } else {
-                                return const SizedBox.shrink();
-                              }
-                            },
-                          ),
-                        );
-                      } else {
-                        return const CircularProgressIndicator();
-                      }
-                    },
-                  ),
-                ],
-              ),
+                                ),
+                              );
+                            } else {
+                              return const SizedBox.shrink();
+                            }
+                          },
+                        ),
+                      );
+                    } else {
+                      return const CircularProgressIndicator();
+                    }
+                  },
+                ),
+              ],
             ),
           ),
         ),

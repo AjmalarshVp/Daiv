@@ -99,7 +99,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
     _motionTabBarController = MotionTabBarController(
       initialIndex: widget.index,
-      length: 5,
+      length: 6,
       vsync: this,
     );
 
@@ -121,7 +121,8 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   TempleExploreModel? exploreTemples;
   AstroPanchang? panchangData;
   List<String> panchangList = [];
-  bool isPanchnagDataLoading=false;
+  bool isPanchnagDataLoading = false;
+
   @override
   void dispose() {
     super.dispose();
@@ -143,14 +144,21 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             initialSelectedTab: "Home",
             // appLocalization.home,
             useSafeArea: true,
-            labels: const ["Home", "Astro", "Clips", "Media", "Seva"],
+            labels: const [
+              "Home",
+              "Astro",
+              "Clips",
+              "Media",
+              "Seva",
+              "Store",
+            ],
             icons: [
               SvgIcons.homeIcon,
               SvgIcons.astroIcon,
               SvgIcons.shanIocn,
               SvgIcons.samajIocn,
               SvgIcons.sevaIcon,
-              // SvgIcons.storeIcon,
+              SvgIcons.storeIcon,
             ],
             badges: const [],
             tabSize: 60,
@@ -179,7 +187,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               appLocalization.clips,
               appLocalization.mesevadia,
               appLocalization.seva,
-              // appLocalization.store
+              appLocalization.store
             ],
           );
         },
@@ -322,13 +330,15 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 panchangData: panchangData,
               ),
               const ReelsLandingPage(),
-               MediaLandingPage(
+              MediaLandingPage(
                 panchangData: panchangData,
               ),
               SevaLandingScreen(
                 panchangData: panchangData,
               ),
-              // const StoreLandingScreen(),
+              StoreLandingScreen(
+                panchangData: panchangData,
+              ),
             ],
           ),
         ),

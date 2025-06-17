@@ -24,31 +24,30 @@ class StoreLandingWidget extends StatelessWidget {
         onCategorySelected.call();
       },
       child: Container(
-        width: 90.w,
-        height: 80.h,
+        width: MediaQuery.of(context).size.width / 2 - 40.w,
+        height: 70.h,
         decoration: BoxDecoration(
-          color: const Color(0xFFE6E6E6),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            9.hGap,
+            // 9.hGap,
             Image.asset(
               imagePath,
-              width: 30.w,
-              height: 30.w,
-              fit: BoxFit.contain,
+              // width: 50.w,
+              // height: 50.w,
+              fit: BoxFit.fill,
             ),
-            5.hGap,
+            7.wGap,
             SizedBox(
-              width: 86.w,
               child: Text(
                 categoryText,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
@@ -56,7 +55,6 @@ class StoreLandingWidget extends StatelessWidget {
                 maxLines: 1,
               ),
             ),
-            9.hGap,
           ],
         ),
       ),
@@ -64,13 +62,9 @@ class StoreLandingWidget extends StatelessWidget {
   }
 }
 
-
-
-
-
-
 class StoreCardDiolog extends StatelessWidget {
   const StoreCardDiolog({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -93,7 +87,6 @@ class StoreCardDiolog extends StatelessWidget {
                     Color(0xFFFFEAAE),
                     Color(0xFFCD9738),
                   ],
-
                 ),
               ),
               child: Container(
@@ -116,8 +109,7 @@ class StoreCardDiolog extends StatelessWidget {
                         height: 116.h,
                         decoration: const BoxDecoration(
                           image: DecorationImage(
-                            image: AssetImage(
-                                'assets/png/flower.png'),
+                            image: AssetImage('assets/png/flower.png'),
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -159,12 +151,13 @@ class StoreCardDiolog extends StatelessWidget {
                                         ],
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
-                                      ).createShader(Rect.fromLTWH(0, 0, 100, 20)),
+                                      ).createShader(
+                                          Rect.fromLTWH(0, 0, 100, 20)),
                                   ),
                                 ),
                               ),
                               8.hGap,
-                               Text(
+                              Text(
                                 '"Blessings, Peace,\n and Prosperity in\n Every Purchase."',
                                 style: style.bold16,
                               ),

@@ -129,53 +129,53 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 258,
-                          child: PageView.builder(
-                            itemCount: details.imagesUrl.length,
-                            onPageChanged: (index) {
-                              setState(() {
-                                _currentIndex = index;
-                              });
-                            },
-                            itemBuilder: (context, index) {
-                              return Image.network(
-                                details.imagesUrl[index],
-                                width: 343,
-                                height: 245,
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, _, __) {
-                                  return const SizedBox();
-                                },
-                                loadingBuilder: (context, child, __) {
-                                  return SizedBox(
-                                    child: child,
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                        ),
+                        // SizedBox(
+                        //   height: 258,
+                        //   child: PageView.builder(
+                        //     itemCount: details.imagesUrl.length,
+                        //     onPageChanged: (index) {
+                        //       setState(() {
+                        //         _currentIndex = index;
+                        //       });
+                        //     },
+                        //     itemBuilder: (context, index) {
+                        //       return Image.network(
+                        //         details.imagesUrl[index],
+                        //         width: 343,
+                        //         height: 245,
+                        //         fit: BoxFit.contain,
+                        //         errorBuilder: (context, _, __) {
+                        //           return const SizedBox();
+                        //         },
+                        //         loadingBuilder: (context, child, __) {
+                        //           return SizedBox(
+                        //             child: child,
+                        //           );
+                        //         },
+                        //       );
+                        //     },
+                        //   ),
+                        // ),
                         const SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children:
-                              List.generate(details.imagesUrl.length, (index) {
-                            return AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              width: _currentIndex == index ? 12.0 : 8.0,
-                              height: 8.0,
-                              decoration: BoxDecoration(
-                                color: _currentIndex == index
-                                    ? const Color(0xFF8C5E26)
-                                    : Colors.grey,
-                                shape: BoxShape.circle,
-                              ),
-                            );
-                          }),
-                        ),
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children:
+                        //       List.generate(details.imagesUrl.length, (index) {
+                        //     return AnimatedContainer(
+                        //       duration: const Duration(milliseconds: 300),
+                        //       margin:
+                        //           const EdgeInsets.symmetric(horizontal: 4.0),
+                        //       width: _currentIndex == index ? 12.0 : 8.0,
+                        //       height: 8.0,
+                        //       decoration: BoxDecoration(
+                        //         color: _currentIndex == index
+                        //             ? const Color(0xFF8C5E26)
+                        //             : Colors.grey,
+                        //         shape: BoxShape.circle,
+                        //       ),
+                        //     );
+                        //   }),
+                        // ),
                         const SizedBox(height: 8),
                         Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -459,13 +459,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         ),
                                       ),
                                       40.wGap,
-                                      Text(
-                                        "${details.packUnitVolume} ${details.packUnit}",
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
+                                      // Text(
+                                      //   "${details.packUnitVolume} ${details.packUnit}",
+                                      //   style: const TextStyle(
+                                      //     fontSize: 16,
+                                      //     fontWeight: FontWeight.w400,
+                                      //   ),
+                                      // ),
                                     ],
                                   ),
                                   15.hGap,
