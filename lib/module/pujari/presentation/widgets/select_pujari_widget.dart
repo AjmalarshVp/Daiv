@@ -193,8 +193,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                   onPressed: () {
                                     showCustomBottomSheet(
                                       context: context,
-                                      message: 'ajmal',
-                                      isError: true,
                                     );
                                   },
                                 ),
@@ -262,8 +260,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
 
   void showCustomBottomSheet({
     required BuildContext context,
-    required String message,
-    required bool isError,
   }) {
     showModalBottomSheet(
       context: context,
@@ -325,7 +321,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                 selectedPrize = item['prize']!;
                               });
                             },
-                            isDisable: true,
+                            isDisable: false,
                           ),
                         );
                       }).toList(),

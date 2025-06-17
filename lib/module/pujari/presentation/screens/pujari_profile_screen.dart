@@ -152,134 +152,134 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
         ),
       ),
       20.hGap,
-      const SizedBox(height: 16),
-      const Padding(
-        padding: EdgeInsets.all(8),
-        child: Text(
-          'Choose Preferance',
-          style: TextStyle(
-            fontFamily: 'Cabinet Grotesk',
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-          ),
-        ),
-      ),
-      const SizedBox(height: 4),
-      Align(
-        alignment: Alignment.topLeft,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 8.0),
-          child: Wrap(
-            alignment: WrapAlignment.start,
-            spacing: 18,
-            runSpacing: 10,
-            children: dynamicItems.map((item) {
-              return Padding(
-                padding: const EdgeInsets.only(
-                    bottom: 16.0, top: 16.0), // Vertical padding
-                child: CreatePreferWidget(
-                  prize: item['prize'] ?? '0',
-                  name: item['name'] ?? '',
-                  isSelected: selectedPreference == item['name'],
-                  onSelected: () {
-                    setState(() {
-                      selectedPreference = item['name']!;
-                      selectedPrize = item['prize']!;
-                    });
-                  },
-                  isDisable: true,
-                ),
-              );
-            }).toList(),
-          ),
-        ),
-      ),
-      if (selectedPreference == "With Samagri") ...[
-        const Padding(
-          padding: EdgeInsets.only(left: 16, bottom: 16, top: 16),
-          child: Text(
-            'Recommended Puja Samagri',
-            style: TextStyle(
-              fontFamily: 'Cabinet Grotesk',
-              fontWeight: FontWeight.w700,
-              fontSize: 16,
-            ),
-          ),
-        ),
-        SizedBox(
-          height: 100,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              return Padding(
-                padding: const EdgeInsets.only(right: 12.0, left: 8),
-                child: SimilarProducts(
-                  productName: products[index]['name']!,
-                  rating: products[index]['rating']!,
-                  productPrize: products[index]['price']!,
-                  image: products[index]['image']!,
-                  productRating: products[index]['productRating']!,
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-      SizedBox(
-        height: 16,
-      ),
-      Padding(
-        padding: const EdgeInsets.only(left: 16, bottom: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Container(
-              width: 102,
-              height: 46,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'You Pay',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.grey,
-                    ),
-                  ),
-                  Text(
-                    selectedPrize,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // const SizedBox(width: 16),
-            // Container(
-            //   width: 250.w,
-            //   height: 55,
-            //   child: CommonElevatedButton(
-            //     onPressed: () {
-            //       context.push(
-            //         Routes.myCartPujariScreen,
-            //         extra: MyCartPujariArgs(
-            //           imagepath: widget.args.imagepath,
-            //           pujariName: widget.args.pujariName,
-            //           selectedPrize: selectedPrize,
-            //           selectedPreference: selectedPreference,
-            //         ),
-            //       );
-            //     },
-            //     label: 'Validate Selection',
-            //   ),
-            // ),
-          ],
-        ),
-      )
+      // const SizedBox(height: 16),
+      // const Padding(
+      //   padding: EdgeInsets.all(8),
+      //   child: Text(
+      //     'Choose Preferance',
+      //     style: TextStyle(
+      //       fontFamily: 'Cabinet Grotesk',
+      //       fontWeight: FontWeight.w700,
+      //       fontSize: 16,
+      //     ),
+      //   ),
+      // ),
+      // const SizedBox(height: 4),
+      // Align(
+      //   alignment: Alignment.topLeft,
+      //   child: Padding(
+      //     padding: const EdgeInsets.only(left: 8.0),
+      //     child: Wrap(
+      //       alignment: WrapAlignment.start,
+      //       spacing: 18,
+      //       runSpacing: 10,
+      //       children: dynamicItems.map((item) {
+      //         return Padding(
+      //           padding: const EdgeInsets.only(
+      //               bottom: 16.0, top: 16.0), // Vertical padding
+      //           child: CreatePreferWidget(
+      //             prize: item['prize'] ?? '0',
+      //             name: item['name'] ?? '',
+      //             isSelected: selectedPreference == item['name'],
+      //             onSelected: () {
+      //               setState(() {
+      //                 selectedPreference = item['name']!;
+      //                 selectedPrize = item['prize']!;
+      //               });
+      //             },
+      //             isDisable: true,
+      //           ),
+      //         );
+      //       }).toList(),
+      //     ),
+      //   ),
+      // ),
+      // if (selectedPreference == "With Samagri") ...[
+      //   const Padding(
+      //     padding: EdgeInsets.only(left: 16, bottom: 16, top: 16),
+      //     child: Text(
+      //       'Recommended Puja Samagri',
+      //       style: TextStyle(
+      //         fontFamily: 'Cabinet Grotesk',
+      //         fontWeight: FontWeight.w700,
+      //         fontSize: 16,
+      //       ),
+      //     ),
+      //   ),
+      //   SizedBox(
+      //     height: 100,
+      //     child: ListView.builder(
+      //       scrollDirection: Axis.horizontal,
+      //       itemCount: products.length,
+      //       itemBuilder: (context, index) {
+      //         return Padding(
+      //           padding: const EdgeInsets.only(right: 12.0, left: 8),
+      //           child: SimilarProducts(
+      //             productName: products[index]['name']!,
+      //             rating: products[index]['rating']!,
+      //             productPrize: products[index]['price']!,
+      //             image: products[index]['image']!,
+      //             productRating: products[index]['productRating']!,
+      //           ),
+      //         );
+      //       },
+      //     ),
+      //   ),
+      // ],
+      // SizedBox(
+      //   height: 16,
+      // ),
+      // Padding(
+      //   padding: const EdgeInsets.only(left: 16, bottom: 8),
+      //   child: Row(
+      //     mainAxisAlignment: MainAxisAlignment.start,
+      //     children: [
+      //       Container(
+      //         width: 102,
+      //         height: 46,
+      //         child: Column(
+      //           crossAxisAlignment: CrossAxisAlignment.start,
+      //           children: [
+      //             const Text(
+      //               'You Pay',
+      //               style: TextStyle(
+      //                 fontSize: 16,
+      //                 fontWeight: FontWeight.w500,
+      //                 color: Colors.grey,
+      //               ),
+      //             ),
+      //             Text(
+      //               selectedPrize,
+      //               style: const TextStyle(
+      //                 fontSize: 16,
+      //                 fontWeight: FontWeight.bold,
+      //               ),
+      //             ),
+      //           ],
+      //         ),
+      //       ),
+      //       // const SizedBox(width: 16),
+      //       // Container(
+      //       //   width: 250.w,
+      //       //   height: 55,
+      //       //   child: CommonElevatedButton(
+      //       //     onPressed: () {
+      //       //       context.push(
+      //       //         Routes.myCartPujariScreen,
+      //       //         extra: MyCartPujariArgs(
+      //       //           imagepath: widget.args.imagepath,
+      //       //           pujariName: widget.args.pujariName,
+      //       //           selectedPrize: selectedPrize,
+      //       //           selectedPreference: selectedPreference,
+      //       //         ),
+      //       //       );
+      //       //     },
+      //       //     label: 'Validate Selection',
+      //       //   ),
+      //       // ),
+      //     ],
+      //   ),
+      // )
     ]);
   }
 }

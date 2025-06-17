@@ -126,10 +126,11 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                             );
                           });
                     } else {
-                      return const Column(
+                      return Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CircularProgressIndicator(),
+                          const CircularProgressIndicator(),
+                          130.hGap,
                         ],
                       );
                     }

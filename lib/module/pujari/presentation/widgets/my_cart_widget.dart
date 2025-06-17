@@ -1,5 +1,9 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MyCartWidget extends StatefulWidget {
   final String cartImage;
@@ -44,18 +48,30 @@ class _MyCartWidgetState extends State<MyCartWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final appLocalization = AppLocalizations.of(context)!;
     return CustomPaint(
       painter: GradientBorderPainter(),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
+          color: Colors.transparent,
+          // boxShadow: [
+          //   BoxShadow(
+          //      color: Colors.transparent,
+          //     blurRadius: 3,
+          //     spreadRadius: 3,
+          //     offset: Offset(0, 4), // Controls shadow direction
+          //   ),
+          // ],
         ),
         padding: EdgeInsets.all(12),
         child: Row(
           children: [
             Container(
-              width: 122,
-              height: 121,
+              // width: 122,
+              // height: 121,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 // Apply gradient border
@@ -73,19 +89,26 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   stops: [0.0, 0.4, 0.7, 1.0],
                 ),
               ),
-              child: ClipOval(
-                child: Container(
-                  width: 120,
-                  height: 120,
-                  color: Colors.white,
-                  child: Image.asset(
-                    widget.cartImage,
-                    width: 120,
-                    height: 120,
-                    fit: BoxFit.contain,
+              child: Padding(
+                  padding: EdgeInsets.all(1.5),
+                  child: CircleAvatar(
+                    radius: 55.w,
+                    backgroundImage: NetworkImage(widget.cartImage),
+                  )
+                  // ClipOval(
+                  //   child: Container(
+                  //     width: 120,
+                  //     height: 120,
+                  //     color: Colors.white,
+                  //     child: Image.network(
+                  //       widget.cartImage,
+                  //       width: 120,
+                  //       height: 120,
+                  //       fit: BoxFit.fill,
+                  //     ),
+                  //   ),
+                  // ),
                   ),
-                ),
-              ),
             ),
             SizedBox(width: 12),
             Column(
@@ -97,9 +120,9 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                     Text(
                       widget.PujariName.isNotEmpty ? widget.PujariName : '₹0',
                       style: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        fontFamily: 'Cabinet Grotesk',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20,
+                        fontFamily: 'CabinetGrotesk',
                       ),
                     ),
                   ],
@@ -125,53 +148,34 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                     ),
                   ],
                 ),
-                SizedBox(height: 4),
-                Text(
-                  widget.scheduleDate,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: Colors.black,
-                  ),
-                ),
-                SizedBox(height: 4),
+                4.hGap,
+                Text(widget.scheduleDate, style: style.regular14),
+                4.hGap,
                 Text(
                   widget.timeslot,
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.black,
-                  ),
+                  style: style.regular14,
                 ),
-                SizedBox(height: 4),
-                Text(
-                  widget.mode,
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.black,
-                  ),
-                ),
-                SizedBox(
-                  height: 4,
-                ),
+                4.hGap,
+                Text(widget.mode, style: style.regular14),
+                4.hGap,
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 16.0),
                   decoration: BoxDecoration(
+                    color: Colors.white,
                     border: Border.all(
                       color: Colors.grey,
                       width: 1, // Border width
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         'Bhaglamukhi Pooja Havan',
-                        style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                            fontFamily: 'Manrope'),
+                        style: style.regular12!
+                            .copyWith(fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
