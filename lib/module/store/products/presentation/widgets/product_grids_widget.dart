@@ -60,7 +60,7 @@ class ProductGridsWidget extends StatelessWidget {
                                   productType: product.productType)),
                           child: Container(
                             color: Colors.transparent,
-                            height: 270.h,
+                            height: 275.h,
                             width: 162.w,
                             child: Padding(
                               padding: const EdgeInsets.only(left: 10, top: 12),
@@ -171,6 +171,7 @@ class ProductGridsWidget extends StatelessWidget {
                                       ]
                                     ],
                                   ),
+                                  5.hGap,
                                 ],
                               ),
                             ),
