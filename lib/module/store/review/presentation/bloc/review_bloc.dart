@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'review_event.dart';
+
 part 'review_state.dart';
 
 class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
@@ -16,7 +17,8 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
 
   void _getReviews(GetReviews event, Emitter<ReviewState> emit) async {
     try {
-      ReviewModel response = await reviewApi.getReviews(event.productId);
+      ReviewModel response =
+          await reviewApi.getReviews(event.productId, event.productType);
       emit(Reviews(data: response));
     } on NetworkResponseModel catch (e) {
       emit(ReviewError(errorMessage: e.message));

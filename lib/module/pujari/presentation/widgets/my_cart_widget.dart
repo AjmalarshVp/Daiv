@@ -66,9 +66,15 @@ class _MyCartWidgetState extends State<MyCartWidget> {
           //   ),
           // ],
         ),
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         child: Row(
           children: [
+            Image.network(
+              widget.cartImage,
+              width: 122,
+              height: 121,
+            ),
+            SizedBox(width: 12),
             Container(
               // width: 122,
               // height: 121,

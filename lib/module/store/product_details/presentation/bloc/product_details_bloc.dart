@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'product_details_event.dart';
+
 part 'product_details_state.dart';
 
 class ProductDetailsBloc
@@ -20,14 +21,15 @@ class ProductDetailsBloc
   void _getProductDetails(
       GetProductDetails event, Emitter<ProductDetailsState> emit) async {
     try {
-      response = await productDetailsApi.getProductDetails(event.productId);
+      response = await productDetailsApi.getProductDetails(
+          event.productId, event.productType);
 
-      List<String> images =[];
-          // response.imagesUrl;
-      num discount = response.mrp - response.sellingPrice;
+      List<String> images = [];
+      // response.imagesUrl;
+      num discount = response.mrp! - response.sellingPrice!;
       bool showOff = discount != 0.0;
       String off =
-          (((response.mrp - response.sellingPrice) * 100) / response.mrp)
+          (((response.mrp! - response.sellingPrice!) * 100) / response.mrp!)
               .ceil()
               .toString();
 

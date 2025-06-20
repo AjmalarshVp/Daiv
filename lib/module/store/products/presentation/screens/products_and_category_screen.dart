@@ -109,13 +109,14 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
 
                       BlocProvider.of<ProductsBloc>(context).add(
                           GetProductsByCategory(
-                              categoryId: content.first.categoryId));
+                              categoryId: content.first.categoryId,
+                              isProduct: false));
                     }
                     int length = content.length > 2 ? 2 : content.length;
                     return Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: List<Widget>.generate(
                               length,
                               (index) => ValueListenableBuilder<int>(
@@ -133,14 +134,19 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                                       BlocProvider.of<ProductsBloc>(context)
                                           .add(GetProductsByCategory(
                                               categoryId:
-                                                  content[index].categoryId));
+                                                  content[index].categoryId,
+                                              isProduct:
+                                                  index == 0 ? false : true));
                                     },
-                                    child: CategoryWidget(
-                                        imagePath: content[index].icon,
-                                        categoryText:
-                                            content[index].categoryName,
-                                        isSelected: selectedCategory.value ==
-                                            content[index].categoryId),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(right: 10),
+                                      child: CategoryWidget(
+                                          imagePath: content[index].icon,
+                                          categoryText:
+                                              content[index].categoryName,
+                                          isSelected: selectedCategory.value ==
+                                              content[index].categoryId),
+                                    ),
                                   );
                                 },
                               ),

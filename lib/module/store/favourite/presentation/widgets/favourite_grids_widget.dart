@@ -51,7 +51,7 @@ class FavouriteGridsWidget extends StatelessWidget {
                           onTap: () => context.push(Routes.productDetailsScreen,
                               extra: ProductDetailsScreenArgs(
                                   productId: product.productId,
-                                  context: context)),
+                                  context: context, productType: "Product")),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceAround,

@@ -4,6 +4,7 @@ import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/module/store/favourite/domain/repositories/favourite_api_impl.dart';
 import 'package:daiv/module/store/favourite/presentation/bloc/favourite_bloc.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
+import 'package:daiv/module/store/products/data/model/products_model.dart';
 import 'package:daiv/module/store/products/domain/repositories/product_api_impl.dart';
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
@@ -35,13 +36,16 @@ class _ProductsScreenState extends State<ProductsScreen>
   BuildContext? favouriteContext;
 
   ValueNotifier<int> selectedSubCategory = ValueNotifier(-1);
+  ProductListModel data = ProductListModel();
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
 
-    productsBloc.add(
-        GetProductsBySubCategory(subCategoryId: widget.args.subCategoryId));
+    productsBloc.add(GetProductsBySubCategory(
+        subCategoryId: widget.args.subCategoryId,
+        categoryId: widget.args.category));
   }
 
   @override
@@ -83,61 +87,74 @@ class _ProductsScreenState extends State<ProductsScreen>
             BlocProvider.value(
                 value: BlocProvider.of<CartBloc>(widget.args.context)),
           ],
-          child: Column(
-            children: [
-              20.hGap,
-              BlocBuilder<ProductsBloc, ProductsState>(
-                  builder: (context, state) {
-                favouriteContext = context;
+          child: BlocListener<ProductsBloc, ProductsState>(
+            listener: (context, state) {
+              if (state is Products) {
+                isLoading = false;
+                data = state.data;
+              }
+            },
+            child: Column(
+              children: [
+                20.hGap,
+                BlocBuilder<ProductsBloc, ProductsState>(
+                    builder: (context, state) {
+                  favouriteContext = context;
 
-                if (state is Products) {
-                  return Expanded(
-                    child: ProductGridsWidget(
-                      data: state.data,
-                      isScrollable: true,
-                    ),
-                  );
-                }
-                if (state is ProductError) {
-                  return Text(state.errorMessage);
-                }
-                return const SizedBox();
-              }),
-              BlocBuilder<ProductsBloc, ProductsState>(
-                  builder: (context, state) {
-                if (state is Products) {
-                  return Container(
-                    margin: const EdgeInsets.only(top: 1),
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(15.0),
-                          topRight: Radius.circular(15.0)),
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.shade300,
-                          blurRadius: 2.0,
-                          spreadRadius: 0.0,
-                          offset: const Offset(0.0, 0.0),
-                        )
-                      ],
-                    ),
-                    child: Container(
-                      height: 84.h,
-                      width: double.infinity,
+                  // if (state is Products) {
+
+                  return isLoading
+                      ? const Expanded(
+                          child: Center(child: CircularProgressIndicator()))
+                      : Expanded(
+                          child: ProductGridsWidget(
+                            data: data,
+                            isScrollable: true,
+                          ),
+                        );
+
+                  // }
+                  if (state is ProductError) {
+                    return Text(state.errorMessage);
+                  }
+                  return const SizedBox();
+                }),
+                BlocBuilder<ProductsBloc, ProductsState>(
+                    builder: (context, state) {
+                  if (state is Products) {
+                    return Container(
+                      margin: const EdgeInsets.only(top: 1),
                       decoration: BoxDecoration(
-                        color: themeData
-                            .extension<CustomColors>()!
-                            .blackColor
-                            .secondColor,
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(15.0),
+                            topRight: Radius.circular(15.0)),
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.shade300,
+                            blurRadius: 2.0,
+                            spreadRadius: 0.0,
+                            offset: const Offset(0.0, 0.0),
+                          )
+                        ],
                       ),
-                      child: const StoreSortFilterWidget(),
-                    ),
-                  );
-                }
-                return const SizedBox();
-              })
-            ],
+                      child: Container(
+                        height: 84.h,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: themeData
+                              .extension<CustomColors>()!
+                              .blackColor
+                              .secondColor,
+                        ),
+                        child: const StoreSortFilterWidget(),
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                })
+              ],
+            ),
           ),
         ),
       ),

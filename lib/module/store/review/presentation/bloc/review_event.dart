@@ -6,5 +6,7 @@ sealed class ReviewEvent {
 
 class GetReviews extends ReviewEvent {
   final int productId;
-  GetReviews({required this.productId});
+  final String productType;
+
+  GetReviews({required this.productId, required this.productType});
 }

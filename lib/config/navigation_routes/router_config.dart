@@ -608,21 +608,21 @@ final router = GoRouter(
         args: state.extra as MoreCategoriesScreenArgs,
       ),
     ),
-    GoRoute(
-      path: Routes.myCartScreen,
-      builder: (context, state) => MyCartScreen(),
-    ),
+    // GoRoute(
+    //   path: Routes.myCartScreen,
+    //   builder: (context, state) => MyCartScreen(),
+    // ),
     GoRoute(
       path: Routes.categoryListScreen,
       builder: (context, state) => CategoryListScreen(
         args: state.extra as CategoryListArgs,
       ),
     ),
-    GoRoute(
-      path: Routes.productDetailScreen,
-      builder: (context, state) =>
-          ProductDetailScreen(args: state.extra as ProductScreenArgs),
-    ),
+    // GoRoute(
+    //   path: Routes.productDetailScreen,
+    //   builder: (context, state) =>
+    //       ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    // ),
     GoRoute(
       path: Routes.albumsArtistsListScreen,
       builder: (context, state) =>

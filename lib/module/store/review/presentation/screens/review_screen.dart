@@ -24,7 +24,7 @@ class ReviewScreen extends StatelessWidget {
       appBar: CustomAppBar(title: "Reviews"),
       body: BlocProvider(
         create: (BuildContext context) => ReviewBloc(reviewApi: ReviewApiImpl())
-          ..add(GetReviews(productId: args.productId)),
+          ..add(GetReviews(productId: args.productId, productType: '')),
         child: BlocBuilder<ReviewBloc, ReviewState>(builder: (context, state) {
           if (state is Reviews) {
             List<ReviewAndFeedback> reviewAndFeedbacks =

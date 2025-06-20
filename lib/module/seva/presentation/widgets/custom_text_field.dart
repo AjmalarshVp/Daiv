@@ -1,4 +1,5 @@
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -48,7 +49,9 @@ class CustomTextField extends StatelessWidget {
           controller: controller,
           keyboardType: keyboardType,
           maxLength: maxLength,
+
           decoration: InputDecoration(
+            labelText: "Enter Pincode",
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),

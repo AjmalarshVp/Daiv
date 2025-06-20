@@ -9,10 +9,11 @@ class ProductApiImpl extends ProductApi {
   final NetworkService networkService = NetworkService();
 
   @override
-  Future<ProductListModel> getProductsByCategory(int categoryId) async {
+  Future<ProductListModel> getProductsByCategory(
+      int categoryId, bool isProduct) async {
     NetworkResponseModel response = await networkService.get(
-      endpoint: ApiEndPoints.eCommProductsByCategory(categoryId),
-    );
+        endpoint: ApiEndPoints.eCommProductsByCategory(categoryId),
+        queryParameters: {"productType": isProduct ? "PRODUCT" : "PUJA_KIT"});
     if (response.error) {
       throw response;
     }
@@ -21,10 +22,15 @@ class ProductApiImpl extends ProductApi {
   }
 
   @override
-  Future<ProductListModel> getProductsBySubCategory(int subCategoryId) async {
+  Future<ProductListModel> getProductsBySubCategory(
+      int subCategoryId, int category) async {
     NetworkResponseModel response = await networkService.get(
-      endpoint: ApiEndPoints.eCommProductsBySubCategory(subCategoryId),
-    );
+        endpoint:
+            ApiEndPoints.eCommProductsBySubCategory(subCategoryId, category),
+        queryParameters: {
+          "productType": "PRODUCT",
+          "subCategoryIds": subCategoryId
+        });
     if (response.error) {
       throw response;
     }

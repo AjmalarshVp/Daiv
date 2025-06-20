@@ -7,6 +7,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'products_event.dart';
+
 part 'products_state.dart';
 
 class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
@@ -20,8 +21,8 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   void _getProductsByCategory(
       GetProductsByCategory event, Emitter<ProductsState> emit) async {
     try {
-      ProductListModel response =
-          await productApi.getProductsByCategory(event.categoryId);
+      ProductListModel response = await productApi.getProductsByCategory(
+          event.categoryId, event.isProduct);
       emit(Products(data: response));
     } on NetworkResponseModel catch (e) {
       emit(ProductError(errorMessage: e.message));
@@ -31,8 +32,10 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   void _getProductsBySubCategory(
       GetProductsBySubCategory event, Emitter<ProductsState> emit) async {
     try {
-      ProductListModel response =
-          await productApi.getProductsBySubCategory(event.subCategoryId);
+
+
+      ProductListModel response = await productApi.getProductsBySubCategory(
+          event.subCategoryId, event.categoryId);
       emit(Products(data: response));
     } on NetworkResponseModel catch (e) {
       emit(ProductError(errorMessage: e.message));

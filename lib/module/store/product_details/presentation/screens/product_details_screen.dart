@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/custom_text_field.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
@@ -25,11 +26,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../store_module/presentation/widget/similar_product_widget.dart';
 import 'arguments/product_details_screen_args.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   const ProductDetailsScreen({super.key, required this.args});
+
   final ProductDetailsScreenArgs args;
+
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
 }
@@ -42,6 +46,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _currentIndex = 0;
   ValueNotifier<bool> viewAllReview = ValueNotifier<bool>(false);
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
+  bool existsInCart = false;
 
   void decrementQuantity() {
     if (quantity.value > 1) {
@@ -62,14 +67,19 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         BlocProvider(
             create: (BuildContext context) =>
                 ProductDetailsBloc(productDetailsApi: ProductDetailsApiImpl())
-                  ..add(GetProductDetails(productId: widget.args.productId))),
+                  ..add(GetProductDetails(
+                      productId: widget.args.productId,
+                      productType: widget.args.productType))),
         BlocProvider(
             create: (BuildContext context) =>
                 FavouriteBloc(favouriteApi: FavouriteApiImpl())),
         BlocProvider(
             create: (BuildContext context) =>
                 ReviewBloc(reviewApi: ReviewApiImpl())
-                  ..add(GetReviews(productId: widget.args.productId))),
+                  ..add(GetReviews(
+                    productId: widget.args.productId,
+                    productType: widget.args.productType,
+                  ))),
         BlocProvider.value(
             value: BlocProvider.of<CartBloc>(widget.args.context!)),
       ],
@@ -119,63 +129,64 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
             if (state is ProductDetails) {
               ProductDetailsModel details = state.details;
+              // existsInCart=details.ad
 
-              bool showOff = details.sellingPrice < details.mrp;
+              bool showOff = details.sellingPrice! < details.mrp!;
 
               return SafeArea(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // SizedBox(
-                        //   height: 258,
-                        //   child: PageView.builder(
-                        //     itemCount: details.imagesUrl.length,
-                        //     onPageChanged: (index) {
-                        //       setState(() {
-                        //         _currentIndex = index;
-                        //       });
-                        //     },
-                        //     itemBuilder: (context, index) {
-                        //       return Image.network(
-                        //         details.imagesUrl[index],
-                        //         width: 343,
-                        //         height: 245,
-                        //         fit: BoxFit.contain,
-                        //         errorBuilder: (context, _, __) {
-                        //           return const SizedBox();
-                        //         },
-                        //         loadingBuilder: (context, child, __) {
-                        //           return SizedBox(
-                        //             child: child,
-                        //           );
-                        //         },
-                        //       );
-                        //     },
-                        //   ),
-                        // ),
+                        SizedBox(
+                          height: 258,
+                          child: PageView.builder(
+                            itemCount: details.imageUrls!.length,
+                            onPageChanged: (index) {
+                              setState(() {
+                                _currentIndex = index;
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              return Image.network(
+                                details.imageUrls![index],
+                                width: 343,
+                                height: 245,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, _, __) {
+                                  return const SizedBox();
+                                },
+                                loadingBuilder: (context, child, __) {
+                                  return SizedBox(
+                                    child: child,
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                        ),
                         const SizedBox(height: 8),
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children:
-                        //       List.generate(details.imagesUrl.length, (index) {
-                        //     return AnimatedContainer(
-                        //       duration: const Duration(milliseconds: 300),
-                        //       margin:
-                        //           const EdgeInsets.symmetric(horizontal: 4.0),
-                        //       width: _currentIndex == index ? 12.0 : 8.0,
-                        //       height: 8.0,
-                        //       decoration: BoxDecoration(
-                        //         color: _currentIndex == index
-                        //             ? const Color(0xFF8C5E26)
-                        //             : Colors.grey,
-                        //         shape: BoxShape.circle,
-                        //       ),
-                        //     );
-                        //   }),
-                        // ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children:
+                              List.generate(details.imageUrls!.length, (index) {
+                            return AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 4.0),
+                              width: _currentIndex == index ? 12.0 : 8.0,
+                              height: 8.0,
+                              decoration: BoxDecoration(
+                                color: _currentIndex == index
+                                    ? const Color(0xFF8C5E26)
+                                    : Colors.grey,
+                                shape: BoxShape.circle,
+                              ),
+                            );
+                          }),
+                        ),
                         const SizedBox(height: 8),
                         Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -186,34 +197,34 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    details.productName,
+                                    details.name ?? "",
                                     style: const TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.black,
-                                    ),
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                        fontFamily: "CabinetGrotesk"),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   const Spacer(),
                                   SvgPicture.asset(
                                     SvgIcons.favIcon,
-                                    height: 24,
-                                    width: 24,
+                                    height: 22,
+                                    width: 22,
                                   ),
                                   const SizedBox(
                                     width: 20,
                                   ),
                                   SvgPicture.asset(
                                     SvgIcons.shareIcon,
-                                    height: 24,
-                                    width: 24,
+                                    height: 22,
+                                    width: 22,
                                   ),
                                 ],
                               ),
                               8.hGap,
                               Text(
-                                details.description,
+                                details.description ?? "",
                                 style: const TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF67687C),
@@ -222,20 +233,28 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               8.hGap,
                               Row(
                                 children: [
-                                  Row(
-                                    children: List.generate(5, (index) {
-                                      return SvgPicture.asset(
-                                        index < details.rating
-                                            ? SvgIcons.starIcon
-                                            : SvgIcons.vector,
-                                        height: 12,
-                                        width: 13,
-                                      );
-                                    }),
-                                  ),
+                                  details.averageRating == null
+                                      ? SvgPicture.asset(
+                                          SvgIcons.vector,
+                                          height: 12,
+                                          width: 13,
+                                        )
+                                      : Row(
+                                          children: List.generate(5, (index) {
+                                            return SvgPicture.asset(
+                                              index < details.averageRating!
+                                                  ? SvgIcons.starIcon
+                                                  : SvgIcons.vector,
+                                              height: 12,
+                                              width: 13,
+                                            );
+                                          }),
+                                        ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    details.rating.toString(),
+                                    details.averageRating == null
+                                        ? "0"
+                                        : details.averageRating.toString(),
                                     style: const TextStyle(
                                       fontSize: 16,
                                       color: Colors.black,
@@ -250,17 +269,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     "₹${details.sellingPrice}",
                                     style: const TextStyle(
-                                      fontSize: 28,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.black,
-                                    ),
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontFamily: "CabinetGrotesk"),
                                   ),
                                   if (showOff) ...[
                                     10.wGap,
                                     Text(
                                       "MRP: ₹${details.mrp}",
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         color: Colors.black,
                                         decoration: TextDecoration.lineThrough,
                                       ),
@@ -278,175 +297,188 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ],
                               ),
                               8.hGap,
-                              if (details.inStock) ...[
-                                const Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Add Quantity',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black,
-                                      ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    // width: 240,
+                                    child: CustomTextField(
+                                      label: "Check Delivery",
+                                      keyboardType: TextInputType.number,
+                                      maxLength: 6,
                                     ),
-                                  ],
-                                ),
-                                16.hGap,
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: decrementQuantity,
-                                      child: Container(
-                                        width: 40,
-                                        height: 40,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color:
-                                                  Colors.black.withOpacity(0.2),
-                                              blurRadius: 4,
-                                              offset: const Offset(2, 2),
-                                            ),
-                                          ],
-                                        ),
-                                        child: const Center(
-                                          child: Text(
-                                            '-',
-                                            style: TextStyle(
-                                              fontSize: 24,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black,
-                                            ),
+                                  ),
+                                  8.wGap,
+                                  Padding(
+                                    padding: EdgeInsets.only(top: 15.h),
+                                    child: Container(
+                                      width: 95.w,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        gradient: const LinearGradient(colors: [
+                                          Color(0xffAE6F29),
+                                          Color(0xffF2CF66),
+                                          Color(0xffFFD55D),
+                                          Color(0xffCD9738),
+                                        ]),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                Colors.white.withOpacity(0.3),
+                                            spreadRadius: 2,
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Center(
+                                        child: Text(
+                                          'Check',
+                                          style: TextStyle(
+                                            // color: Color(0xFFACAEC3),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                       ),
                                     ),
-                                    12.wGap,
-                                    SizedBox(
-                                      width: 60,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    SvgIcons.box,
+                                    height: 16.0,
+                                    width: 16.0,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  const Text(
+                                    'Expected Delivery by 7 days',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Color(0xff67687C),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              14.hGap,
+                              // if (details.inStock) ...[
+                              const Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Add Quantity',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              16.hGap,
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  GestureDetector(
+                                    onTap: decrementQuantity,
+                                    child: Container(
+                                      width: 40,
                                       height: 40,
-                                      child: Center(
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                Colors.black.withOpacity(0.2),
+                                            blurRadius: 4,
+                                            offset: const Offset(2, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Center(
                                         child: Text(
-                                          quantity.value
-                                              .toString()
-                                              .padLeft(2, '0'),
-                                          style: const TextStyle(
-                                            fontSize: 16,
+                                          '-',
+                                          style: TextStyle(
+                                            fontSize: 24,
                                             fontWeight: FontWeight.bold,
                                             color: Colors.black,
                                           ),
                                         ),
                                       ),
                                     ),
-                                    12.wGap,
-                                    GestureDetector(
-                                      onTap: incrementQuantity,
-                                      child: Container(
-                                        width: 40,
-                                        height: 40,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color:
-                                                  Colors.black.withOpacity(0.2),
-                                              blurRadius: 4,
-                                              offset: const Offset(2, 2),
+                                  ),
+                                  12.wGap,
+                                  ValueListenableBuilder(
+                                      valueListenable: quantity,
+                                      builder: (context, value, _) {
+                                        String total = "${quantity.value}";
+                                        return SizedBox(
+                                          width: 40,
+                                          height: 40,
+                                          child: Center(
+                                            child: Text(
+                                              quantity.value
+                                                  .toString()
+                                                  .padLeft(2, '0'),
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.black,
+                                              ),
                                             ),
-                                          ],
-                                        ),
-                                        child: const Center(
-                                          child: Text(
-                                            '+',
-                                            style: TextStyle(
-                                              fontSize: 24,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black,
-                                            ),
+                                          ),
+                                        );
+                                      }),
+                                  12.wGap,
+                                  GestureDetector(
+                                    onTap: incrementQuantity,
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                Colors.black.withOpacity(0.2),
+                                            blurRadius: 4,
+                                            offset: const Offset(2, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Center(
+                                        child: Text(
+                                          '+',
+                                          style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black,
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ],
-                                ),
-                                16.hGap,
-                              ],
+                                  ),
+                                ],
+                              ),
+                              16.hGap,
+                              // ],
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const SizedBox(height: 8),
-                                  Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 230,
-                                        child: CustomTextField(
-                                          label: "Check Delivery",
-                                          keyboardType: TextInputType.number,
-                                          maxLength: 6,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Container(
-                                        width: 70,
-                                        height: 40,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color:
-                                                  Colors.white.withOpacity(0.3),
-                                              spreadRadius: 2,
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: const Center(
-                                          child: Text(
-                                            'Check',
-                                            style: TextStyle(
-                                              color: Color(0xFFACAEC3),
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Row(
-                                    children: [
-                                      SvgPicture.asset(
-                                        SvgIcons.box,
-                                        height: 16.0,
-                                        width: 16.0,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      const Text(
-                                        'Expected Delivery by 7 days',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Color(0xff67687C),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
                                   24.hGap,
                                   const Text(
                                     'Product Description',
                                     style: TextStyle(
-                                      fontSize: 24,
-                                      color: Colors.black,
-                                    ),
+                                        fontSize: 24,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: "CabinetGrotesk"),
                                   ),
                                   10.hGap,
                                   Row(
@@ -459,13 +491,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         ),
                                       ),
                                       40.wGap,
-                                      // Text(
-                                      //   "${details.packUnitVolume} ${details.packUnit}",
-                                      //   style: const TextStyle(
-                                      //     fontSize: 16,
-                                      //     fontWeight: FontWeight.w400,
-                                      //   ),
-                                      // ),
+                                      Text(
+                                        "${details.packUnitVolume} ${details.unit}",
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                   15.hGap,
@@ -478,7 +510,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   ),
                                   8.hGap,
                                   Text(
-                                    details.description,
+                                    details!.description!,
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
@@ -494,7 +526,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   ),
                                   8.hGap,
                                   Text(
-                                    details.description,
+                                    details.description ?? "",
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
@@ -505,16 +537,19 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     'Reviews',
                                     style: TextStyle(
                                       fontSize: 24,
-                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "CabinetGrotesk",
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-
                                   BlocProvider(
                                     create: (BuildContext context) =>
                                         ReviewBloc(reviewApi: ReviewApiImpl())
                                           ..add(GetReviews(
-                                              productId: details.productId)),
+                                            productId: details.id!,
+                                            productType:
+                                                details.productType ?? "",
+                                          )),
                                     child: BlocBuilder<ReviewBloc, ReviewState>(
                                         builder: (context, state) {
                                       if (state is Reviews) {
@@ -574,8 +609,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                   context.push(
                                                       Routes.reviewScreen,
                                                       extra: ReviewScreenArgs(
-                                                          productId: details
-                                                              .productId));
+                                                        productId: details.id!,
+                                                        productType: details
+                                                                .productType ??
+                                                            "",
+                                                      ));
                                                 },
                                                 child: const Text(
                                                   "View All Reviews",
@@ -594,38 +632,38 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         }
                                       }),
                                   const SizedBox(height: 12),
-                                  // const Text(
-                                  //   'Similar Products',
-                                  //   style: TextStyle(
-                                  //       fontSize: 24,
-                                  //       color: Colors.black,
-                                  //       fontWeight: FontWeight.bold),
-                                  // ),
-                                  // SizedBox(
-                                  //   height: 100,
-                                  //   child: ListView.builder(
-                                  //     scrollDirection: Axis.horizontal,
-                                  //     itemCount: products.length,
-                                  //     itemBuilder: (context, index) {
-                                  //       return Padding(
-                                  //         padding: const EdgeInsets.only(
-                                  //             right: 12.0),
-                                  //         child: SimilarProducts(
-                                  //           productName: products[index]
-                                  //               ['name']!,
-                                  //           rating: products[index]
-                                  //               ['rating']!,
-                                  //           productPrize: products[index]
-                                  //               ['price']!,
-                                  //           image: products[index]
-                                  //               ['image']!,
-                                  //           productRating: products[index]
-                                  //               ['productRating']!,
-                                  //         ),
-                                  //       );
-                                  //     },
-                                  //   ),
-                                  // ),
+                                  const Text(
+                                    'Similar Products',
+                                    style: TextStyle(
+                                        fontSize: 22,
+                                        color: Colors.black,
+                                        fontFamily: "CabinetGrotesk",
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  15.hGap,
+                                  SizedBox(
+                                    height: 100,
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: products.length,
+                                      itemBuilder: (context, index) {
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                              right: 12.0),
+                                          child: SimilarProducts(
+                                            productName: products[index]
+                                                ['name']!,
+                                            rating: products[index]['rating']!,
+                                            productPrize: products[index]
+                                                ['price']!,
+                                            image: products[index]['image']!,
+                                            productRating: products[index]
+                                                ['productRating']!,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
                                   90.hGap,
                                 ],
                               ),
@@ -644,9 +682,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         bottomSheet: BlocBuilder<ProductDetailsBloc, ProductDetailsState>(
             builder: (context, state) {
           if (state is ProductDetails) {
-            favourite.value ??= state.details.isFavourite;
+            favourite.value ??= state.details.favourite;
             return Container(
-              height: 84.h,
+              height: 104.h,
               padding: EdgeInsets.symmetric(horizontal: 15.h, vertical: 10.h),
               decoration: BoxDecoration(
                 color: themeData.extension<CustomColors>()!.blackColor.primary,
@@ -656,58 +694,129 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   ),
                 ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ValueListenableBuilder(
-                      valueListenable: quantity,
-                      builder: (context, value, _) {
-                        String total =
-                            "₹${state.details.sellingPrice * quantity.value}";
-                        return Text(
-                          total,
-                          style: const TextStyle(
-                              fontSize: 24,
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold),
-                        );
-                      }),
-                  if (state.details.inStock)
-                    BlocBuilder<CartBloc, CartState>(
-                      builder: (context, cartState) {
-                        bool existsInCart = false;
-                        if (cartState is Cart) {
-                          existsInCart = cartState.data.cartItems.indexWhere(
-                                  (c) => c.productId == widget.args.productId) >
-                              -1;
-                        }
-                        return CommonElevatedButton(
-                          width: 250.w,
-                          height: 48.h,
-                          label: existsInCart ? "Go To Cart" : "Add To Cart",
-                          onPressed: () {
-                            if (existsInCart) {
+              child: BlocBuilder<CartBloc, CartState>(
+                builder: (context, cartState) {
+                  existsInCart = false;
+                  // if (cartState is Cart) {
+                  //   existsInCart = true;
+                  // }
+                  if (cartState is Cart) {
+                    existsInCart = cartState.data.cartItems.indexWhere(
+                            (c) => c.productId == widget.args.productId) >
+                        -1;
+                  }
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (state.details.totalStock != 0)
+                        Container(
+                          height: 68.h,
+                          width: 75.w,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: LinearGradient(
+                                  // begin: Alignment.topCenter,
+                                  // end: Alignment.bottomCenter,
+                                  colors: [
+                                    // Color(0xffF3F1EB),
+                                    const Color(0xffFA6D00),
+
+                                    const Color(0xff7F0000).withOpacity(0.8),
+                                  ])),
+                          child: CustomSvgIcons(
+                            icon: existsInCart
+                                ? SvgIcons.addedToCart
+                                : SvgIcons.addToCartIcon,
+                            height: existsInCart ? 55.w : 30.w,
+
+                            onTap: () {
+                              if (existsInCart) {
+                                context.push(Routes.cartScreen,
+                                    extra: CartScreenArgs(context: context));
+                              } else {
+                                BlocProvider.of<CartBloc>(context).add(
+                                  AddToCart(
+                                      productId: state.details.id ?? 0,
+                                      quantity: quantity.value,
+                                      productType:
+                                          state.details.productType ?? ""),
+                                );
+                              }
+                            },
+                          ),
+                        ),
+                      // ValueListenableBuilder(
+                      //     valueListenable: quantity,
+                      //     builder: (context, value, _) {
+                      //       String total =
+                      //           "₹${state.details.sellingPrice! * quantity.value}";
+                      //       return Text(
+                      //         total,
+                      //         style: const TextStyle(
+                      //             fontSize: 24,
+                      //             color: Colors.black,
+                      //             fontWeight: FontWeight.bold),
+                      //       );
+                      //     }),
+                      // if (state.details.inStock)
+                      15.wGap,
+                      // BlocBuilder<CartBloc, CartState>(
+                      //   builder: (context, cartState) {
+                      //     bool existsInCart = false;
+                      //     if (cartState is Cart) {
+                      //       existsInCart = cartState.data.cartItems.indexWhere(
+                      //               (c) =>
+                      //                   c.productId == widget.args.productId) >
+                      //           -1;
+                      //     }
+                      //     return
+
+                      if (state.details.totalStock != 0)
+                        Expanded(
+                          child: CommonElevatedButton(
+                            // width: 230.w,
+                            height: 68.h,
+                            label: "Buy Now",
+                            // existsInCart ? "Go To Cart" : "Add To Cart",
+                            onPressed: () {
+                              //
+                              // BlocProvider.of<CartBloc>(context).add(
+                              //   AddToCart(
+                              //       productId: state.details.id ?? 0,
+                              //       quantity: quantity.value,
+                              //       productType:
+                              //           state.details.productType ?? ""),
+                              // );
                               context.push(Routes.cartScreen,
                                   extra: CartScreenArgs(context: context));
-                            } else {
-                              BlocProvider.of<CartBloc>(context).add(
-                                AddToCart(
-                                    productId: widget.args.productId,
-                                    quantity: 1),
-                              );
-                            }
-                          },
-                        );
-                      },
-                    ),
-                  if (!state.details.inStock)
-                    CommonElevatedButton(
-                      width: 250.w,
-                      height: 48.h,
-                      label: "Out of Stock",
-                      isDisable: true,
-                    ),
-                ],
+
+                              // if (existsInCart) {
+                              //   context.push(Routes.cartScreen,
+                              //       extra: CartScreenArgs(context: context));
+                              // } else {
+                              //   BlocProvider.of<CartBloc>(context).add(
+                              //     AddToCart(
+                              //         productId: widget.args.productId,
+                              //         quantity: 1),
+                              //   );
+                              // }
+                            },
+                          ),
+                        ),
+                      //   },
+                      // ),
+                      if (state.details.totalStock == 0)
+                        Expanded(
+                          child: CommonElevatedButton(
+                            // width: 250.w,
+                            height: 68.h,
+                            label: "Out of Stock",
+                            isDisable: true,
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
             );
           }

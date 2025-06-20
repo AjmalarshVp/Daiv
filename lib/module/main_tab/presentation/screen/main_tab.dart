@@ -70,12 +70,12 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   final SecureStorage prefs = SecureStorage();
   final FireBasePushNotification notification = FireBasePushNotification();
 
-  Future<void> checkFcmToken() async {
-    String? fcmToKen = await prefs.read(key: SecureStorageEnum.fcmToken.name);
-    if (fcmToKen == null || fcmToKen.isEmpty) {
-      await FcmToken().sendFcm();
-    }
-  }
+  // Future<void> checkFcmToken() async {
+  //   String? fcmToKen = await prefs.read(key: SecureStorageEnum.fcmToken.name);
+  //   if (fcmToKen == null || fcmToKen.isEmpty) {
+  //     await FcmToken().sendFcm();
+  //   }
+  // }
 
   late CreateTempleBloc _createTempleBloc;
   final List<String> selectedIndex = [];
@@ -103,7 +103,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       vsync: this,
     );
 
-    checkFcmToken();
+    // checkFcmToken();
 
     notification.permissionRequest();
     notification.initialize();

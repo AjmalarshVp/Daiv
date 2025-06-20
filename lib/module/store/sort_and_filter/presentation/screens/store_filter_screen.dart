@@ -85,30 +85,37 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                 right: BorderSide(color: Colors.grey.shade200, width: 1),
                 bottom: BorderSide(color: Colors.grey.shade200, width: 1),
               )),
-              child: ListView.builder(
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    selectedTileColor: const Color(0xffcd9738),
-                    title: Text(
-                      categories[index],
-                      style: TextStyle(
-                        color: selectedCategoryIndex == index
-                            ? Colors.white
-                            : Colors.black,
-                        fontWeight: selectedCategoryIndex == index
-                            ? FontWeight.bold
-                            : FontWeight.normal,
+              child: Material(
+                color: Colors.transparent,
+                child: ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: categories.length,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      selectedTileColor: const Color(0xffcd9738),
+                      tileColor: Colors.transparent,
+                      title: Center(
+                        child: Text(
+                          categories[index],
+                          style: TextStyle(
+                            color: selectedCategoryIndex == index
+                                ? Colors.white
+                                : Colors.black,
+                            fontWeight: selectedCategoryIndex == index
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
+                        ),
                       ),
-                    ),
-                    selected: selectedCategoryIndex == index,
-                    onTap: () {
-                      setState(() {
-                        selectedCategoryIndex = index;
-                      });
-                    },
-                  );
-                },
+                      selected: selectedCategoryIndex == index,
+                      onTap: () {
+                        setState(() {
+                          selectedCategoryIndex = index;
+                        });
+                      },
+                    );
+                  },
+                ),
               ),
             ),
             Expanded(
@@ -224,10 +231,10 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                                           child: Text(
                                             option['name']!,
                                             style: const TextStyle(
-                                              fontSize:
-                                                  18, // Increased font size for better visibility
-                                              fontWeight: FontWeight
-                                                  .w500, // Slightly bolder text for emphasis
+                                              fontSize: 18,
+                                              // Increased font size for better visibility
+                                              fontWeight: FontWeight.w500,
+                                              // Slightly bolder text for emphasis
                                               color: Colors.black, // Text color
                                             ),
                                           ),
