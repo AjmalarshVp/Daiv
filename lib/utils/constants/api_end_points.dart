@@ -94,7 +94,7 @@ class ApiEndPoints {
   static const addToCart = "e-commerce/cart/add-product";
   static const getCart = "e-commerce/cart";
   static const eCommFavourites = "e-commerce/favourites";
-  static const eCommAddFavourite = "e-commerce/favourites/add";
+  static const eCommAddFavourite = "/e-commerce/favourites/add/";
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
   static const eCommProductDetails = "e-commerce/product/details";
   static const eCommCategories = "e-commerce/product/category";

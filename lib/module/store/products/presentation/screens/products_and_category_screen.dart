@@ -28,6 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../sort_and_filter/presentation/screens/store_filter_screen.dart';
 import 'arguments/product_and_category_screen_args.dart';
 
 class ProductsAndCategoryScreen extends StatefulWidget {
@@ -45,18 +46,33 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
   int productsLength = 25;
   BuildContext? favouriteContext;
   int selectedIndex = -1;
+  late ProductsBloc productsBloc;
+  List<Category> content = [];
+  bool isProduct = false;
+  int categoryId = 0;
 
   ValueNotifier<int> selectedCategory = ValueNotifier(-1);
   final List<String> sortingValue = [
+    "Recommended",
+    "New Arrivals",
     "Popularity",
-    "Ratings (Low to High)",
-    "Ratings (High to Low)",
+    "Customer Rating",
     "Price (Low to High)",
     "Price (High to Low)"
   ];
 
+  final List<String> sortingKey = [
+    "RECOMMENDED",
+    "NEW_ARRIVALS",
+    "POPULARITY",
+    "CUSTOMER_RATING",
+    "PRICE_LOW",
+    "PRICE_HIGH"
+  ];
+
   @override
   void initState() {
+    productsBloc = ProductsBloc(productApi: ProductApiImpl());
     super.initState();
   }
 
@@ -94,10 +110,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                 create: (BuildContext context) =>
                     CategoryBloc(categoryApi: CategoryApiImpl())
                       ..add(GetCategories())),
-            BlocProvider(
-              create: (BuildContext context) =>
-                  ProductsBloc(productApi: ProductApiImpl()),
-            ),
+            BlocProvider(create: (BuildContext context) => productsBloc
+                // ProductsBloc(productApi: ProductApiImpl()),
+                ),
             BlocProvider(create: (BuildContext context) => SortAndFilterBloc()),
             BlocProvider(
                 create: (BuildContext context) =>
@@ -112,7 +127,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                 BlocBuilder<CategoryBloc, CategoryState>(
                     builder: (context, state) {
                   if (state is Categories) {
-                    List<Category> content = state.data.content;
+                    content = state.data.content;
 
                     if (content.isNotEmpty) {
                       selectedCategory.value = content[0].categoryId;
@@ -183,11 +198,19 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                   favouriteContext = context;
 
                   if (state is Products) {
+                    if (state.data.content!.isNotEmpty) {
+                      isProduct =
+                          state.data.content![0].productType == "PRODUCT";
+                    }
                     return Expanded(
                       child: ProductGridsWidget(
-                        data: state.data,
-                        isScrollable: true,
-                      ),
+                          data: state.data,
+                          isScrollable: true,
+                          bloc: productsBloc,
+                          favList: state.data.content!
+                              .where((item) => item.favourite == true)
+                              .map((item) => item.productId)
+                              .toList()),
                     );
                   }
                   if (state is ProductError) {
@@ -214,67 +237,98 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           )
                         ],
                       ),
-                      child: Container(
-                          height: 80.h,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: themeData
-                                .extension<CustomColors>()!
-                                .blackColor
-                                .secondColor,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              _buildActionButton("Sort", SvgIcons.sortingIcon,
-                                  () {
-                                _showCustomBottomSheet(
-                                    context,
-                                    MediaQuery.of(context).size.height / 2 - 60,
-                                    ListView.builder(
-                                      itemCount: sortingValue.length,
-                                      itemBuilder: (context, index) => ListTile(
-                                        leading: Container(
-                                          height: 20,
-                                          width: 20,
-                                          decoration: BoxDecoration(
-                                            border: Border.all(
-                                                color: const Color(0xffcd9738)),
-                                            shape: BoxShape.circle,
+                      child: BlocProvider(
+                        create: (BuildContext context) => productsBloc,
+                        child: Container(
+                            height: 80.h,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: themeData
+                                  .extension<CustomColors>()!
+                                  .blackColor
+                                  .secondColor,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                _buildActionButton("Sort", SvgIcons.sortingIcon,
+                                    () {
+                                  _showCustomBottomSheet(
+                                      context,
+                                      MediaQuery.of(context).size.height / 2,
+                                      ListView.builder(
+                                        itemCount: sortingValue.length,
+                                        itemBuilder: (context, index) =>
+                                            ListTile(
+                                          leading: Container(
+                                            height: 18,
+                                            width: 20,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                  color:
+                                                      const Color(0xffcd9738)),
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(
+                                              selectedIndex == index
+                                                  ? Icons.circle
+                                                  : null,
+                                              color: const Color(0xffcd9738),
+                                              size: 15,
+                                            ),
                                           ),
-                                          child: Icon(
-                                            selectedIndex == index
-                                                ? Icons.circle
-                                                : null,
-                                            color: const Color(0xffcd9738),
-                                            size: 15,
-                                          ),
-                                        ),
-                                        title: Text(sortingValue[index]),
-                                        onTap: () {
-                                          setState(() {
-                                            selectedIndex = index;
-                                          });
-                                          context.pop();
-                                        },
-                                      ),
-                                    ),
-                                    true);
-                              }),
-                              Container(
-                                height: 30,
-                                width: 2,
-                                color: Colors.grey.shade300,
-                              ),
-                              _buildActionButton("Filter", SvgIcons.filterIcon,
-                                  () {
-                                context.push(Routes.productFilterScreen);
-                              }),
-                            ],
-                          )
+                                          title: Text(sortingValue[index]),
+                                          onTap: () {
+                                            // setState(() {
 
-                          // StoreSortFilterWidget(),
-                          ),
+                                            productsBloc.add(
+                                                GetProductsByCategory(
+                                                    categoryId:
+                                                        selectedCategory.value,
+                                                    isProduct: index == 0
+                                                        ? false
+                                                        : true,
+                                                    sortBy: sortingKey[index]));
+
+                                            selectedIndex = index;
+                                            // });
+                                            context.pop();
+                                          },
+                                        ),
+                                      ),
+                                      true);
+                                }),
+                                Container(
+                                  height: 30,
+                                  width: 2,
+                                  color: Colors.grey.shade300,
+                                ),
+                                _buildActionButton(
+                                    "Filter", SvgIcons.filterIcon, () {
+                                  showModalBottomSheet(
+                                      isDismissible: false,
+                                      isScrollControlled: true,
+                                      showDragHandle: false,
+                                      useSafeArea: true,
+                                      enableDrag: false,
+                                      context: context,
+                                      elevation: 0,
+                                      builder: (BuildContext context) {
+                                        return StoreFilterScreen(
+                                          bloc: productsBloc,
+                                          categoryId: selectedCategory.value,
+                                          isProduct: isProduct,
+                                          isCategory: true,
+                                        );
+                                      });
+                                  // context.push(Routes.productFilterScreen);
+                                }),
+                              ],
+                            )
+
+                            // StoreSortFilterWidget(),
+                            ),
+                      ),
                     );
                   }
                   return const SizedBox();

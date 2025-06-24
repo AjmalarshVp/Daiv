@@ -16,13 +16,17 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   ProductsBloc({required this.productApi}) : super(InitialState()) {
     on<GetProductsByCategory>(_getProductsByCategory);
     on<GetProductsBySubCategory>(_getProductsBySubCategory);
+    on<AddToFav>(_addedToFav);
   }
 
   void _getProductsByCategory(
       GetProductsByCategory event, Emitter<ProductsState> emit) async {
     try {
       ProductListModel response = await productApi.getProductsByCategory(
-          event.categoryId, event.isProduct);
+          event.categoryId,
+          event.isProduct,
+          event.sortBy ?? "",
+          event.queryParameters);
       emit(Products(data: response));
     } on NetworkResponseModel catch (e) {
       emit(ProductError(errorMessage: e.message));
@@ -32,11 +36,22 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   void _getProductsBySubCategory(
       GetProductsBySubCategory event, Emitter<ProductsState> emit) async {
     try {
-
-
       ProductListModel response = await productApi.getProductsBySubCategory(
-          event.subCategoryId, event.categoryId);
+          event.subCategoryId,
+          event.categoryId,
+          event.sortBy ?? "",
+          event.queryParameters);
       emit(Products(data: response));
+    } on NetworkResponseModel catch (e) {
+      emit(ProductError(errorMessage: e.message));
+    }
+  }
+
+  void _addedToFav(AddToFav event, Emitter<ProductsState> emit) async {
+    try {
+      bool response =
+          await productApi.addedToFav(event.productId, event.productType);
+      emit(AddedToFavState());
     } on NetworkResponseModel catch (e) {
       emit(ProductError(errorMessage: e.message));
     }

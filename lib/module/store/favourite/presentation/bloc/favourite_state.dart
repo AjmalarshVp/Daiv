@@ -18,8 +18,10 @@ class Favourites extends FavouriteState {
 
 class FavouriteAdded extends FavouriteState {
   final int productId;
+  final bool isAdded;
 
-  FavouriteAdded({required this.productId});
+  FavouriteAdded({required this.productId, required this.isAdded});
+
   @override
   List<Object> get props => [productId];
 }
@@ -28,6 +30,7 @@ class FavouriteDeleted extends FavouriteState {
   final int productId;
 
   FavouriteDeleted({required this.productId});
+
   @override
   List<Object> get props => [productId];
 }
@@ -37,3 +40,5 @@ class FavouriteError extends FavouriteState {
 
   FavouriteError({required this.errorMessage});
 }
+
+class LoadingState extends FavouriteState {}

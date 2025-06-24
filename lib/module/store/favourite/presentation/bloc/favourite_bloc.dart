@@ -7,6 +7,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'favourite_event.dart';
+
 part 'favourite_state.dart';
 
 class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
@@ -32,12 +33,33 @@ class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
 
   void _addFavourite(AddFavourite event, Emitter<FavouriteState> emit) async {
     try {
-      await favouriteApi.addFavourite(event.productId);
-      emit(FavouriteAdded(productId: event.productId));
+      emit(LoadingState());
+      bool isAdded =
+          await favouriteApi.addFavourite(event.productId, event.productType);
+      emit(FavouriteAdded(
+        productId: event.productId,
+        isAdded: isAdded,
+      ));
     } on NetworkResponseModel catch (e) {
       emit(FavouriteError(errorMessage: e.message));
     }
   }
+
+  // void _addFavourite(AddFavourite event, Emitter<FavouriteState> emit) async {
+  //   try {
+  //     emit(LoadingState());
+  //     final message = await favouriteApi.addFavourite(event.productId, event.productType);
+  //     if (message.contains("Added to favourites")) {
+  //       emit(FavouriteAdded(productId: event.productId));
+  //     } else if (message.contains("removed from favourites")) {
+  //       emit(FavouriteRemoved(productId: event.productId));
+  //     } else {
+  //       emit(FavouriteError(errorMessage: "Unknown response"));
+  //     }
+  //   } on NetworkResponseModel catch (e) {
+  //     emit(FavouriteError(errorMessage: e.message));
+  //   }
+  // }
 
   void _deleteFavourite(
       DeleteFavourite event, Emitter<FavouriteState> emit) async {
@@ -62,6 +84,6 @@ class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
 
   void _notifyFavouriteAdded(
       NotifyFavouriteAdded event, Emitter<FavouriteState> emit) async {
-    emit(FavouriteAdded(productId: event.productId));
+    // emit(FavouriteAdded(productId: event.productId));
   }
 }

@@ -145,6 +145,7 @@ import 'package:daiv/module/store/favourite/presentation/screens/favourite_scree
 import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_and_category_screen.dart';
@@ -749,7 +750,12 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.productFilterScreen,
-      builder: (context, state) => const StoreFilterScreen(),
+      builder: (context, state) => StoreFilterScreen(
+        bloc: state.extra as ProductsBloc,
+        categoryId: state as int,
+        isProduct: state as bool,
+        isCategory: state as bool,
+      ),
     ),
     GoRoute(
       path: Routes.productDetailsScreen,
