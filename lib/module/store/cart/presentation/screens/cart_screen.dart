@@ -31,6 +31,12 @@ class _CartScreenState extends State<CartScreen> {
   num finalPrice = 0;
   bool isChecked = true;
   double mudraCoin = 0;
+  late CartBloc cartBloc;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

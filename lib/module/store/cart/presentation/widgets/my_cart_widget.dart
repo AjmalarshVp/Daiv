@@ -20,6 +20,7 @@ class MyCartWidget extends StatefulWidget {
   final String productType;
   final num mrp;
   final int tax;
+  // final CartBloc cartBloc;
 
   const MyCartWidget(
       {super.key,
@@ -33,14 +34,16 @@ class MyCartWidget extends StatefulWidget {
       required this.productType,
       required this.productId,
       required this.tax,
-      required this.mrp});
+      required this.mrp,
+      // required this.cartBloc
+      });
 
   @override
   MyCartWidgetState createState() => MyCartWidgetState();
 }
 
 class MyCartWidgetState extends State<MyCartWidget> {
-  int quantity = 1;
+  int quantity = -1;
   static List<Map<String, dynamic>> productTotalsList = [];
 
   void updateProductTotalsList() {
@@ -236,7 +239,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     GestureDetector(
-                      onTap: quantity > 1
+                      onTap: quantity > 0
                           ? decrementQuantity
                           : null, // Disable tap if quantity is 0
                       child: Container(
@@ -263,7 +266,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Container(
+                    SizedBox(
                       width: 32,
                       height: 32,
                       child: Center(
