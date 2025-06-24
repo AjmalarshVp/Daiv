@@ -264,7 +264,10 @@ class SvgIcons {
   static String levelsDisabledIcon = "assets/svg/level_disabled_icon.svg";
   static String homeTempIcon = "assets/svg/home_temp.svg";
   static String clipFavIcon = "assets/svg/clip_like_icon.svg";
+
   static String clipUnFavIcon = "assets/svg/clip_unlike_icon.svg";
   static String cancelIcon = "assets/svg/cancel_icon.svg";
   static String minusIcon = "assets/svg/minus_icon.svg";
+  static String addToCartIcon = "assets/svg/add_to_cart.svg";
+  static String addedToCart = "assets/svg/added_to_cart.svg";
 }

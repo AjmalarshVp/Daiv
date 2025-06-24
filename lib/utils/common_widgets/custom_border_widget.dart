@@ -1,3 +1,4 @@
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class GradientBorderContainer extends StatelessWidget {
@@ -26,14 +27,14 @@ class GradientBorderContainer extends StatelessWidget {
         borderRadius: borderRadius,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(2.0),
+        padding: const EdgeInsets.all(3.0),
         child: Container(
           color: Colors.white,
           alignment: Alignment.center,
           height: height,
           width: width,
           padding: padding ?? EdgeInsets.all(
-            12,
+            12.w,
           ),
           child: child,
         ),

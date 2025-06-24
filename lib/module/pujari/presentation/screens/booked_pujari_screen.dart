@@ -111,10 +111,10 @@ class _BookedPujariScreenState extends State<BookedPujariScreen> {
                 ),
               ),
 
-              SizedBox(
+              const SizedBox(
                 height: 16,
               ),
-              Container(
+              SizedBox(
                 width: 393,
                 height: 53,
                 child: CommonElevatedButton(

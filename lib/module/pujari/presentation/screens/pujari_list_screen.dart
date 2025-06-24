@@ -66,7 +66,7 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
                         itemBuilder: (context, index) {
                           return PujariCardWidget(
                             assets: state.data[index].thumbnailUrl,
-                            buttonName: state.data[index].subcategoryName,
+                            title: state.data[index].subcategoryName,
                             onTap: () {},
                             onButtonTap: () {},
                           );

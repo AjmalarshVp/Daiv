@@ -108,12 +108,14 @@ class _CreateTempleScreenState extends State<CreateTempleScreen> {
                   allDeity = state.allDeity
                       .map((e) => DietyModel(
                           e.parentId,
-                          e.parentDietyUrl,
+                          e.thumbnailUrl,
                           e.dietyName,
                           e.beejMantraUrl,
                           e.stotraUrl,
                           e.deityData,
-                          e.alreadySelected))
+                          e.alreadySelected,
+
+                  ))
                       .toList();
                   filteredDeity = List.from(allDeity);
                   setState(() {});

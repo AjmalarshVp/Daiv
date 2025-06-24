@@ -21,3 +21,9 @@ class CartError extends CartState {
 
   CartError({required this.errorMessage});
 }
+
+// class UpdateProductPriceState extends CartState {
+//   final int totalPrice;
+//
+//   UpdateProductPriceState({required this.totalPrice});
+// }

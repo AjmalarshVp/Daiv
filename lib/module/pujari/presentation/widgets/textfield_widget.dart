@@ -1,3 +1,4 @@
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -35,26 +36,28 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         Text(
           widget.text, // Your label for the dropdown
           style: const TextStyle(
-            fontWeight: FontWeight.w500,
-            fontSize: 18,
-            color: Colors.black,
-          ),
+              fontWeight: FontWeight.w600,
+              fontSize: 18,
+              color: Colors.black,
+              fontFamily: "CabinetGrotesk"),
         ),
         Padding(
           padding: const EdgeInsets.only(top: 8.0),
           child: SizedBox(
-            width: 373,
+            width: 379.w,
             height: 52,
             child: DropdownButtonFormField<String>(
               borderRadius: BorderRadius.circular(12),
               decoration: const InputDecoration(
+                fillColor: Colors.white,
+                filled: true,
                 contentPadding: EdgeInsets.symmetric(horizontal: 10.0),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFB0B0B0)),
+                  borderSide: BorderSide(color: Colors.white),
                   borderRadius: BorderRadius.all(Radius.circular(12)),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFB0B0B0)),
+                  borderSide: BorderSide(color: Colors.white),
                   borderRadius: BorderRadius.all(Radius.circular(12)),
                 ),
               ),
@@ -62,7 +65,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
               hint: Text(
                 widget.hintText,
                 style: const TextStyle(
-                  color: Color(0xFFB0B0B0),
+                  color: Color(0xFFB3B3B3),
                 ),
               ),
               onChanged: (newValue) {
@@ -81,11 +84,10 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                         widget.hintText, // Show selected item or hint text
                     style: TextStyle(
                       color: _selectedItem == null
-                          ? Color(0xFFB0B0B0)
-                          : Colors
-                              .black, // Dim color for hint text and black for selected text
+                          ? const Color(0xFFB0B0B0)
+                          : Colors.black,
+                      // Dim color for hint text and black for selected text
                       fontSize: 14,
-                      fontFamily: 'Manrope',
                       fontWeight: FontWeight.w600,
                     ),
                   );

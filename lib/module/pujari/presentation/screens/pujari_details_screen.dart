@@ -37,6 +37,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
   Future<void> _pickDateTime(BuildContext context) async {
     DateTime? pickedDate = await showDatePicker(
       context: context,
+      helpText: "Choose Date",
       initialDate: DateTime.now(),
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
@@ -44,13 +45,13 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Colors.blue,
+              primary: Color(0xffD0CBBD),
               onPrimary: Colors.white,
               onSurface: Colors.black,
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: Colors.red,
+                foregroundColor: const Color(0xffAE6F29),
               ),
             ),
           ),
@@ -59,25 +60,62 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
       },
     );
 
+    // if (pickedDate != null) {
+    //   TimeOfDay? pickedTime = await showTimePicker(
+    //     context: context,
+    //     initialTime: TimeOfDay.now(),
+    //     builder: (context, _) {
+    //       return Theme(
+    //         data: Theme.of(context).copyWith(
+    //           colorScheme: const ColorScheme.light(
+    //             primary: Color(0xffD0CBBD),
+    //             onPrimary: Color(0xffAE6F29),
+    //             onSurface: Colors.black,
+    //           ),
+    //           textButtonTheme: TextButtonThemeData(
+    //             style: TextButton.styleFrom(
+    //               foregroundColor: Color(0xffAE6F29),
+    //             ),
+    //           ),
+    //         ),
+    //         child: _!,
+    //       );
+    //     },
+
     if (pickedDate != null) {
       TimeOfDay? pickedTime = await showTimePicker(
         context: context,
         initialTime: TimeOfDay.now(),
-        builder: (context, _) {
+        builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
               colorScheme: const ColorScheme.light(
-                primary: Colors.blue,
-                onPrimary: Colors.white,
-                onSurface: Colors.black,
+                primary: Color(0xffD0CBBD), // Dial hand color
+                onPrimary: Color(0xffAE6F29), // Text color on selected items
+                onSurface: Colors.black, // Unselected text color
+                surface: Colors.white,
+              ),
+              timePickerTheme: TimePickerThemeData(
+                dayPeriodColor: MaterialStateColor.resolveWith((states) {
+                  if (states.contains(MaterialState.selected)) {
+                    return Color(0xffD0CBBD); // Background of selected AM/PM
+                  }
+                  return Colors.grey.shade200; // Background of unselected AM/PM
+                }),
+                dayPeriodTextColor: MaterialStateColor.resolveWith((states) {
+                  if (states.contains(MaterialState.selected)) {
+                    return Color(0xffAE6F29); // Text color of selected AM/PM
+                  }
+                  return Colors.black; // Text color of unselected AM/PM
+                }),
               ),
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(
-                  foregroundColor: Colors.red,
+                  foregroundColor: const Color(0xffAE6F29),
                 ),
               ),
             ),
-            child: _!,
+            child: child!,
           );
         },
       );
@@ -92,7 +130,8 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
         );
 
         dateTime.value =
-            DateFormat("yyyy-MM-dd'T'HH:mm:ss").format(combinedDateTime);
+            DateFormat("dd/MM/yyyy - hh:mm a").format(combinedDateTime);
+        // DateFormat("yyyy-MM-dd'T'HH:mm:ss").format(combinedDateTime);
       }
     }
   }
@@ -155,9 +194,9 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                               const Text(
                                 'Select Puja Date/Time',
                                 style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 18,
-                                ),
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 18,
+                                    fontFamily: "CabinetGrotesk"),
                               ),
                               const SizedBox(height: 8.0),
                               GestureDetector(
@@ -166,6 +205,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                   height: 52,
                                   width: 373,
                                   decoration: BoxDecoration(
+                                    color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: const Color(0xFFB0B0B0),
@@ -180,12 +220,12 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                       Text(
                                         dateTime.value,
                                         style: TextStyle(
-                                          fontSize: 16.0,
-                                          color: dateTime.value !=
-                                                  'DD/MM/YYYY - HH,AM/PM'
-                                              ? Colors.black
-                                              : const Color(0xFFB0B0B0),
-                                        ),
+                                            fontSize: 16.0,
+                                            color: dateTime.value !=
+                                                    'DD/MM/YYYY - HH,AM/PM'
+                                                ? Colors.black
+                                                : const Color(0xFFB0B0B0),
+                                            fontFamily: "CabinetGrotesk"),
                                       ),
                                       SvgPicture.asset(
                                         SvgIcons.calendar2,
@@ -208,13 +248,13 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                       if (state is OptionsState) {
                         return Column(
                           children: [
-                            if (state.data.castes.isNotEmpty)
-                              TextFieldWidget(
-                                text: 'Select Caste',
-                                dropdownItems: state.data.castes,
-                                hintText: 'Caste', selectedValue: caste,
-                                // headline: fields[index]['headline'],
-                              ),
+                            // if (state.data.castes.isNotEmpty)
+                            //   TextFieldWidget(
+                            //     text: 'Select Caste',
+                            //     dropdownItems: state.data.castes,
+                            //     hintText: 'Caste', selectedValue: caste,
+                            //     // headline: fields[index]['headline'],
+                            //   ),
                             10.hGap,
                             if (state.data.states.isNotEmpty)
                               TextFieldWidget(
@@ -225,11 +265,59 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                               ),
                             10.hGap,
                             if (state.data.availabilityModes.isNotEmpty)
-                              TextFieldWidget(
-                                text: 'Select Puja Mode',
-                                dropdownItems: state.data.availabilityModes,
-                                hintText: 'Online/Offline', selectedValue: mode,
-                                // headline: fields[index]['headline'],
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    "Select Puja Mode",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 18,
+                                        color: Colors.black,
+                                        fontFamily: "CabinetGrotesk"),
+                                  ),
+                                  const Text.rich(TextSpan(
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Color(0xFF67687C),
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      text: 'Offline: ',
+                                      children: <InlineSpan>[
+                                        TextSpan(
+                                            text:
+                                                'Purohit will visit your location to perform the puja in person',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Color(0xFF67687C),
+                                              fontWeight: FontWeight.w500,
+                                            )),
+                                      ])),
+                                  const Text.rich(TextSpan(
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Color(0xFF67687C),
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      text: 'Online:  ',
+                                      children: <InlineSpan>[
+                                        TextSpan(
+                                            text:
+                                                'Join a live session where the Purohit guides you to perform the puja at home',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Color(0xFF67687C),
+                                              fontWeight: FontWeight.w500,
+                                            )),
+                                      ])),
+                                  TextFieldWidget(
+                                    text: '',
+                                    dropdownItems: state.data.availabilityModes,
+                                    hintText: 'Online/Offline',
+                                    selectedValue: mode,
+                                    // headline: fields[index]['headline'],
+                                  ),
+                                ],
                               ),
                           ],
                         );

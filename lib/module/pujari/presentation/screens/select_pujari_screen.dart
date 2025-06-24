@@ -22,51 +22,51 @@ class SelectPujariScreen extends StatefulWidget {
 }
 
 class SelectPujariScreenState extends State<SelectPujariScreen> {
-  final List<Map<String, String>> products = [
-    {
-      "image": AssetsPath.ramkishan,
-      "text": "4.9 (1205)Ratings",
-      "productName": "Ramkishan Ji",
-      'experiance': 'Experiance : 8 years',
-      'place': 'Bangalore',
-    },
-    {
-      "image": AssetsPath.ramkishan2,
-      "text": "4.9 (1205)Ratings",
-      "productName": "Ramkishan Ji",
-      'experiance': 'Experiance : 8 years',
-      'place': 'Pune',
-    },
-    {
-      "image": AssetsPath.ramkishan3,
-      "text": "4.9 (1205)Ratings",
-      "productName": "Ramkishan Ji",
-      "amount": "50",
-      'experiance': 'Experiance : 8 years',
-      'place': 'Bangalore',
-    },
-    {
-      "image": AssetsPath.ramkishan4,
-      "text": "4.9 (1205) Ratings",
-      "productName": "Ramkishan Ji",
-      'experiance': 'Experiance: 8 years',
-      'place': 'Pune',
-    },
-    {
-      "image": AssetsPath.ramkishan2,
-      "text": "4.9 (1205) Ratings",
-      "productName": "Ramkishan Ji",
-      'experiance': 'Experiance: 8 years',
-      'place': 'Mumbai',
-    },
-    {
-      "image": AssetsPath.ramkishan4,
-      "text": "4.9 (1205)Ratings",
-      "productName": "Ramkishan Ji",
-      'experiance': 'Experiance: 8 years',
-      'place': 'Bangalore',
-    }
-  ];
+  // final List<Map<String, String>> products = [
+  //   {
+  //     "image": AssetsPath.ramkishan,
+  //     "text": "4.9 (1205)Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     'experiance': 'Experiance : 8 years',
+  //     'place': 'Bangalore',
+  //   },
+  //   {
+  //     "image": AssetsPath.ramkishan2,
+  //     "text": "4.9 (1205)Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     'experiance': 'Experiance : 8 years',
+  //     'place': 'Pune',
+  //   },
+  //   {
+  //     "image": AssetsPath.ramkishan3,
+  //     "text": "4.9 (1205)Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     "amount": "50",
+  //     'experiance': 'Experiance : 8 years',
+  //     'place': 'Bangalore',
+  //   },
+  //   {
+  //     "image": AssetsPath.ramkishan4,
+  //     "text": "4.9 (1205) Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     'experiance': 'Experiance: 8 years',
+  //     'place': 'Pune',
+  //   },
+  //   {
+  //     "image": AssetsPath.ramkishan2,
+  //     "text": "4.9 (1205) Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     'experiance': 'Experiance: 8 years',
+  //     'place': 'Mumbai',
+  //   },
+  //   {
+  //     "image": AssetsPath.ramkishan4,
+  //     "text": "4.9 (1205)Ratings",
+  //     "productName": "Ramkishan Ji",
+  //     'experiance': 'Experiance: 8 years',
+  //     'place': 'Bangalore',
+  //   }
+  // ];
   late PujariBloc _bloc;
 
   @override
@@ -96,7 +96,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
             child: BlocProvider(
               create: (context) => _bloc,
               child: SizedBox(
-                height: 700.h,
+                height: MediaQuery.of(context).size.height,
                 child: BlocBuilder<PujariBloc, PujariState>(
                   builder: (context, state) {
                     if (state is FilteredPujariState) {
@@ -113,16 +113,8 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                           ],
                         );
                       }
-                      return GridView.builder(
+                      return ListView.builder(
                           itemCount: state.data.length,
-                          shrinkWrap: true,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: 0.6,
-                            crossAxisSpacing: 5,
-                            mainAxisSpacing: 5,
-                          ),
                           itemBuilder: (context, index) {
                             return SelectPujariWidget(
                               imagePath: state.data[index].profilePictureUrl,
@@ -134,10 +126,11 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                             );
                           });
                     } else {
-                      return const Column(
+                      return Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CircularProgressIndicator(),
+                          const CircularProgressIndicator(),
+                          130.hGap,
                         ],
                       );
                     }
