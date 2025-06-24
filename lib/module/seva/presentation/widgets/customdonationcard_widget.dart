@@ -42,7 +42,7 @@ class CustomDonationWidget extends StatelessWidget {
             children: [
                Text(
                appLocalization.seva,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF8D8E9F)),

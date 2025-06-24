@@ -110,6 +110,7 @@ import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/registration/presentation/screens/arguments/registration_screen_args.dart';
 import 'package:daiv/module/registration/presentation/screens/registration_screen.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart' as all_deity;
+import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
@@ -130,9 +131,11 @@ import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
+import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
@@ -584,13 +587,13 @@ final router = GoRouter(
     GoRoute(
       path: Routes.newDetailsScreen,
       builder: (context, state) => NewDetailsScreen(
-        args: state.extra as NewDetailsScreenArgs,
+        args: state.extra as DetailsScreenArgs,
       ),
     ),
     GoRoute(
       path: Routes.sevaCheckout,
       builder: (context, state) => CheckoutScreen(
-        checkoutScreenArgs: state.extra as CheckoutScreenArgs,
+        detailScreenArgs: state.extra as DetailsScreenArgs,
       ),
     ),
     GoRoute(
@@ -851,6 +854,15 @@ final router = GoRouter(
       builder: (context, state) {
         final panchangData = state.extra as AstroPanchang;
         return PanchangWidget(panchangData: panchangData);
+      },
+    ),
+    GoRoute(
+      path: Routes.SevaPreviewScreen,
+      name: Routes.SevaPreviewScreen,
+      builder: (context, state) {
+        return SevaPreviewScreen(
+          args: state.extra as DetailsScreenArgs,
+        );
       },
     ),
   ],
