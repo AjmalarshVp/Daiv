@@ -27,7 +27,9 @@
     "noClipsPosted",
     "purohith",
     "games",
-    "dailyDevotion"
+    "dailyDevotion",
+    "editProfile",
+    "unfollowed"
   ],
 
   "kn": [
@@ -49,6 +51,8 @@
     "noClipsPosted",
     "purohith",
     "games",
-    "dailyDevotion"
+    "dailyDevotion",
+    "editProfile",
+    "unfollowed"
   ]
 }
