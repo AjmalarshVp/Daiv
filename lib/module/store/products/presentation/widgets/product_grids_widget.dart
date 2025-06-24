@@ -30,7 +30,7 @@ class ProductGridsWidget extends StatefulWidget {
   final ProductListModel data;
   final bool isScrollable;
   final ProductsBloc bloc;
-  final List<int>? favList;
+  final List<int> favList;
 
   @override
   State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
