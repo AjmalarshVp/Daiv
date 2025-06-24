@@ -24,9 +24,9 @@ class _CategoryGridState extends State<CategoryGrid> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: SizedBox(
-        height: 140,
+        height: 80,
         child: GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -34,7 +34,7 @@ class _CategoryGridState extends State<CategoryGrid> {
             crossAxisCount: 2,
             mainAxisSpacing: 8.0,
             crossAxisSpacing: 8.0,
-            childAspectRatio: 3 / 1,
+            childAspectRatio: 167/70,
           ),
           itemCount: widget.categories.length,
           itemBuilder: (context, index) {

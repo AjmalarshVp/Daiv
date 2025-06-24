@@ -180,24 +180,42 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                                   []));
                                                 },
                                           child: Padding(
-                                            padding: const EdgeInsets.all(0.0),
+                                            padding: const EdgeInsets.all(10.0),
                                             child: Container(
-                                              height: 70.h,
-                                              color: Colors.white,
+                                              width: 343.h,
+                                              height:67.w,
+                                              // padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius: BorderRadius.circular(12),
+                                                border: Border.all(width:1,color: Colors.grey.shade300),
+                                                // boxShadow: [
+                                                //   BoxShadow(
+                                                //     color: Colors.grey.withOpacity(0.3),
+                                                //     spreadRadius: 4,
+                                                //     blurRadius: 2,
+                                                //     offset: const Offset(0, 4),
+                                                //   ),
+                                                // ],
+                                              ),
                                               child: Padding(
                                                 padding:
-                                                    const EdgeInsets.all(8.0),
+                                                     EdgeInsets.all(10.0.w),
                                                 child: Row(
                                                   children: [
                                                     Container(
-                                                      height: 60,
-                                                      width: 60,
-                                                      decoration: const BoxDecoration(
+                                                      height: 51.h,
+                                                      width: 51.h,
+                                                      decoration:  BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(8),
                                                           image: DecorationImage(
                                                               image: NetworkImage(
-                                                                  "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
+                                                                  playlist[
+                                                                  index]
+                                                                      .songs![index].songImage?.filePath ??   "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
                                                               fit: BoxFit
-                                                                  .cover)),
+                                                                  .fill)
+                                                      ),
                                                     ),
                                                     10.wGap,
                                                     Column(

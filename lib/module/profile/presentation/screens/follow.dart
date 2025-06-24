@@ -1,3 +1,4 @@
+import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
+import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
@@ -79,6 +81,40 @@ class _FollowReportState extends State<FollowReport> {
             .toList();
       });
     }
+  }
+  void showCustomBottomSheet({
+    required BuildContext context,
+    required String message,
+    required String description,
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    Future.delayed(
+      const Duration(seconds: 1),
+    ).then(
+          (onValue) => context.pop(),
+    );
+
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => CustomBottomSheetContent(
+        height: 90,
+        outerPadding: EdgeInsets.zero,
+        widget: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: iconColor),
+                SizedBox(width: 8),
+                Text(message),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   GeneralUserModel? generalUsers;
@@ -155,11 +191,11 @@ class _FollowReportState extends State<FollowReport> {
             ),
             body: Container(
               decoration: const BoxDecoration(
-                // image: DecorationImage(
-                //   image: AssetImage(AssetsPath.bg),
-                //   fit: BoxFit.fill,
-                // ),
-              ),
+                  // image: DecorationImage(
+                  //   image: AssetImage(AssetsPath.bg),
+                  //   fit: BoxFit.fill,
+                  // ),
+                  ),
               child: SafeArea(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -379,75 +415,154 @@ class _FollowReportState extends State<FollowReport> {
                                                 showModalBottomSheet(
                                                     context: context,
                                                     builder: (ctx) {
-                                                      final style =
-                                                      Theme.of(context).extension<TextStyleThemeExtension>()!;
+                                                      final style = Theme.of(
+                                                              context)
+                                                          .extension<
+                                                              TextStyleThemeExtension>()!;
                                                       return CustomBottomSheetContent(
-                                                        outerPadding: EdgeInsets.zero,
+                                                        outerPadding:
+                                                            EdgeInsets.zero,
                                                         widget: Column(
-                                                          mainAxisSize: MainAxisSize.min,
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
                                                           children: [
                                                             Container(
                                                               width: 50,
                                                               height: 5,
-                                                              decoration: BoxDecoration(
-                                                                borderRadius: BorderRadius.circular(10),
-                                                                color: Colors.grey,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10),
+                                                                color:
+                                                                    Colors.grey,
                                                               ),
                                                             ),
                                                             10.hGap,
                                                             CircleAvatar(
-                                                              backgroundImage: NetworkImage(
-                                                                followingData.followingUrl!,
+                                                              backgroundImage:
+                                                                  NetworkImage(
+                                                                followingData
+                                                                    .followingUrl!,
                                                               ),
                                                               radius: 28,
                                                             ),
-                                                            10.hGap,
-                                                            Text(
-                                                              '${appLocalization.areYouSureYouWantToUnfollow} @${followingData.followingName}?',
-                                                              style: style.bold14,
+                                                            12.hGap,
+                                                            Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                    '${appLocalization.areYouSureYouWantToUnfollow}',
+                                                                    style:
+                                                                        const TextStyle(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w400,
+                                                                      fontSize:
+                                                                          12,
+                                                                    )),
+                                                                2.wGap,
+                                                                Text(
+                                                                    '@${followingData.followingName}?',
+                                                                    style:
+                                                                        const TextStyle(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w700,
+                                                                      fontSize:
+                                                                          12,
+                                                                    )),
+                                                              ],
                                                             ),
                                                             20.hGap,
                                                             Row(
                                                               children: [
                                                                 Expanded(
-                                                                  child: CommonElevatedButton(
-                                                                    shadow: true,
-                                                                    label: appLocalization.unFollow,
-                                                                    onPressed: () {
+                                                                  child:
+                                                                      GestureDetector(
+                                                                    onTap: () {
                                                                       profileBloc.add(ToggleFollow(
-                                                                          userId: followingData
-                                                                              .followingId ??
+                                                                          userId: followingData.followingId ??
                                                                               0,
-                                                                          isFollowing: true));
-                                                                      profileBloc.add(
-                                                                          GetAllFollowersEvent());
-                                                                      profileBloc.add(
-                                                                          GetAllFollowingEvent());
-                                                                      Navigator.pop(context);
+                                                                          isFollowing:
+                                                                              true));
+                                                                      profileBloc
+                                                                          .add(
+                                                                              GetAllFollowersEvent());
+                                                                      profileBloc
+                                                                          .add(
+                                                                              GetAllFollowingEvent());
+                                                                      Navigator.pop(
+                                                                          context);
+                                                                      showCustomBottomSheet(
+                                                                        context: context,
+                                                                        message:
+                                                                        '${appLocalization.unfollowed} @${followingData.followingName ??""}',
+                                                                        description: '',
+                                                                        icon: Icons.check_circle_outline,
+                                                                        iconColor: Colors.green,
+                                                                      );
                                                                     },
+                                                                    child:
+                                                                        GradientBorderContainer(
+                                                                      gradientColors: const [
+                                                                        Color(
+                                                                            0xFFFFEAAE),
+                                                                        Color(
+                                                                            0xFFCD9738),
+                                                                      ],
+                                                                      borderRadius: 8,
+                                                                      width: 327.w,
+                                                                      height: 56.h,
+                                                                      child: Text(
+                                                                        appLocalization.unFollow,
+                                                                        style: style.bold18?.copyWith(
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                        ),
+                                                                      ),
+                                                                    ),
                                                                   ),
                                                                 ),
                                                               ],
                                                             ),
                                                             15.hGap,
-                                                            Row(
-                                                              children: [
-                                                                Expanded(
-                                                                  child: CommonElevatedButton(
-                                                                    onPressed: () => context.pop(),
-                                                                    shadow: true,
-                                                                    label: appLocalization.cancel,
-                                                                    bgColor: const Color(0xffFFFFFF),
-                                                                    textColor: Colors.black,
+                                                            Container(
+                                                              child: Row(
+                                                                children: [
+                                                                  Expanded(
+                                                                    child:
+                                                                        CommonElevatedButton(
+                                                                      onPressed:
+                                                                          () =>
+                                                                              context.pop(),
+                                                                      label: appLocalization
+                                                                          .cancel,
+                                                                      labelTStyle: style
+                                                                          .bold18
+                                                                          ?.copyWith(
+                                                                        color: Colors
+                                                                            .white,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                      ),
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              12),
+                                                                      width:
+                                                                          355.w,
+                                                                    ),
                                                                   ),
-                                                                ),
-                                                              ],
+                                                                ],
+                                                              ),
                                                             ),
                                                           ],
                                                         ),
                                                       );
                                                     });
-
                                               },
                                               isFollowWidget: false,
                                               buttonLoading: userId ==
