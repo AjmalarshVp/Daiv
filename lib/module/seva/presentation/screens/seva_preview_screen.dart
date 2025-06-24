@@ -1,0 +1,290 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva/data/details_args_screen.dart';
+import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+class SevaPreviewScreen extends StatefulWidget {
+  const SevaPreviewScreen({super.key,required this.args});
+  final DetailsScreenArgs args;
+
+  @override
+  State<SevaPreviewScreen> createState() => _SevaPreviewScreenState();
+}
+
+class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
+  Widget buildAddressCard(CheckOutAddressModel address) {
+    return Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 8,
+                spreadRadius: 2,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              buildLabelWithValue("Name", address.name),
+              12.hGap,
+              buildLabelWithValue("Gotra", address.gotra),
+              12.hGap,
+              buildLabelWithValue("Rashi", address.rashi),
+              12.hGap,
+              buildLabelWithValue("Nakshatra", address.nakshatra),
+              12.hGap,
+            ],
+          ),
+        ),
+        8.hGap,
+        Padding(
+          padding: const EdgeInsets.only(right: 16.0),
+          child: Align(
+            alignment: Alignment.bottomRight,
+            child: GestureDetector(
+              onTap: (){
+                context.pop();
+              },
+              child: const Text(
+                "Edit Details",
+                style: TextStyle(
+                  color: Color(0xFFA06329),
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildLabelWithValue(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 16,
+            color: Color(0xFF2C2C39),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFC5C5C5),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Color(0xFF0D0C11),
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+  @override
+  @override
+  Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return CustomScaffold(
+      appBar: CustomAppBar(
+        title: 'Preview',
+        titleStyle: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w500,
+          color: Colors.black,
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SafeArea(
+          child: Column(
+            children: [
+              // Temple and Seva Details
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Meenakshi Amman Temple',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
+                      ),
+                    ),
+                    12.hGap,
+                    const Text(
+                      'Seva Details',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
+                    12.hGap,
+                    // Seva Card
+                    Container(
+                      width: 343.w,
+                      height: 159.h,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Seva',
+                              style: style.bold16?.copyWith(
+                                fontFamily: "CabinetGrotesk",
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF8D8E9F),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  '24 October 2024, Saturday',
+                                  style: TextStyle(
+                                    color: Color(0xFF67687C),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                Text(
+                                  '4pm to 6pm',
+                                  style: TextStyle(
+                                    color: Color(0xFF9893B1),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            // Divider
+                            Container(
+                              height: 1,
+                              width: double.infinity,
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: Color(0xFFE1E1E1),
+                                    style: BorderStyle.solid,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              'Archana Seva',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              '₹ 800',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Add more
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        context.pop();
+                        context.pop();
+                      },
+                      child: const Text(
+                        'Add more',
+                        style: TextStyle(
+                          color: Color(0xFF8C5E26),
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              12.hGap,
+
+              // Address Cards
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: widget.args.addresses.length,
+                itemBuilder: (context, index) {
+                  final address = widget.args.addresses[index];
+                  return buildAddressCard(address);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: CommonElevatedButton(
+          label: appLocalization.submit,
+          color: Colors.white,
+          width: MediaQuery.of(context).size.width,
+          height: 50,
+          onPressed: () {
+            context.pop();
+            context.pop();
+          },
+        ),
+      ),
+    );
+  }
+
+}
+

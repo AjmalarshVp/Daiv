@@ -73,18 +73,16 @@ class DonationItemCard extends StatelessWidget {
               // Donation amount
               Text(
                 amount,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14.0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-
-
               TextButton(
                 onPressed: onAddMorePressed,
                 child: Text(
                 appLocalization.addMore,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Color(0xFF8C5E26),
                     decoration: TextDecoration.underline,
                     decorationColor: Color(0xFF8C5E26),

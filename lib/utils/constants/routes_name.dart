@@ -136,5 +136,6 @@ class Routes {
   static const otherProfileLandingScreen = '/otherProfileLandingScreen';
 
   static const panchangWidget = '/panchangWidget';
+  static const SevaPreviewScreen = '/SevaPreviewScreen';
 
 }

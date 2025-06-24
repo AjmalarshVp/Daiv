@@ -19,8 +19,10 @@ import 'package:daiv/module/seva/presentation/screens/dummy_temple/all_dexplore_
 import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
+import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
@@ -92,7 +94,6 @@ import 'dummy_temple/dummy_json.dart';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen({super.key, this.panchangData});
-
   final AstroPanchang? panchangData;
 
   @override
@@ -140,6 +141,9 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final appLocalization = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    final List<String> images=[];
     return BlocProvider<SevaBloc>(
       create: (context) => _sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(listener: (context, state) {
@@ -193,7 +197,96 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                         SingleChildScrollView(
                           child: Column(
                             children: [
-                              SpiritualServiceWidget(),
+                              // TempleImage(
+                              //   templeImages:images,
+                              // ),
+                              // 24.hGap,
+                              Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Row(
+                                mainAxisAlignment:MainAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                        width:32.w,
+                                        height: 32.h,
+                                        child: Image.asset(AssetsPath.deepImage)
+                                    ),
+                                    Text('Choose your Offerings',
+                                    style: style.bold16?.copyWith(
+                                      fontFamily: "CabinetGrotesk",
+                                      fontWeight: FontWeight.w700,
+                                    ),),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16.0,right: 16.0),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      width: 80.w,
+                                      height: 80.h,
+                                      decoration: BoxDecoration(
+                                        color:Colors.white,
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                      child:Image.asset(
+                                          AssetsPath.namasteImage,
+                                          width: 54.w,
+                                          height: 44.h,
+                                          fit: BoxFit.scaleDown,
+                                      ),
+                                    ),
+                                    Container(
+                                      width: 80.w,
+                                      height: 80.h,
+                                      decoration: BoxDecoration(
+                                        color:Colors.white,
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+
+                                      child:Image.asset(
+                                        AssetsPath.ganeshaImage,
+                                        width: 54.w,
+                                        height: 44.h,
+                                        fit: BoxFit.scaleDown,
+                                      ),
+                                    ),
+                                    Container(
+                                      width: 80.w,
+                                      height: 80.h,
+                                      decoration: BoxDecoration(
+                                        color:Colors.white,
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+
+                                      child:Image.asset(
+                                        AssetsPath.donationImage,
+                                        width: 54.w,
+                                        height: 44.h,
+                                        fit: BoxFit.scaleDown,
+                                      ),
+                                    ),
+                                    Container(
+                                      width: 80.w,
+                                      height: 80.h,
+                                      decoration: BoxDecoration(
+                                        color:Colors.white,
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+
+                                      child:Image.asset(
+                                        AssetsPath.stateImage,
+                                        width: 54.w,
+                                        height: 44.h,
+                                        fit: BoxFit.scaleDown,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // SpiritualServiceWidget(),
                               // SevaComingsoon(),
                               // GestureDetector(
                               //   onTap: () => context.push(Routes.sevaListScreen),
@@ -298,7 +391,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               //   ),
                               // ),
                               // SevaCategoryWidget(),
-                              10.hGap,
+                              24.hGap,
                               if (exploreTemples != null)
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -341,7 +434,73 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               else
                                 const Center(
                                     child: CircularProgressIndicator()),
-                              10.hGap,
+                              12.hGap,
+                              Stack(
+                                children: [
+                                  // Background image
+                                  Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(24),
+                                      child: Image.asset(
+                                        AssetsPath.sevaBannerImage,
+                                        width: MediaQuery.of(context).size.width,
+                                        height: 200.h,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                  // Content on top of image
+                                   Padding(
+                                    padding: EdgeInsets.only(left: 34.0,top:34.0),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        const Text(
+                                          'Join the Divine Mission',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w700,
+                                              fontFamily: 'Red Hat Display'),
+                                        ),
+                                        12.hGap,
+                                         Row(
+                                          children: [
+                                            const Text(
+                                              'Register as',
+                                              style: TextStyle(
+                                                  color:Colors.white,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: 'Red Hat Display'),
+                                            ),
+                                            4.wGap,
+                                            const Text(
+                                              'Seva Karyakarta',
+                                              style: TextStyle(
+                                                  color:Color(0xFFFFFB00),
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: 'Red Hat Display'),
+                                            ),
+                                          ],
+                                        ),
+                                        12.hGap,
+                                        const Text(
+                                          '– Serve with devotion!',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                              fontFamily: 'Red Hat Display'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                               // if (allDeityResponse != null)
                               //   Column(
                               //     crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,46 +533,48 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               // )
                               // else
                               //   const Center(child: CircularProgressIndicator()),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      left: 15,
-                                      right: 10,
-                                    ),
-                                    child: CommonSeeMoreListTile(
-                                      txt: appLocalization.topTemples,
-                                      seeMoreText: appLocalization.showMore,
-                                      isSeeMore: true,
-                                      onTap: () {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  AllDExploreTempleScreen(
-                                                      templeData: templeData,
-                                                      language:
-                                                          language ?? "en_US"),
-                                            ));
-                                      },
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      left: 15,
-                                      right: 10,
-                                    ),
-                                    child: SizedBox(
-                                      height: size.height * 0.30,
-                                      child: DTempleExploreWidget(
-                                          templeData: templeData,
-                                          language: language ?? "en_Us"),
-                                    ),
-                                  ),
-                                  50.hGap,
-                                ],
-                              )
+
+
+                              // Column(
+                              //   crossAxisAlignment: CrossAxisAlignment.start,
+                              //   children: [
+                              //     Padding(
+                              //       padding: const EdgeInsets.only(
+                              //         left: 15,
+                              //         right: 10,
+                              //       ),
+                              //       child: CommonSeeMoreListTile(
+                              //         txt: appLocalization.topTemples,
+                              //         seeMoreText: appLocalization.showMore,
+                              //         isSeeMore: true,
+                              //         onTap: () {
+                              //           Navigator.push(
+                              //               context,
+                              //               MaterialPageRoute(
+                              //                 builder: (context) =>
+                              //                     AllDExploreTempleScreen(
+                              //                         templeData: templeData,
+                              //                         language:
+                              //                             language ?? "en_US"),
+                              //               ));
+                              //         },
+                              //       ),
+                              //     ),
+                              //     Padding(
+                              //       padding: const EdgeInsets.only(
+                              //         left: 15,
+                              //         right: 10,
+                              //       ),
+                              //       child: SizedBox(
+                              //         height: size.height * 0.30,
+                              //         child: DTempleExploreWidget(
+                              //             templeData: templeData,
+                              //             language: language ?? "en_Us"),
+                              //       ),
+                              //     ),
+                              //     50.hGap,
+                              //   ],
+                              // )
                             ],
                           ),
                         ),
@@ -438,4 +599,64 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
       // ),
     );
   }
+}
+
+class SearchBarDelegate extends SliverPersistentHeaderDelegate {
+  final bool isPinned;
+
+  SearchBarDelegate({required this.isPinned});
+
+  @override
+  double get minExtent => 75;
+
+  @override
+  double get maxExtent => 75;
+
+  @override
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return GestureDetector(
+      onTap: !AuthService.isLoggedIn
+          ? () => showLoginPromptDialog(context)
+          : () {
+        context.push(Routes.globalSearchScreen);
+      },
+      child: Container(
+        color: isPinned ? Colors.white : Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 1),
+            child: Card(
+              child: GestureDetector(
+                  onTap: !AuthService.isLoggedIn
+                      ? () => showLoginPromptDialog(context)
+                      : () {
+                    context.push(Routes.globalSearchScreen);
+                  },
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 60,
+                    decoration: BoxDecoration(
+                        color: Colors.white10,
+                        borderRadius: BorderRadius.circular(10)),
+                    child: Row(
+                      children: [
+                        15.wGap,
+                        CustomSvgIcons(icon: SvgIcons.searchIcon),
+                        10.wGap,
+                        const Text("Search..")
+                      ],
+                    ),
+                  )),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
+      false;
 }

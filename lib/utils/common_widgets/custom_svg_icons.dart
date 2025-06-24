@@ -265,4 +265,6 @@ class SvgIcons {
   static String homeTempIcon = "assets/svg/home_temp.svg";
   static String clipFavIcon = "assets/svg/clip_like_icon.svg";
   static String clipUnFavIcon = "assets/svg/clip_unlike_icon.svg";
+  static String cancelIcon = "assets/svg/cancel_icon.svg";
+  static String minusIcon = "assets/svg/minus_icon.svg";
 }

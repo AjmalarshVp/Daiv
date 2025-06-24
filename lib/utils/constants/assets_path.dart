@@ -255,6 +255,12 @@ class AssetsPath {
   static const daitydDeepImage  = "assets/images/deep_image.png";
   static const daitydDeepImage2  = "assets/images/deep_image2.png";
   static const dialogeBg  = "assets/images/dialoge_bg.png";
+  static const donationImage  = "assets/png/donation_image.png";
+  static const ganeshaImage  = "assets/png/ganesha_image.png";
+  static const namasteImage  = "assets/png/namaste_image.png";
+  static const stateImage  = "assets/png/state_image.png";
+  static const sevaBannerImage  = "assets/png/seva_banner_image.png";
+  static const redeemCoinsIcon= "assets/png/redeem_coins_icon.png";
 }
 
 class GifPath {
