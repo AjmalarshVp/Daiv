@@ -267,7 +267,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "₹${details.sellingPrice}",
+                                    "₹${details.sellingPrice!.toStringAsFixed(2)}",
                                     style: const TextStyle(
                                         fontSize: 28,
                                         fontWeight: FontWeight.bold,
@@ -728,7 +728,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ? SvgIcons.addedToCart
                                 : SvgIcons.addToCartIcon,
                             height: existsInCart ? 55.w : 30.w,
-
                             onTap: () {
                               if (existsInCart) {
                                 context.push(Routes.cartScreen,
