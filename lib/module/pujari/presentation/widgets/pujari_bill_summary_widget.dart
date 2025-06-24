@@ -26,20 +26,24 @@ class _PujariBillSummaryWidgetState extends State<PujariBillSummaryWidget> {
             children: [
               Text(
                 widget.itemName,
-                style: TextStyle(
+                style:
+
+                TextStyle(
                   fontSize: 16,
                   fontWeight: widget.itemName == 'Total Amount'
                       ? FontWeight.bold
-                      : FontWeight.w500,
+                      : FontWeight.w400,
+                  fontFamily: "Manrope",
                   color: Colors.black,
                 ),
               ),
               Text(
                 widget.itemAmount,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: widget.itemAmountColor,
+                  fontFamily: "CabinetGrotesk"
                 ),
               ),
             ],

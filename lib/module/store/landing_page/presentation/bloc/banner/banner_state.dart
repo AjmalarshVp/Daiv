@@ -18,3 +18,15 @@ class BannerError extends BannerState {
 
   BannerError({required this.errorMessage});
 }
+
+class SamaGriList extends BannerState {
+  final List<ProductCategory>? productCategories;
+
+  SamaGriList({required this.productCategories});
+}
+
+class SamaGriListError extends BannerState {
+  final String errorMessage;
+
+  SamaGriListError({required this.errorMessage});
+}

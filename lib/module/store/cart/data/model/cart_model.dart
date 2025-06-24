@@ -1,16 +1,31 @@
 class CartModel {
   final List<CartItem> cartItems;
-  final num totalCartPrice;
+  final num? totalCartPrice;
+  final double? couponDiscount;
+  final double? tax;
+  final double? mudraSavings;
+  final double? platformFee;
+  final double? totalAmount;
 
   CartModel({
     required this.cartItems,
-    required this.totalCartPrice,
+    this.totalCartPrice,
+    this.couponDiscount,
+    this.tax,
+    this.mudraSavings,
+    this.platformFee,
+    this.totalAmount,
   });
 
   factory CartModel.fromJson(Map<String, dynamic> json) => CartModel(
         cartItems: List<CartItem>.from(
             json["cartItems"].map((x) => CartItem.fromJson(x))),
         totalCartPrice: json["totalCartPrice"],
+        couponDiscount: json["couponDiscount"],
+        tax: json["tax"],
+        mudraSavings: json["mudraSavings"],
+        platformFee: json["platformFee"],
+        totalAmount: json["totalAmount"],
       );
 }
 
@@ -23,17 +38,20 @@ class CartItem {
   final num price;
   final num sellingPrice;
   final num finalPrice;
+  final String productType;
+  final double taxPriceForEachUnit;
 
-  CartItem({
-    required this.cartItemId,
-    required this.productId,
-    required this.productName,
-    required this.image,
-    required this.quantity,
-    required this.price,
-    required this.sellingPrice,
-    required this.finalPrice,
-  });
+  CartItem(
+      {required this.cartItemId,
+      required this.productId,
+      required this.productName,
+      required this.image,
+      required this.quantity,
+      required this.price,
+      required this.sellingPrice,
+      required this.finalPrice,
+      required this.productType,
+      required this.taxPriceForEachUnit});
 
   factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
         cartItemId: json["cartItemId"],
@@ -44,5 +62,7 @@ class CartItem {
         price: json["price"],
         sellingPrice: json["sellingPrice"],
         finalPrice: json["finalPrice"],
+        productType: json["productType"],
+        taxPriceForEachUnit: json["taxPriceForEachUnit"],
       );
 }

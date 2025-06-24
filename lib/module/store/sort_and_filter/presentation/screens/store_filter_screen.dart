@@ -1,4 +1,5 @@
 import 'package:daiv/common_import.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -6,14 +7,26 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 
 class StoreFilterScreen extends StatefulWidget {
-  const StoreFilterScreen({super.key});
+  final ProductsBloc bloc;
+  final bool isProduct;
+  final categoryId;
+  final bool isCategory;
+  final int? subcategoryId;
+
+  const StoreFilterScreen(
+      {super.key,
+      required this.bloc,
+      required this.categoryId,
+      required this.isProduct,
+      required this.isCategory,
+      this.subcategoryId});
 
   @override
   State<StoreFilterScreen> createState() => _StoreFilterScreenState();
 }
 
 class _StoreFilterScreenState extends State<StoreFilterScreen> {
-  RangeValues _priceRange = const RangeValues(0, 10000);
+  RangeValues _priceRange = const RangeValues(0, 5000);
 
   List<String> categories = ["Price", "Category", "Discounts"];
   int selectedCategoryIndex = 0;
@@ -51,8 +64,8 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
   void applyFilters(BuildContext context) {
     Map<String, dynamic> selectedFilters = {};
     selectedFilters["Price"] = {
-      "min": _priceRange.start.toInt(),
-      "max": _priceRange.end.toInt(),
+      "lowRange": _priceRange.start.toInt(),
+      "highRange": _priceRange.end.toInt(),
     };
 
     categoryOptions.forEach((category, options) {
@@ -64,6 +77,35 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
       }
       selectedFilters[category] = selectedOptions;
     });
+
+    if (widget.isCategory) {
+      final queryParameters = {
+        "productType": widget.isProduct ? "PRODUCT" : "PUJA_KIT",
+        "lowRange": selectedFilters["Price"]["lowRange"].toString(),
+        "highRange": selectedFilters["Price"]["highRange"].toString(),
+        "discounts": selectedFilters["Discounts"]
+            .map((d) => d.replaceAll(RegExp(r'[^0-9]'), '')) // extract numbers
+            .join(","),
+      };
+      widget.bloc.add(GetProductsByCategory(
+          categoryId: widget.categoryId,
+          isProduct: widget.isProduct ? true : false,
+          queryParameters: queryParameters));
+    } else {
+      final queryParameters = {
+        "productType": widget.isProduct ? "PRODUCT" : "PUJA_KIT",
+        "subCategoryIds": widget.subcategoryId,
+        "lowRange": selectedFilters["Price"]["lowRange"].toString(),
+        "highRange": selectedFilters["Price"]["highRange"].toString(),
+        "discounts": selectedFilters["Discounts"]
+            .map((d) => d.replaceAll(RegExp(r'[^0-9]'), '')) // extract numbers
+            .join(","),
+      };
+      widget.bloc.add(GetProductsBySubCategory(
+          subCategoryId: widget.subcategoryId ?? 0,
+          categoryId: widget.categoryId,
+          queryParameters: queryParameters));
+    }
 
     context.pop();
   }
@@ -85,30 +127,37 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                 right: BorderSide(color: Colors.grey.shade200, width: 1),
                 bottom: BorderSide(color: Colors.grey.shade200, width: 1),
               )),
-              child: ListView.builder(
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    selectedTileColor: const Color(0xffcd9738),
-                    title: Text(
-                      categories[index],
-                      style: TextStyle(
-                        color: selectedCategoryIndex == index
-                            ? Colors.white
-                            : Colors.black,
-                        fontWeight: selectedCategoryIndex == index
-                            ? FontWeight.bold
-                            : FontWeight.normal,
+              child: Material(
+                color: Colors.transparent,
+                child: ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: categories.length,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      selectedTileColor: const Color(0xffcd9738),
+                      tileColor: Colors.transparent,
+                      title: Center(
+                        child: Text(
+                          categories[index],
+                          style: TextStyle(
+                            color: selectedCategoryIndex == index
+                                ? Colors.white
+                                : Colors.black,
+                            fontWeight: selectedCategoryIndex == index
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
+                        ),
                       ),
-                    ),
-                    selected: selectedCategoryIndex == index,
-                    onTap: () {
-                      setState(() {
-                        selectedCategoryIndex = index;
-                      });
-                    },
-                  );
-                },
+                      selected: selectedCategoryIndex == index,
+                      onTap: () {
+                        setState(() {
+                          selectedCategoryIndex = index;
+                        });
+                      },
+                    );
+                  },
+                ),
               ),
             ),
             Expanded(
@@ -139,7 +188,7 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                             child: RangeSlider(
                               values: _priceRange,
                               min: 0,
-                              max: 10000,
+                              max: 5000,
                               divisions: 30,
                               labels: RangeLabels(
                                 "₹${_priceRange.start.toInt()}",
@@ -224,10 +273,10 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                                           child: Text(
                                             option['name']!,
                                             style: const TextStyle(
-                                              fontSize:
-                                                  18, // Increased font size for better visibility
-                                              fontWeight: FontWeight
-                                                  .w500, // Slightly bolder text for emphasis
+                                              fontSize: 18,
+                                              // Increased font size for better visibility
+                                              fontWeight: FontWeight.w500,
+                                              // Slightly bolder text for emphasis
                                               color: Colors.black, // Text color
                                             ),
                                           ),

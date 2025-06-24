@@ -125,7 +125,9 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                                 .content[index].subCategoryId,
                                             name: state.data.content[index]
                                                 .subCategoryName,
-                                            context: widget.args.context));
+                                            context: widget.args.context,
+                                            category:
+                                                content[index].categoryId));
                                   },
                                   child: CategoriesList(
                                     selectedCategory: state

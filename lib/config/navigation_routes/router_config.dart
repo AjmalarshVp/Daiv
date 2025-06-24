@@ -145,6 +145,7 @@ import 'package:daiv/module/store/favourite/presentation/screens/favourite_scree
 import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/screens/products_and_category_screen.dart';
@@ -237,7 +238,7 @@ final router = GoRouter(
         exploreTemple: state.extra as exploretemple.TempleExploreModel,
         sevaLoading: state.extra as bool ?? false,
         panchangData: state.extra as AstroPanchang,
-        isPanchnagDataLoading:state.extra as bool,
+        isPanchnagDataLoading: state.extra as bool,
       ),
     ),
     GoRoute(
@@ -608,21 +609,21 @@ final router = GoRouter(
         args: state.extra as MoreCategoriesScreenArgs,
       ),
     ),
-    GoRoute(
-      path: Routes.myCartScreen,
-      builder: (context, state) => MyCartScreen(),
-    ),
+    // GoRoute(
+    //   path: Routes.myCartScreen,
+    //   builder: (context, state) => MyCartScreen(),
+    // ),
     GoRoute(
       path: Routes.categoryListScreen,
       builder: (context, state) => CategoryListScreen(
         args: state.extra as CategoryListArgs,
       ),
     ),
-    GoRoute(
-      path: Routes.productDetailScreen,
-      builder: (context, state) =>
-          ProductDetailScreen(args: state.extra as ProductScreenArgs),
-    ),
+    // GoRoute(
+    //   path: Routes.productDetailScreen,
+    //   builder: (context, state) =>
+    //       ProductDetailScreen(args: state.extra as ProductScreenArgs),
+    // ),
     GoRoute(
       path: Routes.albumsArtistsListScreen,
       builder: (context, state) =>
@@ -749,7 +750,12 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.productFilterScreen,
-      builder: (context, state) => const StoreFilterScreen(),
+      builder: (context, state) => StoreFilterScreen(
+        bloc: state.extra as ProductsBloc,
+        categoryId: state as int,
+        isProduct: state as bool,
+        isCategory: state as bool,
+      ),
     ),
     GoRoute(
       path: Routes.productDetailsScreen,
@@ -826,7 +832,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.storeLandingScreen,
-      builder: (context, state) => const StoreLandingScreen(),
+      builder: (context, state) => StoreLandingScreen(
+        panchangData: state.extra as AstroPanchang,
+      ),
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
@@ -845,6 +853,5 @@ final router = GoRouter(
         return PanchangWidget(panchangData: panchangData);
       },
     ),
-
   ],
 );

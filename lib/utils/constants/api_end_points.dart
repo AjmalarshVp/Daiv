@@ -94,7 +94,7 @@ class ApiEndPoints {
   static const addToCart = "e-commerce/cart/add-product";
   static const getCart = "e-commerce/cart";
   static const eCommFavourites = "e-commerce/favourites";
-  static const eCommAddFavourite = "e-commerce/favourites/add";
+  static const eCommAddFavourite = "/e-commerce/favourites/add/";
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
   static const eCommProductDetails = "e-commerce/product/details";
   static const eCommCategories = "e-commerce/product/category";
@@ -105,8 +105,9 @@ class ApiEndPoints {
   static String eCommProductsByCategory(int categoryId) =>
       'e-commerce/product/category/$categoryId';
 
-  static String eCommProductsBySubCategory(int subCategoryId) =>
-      'e-commerce/product/sub-category/$subCategoryId';
+  static String eCommProductsBySubCategory(int subCategoryId, int category) =>
+      // 'e-commerce/product/sub-category/$subCategoryId';
+      "e-commerce/product/category/$category";
 
   static String eCommProductReviews(int productId) =>
       'e-commerce/product/feedback/$productId';
@@ -169,4 +170,5 @@ class ApiEndPoints {
   static const getOtherUsers = '/user/profiles/getprofile/{targetId}';
   static const getOtherUserReels = '/reels/{targetUserId}';
   static const musicCategoryByIdWithoutToken = "song/category/songs";
+  static const getSamaGriLp = "e-commerce/product/categories/lp";
 }

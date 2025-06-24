@@ -231,7 +231,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             )),
         8.wGap,
         SizedBox(
-          width: MediaQuery.of(context).size.width * 0.55,
+          // width: MediaQuery.of(context).size.width * 0.65,
           child: Padding(
             padding: const EdgeInsets.only(top: 5),
             child: Text(
@@ -240,7 +240,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
               style:
                   theme.extension<TextStyleThemeExtension>()?.bold18!.copyWith(
                         color: Colors.black,
-                        fontSize: 19,
+                        fontSize: 18,
                         fontFamily: "CabinetGrotesk",
                       ),
             ),

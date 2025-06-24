@@ -1,10 +1,12 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/store/landing_page/data/model/banners_model.dart';
+import 'package:daiv/module/store/landing_page/data/model/samagiri_model.dart';
 import 'package:daiv/module/store/landing_page/domain/repository/store_landing_page_api.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'banner_event.dart';
+
 part 'banner_state.dart';
 
 class BannerBloc extends Bloc<BannerEvent, BannerState> {
@@ -12,6 +14,7 @@ class BannerBloc extends Bloc<BannerEvent, BannerState> {
 
   BannerBloc({required this.storeLandingApi}) : super(InitialState()) {
     on<GetBanner>(_getBanners);
+    on<GetSamaGri>(_getSamagri);
   }
 
   void _getBanners(GetBanner event, Emitter<BannerState> emit) async {
@@ -22,6 +25,19 @@ class BannerBloc extends Bloc<BannerEvent, BannerState> {
       }
     } on NetworkResponseModel catch (e) {
       emit(BannerError(errorMessage: e.message));
+    }
+  }
+
+  void _getSamagri(GetSamaGri event, Emitter<BannerState> emit) async {
+    try {
+      SamagriLandingPage response = await storeLandingApi.getSamaGri();
+
+      print(".........ajmal......atate");
+      if (response.productCategories != null) {
+        emit(SamaGriList(productCategories: response.productCategories));
+      }
+    } on NetworkResponseModel catch (e) {
+      emit(SamaGriListError(errorMessage: e.message));
     }
   }
 }

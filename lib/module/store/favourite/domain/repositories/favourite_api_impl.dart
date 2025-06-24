@@ -21,14 +21,17 @@ class FavouriteApiImpl extends FavouriteApi {
   }
 
   @override
-  Future<bool> addFavourite(int productId) async {
+  Future<bool> addFavourite(int productId, String productType) async {
     NetworkResponseModel response = await networkService.post(
-      endpoint: '${ApiEndPoints.eCommAddFavourite}/$productId',
-    );
+        endpoint: '${ApiEndPoints.eCommAddFavourite}/$productId',
+        queryParameters: {"productType": productType});
     if (response.error) {
       throw response;
     }
-    return Future.value(true);
+    if (response.body["productId"] != null) {
+      return true;
+    }
+    return false;
   }
 
   @override

@@ -21,3 +21,5 @@ class ProductError extends ProductsState {
 
   ProductError({required this.errorMessage});
 }
+
+class AddedToFavState extends ProductsState {}
