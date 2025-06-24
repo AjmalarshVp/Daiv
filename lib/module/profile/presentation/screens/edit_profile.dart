@@ -196,8 +196,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
             resizeToAvoidBottomInset: true,
             extendBody: false,
             appBar: CustomAppBar(
-              title: appLocalization.profile,
-              titleStyle: style.bold18!,
+              title: appLocalization.editProfile,
+              titleStyle: style.bold18?.copyWith(
+                fontFamily: "CabinetGrotesk",
+                fontWeight: FontWeight.w500,
+              ),
               favIcon: false,
               notificationIcon: false,
               cartIcon: false,
@@ -209,7 +212,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
               child: SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  padding: EdgeInsets.all(16.w),
                   child: Form(
                     key: _formKey,
                     child: Padding(
@@ -236,14 +239,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       ),
                                     ),
                                     Positioned(
-                                      bottom: -20,
-                                      right: -10,
+                                      bottom: -32,
+                                      right: -12,
                                       child: IconButton(
                                         onPressed: _pickImage,
                                         icon: CustomSvgIcons(
                                           icon: SvgIcons.camera,
-                                          height: 30,
-                                          width: 30,
+                                          height: 24.h,
+                                          width: 24.w,
                                         ),
                                         iconSize: 100,
                                       ),
@@ -477,6 +480,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                           decorationColor:
                                                               const Color(
                                                                   0xff8C5E26),
+
                                                         ),
                                                   ),
                                           ),
@@ -583,7 +587,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                             decoration:
                                                 TextDecoration.underline,
                                             decorationColor:
-                                                const Color(0xff8C5E26)),
+                                                const Color(0xff8C5E26),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -748,7 +753,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
             bottomNavigationBar: Padding(
-              padding: const EdgeInsets.all(5),
+              padding:EdgeInsets.all(16.w),
               child: ValueListenableBuilder(
                 valueListenable: _phoneController,
                 builder: (context, val, _) {

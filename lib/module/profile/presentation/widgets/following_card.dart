@@ -77,9 +77,9 @@ class FollowingCards extends StatelessWidget {
                   onTap: onButtonPressed,
                   child: GradientBorderContainer(
                     padding: EdgeInsets.zero,
-                    width: getLocalizationsWidth(appLocalization),
-                    // width: 85,
-                    height: 35,
+                    // width: getLocalizationsWidth(appLocalization),
+                    width: 84.w,
+                    height: 32.h,
                     borderRadius: 8,
                     gradientColors: const [
                       Color(0xFFFFEAAE),
