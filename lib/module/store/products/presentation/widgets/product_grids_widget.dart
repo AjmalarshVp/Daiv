@@ -38,15 +38,15 @@ class ProductGridsWidget extends StatefulWidget {
 
 class _ProductGridsWidgetState extends State<ProductGridsWidget> {
   bool isFav = false;
-  List<int> favList = [];
+
+  // List<int> favList = [];
   late FavouriteBloc favBloc;
 
   @override
   void initState() {
     favBloc = FavouriteBloc(favouriteApi: FavouriteApiImpl());
-    favList = [];
-    favList = widget.favList ?? [];
-
+    // favList = [];
+    // favList = widget.favList ?? [];
 
     // widget.data.content!
     //     .where((item) => item.favourite == true)
@@ -56,6 +56,11 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
     //     .where((item) => item.favourite == true)
     //     .map((item) => item.productId));
     super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
   }
 
   @override
@@ -99,12 +104,15 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                             CustomPaint(
                               painter: GradientBorderPainter(),
                               child: GestureDetector(
-                                onTap: () => context.push(
-                                    Routes.productDetailsScreen,
-                                    extra: ProductDetailsScreenArgs(
-                                        productId: product.productId,
-                                        context: context,
-                                        productType: product.productType)),
+                                onTap: () =>
+                                    context.push(Routes.productDetailsScreen,
+                                        extra: ProductDetailsScreenArgs(
+                                          productId: product.productId,
+                                          context: context,
+                                          productType: product.productType,
+                                          // categoryId: 7,
+                                          // productsBloc: widget.bloc,
+                                        )),
                                 child: Container(
                                   color: Colors.transparent,
                                   height: 275.h,
@@ -256,9 +264,9 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                   listener: (context, state) {
                                     if (state is FavouriteAdded) {
                                       if (state.isAdded) {
-                                        favList.add(state.productId);
+                                        widget.favList?.add(state.productId);
                                       } else {
-                                        favList.remove(state.productId);
+                                        widget.favList?.remove(state.productId);
                                       }
                                       // if (!favList.contains(state.productId)) {
                                       //   setState(() {
@@ -270,8 +278,6 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       //     favList.remove(state.productId);
                                       //   });
                                       // }
-
-                                      print("....favList...2.....$favList");
                                     } else if (state is FavouriteError) {
                                       // Optionally show error
                                       ScaffoldMessenger.of(context)
@@ -310,7 +316,8 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       FavouriteState>(
                                     builder: (context, state) {
                                       return SvgPicture.asset(
-                                        favList.contains(product.productId)
+                                        widget.favList!
+                                                .contains(product.productId)
                                             ? SvgIcons.favFilledIcon
                                             : SvgIcons.favIcon,
                                         height: 20,

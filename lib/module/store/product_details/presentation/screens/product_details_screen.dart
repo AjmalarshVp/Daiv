@@ -10,6 +10,7 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
@@ -47,6 +48,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   ValueNotifier<bool> viewAllReview = ValueNotifier<bool>(false);
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
   bool existsInCart = false;
+  bool isFav = false;
 
   void decrementQuantity() {
     if (quantity.value > 1) {
@@ -56,6 +58,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   void incrementQuantity() {
     quantity.value++;
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
@@ -84,24 +91,33 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             value: BlocProvider.of<CartBloc>(widget.args.context!)),
       ],
       child: CustomScaffold(
-        appBar: CustomAppBar(title: '', action: [
-          CustomSvgIcons(
-            onTap: () {},
-            icon: SvgIcons.searchIcon,
-          ),
-          20.wGap,
-          CustomSvgIcons(
-            onTap: () {
-              context.push(Routes.eCommFavouriteScreen,
-                  extra: FavouriteScreenArgs(context: favouriteContext));
-            },
-            icon: SvgIcons.favIcon,
-            color: const Color(0xff67687c),
-          ),
-          20.wGap,
-          const CartIcon(),
-          20.wGap,
-        ]),
+        appBar: CustomAppBar(
+            leadingWidget: BackButton(
+              onPressed: () {
+                // widget.args.productsBloc?.add(
+                //     GetProductsByCategory(categoryId: 7, isProduct: true));
+                context.pop();
+              },
+            ),
+            title: '',
+            action: [
+              CustomSvgIcons(
+                onTap: () {},
+                icon: SvgIcons.searchIcon,
+              ),
+              20.wGap,
+              CustomSvgIcons(
+                onTap: () {
+                  context.push(Routes.eCommFavouriteScreen,
+                      extra: FavouriteScreenArgs(context: favouriteContext));
+                },
+                icon: SvgIcons.favIcon,
+                color: const Color(0xff67687c),
+              ),
+              20.wGap,
+              const CartIcon(),
+              20.wGap,
+            ]),
         body: BlocListener<FavouriteBloc, FavouriteState>(
           listener: (context, state) {
             if (state is FavouriteAdded) {
@@ -130,7 +146,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             if (state is ProductDetails) {
               ProductDetailsModel details = state.details;
               // existsInCart=details.ad
-
+              isFav = details.favourite ?? false;
               bool showOff = details.sellingPrice! < details.mrp!;
 
               return SafeArea(
@@ -207,10 +223,39 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   const Spacer(),
-                                  SvgPicture.asset(
-                                    SvgIcons.favIcon,
-                                    height: 22,
-                                    width: 22,
+                                  BlocListener<FavouriteBloc, FavouriteState>(
+                                    listener: (context, state) {
+                                      if (state is FavouriteAdded) {
+                                        if (state.isAdded) {
+                                          isFav = true;
+                                        } else {
+                                          isFav = false;
+                                        }
+                                      }
+                                    },
+                                    child: BlocBuilder<FavouriteBloc,
+                                        FavouriteState>(
+                                      builder: (context, state) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            context
+                                                .read<FavouriteBloc>()
+                                                .add(AddFavourite(
+                                                  productId: details.id ?? 0,
+                                                  productType:
+                                                      details.productType ?? "",
+                                                ));
+                                          },
+                                          child: SvgPicture.asset(
+                                            isFav
+                                                ? SvgIcons.favFilledIcon
+                                                : SvgIcons.favIcon,
+                                            height: 22,
+                                            width: 22,
+                                          ),
+                                        );
+                                      },
+                                    ),
                                   ),
                                   const SizedBox(
                                     width: 20,

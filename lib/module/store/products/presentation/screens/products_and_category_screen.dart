@@ -69,19 +69,41 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
     "PRICE_LOW",
     "PRICE_HIGH"
   ];
+  late CategoryBloc categoryBloc;
+  bool hasLoadedCategories = false;
 
   @override
   void initState() {
+    print("......calling inint");
     productsBloc = ProductsBloc(productApi: ProductApiImpl());
+
+    // categoryBloc = CategoryBloc(categoryApi: CategoryApiImpl())
+    //   ..add(GetCategories());
+
+    categoryBloc = CategoryBloc(categoryApi: CategoryApiImpl());
+
+    if (!hasLoadedCategories) {
+      categoryBloc.add(GetCategories());
+      hasLoadedCategories = true;
+    }
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
-    return BlocProvider(
-      create: (BuildContext context) =>
-          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (BuildContext context) =>
+              CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+        ),
+        // BlocProvider(
+        //   create: (context) => SubjectBloc(),
+        // ),
+
+        BlocProvider(create: (BuildContext context) => categoryBloc),
+      ],
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: "Samagri",
@@ -106,10 +128,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
         ),
         body: MultiBlocProvider(
           providers: [
-            BlocProvider(
-                create: (BuildContext context) =>
-                    CategoryBloc(categoryApi: CategoryApiImpl())
-                      ..add(GetCategories())),
+            // BlocProvider(create: (BuildContext context) => categoryBloc),
+            // CategoryBloc(categoryApi: CategoryApiImpl())
+            //   ..add(GetCategories())),
             BlocProvider(create: (BuildContext context) => productsBloc
                 // ProductsBloc(productApi: ProductApiImpl()),
                 ),
@@ -198,9 +219,17 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                   favouriteContext = context;
 
                   if (state is Products) {
+                    print(".......calling_multipleTimes");
                     if (state.data.content!.isNotEmpty) {
                       isProduct =
                           state.data.content![0].productType == "PRODUCT";
+
+                      List<int> listt = state.data.content!
+                          .where((item) => item.favourite == true)
+                          .map((item) => item.productId)
+                          .toList();
+
+                      print(".......$listt");
                     }
                     return Expanded(
                       child: ProductGridsWidget(
