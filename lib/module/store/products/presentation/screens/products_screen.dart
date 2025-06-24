@@ -131,7 +131,11 @@ class _ProductsScreenState extends State<ProductsScreen>
                           child: ProductGridsWidget(
                             data: data,
                             isScrollable: true,
-                            bloc: productsBloc, favList: [],
+                            bloc: productsBloc,
+                            favList: data.content!
+                                .where((item) => item.favourite == true)
+                                .map((item) => item.productId)
+                                .toList(),
                           ),
                         );
 
