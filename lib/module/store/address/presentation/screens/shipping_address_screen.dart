@@ -42,7 +42,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 18.w),
           child: Column(
             children: [
               30.hGap,
@@ -163,7 +163,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                     ),
                                                   ),
                                                 ),
-                                                const Spacer(),
+                                                 const Spacer(),
                                                 Align(
                                                   alignment:
                                                       Alignment.centerRight,
