@@ -37,7 +37,7 @@ final List<Map<String, dynamic>> category = [
   {
     'headline1': 'Language Known',
     'headline2': 'Rituals Known',
-    'headline3': 'Rituals Known',
+    'headline3': 'Puja Offerings & Services ',
     'texts': [
       'Sandhya Vandanam',
       'Ganesh Puja',
@@ -63,27 +63,22 @@ final List<Map<String, dynamic>> category = [
   },
 ];
 
-final dynamicItems = [
-  {'prize': '₹ 1999', 'name': 'With Samagri'},
-  {'prize': '₹ 999', 'name': 'Without Samagri'},
-];
-
-final List<Map<String, dynamic>> products = [
-  {
-    'name': 'Diwali Puja kit',
-    'rating': 5,
-    'price': '₹800',
-    'image': AssetsPath.diwalikit,
-    'productRating': '4.9 ratings'
-  },
-  {
-    'name': 'Festive Rangoli',
-    'rating': 5,
-    'price': '₹800',
-    'image': AssetsPath.diwalikit,
-    'productRating': '4.9 ratings',
-  },
-];
+// final List<Map<String, dynamic>> products = [
+//   {
+//     'name': 'Diwali Puja kit',
+//     'rating': 5,
+//     'price': '₹800',
+//     'image': AssetsPath.diwalikit,
+//     'productRating': '4.9 ratings'
+//   },
+//   {
+//     'name': 'Festive Rangoli',
+//     'rating': 5,
+//     'price': '₹800',
+//     'image': AssetsPath.diwalikit,
+//     'productRating': '4.9 ratings',
+//   },
+// ];
 
 final List<String> imageList = [
   AssetsPath.photovedio,
@@ -101,14 +96,20 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
   @override
   void initState() {
     super.initState();
-
-    if (dynamicItems.isNotEmpty) {
-      selectedPrize = dynamicItems[1]['prize'] ?? '0';
-    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final dynamicItems = [
+      {
+        'prize': widget.args.pujariContent.withSamagriPrice,
+        'name': 'With Samagri'
+      },
+      {
+        'prize': widget.args.pujariContent.withoutSamagriPrice,
+        'name': 'Without Samagri'
+      },
+    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       PujariProfileWidget(
         imagePath: widget.args.imagepath,
@@ -116,13 +117,13 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
         ratings: widget.args.ratings,
         experiance: widget.args.experiance,
         place: widget.args.place,
-        aboutText: details[0]['aboutText']!,
+        aboutText: widget.args.pujariContent.aboutYourself ?? "",
         headline1: category[0]['headline1'],
         headline2: category[0]['headline2'],
         headline3: category[0]['headline3'],
-        texts: category[0]['texts'],
-        rituals: category[0]['rituals'],
-        languages: category[0]['languages'],
+        texts: widget.args.pujariContent.pujaOfferings ?? [],
+        rituals: widget.args.pujariContent.rituals ?? [],
+        languages: widget.args.pujariContent.languages ?? [],
         about: 'About',
       ),
       const Padding(
@@ -144,9 +145,9 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
           runSpacing: 12.0,
           alignment: WrapAlignment.start,
           children: List.generate(
-            imageList.length,
+            widget.args.pujariContent.pujaPictures?.length ?? 0,
             (index) => PhotoVideoWidget(
-              image: imageList[index],
+              image: widget.args.pujariContent.pujaPictures?[index] ?? "",
             ),
           ),
         ),

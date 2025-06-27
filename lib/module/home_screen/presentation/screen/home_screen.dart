@@ -82,6 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // }
     });
     sevaBloc = SevaBlocSingleton.instance.value;
+
     super.initState();
   }
 

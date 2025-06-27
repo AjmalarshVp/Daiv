@@ -203,7 +203,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                 onTap: () => _pickDateTime(context),
                                 child: Container(
                                   height: 52,
-                                  width: 373,
+                                  width: MediaQuery.of(context).size.width,
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
@@ -332,11 +332,11 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                       context.push(
                         Routes.selectPujariScreen,
                         extra: PujariScreenArgs(
-                          date: dateTime.value,
-                          state: selectedState.value,
-                          caste: caste.value,
-                          mode: mode.value,
-                        ),
+                            date: dateTime.value,
+                            state: selectedState.value,
+                            caste: caste.value,
+                            mode: mode.value,
+                            subCategory: widget.args.id),
                       );
                     },
                     label: 'Select Pujari', // Label of the button

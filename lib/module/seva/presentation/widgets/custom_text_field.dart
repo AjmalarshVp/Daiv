@@ -27,9 +27,9 @@ class CustomTextField extends StatelessWidget {
         RichText(
           text: TextSpan(
             text: label,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
               color: Colors.black,
             ),
             children: [
@@ -38,7 +38,7 @@ class CustomTextField extends StatelessWidget {
                   text: '*',
                   style: TextStyle(
                     color: Colors.black,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
             ],
@@ -52,6 +52,7 @@ class CustomTextField extends StatelessWidget {
 
           decoration: InputDecoration(
             labelText: "Enter Pincode",
+            labelStyle: const TextStyle(fontWeight: FontWeight.w600,fontSize: 12),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -64,8 +65,8 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             contentPadding: EdgeInsets.symmetric(
-              vertical: 8.0,
-              horizontal: 12.0,
+              vertical: 0.0,
+              horizontal: 10.0,
             ),
             counterText: "",
           ),

@@ -93,7 +93,7 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                       ),
                     ),
                     Container(
-                      color: const Color(0xFFCFCFCF),
+                      color:  const Color(0xFFCFCFCF).withOpacity(0.4),
                       height: double.infinity,
                       width: 1,
                     ),

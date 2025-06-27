@@ -74,11 +74,11 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
     _bloc = PujariBloc(PujariRepoImpl())
       ..add(
         GetFilteredPujari(
-          caste: widget.args.caste,
-          mode: widget.args.mode,
-          state: widget.args.state,
-          date: widget.args.date,
-        ),
+            caste: widget.args.caste,
+            mode: widget.args.mode,
+            state: widget.args.state,
+            date: widget.args.date,
+            subCategoryId: widget.args.subCategory),
       );
     super.initState();
   }
@@ -117,12 +117,14 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                           itemCount: state.data.length,
                           itemBuilder: (context, index) {
                             return SelectPujariWidget(
-                              imagePath: state.data[index].profilePictureUrl,
+                              imagePath:
+                                  state.data[index].profilePictureUrl ?? "",
                               categoryText:
                                   state.data[index].raingCount.toString(),
-                              productName: state.data[index].purohitName,
-                              experiance: state.data[index].experience,
-                              place: state.data[index].city,
+                              productName: state.data[index].purohitName ?? "",
+                              experiance: state.data[index].experience ?? "",
+                              place: state.data[index].city ?? "",
+                              pujariContent: state.data[index],
                             );
                           });
                     } else {

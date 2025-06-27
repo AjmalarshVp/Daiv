@@ -16,8 +16,8 @@ class CategoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 83.w,
-      height: 72.h,
+      width: 73.w,
+      height: 69.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         gradient: const LinearGradient(
@@ -82,7 +82,7 @@ class CategoryWidget extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   color: Colors.black,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
                 // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
                 maxLines: 1,

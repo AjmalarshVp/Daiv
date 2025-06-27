@@ -20,7 +20,7 @@ class CategoriesListState extends State<CategoriesList> {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Center(
         child: Container(

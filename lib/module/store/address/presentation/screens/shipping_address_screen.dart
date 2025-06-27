@@ -12,6 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../widgets/circular_select_button.dart';
+
 class ShippingAddressScreen extends StatefulWidget {
   const ShippingAddressScreen({super.key});
 
@@ -42,7 +44,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 10.w),
           child: Column(
             children: [
               30.hGap,
@@ -56,6 +58,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                 },
                 child: Container(
                   height: 60,
+
                   decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(10)),
                       border: Border.all(color: Colors.grey)),
@@ -118,10 +121,10 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                     //         );
                                     //       }),
                                     // ),
-                                    // 10.wGap,
+                                    10.wGap,
                                     Container(
                                       decoration: BoxDecoration(
-                                          color: Color(
+                                          color: const Color(
                                             0xffF1F1F1,
                                           ),
                                           borderRadius:
@@ -141,6 +144,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                 TextWidget(
                                                   textContent: data.name,
                                                   tStyle: style.bold14!,
+
                                                 ),
                                                 7.wGap,
                                                 Visibility(
@@ -163,7 +167,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                     ),
                                                   ),
                                                 ),
-                                                const Spacer(),
+                                                 const Spacer(),
                                                 Align(
                                                   alignment:
                                                       Alignment.centerRight,
@@ -194,18 +198,23 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                               ],
                                             ),
                                             5.hGap,
-                                            TextWidget(
-                                              textContent:
-                                                  '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
-                                              tStyle:
-                                                  style.medium14Black!.copyWith(
-                                                color: Colors.black,
+                                            SizedBox(
+                                              width: MediaQuery.of(context).size.width -
+                                                  40,
+                                              child: TextWidget(
+                                                textContent:
+                                                    '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
+                                                tStyle:
+                                                    style.medium14Black!.copyWith(
+                                                  color: Colors.black,
+                                                ),
+                                                tAlign: TextAlign.left,
+                                                overFlow: TextOverflow.ellipsis,
                                               ),
-                                              tAlign: TextAlign.left,
                                             ),
                                             5.hGap,
                                             TextWidget(
-                                              textContent: data.phoneNumber,
+                                              textContent: data.addressLine2,
                                               tStyle: style.medium14!,
                                             ),
                                             Align(

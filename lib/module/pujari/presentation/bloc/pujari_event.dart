@@ -8,11 +8,13 @@ class GetAllPujariCategory extends PujariEvent {}
 
 class GetPujariSubCategory extends PujariEvent {
   final int id;
+
   GetPujariSubCategory({required this.id});
 }
 
 class GetSubCategoryDetail extends PujariEvent {
   final int id;
+
   GetSubCategoryDetail({required this.id});
 }
 
@@ -25,5 +27,8 @@ class GetFilteredPujari extends PujariEvent {
   final String? mode;
   final String? state;
   final String? date;
-  GetFilteredPujari({this.caste, this.mode, this.state, this.date});
+  final int? subCategoryId;
+
+  GetFilteredPujari(
+      {this.caste, this.mode, this.state, this.date, this.subCategoryId});
 }

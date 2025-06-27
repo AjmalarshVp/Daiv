@@ -71,9 +71,11 @@
 
 import 'dart:convert';
 
-ProductDetailsModel productDetailsModelFromJson(String str) => ProductDetailsModel.fromJson(json.decode(str));
+ProductDetailsModel productDetailsModelFromJson(String str) =>
+    ProductDetailsModel.fromJson(json.decode(str));
 
-String productDetailsModelToJson(ProductDetailsModel data) => json.encode(data.toJson());
+String productDetailsModelToJson(ProductDetailsModel data) =>
+    json.encode(data.toJson());
 
 class ProductDetailsModel {
   final int? id;
@@ -96,71 +98,80 @@ class ProductDetailsModel {
   final bool? favourite;
   final bool? addedToCart;
 
-  ProductDetailsModel({
-    this.id,
-    this.productType,
-    this.name,
-    this.imageUrls,
-    this.videoUrl,
-    this.shortDescription,
-    this.averageRating,
-    this.sellingPrice,
-    this.mrp,
-    this.discountPercentage,
-    this.quantity,
-    this.packUnitVolume,
-    this.unit,
-    this.description,
-    this.additionalInfo,
-    this.totalStock,
-    this.similarProducts,
-    this.favourite,
-    this.addedToCart
-  });
+  ProductDetailsModel(
+      {this.id,
+      this.productType,
+      this.name,
+      this.imageUrls,
+      this.videoUrl,
+      this.shortDescription,
+      this.averageRating,
+      this.sellingPrice,
+      this.mrp,
+      this.discountPercentage,
+      this.quantity,
+      this.packUnitVolume,
+      this.unit,
+      this.description,
+      this.additionalInfo,
+      this.totalStock,
+      this.similarProducts,
+      this.favourite,
+      this.addedToCart});
 
-  factory ProductDetailsModel.fromJson(Map<String, dynamic> json) => ProductDetailsModel(
-    id: json["id"],
-    productType: json["productType"],
-    name: json["name"],
-    imageUrls: json["imageUrls"] == null ? [] : List<String>.from(json["imageUrls"]!.map((x) => x)),
-    videoUrl: json["videoUrl"],
-    shortDescription: json["shortDescription"],
-    averageRating: json["averageRating"],
-    sellingPrice: json["sellingPrice"],
-    mrp: json["mrp"],
-    discountPercentage: json["discountPercentage"],
-    quantity: json["quantity"],
-    packUnitVolume: json["packUnitVolume"],
-    unit: json["unit"],
-    description: json["description"],
-    additionalInfo: json["additionalInfo"],
-    totalStock: json["totalStock"],
-    // similarProducts: json["similarProducts"] == null ? [] : List<SimilarProduct>.from(json["similarProducts"]!.map((x) => SimilarProduct.fromJson(x))),
-    favourite: json["favourite"],
-    addedToCart: json["addedToCart"],
-  );
+  factory ProductDetailsModel.fromJson(Map<String, dynamic> json) =>
+      ProductDetailsModel(
+        id: json["id"],
+        productType: json["productType"],
+        name: json["name"],
+        imageUrls: json["imageUrls"] == null
+            ? []
+            : List<String>.from(json["imageUrls"]!.map((x) => x)),
+        videoUrl: json["videoUrl"],
+        shortDescription: json["shortDescription"],
+        averageRating: json["averageRating"],
+        sellingPrice: json["sellingPrice"],
+        mrp: json["mrp"],
+        discountPercentage: json["discountPercentage"],
+        quantity: json["quantity"],
+        packUnitVolume: json["packUnitVolume"],
+        unit: json["unit"],
+        description: json["description"],
+        additionalInfo: json["additionalInfo"],
+        totalStock: json["totalStock"],
+        similarProducts: json["similarProducts"] == null
+            ? []
+            : List<SimilarProduct>.from(json["similarProducts"]!
+                .map((x) => SimilarProduct.fromJson(x))),
+        favourite: json["favourite"],
+        addedToCart: json["addedToCart"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "productType": productType,
-    "name": name,
-    "imageUrls": imageUrls == null ? [] : List<dynamic>.from(imageUrls!.map((x) => x)),
-    "videoUrl": videoUrl,
-    "shortDescription": shortDescription,
-    "averageRating": averageRating,
-    "sellingPrice": sellingPrice,
-    "mrp": mrp,
-    "discountPercentage": discountPercentage,
-    "quantity": quantity,
-    "packUnitVolume": packUnitVolume,
-    "unit": unit,
-    "description": description,
-    "additionalInfo": additionalInfo,
-    "totalStock": totalStock,
-    "similarProducts": similarProducts == null ? [] : List<dynamic>.from(similarProducts!.map((x) => x.toJson())),
-    "favourite": favourite,
-    "addedToCart": addedToCart,
-  };
+        "id": id,
+        "productType": productType,
+        "name": name,
+        "imageUrls": imageUrls == null
+            ? []
+            : List<dynamic>.from(imageUrls!.map((x) => x)),
+        "videoUrl": videoUrl,
+        "shortDescription": shortDescription,
+        "averageRating": averageRating,
+        "sellingPrice": sellingPrice,
+        "mrp": mrp,
+        "discountPercentage": discountPercentage,
+        "quantity": quantity,
+        "packUnitVolume": packUnitVolume,
+        "unit": unit,
+        "description": description,
+        "additionalInfo": additionalInfo,
+        "totalStock": totalStock,
+        "similarProducts": similarProducts == null
+            ? []
+            : List<dynamic>.from(similarProducts!.map((x) => x.toJson())),
+        "favourite": favourite,
+        "addedToCart": addedToCart,
+      };
 }
 
 class SimilarProduct {
@@ -168,11 +179,11 @@ class SimilarProduct {
   final String? productType;
   final String? thumbnailUrl;
   final String? productName;
-  final int? averageRatings;
+  final double? averageRatings;
   final int? noOfRatings;
-  final int? sellingPrice;
-  final int? mrp;
-  final double? discountPercentage;
+  final num? sellingPrice;
+  final num? mrp;
+  final num? discountPercentage;
   final bool? favourite;
 
   SimilarProduct({
@@ -189,28 +200,28 @@ class SimilarProduct {
   });
 
   factory SimilarProduct.fromJson(Map<String, dynamic> json) => SimilarProduct(
-    id: json["id"],
-    productType: json["productType"],
-    thumbnailUrl: json["thumbnailUrl"],
-    productName: json["productName"],
-    averageRatings: json["averageRatings"],
-    noOfRatings: json["noOfRatings"],
-    sellingPrice: json["sellingPrice"],
-    mrp: json["mrp"],
-    discountPercentage: json["discountPercentage"]?.toDouble(),
-    favourite: json["favourite"],
-  );
+        id: json["id"],
+        productType: json["productType"],
+        thumbnailUrl: json["thumbnailUrl"],
+        productName: json["productName"],
+        averageRatings: json["averageRatings"],
+        noOfRatings: json["noOfRatings"],
+        sellingPrice: json["sellingPrice"],
+        mrp: json["mrp"],
+        discountPercentage: json["discountPercentage"]?.toDouble(),
+        favourite: json["favourite"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "productType": productType,
-    "thumbnailUrl": thumbnailUrl,
-    "productName": productName,
-    "averageRatings": averageRatings,
-    "noOfRatings": noOfRatings,
-    "sellingPrice": sellingPrice,
-    "mrp": mrp,
-    "discountPercentage": discountPercentage,
-    "favourite": favourite,
-  };
+        "id": id,
+        "productType": productType,
+        "thumbnailUrl": thumbnailUrl,
+        "productName": productName,
+        "averageRatings": averageRatings,
+        "noOfRatings": noOfRatings,
+        "sellingPrice": sellingPrice,
+        "mrp": mrp,
+        "discountPercentage": discountPercentage,
+        "favourite": favourite,
+      };
 }

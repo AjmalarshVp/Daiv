@@ -4,6 +4,8 @@ import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/store/cart/data/model/add_to_cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api.dart';
+import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart'
+    show CartApiImpl;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -43,7 +45,17 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
-  // void _updatePrice(UpdateProductPrice event, Emitter<CartState> emit) async {
-  //   emit(UpdateProductPriceState(totalPrice: event.totalPrice));
-  // }
+// void _updatePrice(UpdateProductPrice event, Emitter<CartState> emit) async {
+//   emit(UpdateProductPriceState(totalPrice: event.totalPrice));
+// }
 }
+
+// class CartBlocSingleton {
+//   CartBloc value = CartBloc(cartApi: CartApiImpl());
+//
+//   static final CartBlocSingleton _instance = CartBlocSingleton._internal();
+//
+//   static CartBlocSingleton get instance => _instance;
+//
+//   CartBlocSingleton._internal();
+// }

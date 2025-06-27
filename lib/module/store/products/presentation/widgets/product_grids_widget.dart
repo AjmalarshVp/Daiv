@@ -7,6 +7,8 @@ import 'package:daiv/module/store/products/data/model/products_model.dart';
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart'
+    show CustomSnackBar;
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -19,18 +21,19 @@ import 'package:go_router/go_router.dart';
 import '../../../favourite/presentation/bloc/favourite_bloc.dart';
 
 class ProductGridsWidget extends StatefulWidget {
-  const ProductGridsWidget({
-    super.key,
-    required this.data,
-    this.isScrollable = false,
-    required this.bloc,
-    required this.favList,
-  });
+  const ProductGridsWidget(
+      {super.key,
+      required this.data,
+      this.isScrollable = false,
+      required this.bloc,
+      required this.favList,
+      required this.context});
 
   final ProductListModel data;
   final bool isScrollable;
   final ProductsBloc bloc;
   final List<int> favList;
+  final BuildContext context;
 
   @override
   State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
@@ -83,7 +86,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.55.h,
+                  childAspectRatio: 0.69.h,
                 ),
                 itemCount: widget.data.content!.length,
                 itemBuilder: (_, index) {
@@ -118,8 +121,8 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                   height: 275.h,
                                   width: 162.w,
                                   child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 10, top: 12),
+                                    padding:
+                                        EdgeInsets.only(left: 10.w, top: 10.w),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -127,13 +130,12 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                           MainAxisAlignment.spaceAround,
                                       children: [
                                         Padding(
-                                          padding:
-                                              const EdgeInsets.only(right: 10),
+                                          padding: EdgeInsets.only(right: 10.w),
                                           child: Container(
-                                            height: 150.h,
+                                            height: 165.h,
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                                  BorderRadius.circular(12),
+                                                  BorderRadius.circular(10),
                                               image: DecorationImage(
                                                   image: NetworkImage(
                                                     product.imageUrl,
@@ -156,12 +158,12 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                             // ),
                                           ),
                                         ),
-                                        12.hGap,
+                                        10.hGap,
                                         Text(
                                           product.productName,
                                           style: const TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w600,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
                                               color: Colors.black,
                                               fontFamily: "Manrope"),
                                           overflow: TextOverflow.ellipsis,
@@ -201,15 +203,15 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                             Text(
                                               "₹${product.sellingPrice}",
                                               style: const TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
                                                   color: Colors.black,
                                                   fontFamily: "CabinetGrotesk"),
                                             ),
                                             if (showOff) ...[
-                                              4.wGap,
+                                              3.wGap,
                                               Text(
-                                                "₹${product.mrp}",
+                                                "₹${product.mrp.toStringAsFixed(0)}",
                                                 style: const TextStyle(
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.w500,
@@ -334,6 +336,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
 
                         ProductCartButton(
                           product: product,
+                          context: widget.context,
                         ),
                         // CommonElevatedButton(
                         //   label: 'Add to Bag',
@@ -359,8 +362,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
 
 class ProductCartButton extends StatefulWidget {
   final ProductOverview product;
+  final BuildContext context;
 
-  const ProductCartButton({super.key, required this.product});
+  const ProductCartButton(
+      {super.key, required this.product, required this.context});
 
   @override
   State<ProductCartButton> createState() => _ProductCartButtonState();
@@ -383,22 +388,52 @@ class _ProductCartButtonState extends State<ProductCartButton> {
             width: 159.w,
             height: 40.h,
             isDisable: true,
+            labelTStyle: const TextStyle(fontSize: 14, color: Colors.white),
           )
         : quantity == 0
             ? CommonElevatedButton(
                 label: 'Add to Bag',
                 width: 159.w,
                 height: 40.h,
+                labelTStyle: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600),
                 onPressed: () {
                   setState(() {
                     quantity = 1;
                   });
 
-                  BlocProvider.of<CartBloc>(context).add(
+                  BlocProvider.of<CartBloc>(widget.context).add(
                     AddToCart(
                         productId: widget.product.productId ?? 0,
                         quantity: quantity,
                         productType: widget.product.productType ?? ""),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Row(
+                        children: [
+                          Icon(Icons.check_circle, color: Colors.white),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              "Added to cart",
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ],
+                      ),
+                      behavior: SnackBarBehavior.floating,
+                      backgroundColor: const Color(0xffFA6D00),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
+                      duration: const Duration(seconds: 2),
+                      elevation: 8,
+                    ),
                   );
                 },
               )
@@ -428,13 +463,40 @@ class _ProductCartButtonState extends State<ProductCartButton> {
                               quantity: quantity,
                               productType: widget.product.productType ?? ""),
                         );
+                        if (quantity == 0) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Row(
+                                children: [
+                                  Icon(Icons.check_circle, color: Colors.white),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      "Removed",
+                                      style: TextStyle(fontSize: 12),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: Colors.grey.shade600,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 10),
+                              duration: const Duration(seconds: 2),
+                              elevation: 8,
+                            ),
+                          );
+                        }
                       },
                       child: CustomPaint(
                         painter: GradientBorderPainter(),
-                        child: Container(
+                        child: const SizedBox(
                           width: 35,
                           height: 35,
-                          child: const Icon(Icons.remove, size: 18),
+                          child: Icon(Icons.remove, size: 18),
                         ),
                       ),
                     ),
