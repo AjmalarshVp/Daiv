@@ -196,6 +196,10 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                   onPressed: () {
                                     showCustomBottomSheet(
                                       context: context,
+                                      // withoutSamagiri: widget
+                                      //     .pujariContent.withoutSamagriPrice,
+                                      // withSamagiri:
+                                      //     widget.pujariContent.withSamagriPrice,
                                     );
                                   },
                                 ),
@@ -264,8 +268,8 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
 
   void showCustomBottomSheet({
     required BuildContext context,
-    String? withSamagiri,
-    String? withoutSamagiri,
+    // String? withSamagiri,
+    // String? withoutSamagiri,
   }) {
     showModalBottomSheet(
       context: context,
@@ -308,32 +312,33 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
 
               Row(
                 children: [
-                  CreatePreferWidget(
-                    prize: "100",
-                    // widget.pujariContent.withSamagriPrice,
-                    name: "With Samagiri",
-                    isSelected: selectedPreference == "With Samagiri",
-                    onSelected: () {
-                      setState(() {
-                        selectedPreference = "With Samagiri";
-                        // selectedPrize = widget.pujariContent.withSamagriPrice!;
-                      });
-                    },
-                    isDisable:false ,
-                  ),
-                  CreatePreferWidget(
-                    prize: "200",
-                    // widget.pujariContent.withoutSamagriPrice,
-                    name: "With Samagiri",
-                    isSelected: selectedPreference == "Without Samagiri",
-                    onSelected: () {
-                      setState(() {
-                        selectedPreference = "Without Samagiri";
-                        // selectedPrize = widget.pujariContent.withSamagriPrice!;
-                      });
-                    },
-                    isDisable: false,
-                  ),
+                  if (widget.pujariContent.withSamagriPrice != null)
+                    CreatePreferWidget(
+                      prize: widget.pujariContent.withSamagriPrice.toString(),
+                      name: "With Samagiri",
+                      isSelected: selectedPreference == "With Samagiri",
+                      onSelected: () {
+                        setState(() {
+                          selectedPreference = "With Samagiri";
+                          // selectedPrize = widget.pujariContent.withSamagriPrice!;
+                        });
+                      },
+                      isDisable: false,
+                    ),
+                  if (widget.pujariContent.withoutSamagriPrice != null)
+                    CreatePreferWidget(
+                      prize:
+                          widget.pujariContent.withoutSamagriPrice.toString(),
+                      name: "Without Samagiri",
+                      isSelected: selectedPreference == "Without Samagiri",
+                      onSelected: () {
+                        setState(() {
+                          selectedPreference = "Without Samagiri";
+                          // selectedPrize = widget.pujariContent.withSamagriPrice!;
+                        });
+                      },
+                      isDisable: false,
+                    ),
                   // Align(
                   //   child: Wrap(
                   //     alignment: WrapAlignment.start,

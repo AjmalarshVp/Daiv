@@ -63,22 +63,22 @@ final List<Map<String, dynamic>> category = [
   },
 ];
 
-final List<Map<String, dynamic>> products = [
-  {
-    'name': 'Diwali Puja kit',
-    'rating': 5,
-    'price': '₹800',
-    'image': AssetsPath.diwalikit,
-    'productRating': '4.9 ratings'
-  },
-  {
-    'name': 'Festive Rangoli',
-    'rating': 5,
-    'price': '₹800',
-    'image': AssetsPath.diwalikit,
-    'productRating': '4.9 ratings',
-  },
-];
+// final List<Map<String, dynamic>> products = [
+//   {
+//     'name': 'Diwali Puja kit',
+//     'rating': 5,
+//     'price': '₹800',
+//     'image': AssetsPath.diwalikit,
+//     'productRating': '4.9 ratings'
+//   },
+//   {
+//     'name': 'Festive Rangoli',
+//     'rating': 5,
+//     'price': '₹800',
+//     'image': AssetsPath.diwalikit,
+//     'productRating': '4.9 ratings',
+//   },
+// ];
 
 final List<String> imageList = [
   AssetsPath.photovedio,

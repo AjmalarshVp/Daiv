@@ -49,10 +49,10 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
 
   _getFilteredPujari(GetFilteredPujari event, Emitter<PujariState> emit) async {
     FilterJsonModel model = FilterJsonModel();
-    model.addField('caste', event.caste);
+    // model.addField('caste', event.caste);
     model.addField('state', event.state);
     model.addField('pujaMode', event.mode);
-    // model.addField('subCategoryId', event.subCategoryId);
+    model.addField('subCategoryId', event.subCategoryId);
     model.addField('size', 100);
 
     List<PujariContent> data = await repository.getFilteredPujari(model);

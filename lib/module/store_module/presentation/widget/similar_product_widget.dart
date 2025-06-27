@@ -1,4 +1,5 @@
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -38,8 +39,8 @@ class _SimilarProductsState extends State<SimilarProducts> {
         child: Row(
           children: [
             Container(
-              width: 50,
-              height: 56,
+              width: 60.w,
+              height: 30.w,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 image: DecorationImage(
@@ -57,42 +58,42 @@ class _SimilarProductsState extends State<SimilarProducts> {
                   children: [
                     Text(
                       widget.productName,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
                       ),
                     ),
                     SizedBox(width: 12),
-                    SvgPicture.asset(
-                      SvgIcons.favIcon,
-                      width: 20,
-                    ),
+                    // SvgPicture.asset(
+                    //   SvgIcons.favIcon,
+                    //   width: 20,
+                    // ),
                   ],
                 ),
-                SizedBox(height: 4),
+                SizedBox(height: 3),
                 Row(
                   children: [
                     SvgPicture.asset(
                       SvgIcons.starIcon,
-                      width: 16,
-                      height: 16,
+                      width: 12,
+                      height: 12,
                     ),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 4),
                     Text(
                       widget.productRating,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.grey,
-                        fontSize: 14,
+                        fontSize: 12,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
                   widget.productPrize,
                   style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
                     color: Colors.black,
                   ),
                 ),

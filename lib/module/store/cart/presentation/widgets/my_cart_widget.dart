@@ -20,23 +20,24 @@ class MyCartWidget extends StatefulWidget {
   final String productType;
   final num mrp;
   final int tax;
+
   // final CartBloc cartBloc;
 
-  const MyCartWidget(
-      {super.key,
-      required this.cartImage,
-      required this.cartPrize,
-      required this.cartRating,
-      required this.cartName,
-      required this.cartDelivery,
-      required this.cartOffer,
-      required this.itemAddedIntCard,
-      required this.productType,
-      required this.productId,
-      required this.tax,
-      required this.mrp,
-      // required this.cartBloc
-      });
+  const MyCartWidget({
+    super.key,
+    required this.cartImage,
+    required this.cartPrize,
+    required this.cartRating,
+    required this.cartName,
+    required this.cartDelivery,
+    required this.cartOffer,
+    required this.itemAddedIntCard,
+    required this.productType,
+    required this.productId,
+    required this.tax,
+    required this.mrp,
+    // required this.cartBloc
+  });
 
   @override
   MyCartWidgetState createState() => MyCartWidgetState();
@@ -159,7 +160,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                       maxLines: 1,
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
-                        fontSize: 19,
+                        fontSize: 16,
                         fontFamily: 'CabinetGrotesk',
                       ),
                     ),
@@ -171,7 +172,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                   Text(
                     "₹${widget.cartPrize.toStringAsFixed(2)}",
                     style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
                         fontFamily: "CabinetGrotesk"),
@@ -180,7 +181,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                   Text(
                     "₹${widget.mrp}",
                     style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.w500,
                         color: Color(0xff8D8E9F),
                         decoration: TextDecoration.lineThrough,
@@ -230,11 +231,11 @@ class MyCartWidgetState extends State<MyCartWidget> {
                 const Text(
                   "Delivery By 7 oct 2025",
                   style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.black,
-                  ),
+                      fontSize: 12,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600),
                 ),
-                5.hGap,
+                10.hGap,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -243,8 +244,8 @@ class MyCartWidgetState extends State<MyCartWidget> {
                           ? decrementQuantity
                           : null, // Disable tap if quantity is 0
                       child: Container(
-                        width: 32,
-                        height: 32,
+                        width: 29.w,
+                        height: 29.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
@@ -265,27 +266,27 @@ class MyCartWidgetState extends State<MyCartWidget> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    5.wGap,
                     SizedBox(
-                      width: 32,
-                      height: 32,
+                      width: 29.w,
+                      height: 29.w,
                       child: Center(
                         child: Text(
                           quantity.toString().padLeft(2, '0'),
                           style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
                             color: Colors.black,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    5.wGap,
                     GestureDetector(
                       onTap: quantity < 5 ? incrementQuantity : null,
                       child: Container(
-                        width: 32,
-                        height: 32,
+                        width: 29.w,
+                        height: 29.w,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
@@ -296,7 +297,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
                             child: Text(
                               '+',
                               style: TextStyle(
-                                fontSize: 24,
+                                fontSize: 20,
                                 color: Colors.black,
                               ),
                             ),

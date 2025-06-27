@@ -352,7 +352,7 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
               const Text(
                 'Shipping Address',
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                   fontFamily: 'CabinetGrotesk',
@@ -495,16 +495,19 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.asset(
-                SvgIcons.plus2,
-                height: 16,
-                width: 16,
-                color: Colors.black,
+              Padding(
+                padding: EdgeInsets.only(top: 0.w),
+                child: SvgPicture.asset(
+                  SvgIcons.plus2,
+                  height: 13,
+                  width: 13,
+                  color: Colors.black,
+                ),
               ),
               const SizedBox(width: 8),
               Text(
                 'Add Address',
-                style: style.bold16,
+                style: style.bold14,
               ),
             ],
           ),

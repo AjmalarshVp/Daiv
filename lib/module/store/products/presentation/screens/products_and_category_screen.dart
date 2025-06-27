@@ -143,7 +143,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
           child: SafeArea(
             child: Column(
               children: [
-                20.hGap,
+                10.hGap,
                 BlocBuilder<CategoryBloc, CategoryState>(
                     builder: (context, state) {
                   if (state is Categories) {
@@ -212,7 +212,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                   }
                   return Container();
                 }),
-                30.hGap,
+                20.hGap,
                 BlocBuilder<ProductsBloc, ProductsState>(
                     builder: (context, state) {
                   favouriteContext = context;
@@ -270,7 +270,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       child: BlocProvider(
                         create: (BuildContext context) => productsBloc,
                         child: Container(
-                            height: 80.h,
+                            height: 60.h,
                             width: double.infinity,
                             decoration: BoxDecoration(
                               color: themeData
@@ -384,13 +384,16 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
             child: Row(
               children: [
-                CustomSvgIcons(icon: icon),
+                CustomSvgIcons(
+                  icon: icon,
+                  height: 17,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   label,
                   style: const TextStyle(
                     color: Color(0xffAE6F29),
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
