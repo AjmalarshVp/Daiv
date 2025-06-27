@@ -20,8 +20,8 @@ class _PhotoVideoWidgetState extends State<PhotoVideoWidget> {
         height: 64,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          image: const DecorationImage(
-            image: AssetImage(AssetsPath.photovedio),
+          image: DecorationImage(
+            image: NetworkImage(widget.image),
             fit: BoxFit.contain,
           ),
         ),

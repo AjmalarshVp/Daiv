@@ -18,7 +18,7 @@ android {
     namespace = "com.daivbharathi.daiv"
     compileSdk = 35
     //ndkVersion = flutter.ndkVersion
-    ndkVersion = "27.2.12479018"
+//    ndkVersion = "27.2.12479018"
 
     compileOptions {
         coreLibraryDesugaringEnabled true

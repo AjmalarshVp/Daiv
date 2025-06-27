@@ -15,6 +15,8 @@ import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_fil
 import 'package:daiv/module/store/sort_and_filter/presentation/widgets/store_sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart'
+    show CustomSnackBar;
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -114,6 +116,13 @@ class _ProductsScreenState extends State<ProductsScreen>
                 isLoading = false;
                 data = state.data;
               }
+              if (state is ProductError) {
+                isLoading = false;
+                CustomSnackBar(
+                  context: context,
+                  message: state.errorMessage,
+                ).showError();
+              }
             },
             child: Column(
               children: [
@@ -127,13 +136,25 @@ class _ProductsScreenState extends State<ProductsScreen>
                   return isLoading
                       ? const Expanded(
                           child: Center(child: CircularProgressIndicator()))
-                      : Expanded(
-                          child: ProductGridsWidget(
-                            data: data,
-                            isScrollable: true,
-                            bloc: productsBloc, favList: [],
-                          ),
-                        );
+                      : data.content == null
+                          ? Expanded(
+                              child: const Center(child: Text("No Data")))
+                          : data.content!.isEmpty
+                              ? Expanded(
+                                  child:
+                                      const Center(child: Text("No Products")))
+                              : Expanded(
+                                  child: ProductGridsWidget(
+                                    data: data,
+                                    isScrollable: true,
+                                    bloc: productsBloc,
+                                    favList: data.content!
+                                        .where((item) => item.favourite == true)
+                                        .map((item) => item.productId)
+                                        .toList(),
+                                    context: widget.args.context,
+                                  ),
+                                );
 
                   // }
                   if (state is ProductError) {

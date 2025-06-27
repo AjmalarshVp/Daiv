@@ -10,6 +10,7 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
@@ -47,6 +48,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   ValueNotifier<bool> viewAllReview = ValueNotifier<bool>(false);
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
   bool existsInCart = false;
+  bool isFav = false;
 
   void decrementQuantity() {
     if (quantity.value > 1) {
@@ -56,6 +58,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   void incrementQuantity() {
     quantity.value++;
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
@@ -84,24 +91,33 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             value: BlocProvider.of<CartBloc>(widget.args.context!)),
       ],
       child: CustomScaffold(
-        appBar: CustomAppBar(title: '', action: [
-          CustomSvgIcons(
-            onTap: () {},
-            icon: SvgIcons.searchIcon,
-          ),
-          20.wGap,
-          CustomSvgIcons(
-            onTap: () {
-              context.push(Routes.eCommFavouriteScreen,
-                  extra: FavouriteScreenArgs(context: favouriteContext));
-            },
-            icon: SvgIcons.favIcon,
-            color: const Color(0xff67687c),
-          ),
-          20.wGap,
-          const CartIcon(),
-          20.wGap,
-        ]),
+        appBar: CustomAppBar(
+            leadingWidget: BackButton(
+              onPressed: () {
+                // widget.args.productsBloc?.add(
+                //     GetProductsByCategory(categoryId: 7, isProduct: true));
+                context.pop();
+              },
+            ),
+            title: '',
+            action: [
+              CustomSvgIcons(
+                onTap: () {},
+                icon: SvgIcons.searchIcon,
+              ),
+              20.wGap,
+              CustomSvgIcons(
+                onTap: () {
+                  context.push(Routes.eCommFavouriteScreen,
+                      extra: FavouriteScreenArgs(context: favouriteContext));
+                },
+                icon: SvgIcons.favIcon,
+                color: const Color(0xff67687c),
+              ),
+              20.wGap,
+              const CartIcon(),
+              20.wGap,
+            ]),
         body: BlocListener<FavouriteBloc, FavouriteState>(
           listener: (context, state) {
             if (state is FavouriteAdded) {
@@ -129,8 +145,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
             if (state is ProductDetails) {
               ProductDetailsModel details = state.details;
-              // existsInCart=details.ad
+              print(".............");
+              print(".............");
+              print(".............");
+              print(".............");
+              print(".............");
+              print(".............");
+              print(".......${details.similarProducts}......");
+              print(".............");
 
+              // existsInCart=details.ad
+              isFav = details.favourite ?? false;
               bool showOff = details.sellingPrice! < details.mrp!;
 
               return SafeArea(
@@ -199,7 +224,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     details.name ?? "",
                                     style: const TextStyle(
-                                        fontSize: 26,
+                                        fontSize: 22,
                                         fontWeight: FontWeight.w600,
                                         color: Colors.black,
                                         fontFamily: "CabinetGrotesk"),
@@ -207,18 +232,47 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   const Spacer(),
-                                  SvgPicture.asset(
-                                    SvgIcons.favIcon,
-                                    height: 22,
-                                    width: 22,
+                                  BlocListener<FavouriteBloc, FavouriteState>(
+                                    listener: (context, state) {
+                                      if (state is FavouriteAdded) {
+                                        if (state.isAdded) {
+                                          isFav = true;
+                                        } else {
+                                          isFav = false;
+                                        }
+                                      }
+                                    },
+                                    child: BlocBuilder<FavouriteBloc,
+                                        FavouriteState>(
+                                      builder: (context, state) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            context
+                                                .read<FavouriteBloc>()
+                                                .add(AddFavourite(
+                                                  productId: details.id ?? 0,
+                                                  productType:
+                                                      details.productType ?? "",
+                                                ));
+                                          },
+                                          child: SvgPicture.asset(
+                                            isFav
+                                                ? SvgIcons.favFilledIcon
+                                                : SvgIcons.favIcon,
+                                            height: 20,
+                                            width: 20,
+                                          ),
+                                        );
+                                      },
+                                    ),
                                   ),
                                   const SizedBox(
                                     width: 20,
                                   ),
                                   SvgPicture.asset(
                                     SvgIcons.shareIcon,
-                                    height: 22,
-                                    width: 22,
+                                    height: 20,
+                                    width: 20,
                                   ),
                                 ],
                               ),
@@ -226,7 +280,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               Text(
                                 details.description ?? "",
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 12,
                                   color: Color(0xFF67687C),
                                 ),
                               ),
@@ -269,7 +323,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     "₹${details.sellingPrice!.toStringAsFixed(2)}",
                                     style: const TextStyle(
-                                        fontSize: 28,
+                                        fontSize: 22,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
                                         fontFamily: "CabinetGrotesk"),
@@ -288,7 +342,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     Text(
                                       "${state.off}% OFF",
                                       style: const TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                         color: Color(0xFFCD9738),
                                       ),
@@ -337,8 +391,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                           'Check',
                                           style: TextStyle(
                                             // color: Color(0xFFACAEC3),
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
                                           ),
                                         ),
                                       ),
@@ -358,7 +412,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Expected Delivery by 7 days',
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       color: Color(0xff67687C),
                                     ),
                                   ),
@@ -372,7 +426,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     'Add Quantity',
                                     style: TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.black,
                                     ),
@@ -386,8 +440,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   GestureDetector(
                                     onTap: decrementQuantity,
                                     child: Container(
-                                      width: 40,
-                                      height: 40,
+                                      width: 35.w,
+                                      height: 35.w,
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(12),
@@ -404,7 +458,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         child: Text(
                                           '-',
                                           style: TextStyle(
-                                            fontSize: 24,
+                                            fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                             color: Colors.black,
                                           ),
@@ -418,8 +472,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       builder: (context, value, _) {
                                         String total = "${quantity.value}";
                                         return SizedBox(
-                                          width: 40,
-                                          height: 40,
+                                          width: 35.w,
+                                          height: 35.w,
                                           child: Center(
                                             child: Text(
                                               quantity.value
@@ -438,8 +492,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   GestureDetector(
                                     onTap: incrementQuantity,
                                     child: Container(
-                                      width: 40,
-                                      height: 40,
+                                      width: 35.w,
+                                      height: 35.w,
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(12),
@@ -475,7 +529,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Product Description',
                                     style: TextStyle(
-                                        fontSize: 24,
+                                        fontSize: 18,
                                         color: Colors.black,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: "CabinetGrotesk"),
@@ -486,7 +540,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       const Text(
                                         'Units ',
                                         style: TextStyle(
-                                          fontSize: 15,
+                                          fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -494,8 +548,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       Text(
                                         "${details.packUnitVolume} ${details.unit}",
                                         style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ],
@@ -504,7 +558,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Description About Product',
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -512,7 +566,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     details!.description!,
                                     style: const TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.normal,
                                     ),
                                   ),
@@ -520,7 +574,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Additional Information',
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -528,7 +582,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     details.description ?? "",
                                     style: const TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.normal,
                                     ),
                                   ),
@@ -536,7 +590,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Reviews',
                                     style: TextStyle(
-                                      fontSize: 24,
+                                      fontSize: 20,
                                       fontFamily: "CabinetGrotesk",
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -635,36 +689,57 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Similar Products',
                                     style: TextStyle(
-                                        fontSize: 22,
+                                        fontSize: 19,
                                         color: Colors.black,
                                         fontFamily: "CabinetGrotesk",
                                         fontWeight: FontWeight.bold),
                                   ),
                                   15.hGap,
                                   SizedBox(
-                                    height: 100,
+                                    height: 110.h,
                                     child: ListView.builder(
                                       scrollDirection: Axis.horizontal,
-                                      itemCount: products.length,
+                                      itemCount: state.details.similarProducts
+                                              ?.length ??
+                                          0,
                                       itemBuilder: (context, index) {
                                         return Padding(
-                                          padding: const EdgeInsets.only(
-                                              right: 12.0),
+                                          padding:  EdgeInsets.only(
+                                              right: 10.0.w),
                                           child: SimilarProducts(
-                                            productName: products[index]
-                                                ['name']!,
-                                            rating: products[index]['rating']!,
-                                            productPrize: products[index]
-                                                ['price']!,
-                                            image: products[index]['image']!,
-                                            productRating: products[index]
-                                                ['productRating']!,
+                                            productName: state
+                                                    .details
+                                                    .similarProducts?[index]
+                                                    .productName ??
+                                                "",
+                                            rating: state
+                                                    .details
+                                                    .similarProducts?[index]
+                                                    .noOfRatings!.toInt() ??
+                                                0,
+                                            productPrize: state
+                                                    .details
+                                                    .similarProducts?[index]
+                                                    .sellingPrice
+                                                    .toString() ??
+                                                "",
+                                            image: state
+                                                    .details
+                                                    .similarProducts?[index]
+                                                    .thumbnailUrl ??
+                                                "",
+                                            productRating: state
+                                                    .details
+                                                    .similarProducts?[index]
+                                                    .averageRatings
+                                                    .toString() ??
+                                                "",
                                           ),
                                         );
                                       },
                                     ),
                                   ),
-                                  90.hGap,
+                                  120.hGap,
                                 ],
                               ),
                             ],

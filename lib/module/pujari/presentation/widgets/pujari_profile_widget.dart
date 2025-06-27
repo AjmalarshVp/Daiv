@@ -216,9 +216,9 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               child: Text(
                 text,
                 style: const TextStyle(
-                  fontFamily: 'Cabinet Grotesk',
+                  fontFamily: 'CabinetGrotesk',
                   fontWeight: FontWeight.w500,
-                  fontSize: 14,
+                  fontSize: 13,
                   color: Color(0xFF67687C),
                 ),
               ),
@@ -248,7 +248,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           Text(
             widget.headline2,
             style: const TextStyle(
-              fontFamily: 'CabinetGrotesk',
+              fontFamily: 'Cabinet Grotesk',
               fontWeight: FontWeight.w500,
               fontSize: 14,
             ),
@@ -292,7 +292,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           Text(
             widget.headline3,
             style: const TextStyle(
-              fontFamily: 'CabinetGrotesk',
+              fontFamily: 'Cabinet Grotesk',
               fontWeight: FontWeight.w500,
               fontSize: 14,
             ),

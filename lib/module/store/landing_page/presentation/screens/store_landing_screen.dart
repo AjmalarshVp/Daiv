@@ -309,79 +309,79 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
 
                           /// till here
                           10.hGap,
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 8.w),
-                            child: CommonSeeMoreListTile(
-                              txt: "Explore puja types and book Purohit",
-                              // appLocalization.exploreTemple,
-                              seeMoreText: "Explore",
-                              isSeeMore: true,
-                              onTap: () {
-                                // context.push(
-                                //   Routes.allExploreTempleScreen,
-                                //   extra: exploreTemples,
-                                // );
-                              },
-                            ),
-                          ),
-                          15.hGap,
-                          BlocBuilder<BannerBloc, BannerState>(
-                            builder: (context, state) {
-                              return SizedBox(
-                                height: 240.h,
-                                child: isSamaGriLoading
-                                    ? const Center(
-                                        child: CircularProgressIndicator())
-                                    : productCategories != null &&
-                                            productCategories!.isNotEmpty
-                                        ? Padding(
-                                            padding: EdgeInsets.only(left: 8.w),
-                                            child: ListView.builder(
-                                              itemCount:
-                                                  productCategories?.length ??
-                                                      0,
-                                              scrollDirection: Axis.horizontal,
-                                              itemBuilder: (context, index) {
-                                                return SamajiriCardWidget(
-                                                  imageUrl:
-                                                      productCategories![index]
-                                                              .iconUrl ??
-                                                          "",
-                                                  title:
-                                                      productCategories![index]
-                                                              .name ??
-                                                          "",
-                                                  onTap: () {
-                                                    context.push(
-                                                        Routes
-                                                            .productDetailsScreen,
-                                                        extra: ProductDetailsScreenArgs(
-                                                            productId:
-                                                                productCategories![
-                                                                            index]
-                                                                        .id ??
-                                                                    0,
-                                                            context: context,
-                                                            productType:
-                                                                productCategories![
-                                                                            index]
-                                                                        .productType ??
-                                                                    ""));
-                                                  },
-                                                  price:
-                                                      productCategories![index]
-                                                              .startingPrice
-                                                              .toString() ??
-                                                          "",
-                                                );
-                                              },
-                                            ),
-                                          )
-                                        : SizedBox(),
-                              );
-                            },
-                          ),
-                          20.hGap,
+                          // Padding(
+                          //   padding: EdgeInsets.symmetric(horizontal: 8.w),
+                          //   child: CommonSeeMoreListTile(
+                          //     txt: "Explore puja types and book Purohit",
+                          //     // appLocalization.exploreTemple,
+                          //     seeMoreText: "Explore",
+                          //     isSeeMore: true,
+                          //     onTap: () {
+                          //       // context.push(
+                          //       //   Routes.allExploreTempleScreen,
+                          //       //   extra: exploreTemples,
+                          //       // );
+                          //     },
+                          //   ),
+                          // ),
+                          // 15.hGap,
+                          // BlocBuilder<BannerBloc, BannerState>(
+                          //   builder: (context, state) {
+                          //     return SizedBox(
+                          //       height: 240.h,
+                          //       child: isSamaGriLoading
+                          //           ? const Center(
+                          //               child: CircularProgressIndicator())
+                          //           : productCategories != null &&
+                          //                   productCategories!.isNotEmpty
+                          //               ? Padding(
+                          //                   padding: EdgeInsets.only(left: 8.w),
+                          //                   child: ListView.builder(
+                          //                     itemCount:
+                          //                         productCategories?.length ??
+                          //                             0,
+                          //                     scrollDirection: Axis.horizontal,
+                          //                     itemBuilder: (context, index) {
+                          //                       return SamajiriCardWidget(
+                          //                         imageUrl:
+                          //                             productCategories![index]
+                          //                                     .iconUrl ??
+                          //                                 "",
+                          //                         title:
+                          //                             productCategories![index]
+                          //                                     .name ??
+                          //                                 "",
+                          //                         onTap: () {
+                          //                           context.push(
+                          //                               Routes
+                          //                                   .productDetailsScreen,
+                          //                               extra: ProductDetailsScreenArgs(
+                          //                                   productId:
+                          //                                       productCategories![
+                          //                                                   index]
+                          //                                               .id ??
+                          //                                           0,
+                          //                                   context: context,
+                          //                                   productType:
+                          //                                       productCategories![
+                          //                                                   index]
+                          //                                               .productType ??
+                          //                                           ""));
+                          //                         },
+                          //                         price:
+                          //                             productCategories![index]
+                          //                                     .startingPrice
+                          //                                     .toString() ??
+                          //                                 "",
+                          //                       );
+                          //                     },
+                          //                   ),
+                          //                 )
+                          //               : SizedBox(),
+                          //     );
+                          //   },
+                          // ),
+                          // 20.hGap,
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 8.w),
                             child: CommonSeeMoreListTile(
@@ -401,7 +401,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                           BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                               return SizedBox(
-                                height: 240.h,
+                                height: 250.h,
                                 child: isSamaGriLoading
                                     ? const Center(
                                         child: CircularProgressIndicator())

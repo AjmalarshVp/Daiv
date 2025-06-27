@@ -231,7 +231,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             )),
         8.wGap,
         SizedBox(
-          // width: MediaQuery.of(context).size.width * 0.65,
+          width: MediaQuery.of(context).size.width * 0.72,
           child: Padding(
             padding: const EdgeInsets.only(top: 5),
             child: Text(
@@ -240,7 +240,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
               style:
                   theme.extension<TextStyleThemeExtension>()?.bold18!.copyWith(
                         color: Colors.black,
-                        fontSize: 18,
+                        fontSize: 16,
                         fontFamily: "CabinetGrotesk",
                       ),
             ),
@@ -255,7 +255,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: theme
                   .extension<TextStyleThemeExtension>()
-                  ?.medium13!
+                  ?.medium12!
                   .copyWith(
                       color: Color(0xff8C5E26),
                       decoration: TextDecoration.underline,

@@ -36,7 +36,7 @@ class _PujariShippingAddressWidgetState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -49,16 +49,16 @@ class _PujariShippingAddressWidgetState
                   fontFamily: 'CabinetGrotesk',
                 ),
               ),
-             14.hGap,
+              14.hGap,
               Container(
                 height: 55.h,
                 decoration: BoxDecoration(
-                    color: Color(0xFFFFFFFF),
+                    color: const Color(0xFFFFFFFF),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.3),
                         blurRadius: 8,
-                        offset: Offset(2, 2),
+                        offset: const Offset(2, 2),
                       ),
                     ],
                     borderRadius: BorderRadius.circular(8),
@@ -80,11 +80,12 @@ class _PujariShippingAddressWidgetState
                       ),
                     ),
                     Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       child: GestureDetector(
                         onTap: () {
-                          context.push(Routes.pujariAddAddressScreen);
+                          context.push(Routes.ecommAddressLandingScreen);
+                          // context.push(Routes.pujariAddAddressScreen);
                         },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -121,13 +122,14 @@ class _PujariShippingAddressWidgetState
                   ),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: EdgeInsets.all(1.5),
+                padding: const EdgeInsets.all(1.5),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -139,7 +141,7 @@ class _PujariShippingAddressWidgetState
                             width: 20,
                             fit: BoxFit.contain,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Text(
                             widget.redeemText,
                             style: const TextStyle(

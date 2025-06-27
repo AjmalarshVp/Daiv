@@ -29,8 +29,8 @@ class MoreCategoryPageState extends State<MoreCategoryPage> {
         border: Border.all(
           color: widget.isSelected
               ? const Color(0xFFCD9738)
-              : const Color(0xFFCFCFCF),
-          width: 1, // Border width
+              : const Color(0xFFCFCFCF).withOpacity(0.4),
+          width: 0.5, // Border width
         ),
       ),
       child: Row(

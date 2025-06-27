@@ -69,19 +69,40 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
     "PRICE_LOW",
     "PRICE_HIGH"
   ];
+  late CategoryBloc categoryBloc;
+  bool hasLoadedCategories = false;
 
   @override
   void initState() {
+    print("......calling inint");
     productsBloc = ProductsBloc(productApi: ProductApiImpl());
+
+    // categoryBloc = CategoryBloc(categoryApi: CategoryApiImpl())
+    //   ..add(GetCategories());
+
+    categoryBloc = CategoryBloc(categoryApi: CategoryApiImpl());
+
+    if (!hasLoadedCategories) {
+      categoryBloc.add(GetCategories());
+      hasLoadedCategories = true;
+    }
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
-    return BlocProvider(
-      create: (BuildContext context) =>
-          CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(
+          value: BlocProvider.of<CartBloc>(widget.args.context)..add(GetCart()),
+        ),
+        // BlocProvider(
+        //   create: (context) => SubjectBloc(),
+        // ),
+
+        BlocProvider(create: (BuildContext context) => categoryBloc),
+      ],
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: "Samagri",
@@ -106,10 +127,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
         ),
         body: MultiBlocProvider(
           providers: [
-            BlocProvider(
-                create: (BuildContext context) =>
-                    CategoryBloc(categoryApi: CategoryApiImpl())
-                      ..add(GetCategories())),
+            // BlocProvider(create: (BuildContext context) => categoryBloc),
+            // CategoryBloc(categoryApi: CategoryApiImpl())
+            //   ..add(GetCategories())),
             BlocProvider(create: (BuildContext context) => productsBloc
                 // ProductsBloc(productApi: ProductApiImpl()),
                 ),
@@ -123,7 +143,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
           child: SafeArea(
             child: Column(
               children: [
-                20.hGap,
+                10.hGap,
                 BlocBuilder<CategoryBloc, CategoryState>(
                     builder: (context, state) {
                   if (state is Categories) {
@@ -192,25 +212,35 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                   }
                   return Container();
                 }),
-                30.hGap,
+                20.hGap,
                 BlocBuilder<ProductsBloc, ProductsState>(
                     builder: (context, state) {
                   favouriteContext = context;
 
                   if (state is Products) {
+                    print(".......calling_multipleTimes");
                     if (state.data.content!.isNotEmpty) {
                       isProduct =
                           state.data.content![0].productType == "PRODUCT";
+
+                      List<int> listt = state.data.content!
+                          .where((item) => item.favourite == true)
+                          .map((item) => item.productId)
+                          .toList();
+
+                      print(".......$listt");
                     }
                     return Expanded(
                       child: ProductGridsWidget(
-                          data: state.data,
-                          isScrollable: true,
-                          bloc: productsBloc,
-                          favList: state.data.content!
-                              .where((item) => item.favourite == true)
-                              .map((item) => item.productId)
-                              .toList()),
+                        data: state.data,
+                        isScrollable: true,
+                        bloc: productsBloc,
+                        favList: state.data.content!
+                            .where((item) => item.favourite == true)
+                            .map((item) => item.productId)
+                            .toList(),
+                        context: widget.args.context,
+                      ),
                     );
                   }
                   if (state is ProductError) {
@@ -240,7 +270,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       child: BlocProvider(
                         create: (BuildContext context) => productsBloc,
                         child: Container(
-                            height: 80.h,
+                            height: 60.h,
                             width: double.infinity,
                             decoration: BoxDecoration(
                               color: themeData
@@ -354,13 +384,16 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
             child: Row(
               children: [
-                CustomSvgIcons(icon: icon),
+                CustomSvgIcons(
+                  icon: icon,
+                  height: 17,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   label,
                   style: const TextStyle(
                     color: Color(0xffAE6F29),
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

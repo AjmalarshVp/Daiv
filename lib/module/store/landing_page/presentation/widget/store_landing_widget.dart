@@ -47,9 +47,9 @@ class StoreLandingWidget2 extends StatelessWidget {
                 categoryText,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w400,
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w400,
                     fontFamily: "Monarco"),
                 // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
                 maxLines: 1,
@@ -254,8 +254,8 @@ class StoreLandingWidget extends StatelessWidget {
           onCategorySelected.call();
         },
         child: Container(
-          width: 83.w,
-          height: 72.h,
+          width: 73.w,
+          height: 69.w,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: const LinearGradient(
@@ -312,7 +312,7 @@ class StoreLandingWidget extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 12,
                       color: Colors.black,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
                     ),
                     // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
                     maxLines: 1,
