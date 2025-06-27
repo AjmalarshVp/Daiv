@@ -1,4 +1,6 @@
+import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -82,7 +84,7 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
               height: 8.0,
               decoration: BoxDecoration(
                 color: _currentIndex == index
-                    ? const Color(0xFF8C5E26)
+                    ? const Color(0xFF6F7380)
                     : Colors.grey,
                 shape: BoxShape.circle,
               ),
@@ -99,35 +101,36 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                 Text(
                   widget.categoryText,
                   style: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 23,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
+                    fontFamily: "CabinetGrotesk"
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const Spacer(),
                 SvgPicture.asset(
-                  SvgIcons.heart,
-                  height: 24,
-                  width: 24,
+                  SvgIcons.favIcon,
+                  height: 22,
+                  width: 20,
                 ),
                 const SizedBox(
                   width: 20,
                 ),
                 SvgPicture.asset(
                   SvgIcons.shareIcon,
-                  height: 24,
-                  width: 24,
+                  height: 20,
+                  width: 22,
                 ),
+                10.wGap,
               ],
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
               widget.description,
               style: const TextStyle(
                 fontSize: 14,
-                fontFamily: 'Manrope',
                 color: Color(0xFF67687C),
                 fontWeight: FontWeight.w500,
               ),

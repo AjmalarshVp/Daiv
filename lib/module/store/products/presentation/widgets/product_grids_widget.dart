@@ -1,179 +1,470 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/favourites/presentation/bloc/fav_bloc.dart';
+import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
+import 'package:daiv/module/store/favourite/domain/repositories/favourite_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/products/data/model/products_model.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class ProductGridsWidget extends StatelessWidget {
-  const ProductGridsWidget(
-      {super.key, required this.data, this.isScrollable = false});
+import '../../../favourite/presentation/bloc/favourite_bloc.dart';
+
+class ProductGridsWidget extends StatefulWidget {
+  const ProductGridsWidget({
+    super.key,
+    required this.data,
+    this.isScrollable = false,
+    required this.bloc,
+    required this.favList,
+  });
+
   final ProductListModel data;
   final bool isScrollable;
+  final ProductsBloc bloc;
+  final List<int>? favList;
+
+  @override
+  State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
+}
+
+class _ProductGridsWidgetState extends State<ProductGridsWidget> {
+  bool isFav = false;
+  List<int> favList = [];
+  late FavouriteBloc favBloc;
+
+  @override
+  void initState() {
+    favBloc = FavouriteBloc(favouriteApi: FavouriteApiImpl());
+    favList = [];
+    favList = widget.favList ?? [];
+
+
+    // widget.data.content!
+    //     .where((item) => item.favourite == true)
+    //     .map((item) => item.productId)
+    //     .toList();
+    // favList.addAll(widget.data.content!
+    //     .where((item) => item.favourite == true)
+    //     .map((item) => item.productId));
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15.w),
-      child: GridView.builder(
-          physics: (isScrollable) ? null : const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 0.09,
-          ),
-          itemCount: data.response.length,
-          itemBuilder: (_, index) {
-            ProductOverview product = data.response[index];
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
+    return BlocProvider(
+      create: (context) => favBloc,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        child: widget.data.content!.isEmpty
+            ? const Center(
+                child: Text("No Product"),
+              )
+            : GridView.builder(
+                physics: (widget.isScrollable)
+                    ? null
+                    : const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  childAspectRatio: 0.55.h,
+                ),
+                itemCount: widget.data.content!.length,
+                itemBuilder: (_, index) {
+                  ProductOverview product = widget.data.content![index];
 
-            bool showOff = product.sellingPrice < product.mrp;
+                  bool showOff = product.sellingPrice < product.mrp;
 
-            String off =
-                (((product.mrp - product.sellingPrice) * 100) / product.mrp)
-                    .ceil()
-                    .toString();
+                  String off = (((product.mrp - product.sellingPrice) * 100) /
+                          product.mrp)
+                      .ceil()
+                      .toString();
 
-            return Column(
-              children: [
-                Stack(
+                  return Container(
+                    child: Column(
+                      children: [
+                        Stack(
+                          children: [
+                            CustomPaint(
+                              painter: GradientBorderPainter(),
+                              child: GestureDetector(
+                                onTap: () => context.push(
+                                    Routes.productDetailsScreen,
+                                    extra: ProductDetailsScreenArgs(
+                                        productId: product.productId,
+                                        context: context,
+                                        productType: product.productType)),
+                                child: Container(
+                                  color: Colors.transparent,
+                                  height: 275.h,
+                                  width: 162.w,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 10, top: 12),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 10),
+                                          child: Container(
+                                            height: 150.h,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              image: DecorationImage(
+                                                  image: NetworkImage(
+                                                    product.imageUrl,
+                                                  ),
+                                                  fit: BoxFit.fill),
+                                            ),
+                                            // height: 130.h,
+                                            // width: 138.w,
+                                            // child: Image.network(
+                                            //   product.imageUrl,
+                                            //   fit: BoxFit.fill,
+                                            //   errorBuilder: (context, _, __) {
+                                            //     return const SizedBox();
+                                            //   },
+                                            //   loadingBuilder: (context, child, __) {
+                                            //     return SizedBox(
+                                            //       child: child,
+                                            //     );
+                                            //   },
+                                            // ),
+                                          ),
+                                        ),
+                                        12.hGap,
+                                        Text(
+                                          product.productName,
+                                          style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.black,
+                                              fontFamily: "Manrope"),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        ),
+                                        Row(
+                                          children: [
+                                            SvgPicture.asset(
+                                              SvgIcons.starIcon,
+                                              height: 16,
+                                              width: 16,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            Text(
+                                              product.rating == null
+                                                  ? " 0 "
+                                                  : "  ${product.rating} ",
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600,
+                                                color: Color(0xffACAEC3),
+                                              ),
+                                            ),
+                                            Text(
+                                              "(${product.ratingCount}) Ratings",
+                                              style: const TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w600,
+                                                color: Color(0xffACAEC3),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        4.hGap,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              "₹${product.sellingPrice}",
+                                              style: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Colors.black,
+                                                  fontFamily: "CabinetGrotesk"),
+                                            ),
+                                            if (showOff) ...[
+                                              4.wGap,
+                                              Text(
+                                                "₹${product.mrp}",
+                                                style: const TextStyle(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w500,
+                                                    color: Color(0xff8D8E9F),
+                                                    decoration: TextDecoration
+                                                        .lineThrough,
+                                                    fontFamily: "Manrope"),
+                                              ),
+                                              2.wGap,
+                                              Text(
+                                                "$off% OFF",
+                                                style: const TextStyle(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: Color(0xFFCD9738),
+                                                    fontFamily:
+                                                        "CabinetGrotesk"),
+                                              ),
+                                            ]
+                                          ],
+                                        ),
+                                        5.hGap,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 20,
+                              right: 10,
+                              child: GestureDetector(
+                                onTap: () {
+                                  // BlocProvider.of<FavouriteBloc>(context)
+                                  //     .add(AddFavourite(
+                                  //   productId: product.productId,
+                                  //   productType: product.productType,
+                                  // ));
+                                  favBloc.add(AddFavourite(
+                                      productId: product.productId,
+                                      productType: product.productType));
+
+                                  setState(() {
+                                    isFav = !isFav;
+                                  });
+                                  // favBloc.add(AddFavourite(
+                                  //     productId: product.productId,
+                                  //     productType: product.productType));
+                                },
+                                child:
+                                    BlocListener<FavouriteBloc, FavouriteState>(
+                                  listener: (context, state) {
+                                    if (state is FavouriteAdded) {
+                                      if (state.isAdded) {
+                                        favList.add(state.productId);
+                                      } else {
+                                        favList.remove(state.productId);
+                                      }
+                                      // if (!favList.contains(state.productId)) {
+                                      //   setState(() {
+                                      //     favList.add(state.productId);
+                                      //
+                                      //   });
+                                      // } else {
+                                      //   setState(() {
+                                      //     favList.remove(state.productId);
+                                      //   });
+                                      // }
+
+                                      print("....favList...2.....$favList");
+                                    } else if (state is FavouriteError) {
+                                      // Optionally show error
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content: Text(state.errorMessage)),
+                                      );
+                                    }
+                                    // print("........isFav......>$state");
+                                    //
+                                    // print("........isFav......>$state");
+                                    // if (state is FavouriteAdded) {
+                                    //   print(
+                                    //       "........isFav......>${state.productId}");
+                                    //   // isFav = !isFav;
+                                    //   print(state.isAdded);
+                                    //   print(state.isAdded);
+                                    //   if (state.isAdded) {
+                                    //     favList.add(widget
+                                    //         .data.content![index].productId);
+                                    //   } else {
+                                    //     favList.remove(widget
+                                    //         .data.content![index].productId);
+                                    //   }
+                                    //
+                                    //
+                                    //   print(favList);
+                                    //   // if (!favList.contains(widget
+                                    //   //     .data.content![index].productId)) {
+                                    //   //   favList.add(widget
+                                    //   //       .data.content![index].productId);
+                                    //   // }
+                                    // }
+                                  },
+                                  child: BlocBuilder<FavouriteBloc,
+                                      FavouriteState>(
+                                    builder: (context, state) {
+                                      return SvgPicture.asset(
+                                        favList.contains(product.productId)
+                                            ? SvgIcons.favFilledIcon
+                                            : SvgIcons.favIcon,
+                                        height: 20,
+                                        width: 20,
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        15.hGap,
+
+                        ProductCartButton(
+                          product: product,
+                        ),
+                        // CommonElevatedButton(
+                        //   label: 'Add to Bag',
+                        //   width: 159.w,
+                        //   height: 40.h,
+                        //   onPressed: () {
+                        //     BlocProvider.of<CartBloc>(context).add(
+                        //       AddToCart(
+                        //           productId: product.productId ?? 0,
+                        //           quantity: 1,
+                        //           productType: product.productType ?? ""),
+                        //     );
+                        //   },
+                        // ),
+                      ],
+                    ),
+                  );
+                }),
+      ),
+    );
+  }
+}
+
+class ProductCartButton extends StatefulWidget {
+  final ProductOverview product;
+
+  const ProductCartButton({super.key, required this.product});
+
+  @override
+  State<ProductCartButton> createState() => _ProductCartButtonState();
+}
+
+class _ProductCartButtonState extends State<ProductCartButton> {
+  int quantity = 0;
+
+  @override
+  void initState() {
+    quantity = widget.product.numberOfItemsInCart ?? 0;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.product.totalStock == 0
+        ? CommonElevatedButton(
+            label: 'Out Of Stock',
+            width: 159.w,
+            height: 40.h,
+            isDisable: true,
+          )
+        : quantity == 0
+            ? CommonElevatedButton(
+                label: 'Add to Bag',
+                width: 159.w,
+                height: 40.h,
+                onPressed: () {
+                  setState(() {
+                    quantity = 1;
+                  });
+
+                  BlocProvider.of<CartBloc>(context).add(
+                    AddToCart(
+                        productId: widget.product.productId ?? 0,
+                        quantity: quantity,
+                        productType: widget.product.productType ?? ""),
+                  );
+                },
+              )
+            : Container(
+                width: 159,
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: Colors.transparent,
+                  // border: Border.all(color: Colors.orange),
+                  // borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    GradientBorderContainer(
-                      child: SizedBox(
-                        height: 250.h,
-                        width: 162.w,
-                        child: GestureDetector(
-                          onTap: () => context.push(Routes.productDetailsScreen,
-                              extra: ProductDetailsScreenArgs(
-                                  productId: product.productId,
-                                  context: context)),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                height: 130.h,
-                                width: 138.w,
-                                child: Image.network(
-                                  product.imageUrl,
-                                  errorBuilder: (context, _, __) {
-                                    return const SizedBox();
-                                  },
-                                  loadingBuilder: (context, child, __) {
-                                    return SizedBox(
-                                      child: child,
-                                    );
-                                  },
-                                ),
-                              ),
-                              12.hGap,
-                              Text(
-                                product.productName,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 1,
-                              ),
-                              Row(
-                                children: [
-                                  SvgPicture.asset(
-                                    SvgIcons.starIcon,
-                                    height: 16,
-                                    width: 16,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  Text(
-                                    "  ${product.rating} ",
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xffACAEC3),
-                                    ),
-                                  ),
-                                  Text(
-                                    "(${product.ratingCount}) Ratings",
-                                    style: const TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xffACAEC3),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              4.hGap,
-                              Row(
-                                children: [
-                                  Text(
-                                    "₹${product.sellingPrice}",
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  if (showOff) ...[
-                                    4.wGap,
-                                    Text(
-                                      "₹${product.mrp}",
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff8D8E9F),
-                                        decoration: TextDecoration.lineThrough,
-                                      ),
-                                    ),
-                                    2.5.wGap,
-                                    Text(
-                                      "$off% OFF",
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFCD9738),
-                                      ),
-                                    ),
-                                  ]
-                                ],
-                              ),
-                            ],
-                          ),
+                    // Minus button
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          quantity--;
+                          if (quantity == 0) {
+                            // switch back to "Add to Cart"
+                          }
+                        });
+                        BlocProvider.of<CartBloc>(context).add(
+                          AddToCart(
+                              productId: widget.product.productId ?? 0,
+                              quantity: quantity,
+                              productType: widget.product.productType ?? ""),
+                        );
+                      },
+                      child: CustomPaint(
+                        painter: GradientBorderPainter(),
+                        child: Container(
+                          width: 35,
+                          height: 35,
+                          child: const Icon(Icons.remove, size: 18),
                         ),
                       ),
                     ),
-                    Positioned(
-                      top: 20,
-                      right: 10,
-                      child: SvgPicture.asset(
-                        SvgIcons.favIcon,
-                        height: 20,
-                        width: 20,
+
+                    // Quantity display
+                    Text(
+                      quantity.toString().padLeft(2, '0'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+
+                    // Plus button
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          quantity++;
+                        });
+                        BlocProvider.of<CartBloc>(context).add(
+                          AddToCart(
+                              productId: widget.product.productId ?? 0,
+                              quantity: quantity,
+                              productType: widget.product.productType ?? ""),
+                        );
+                      },
+                      child: CustomPaint(
+                        painter: GradientBorderPainter(),
+                        child: const SizedBox(
+                          width: 35,
+                          height: 35,
+                          child: Icon(Icons.add, size: 18),
+                        ),
                       ),
                     ),
                   ],
                 ),
-                20.hGap,
-                CommonElevatedButton(
-                  label: 'Add to Bag',
-                  width: double.infinity,
-                  height: 40.h,
-                  onPressed: () {
-                    // Add your cart functionality here
-                  },
-                ),
-              ],
-            );
-          }),
-    );
+              );
   }
 }

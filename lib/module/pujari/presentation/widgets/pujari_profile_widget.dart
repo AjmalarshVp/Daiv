@@ -52,90 +52,90 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: double.infinity,
-            height: 217,
-            decoration: BoxDecoration(
-              image: const DecorationImage(
-                image: AssetImage(AssetsPath.profileimage),
-                fit: BoxFit.contain,
-              ),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Stack(
-              children: [
-                Positioned(
-                  left: 16,
-                  bottom: -1,
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      // Apply gradient to the border
-                      border: Border.all(
-                        width: 1, // Border width
-                        color: Colors.transparent,
-                      ),
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFFAE6F29), // #AE6F29
-                          Color(0xFFF2CF66), // #F2CF66
-                          Color(0xFFFFEAAE), // #FFEAAE
-                          Color(0xFFCD9738), // #CD9738
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    child: ClipOval(
-                      child: Container(
-                        width: 80,
-                        height: 80,
-                        color: Colors.white,
-                        child: ClipOval(
-                          child: Image.asset(
-                            widget.imagePath,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          // Container(
+          //   width: double.infinity,
+          //   height: 217,
+          //   decoration: BoxDecoration(
+          //     image: const DecorationImage(
+          //       image: AssetImage(AssetsPath.profileimage),
+          //       fit: BoxFit.contain,
+          //     ),
+          //     borderRadius: BorderRadius.circular(10),
+          //   ),
+          //   child: Stack(
+          //     children: [
+          //       Positioned(
+          //         left: 16,
+          //         bottom: -1,
+          //         child: Container(
+          //           width: 80,
+          //           height: 80,
+          //           decoration: BoxDecoration(
+          //             shape: BoxShape.circle,
+          //             // Apply gradient to the border
+          //             border: Border.all(
+          //               width: 1, // Border width
+          //               color: Colors.transparent,
+          //             ),
+          //             gradient: const LinearGradient(
+          //               colors: [
+          //                 Color(0xFFAE6F29), // #AE6F29
+          //                 Color(0xFFF2CF66), // #F2CF66
+          //                 Color(0xFFFFEAAE), // #FFEAAE
+          //                 Color(0xFFCD9738), // #CD9738
+          //               ],
+          //               begin: Alignment.topLeft,
+          //               end: Alignment.bottomRight,
+          //             ),
+          //           ),
+          //           child: ClipOval(
+          //             child: Container(
+          //               width: 80,
+          //               height: 80,
+          //               color: Colors.white,
+          //               child: ClipOval(
+          //                 child: Image.asset(
+          //                   widget.imagePath,
+          //                   fit: BoxFit.contain,
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
           const SizedBox(height: 16),
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                widget.productName,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black,
-                  fontFamily: 'Cabinet Grotesk',
-                ),
-              ),
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    SvgIcons.favIcon,
-                    height: 20,
-                    width: 20,
-                  ),
-                  SizedBox(
-                    width: 20,
-                  ),
-                  SvgPicture.asset(
-                    SvgIcons.shareIcon,
-                    height: 20,
-                    width: 20,
-                  ),
-                ],
-              ),
+              // Text(
+              //   widget.productName,
+              //   style: const TextStyle(
+              //     fontSize: 24,
+              //     fontWeight: FontWeight.w500,
+              //     color: Colors.black,
+              //     fontFamily: 'Cabinet Grotesk',
+              //   ),
+              // ),
+              // Row(
+              //   children: [
+              //     SvgPicture.asset(
+              //       SvgIcons.favIcon,
+              //       height: 20,
+              //       width: 20,
+              //     ),
+              //     SizedBox(
+              //       width: 20,
+              //     ),
+              //     SvgPicture.asset(
+              //       SvgIcons.shareIcon,
+              //       height: 20,
+              //       width: 20,
+              //     ),
+              //   ],
+              // ),
             ],
           ),
           const SizedBox(height: 2),
@@ -158,7 +158,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
                 width: 16,
                 fit: BoxFit.cover,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 2,
               ),
               Text(
@@ -178,13 +178,13 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               fontSize: 14,
               color: Colors.black,
               fontWeight: FontWeight.w500,
-              fontFamily: 'Cabinet Grotesk',
+              fontFamily: 'CabinetGrotesk',
             ),
           ),
           const SizedBox(height: 6),
           Text(
             widget.about,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
               fontFamily: 'Manrope',
@@ -248,7 +248,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           Text(
             widget.headline2,
             style: const TextStyle(
-              fontFamily: 'Cabinet Grotesk',
+              fontFamily: 'CabinetGrotesk',
               fontWeight: FontWeight.w500,
               fontSize: 14,
             ),
@@ -260,7 +260,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               child: Text(
                 text,
                 style: const TextStyle(
-                  fontFamily: 'Cabinet Grotesk',
+                  fontFamily: 'CabinetGrotesk',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: Color(0xFF67687C),
@@ -280,7 +280,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
                 child: Text(
                   showMore ? '' : 'See More',
                   style: const TextStyle(
-                    fontFamily: 'Cabinet Grotesk',
+                    fontFamily: 'CabinetGrotesk',
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
                     color: Color(0xFFA06329),
@@ -292,7 +292,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           Text(
             widget.headline3,
             style: const TextStyle(
-              fontFamily: 'Cabinet Grotesk',
+              fontFamily: 'CabinetGrotesk',
               fontWeight: FontWeight.w500,
               fontSize: 14,
             ),
@@ -304,7 +304,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               child: Text(
                 text,
                 style: const TextStyle(
-                  fontFamily: 'Cabinet Grotesk',
+                  fontFamily: 'CabinetGrotesk',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: Color(0xFF67687C),
@@ -322,7 +322,7 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
                     child: Text(
                       widget.texts[visibleTextCount - 1],
                       style: const TextStyle(
-                        fontFamily: 'Cabinet Grotesk',
+                        fontFamily: 'CabinetGrotesk',
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                         color: Color(0xFF67687C),

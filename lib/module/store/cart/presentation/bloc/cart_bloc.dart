@@ -8,6 +8,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'cart_event.dart';
+
 part 'cart_state.dart';
 
 class CartBloc extends Bloc<CartEvent, CartState> {
@@ -16,12 +17,16 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc({required this.cartApi}) : super(InitialState()) {
     on<AddToCart>(_addedToCart);
     on<GetCart>(_getCart);
+    // on<UpdateProductPrice>(_updatePrice);
   }
 
   void _addedToCart(AddToCart event, Emitter<CartState> emit) async {
     try {
-      await cartApi.addToCart(
-          AddToCartModel(quantity: event.quantity, productId: event.productId));
+      await cartApi.addToCart(AddToCartModel(
+        quantity: event.quantity,
+        productId: event.productId,
+        productType: event.productType,
+      ));
       CartModel response = await cartApi.getCart();
       emit(Cart(data: response));
     } on NetworkResponseModel catch (e) {
@@ -37,4 +42,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       emit(CartError(errorMessage: e.message));
     }
   }
+
+  // void _updatePrice(UpdateProductPrice event, Emitter<CartState> emit) async {
+  //   emit(UpdateProductPriceState(totalPrice: event.totalPrice));
+  // }
 }

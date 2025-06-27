@@ -8,8 +8,11 @@ class GetFavourites extends FavouriteEvent {}
 
 class AddFavourite extends FavouriteEvent {
   final int productId;
+  String productType;
+  final List<int>? favProductIds;
 
-  AddFavourite({required this.productId});
+
+  AddFavourite({required this.productId,required this.productType,this.favProductIds});
 }
 
 class DeleteFavourite extends FavouriteEvent {

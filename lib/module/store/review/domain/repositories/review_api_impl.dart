@@ -8,10 +8,10 @@ class ReviewApiImpl extends ReviewApi {
   final NetworkService networkService = NetworkService();
 
   @override
-  Future<ReviewModel> getReviews(int productId) async {
+  Future<ReviewModel> getReviews(int productId, String productType) async {
     NetworkResponseModel response = await networkService.get(
-      endpoint: ApiEndPoints.eCommProductReviews(productId),
-    );
+        endpoint: ApiEndPoints.eCommProductReviews(productId),
+        queryParameters: {"productType": productType});
     if (response.error) {
       throw response;
     }

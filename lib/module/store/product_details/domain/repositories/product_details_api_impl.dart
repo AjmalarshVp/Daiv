@@ -8,10 +8,11 @@ class ProductDetailsApiImpl extends ProductDetailsApi {
   final NetworkService networkService = NetworkService();
 
   @override
-  Future<ProductDetailsModel> getProductDetails(int productId) async {
+  Future<ProductDetailsModel> getProductDetails(
+      int productId, String productType) async {
     NetworkResponseModel response = await networkService.get(
-      endpoint: "${ApiEndPoints.eCommProductDetails}/$productId",
-    );
+        endpoint: "${ApiEndPoints.eCommProductDetails}/$productId",
+        queryParameters: {"productType": productType});
     if (response.error) {
       throw response;
     }
