@@ -1,5 +1,7 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
+import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -10,6 +12,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 class SevaPreviewScreen extends StatefulWidget {
   const SevaPreviewScreen({super.key,required this.args});
   final DetailsScreenArgs args;
@@ -127,136 +130,140 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              // Temple and Seva Details
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Meenakshi Amman Temple',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 20,
-                      ),
-                    ),
-                    12.hGap,
-                    const Text(
-                      'Seva Details',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                           Text(
+                            widget.args.temple.templeName!,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20,
+                            ),
+                          ),
+                          12.hGap,
+                          const Text(
+                            'Seva Details',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     12.hGap,
                     // Seva Card
-                    Container(
-                      width: 343.w,
-                      height: 159.h,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                    SizedBox(
+                      child: ListView.builder(
+                        itemCount:widget.args.sevas.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          final seva =widget.args.sevas[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 16.0),
+                            child: Container(
+                              width: 343.w,
+                              height: 170.h,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      widget.args.itemType,
+                                      style: style.bold16?.copyWith(
+                                        fontFamily: "CabinetGrotesk",
+                                        fontWeight: FontWeight.w700,
+                                        color: const Color(0xFF8D8E9F),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
+                                          style: const TextStyle(
+                                            color: Color(0xFF67687C),
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                         Text(
+                                          widget.args.selectedSlot,
+                                          style: const TextStyle(
+                                            color: Color(0xFF9893B1),
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    12.hGap,
+                                    const DottedLine(),
+                                    12.hGap,
+                                     Text(
+                                      seva.itemName!,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      '₹ ${seva.price}',
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Seva',
-                              style: style.bold16?.copyWith(
-                                fontFamily: "CabinetGrotesk",
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF8D8E9F),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  '24 October 2024, Saturday',
-                                  style: TextStyle(
-                                    color: Color(0xFF67687C),
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                Text(
-                                  '4pm to 6pm',
-                                  style: TextStyle(
-                                    color: Color(0xFF9893B1),
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            // Divider
-                            Container(
-                              height: 1,
-                              width: double.infinity,
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: Color(0xFFE1E1E1),
-                                    style: BorderStyle.solid,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            const Text(
-                              'Archana Seva',
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              context.pop();
+                              context.pop();
+                            },
+                            child: const Text(
+                              'Edit date & time',
                               style: TextStyle(
-                                fontSize: 16,
+                                color: Color(0xFF8C5E26),
+                                decoration: TextDecoration.underline,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.black,
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              '₹ 800',
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-
-              // Add more
-              Padding(
-                padding: const EdgeInsets.only(right: 16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        context.pop();
-                        context.pop();
-                      },
-                      child: const Text(
-                        'Add more',
-                        style: TextStyle(
-                          color: Color(0xFF8C5E26),
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              12.hGap,
-
-              // Address Cards
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -278,6 +285,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
+            context.pop();
             context.pop();
             context.pop();
           },

@@ -1,7 +1,9 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -10,8 +12,8 @@ import 'package:table_calendar/table_calendar.dart';
 
 import 'expansion_widget.dart';
 class SevaCalenderWidget extends StatefulWidget {
-  const SevaCalenderWidget({super.key});
-
+  const SevaCalenderWidget({super.key,required this.args});
+  final DetailsScreenArgs args;
   @override
   State<SevaCalenderWidget> createState() => _SevaCalenderWidgetState();
 }
@@ -244,7 +246,21 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                 height: 56.h,
                 child: CommonElevatedButton(
                   label:'Done',
-                  onPressed:()=>context.pop(),
+                  onPressed: () {
+                    context.push(Routes.newDetailsScreen,
+                        extra: DetailsScreenArgs(
+                            itemType: 'Seva',
+                            itemId: '101',
+                            totalAmount:widget.args.totalAmount,
+                            selectedDay: 'monday',
+                            selectedSlot: selectedSlot,
+                            sevas: widget.args.sevas,
+                            addresses: [],
+                            temple:widget.args.temple,
+                            selectedDate:_selectedDay,
+                        )
+                    );
+                  },
                 )
             ),
           ],

@@ -79,7 +79,6 @@ class _DonationScreenState extends State<DonationScreen> {
                     ),
 
                     20.hGap,
-
                     Center(
                       child: DonationItemCard(
                         title: appLocalization.donation,

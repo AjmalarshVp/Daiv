@@ -58,7 +58,22 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
   DateTime _selectedDate = DateTime.now();
   String selectedSlot = '4pm - 6pm';
 
+  void toggleSeva(Seva seva) {
+    setState(() {
+      final exists = AllData.sevas.any((s) => s.itemName == seva.itemName);
+
+      if (exists) {
+        AllData.sevas.removeWhere((s) => s.itemName == seva.itemName);
+      } else {
+        AllData.sevas.add(seva);
+      }
+
+      calculateTotalAmount();
+    });
+  }
+
   void calculateTotalAmount() {
+    allTotalAmount = 0;
     for (var i in AllData.sevas) {
       allTotalAmount += i.price?.toInt() ?? 0;
     }
@@ -119,6 +134,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
   @override
   Widget build(BuildContext context) {
     print('------------sanjay------------------');
+    print(AllData.sevas.length);
     print(widget.temple);
     print(AllData.sevas);
     final appLocalizations = AppLocalizations.of(context)!;
@@ -538,53 +554,21 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                     if (_tabController.index == 0)
                       SevaWidget(
                         seva: dummySevas,
-                        onSevaAdd1: (v, name) {
-                          for (var i in AllData.sevas) {
-                            if (i.itemName != name) {
-                              AllData.sevas.add(
-                                Seva(
-                                  itemType: '',
-                                  itemId: 0,
-                                  thumbnailUrl: '',
-                                  price: v,
-                                  description: '',
-                                  itemName: name,
-                                ),
-                              );
-                              calculateTotalAmount();
+                        toggleSeva: (seva) {
+                          setState(() {
+                            final existing = AllData.sevas.indexWhere((s) => s.itemName == seva.itemName);
+                            if (existing != -1) {
+                              AllData.sevas.removeAt(existing);
+                            } else {
+                              AllData.sevas.add(seva);
                             }
-                          }
+                            allTotalAmount = 0;
+                            calculateTotalAmount();
+                          });
                         },
-                        onSevaAdd2: (v, name) {
-                          for (var i in AllData.sevas) {
-                            if (i.itemName != name) {
-                              AllData.sevas.add(
-                                Seva(
-                                  itemType: '',
-                                  itemId: 0,
-                                  thumbnailUrl: '',
-                                  price: v,
-                                  description: '',
-                                  itemName: name,
-                                ),
-                              );
-                              calculateTotalAmount();
-                            }
-                          }
-                        },
-                        onSevaAdd3: (v, name) {
-                          AllData.sevas.add(
-                            Seva(
-                              itemType: '',
-                              itemId: 0,
-                              thumbnailUrl: '',
-                              price: v,
-                              description: '',
-                              itemName: name,
-                            ),
-                          );
-                          calculateTotalAmount();
-                        },
+                        allTotalAmount:allTotalAmount,
+                        selectedSlot:selectedSlot,
+                        templeData:widget.temple,
                       ),
                     // if (templeData != null)
                     //   if (templeData!.donations.isNotEmpty)
@@ -644,39 +628,39 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                           // }
                         },
                       ),
-                    if (templeData != null)
-                      if (templeData!.prasadhams.isNotEmpty)
-                        PrasadhamWidget(
-                          prasadhams: templeData!.prasadhams,
-                          onTotalAmountChange1: (v, name, q) {
-                            for (var i in AllData.prasadhams) {
-                              if (i.name != name) {
-                                AllData.prasadhams.add(
-                                  PrasadhamTempModel(
-                                    price: v,
-                                    name: name,
-                                    quantitiy: q,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                          onTotalAmountChange2: (v, name, q) {
-                            for (var i in AllData.prasadhams) {
-                              if (i.name != name) {
-                                AllData.prasadhams.add(
-                                  PrasadhamTempModel(
-                                    price: v,
-                                    name: name,
-                                    quantitiy: q,
-                                  ),
-                                );
-                                calculateTotalAmount();
-                              }
-                            }
-                          },
-                        ),
+                    // if (templeData != null)
+                    //   if (templeData!.prasadhams.isNotEmpty)
+                    //     PrasadhamWidget(
+                    //       prasadhams: templeData!.prasadhams,
+                    //       onTotalAmountChange1: (v, name, q) {
+                    //         for (var i in AllData.prasadhams) {
+                    //           if (i.name != name) {
+                    //             AllData.prasadhams.add(
+                    //               PrasadhamTempModel(
+                    //                 price: v,
+                    //                 name: name,
+                    //                 quantitiy: q,
+                    //               ),
+                    //             );
+                    //             calculateTotalAmount();
+                    //           }
+                    //         }
+                    //       },
+                    //       onTotalAmountChange2: (v, name, q) {
+                    //         for (var i in AllData.prasadhams) {
+                    //           if (i.name != name) {
+                    //             AllData.prasadhams.add(
+                    //               PrasadhamTempModel(
+                    //                 price: v,
+                    //                 name: name,
+                    //                 quantitiy: q,
+                    //               ),
+                    //             );
+                    //             calculateTotalAmount();
+                    //           }
+                    //         }
+                    //       },
+                    //     ),
                   ],
                 ),
               );
@@ -717,25 +701,24 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                     icon: SvgIcons.dropdowncollapse,
                     width: 9.w,
                     height: 16.h,
-                    onTap: () {
-                      showModalBottomSheet(
+                      onTap: () {
+                        showModalBottomSheet(
                           context: context,
+                          isScrollControlled:true,
                           builder: (BuildContext sheetContext) {
                             return Container(
-                              height: MediaQuery.of(context).size.height * 0.6,
+                              height: MediaQuery.of(context).size.height * 0.65,
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(24.0),
-                                child: ListView(
+                                child: Column(
                                   children: [
                                     Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         TextWidget(
                                           textContent: appLocalizations.review,
@@ -752,33 +735,32 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                       ],
                                     ),
                                     20.hGap,
-                                    DonationItemCard(
-                                      title: appLocalizations.donation,
-                                      itemName: 'Anna Danam',
-                                      amount: '₹ 2000',
-                                      onAddMorePressed: () {},
-                                    ),
-                                    // Center(
-                                    //   child: DonationItemCard(
-                                    //     title: appLocalizations.prasadam,
-                                    //     itemName: 'Ladoo 1 kg',
-                                    //     amount: '₹ 800',
-                                    //     onAddMorePressed: () {},
-                                    //   ),
-                                    // ),
-                                    DonationItemCard(
-                                      title: appLocalizations.seva,
-                                      itemName: 'Archana Seva',
-                                      amount: '₹ 800',
-                                      onAddMorePressed: () {},
+
+                                    // ✅ Dynamically build donation/seva cards
+                                    Expanded(
+                                      child: ListView.builder(
+                                        itemCount: AllData.sevas.length,
+                                        itemBuilder: (context, index) {
+                                          final seva = AllData.sevas[index];
+                                          return DonationItemCard(
+                                            title: appLocalizations.seva,
+                                            itemName: seva.itemName ?? 'Seva',
+                                            amount: '₹ ${seva.price?.toString() ?? '0'}',
+                                            onAddMorePressed: () {
+                                              Navigator.of(context).pop();
+                                              _tabController.animateTo(0); // Seva tab
+                                            },
+                                          );
+                                        },
+                                      ),
                                     ),
 
                                     10.hGap,
+
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Column(
                                             children: [
@@ -790,9 +772,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                                   fontSize: 18,
                                                 ),
                                               ),
-                                              const Text(
-                                                '3 Item',
-                                                style: TextStyle(
+                                              Text(
+                                                '${AllData.sevas.length} Item',
+                                                style: const TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w400,
                                                 ),
@@ -811,29 +793,26 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                             padding: const EdgeInsets.symmetric(
                                                 vertical: 10, horizontal: 5),
                                             decoration: BoxDecoration(
-                                              // color: Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
+                                              borderRadius: BorderRadius.circular(12),
                                             ),
                                             child: CommonElevatedButton(
-                                              label:
-                                                  AppLocalizations.of(context)!
-                                                      .proceed,
+                                              label: AppLocalizations.of(context)!.proceed,
                                               isDisable: false,
                                               bgColor: null,
                                               onPressed: () {
                                                 context.push(Routes.sevaCheckout,
-                                                    extra: DetailsScreenArgs(
-                                                        itemType: 'Seva',
-                                                        itemId: '101',
-                                                        totalAmount: allTotalAmount,
-                                                        selectedDay: 'monday',
-                                                        selectedSlot: selectedSlot,
-                                                        sevas: AllData.sevas,
-                                                        addresses: [],
-                                                        temple:widget.temple,
-                                                        selectedDate:_selectedDate,
-                                                    ));
+                                                  extra: DetailsScreenArgs(
+                                                    itemType: 'Seva',
+                                                    itemId: '101',
+                                                    totalAmount: allTotalAmount,
+                                                    selectedDay: 'monday',
+                                                    selectedSlot: selectedSlot,
+                                                    sevas: AllData.sevas,
+                                                    addresses: [],
+                                                    temple: widget.temple,
+                                                    selectedDate: _selectedDate,
+                                                  ),
+                                                );
                                               },
                                             ),
                                           ),
@@ -844,8 +823,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                 ),
                               ),
                             );
-                          });
-                    },
+                          },
+                        );
+                      }
                   ),
                   // CustomSvgIcons(
                   //   icon: SvgIcons.dropdowncollapse,
@@ -965,10 +945,10 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                     ),
                     child: CommonElevatedButton(
                       label: AppLocalizations.of(context)!.proceed,
-                      isDisable: false,
+                      isDisable:AllData.sevas.isNotEmpty?false:true,
                       bgColor: null,
                       onPressed: () {
-                        context.push(Routes.newDetailsScreen,
+                        context.push(Routes.sevaCheckout,
                             extra: DetailsScreenArgs(
                                 itemType: 'Seva',
                                 itemId: '101',
@@ -977,7 +957,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                 selectedSlot: selectedSlot,
                                 sevas: AllData.sevas,
                                 addresses: [],
-                                temple:widget.temple));
+                                temple:widget.temple,
+                                selectedDate:_selectedDate,
+                            ));
                       },
                     ),
                   ),
@@ -1168,27 +1150,27 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
 
 class AllData {
   static final List<Donation> donations = [
-    Donation(
-      itemId: 101,
-      itemName: "Suprabhata Seva",
-      description: "Morning prayer service to awaken the deity.",
-      price: 150,
-      thumbnailUrl:
-      "https://images.unsplash.com/photo-1743596259979-7c0d026abdcd?q=80&w=1976&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      itemType: "Seva",
-      quantity: '',
-    ),
+    // Donation(
+    //   itemId: 101,
+    //   itemName: "Suprabhata Seva",
+    //   description: "Morning prayer service to awaken the deity.",
+    //   price: 150,
+    //   thumbnailUrl:
+    //   "https://images.unsplash.com/photo-1743596259979-7c0d026abdcd?q=80&w=1976&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    //   itemType: "Seva",
+    //   quantity: '',
+    // ),
   ];
   static final List<PrasadhamTempModel> prasadhams = [];
   static final List<Seva> sevas = [
-    Seva(
-      itemId: 1,
-      itemName: 'Ganapathi Homam',
-      description: 'A ritual to invoke Lord Ganesha and seek blessings for success and obstacle removal.',
-      price: 1500,
-      thumbnailUrl: 'https://example.com/images/ganapathi_homam.jpg',
-      itemType: 'Pooja',
-    ),
+    // Seva(
+    //   itemId: 1,
+    //   itemName: 'Ganapathi Homam',
+    //   description: 'A ritual to invoke Lord Ganesha and seek blessings for success and obstacle removal.',
+    //   price: 1500,
+    //   thumbnailUrl: 'https://example.com/images/ganapathi_homam.jpg',
+    //   itemType: 'Pooja',
+    // ),
     // Seva(
     //   itemId: 2,
     //   itemName: 'Satyanarayana Pooja',
@@ -1385,7 +1367,7 @@ class _DonationItemState extends State<DonationItem> {
                         style: const TextStyle(
                             fontSize: 14,
                             color: Colors.black,
-                            fontWeight: FontWeight.w600),
+                            fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),
@@ -1758,16 +1740,17 @@ class _ProductItemState extends State<ProductItem> {
 class SevaWidget extends StatelessWidget {
   const SevaWidget({
     super.key,
-    required this.onSevaAdd1,
-    required this.onSevaAdd2,
-    required this.onSevaAdd3,
+    required this.toggleSeva,
     required this.seva,
+    required this.allTotalAmount,
+    required this.selectedSlot,
+    required this.templeData,
   });
-
-  final void Function(int, String) onSevaAdd1;
-  final void Function(int, String) onSevaAdd2;
-  final void Function(int, String) onSevaAdd3;
+  final void Function(Seva) toggleSeva;
   final List<temple.Donation> seva;
+  final  int allTotalAmount;
+  final String selectedSlot;
+  final temp.Content templeData;
 
   @override
   Widget build(BuildContext context) {
@@ -1799,8 +1782,21 @@ class SevaWidget extends StatelessWidget {
                         // 'Prasadam will be Provided',
                       ],
                       onAddItem: (v) {
-                        onSevaAdd1(v, 'Bhajan Seva');
+                        toggleSeva(
+                          Seva(
+                            itemType: '',
+                            itemId: seva[index].itemId,
+                            thumbnailUrl: seva[index].thumbnailUrl,
+                            price: seva[index].price,
+                            description: seva[index].description,
+                            itemName: seva[index].itemName,
+                          ),
+                        );
                       },
+
+                      allTotalAmount:allTotalAmount,
+                      selectedSlot:selectedSlot,
+                      temple:templeData,
                     )),
                 // children: [
                 //   // Seva List
@@ -1864,6 +1860,10 @@ class SevaItem extends StatefulWidget {
   final int price;
   final List<String> resources;
   final void Function(int) onAddItem;
+  final  int allTotalAmount;
+  final String selectedSlot;
+  final temp.Content temple;
+
 
   const SevaItem({
     super.key,
@@ -1873,6 +1873,9 @@ class SevaItem extends StatefulWidget {
     required this.price,
     required this.resources,
     required this.onAddItem,
+    required this.allTotalAmount,
+    required this.selectedSlot,
+    required this.temple,
   });
 
   @override
@@ -1944,16 +1947,17 @@ class _SevaItemState extends State<SevaItem> {
                         GestureDetector(
                           onTap: () {
                             if (!isAdded) {
-                              widget.onAddItem(100);
+                              widget.onAddItem(widget.price);
                               setState(() {
                                 isAdded = true;
                               });
                             } else {
-                              widget.onAddItem(0);
+                              widget.onAddItem(widget.price);
                               setState(() {
                                 isAdded = false;
                               });
                             }
+                            print("SevaItem tapped: $isAdded");
                           },
                           child: GradientBorderContainer(
                             height: 32.h,
@@ -2027,7 +2031,16 @@ class _SevaItemState extends State<SevaItem> {
                                           .viewInsets
                                           .bottom,
                                     ),
-                                    child: SevaCalenderWidget(),
+                                    child: SevaCalenderWidget(
+                                      args: DetailsScreenArgs(
+                                        itemType: 'Seva',
+                                        itemId: '101',
+                                        totalAmount:widget.allTotalAmount,
+                                        selectedDay: 'monday',
+                                        selectedSlot: widget.selectedSlot,
+                                        sevas: AllData.sevas,
+                                        addresses: [],
+                                        temple:widget.temple)),
                                   );
                                 },
                               );

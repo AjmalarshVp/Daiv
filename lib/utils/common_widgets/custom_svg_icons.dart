@@ -267,4 +267,5 @@ class SvgIcons {
   static String clipUnFavIcon = "assets/svg/clip_unlike_icon.svg";
   static String cancelIcon = "assets/svg/cancel_icon.svg";
   static String minusIcon = "assets/svg/minus_icon.svg";
+  static String redeemCoinsContainer = "assets/svg/redeem_coins_container.svg";
 }

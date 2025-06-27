@@ -415,7 +415,17 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                       if (isValid) {
                         context.push(
                           Routes.SevaPreviewScreen,
-                          extra:widget.args,
+                          extra:DetailsScreenArgs(
+                            itemType: 'Seva',
+                            itemId: '101',
+                            totalAmount:widget.args.totalAmount,
+                            selectedDay: 'monday',
+                            selectedSlot: widget.args.selectedSlot,
+                            sevas: widget.args.sevas,
+                            addresses:addresses,
+                            temple:widget.args.temple,
+                            selectedDate:widget.args.selectedDate,
+                          ),
                         );
                       }
                     }
