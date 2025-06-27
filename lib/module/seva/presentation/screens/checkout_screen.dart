@@ -3,6 +3,7 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -115,6 +116,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     return CustomDonationWidget(
                       selectedDate: widget.detailScreenArgs.selectedDate!,
                       seva: item,
+                      addresses:widget.detailScreenArgs.addresses,
                     );
                   },
                 ),
@@ -135,6 +137,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         totalAmount += double.parse(
                           _hundiController.text.trim(),
                         );
+                        _hundiController.text='';
                       });
                     }
                   },
@@ -172,20 +175,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           width: 16.w,
                           height: 16.h,
                         ),
+                        8.wGap,
                         Text('Redeem 50 Daiv Mudras',
                         style:  style.bold18?.copyWith(
                           fontFamily: "CabinetGrotesk",
                           fontWeight: FontWeight.w700,
                           color: Colors.black,
                         ),),
-                        Container(
-                          width: 20.w,
+                        // Container(
+                        //   width: 20.w,
+                        //   height: 20.h,
+                        //   decoration: BoxDecoration(
+                        //     borderRadius:BorderRadius.circular(5),
+                        //     border:Border.all(width: 1.5.w,color: const Color(0xFF67687C)),
+                        //   ),
+                        // )
+                        const Spacer(),
+                        CustomSvgIcons(
+                          icon: SvgIcons.redeemCoinsContainer,
+                          width:20.w,
                           height: 20.h,
-                          decoration: BoxDecoration(
-                            borderRadius:BorderRadius.circular(5),
-                            border:Border.all(width: 1.5.w,color: const Color(0xFF67687C)),
-                          ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -288,7 +298,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ),
                           ),
                           Text(
-                            '₹$totalAmount',
+                            '₹${widget.detailScreenArgs.totalAmount}',
                             style: style.bold18?.copyWith(
                               fontFamily: "CabinetGrotesk",
                               fontWeight: FontWeight.w700,
@@ -339,25 +349,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   icon: SvgIcons.dropdowncollapse,
                   width: 9.w,
                   height: 16.h,
-                  onTap: () {
-                    showModalBottomSheet(
+                    onTap: () {
+                      showModalBottomSheet(
                         context: context,
+                        isScrollControlled: true,
                         builder: (BuildContext sheetContext) {
                           return Container(
-                            height: MediaQuery.of(context).size.height * 0.6,
+                            height: MediaQuery.of(context).size.height *0.65,
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(24.0),
-                              child: ListView(
+                              child: Column(
                                 children: [
                                   Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       TextWidget(
                                         textContent: appLocalization.review,
@@ -374,33 +383,31 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     ],
                                   ),
                                   20.hGap,
-                                  DonationItemCard(
-                                    title: appLocalization.donation,
-                                    itemName: 'Anna Danam',
-                                    amount: '₹ 2000',
-                                    onAddMorePressed: () {},
-                                  ),
-                                  // Center(
-                                  //   child: DonationItemCard(
-                                  //     title: appLocalizations.prasadam,
-                                  //     itemName: 'Ladoo 1 kg',
-                                  //     amount: '₹ 800',
-                                  //     onAddMorePressed: () {},
-                                  //   ),
-                                  // ),
-                                  DonationItemCard(
-                                    title: appLocalization.seva,
-                                    itemName: 'Archana Seva',
-                                    amount: '₹ 800',
-                                    onAddMorePressed: () {},
+
+                                  Expanded(
+                                    child: ListView.builder(
+                                      itemCount: AllData.sevas.length,
+                                      itemBuilder: (context, index) {
+                                        final seva = AllData.sevas[index];
+                                        return DonationItemCard(
+                                          title: appLocalization.seva,
+                                          itemName: seva.itemName ?? 'Seva',
+                                          amount: '₹ ${seva.price?.toString() ?? '0'}',
+                                          onAddMorePressed: () {
+                                            Navigator.of(context).pop();
+                                            // _tabController.animateTo(0); // Seva tab
+                                          },
+                                        );
+                                      },
+                                    ),
                                   ),
 
                                   10.hGap,
+
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Column(
                                           children: [
@@ -412,9 +419,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                                 fontSize: 18,
                                               ),
                                             ),
-                                            const Text(
-                                              '3 Item',
-                                              style: TextStyle(
+                                            Text(
+                                              '${AllData.sevas.length} Item',
+                                              style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w400,
                                               ),
@@ -433,16 +440,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           padding: const EdgeInsets.symmetric(
                                               vertical: 10, horizontal: 5),
                                           decoration: BoxDecoration(
-                                            color: Colors.transparent,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(12),
                                           ),
                                           child: CommonElevatedButton(
-                                            label: AppLocalizations.of(context)!
-                                                .proceed,
+                                            label: AppLocalizations.of(context)!.proceed,
                                             isDisable: false,
                                             bgColor: null,
-                                            onPressed: () {},
+                                            onPressed: () {
+                                            },
                                           ),
                                         ),
                                       ],
@@ -452,8 +457,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               ),
                             ),
                           );
-                        });
-                  },
+                        },
+                      );
+                    }
                 ),
                 // CustomSvgIcons(
                 //   icon: SvgIcons.dropdowncollapse,
