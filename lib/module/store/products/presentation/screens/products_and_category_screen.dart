@@ -94,9 +94,8 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
     final themeData = Theme.of(context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (BuildContext context) =>
-              CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+        BlocProvider.value(
+          value: BlocProvider.of<CartBloc>(widget.args.context)..add(GetCart()),
         ),
         // BlocProvider(
         //   create: (context) => SubjectBloc(),
@@ -233,13 +232,15 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                     }
                     return Expanded(
                       child: ProductGridsWidget(
-                          data: state.data,
-                          isScrollable: true,
-                          bloc: productsBloc,
-                          favList: state.data.content!
-                              .where((item) => item.favourite == true)
-                              .map((item) => item.productId)
-                              .toList()),
+                        data: state.data,
+                        isScrollable: true,
+                        bloc: productsBloc,
+                        favList: state.data.content!
+                            .where((item) => item.favourite == true)
+                            .map((item) => item.productId)
+                            .toList(),
+                        context: widget.args.context,
+                      ),
                     );
                   }
                   if (state is ProductError) {

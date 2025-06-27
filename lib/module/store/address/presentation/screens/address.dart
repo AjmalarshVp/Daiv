@@ -545,7 +545,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     isDefaultAddress.value = newValue;
                                   },
                                   activeColor: const Color(0xFFCD9738),
-                                  inactiveThumbColor: Colors.grey,
+                                  inactiveThumbColor: Colors.white,
                                   inactiveTrackColor: theme.disabledColor,
                                 ),
                               ],

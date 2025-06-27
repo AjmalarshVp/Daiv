@@ -36,19 +36,22 @@ class CartIcon extends StatelessWidget {
                 if (state is Cart && state.data.cartItems.isNotEmpty) {
                   return Positioned(
                     top: 0,
-                    right: 0,
+                    right: 5.w,
                     child: Container(
-                      height: 20.h,
-                      width: 20.w,
+                      height: 18.h,
+                      width: 18.w,
                       alignment: Alignment.center,
                       decoration: const BoxDecoration(
-                          shape: BoxShape.circle, color: Colors.black),
+                          shape: BoxShape.circle, color: Color(0xff810000)),
                       child: Text(
                         '${state.data.cartItems.length}',
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10,
-                            fontWeight: FontWeight.bold),
+                            fontWeight: FontWeight.bold,
+                          fontFamily: "CabinetGrotesk"
+
+                        ),
                       ),
                     ),
                   );

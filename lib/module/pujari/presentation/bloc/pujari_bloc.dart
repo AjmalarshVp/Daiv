@@ -9,10 +9,12 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'pujari_event.dart';
+
 part 'pujari_state.dart';
 
 class PujariBloc extends Bloc<PujariEvent, PujariState> {
   late PujariRepo repository;
+
   PujariBloc(this.repository) : super(PujariInitial()) {
     on<GetAllPujariCategory>(_getAllPujariCategory);
     on<GetPujariSubCategory>(_getPujariSubCategory);
@@ -20,6 +22,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     on<GetAllOptions>(_getAllOptions);
     on<GetFilteredPujari>(_getFilteredPujari);
   }
+
   _getAllPujariCategory(
       GetAllPujariCategory event, Emitter<PujariState> emit) async {
     List<Response> data = await repository.getAllPujariCategory();
@@ -49,6 +52,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     model.addField('caste', event.caste);
     model.addField('state', event.state);
     model.addField('pujaMode', event.mode);
+    // model.addField('subCategoryId', event.subCategoryId);
     model.addField('size', 100);
 
     List<PujariContent> data = await repository.getFilteredPujari(model);

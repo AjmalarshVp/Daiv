@@ -135,7 +135,7 @@ class _ProductsScreenState extends State<ProductsScreen>
                             favList: data.content!
                                 .where((item) => item.favourite == true)
                                 .map((item) => item.productId)
-                                .toList(),
+                                .toList(), context: widget.args.context,
                           ),
                         );
 

@@ -32,6 +32,7 @@ class _CartScreenState extends State<CartScreen> {
   bool isChecked = true;
   double mudraCoin = 0;
   late CartBloc cartBloc;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -56,7 +57,9 @@ class _CartScreenState extends State<CartScreen> {
         child: BlocBuilder<CartBloc, CartState>(builder: (context, state) {
           if (state is Cart) {
             if (state.data.cartItems.isEmpty) {
-              return const SizedBox();
+              return const Center(
+                child: Text("No Item Found"),
+              );
             }
             return SingleChildScrollView(
               child: SafeArea(
@@ -105,10 +108,11 @@ class _CartScreenState extends State<CartScreen> {
                           );
                         },
                       ),
+
                       const SizedBox(height: 12),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                        child: ShippingAddress(
+                        child: ShippingAddressScreen(
                           redeemText:
                               "Redeem ${state.data.mudraSavings ?? 0} Mudras",
                         ),

@@ -225,9 +225,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                 const SizedBox(height: 4),
                                 Text(
                                   getGreeting(context),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium,
+                                  style: Theme.of(context).textTheme.bodyMedium,
                                 ),
                               ],
                               if (widget.isLoading &&

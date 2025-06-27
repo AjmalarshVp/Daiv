@@ -11,6 +11,7 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 
 class PujariRepoImpl extends PujariRepo {
   final NetworkService service = NetworkService();
+
   @override
   Future<List<Response>> getAllPujariCategory() async {
     try {
@@ -94,7 +95,7 @@ class PujariRepoImpl extends PujariRepo {
       }
       FilteredPujariModel model =
           FilteredPujariModel.fromJson(responseModel.body);
-      return model.content;
+      return model.content ?? [];
     } catch (e) {
       throw e.toString();
     }

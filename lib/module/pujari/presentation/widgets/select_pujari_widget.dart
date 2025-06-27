@@ -1,3 +1,4 @@
+import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
@@ -22,6 +23,7 @@ class SelectPujariWidget extends StatefulWidget {
   final String categoryText;
   final String productName;
   final String place;
+  final PujariContent pujariContent;
 
   const SelectPujariWidget({
     required this.imagePath,
@@ -29,6 +31,7 @@ class SelectPujariWidget extends StatefulWidget {
     required this.productName,
     required this.experiance,
     required this.place,
+    required this.pujariContent,
     super.key,
   });
 
@@ -37,16 +40,16 @@ class SelectPujariWidget extends StatefulWidget {
 }
 
 class _SelectPujariWidgetState extends State<SelectPujariWidget> {
-  String selectedPreference = "Without Samagri";
+  String selectedPreference = "";
   String selectedPrize = '0';
 
   @override
   void initState() {
     super.initState();
-
-    if (dynamicItems.isNotEmpty) {
-      selectedPrize = dynamicItems[1]['prize'] ?? '0';
-    }
+    //
+    // if (dynamicItems.isNotEmpty) {
+    //   selectedPrize = dynamicItems[1]['prize'] ?? '0';
+    // }
   }
 
   @override
@@ -89,7 +92,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                             width: 80,
                             height: 80,
                             errorBuilder: (context, error, stackTrace) {
-                              return Icon(
+                              return const Icon(
                                 Icons.error, // or a placeholder image/icon
                                 color: Colors.red,
                                 size: 40,
@@ -136,11 +139,11 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                             Text(
                               "Experience :${widget.experiance}",
                               style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: 'Manrope',
-                              ),
+                                  fontSize: 14,
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.w400,
+                                  fontFamily: 'Manrope',
+                                  overflow: TextOverflow.ellipsis),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                             ),
@@ -240,6 +243,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 place: widget.place,
                 ratings: widget.categoryText,
                 imagepath: widget.imagePath,
+                pujariContent: widget.pujariContent,
               ),
             ),
             builder: (_, collapsed, expanded) {
@@ -260,6 +264,8 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
 
   void showCustomBottomSheet({
     required BuildContext context,
+    String? withSamagiri,
+    String? withoutSamagiri,
   }) {
     showModalBottomSheet(
       context: context,
@@ -302,31 +308,57 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
 
               Row(
                 children: [
-                  Align(
-                    child: Wrap(
-                      alignment: WrapAlignment.start,
-                      spacing: 18,
-                      runSpacing: 10,
-                      children: dynamicItems.map((item) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 1.0, top: 1.0),
-                          // Vertical padding
-                          child: CreatePreferWidget(
-                            prize: item['prize'] ?? '0',
-                            name: item['name'] ?? '',
-                            isSelected: selectedPreference == item['name'],
-                            onSelected: () {
-                              setState(() {
-                                selectedPreference = item['name']!;
-                                selectedPrize = item['prize']!;
-                              });
-                            },
-                            isDisable: false,
-                          ),
-                        );
-                      }).toList(),
-                    ),
+                  CreatePreferWidget(
+                    prize: "100",
+                    // widget.pujariContent.withSamagriPrice,
+                    name: "With Samagiri",
+                    isSelected: selectedPreference == "With Samagiri",
+                    onSelected: () {
+                      setState(() {
+                        selectedPreference = "With Samagiri";
+                        // selectedPrize = widget.pujariContent.withSamagriPrice!;
+                      });
+                    },
+                    isDisable:false ,
                   ),
+                  CreatePreferWidget(
+                    prize: "200",
+                    // widget.pujariContent.withoutSamagriPrice,
+                    name: "With Samagiri",
+                    isSelected: selectedPreference == "Without Samagiri",
+                    onSelected: () {
+                      setState(() {
+                        selectedPreference = "Without Samagiri";
+                        // selectedPrize = widget.pujariContent.withSamagriPrice!;
+                      });
+                    },
+                    isDisable: false,
+                  ),
+                  // Align(
+                  //   child: Wrap(
+                  //     alignment: WrapAlignment.start,
+                  //     spacing: 18,
+                  //     runSpacing: 10,
+                  //     children: dynamicItems.map((item) {
+                  //       return  Padding(
+                  //         padding: const EdgeInsets.only(bottom: 1.0, top: 1.0),
+                  //         // Vertical padding
+                  //         child: CreatePreferWidget(
+                  //           prize: item['prize'] ?? '0',
+                  //           name: item['name'] ?? '',
+                  //           isSelected: selectedPreference == item['name'],
+                  //           onSelected: () {
+                  //             setState(() {
+                  //               selectedPreference = item['name']!;
+                  //               selectedPrize = item['prize']!;
+                  //             });
+                  //           },
+                  //           isDisable: false,
+                  //         ),
+                  //       );
+                  //     }).toList(),
+                  //   ),
+                  // ),
                 ],
               ),
               const SizedBox(height: 4),

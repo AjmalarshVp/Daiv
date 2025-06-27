@@ -19,18 +19,19 @@ import 'package:go_router/go_router.dart';
 import '../../../favourite/presentation/bloc/favourite_bloc.dart';
 
 class ProductGridsWidget extends StatefulWidget {
-  const ProductGridsWidget({
-    super.key,
-    required this.data,
-    this.isScrollable = false,
-    required this.bloc,
-    required this.favList,
-  });
+  const ProductGridsWidget(
+      {super.key,
+      required this.data,
+      this.isScrollable = false,
+      required this.bloc,
+      required this.favList,
+      required this.context});
 
   final ProductListModel data;
   final bool isScrollable;
   final ProductsBloc bloc;
   final List<int> favList;
+  final BuildContext context;
 
   @override
   State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
@@ -83,7 +84,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.55.h,
+                  childAspectRatio: 0.54.h,
                 ),
                 itemCount: widget.data.content!.length,
                 itemBuilder: (_, index) {
@@ -115,7 +116,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                         )),
                                 child: Container(
                                   color: Colors.transparent,
-                                  height: 275.h,
+                                  height: 270.h,
                                   width: 162.w,
                                   child: Padding(
                                     padding: const EdgeInsets.only(
@@ -334,6 +335,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
 
                         ProductCartButton(
                           product: product,
+                          context: widget.context,
                         ),
                         // CommonElevatedButton(
                         //   label: 'Add to Bag',
@@ -359,8 +361,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
 
 class ProductCartButton extends StatefulWidget {
   final ProductOverview product;
+  final BuildContext context;
 
-  const ProductCartButton({super.key, required this.product});
+  const ProductCartButton(
+      {super.key, required this.product, required this.context});
 
   @override
   State<ProductCartButton> createState() => _ProductCartButtonState();
@@ -394,7 +398,7 @@ class _ProductCartButtonState extends State<ProductCartButton> {
                     quantity = 1;
                   });
 
-                  BlocProvider.of<CartBloc>(context).add(
+                  BlocProvider.of<CartBloc>(widget.context).add(
                     AddToCart(
                         productId: widget.product.productId ?? 0,
                         quantity: quantity,
@@ -431,10 +435,10 @@ class _ProductCartButtonState extends State<ProductCartButton> {
                       },
                       child: CustomPaint(
                         painter: GradientBorderPainter(),
-                        child: Container(
+                        child: const SizedBox(
                           width: 35,
                           height: 35,
-                          child: const Icon(Icons.remove, size: 18),
+                          child: Icon(Icons.remove, size: 18),
                         ),
                       ),
                     ),
